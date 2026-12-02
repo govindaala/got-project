@@ -1,0 +1,7 @@
+.env
+*.json.token
+token.json
+client_secret*.json
+output/*
+!output/.gitkeep
+__pycache__/
