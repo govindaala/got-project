@@ -1,0 +1,30 @@
+[
+  {
+    "topic": "ऑक्टोपस के तीन दिल",
+    "script": "क्या आप जानते हैं? ऑक्टोपस के एक नहीं, बल्कि तीन दिल होते हैं। दो दिल खून को गलफड़ों तक भेजते हैं, जबकि तीसरा पूरे शरीर में। और तैरते समय उसका मुख्य दिल कुछ देर के लिए धड़कना रोक देता है!",
+    "headline": "ऑक्टोपस के 3 दिल क्यों होते हैं?",
+    "visual_prompt": "cinematic photorealistic underwater close-up of a real octopus swimming above a coral reef, dramatic blue ocean light, scientifically realistic anatomy, vertical 9:16 composition, no text, no labels",
+    "source": "https://oceanservice.noaa.gov/facts/octopus.html"
+  },
+  {
+    "topic": "शुक्र ग्रह का दिन",
+    "script": "एक हैरान करने वाला अंतरिक्ष तथ्य! शुक्र ग्रह अपनी धुरी पर इतना धीरे घूमता है कि उसका एक दिन, उसके एक साल से भी लंबा होता है। यानी वहाँ सूरज के दोबारा उगने का इंतजार बेहद लंबा हो सकता है!",
+    "headline": "जहाँ दिन, साल से भी लंबा है!",
+    "visual_prompt": "cinematic scientifically accurate planet Venus in deep space, thick golden sulfuric cloud layers, sunlight illuminating the planet, realistic NASA style space photography, vertical 9:16, no text",
+    "source": "https://science.nasa.gov/venus/"
+  },
+  {
+    "topic": "शार्क और पेड़",
+    "script": "यह सुनकर आप चौंक सकते हैं! शार्क, पेड़ों से भी पुरानी हैं। शार्क के पूर्वज करोड़ों साल पहले समुद्र में मौजूद थे, जबकि पहले पेड़ उनसे बहुत बाद में विकसित हुए। प्रकृति का इतिहास सचमुच अद्भुत है!",
+    "headline": "शार्क पेड़ों से भी पुरानी हैं!",
+    "visual_prompt": "photorealistic great white shark swimming in prehistoric ocean, dramatic underwater light rays, cinematic natural history documentary, vertical 9:16 composition, no text",
+    "source": "https://ocean.si.edu/ocean-life/sharks-rays/sharks"
+  },
+  {
+    "topic": "बिजली की गर्मी",
+    "script": "आसमान में चमकने वाली बिजली कितनी गर्म होती है? बिजली का रास्ता कुछ पल के लिए सूरज की सतह से भी ज्यादा गर्म हो सकता है। इसी तेज गर्मी से हवा अचानक फैलती है और हमें बादलों में गरज सुनाई देती है!",
+    "headline": "बिजली सूरज से भी गर्म?",
+    "visual_prompt": "dramatic realistic lightning bolt striking a distant open landscape during a thunderstorm, glowing branching electric channel, cinematic storm photography, vertical 9:16, no text",
+    "source": "https://www.weather.gov/safety/lightning-science"
+  }
+]
