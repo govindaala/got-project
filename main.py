@@ -1,0 +1,137 @@
+import json
+import os
+import random
+import subprocess
+import hashlib
+from datetime import datetime
+from pathlib import Path
+from urllib.parse import quote
+
+import requests
+from PIL import Image, ImageDraw, ImageFont
+from google.oauth2.credentials import Credentials
+from google.auth.transport.requests import Request
+from googleapiclient.discovery import build
+from googleapiclient.http import MediaFileUpload
+
+ROOT = Path(__file__).parent
+OUT = ROOT / "output"
+OUT.mkdir(exist_ok=True)
+VIDEO = OUT / "daily-facts-short.mp4"
+AUDIO = OUT / "voice.wav"
+POSTER = OUT / "poster.jpg"
+MODEL_DIR = OUT / "voice"
+MODEL_DIR.mkdir(exist_ok=True)
+
+def require_env(name):
+    value = os.getenv(name)
+    if not value:
+        raise RuntimeError(f"Missing GitHub Secret: {name}")
+    return value
+
+def choose_fact():
+    facts = json.loads((ROOT / "facts.json").read_text(encoding="utf-8"))
+    day = datetime.now().strftime("%Y-%m-%d")
+    index = int(hashlib.sha256(day.encode()).hexdigest(), 16) % len(facts)
+    return facts[index]
+
+def generate_image(fact):
+    api_key = require_env("POLLINATIONS_API_KEY")
+    prompt = quote(fact["visual_prompt"], safe="")
+    url = f"https://gen.pollinations.ai/image/{prompt}?model=black-forest-labs/flux.1-schnell&width=1080&height=1920&seed={datetime.now().strftime('%Y%m%d')}"
+    response = requests.get(url, headers={"Authorization": f"Bearer {api_key}"}, timeout=180)
+    response.raise_for_status()
+    image_path = OUT / "ai_scene.jpg"
+    image_path.write_bytes(response.content)
+    image = Image.open(image_path).convert("RGB").resize((1080, 1920))
+    draw = ImageDraw.Draw(image, "RGBA")
+    draw.rectangle((0, 0, 1080, 420), fill=(0, 0, 0, 150))
+    font_path = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf"
+    if not Path(font_path).exists():
+        font_path = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf"
+    font = ImageFont.truetype(font_path, 66)
+    words = fact["headline"].split()
+    lines, line = [], ""
+    for word in words:
+        candidate = (line + " " + word).strip()
+        if draw.textbbox((0, 0), candidate, font=font)[2] > 940 and line:
+            lines.append(line)
+            line = word
+        else:
+            line = candidate
+    if line:
+        lines.append(line)
+    y = 95
+    for line in lines[:3]:
+        draw.text((70, y), line, font=font, fill="white", stroke_width=3, stroke_fill=(0,0,0,220))
+        y += 95
+    image.save(POSTER, quality=94)
+
+def make_voice(fact):
+    model = MODEL_DIR / "hi_IN-pratham-medium.onnx"
+    config = MODEL_DIR / "hi_IN-pratham-medium.onnx.json"
+    base = "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/hi/hi_IN/pratham/medium/"
+    for path, name in [(model, "hi_IN-pratham-medium.onnx"), (config, "hi_IN-pratham-medium.onnx.json")]:
+        if not path.exists():
+            response = requests.get(base + name, timeout=180)
+            response.raise_for_status()
+            path.write_bytes(response.content)
+    subprocess.run(
+        ["python", "-m", "piper", "--model", str(model), "--config", str(config), "--output_file", str(AUDIO)],
+        input=fact["script"], text=True, check=True
+    )
+
+def render_video():
+    subprocess.run([
+        "ffmpeg", "-y", "-loop", "1", "-i", str(POSTER), "-i", str(AUDIO),
+        "-vf", "scale=1080:1920,zoompan=z='min(zoom+0.0007,1.10)':d=500:s=1080x1920:fps=25,format=yuv420p",
+        "-af", "apad,atrim=0:20, loudnorm=I=-16:TP=-1.5:LRA=11",
+        "-t", "20", "-r", "25", "-c:v", "libx264", "-preset", "veryfast",
+        "-crf", "23", "-c:a", "aac", "-b:a", "128k", "-shortest", str(VIDEO)
+    ], check=True)
+
+def youtube_client():
+    client_info = json.loads(require_env("YT_CLIENT_SECRETS_JSON"))
+    token_info = json.loads(require_env("YT_TOKEN_JSON"))
+    creds = Credentials.from_authorized_user_info(token_info, scopes=["https://www.googleapis.com/auth/youtube.upload"])
+    if creds.expired and creds.refresh_token:
+        creds.refresh(Request())
+    if not creds.valid:
+        raise RuntimeError("YouTube OAuth token invalid; regenerate YT_TOKEN_JSON.")
+    return build("youtube", "v3", credentials=creds)
+
+def upload(fact):
+    youtube = youtube_client()
+    today = datetime.now().strftime("%Y-%m-%d")
+    body = {
+        "snippet": {
+            "title": fact["headline"][:95] + " #Shorts",
+            "description": f'{fact["script"]}\n\nस्रोत: {fact["source"]}\n\n#Shorts #HindiFacts #AmazingFacts',
+            "categoryId": "27",
+            "defaultLanguage": "hi",
+            "defaultAudioLanguage": "hi"
+        },
+        "status": {
+            "privacyStatus": "public",
+            "selfDeclaredMadeForKids": False
+        }
+    }
+    media = MediaFileUpload(str(VIDEO), mimetype="video/mp4", chunksize=-1, resumable=True)
+    request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
+    response = None
+    while response is None:
+        status, response = request.next_chunk()
+        if status:
+            print(f"Upload progress: {int(status.progress() * 100)}%")
+    print("Published:", "https://www.youtube.com/watch?v=" + response["id"])
+
+def main():
+    fact = choose_fact()
+    print("Today's topic:", fact["topic"])
+    generate_image(fact)
+    make_voice(fact)
+    render_video()
+    upload(fact)
+
+if __name__ == "__main__":
+    main()
