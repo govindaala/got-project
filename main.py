@@ -1,8 +1,8 @@
 import base64
-import base64
 import json
 import os
 import random
+import re
 import subprocess
 import hashlib
 from datetime import datetime
@@ -31,6 +31,48 @@ def require_env(name):
         raise RuntimeError(f"Missing GitHub Secret: {name}")
     return value
 
+
+def get_nvidia_api_key():
+    """
+    Accept either a raw NVIDIA API key or the complete JSON file downloaded
+    from NVIDIA Build. Extract the nvapi-... value without logging the secret.
+    """
+    raw = require_env("NVIDIA_API_KEY").strip()
+
+    matches = re.findall(r"nvapi-[A-Za-z0-9_-]+", raw)
+    if not matches:
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            raise RuntimeError(
+                "NVIDIA_API_KEY must contain either the raw nvapi-... key "
+                "or the complete NVIDIA downloaded JSON file."
+            ) from exc
+
+        def collect(value):
+            found = []
+            if isinstance(value, dict):
+                for nested in value.values():
+                    found.extend(collect(nested))
+            elif isinstance(value, list):
+                for nested in value:
+                    found.extend(collect(nested))
+            elif isinstance(value, str):
+                found.extend(re.findall(r"nvapi-[A-Za-z0-9_-]+", value))
+            return found
+
+        matches = collect(data)
+
+    # De-duplicate in case the same credential appears in more than one field.
+    matches = list(dict.fromkeys(matches))
+    if len(matches) != 1:
+        raise RuntimeError(
+            "Could not identify exactly one NVIDIA nvapi-... credential "
+            "inside NVIDIA_API_KEY. Check that the GitHub Secret contains "
+            "the downloaded NVIDIA JSON file or one raw API key."
+        )
+    return matches[0]
+
 def choose_fact():
     if os.getenv("CONTENT_PRESET", "").strip() == "delimitation_2026":
         return {
@@ -51,7 +93,7 @@ def choose_fact():
 
 
 def generate_cosmos_video(fact):
-    api_key = require_env("NVIDIA_API_KEY")
+    api_key = get_nvidia_api_key()
     endpoint = "https://ai.api.nvidia.com/v1/cosmos/nvidia/cosmos3-nano"
     clips = []
     scenes = fact.get("visual_scenes", [])
