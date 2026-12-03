@@ -91,11 +91,36 @@ def render_video():
     ], check=True)
 
 def youtube_client():
+    # OAuth Playground returns access_token; google-auth expects token.
     client_info = json.loads(require_env("YT_CLIENT_SECRETS_JSON"))
     token_info = json.loads(require_env("YT_TOKEN_JSON"))
-    creds = Credentials.from_authorized_user_info(token_info, scopes=["https://www.googleapis.com/auth/youtube.upload"])
-    if creds.expired and creds.refresh_token:
-        creds.refresh(Request())
+
+    if "web" in client_info:
+        client_info = client_info["web"]
+    elif "installed" in client_info:
+        client_info = client_info["installed"]
+
+    access_token = token_info.get("token") or token_info.get("access_token")
+    refresh_token = token_info.get("refresh_token")
+    if not access_token or not refresh_token:
+        raise RuntimeError("YT_TOKEN_JSON must contain access_token (or token) and refresh_token.")
+
+    token_uri = token_info.get("token_uri") or client_info.get("token_uri") or "https://oauth2.googleapis.com/token"
+    client_id = token_info.get("client_id") or client_info.get("client_id")
+    client_secret = token_info.get("client_secret") or client_info.get("client_secret")
+    scopes = token_info.get("scopes") or ["https://www.googleapis.com/auth/youtube.upload"]
+
+    creds = Credentials(
+        token=access_token,
+        refresh_token=refresh_token,
+        token_uri=token_uri,
+        client_id=client_id,
+        client_secret=client_secret,
+        scopes=scopes,
+    )
+    # Refresh on each scheduled run so the short-lived Playground access token
+    # never blocks a daily upload.
+    creds.refresh(Request())
     if not creds.valid:
         raise RuntimeError("YouTube OAuth token invalid; regenerate YT_TOKEN_JSON.")
     return build("youtube", "v3", credentials=creds)
