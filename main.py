@@ -74,7 +74,20 @@ def get_nvidia_api_key():
     return matches[0]
 
 def choose_fact():
-    if os.getenv("CONTENT_PRESET", "").strip() == "delimitation_2026":
+    preset = os.getenv("CONTENT_PRESET", "").strip()
+    if preset == "delimitation_sc_review_2026":
+        return {
+            "topic": "परिसीमन विधेयक: सुप्रीम कोर्ट में चुनौती के रास्ते",
+            "script": "परिसीमन के तीनों विधेयक लोकसभा और राज्यसभा से पारित हो चुके हैं। लेकिन संविधान संशोधन को कानून बनने से पहले कम-से-कम चौदह राज्यों की मंजूरी और राष्ट्रपति की सहमति चाहिए। इसके बाद चुनौती के दो मुख्य आधार हो सकते हैं। पहला, संविधान संशोधन की वैधता—क्या यह संघीय ढांचे या संविधान के मूल ढांचे को नुकसान पहुंचाता है? दूसरा, लागू करने में अधिकार क्षेत्र से बाहर जाना, दुर्भावना या स्पष्ट मनमानी। अनुच्छेद 32 और 226 के तहत संवैधानिक अदालतों का दरवाजा खटखटाया जा सकता है। 2024 में सुप्रीम कोर्ट ने परिसीमन आदेशों पर सीमित न्यायिक समीक्षा की गुंजाइश मानी थी। लेकिन चुनौती अपने-आप बिल रद्द नहीं कराती।",
+            "headline": "परिसीमन: सुप्रीम कोर्ट में चुनौती कैसे?",
+            "source": "https://prsindia.org/billtrack/the-constitution-132nd-amendment-bill-2026 | https://indianexpress.com/article/opinion/columns/can-courts-offer-challenge-delimitation-states-lok-sabha-seats-10988142/lite/ | https://theindianlaw.in/judgments/2024_INSC_579",
+            "visual_scenes": [
+                "Vertical 9:16 cinematic documentary shot of India's Supreme Court building in New Delhi, slow smooth camera push-in, realistic stone architecture, dignified legal documentary lighting, no readable text, no logos",
+                "Vertical 9:16 cinematic 3D visualization of Indian Constitution book on a dark wooden judicial desk, balanced scales of justice in background, camera glides slowly, realistic paper and brass details, no readable text, no logos",
+                "Vertical 9:16 cinematic documentary scene of a constitutional courtroom with judges seen only from behind as non-identifiable silhouettes, lawyers presenting arguments, slow lateral camera movement, respectful neutral tone, no recognizable people, no readable text"
+            ]
+        }
+    if preset == "delimitation_2026":
         return {
             "topic": "परिसीमन और महिला आरक्षण विधेयक 2026",
             "script": "परिसीमन से जुड़े तीन विधेयक संसद के दोनों सदनों से पारित हो गए। लोकसभा में संविधान संशोधन विधेयक के पक्ष में 363 और विरोध में 166 वोट पड़े। राज्यसभा में यह 177 के मुकाबले 65 मतों से पारित हुआ। प्रस्ताव के अनुसार पहली परिसीमन प्रक्रिया में लोकसभा और हर राज्य विधानसभा की सीटें 50 प्रतिशत बढ़ेंगी; लोकसभा की अधिकतम क्षमता 850 होगी। राज्यों के बीच मौजूदा सीट-अनुपात 2051 तक सुरक्षित रखने का प्रस्ताव है। साथ ही महिलाओं के लिए 33 प्रतिशत आरक्षण लागू करने का रास्ता खुलेगा। राष्ट्रपति की मंजूरी और अधिसूचना के बाद ही प्रावधान लागू होंगे।",
@@ -220,15 +233,30 @@ def make_voice(fact):
 def render_video():
     if (OUT / "cosmos_raw.mp4").exists():
         captions = OUT / "captions.srt"
-        captions.write_text(
-            "1\n00:00:00,000 --> 00:00:05,000\nतीन विधेयक संसद के दोनों सदनों से पारित\n\n"
-            "2\n00:00:05,000 --> 00:00:10,000\nलोकसभा: 363 पक्ष में, 166 विरोध में\n\n"
-            "3\n00:00:10,000 --> 00:00:15,000\nराज्यसभा: 177 पक्ष में, 65 विरोध में\n\n"
-            "4\n00:00:15,000 --> 00:00:20,000\nलोकसभा और विधानसभाओं की सीटें 50% बढ़ाने का प्रस्ताव\n\n"
-            "5\n00:00:20,000 --> 00:00:25,000\nराज्यों का मौजूदा सीट-अनुपात 2051 तक सुरक्षित रखने का प्रस्ताव\n\n"
-            "6\n00:00:25,000 --> 00:00:30,000\nमहिलाओं के लिए 33% आरक्षण; राष्ट्रपति की मंजूरी बाकी\n",
-            encoding="utf-8"
-        )
+        if os.getenv("CONTENT_PRESET", "").strip() == "delimitation_sc_review_2026":
+            caption_lines = [
+                "तीनों विधेयक दोनों सदनों से पारित",
+                "संशोधन: 14 राज्यों की मंजूरी और राष्ट्रपति की सहमति",
+                "चुनौती 1: संविधान का मूल ढांचा और संघीय व्यवस्था",
+                "चुनौती 2: अधिकार क्षेत्र, दुर्भावना या स्पष्ट मनमानी",
+                "अनुच्छेद 32 और 226 के तहत न्यायिक चुनौती",
+                "2024 का फैसला: सीमित समीक्षा; रद्द होना तय नहीं"
+            ]
+        else:
+            caption_lines = [
+                "तीन विधेयक संसद के दोनों सदनों से पारित",
+                "लोकसभा: 363 पक्ष में, 166 विरोध में",
+                "राज्यसभा: 177 पक्ष में, 65 विरोध में",
+                "लोकसभा और विधानसभाओं की सीटें 50% बढ़ाने का प्रस्ताव",
+                "राज्यों का मौजूदा सीट-अनुपात 2051 तक सुरक्षित रखने का प्रस्ताव",
+                "महिलाओं के लिए 33% आरक्षण; राष्ट्रपति की मंजूरी बाकी"
+            ]
+        srt = []
+        for i, line in enumerate(caption_lines):
+            start = i * 5
+            end = (i + 1) * 5
+            srt.append(f"{i+1}\\n00:00:{start:02d},000 --> 00:00:{end:02d},000\\n{line}\\n")
+        captions.write_text("\\n".join(srt), encoding="utf-8")
         subtitle_filter = "subtitles=captions.srt:force_style='FontName=Noto Sans Devanagari,FontSize=20,Outline=2,Shadow=1,MarginV=170'"
         subprocess.run([
             "ffmpeg", "-y", "-i", str(OUT / "cosmos_raw.mp4"), "-i", str(AUDIO),
