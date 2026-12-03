@@ -78,16 +78,31 @@ def make_voice(fact):
 
 def render_video(fact):
     silent = OUT / "cartoon_silent.mp4"
-    create_cartoon_animation(fact, AUDIO, silent, OUT)
+    narration = AUDIO
+    probe = subprocess.run([
+        "ffprobe", "-v", "error", "-show_entries", "format=duration",
+        "-of", "default=noprint_wrappers=1:nokey=1", str(AUDIO)
+    ], capture_output=True, text=True, check=True)
+    audio_duration = float(probe.stdout.strip())
+    if audio_duration < 55.0:
+        # Slow the narration slightly when needed so the Short never falls below 55 seconds.
+        factor = max(0.5, audio_duration / 56.0)
+        slowed = OUT / "voice_55s.wav"
+        subprocess.run([
+            "ffmpeg", "-y", "-i", str(AUDIO), "-filter:a", f"atempo={factor:.4f}",
+            str(slowed)
+        ], check=True)
+        narration = slowed
+    create_cartoon_animation(fact, narration, silent, OUT)
     subprocess.run([
-        "ffmpeg", "-y", "-i", str(silent), "-i", str(AUDIO),
+        "ffmpeg", "-y", "-i", str(silent), "-i", str(narration),
         "-vf", "scale=1080:1920:flags=lanczos,format=yuv420p",
         "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
         "-c:a", "aac", "-b:a", "160k", "-shortest",
         "-movflags", "+faststart", str(VIDEO)
     ], check=True)
-    print("Finished: animated cartoon Short with Hindi narration.")
+    print("Finished: 55-second minimum animated cartoon Short with Hindi narration.")
 
 def youtube_client():
     # OAuth Playground returns access_token; google-auth expects token.
