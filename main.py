@@ -37,7 +37,7 @@ def get_nvidia_api_key():
     Accept either a raw NVIDIA API key or the complete JSON file downloaded
     from NVIDIA Build. Extract the nvapi-... value without logging the secret.
     """
-    raw = require_env("NVIDIA_API_KEY").strip()
+    raw = require_env("NVIDIA_API_KEY1").strip()
 
     matches = re.findall(r"nvapi-[A-Za-z0-9_-]+", raw)
     if not matches:
@@ -45,7 +45,7 @@ def get_nvidia_api_key():
             data = json.loads(raw)
         except json.JSONDecodeError as exc:
             raise RuntimeError(
-                "NVIDIA_API_KEY must contain either the raw nvapi-... key "
+                "NVIDIA_API_KEY1 must contain either the raw nvapi-... key "
                 "or the complete NVIDIA downloaded JSON file."
             ) from exc
 
@@ -68,7 +68,7 @@ def get_nvidia_api_key():
     if len(matches) != 1:
         raise RuntimeError(
             "Could not identify exactly one NVIDIA nvapi-... credential "
-            "inside NVIDIA_API_KEY. Check that the GitHub Secret contains "
+            "inside NVIDIA_API_KEY1. Check that the GitHub Secret contains "
             "the downloaded NVIDIA JSON file or one raw API key."
         )
     return matches[0]
@@ -153,21 +153,20 @@ def generate_cosmos_video(fact):
             error_body = response.text[:1200].replace(api_key, "[REDACTED]")
             if response.status_code == 404:
                 raise RuntimeError(
-                    "NVIDIA Cosmos returned HTTP 404. The code is using the official "
-                    "Cosmos3-Nano endpoint documented by NVIDIA. A plain-text 404 "
-                    "usually means the hosted API route is not enabled for this "
-                    "NVIDIA Build account/organization (often called Public API "
-                    "Endpoints access), rather than a video prompt or frame setting. "
-                    "Do not keep retrying: open the Cosmos3-Nano API Reference in "
-                    "NVIDIA Build and test its generated request. If Playground "
-                    "works but API still returns 404, ask NVIDIA support to enable "
-                    "Public API Endpoints for this organization. Response: "
-                    + error_body
+                    "NVIDIA Cosmos3-Nano returned HTTP 404 from the documented API route. "
+                    "The latest credential was read from GitHub Secret NVIDIA_API_KEY1; "
+                    "the 5-second request uses 120 frames at 24 fps, within NVIDIA's "
+                    "published 480-tier frame limits. This plain-text 404 is not a "
+                    "normal prompt/frame validation error. NVIDIA's public API reference "
+                    "still documents this route, but the hosted route may be unavailable "
+                    "or not provisioned for this account. Verify the API call in the "
+                    "NVIDIA Cosmos3-Nano API Reference/Playground; if it also returns 404, "
+                    "raise it with NVIDIA Developer Support. Response: " + error_body
                 )
             if response.status_code in (401, 403):
                 raise RuntimeError(
                     f"NVIDIA API authentication/permission error (HTTP {response.status_code}). "
-                    "Check that NVIDIA_API_KEY contains an active nvapi credential "
+                    "Check that NVIDIA_API_KEY1 contains the latest active nvapi credential "
                     "and that this organization is allowed to call Cosmos3-Nano. "
                     "Response: " + error_body
                 )
