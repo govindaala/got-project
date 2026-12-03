@@ -138,14 +138,22 @@ def draw_india(d, t):
     d.ellipse((330,605,355,630),fill=(255,255,255))
     d.text((235,855),"मध्य प्रदेश सहित राज्यों पर असर",font=font(25,True),fill=(255,255,255))
 
+def _background():
+    global _BG
+    if _BG is None:
+        _BG = Image.new("RGB",(W,H))
+        pix = _BG.load()
+        for y in range(H):
+            q = y/H
+            c = (int(16+18*(1-q)),int(34+34*(1-q)),int(67+53*(1-q)))
+            for x in range(W): pix[x,y] = c
+    return _BG
+
+_BG = None
+
 def draw_scene(fact, sentence, kind, t, frame, scene_no, scene_count):
-    # Subtle animated gradient background
-    im=Image.new("RGB",(W,H))
-    pix=im.load()
-    for y in range(H):
-        q=y/H
-        c=(int(16+18*(1-q)),int(34+34*(1-q)),int(67+53*(1-q)))
-        for x in range(W): pix[x,y]=c
+    # Reuse a pre-rendered gradient; animate the foreground and stars per frame.
+    im = _background().copy()
     d=ImageDraw.Draw(im)
     for i in range(24):
         x=(i*139+frame*2)%W; y=(i*197+frame)%H
