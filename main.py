@@ -93,17 +93,31 @@ def render_video():
 def youtube_client():
     # OAuth Playground returns access_token; google-auth expects token.
     client_info = json.loads(require_env("YT_CLIENT_SECRETS_JSON"))
-    token_info = json.loads(require_env("YT_TOKEN_JSON"))
+    token_raw = require_env("YT_TOKEN_JSON").strip()
 
     if "web" in client_info:
         client_info = client_info["web"]
     elif "installed" in client_info:
         client_info = client_info["installed"]
 
-    access_token = token_info.get("token") or token_info.get("access_token")
-    refresh_token = token_info.get("refresh_token")
-    if not access_token or not refresh_token:
-        raise RuntimeError("YT_TOKEN_JSON must contain access_token (or token) and refresh_token.")
+    # Accept either the full OAuth Playground token JSON or just the refresh token.
+    try:
+        token_info = json.loads(token_raw)
+    except json.JSONDecodeError:
+        token_info = {}
+
+    if isinstance(token_info, dict):
+        access_token = token_info.get("token") or token_info.get("access_token")
+        refresh_token = token_info.get("refresh_token")
+    else:
+        access_token = None
+        refresh_token = None
+
+    if not refresh_token and token_raw and not token_raw.startswith("{"):
+        refresh_token = token_raw
+
+    if not refresh_token:
+        raise RuntimeError("YT_TOKEN_JSON must contain a refresh_token or be the raw refresh token.")
 
     token_uri = token_info.get("token_uri") or client_info.get("token_uri") or "https://oauth2.googleapis.com/token"
     client_id = token_info.get("client_id") or client_info.get("client_id")
