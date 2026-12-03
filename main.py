@@ -94,6 +94,16 @@ def render_video(fact):
         ], check=True)
         narration = slowed
     create_cartoon_animation(fact, narration, silent, OUT)
+    final_probe = subprocess.run([
+        "ffprobe", "-v", "error", "-show_entries", "format=duration",
+        "-of", "default=noprint_wrappers=1:nokey=1", str(narration)
+    ], capture_output=True, text=True, check=True)
+    final_duration = float(final_probe.stdout.strip())
+    if final_duration < 55.0:
+        raise RuntimeError(
+            f"Audio is only {final_duration:.1f}s after timing adjustment; "
+            "refusing to publish a Short below 55 seconds."
+        )
     subprocess.run([
         "ffmpeg", "-y", "-i", str(silent), "-i", str(narration),
         "-vf", "scale=1080:1920:flags=lanczos,format=yuv420p",
@@ -188,6 +198,10 @@ def main():
     print("Today's topic:", fact["topic"])
     make_voice(fact)
     render_video(fact)
+    if os.getenv("PREVIEW_ONLY", "").lower() == "true":
+        print(f"PREVIEW READY: {VIDEO}")
+        print("Upload skipped. Inspect the output artifact before choosing publish.")
+        return
     upload(fact)
 
 if __name__ == "__main__":
