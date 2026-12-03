@@ -77,13 +77,13 @@ def choose_fact():
     preset = os.getenv("CONTENT_PRESET", "").strip()
     if preset == "delimitation_sc_review_2026":
         return {
-            "topic": "परिसीमन विधेयक: सुप्रीम कोर्ट में चुनौती के रास्ते",
-            "script": "परिसीमन के तीनों विधेयक लोकसभा और राज्यसभा से पारित हो चुके हैं। लेकिन संविधान संशोधन को कानून बनने से पहले कम-से-कम चौदह राज्यों की मंजूरी और राष्ट्रपति की सहमति चाहिए। इसके बाद चुनौती के दो मुख्य आधार हो सकते हैं। पहला, संविधान संशोधन की वैधता—क्या यह संघीय ढांचे या संविधान के मूल ढांचे को नुकसान पहुंचाता है? दूसरा, लागू करने में अधिकार क्षेत्र से बाहर जाना, दुर्भावना या स्पष्ट मनमानी। अनुच्छेद 32 और 226 के तहत संवैधानिक अदालतों का दरवाजा खटखटाया जा सकता है। 2024 में सुप्रीम कोर्ट ने परिसीमन आदेशों पर सीमित न्यायिक समीक्षा की गुंजाइश मानी थी। लेकिन चुनौती अपने-आप बिल रद्द नहीं कराती।",
+            "topic": "परिसीमन: विपक्ष के संवैधानिक और न्यायिक रास्ते",
+            "script": "परिसीमन से जुड़े संविधान संशोधन को चुनौती देने के दो बड़े रास्ते हैं। पहला, अनुच्छेद 368 की प्रक्रिया—क्या जरूरी विशेष बहुमत और कम-से-कम चौदह राज्यों की मंजूरी पूरी हुई? दूसरा, मूल ढांचे की कसौटी—क्या बदलाव संघवाद या लोकतांत्रिक प्रतिनिधित्व को नुकसान पहुंचाता है? लागू होने के बाद प्रभावित पक्ष अनुच्छेद 32 के तहत सुप्रीम कोर्ट या 226 के तहत हाईकोर्ट जा सकते हैं। सरकार का पक्ष होगा कि समान पचास प्रतिशत सीट वृद्धि राज्यों का अनुपात बनाए रखती है। अदालत में याचिका दाखिल होने से कानून अपने-आप नहीं रुकता; रोक या रद्द करने के लिए न्यायिक आदेश चाहिए।",
             "headline": "परिसीमन: सुप्रीम कोर्ट में चुनौती कैसे?",
-            "source": "https://prsindia.org/billtrack/the-constitution-132nd-amendment-bill-2026 | https://indianexpress.com/article/opinion/columns/can-courts-offer-challenge-delimitation-states-lok-sabha-seats-10988142/lite/ | https://theindianlaw.in/judgments/2024_INSC_579",
+            "source": "https://prsindia.org/billtrack/the-constitution-132nd-amendment-bill-2026 | https://api.sci.gov.in/supremecourt/2017/18297/18297_2017_Judgement_17-Aug-2017.pdf | https://api.sci.gov.in/supremecourt/2019/4763/4763_2019_3_1501_49504_Judgement_11-Jan-2024.pdf",
             "visual_scenes": [
                 "Vertical 9:16 cinematic documentary shot of India's Supreme Court building in New Delhi, slow smooth camera push-in, realistic stone architecture, dignified legal documentary lighting, no readable text, no logos",
-                "Vertical 9:16 cinematic 3D visualization of Indian Constitution book on a dark wooden judicial desk, balanced scales of justice in background, camera glides slowly, realistic paper and brass details, no readable text, no logos",
+                "Vertical 9:16 cinematic 3D visualization of the Indian Constitution book on a dark wooden judicial desk, balanced scales of justice in background, camera glides slowly, realistic paper and brass details, no readable text, no logos",
                 "Vertical 9:16 cinematic documentary scene of a constitutional courtroom with judges seen only from behind as non-identifiable silhouettes, lawyers presenting arguments, slow lateral camera movement, respectful neutral tone, no recognizable people, no readable text"
             ]
         }
@@ -235,12 +235,12 @@ def render_video():
         captions = OUT / "captions.srt"
         if os.getenv("CONTENT_PRESET", "").strip() == "delimitation_sc_review_2026":
             caption_lines = [
-                "तीनों विधेयक दोनों सदनों से पारित",
-                "संशोधन: 14 राज्यों की मंजूरी और राष्ट्रपति की सहमति",
-                "चुनौती 1: संविधान का मूल ढांचा और संघीय व्यवस्था",
-                "चुनौती 2: अधिकार क्षेत्र, दुर्भावना या स्पष्ट मनमानी",
-                "अनुच्छेद 32 और 226 के तहत न्यायिक चुनौती",
-                "2024 का फैसला: सीमित समीक्षा; रद्द होना तय नहीं"
+                "चुनौती 1: अनुच्छेद 368 की प्रक्रिया",
+                "विशेष बहुमत और 14 राज्यों की मंजूरी",
+                "चुनौती 2: संघवाद और मूल ढांचे की कसौटी",
+                "अनुच्छेद 32: सुप्रीम कोर्ट | 226: हाईकोर्ट",
+                "सरकार: राज्यों का मौजूदा अनुपात सुरक्षित",
+                "याचिका से कानून नहीं रुकता; कोर्ट का आदेश जरूरी"
             ]
         else:
             caption_lines = [
@@ -255,8 +255,8 @@ def render_video():
         for i, line in enumerate(caption_lines):
             start = i * 5
             end = (i + 1) * 5
-            srt.append(f"{i+1}\n00:00:{start:02d},000 --> 00:00:{end:02d},000\n{line}\n")
-        captions.write_text("\n".join(srt), encoding="utf-8")
+            srt.append(f"{i+1}\\n00:00:{start:02d},000 --> 00:00:{end:02d},000\\n{line}\\n")
+        captions.write_text("\\n".join(srt), encoding="utf-8")
         subtitle_filter = "subtitles=captions.srt:force_style='FontName=Noto Sans Devanagari,FontSize=20,Outline=2,Shadow=1,MarginV=170'"
         subprocess.run([
             "ffmpeg", "-y", "-i", str(OUT / "cosmos_raw.mp4"), "-i", str(AUDIO),
