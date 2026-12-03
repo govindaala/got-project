@@ -12,8 +12,9 @@ on:
         type: choice
         options:
           - connection_check
+          - preview
           - publish
-        default: connection_check
+        default: preview
       content_preset:
         description: "Choose the 60-second-plus updated delimitation explainer or daily facts"
         required: true
@@ -55,6 +56,7 @@ jobs:
           YT_CLIENT_SECRETS_JSON: ${{ secrets.JSON1 }}
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
           CHECK_CONNECTION_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'connection_check' }}
+          PREVIEW_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'preview' }}
         run: python main.py
       - name: Save rendered video for inspection
         if: always()
