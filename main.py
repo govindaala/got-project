@@ -200,6 +200,11 @@ def upload(fact):
     print("Published:", "https://www.youtube.com/watch?v=" + response["id"])
 
 def main():
+    if os.getenv("CHECK_CONNECTION_ONLY", "").lower() == "true":
+        youtube_client()
+        print("YouTube OAuth connection check passed. No video was generated or uploaded.")
+        return
+
     fact = choose_fact()
     print("Today's topic:", fact["topic"])
     generate_image(fact)
