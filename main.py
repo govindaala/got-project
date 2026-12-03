@@ -1,4 +1,5 @@
 import base64
+import base64
 import json
 import os
 import random
@@ -34,7 +35,6 @@ def choose_fact():
     if os.getenv("CONTENT_PRESET", "").strip() == "delimitation_2026":
         return {
             "topic": "परिसीमन और महिला आरक्षण विधेयक 2026",
-            "headline": "परिसीमन बिल: संसद में क्या बदला?",
             "script": "परिसीमन से जुड़े तीन विधेयक संसद के दोनों सदनों से पारित हो गए। लोकसभा में संविधान संशोधन विधेयक के पक्ष में 363 और विरोध में 166 वोट पड़े। राज्यसभा में यह 177 के मुकाबले 65 मतों से पारित हुआ। प्रस्ताव के अनुसार पहली परिसीमन प्रक्रिया में लोकसभा और हर राज्य विधानसभा की सीटें 50 प्रतिशत बढ़ेंगी; लोकसभा की अधिकतम क्षमता 850 होगी। राज्यों के बीच मौजूदा सीट-अनुपात 2051 तक सुरक्षित रखने का प्रस्ताव है। साथ ही महिलाओं के लिए 33 प्रतिशत आरक्षण लागू करने का रास्ता खुलेगा। राष्ट्रपति की मंजूरी और अधिसूचना के बाद ही प्रावधान लागू होंगे।",
             "headline": "परिसीमन बिल: संसद में क्या बदला?",
             "source": "https://prsindia.org/billtrack/the-constitution-132nd-amendment-bill-2026 | https://www.jansatta.com/national/pm-modi-said-on-three-bills-are-passed-by-parliament-day-will-always-be-remembered-delimitation-bill-loksabha-rajyasabha/4808852/",
@@ -86,7 +86,7 @@ def generate_cosmos_video(fact):
         clips.append(clip_path)
 
     concat_file = OUT / "cosmos_concat.txt"
-    concat_file.write_text("".join(f"file '{p.name}'\\n" for p in clips), encoding="utf-8")
+    concat_file.write_text("".join(f"file '{p.name}'\n" for p in clips), encoding="utf-8")
     raw_video = OUT / "cosmos_raw.mp4"
     subprocess.run([
         "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
@@ -179,12 +179,12 @@ def render_video():
     if (OUT / "cosmos_raw.mp4").exists():
         captions = OUT / "captions.srt"
         captions.write_text(
-            "1\\n00:00:00,000 --> 00:00:05,000\\nतीन विधेयक संसद के दोनों सदनों से पारित\\n\\n"
-            "2\\n00:00:05,000 --> 00:00:10,000\\nलोकसभा: 363 पक्ष में, 166 विरोध में\\n\\n"
-            "3\\n00:00:10,000 --> 00:00:15,000\\nराज्यसभा: 177 पक्ष में, 65 विरोध में\\n\\n"
-            "4\\n00:00:15,000 --> 00:00:20,000\\nलोकसभा और विधानसभाओं की सीटें 50% बढ़ाने का प्रस्ताव\\n\\n"
-            "5\\n00:00:20,000 --> 00:00:25,000\\nराज्यों का मौजूदा सीट-अनुपात 2051 तक सुरक्षित रखने का प्रस्ताव\\n\\n"
-            "6\\n00:00:25,000 --> 00:00:30,000\\nमहिलाओं के लिए 33% आरक्षण; राष्ट्रपति की मंजूरी बाकी\\n",
+            "1\n00:00:00,000 --> 00:00:05,000\nतीन विधेयक संसद के दोनों सदनों से पारित\n\n"
+            "2\n00:00:05,000 --> 00:00:10,000\nलोकसभा: 363 पक्ष में, 166 विरोध में\n\n"
+            "3\n00:00:10,000 --> 00:00:15,000\nराज्यसभा: 177 पक्ष में, 65 विरोध में\n\n"
+            "4\n00:00:15,000 --> 00:00:20,000\nलोकसभा और विधानसभाओं की सीटें 50% बढ़ाने का प्रस्ताव\n\n"
+            "5\n00:00:20,000 --> 00:00:25,000\nराज्यों का मौजूदा सीट-अनुपात 2051 तक सुरक्षित रखने का प्रस्ताव\n\n"
+            "6\n00:00:25,000 --> 00:00:30,000\nमहिलाओं के लिए 33% आरक्षण; राष्ट्रपति की मंजूरी बाकी\n",
             encoding="utf-8"
         )
         subtitle_filter = "subtitles=captions.srt:force_style='FontName=Noto Sans Devanagari,FontSize=20,Outline=2,Shadow=1,MarginV=170'"
