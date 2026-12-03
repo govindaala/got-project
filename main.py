@@ -109,7 +109,7 @@ def render_video(fact):
         "-vf", "scale=1080:1920:flags=lanczos,format=yuv420p",
         "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
-        "-c:a", "aac", "-b:a", "160k", "-shortest",
+        "-c:a", "aac", "-b:a", "192k", "-shortest",
         "-movflags", "+faststart", str(VIDEO)
     ], check=True)
     print("Finished: 55-second minimum animated cartoon Short with Hindi narration.")
