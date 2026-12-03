@@ -115,7 +115,7 @@ def create_cartoon_animation(fact,audio_path,output_path,work_dir):
     for stale in frames.glob("frame_*.jpg"):
         stale.unlink()
     probe=subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(audio_path)],capture_output=True,text=True,check=True)
-    duration=max(6.0,min(42.0,float(probe.stdout.strip())+0.4)); count=int(duration*FPS)
+    duration=max(6.0,min(90.0,float(probe.stdout.strip())+0.8)); count=int(duration*FPS)
     for i in range(count):
         draw_scene(fact,i/FPS,i).save(frames/f"frame_{i:05d}.jpg",quality=88,optimize=True)
         if i%60==0: print(f"Cartoon frames: {i}/{count}")
