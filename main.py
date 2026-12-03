@@ -1,13 +1,9 @@
-import base64
 import json
 import os
-import random
-import re
 import subprocess
 import hashlib
 from datetime import datetime
 from pathlib import Path
-from urllib.parse import quote
 
 import requests
 from PIL import Image, ImageDraw, ImageFont
@@ -15,6 +11,7 @@ from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
+from cartoon_video import create_cartoon_animation
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "output"
@@ -32,59 +29,8 @@ def require_env(name):
     return value
 
 
-def get_nvidia_api_key():
-    """
-    Accept either a raw NVIDIA API key or the complete JSON file downloaded
-    from NVIDIA Build. Extract the nvapi-... value without logging the secret.
-    """
-    raw = require_env("NVIDIA_API_KEY1").strip()
-
-    matches = re.findall(r"nvapi-[A-Za-z0-9_-]+", raw)
-    if not matches:
-        try:
-            data = json.loads(raw)
-        except json.JSONDecodeError as exc:
-            raise RuntimeError(
-                "NVIDIA_API_KEY1 must contain either the raw nvapi-... key "
-                "or the complete NVIDIA downloaded JSON file."
-            ) from exc
-
-        def collect(value):
-            found = []
-            if isinstance(value, dict):
-                for nested in value.values():
-                    found.extend(collect(nested))
-            elif isinstance(value, list):
-                for nested in value:
-                    found.extend(collect(nested))
-            elif isinstance(value, str):
-                found.extend(re.findall(r"nvapi-[A-Za-z0-9_-]+", value))
-            return found
-
-        matches = collect(data)
-
-    # De-duplicate in case the same credential appears in more than one field.
-    matches = list(dict.fromkeys(matches))
-    if len(matches) != 1:
-        raise RuntimeError(
-            "Could not identify exactly one NVIDIA nvapi-... credential "
-            "inside NVIDIA_API_KEY1. Check that the GitHub Secret contains "
-            "the downloaded NVIDIA JSON file or one raw API key."
-        )
-    return matches[0]
-
 def choose_fact():
     preset = os.getenv("CONTENT_PRESET", "").strip()
-    if preset == "nvidia_test_5s":
-        return {
-            "topic": "भारत की संसद",
-            "script": "भारत की संसद, देश के लोकतंत्र का केंद्र।",
-            "headline": "भारत की संसद",
-            "source": "https://sansad.in/",
-            "visual_scenes": [
-                "Vertical 9:16 realistic cinematic documentary video of the Parliament of India in New Delhi at golden hour. The Indian national flag moves naturally in a light breeze, a few birds cross the sky, subtle clouds drift, and the camera makes a slow smooth forward push toward the building. Photorealistic architecture, dignified neutral news documentary style, natural motion, no readable text, no logos, no political party symbols."
-            ]
-        }
     if preset == "delimitation_sc_review_2026":
         return {
             "topic": "परिसीमन: विपक्ष के संवैधानिक और न्यायिक रास्ते",
@@ -115,148 +61,6 @@ def choose_fact():
     return facts[index]
 
 
-def generate_cosmos_video(fact):
-    api_key = get_nvidia_api_key()
-    endpoint = "https://ai.api.nvidia.com/v1/cosmos/nvidia/cosmos3-nano"
-    clips = []
-    test_5s = os.getenv("CONTENT_PRESET", "").strip() == "nvidia_test_5s"
-    scenes = fact.get("visual_scenes", [])
-    if not scenes:
-        scenes = [fact["visual_prompt"]] * 3
-    if test_5s:
-        scenes = scenes[:1]
-
-    for index, prompt in enumerate(scenes[:3], start=1):
-        total = 1 if test_5s else min(3, len(scenes))
-        print(f"Generating NVIDIA Cosmos motion scene {index}/{total}...")
-        payload = {
-            "model_mode": "text2video",
-            "prompt": prompt,
-            "negative_prompt": "blurry, low quality, flicker, warped architecture, distorted people, extra limbs, unreadable text, watermark, logos, political party symbols",
-            "resolution": "480_9_16",
-            "num_frames": 120 if test_5s else 240,
-            "fps": 24,
-            "num_inference_steps": 35,
-            "guidance_scale": 4
-        }
-        response = requests.post(
-            endpoint,
-            headers={
-                "Authorization": f"Bearer {api_key}",
-                "Accept": "application/json",
-                "Content-Type": "application/json"
-            },
-            json=payload,
-            timeout=900
-        )
-        if not response.ok:
-            error_body = response.text[:1200].replace(api_key, "[REDACTED]")
-            if response.status_code == 404:
-                raise RuntimeError(
-                    "NVIDIA Cosmos3-Nano returned HTTP 404 from the documented API route. "
-                    "The latest credential was read from GitHub Secret NVIDIA_API_KEY1; "
-                    "the 5-second request uses 120 frames at 24 fps, within NVIDIA's "
-                    "published 480-tier frame limits. This plain-text 404 is not a "
-                    "normal prompt/frame validation error. NVIDIA's public API reference "
-                    "still documents this route, but the hosted route may be unavailable "
-                    "or not provisioned for this account. Verify the API call in the "
-                    "NVIDIA Cosmos3-Nano API Reference/Playground; if it also returns 404, "
-                    "raise it with NVIDIA Developer Support. Response: " + error_body
-                )
-            if response.status_code in (401, 403):
-                raise RuntimeError(
-                    f"NVIDIA API authentication/permission error (HTTP {response.status_code}). "
-                    "Check that NVIDIA_API_KEY1 contains the latest active nvapi credential "
-                    "and that this organization is allowed to call Cosmos3-Nano. "
-                    "Response: " + error_body
-                )
-            raise RuntimeError(
-                f"NVIDIA Cosmos API failed (HTTP {response.status_code}): {error_body}"
-            )
-        result = response.json()
-        encoded = result.get("b64_video")
-        if not encoded:
-            raise RuntimeError(f"NVIDIA Cosmos returned no video for scene {index}: {list(result.keys())}")
-        clip_path = OUT / f"cosmos_scene_{index}.mp4"
-        clip_path.write_bytes(base64.b64decode(encoded, validate=True))
-        clips.append(clip_path)
-
-    concat_file = OUT / "cosmos_concat.txt"
-    concat_file.write_text("".join(f"file '{p.name}'\n" for p in clips), encoding="utf-8")
-    raw_video = OUT / "cosmos_raw.mp4"
-    subprocess.run([
-        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
-        "-c", "copy", str(raw_video)
-    ], check=True)
-    print("Visual: three real AI-generated NVIDIA Cosmos motion clips")
-
-def generate_image(fact):
-    image_path = OUT / "ai_scene.jpg"
-    api_key = os.getenv("POLLINATIONS_API_KEY", "").strip()
-
-    # Use the AI image service when a key is configured. If it is not configured
-    # or the provider is temporarily unavailable, create a local illustrated
-    # background so the daily pipeline can still render without another secret.
-    if api_key:
-        try:
-            prompt = quote(fact["visual_prompt"], safe="")
-            url = f"https://gen.pollinations.ai/image/{prompt}?model=black-forest-labs/flux.1-schnell&width=1080&height=1920&seed={datetime.now().strftime('%Y%m%d')}"
-            response = requests.get(url, headers={"Authorization": f"Bearer {api_key}"}, timeout=180)
-            response.raise_for_status()
-            image_path.write_bytes(response.content)
-            image = Image.open(image_path).convert("RGB").resize((1080, 1920))
-            print("Visual: Pollinations AI image")
-        except Exception as exc:
-            print(f"AI image unavailable; using local artwork: {exc}")
-            image = None
-    else:
-        image = None
-
-    if image is None:
-        # Deterministic abstract science/documentary artwork, generated locally.
-        import math
-        seed = int(hashlib.sha256(fact["topic"].encode("utf-8")).hexdigest()[:8], 16)
-        top = (8 + seed % 22, 20 + (seed >> 5) % 35, 55 + (seed >> 9) % 70)
-        bottom = (4, 8, 25)
-        image = Image.new("RGB", (1080, 1920))
-        pixels = image.load()
-        for y in range(1920):
-            t = y / 1919
-            c = tuple(int(top[i] * (1-t) + bottom[i] * t) for i in range(3))
-            for x in range(1080):
-                glow = max(0, 1 - math.sqrt(((x-540)/700)**2 + ((y-820)/1000)**2))
-                pixels[x, y] = tuple(min(255, int(c[i] + glow * (18 if i == 2 else 8))) for i in range(3))
-        art = ImageDraw.Draw(image, "RGBA")
-        for i in range(18):
-            x = (seed * (i + 13) * 37) % 1080
-            y = (seed * (i + 7) * 53) % 1920
-            r = 20 + ((seed >> (i % 16)) % 110)
-            art.ellipse((x-r, y-r, x+r, y+r), outline=(100, 190, 255, 55), width=3)
-        art.arc((130, 520, 950, 1340), 190, 350, fill=(120, 205, 255, 120), width=8)
-        print("Visual: locally generated science artwork (no image API key)")
-    draw = ImageDraw.Draw(image, "RGBA")
-    draw.rectangle((0, 0, 1080, 420), fill=(0, 0, 0, 150))
-    font_path = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf"
-    if not Path(font_path).exists():
-        font_path = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf"
-    font = ImageFont.truetype(font_path, 66)
-    words = fact["headline"].split()
-    lines, line = [], ""
-    for word in words:
-        candidate = (line + " " + word).strip()
-        if draw.textbbox((0, 0), candidate, font=font)[2] > 940 and line:
-            lines.append(line)
-            line = word
-        else:
-            line = candidate
-    if line:
-        lines.append(line)
-    y = 95
-    for line in lines[:3]:
-        draw.text((70, y), line, font=font, fill="white", stroke_width=3, stroke_fill=(0,0,0,220))
-        y += 95
-    image.save(POSTER, quality=94)
-
 def make_voice(fact):
     model = MODEL_DIR / "hi_IN-pratham-medium.onnx"
     config = MODEL_DIR / "hi_IN-pratham-medium.onnx.json"
@@ -271,61 +75,18 @@ def make_voice(fact):
         input=fact["script"], text=True, check=True
     )
 
-def render_video():
-    if (OUT / "cosmos_raw.mp4").exists():
-        if os.getenv("CONTENT_PRESET", "").strip() == "nvidia_test_5s":
-            subprocess.run([
-                "ffmpeg", "-y", "-i", str(OUT / "cosmos_raw.mp4"), "-i", str(AUDIO),
-                "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,format=yuv420p",
-                "-af", "apad,atrim=0:5,loudnorm=I=-16:TP=-1.5:LRA=11",
-                "-t", "5", "-r", "24", "-c:v", "libx264", "-preset", "veryfast",
-                "-crf", "22", "-c:a", "aac", "-b:a", "128k", "-shortest", str(VIDEO)
-            ], check=True)
-            print("Rendered 5-second NVIDIA Cosmos test Short with Hindi voice.")
-            return
-        captions = OUT / "captions.srt"
-        if os.getenv("CONTENT_PRESET", "").strip() == "delimitation_sc_review_2026":
-            caption_lines = [
-                "चुनौती 1: अनुच्छेद 368 की प्रक्रिया",
-                "विशेष बहुमत और 14 राज्यों की मंजूरी",
-                "चुनौती 2: संघवाद और मूल ढांचे की कसौटी",
-                "अनुच्छेद 32: सुप्रीम कोर्ट | 226: हाईकोर्ट",
-                "सरकार: राज्यों का मौजूदा अनुपात सुरक्षित",
-                "याचिका से कानून नहीं रुकता; कोर्ट का आदेश जरूरी"
-            ]
-        else:
-            caption_lines = [
-                "तीन विधेयक संसद के दोनों सदनों से पारित",
-                "लोकसभा: 363 पक्ष में, 166 विरोध में",
-                "राज्यसभा: 177 पक्ष में, 65 विरोध में",
-                "लोकसभा और विधानसभाओं की सीटें 50% बढ़ाने का प्रस्ताव",
-                "राज्यों का मौजूदा सीट-अनुपात 2051 तक सुरक्षित रखने का प्रस्ताव",
-                "महिलाओं के लिए 33% आरक्षण; राष्ट्रपति की मंजूरी बाकी"
-            ]
-        srt = []
-        for i, line in enumerate(caption_lines):
-            start = i * 5
-            end = (i + 1) * 5
-            srt.append(f"{i+1}\\n00:00:{start:02d},000 --> 00:00:{end:02d},000\\n{line}\\n")
-        captions.write_text("\\n".join(srt), encoding="utf-8")
-        subtitle_filter = "subtitles=captions.srt:force_style='FontName=Noto Sans Devanagari,FontSize=20,Outline=2,Shadow=1,MarginV=170'"
-        subprocess.run([
-            "ffmpeg", "-y", "-i", str(OUT / "cosmos_raw.mp4"), "-i", str(AUDIO),
-            "-vf", f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,{subtitle_filter},format=yuv420p",
-            "-af", "apad,atrim=0:30,loudnorm=I=-16:TP=-1.5:LRA=11",
-            "-t", "30", "-r", "24", "-c:v", "libx264", "-preset", "medium",
-            "-crf", "20", "-c:a", "aac", "-b:a", "160k", "-shortest", str(VIDEO)
-        ], check=True)
-        print("Rendered 30-second vertical AI-motion Short with Hindi captions.")
-        return
-
+def render_video(fact):
+    silent = OUT / "cartoon_silent.mp4"
+    create_cartoon_animation(fact, AUDIO, silent, OUT)
     subprocess.run([
-        "ffmpeg", "-y", "-loop", "1", "-i", str(POSTER), "-i", str(AUDIO),
-        "-vf", "scale=1080:1920,zoompan=z='min(zoom+0.0007,1.10)':d=500:s=1080x1920:fps=25,format=yuv420p",
-        "-af", "apad,atrim=0:20, loudnorm=I=-16:TP=-1.5:LRA=11",
-        "-t", "20", "-r", "25", "-c:v", "libx264", "-preset", "veryfast",
-        "-crf", "23", "-c:a", "aac", "-b:a", "128k", "-shortest", str(VIDEO)
+        "ffmpeg", "-y", "-i", str(silent), "-i", str(AUDIO),
+        "-vf", "scale=1080:1920:flags=lanczos,format=yuv420p",
+        "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+        "-c:a", "aac", "-b:a", "160k", "-shortest",
+        "-movflags", "+faststart", str(VIDEO)
     ], check=True)
+    print("Finished: animated cartoon Short with Hindi narration.")
 
 def youtube_client():
     # OAuth Playground returns access_token; google-auth expects token.
@@ -409,12 +170,8 @@ def main():
 
     fact = choose_fact()
     print("Today's topic:", fact["topic"])
-    if fact.get("visual_scenes"):
-        generate_cosmos_video(fact)
-    else:
-        generate_image(fact)
     make_voice(fact)
-    render_video()
+    render_video(fact)
     upload(fact)
 
 if __name__ == "__main__":
