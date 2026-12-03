@@ -1,3 +1,4 @@
+import base64
 import json
 import os
 import random
@@ -30,10 +31,68 @@ def require_env(name):
     return value
 
 def choose_fact():
+    if os.getenv("CONTENT_PRESET", "").strip() == "delimitation_2026":
+        return {
+            "topic": "परिसीमन और महिला आरक्षण विधेयक 2026",
+            "headline": "परिसीमन बिल: संसद में क्या बदला?",
+            "script": "परिसीमन से जुड़े तीन विधेयक संसद के दोनों सदनों से पारित हो गए। लोकसभा में संविधान संशोधन विधेयक के पक्ष में 363 और विरोध में 166 वोट पड़े। राज्यसभा में यह 177 के मुकाबले 65 मतों से पारित हुआ। प्रस्ताव के अनुसार पहली परिसीमन प्रक्रिया में लोकसभा और हर राज्य विधानसभा की सीटें 50 प्रतिशत बढ़ेंगी; लोकसभा की अधिकतम क्षमता 850 होगी। राज्यों के बीच मौजूदा सीट-अनुपात 2051 तक सुरक्षित रखने का प्रस्ताव है। साथ ही महिलाओं के लिए 33 प्रतिशत आरक्षण लागू करने का रास्ता खुलेगा। राष्ट्रपति की मंजूरी और अधिसूचना के बाद ही प्रावधान लागू होंगे।",
+            "headline": "परिसीमन बिल: संसद में क्या बदला?",
+            "source": "https://prsindia.org/billtrack/the-constitution-132nd-amendment-bill-2026 | https://www.jansatta.com/national/pm-modi-said-on-three-bills-are-passed-by-parliament-day-will-always-be-remembered-delimitation-bill-loksabha-rajyasabha/4808852/",
+            "visual_scenes": [
+                "Vertical 9:16 cinematic documentary establishing shot of the Parliament of India in New Delhi at golden hour, Indian national flag moving gently, slow smooth camera push-in, realistic architectural details, dignified neutral news documentary style, no readable text, no logos, no political party symbols",
+                "Vertical 9:16 cinematic interior view of a grand Indian parliamentary chamber with rows of elected representatives seen as generic non-identifiable silhouettes, wide sweeping camera movement, warm dramatic institutional lighting, realistic documentary cinematography, no recognizable politicians, no readable text",
+                "Vertical 9:16 cinematic 3D educational visualization of an illuminated map of India with state boundaries and parliamentary seat markers expanding uniformly, then a diverse group of women representatives entering a modern legislative chamber, polished realistic 3D documentary animation, smooth camera movement, no labels, no numbers, no text"
+            ]
+        }
     facts = json.loads((ROOT / "facts.json").read_text(encoding="utf-8"))
     day = datetime.now().strftime("%Y-%m-%d")
     index = int(hashlib.sha256(day.encode()).hexdigest(), 16) % len(facts)
     return facts[index]
+
+
+def generate_cosmos_video(fact):
+    api_key = require_env("NVIDIA_API_KEY")
+    endpoint = "https://ai.api.nvidia.com/v1/cosmos/nvidia/cosmos3-nano"
+    clips = []
+    scenes = fact.get("visual_scenes", [])
+    if not scenes:
+        scenes = [fact["visual_prompt"]] * 3
+
+    for index, prompt in enumerate(scenes[:3], start=1):
+        print(f"Generating NVIDIA Cosmos motion scene {index}/3...")
+        payload = {
+            "model_mode": "text2video",
+            "prompt": prompt,
+            "negative_prompt": "blurry, low quality, flicker, warped architecture, distorted people, extra limbs, unreadable text, watermark, logos, political party symbols",
+            "resolution": "480_9_16",
+            "num_frames": 240,
+            "fps": 24,
+            "num_inference_steps": 35,
+            "guidance_scale": 4
+        }
+        response = requests.post(
+            endpoint,
+            headers={"Authorization": f"Bearer {api_key}", "Accept": "application/json"},
+            json=payload,
+            timeout=900
+        )
+        response.raise_for_status()
+        result = response.json()
+        encoded = result.get("b64_video")
+        if not encoded:
+            raise RuntimeError(f"NVIDIA Cosmos returned no video for scene {index}: {list(result.keys())}")
+        clip_path = OUT / f"cosmos_scene_{index}.mp4"
+        clip_path.write_bytes(base64.b64decode(encoded, validate=True))
+        clips.append(clip_path)
+
+    concat_file = OUT / "cosmos_concat.txt"
+    concat_file.write_text("".join(f"file '{p.name}'\\n" for p in clips), encoding="utf-8")
+    raw_video = OUT / "cosmos_raw.mp4"
+    subprocess.run([
+        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
+        "-c", "copy", str(raw_video)
+    ], check=True)
+    print("Visual: three real AI-generated NVIDIA Cosmos motion clips")
 
 def generate_image(fact):
     image_path = OUT / "ai_scene.jpg"
@@ -117,6 +176,28 @@ def make_voice(fact):
     )
 
 def render_video():
+    if (OUT / "cosmos_raw.mp4").exists():
+        captions = OUT / "captions.srt"
+        captions.write_text(
+            "1\\n00:00:00,000 --> 00:00:05,000\\nतीन विधेयक संसद के दोनों सदनों से पारित\\n\\n"
+            "2\\n00:00:05,000 --> 00:00:10,000\\nलोकसभा: 363 पक्ष में, 166 विरोध में\\n\\n"
+            "3\\n00:00:10,000 --> 00:00:15,000\\nराज्यसभा: 177 पक्ष में, 65 विरोध में\\n\\n"
+            "4\\n00:00:15,000 --> 00:00:20,000\\nलोकसभा और विधानसभाओं की सीटें 50% बढ़ाने का प्रस्ताव\\n\\n"
+            "5\\n00:00:20,000 --> 00:00:25,000\\nराज्यों का मौजूदा सीट-अनुपात 2051 तक सुरक्षित रखने का प्रस्ताव\\n\\n"
+            "6\\n00:00:25,000 --> 00:00:30,000\\nमहिलाओं के लिए 33% आरक्षण; राष्ट्रपति की मंजूरी बाकी\\n",
+            encoding="utf-8"
+        )
+        subtitle_filter = "subtitles=captions.srt:force_style='FontName=Noto Sans Devanagari,FontSize=20,Outline=2,Shadow=1,MarginV=170'"
+        subprocess.run([
+            "ffmpeg", "-y", "-i", str(OUT / "cosmos_raw.mp4"), "-i", str(AUDIO),
+            "-vf", f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,{subtitle_filter},format=yuv420p",
+            "-af", "apad,atrim=0:30,loudnorm=I=-16:TP=-1.5:LRA=11",
+            "-t", "30", "-r", "24", "-c:v", "libx264", "-preset", "medium",
+            "-crf", "20", "-c:a", "aac", "-b:a", "160k", "-shortest", str(VIDEO)
+        ], check=True)
+        print("Rendered 30-second vertical AI-motion Short with Hindi captions.")
+        return
+
     subprocess.run([
         "ffmpeg", "-y", "-loop", "1", "-i", str(POSTER), "-i", str(AUDIO),
         "-vf", "scale=1080:1920,zoompan=z='min(zoom+0.0007,1.10)':d=500:s=1080x1920:fps=25,format=yuv420p",
@@ -207,7 +288,10 @@ def main():
 
     fact = choose_fact()
     print("Today's topic:", fact["topic"])
-    generate_image(fact)
+    if fact.get("visual_scenes"):
+        generate_cosmos_video(fact)
+    else:
+        generate_image(fact)
     make_voice(fact)
     render_video()
     upload(fact)
