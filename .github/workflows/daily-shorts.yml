@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "Choose connection check (no upload) or publish"
+        description: "Choose connection check, preview without upload, or publish"
         required: true
         type: choice
         options:
