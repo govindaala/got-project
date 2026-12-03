@@ -31,6 +31,19 @@ def require_env(name):
 
 def choose_fact():
     preset = os.getenv("CONTENT_PRESET", "").strip()
+    if preset == "delimitation_critical_2026":
+        return {
+            "topic": "परिसीमन: लोकतंत्र किसकी निजी संपत्ति?",
+            "headline": "भारत का लोकतंत्र किसकी निजी संपत्ति?",
+            "script": "आखिर भारत के लोकतंत्र के साथ हो क्या रहा है? देश में महंगाई, बेरोजगारी और किसानों के सवाल अपनी जगह हैं, लेकिन अब सवाल है देश के राजनीतिक नक्शे का! मोदी सरकार परिसीमन के जरिए संसद की सीटों का गणित बदल रही है। दुनिया के बड़े अखबार भी सवाल उठा रहे हैं—क्या इस प्रक्रिया से सत्ताधारी दल को लंबे समय का राजनीतिक फायदा मिल सकता है? दक्षिण भारत की चिंता रही है कि जनसंख्या नियंत्रित करने के बाद कहीं उसे राजनीतिक प्रतिनिधित्व में नुकसान न उठाना पड़े। सरकार का कहना है कि हर राज्य की सीटें 50 प्रतिशत बढ़ेंगी और राज्यों का मौजूदा अनुपात 2051 तक बना रहेगा। लेकिन निर्वाचन क्षेत्रों की सीमाएं कौन तय करेगा, और कितनी पारदर्शिता से? सबसे बड़ा सवाल—जिस सरकार को चुनाव लड़ना है, उसी के कार्यकाल में चुनावी नक्शा बदलने की प्रक्रिया पर जनता आंख बंद करके भरोसा क्यों करे? सुनिए सरकार! देश आपका हो सकता है, सत्ता आपके पास हो सकती है, बहुमत आपका हो सकता है... लेकिन भारत का लोकतंत्र आपकी निजी संपत्ति नहीं है! परिसीमन चाहिए तो निष्पक्षता की गारंटी दीजिए। देश को नया चुनावी नक्शा नहीं, न्यायपूर्ण लोकतंत्र चाहिए!",
+            "source": "https://www.reuters.com/world/india/indias-parliament-approves-landmark-bill-expand-legislatures-2026-12-03/ | https://apnews.com/article/8cc0a99f68b8a9b778668dc35bf1d019 | https://www.channelnewsasia.com/asia/india-delimitation-bill-lok-sabha-expanded-parliament-analysts-6599116 | https://www.theguardian.com/commentisfree/2025/mar/09/the-guardian-view-on-modi-redrawing-indias-electoral-map-deepening-a-dangerous-north-south-divide",
+            "visual_scenes": [
+                "Vertical 9:16 animated editorial documentary scene of India's Parliament building under a dramatic cloudy sky, Indian flag moving in the wind, slow camera push-in, serious news documentary lighting, no party symbols, no readable text",
+                "Vertical 9:16 animated editorial infographic showing a map of India and parliamentary seat blocks being rearranged, a neutral balance scale in foreground, slow cinematic movement, no state labels, no party colors, no readable text",
+                "Vertical 9:16 animated editorial scene contrasting generic northern and southern Indian state assembly buildings with citizens watching a large constitutional map, visual theme of federal balance and equal representation, no recognizable politicians, no party symbols",
+                "Vertical 9:16 animated editorial scene of the Constitution of India on a judicial desk, scales of justice and a transparent electoral boundary map in background, slow camera movement, dramatic but credible documentary style, no readable text"
+            ]
+        }
     if preset == "delimitation_sc_review_2026":
         return {
             "topic": "परिसीमन: विपक्ष के संवैधानिक और न्यायिक रास्ते",
