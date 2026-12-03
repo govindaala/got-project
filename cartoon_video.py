@@ -14,7 +14,7 @@ def font(size, bold=False):
         p = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
     return ImageFont.truetype(p, size) if Path(p).exists() else ImageFont.load_default()
 
-def text_center(d, s, y, f, fill=(255,255,255), max_width=620):
+def text_center(d, s, y, f, fill=(255,255,255), max_width=620, max_lines=2):
     words = str(s).split()
     lines, line = [], ""
     for word in words:
@@ -24,7 +24,7 @@ def text_center(d, s, y, f, fill=(255,255,255), max_width=620):
         else:
             line = test
     if line: lines.append(line)
-    for j, line in enumerate(lines[:2]):
+    for j, line in enumerate(lines[:max_lines]):
         b = d.textbbox((0,0), line, font=f)
         d.text(((W-(b[2]-b[0]))/2, y+j*(f.size+9)), line, font=f, fill=fill,
                stroke_width=2, stroke_fill=(12,24,48))
@@ -35,12 +35,14 @@ def sentences(script):
 
 def scene_kind(sentence, index):
     s = sentence.lower()
+    # Match the specific action before broad words such as Lok Sabha or Parliament.
     if any(k in s for k in ["महिला", "आरक्षण", "33 प्रतिशत", "एक तिहाई"]): return "women"
+    if any(k in s for k in ["वोट", "मतदान", "मत", "पारित", "बहुमत", "सदन में"]): return "vote"
     if any(k in s for k in ["2051", "अनुपात", "राज्यों के बीच", "उत्तर", "दक्षिण"]): return "balance"
     if any(k in s for k in ["50 प्रतिशत", "सीट", "850", "लोकसभा", "विधानसभा"]): return "seats"
-    if any(k in s for k in ["राज्यसभा", "लोकसभा", "वोट", "मत", "पारित", "संसद"]): return "vote"
-    if any(k in s for k in ["राष्ट्रपति", "मंजूरी", "संविधान", "संशोधन", "विधेयक"]): return "constitution"
+    if any(k in s for k in ["राष्ट्रपति", "मंजूरी", "संविधान", "संशोधन", "विधेयक", "अनुच्छेद"]): return "constitution"
     if any(k in s for k in ["मध्य प्रदेश", "एमपी", "प्रदेश", "राज्य"]): return "india"
+    if any(k in s for k in ["संसद", "राज्यसभा"]): return "parliament"
     return ["parliament", "seats", "balance", "women", "constitution", "vote", "india"][index % 7]
 
 def draw_person(d, x, y, t, color=(255,194,116), scale=1.0, walking=True):
@@ -174,7 +176,7 @@ def draw_scene(fact, sentence, kind, t, frame, scene_no, scene_count):
     d.rounded_rectangle((24,28,W-24,190),radius=26,fill=(5,13,32),outline=(117,174,220),width=3)
     text_center(d,fact.get("headline",fact.get("topic","परिसीमन")),55,font(32,True))
     d.rounded_rectangle((35,1070,W-35,1225),radius=24,fill=(5,14,34),outline=(93,145,190),width=3)
-    text_center(d,sentence,1090,font(25,True),(255,230,170),max_width=620)
+    text_center(d,sentence,1080,font(22,True),(255,230,170),max_width=620,max_lines=3)
     # progress dots show scene changes
     for i in range(scene_count):
         x0=(W-(scene_count*22-6))//2+i*22
