@@ -75,6 +75,16 @@ def get_nvidia_api_key():
 
 def choose_fact():
     preset = os.getenv("CONTENT_PRESET", "").strip()
+    if preset == "nvidia_test_5s":
+        return {
+            "topic": "भारत की संसद",
+            "script": "भारत की संसद, देश के लोकतंत्र का केंद्र।",
+            "headline": "भारत की संसद",
+            "source": "https://sansad.in/",
+            "visual_scenes": [
+                "Vertical 9:16 realistic cinematic documentary video of the Parliament of India in New Delhi at golden hour. The Indian national flag moves naturally in a light breeze, a few birds cross the sky, subtle clouds drift, and the camera makes a slow smooth forward push toward the building. Photorealistic architecture, dignified neutral news documentary style, natural motion, no readable text, no logos, no political party symbols."
+            ]
+        }
     if preset == "delimitation_sc_review_2026":
         return {
             "topic": "परिसीमन: विपक्ष के संवैधानिक और न्यायिक रास्ते",
@@ -109,18 +119,22 @@ def generate_cosmos_video(fact):
     api_key = get_nvidia_api_key()
     endpoint = "https://ai.api.nvidia.com/v1/cosmos/nvidia/cosmos3-nano"
     clips = []
+    test_5s = os.getenv("CONTENT_PRESET", "").strip() == "nvidia_test_5s"
     scenes = fact.get("visual_scenes", [])
     if not scenes:
         scenes = [fact["visual_prompt"]] * 3
+    if test_5s:
+        scenes = scenes[:1]
 
     for index, prompt in enumerate(scenes[:3], start=1):
-        print(f"Generating NVIDIA Cosmos motion scene {index}/3...")
+        total = 1 if test_5s else min(3, len(scenes))
+        print(f"Generating NVIDIA Cosmos motion scene {index}/{total}...")
         payload = {
             "model_mode": "text2video",
             "prompt": prompt,
             "negative_prompt": "blurry, low quality, flicker, warped architecture, distorted people, extra limbs, unreadable text, watermark, logos, political party symbols",
             "resolution": "480_9_16",
-            "num_frames": 240,
+            "num_frames": 120 if test_5s else 240,
             "fps": 24,
             "num_inference_steps": 35,
             "guidance_scale": 4
@@ -260,6 +274,16 @@ def make_voice(fact):
 
 def render_video():
     if (OUT / "cosmos_raw.mp4").exists():
+        if os.getenv("CONTENT_PRESET", "").strip() == "nvidia_test_5s":
+            subprocess.run([
+                "ffmpeg", "-y", "-i", str(OUT / "cosmos_raw.mp4"), "-i", str(AUDIO),
+                "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,format=yuv420p",
+                "-af", "apad,atrim=0:5,loudnorm=I=-16:TP=-1.5:LRA=11",
+                "-t", "5", "-r", "24", "-c:v", "libx264", "-preset", "veryfast",
+                "-crf", "22", "-c:a", "aac", "-b:a", "128k", "-shortest", str(VIDEO)
+            ], check=True)
+            print("Rendered 5-second NVIDIA Cosmos test Short with Hindi voice.")
+            return
         captions = OUT / "captions.srt"
         if os.getenv("CONTENT_PRESET", "").strip() == "delimitation_sc_review_2026":
             caption_lines = [
