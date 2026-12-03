@@ -255,8 +255,8 @@ def render_video():
         for i, line in enumerate(caption_lines):
             start = i * 5
             end = (i + 1) * 5
-            srt.append(f"{i+1}\\n00:00:{start:02d},000 --> 00:00:{end:02d},000\\n{line}\\n")
-        captions.write_text("\\n".join(srt), encoding="utf-8")
+            srt.append(f"{i+1}\n00:00:{start:02d},000 --> 00:00:{end:02d},000\n{line}\n")
+        captions.write_text("\n".join(srt), encoding="utf-8")
         subtitle_filter = "subtitles=captions.srt:force_style='FontName=Noto Sans Devanagari,FontSize=20,Outline=2,Shadow=1,MarginV=170'"
         subprocess.run([
             "ffmpeg", "-y", "-i", str(OUT / "cosmos_raw.mp4"), "-i", str(AUDIO),
