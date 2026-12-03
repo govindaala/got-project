@@ -5,21 +5,22 @@ A GitHub Actions pipeline intended to create and publish one 20-second Hindi fac
 ## Current pipeline
 
 1. Select a source-linked Hindi fact from `facts.json`.
-2. Generate a vertical AI scene through Pollinations.
+2. Generate a vertical AI scene through Pollinations when its key is configured; otherwise create a local illustrated background.
 3. Create Hindi male narration using the MIT-licensed Piper Pratham voice.
 4. Render a 1080x1920 MP4 with FFmpeg.
 5. Upload as Public through YouTube Data API v3.
 6. Keep the rendered MP4 as a 7-day GitHub Actions artifact.
 
-## Required GitHub Actions secrets
+## GitHub Actions secrets
 
-In **Settings → Secrets and variables → Actions → New repository secret**, add:
+The workflow currently reads YouTube OAuth values from the selected GitHub Environment:
 
-- `POLLINATIONS_API_KEY` — create an API key at https://enter.pollinations.ai. Free access/credits and model availability are controlled by the provider and may change; this is not an unlimited free-video guarantee.
-- `YT_CLIENT_SECRETS_JSON` — complete contents of the Google OAuth Desktop client JSON file.
-- `YT_TOKEN_JSON` — complete contents of the OAuth token JSON created by the local authorization step.
+- `json` — Google OAuth client JSON (the workflow expects this in the same Environment as the job).
+- `YT_TOKEN_JSON` — OAuth refresh token, either as the raw token string or as token JSON.
 
-Never commit OAuth files or paste tokens into chat.
+`POLLINATIONS_API_KEY` is optional. Without it, the workflow creates a locally illustrated background instead of requesting an AI image. Provider credits and availability are not guaranteed.
+
+Never commit OAuth files or paste tokens into chat. GitHub Environment secrets are not readable back after saving; keep a secure copy of OAuth credentials and refresh tokens.
 
 ## YouTube API setup
 
@@ -35,7 +36,7 @@ The YouTube API requires OAuth 2.0 for uploads. The default videos.insert quota 
 
 ## Run
 
-After all three secrets are configured, open **Actions → Daily Hindi Facts Short → Run workflow** for a manual first run. Verify the video on the intended channel and inspect the artifact before relying on the daily schedule.
+After both YouTube OAuth secrets are configured in the same GitHub Environment used by the workflow, open **Actions → Daily Hindi Facts Short → Run workflow**. A successful run publishes a Public video immediately; do not run it as a harmless test.
 
 The scheduled workflow uses GitHub's IANA timezone support for 09:00 Asia/Kolkata. Scheduled runs can start late during GitHub load.
 
