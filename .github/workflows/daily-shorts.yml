@@ -15,7 +15,7 @@ on:
           - publish
         default: connection_check
       content_preset:
-        description: "Choose the special 30-second delimitation Short or daily facts"
+        description: "Choose the 60-second-plus updated delimitation explainer or daily facts"
         required: true
         type: choice
         options:
