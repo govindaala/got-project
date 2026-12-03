@@ -1,126 +1,207 @@
 import math
+import re
 import subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 720, 1280, 15
+FONT_REG = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf"
+FONT_BOLD = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf"
 
 def font(size, bold=False):
-    p = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf" if bold else "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf"
+    p = FONT_BOLD if bold else FONT_REG
     if not Path(p).exists():
         p = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
     return ImageFont.truetype(p, size) if Path(p).exists() else ImageFont.load_default()
 
-def centered(d, s, y, f, color):
-    b=d.textbbox((0,0),s,font=f); d.text(((W-b[2]+b[0])/2,y),s,font=f,fill=color,stroke_width=2,stroke_fill=(15,25,55))
-
-def mascot(d, t):
-    x=360; y=int(910+math.sin(t*3)*12)
-    d.ellipse((x-76,y-80,x+76,y+72),fill=(255,197,105),outline=(130,76,43),width=6)
-    for ex in (x-28,x+28):
-        d.ellipse((ex-12,y-18,ex+12,y+12),fill=(255,255,255))
-        d.ellipse((ex-5,y-9,ex+5,y+8),fill=(30,45,75))
-    d.arc((x-30,y+3,x+30,y+48),5,175,fill=(110,55,40),width=5)
-    d.rounded_rectangle((x-53,y+65,x+53,y+210),radius=35,fill=(65,153,222),outline=(30,75,135),width=6)
-    wave=int(math.sin(t*4)*20)
-    d.line((x-42,y+105,x-105,y+145+wave),fill=(255,197,105),width=18)
-    d.line((x+42,y+105,x+105,y+130-wave),fill=(255,197,105),width=18)
-    d.line((x-20,y+200,x-35,y+245),fill=(40,65,110),width=18)
-    d.line((x+20,y+200,x+35,y+245),fill=(40,65,110),width=18)
-
-_BG = None
-
-def _background():
-    global _BG
-    if _BG is None:
-        _BG = Image.new("RGB",(W,H))
-        bd = ImageDraw.Draw(_BG)
-        for y in range(H):
-            q=y/H
-            color=(int(26*(1-q)+7*q),int(66*(1-q)+14*q),int(119*(1-q)+43*q))
-            bd.line((0,y,W,y),fill=color)
-    return _BG
-
-def draw_scene(fact,t,n):
-    topic=(fact.get("topic","")+" "+fact.get("headline","")).lower()
-    im=_background().copy(); d=ImageDraw.Draw(im,"RGBA")
-    # Gradient background is cached; only the stars and scene elements move.
-    for i in range(35):
-        x=(i*137+n*2)%W; y=(i*211+n*3)%H; r=2+i%3
-        d.ellipse((x-r,y-r,x+r,y+r),fill=(200,225,255,160))
-    d.ellipse((-100,1030,820,1380),fill=(34,78,112))
-    if "ऑक्टोपस" in topic or "octopus" in topic:
-        cx=360; cy=int(590+math.sin(t*2)*18)
-        for i in range(8):
-            a=i*math.tau/8+math.sin(t*2+i)*.15
-            ex=cx+math.cos(a)*(110+10*math.sin(t*3+i)); ey=cy+math.sin(a)*(110+10*math.sin(t*3+i))
-            d.line((cx+math.cos(a)*50,cy+math.sin(a)*50,ex,ey),fill=(239,116,178),width=19)
-            d.ellipse((ex-10,ey-10,ex+10,ey+10),fill=(255,190,215))
-        d.ellipse((cx-75,cy-75,cx+75,cy+75),fill=(246,130,190),outline=(125,55,120),width=5)
-        for ex in (cx-27,cx+27):
-            d.ellipse((ex-13,cy-12,ex+13,cy+18),fill="white"); d.ellipse((ex-5,cy-4,ex+5,cy+12),fill=(30,38,75))
-        d.arc((cx-22,cy+15,cx+22,cy+49),10,170,fill=(100,35,80),width=4)
-        centered(d,"समुद्र का अनोखा जीव",300,font(30,True),(205,245,255))
-    elif "शुक्र" in topic or "venus" in topic:
-        cx=360; cy=int(590+math.sin(t)*10)
-        d.ellipse((cx-115,cy-115,cx+115,cy+115),fill=(242,177,86),outline=(255,230,164),width=8)
-        for k in range(5):
-            yy=cy-75+k*36+math.sin(t+k)*8
-            d.arc((cx-100,yy-25,cx+100,yy+25),5,175,fill=(188,105,65),width=12)
-        d.ellipse((cx-38,cy-28,cx-20,cy-5),fill=(65,48,70)); d.ellipse((cx+20,cy-28,cx+38,cy-5),fill=(65,48,70))
-        d.arc((cx-35,cy-5,cx+35,cy+45),10,170,fill=(90,55,55),width=6)
-        d.ellipse((cx-170,cy-35,cx+170,cy+35),outline=(255,220,130),width=11)
-        centered(d,"जहाँ दिन, साल से लंबा!",300,font(30,True),(255,232,185))
-    elif "शार्क" in topic or "shark" in topic or "पेड़" in topic:
-        cx=int(360+math.sin(t*2)*22); cy=590
-        d.polygon([(cx-145,cy),(cx-220,cy-70),(cx-205,cy+55)],fill=(91,166,195))
-        d.ellipse((cx-170,cy-80,cx+155,cy+80),fill=(105,185,210),outline=(35,91,125),width=6)
-        d.polygon([(cx-20,cy-65),(cx+30,cy-160),(cx+80,cy-55)],fill=(78,151,184))
-        d.ellipse((cx+88,cy-28,cx+105,cy-10),fill=(15,40,55))
-        d.rectangle((540,650,562,850),fill=(120,75,42)); d.ellipse((490,555,615,710),fill=(75,177,105))
-        centered(d,"शार्क पेड़ों से भी पुरानी!",300,font(28,True),(205,245,255))
-    elif "बिजली" in topic or "lightning" in topic:
-        cx=360; cy=585
-        d.ellipse((cx-190,cy-105,cx+190,cy+90),fill=(82,100,150)); d.ellipse((cx-110,cy-155,cx+100,cy+65),fill=(91,108,158))
-        pts=[(cx+15,cy-85),(cx-45,cy+5),(cx+5,cy+5),(cx-30,cy+115),(cx+80,cy-15),(cx+25,cy-15)]
-        d.polygon(pts,fill=(255,235,75),outline=(255,255,210))
-        centered(d,"बिजली की गर्मी!",300,font(32,True),(255,239,150))
-    elif "संसद" in topic or "परिसीमन" in topic or "लोकसभा" in topic:
-        d.rectangle((145,560,575,820),fill=(231,213,168),outline=(125,91,61),width=7)
-        d.polygon([(120,565),(360,420),(600,565)],fill=(208,178,123),outline=(125,91,61))
-        for x in range(185,550,72): d.rectangle((x,620,x+36,805),fill=(255,246,214),outline=(145,111,75),width=4)
-        d.line((360,410,360,300),fill=(230,230,230),width=6); w=int(math.sin(t*5)*12)
-        d.polygon([(365,305),(455,320+w),(445,365-w),(365,350)],fill=(255,153,51))
-        d.polygon([(365,350),(445,365-w),(445,410-w),(365,395)],fill="white")
-        d.polygon([(365,395),(445,410-w),(435,455-w),(365,440)],fill=(19,136,8))
-        centered(d,"भारत की संसद",300,font(36,True),(255,240,195))
-    else:
-        centered(d,"आज का रोचक तथ्य",300,font(34,True),(255,232,165))
-    mascot(d,t)
-    # Consistent title card on top
-    d.rounded_rectangle((30,55,W-30,220),radius=28,fill=(7,15,38,225),outline=(145,205,255,190),width=3)
-    title=fact.get("headline",fact.get("topic","आज का रोचक तथ्य"))
-    f=font(34,True); words=title.split(); lines=[]; line=""
+def text_center(d, s, y, f, fill=(255,255,255), max_width=620):
+    words = str(s).split()
+    lines, line = [], ""
     for word in words:
-        test=(line+" "+word).strip()
-        if d.textbbox((0,0),test,font=f)[2]>W-100 and line: lines.append(line); line=word
-        else: line=test
+        test = (line + " " + word).strip()
+        if d.textbbox((0,0), test, font=f)[2] > max_width and line:
+            lines.append(line); line = word
+        else:
+            line = test
     if line: lines.append(line)
-    for j,s in enumerate(lines[:2]):
-        b=d.textbbox((0,0),s,font=f); d.text(((W-(b[2]-b[0]))/2,90+j*50),s,font=f,fill="white",stroke_width=2,stroke_fill=(20,30,65))
+    for j, line in enumerate(lines[:2]):
+        b = d.textbbox((0,0), line, font=f)
+        d.text(((W-(b[2]-b[0]))/2, y+j*(f.size+9)), line, font=f, fill=fill,
+               stroke_width=2, stroke_fill=(12,24,48))
+
+def sentences(script):
+    parts = [x.strip() for x in re.split(r"(?<=[।!?])\s+", script) if x.strip()]
+    return parts or [script.strip()]
+
+def scene_kind(sentence, index):
+    s = sentence.lower()
+    if any(k in s for k in ["महिला", "आरक्षण", "33 प्रतिशत", "एक तिहाई"]): return "women"
+    if any(k in s for k in ["2051", "अनुपात", "राज्यों के बीच", "उत्तर", "दक्षिण"]): return "balance"
+    if any(k in s for k in ["50 प्रतिशत", "सीट", "850", "लोकसभा", "विधानसभा"]): return "seats"
+    if any(k in s for k in ["राज्यसभा", "लोकसभा", "वोट", "मत", "पारित", "संसद"]): return "vote"
+    if any(k in s for k in ["राष्ट्रपति", "मंजूरी", "संविधान", "संशोधन", "विधेयक"]): return "constitution"
+    if any(k in s for k in ["मध्य प्रदेश", "एमपी", "प्रदेश", "राज्य"]): return "india"
+    return ["parliament", "seats", "balance", "women", "constitution", "vote", "india"][index % 7]
+
+def draw_person(d, x, y, t, color=(255,194,116), scale=1.0, walking=True):
+    bob = int(math.sin(t*9)*7) if walking else 0
+    y += bob
+    r = int(27*scale)
+    d.ellipse((x-r,y-r,x+r,y+r), fill=color, outline=(92,55,39), width=4)
+    d.ellipse((x-10*scale,y-7*scale,x-3*scale,y+2*scale), fill=(30,40,60))
+    d.ellipse((x+3*scale,y-7*scale,x+10*scale,y+2*scale), fill=(30,40,60))
+    d.arc((x-11*scale,y+2*scale,x+11*scale,y+18*scale), 5, 175, fill=(100,48,40), width=3)
+    d.rounded_rectangle((x-25*scale,y+25*scale,x+25*scale,y+105*scale), radius=13, fill=(54,133,207), outline=(24,64,112), width=3)
+    swing = math.sin(t*9)*17 if walking else 0
+    d.line((x-16*scale,y+48*scale,x-37*scale,y+76*scale+swing), fill=color, width=max(5,int(11*scale)))
+    d.line((x+16*scale,y+48*scale,x+37*scale,y+76*scale-swing), fill=color, width=max(5,int(11*scale)))
+    d.line((x-10*scale,y+100*scale,x-18*scale,y+140*scale+ swing), fill=(35,47,78), width=max(6,int(13*scale)))
+    d.line((x+10*scale,y+100*scale,x+18*scale,y+140*scale- swing), fill=(35,47,78), width=max(6,int(13*scale)))
+
+def draw_parliament(d, t):
+    # domed parliament building with animated flag and moving clouds
+    d.ellipse((75,825,645,930), fill=(25,47,77))
+    d.rectangle((130,600,590,835), fill=(228,211,174), outline=(112,83,57), width=7)
+    d.rectangle((105,575,615,625), fill=(198,174,130), outline=(112,83,57), width=5)
+    d.pieslice((245,410,475,645), 180, 360, fill=(213,190,148), outline=(112,83,57), width=6)
+    d.rectangle((245,525,475,610), fill=(213,190,148))
+    for x in range(165,570,62):
+        d.rectangle((x,655,x+30,825), fill=(255,244,214), outline=(140,111,78), width=3)
+    d.line((360,410,360,300), fill=(240,240,240), width=7)
+    w = int(math.sin(t*5)*14)
+    d.polygon([(365,305),(455,320+w),(445,355+w),(365,345)], fill=(255,153,51))
+    d.polygon([(365,345),(445,355+w),(445,390+w),(365,380)], fill="white")
+    d.polygon([(365,380),(445,390+w),(435,425+w),(365,415)], fill=(19,136,8))
+
+def draw_seat_chart(d, t):
+    # seat blocks visibly grow in sequence
+    d.rounded_rectangle((80,420,640,850), radius=35, fill=(14,35,72), outline=(112,185,245), width=5)
+    d.text((145,455),"सीटों में प्रस्तावित वृद्धि",font=font(30,True),fill=(255,255,255))
+    for row in range(4):
+        for col in range(10):
+            x=140+col*46; y=545+row*54
+            if row*10+col < int(40*(0.25+0.75*(0.5+0.5*math.sin(t*1.6)))):
+                c=(255,175,72)
+            else: c=(75,115,165)
+            d.rounded_rectangle((x,y,x+28,y+28),radius=5,fill=c)
+    d.text((190,790),"50% बढ़ोतरी का प्रस्ताव",font=font(28,True),fill=(255,224,164))
+
+def draw_balance(d, t):
+    # balance scale and two groups of state silhouettes
+    d.line((360,465,360,805), fill=(240,205,120), width=18)
+    d.ellipse((315,430,405,520), fill=(240,205,120), outline=(110,75,35), width=5)
+    sway=math.sin(t*1.2)*20
+    d.line((145,560+sway,575,560-sway),fill=(240,205,120),width=14)
+    for x,y in [(175,560+sway),(545,560-sway)]:
+        d.line((x,y,x-45,730),fill=(240,205,120),width=6)
+        d.line((x,y,x+45,730),fill=(240,205,120),width=6)
+        d.arc((x-65,690+(sway if x<360 else -sway),x+65,780+(sway if x<360 else -sway)),0,180,fill=(240,205,120),width=8)
+    for i in range(4):
+        draw_person(d,190+i*35,820, t+i, color=(113,190,232),scale=.55,walking=False)
+        draw_person(d,430+i*35,820, t+i, color=(245,165,112),scale=.55,walking=False)
+
+def draw_women(d, t):
+    d.rounded_rectangle((95,435,625,850),radius=32,fill=(28,49,85),outline=(240,174,116),width=5)
+    d.text((235,475),"महिला प्रतिनिधित्व",font=font(30,True),fill=(255,255,255))
+    for i in range(6):
+        x=170+i*76
+        draw_person(d,x,625+int(math.sin(t*2+i)*7),t+i,color=(244,164+8*(i%2),139),scale=.72,walking=False)
+    d.rounded_rectangle((190,790,530,845),radius=20,fill=(153,72,100))
+    d.text((275,798),"1/3 आरक्षण",font=font(28,True),fill=(255,255,255))
+
+def draw_vote(d, t):
+    d.rounded_rectangle((85,445,635,845),radius=30,fill=(22,44,80),outline=(130,184,230),width=5)
+    # ballot box and ballot falling into slot
+    d.polygon([(220,620),(500,620),(535,810),(185,810)],fill=(223,229,232),outline=(50,75,105))
+    d.rectangle((300,605,420,625),fill=(35,45,62))
+    by=500+int((t*95)%105)
+    d.polygon([(340,by),(420,by),(415,by+90),(345,by+90)],fill=(255,255,240),outline=(80,80,80))
+    d.line((365,by+42,385,by+62,410,by+20),fill=(30,135,80),width=8)
+    d.text((220,490),"संसद में मतदान",font=font(30,True),fill=(255,255,255))
+
+def draw_constitution(d, t):
+    # large constitution book with glowing pages
+    d.rounded_rectangle((145,525,575,825),radius=25,fill=(94,38,49),outline=(239,190,120),width=9)
+    d.polygon([(360,550),(555,575),(555,790),(360,815)],fill=(250,238,204),outline=(160,130,90))
+    d.polygon([(360,550),(165,575),(165,790),(360,815)],fill=(255,247,222),outline=(160,130,90))
+    for y in range(610,770,35):
+        d.line((195,y,335,y+8),fill=(165,145,112),width=4)
+        d.line((385,y+8,525,y),fill=(165,145,112),width=4)
+    d.line((360,550,360,815),fill=(112,80,55),width=6)
+    d.ellipse((290,420,430,560),outline=(255,210,100),width=9)
+
+def draw_india(d, t):
+    # stylized India silhouette, state-like grid and Madhya Pradesh highlight
+    pts=[(300,420),(370,390),(420,445),(490,465),(475,540),(530,600),(475,670),(455,755),(390,830),(350,780),(300,725),(270,650),(220,590),(245,520)]
+    d.polygon(pts,fill=(232,185,111),outline=(255,245,210))
+    d.polygon([(295,575),(390,565),(415,650),(340,690),(280,645)],fill=(42,150,110),outline=(255,255,255))
+    d.ellipse((330,605,355,630),fill=(255,255,255))
+    d.text((235,855),"मध्य प्रदेश सहित राज्यों पर असर",font=font(25,True),fill=(255,255,255))
+
+def draw_scene(fact, sentence, kind, t, frame, scene_no, scene_count):
+    # Subtle animated gradient background
+    im=Image.new("RGB",(W,H))
+    pix=im.load()
+    for y in range(H):
+        q=y/H
+        c=(int(16+18*(1-q)),int(34+34*(1-q)),int(67+53*(1-q)))
+        for x in range(W): pix[x,y]=c
+    d=ImageDraw.Draw(im)
+    for i in range(24):
+        x=(i*139+frame*2)%W; y=(i*197+frame)%H
+        d.ellipse((x,y,x+3,y+3),fill=(95,135,175))
+    # floor and scene-specific illustration
+    d.ellipse((-90,1030,810,1370),fill=(23,48,77))
+    if kind=="parliament": draw_parliament(d,t)
+    elif kind=="seats": draw_seat_chart(d,t)
+    elif kind=="balance": draw_balance(d,t)
+    elif kind=="women": draw_women(d,t)
+    elif kind=="vote": draw_vote(d,t)
+    elif kind=="constitution": draw_constitution(d,t)
+    else: draw_india(d,t)
+    # A small animated reporter walks across the bottom throughout the video
+    x=70+int((frame*3.0)%(W-140))
+    draw_person(d,x,945,t,color=(255,197,126),scale=.68,walking=True)
+    # top headline and current narration beat
+    d.rounded_rectangle((24,28,W-24,190),radius=26,fill=(5,13,32),outline=(117,174,220),width=3)
+    text_center(d,fact.get("headline",fact.get("topic","परिसीमन")),55,font(32,True))
+    d.rounded_rectangle((35,1070,W-35,1225),radius=24,fill=(5,14,34),outline=(93,145,190),width=3)
+    text_center(d,sentence,1090,font(25,True),(255,230,170),max_width=620)
+    # progress dots show scene changes
+    for i in range(scene_count):
+        x0=(W-(scene_count*22-6))//2+i*22
+        d.ellipse((x0,220,x0+13,233),fill=(255,190,88) if i==scene_no else (90,115,145))
     return im
 
 def create_cartoon_animation(fact,audio_path,output_path,work_dir):
     work=Path(work_dir); frames=work/"cartoon_frames"; frames.mkdir(parents=True,exist_ok=True)
-    for stale in frames.glob("frame_*.jpg"):
-        stale.unlink()
+    for old in frames.glob("frame_*.jpg"): old.unlink()
     probe=subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(audio_path)],capture_output=True,text=True,check=True)
-    duration=max(6.0,min(90.0,float(probe.stdout.strip())+0.8)); count=int(duration*FPS)
+    duration=max(6.0,min(120.0,float(probe.stdout.strip())+0.5))
+    beats=sentences(fact.get("script",""))
+    weights=[max(1,len(re.sub(r"\s","",s))) for s in beats]
+    total=sum(weights)
+    boundaries=[]; acc=0.0
+    for i,w in enumerate(weights):
+        start=acc
+        acc += duration*w/total
+        boundaries.append((start,acc,beats[i],scene_kind(beats[i],i)))
+    count=int(duration*FPS)
+    print(f"Rendering {len(beats)} changing cartoon scenes across {duration:.1f}s")
     for i in range(count):
-        draw_scene(fact,i/FPS,i).save(frames/f"frame_{i:05d}.jpg",quality=88,optimize=True)
-        if i%60==0: print(f"Cartoon frames: {i}/{count}")
-    subprocess.run(["ffmpeg","-y","-framerate",str(FPS),"-i",str(frames/"frame_%05d.jpg"),"-an","-c:v","libx264","-preset","veryfast","-crf","22","-pix_fmt","yuv420p","-movflags","+faststart",str(output_path)],check=True)
-    for frame_file in frames.glob("frame_*.jpg"):
-        frame_file.unlink()
+        t=i/FPS
+        idx=next((j for j,b in enumerate(boundaries) if b[0] <= t < b[1]),len(boundaries)-1)
+        _,_,caption,kind=boundaries[idx]
+        # Brief crossfade at scene changes for a polished transition
+        current=draw_scene(fact,caption,kind,t,i,idx,len(beats))
+        if idx>0 and t-boundaries[idx][0] < 0.28:
+            prev_caption=boundaries[idx-1][2]; prev_kind=boundaries[idx-1][3]
+            previous=draw_scene(fact,prev_caption,prev_kind,t,i,idx-1,len(beats))
+            alpha=min(1.0,(t-boundaries[idx][0])/0.28)
+            current=Image.blend(previous,current,alpha)
+        current.save(frames/f"frame_{i:05d}.jpg",quality=87,optimize=True)
+        if i%90==0: print(f"Animated frames: {i}/{count}")
+    subprocess.run(["ffmpeg","-y","-framerate",str(FPS),"-i",str(frames/"frame_%05d.jpg"),"-an","-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p","-movflags","+faststart",str(output_path)],check=True)
+    for f in frames.glob("frame_*.jpg"): f.unlink()
     frames.rmdir()
-    print(f"Cartoon animation ready: {duration:.1f}s")
+    print(f"Scene-based cartoon animation ready: {duration:.1f}s; {len(beats)} scenes")
