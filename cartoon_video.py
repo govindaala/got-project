@@ -1,4 +1,5 @@
 import math
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -189,24 +190,46 @@ def create_cartoon_animation(fact,audio_path,output_path,work_dir):
     probe=subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(audio_path)],capture_output=True,text=True,check=True)
     duration=max(6.0,min(120.0,float(probe.stdout.strip())+0.5))
     beats=sentences(fact.get("script",""))
-    weights=[max(1,len(re.sub(r"\s","",s))) for s in beats]
-    total=sum(weights)
-    boundaries=[]; acc=0.0
-    for i,w in enumerate(weights):
-        start=acc
-        acc += duration*w/total
-        boundaries.append((start,acc,beats[i],scene_kind(beats[i],i)))
+    timed_captions=[]
+    try:
+        from speech_timing import align_narration
+        aligned=align_narration(audio_path,fact.get("script",""),os.getenv("WHISPER_MODEL","base"))
+        timed_captions=aligned.get("captions",[])
+        boundaries=[
+            (max(0.0,item["start"]),min(duration,item["end"]),item["sentence"],
+             scene_kind(item["sentence"],i))
+            for i,item in enumerate(aligned["sentences"])
+        ]
+        print(f"Local Whisper alignment active: {len(timed_captions)} timed caption cues")
+    except Exception as exc:
+        print(f"Whisper alignment unavailable; using sentence-duration fallback: {exc}")
+        weights=[max(1,len(re.sub(r"\s","",s))) for s in beats]
+        total=sum(weights)
+        boundaries=[]; acc=0.0
+        for i,w in enumerate(weights):
+            start=acc
+            acc += duration*w/total
+            boundaries.append((start,acc,beats[i],scene_kind(beats[i],i)))
+    # Extend the final visual to cover the complete narration, including trailing silence.
+    if boundaries:
+        last=boundaries[-1]
+        boundaries[-1]=(last[0],duration,last[2],last[3])
     count=int(duration*FPS)
-    print(f"Rendering {len(beats)} changing cartoon scenes across {duration:.1f}s")
+    print(f"Rendering {len(boundaries)} changing cartoon scenes across {duration:.1f}s")
     for i in range(count):
         t=i/FPS
         idx=next((j for j,b in enumerate(boundaries) if b[0] <= t < b[1]),len(boundaries)-1)
-        _,_,caption,kind=boundaries[idx]
-        # Brief crossfade at scene changes for a polished transition
-        current=draw_scene(fact,caption,kind,t,i,idx,len(beats))
+        _,_,sentence,kind=boundaries[idx]
+        active_caption=sentence
+        for cue in timed_captions:
+            if cue["start"] <= t <= cue["end"]:
+                active_caption=cue["text"]
+                break
+        # ShortGPT-style audio-timed caption overlays on the active semantic scene.
+        current=draw_scene(fact,active_caption,kind,t,i,idx,len(boundaries))
         if idx>0 and t-boundaries[idx][0] < 0.28:
             prev_caption=boundaries[idx-1][2]; prev_kind=boundaries[idx-1][3]
-            previous=draw_scene(fact,prev_caption,prev_kind,t,i,idx-1,len(beats))
+            previous=draw_scene(fact,prev_caption,prev_kind,t,i,idx-1,len(boundaries))
             alpha=min(1.0,(t-boundaries[idx][0])/0.28)
             current=Image.blend(previous,current,alpha)
         current.save(frames/f"frame_{i:05d}.jpg",quality=87,optimize=True)
