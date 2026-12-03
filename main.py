@@ -36,14 +36,49 @@ def choose_fact():
     return facts[index]
 
 def generate_image(fact):
-    api_key = require_env("POLLINATIONS_API_KEY")
-    prompt = quote(fact["visual_prompt"], safe="")
-    url = f"https://gen.pollinations.ai/image/{prompt}?model=black-forest-labs/flux.1-schnell&width=1080&height=1920&seed={datetime.now().strftime('%Y%m%d')}"
-    response = requests.get(url, headers={"Authorization": f"Bearer {api_key}"}, timeout=180)
-    response.raise_for_status()
     image_path = OUT / "ai_scene.jpg"
-    image_path.write_bytes(response.content)
-    image = Image.open(image_path).convert("RGB").resize((1080, 1920))
+    api_key = os.getenv("POLLINATIONS_API_KEY", "").strip()
+
+    # Use the AI image service when a key is configured. If it is not configured
+    # or the provider is temporarily unavailable, create a local illustrated
+    # background so the daily pipeline can still render without another secret.
+    if api_key:
+        try:
+            prompt = quote(fact["visual_prompt"], safe="")
+            url = f"https://gen.pollinations.ai/image/{prompt}?model=black-forest-labs/flux.1-schnell&width=1080&height=1920&seed={datetime.now().strftime('%Y%m%d')}"
+            response = requests.get(url, headers={"Authorization": f"Bearer {api_key}"}, timeout=180)
+            response.raise_for_status()
+            image_path.write_bytes(response.content)
+            image = Image.open(image_path).convert("RGB").resize((1080, 1920))
+            print("Visual: Pollinations AI image")
+        except Exception as exc:
+            print(f"AI image unavailable; using local artwork: {exc}")
+            image = None
+    else:
+        image = None
+
+    if image is None:
+        # Deterministic abstract science/documentary artwork, generated locally.
+        import math
+        seed = int(hashlib.sha256(fact["topic"].encode("utf-8")).hexdigest()[:8], 16)
+        top = (8 + seed % 22, 20 + (seed >> 5) % 35, 55 + (seed >> 9) % 70)
+        bottom = (4, 8, 25)
+        image = Image.new("RGB", (1080, 1920))
+        pixels = image.load()
+        for y in range(1920):
+            t = y / 1919
+            c = tuple(int(top[i] * (1-t) + bottom[i] * t) for i in range(3))
+            for x in range(1080):
+                glow = max(0, 1 - math.sqrt(((x-540)/700)**2 + ((y-820)/1000)**2))
+                pixels[x, y] = tuple(min(255, int(c[i] + glow * (18 if i == 2 else 8))) for i in range(3))
+        art = ImageDraw.Draw(image, "RGBA")
+        for i in range(18):
+            x = (seed * (i + 13) * 37) % 1080
+            y = (seed * (i + 7) * 53) % 1920
+            r = 20 + ((seed >> (i % 16)) % 110)
+            art.ellipse((x-r, y-r, x+r, y+r), outline=(100, 190, 255, 55), width=3)
+        art.arc((130, 520, 950, 1340), 190, 350, fill=(120, 205, 255, 120), width=8)
+        print("Visual: locally generated science artwork (no image API key)")
     draw = ImageDraw.Draw(image, "RGBA")
     draw.rectangle((0, 0, 1080, 420), fill=(0, 0, 0, 150))
     font_path = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf"
