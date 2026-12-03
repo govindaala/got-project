@@ -137,6 +137,26 @@ def generate_cosmos_video(fact):
         )
         if not response.ok:
             error_body = response.text[:1200].replace(api_key, "[REDACTED]")
+            if response.status_code == 404:
+                raise RuntimeError(
+                    "NVIDIA Cosmos returned HTTP 404. The code is using the official "
+                    "Cosmos3-Nano endpoint documented by NVIDIA. A plain-text 404 "
+                    "usually means the hosted API route is not enabled for this "
+                    "NVIDIA Build account/organization (often called Public API "
+                    "Endpoints access), rather than a video prompt or frame setting. "
+                    "Do not keep retrying: open the Cosmos3-Nano API Reference in "
+                    "NVIDIA Build and test its generated request. If Playground "
+                    "works but API still returns 404, ask NVIDIA support to enable "
+                    "Public API Endpoints for this organization. Response: "
+                    + error_body
+                )
+            if response.status_code in (401, 403):
+                raise RuntimeError(
+                    f"NVIDIA API authentication/permission error (HTTP {response.status_code}). "
+                    "Check that NVIDIA_API_KEY contains an active nvapi credential "
+                    "and that this organization is allowed to call Cosmos3-Nano. "
+                    "Response: " + error_body
+                )
             raise RuntimeError(
                 f"NVIDIA Cosmos API failed (HTTP {response.status_code}): {error_body}"
             )
