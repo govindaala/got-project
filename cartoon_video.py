@@ -28,14 +28,23 @@ def mascot(d, t):
     d.line((x-20,y+200,x-35,y+245),fill=(40,65,110),width=18)
     d.line((x+20,y+200,x+35,y+245),fill=(40,65,110),width=18)
 
+_BG = None
+
+def _background():
+    global _BG
+    if _BG is None:
+        _BG = Image.new("RGB",(W,H))
+        bd = ImageDraw.Draw(_BG)
+        for y in range(H):
+            q=y/H
+            color=(int(26*(1-q)+7*q),int(66*(1-q)+14*q),int(119*(1-q)+43*q))
+            bd.line((0,y,W,y),fill=color)
+    return _BG
+
 def draw_scene(fact,t,n):
     topic=(fact.get("topic","")+" "+fact.get("headline","")).lower()
-    im=Image.new("RGB",(W,H),(16,31,69)); d=ImageDraw.Draw(im,"RGBA")
-    # Gradient and moving stars
-    pix=im.load()
-    for y in range(H):
-        q=y/H; c=(int(26*(1-q)+7*q),int(66*(1-q)+14*q),int(119*(1-q)+43*q))
-        for x in range(W): pix[x,y]=c
+    im=_background().copy(); d=ImageDraw.Draw(im,"RGBA")
+    # Gradient background is cached; only the stars and scene elements move.
     for i in range(35):
         x=(i*137+n*2)%W; y=(i*211+n*3)%H; r=2+i%3
         d.ellipse((x-r,y-r,x+r,y+r),fill=(200,225,255,160))
@@ -87,9 +96,7 @@ def draw_scene(fact,t,n):
         centered(d,"भारत की संसद",300,font(36,True),(255,240,195))
     else:
         centered(d,"आज का रोचक तथ्य",300,font(34,True),(255,232,165))
-        mascot(d,t)
-    if not ("संसद" in topic or "परिसीमन" in topic or "लोकसभा" in topic) and not ("आज का रोचक तथ्य" in fact.get("headline","")):
-        mascot(d,t)
+    mascot(d,t)
     # Consistent title card on top
     d.rounded_rectangle((30,55,W-30,220),radius=28,fill=(7,15,38,225),outline=(145,205,255,190),width=3)
     title=fact.get("headline",fact.get("topic","आज का रोचक तथ्य"))
