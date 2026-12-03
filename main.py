@@ -127,11 +127,19 @@ def generate_cosmos_video(fact):
         }
         response = requests.post(
             endpoint,
-            headers={"Authorization": f"Bearer {api_key}", "Accept": "application/json"},
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            },
             json=payload,
             timeout=900
         )
-        response.raise_for_status()
+        if not response.ok:
+            error_body = response.text[:1200].replace(api_key, "[REDACTED]")
+            raise RuntimeError(
+                f"NVIDIA Cosmos API failed (HTTP {response.status_code}): {error_body}"
+            )
         result = response.json()
         encoded = result.get("b64_video")
         if not encoded:
