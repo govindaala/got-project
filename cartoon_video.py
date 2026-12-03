@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-W, H, FPS = 720, 1280, 15
+W, H, FPS = 720, 1280, 24
 FONT_REG = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf"
 FONT_BOLD = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf"
 
@@ -38,7 +38,7 @@ def scene_kind(sentence, index):
     s = sentence.lower()
     # Match the specific action before broad words such as Lok Sabha or Parliament.
     if any(k in s for k in ["महिला", "आरक्षण", "33 प्रतिशत", "एक तिहाई"]): return "women"
-    if any(k in s for k in ["वोट", "मतदान", "मत", "पारित", "बहुमत", "सदन में"]): return "vote"
+    if any(k in s for k in ["वोट", "मतदान", "मताधिकार", "मतों का", "मत मूल्य", "पारित", "बहुमत", "सदन में"]): return "vote"
     if any(k in s for k in ["2051", "अनुपात", "राज्यों के बीच", "उत्तर", "दक्षिण"]): return "balance"
     if any(k in s for k in ["50 प्रतिशत", "सीट", "850", "लोकसभा", "विधानसभा"]): return "seats"
     if any(k in s for k in ["राष्ट्रपति", "मंजूरी", "संविधान", "संशोधन", "विधेयक", "अनुच्छेद"]): return "constitution"
