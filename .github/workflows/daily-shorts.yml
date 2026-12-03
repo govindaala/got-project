@@ -13,7 +13,6 @@ on:
         options:
           - connection_check
           - publish
-          - nvidia_test_5s
         default: connection_check
       content_preset:
         description: "Choose the special 30-second delimitation Short or daily facts"
@@ -52,9 +51,7 @@ jobs:
         run: pip install -r requirements.txt
       - name: Build and publish Short
         env:
-          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
-          NVIDIA_API_KEY1: ${{ secrets.NVIDIA_API_KEY1 }}
-          CONTENT_PRESET: ${{ inputs.mode == 'nvidia_test_5s' && 'nvidia_test_5s' || (inputs.content_preset == 'delimitation_sc_review_2026' && 'delimitation_sc_review_2026' || (inputs.content_preset == 'delimitation_2026' && 'delimitation_2026' || '')) }}
+          CONTENT_PRESET: ${{ inputs.content_preset == 'delimitation_sc_review_2026' && 'delimitation_sc_review_2026' || (inputs.content_preset == 'delimitation_2026' && 'delimitation_2026' || '') }}
           YT_CLIENT_SECRETS_JSON: ${{ secrets.JSON1 }}
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
           CHECK_CONNECTION_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'connection_check' }}
