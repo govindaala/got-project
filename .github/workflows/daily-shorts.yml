@@ -1,4 +1,5 @@
 name: Daily Hindi Facts Short
+# Re-run after CogVideoX MP4 export validation fix
 
 on:
   pull_request:
