@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -138,6 +139,8 @@ print("TPU_PROBE_RESULT:", json.dumps(report))
             raise RuntimeError("Kernel completed but tpu_probe.json was not returned.")
         report = json.loads(report_path.read_text(encoding="utf-8"))
         print("VERIFIED_TPU_REPORT:", json.dumps(report, indent=2), flush=True)
+        workspace = Path(os.environ.get("GITHUB_WORKSPACE", "."))
+        shutil.copy2(report_path, workspace / "tpu_probe_report.json")
         if report.get("device_count", 0) < 8:
             raise RuntimeError("TPU v5e-8 verification failed: fewer than 8 devices.")
 
