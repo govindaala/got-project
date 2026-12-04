@@ -97,9 +97,6 @@ jobs:
           KAGGLE_ACCELERATOR: NvidiaTeslaT4
           CINEMATIC_GPU: 'true'
           REQUIRE_CINEMATIC_VIDEO: 'true'
-          PRESENTER_ENABLED: ${{ vars.PRESENTER_ENABLED }}
-          PRESENTER_IMAGE: ${{ vars.PRESENTER_IMAGE }}
-          MUSETALK_DIR: third_party/MuseTalk
           CHECK_CONNECTION_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'connection_check' }}
           PREVIEW_ONLY: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'publish') || (github.event_name == 'schedule' && vars.AUTO_PUBLISH_DAILY != 'true') }}
         run: python main.py
