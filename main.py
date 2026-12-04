@@ -11,7 +11,7 @@ from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
-from cartoon_video import create_cartoon_animation
+from documentary_video import render_documentary
 from hardware import ffmpeg_encoder_args, ffmpeg_video_encoder, log_hardware_plan
 
 ROOT = Path(__file__).parent
@@ -111,14 +111,12 @@ def render_video(fact):
             str(slowed)
         ], check=True)
         narration = slowed
-    if fact.get("visual_scenes"):
-        try:
-            from cinematic_visuals import generate_news_stills
-            fact["cinematic_images"] = generate_news_stills(fact, OUT)
-        except Exception as exc:
-            print(f"Cinematic image generation unavailable; using local scenes: {exc}")
-            fact["cinematic_images"] = []
-    create_cartoon_animation(fact, narration, silent, OUT)
+    documentary = render_documentary(fact, narration, silent, OUT)
+    print(
+        f"Documentary render ready: {documentary['duration']:.1f}s, "
+        f"{documentary['assets']} licensed Commons visuals, "
+        f"captions: {documentary['captions']}"
+    )
     final_probe = subprocess.run([
         "ffprobe", "-v", "error", "-show_entries", "format=duration",
         "-of", "default=noprint_wrappers=1:nokey=1", str(narration)
@@ -131,7 +129,7 @@ def render_video(fact):
         )
     encode_command = [
         "ffmpeg", "-y", "-i", str(silent), "-i", str(narration),
-        "-vf", "scale=1080:1920:flags=lanczos,format=yuv420p",
+        "-vf", f"subtitles={OUT / 'captions.srt'}:fontsdir=/usr/share/fonts/truetype/noto:force_style='FontName=Noto Sans Devanagari,FontSize=18,Outline=3,Shadow=1,Alignment=2,MarginV=170',drawtext=fontfile=/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf:textfile={OUT / 'headline.txt'}:fontcolor=white:fontsize=52:box=1:boxcolor=black@0.55:boxborderw=18:x=(w-text_w)/2:y=70,scale=1080:1920:flags=lanczos,format=yuv420p",
         "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
         *ffmpeg_encoder_args(),
         "-c:a", "aac", "-b:a", "192k", "-shortest",
@@ -145,14 +143,14 @@ def render_video(fact):
         print("GPU video encoding failed; retrying the same render with CPU/libx264.")
         encode_command = [
             "ffmpeg", "-y", "-i", str(silent), "-i", str(narration),
-            "-vf", "scale=1080:1920:flags=lanczos,format=yuv420p",
+            "-vf", f"subtitles={OUT / 'captions.srt'}:fontsdir=/usr/share/fonts/truetype/noto:force_style='FontName=Noto Sans Devanagari,FontSize=18,Outline=3,Shadow=1,Alignment=2,MarginV=170',drawtext=fontfile=/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf:textfile={OUT / 'headline.txt'}:fontcolor=white:fontsize=52:box=1:boxcolor=black@0.55:boxborderw=18:x=(w-text_w)/2:y=70,scale=1080:1920:flags=lanczos,format=yuv420p",
             "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
             *ffmpeg_encoder_args(force_cpu=True),
             "-c:a", "aac", "-b:a", "192k", "-shortest",
             "-movflags", "+faststart", str(VIDEO)
         ]
         subprocess.run(encode_command, check=True)
-    print("Finished: 55-second minimum animated cartoon Short with Hindi narration.")
+    print("Finished: 55-second minimum licensed-image documentary Short with Hindi narration and burned-in captions.")
 
 def youtube_client():
     # OAuth Playground returns access_token; google-auth expects token.
@@ -206,10 +204,15 @@ def youtube_client():
 def upload(fact):
     youtube = youtube_client()
     today = datetime.now().strftime("%Y-%m-%d")
+    credits_file = OUT / "ASSET_ATTRIBUTION.txt"
+    asset_credits = (
+        "\n\nVisual asset credits:\n" + credits_file.read_text(encoding="utf-8")
+        if credits_file.exists() else ""
+    )
     body = {
         "snippet": {
             "title": fact["headline"][:95] + " #Shorts",
-            "description": f'{fact["script"]}\n\nस्रोत: {fact["source"]}\n\n' + (("संपादकीय सत्यापन हेतु: " + " | ".join(fact.get("claims_to_verify", [])) + "\n\n") if fact.get("claims_to_verify") else "") + "#Shorts #IndiaNews #HindiNews",
+            "description": (f'{fact["script"]}\n\nस्रोत: {fact["source"]}\n\n' + (("संपादकीय सत्यापन हेतु: " + " | ".join(fact.get("claims_to_verify", [])) + "\n\n") if fact.get("claims_to_verify") else "") + "#Shorts #IndiaNews #HindiNews" + asset_credits)[:5000],
             "categoryId": "27",
             "defaultLanguage": "hi",
             "defaultAudioLanguage": "hi"
