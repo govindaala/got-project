@@ -17,8 +17,8 @@
       "pipeline_class": "WanPipeline",
       "min_vram_gib": 12,
       "recommended_vram_gib": 24,
-      "enabled": false,
-      "notes": "Registered optional backend; verify exact model card and Diffusers runtime before enabling."
+      "enabled": true,
+      "notes": "Enabled as a sequential fallback; runtime class/signature and MP4 output are checked before a scene is accepted."
     },
     {
       "id": "hunyuanvideo-1.5",
@@ -39,8 +39,8 @@
       "pipeline_class": "LTXPipeline",
       "min_vram_gib": 8,
       "recommended_vram_gib": 16,
-      "enabled": false,
-      "notes": "Legacy LTX-Video code is Apache-2.0; exact checkpoint terms must be checked. LTX-2.5 has separate community terms."
+      "enabled": true,
+      "notes": "Enabled as the first lightweight alternative; runtime class/signature and MP4 output are checked before a scene is accepted."
     },
     {
       "id": "animatediff-sd15",
