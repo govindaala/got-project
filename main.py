@@ -12,6 +12,7 @@ from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 from documentary_video import render_documentary
+from cinematic_gpu import generate_cinematic_scenes
 from hardware import ffmpeg_encoder_args, ffmpeg_video_encoder, log_hardware_plan
 
 ROOT = Path(__file__).parent
@@ -127,8 +128,8 @@ def render_video(fact):
     documentary = render_documentary(fact, narration, silent, OUT)
     print(
         f"Documentary render ready: {documentary['duration']:.1f}s, "
-        f"{documentary['assets']} licensed Commons visuals, "
-        f"captions: {documentary['captions']}"
+        f"{documentary.get('video_scenes', 0)} AI motion scenes, "
+        f"{documentary['assets']} still assets, captions: {documentary['captions']}"
     )
     final_probe = subprocess.run([
         "ffprobe", "-v", "error", "-show_entries", "format=duration",
@@ -252,6 +253,8 @@ def main():
 
     fact = choose_fact()
     print("Today's topic:", fact["topic"])
+    if os.getenv("CINEMATIC_GPU", "").lower() == "true":
+        generate_cinematic_scenes(fact, OUT / "ai_scenes")
     make_voice(fact)
     render_video(fact)
     if os.getenv("PREVIEW_ONLY", "").lower() == "true":
