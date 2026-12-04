@@ -74,6 +74,7 @@ jobs:
           request = json.load(open("publish_request.json", encoding="utf-8"))
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write("preset=" + request["preset"] + "\n")
+              output.write("mode=" + request.get("mode", "preview") + "\n")
           PY
       - uses: actions/setup-python@v5
         with:
@@ -98,7 +99,7 @@ jobs:
           CINEMATIC_GPU: 'true'
           REQUIRE_CINEMATIC_VIDEO: 'true'
           CHECK_CONNECTION_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'connection_check' }}
-          PREVIEW_ONLY: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'publish') || (github.event_name == 'schedule' && vars.AUTO_PUBLISH_DAILY != 'true') }}
+          PREVIEW_ONLY: ${{ (github.event_name == 'push' && steps.request.outputs.mode != 'publish' && steps.request.outputs.mode != 'public_upload') || (github.event_name == 'workflow_dispatch' && inputs.mode != 'publish') || (github.event_name == 'schedule' && vars.AUTO_PUBLISH_DAILY != 'true') }}
         run: python main.py
       - name: Save rendered video for inspection
         if: always()
