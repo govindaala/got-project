@@ -1,9 +1,77 @@
 {
-  "primary_broll": "cogvideox-2b",
-  "optional_broll": [
-    {"id": "wan2.2-ti2v-5b", "min_vram_gib_recommended": 24, "enabled": false},
-    {"id": "open-sora", "min_vram_gib_recommended": 48, "enabled": false, "purpose": "research/high-memory experiments"}
+  "primary_broll": {
+    "id": "cogvideox-2b",
+    "task": "text-to-video",
+    "model_id": "zai-org/CogVideoX-2b",
+    "pipeline_class": "CogVideoXPipeline",
+    "min_vram_gib": 8,
+    "recommended_vram_gib": 16,
+    "enabled": true,
+    "notes": "Existing first backend; real Kaggle GPU smoke test is still required."
+  },
+  "video_backends": [
+    {
+      "id": "wan22-ti2v-5b",
+      "task": "text-image-to-video",
+      "model_id": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+      "pipeline_class": "WanPipeline",
+      "min_vram_gib": 12,
+      "recommended_vram_gib": 24,
+      "enabled": false,
+      "notes": "Registered optional backend; verify exact model card and Diffusers runtime before enabling."
+    },
+    {
+      "id": "hunyuanvideo-1.5",
+      "task": "text-to-video",
+      "model_id": "",
+      "pipeline_class": "",
+      "min_vram_gib": 16,
+      "recommended_vram_gib": 24,
+      "enabled": false,
+      "runtime": "upstream-isolated",
+      "repository": "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5",
+      "notes": "Registered upstream backend; requires dedicated official runtime and Tencent community-license review."
+    },
+    {
+      "id": "ltx-video-2b",
+      "task": "text-image-to-video",
+      "model_id": "Lightricks/LTX-Video-0.9.8-2B-distilled",
+      "pipeline_class": "LTXPipeline",
+      "min_vram_gib": 8,
+      "recommended_vram_gib": 16,
+      "enabled": false,
+      "notes": "Legacy LTX-Video code is Apache-2.0; exact checkpoint terms must be checked. LTX-2.5 has separate community terms."
+    },
+    {
+      "id": "animatediff-sd15",
+      "task": "image-to-video",
+      "model_id": "guoyww/animatediff-motion-adapter-v1-5-2",
+      "pipeline_class": "AnimateDiffPipeline",
+      "base_model_id": "runwayml/stable-diffusion-v1-5",
+      "min_vram_gib": 8,
+      "recommended_vram_gib": 12,
+      "enabled": false,
+      "notes": "Requires a compatible SD 1.5 base checkpoint plus motion adapter; legacy experimental backend."
+    }
   ],
+  "image_engines": {
+    "sdxl_turbo": {
+      "model_id": "stabilityai/sdxl-turbo",
+      "pipeline_class": "AutoPipelineForText2Image",
+      "enabled": true
+    },
+    "controlnet": {
+      "model_id": "diffusers/controlnet-canny-sdxl-1.0",
+      "pipeline_class": "StableDiffusionXLControlNetPipeline",
+      "enabled": false,
+      "requires_env": ["LOCAL_CONTROLNET_MODEL_PATH", "CONTROL_IMAGE_PATH"]
+    },
+    "lora": {
+      "enabled": true,
+      "interface": "Diffusers load_lora_weights",
+      "requires_env": ["LOCAL_IMAGE_LORA_PATH"]
+    }
+  },
   "presenter": {
     "engine": "musetalk-1.5",
     "enabled": false,
@@ -13,5 +81,11 @@
   "voice": "piper",
   "captions": "faster-whisper",
   "finishing": "ffmpeg",
+  "compute": {
+    "orchestrator": "github-actions-cpu",
+    "video_inference": "kaggle-gpu",
+    "allow_cpu_diffusion": false,
+    "load_one_video_model_at_a_time": true
+  },
   "output": {"width": 1080, "height": 1920, "fps": 24}
 }
