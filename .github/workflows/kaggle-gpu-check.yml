@@ -120,7 +120,7 @@ jobs:
           import json, os
           metadata = {
               "id": f"{os.environ['KAGGLE_USERNAME']}/got-project-gpu-check-{os.environ['GITHUB_RUN_ID']}",
-              "title": "GOT Project GPU Check",
+              "title": f"GOT Project GPU Check {os.environ['GITHUB_RUN_ID']}",
               "code_file": "gpu_check.py",
               "language": "python",
               "kernel_type": "script",
