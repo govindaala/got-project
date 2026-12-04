@@ -145,6 +145,7 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2))
         "kernel_type": "script",
         "is_private": True,
         "enable_gpu": True,
+        "machine_shape": os.getenv("KAGGLE_ACCELERATOR", "NvidiaTeslaT4"),
         "enable_internet": True,
         "dataset_sources": [],
         "competition_sources": [],
