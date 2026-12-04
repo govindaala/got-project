@@ -11,14 +11,14 @@ GitHub CPU runner.
 
 | Backend | Purpose | State |
 |---|---|---|
-| CogVideoX-2B | Text-to-video | Existing first smoke-test backend |
-| Wan 2.2 TI2V-5B | Text/image-to-video | Registered; disabled pending isolated runtime verification |
-| HunyuanVideo 1.5 | Text-to-video | Registered; disabled pending official runtime and license verification |
-| LTX-Video 0.9.8 2B distilled | Text/image-to-video | Registered; disabled pending checkpoint/runtime verification |
+| LTX-Video 0.9.8 2B distilled | Text-to-video | Enabled first-choice backend; requires an actual Kaggle smoke test |
+| Wan 2.1 T2V 1.3B | Text-to-video | Enabled T4-class fallback; requires an actual Kaggle smoke test |
+| CogVideoX-2B | Text-to-video | Enabled final fallback; prior inference ran, MP4 export validation failed |
+| Wan 2.2 TI2V-5B | Text/image-to-video | Registered but disabled on T4; large checkpoint and high-memory target |
+| HunyuanVideo 1.5 | Text-to-video | Registered; disabled pending isolated runtime and license verification |
 | AnimateDiff + SD 1.5 | Image-to-video animation | Registered; disabled; needs a compatible base checkpoint and motion adapter |
 
-The manager selects only an enabled backend whose configured minimum VRAM fits
-the detected CUDA device. It does not silently run video diffusion on CPU.
+The Kaggle generator tries LTX 0.9.8 distilled, then Wan 2.1 1.3B, then CogVideoX 2B, loading one model at a time. The manager selects only an enabled backend whose configured minimum VRAM fits the detected CUDA device. It does not silently run video diffusion on CPU. These are code-level integrations; only a GPU smoke test can certify each checkpoint/runtime combination.
 Load one heavy video model at a time and release it before loading another.
 
 ## Image and conditioning engines
