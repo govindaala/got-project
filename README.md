@@ -84,7 +84,7 @@ The AI editor only sees the RSS headline/summary and URLs; it does not independe
 1. Add `OPENAI_API_KEY` to the `YT_TOKEN_ID` GitHub Environment if you want AI narration and cinematic stills.
 2. Run Actions manually in `preview` mode with `daily_news`.
 3. Inspect the generated script, source URLs, images, captions, audio and duration in the artifact.
-4. Only then run `publish`. Scheduled publishing remains enabled by the existing workflow configuration; disable or change the schedule if you do not want unattended public uploads.
+4. Only then run `publish`. Scheduled runs create a preview artifact by default and do not upload publicly. To enable unattended public uploads later, explicitly set repository variable `AUTO_PUBLISH_DAILY=true`. Manual workflow runs can still select `publish` when you intentionally want to upload.
 
 Run tests:
 ```bash
