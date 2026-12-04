@@ -16,7 +16,7 @@ class CinematicGpuTests(unittest.TestCase):
         }
         prompts = _scene_prompts(fact)
         self.assertEqual(len(prompts), 30)
-        self.assertEqual(len(set(prompts)), 5)
+        self.assertEqual(len(set(prompts)), 30)
 
     def test_gpu_generation_fails_closed_without_kaggle_credentials(self):
         with patch.dict(os.environ, {"KAGGLE_USERNAME": "", "KAGGLE_API_TOKEN": ""}, clear=False):
