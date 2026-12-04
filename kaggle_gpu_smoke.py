@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""One-clip CogVideoX CUDA smoke test on Kaggle T4 x2 before full production run."""
+"""One-clip CogVideoX CUDA smoke test on Kaggle T4 x2 before full production run.
+
+The smoke workflow never publishes to YouTube.
+"""
 from __future__ import annotations
 import json, os, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
