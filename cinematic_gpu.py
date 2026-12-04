@@ -80,8 +80,9 @@ from pathlib import Path
 # Kaggle's base image supplies CUDA/PyTorch. Install only the inference stack.
 subprocess.check_call([
     sys.executable, "-m", "pip", "install", "--quiet",
-    "six==1.17.0", "diffusers==0.32.2", "transformers==4.46.3",
-    "accelerate==1.1.1", "imageio-ffmpeg", "sentencepiece"
+    "six==1.17.0", "diffusers==0.35.1", "transformers==4.57.6",
+    "accelerate==1.2.1", "huggingface_hub<1.0", "imageio-ffmpeg",
+    "sentencepiece", "safetensors"
 ])
 
 # Fail before downloading model weights if the pinned stack is incompatible.
@@ -98,7 +99,8 @@ print(
     f"GPU PREFLIGHT PASSED: {props.name}, {props.total_memory / 1024**3:.1f} GiB VRAM, "
     f"visible CUDA devices={gpu_count}"
 )
-print(f"VERSIONS: torch={torch.__version__}, transformers={transformers.__version__}, diffusers=0.32.2")
+import diffusers
+print(f"VERSIONS: torch={torch.__version__}, transformers={transformers.__version__}, diffusers={diffusers.__version__}")
 
 prompts = json.loads(Path("/kaggle/working/scene_prompts.json").read_text(encoding="utf-8"))
 out = Path("/kaggle/working")
@@ -147,7 +149,7 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2))
     (kernel_dir / "generate.py").write_text(kernel_code, encoding="utf-8")
     metadata = {
         "id": f"{username}/{KAGGLE_KERNEL_NAME}",
-        "title": "GOT Project Cinematic Scene Generator",
+        "title": KAGGLE_KERNEL_NAME,
         "code_file": "generate.py",
         "language": "python",
         "kernel_type": "script",
@@ -178,7 +180,7 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2))
     # Bound GitHub runner time. Kaggle CLI currently has no supported cancel command;
     # on timeout, report the last status and stop a queued session in Kaggle UI.
     last_status = ""
-    deadline = time.monotonic() + 10 * 60
+    deadline = time.monotonic() + 60 * 60
     while time.monotonic() < deadline:
         last_status = _run(["kaggle", "kernels", "status", handle], timeout=90, env=env)
         normalized = last_status.lower()
@@ -188,10 +190,10 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2))
         if "error" in normalized or "failed" in normalized:
             _run(["kaggle", "kernels", "logs", handle], timeout=180, env=env)
             raise RuntimeError("Kaggle CogVideoX inference failed; no slideshow fallback is allowed.")
-        time.sleep(20)
+        time.sleep(30)
     if not completed:
         raise TimeoutError(
-            "Kaggle GPU job did not complete within 10 minutes. Last status: "
+            "Kaggle GPU job did not complete within 60 minutes. Last status: "
             + last_status.strip()
             + ". Kaggle CLI does not expose a supported cancel command; stop any queued "
               "session from Kaggle's Active Sessions UI before retrying."
