@@ -67,7 +67,7 @@ def plan_video_engine(vram_gib: float | None = None,
     data = config or load_config()
     catalog = engine_catalog(data)
     memory = detect_gpu_memory_gib() if vram_gib is None else float(vram_gib)
-    requested = preferred or os.getenv("VIDEO_ENGINE", "").strip() or data.get("primary_broll", {}).get("id", "")
+    requested = preferred or os.getenv("VIDEO_ENGINE", "").strip() or ("ltx-video-2b" if "ltx-video-2b" in catalog and catalog["ltx-video-2b"].enabled else data.get("primary_broll", {}).get("id", ""))
     ordered = ([catalog[requested]] if requested in catalog else [])
     ordered.extend(item for key, item in catalog.items() if key != requested)
     for engine in ordered:
