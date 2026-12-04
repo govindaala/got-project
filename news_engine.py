@@ -57,7 +57,7 @@ def published_at(entry) -> datetime:
             return dt.astimezone(IST)
         except Exception:
             pass
-    return datetime.now(IST)
+    return None
 
 
 def collect_items(now: datetime | None = None) -> list[dict]:
@@ -79,7 +79,7 @@ def collect_items(now: datetime | None = None) -> list[dict]:
                 source_url = source_meta.get("href", "") if hasattr(source_meta, "get") else ""
                 source_name = source_meta.get("title", "") if hasattr(source_meta, "get") else ""
                 when = published_at(entry)
-                if not title or not link or when < cutoff:
+                if not title or not link or not when or when < cutoff:
                     continue
                 domain = (urlparse(source_url or link).netloc or urlparse(url).netloc).lower()
                 items.append({
@@ -123,13 +123,18 @@ def build_daily_news(now: datetime | None = None) -> dict:
     summary = lead["summary"]
     if len(summary) < 70:
         summary = "इस खबर की उपलब्ध रिपोर्ट में विस्तृत जानकारी सीमित है। प्रकाशित स्रोतों में दी गई जानकारी के आधार पर ही इसे समझना जरूरी है।"
+    source_claim = (
+        "हमने इस खबर को कम-से-कम दो स्वतंत्र प्रकाशकों की रिपोर्ट से मिलाया है।"
+        if story["source_count"] >= 2
+        else "इस खबर के लिए सरकारी प्राथमिक स्रोत को आधार बनाया गया है।"
+    )
     script = (
         f"आज देश की एक बड़ी खबर पर बात करते हैं। {lead['title']}। "
         f"उपलब्ध रिपोर्ट के मुताबिक, {summary}। "
         "इस खबर को समझते समय दो बातें जरूरी हैं—पहली, आधिकारिक पुष्टि और मूल दस्तावेज क्या कहते हैं; "
         "दूसरी, इसका आम लोगों, राज्यों और देश की अर्थव्यवस्था पर क्या असर पड़ सकता है। "
         "जहाँ असर का ठोस प्रमाण उपलब्ध नहीं है, वहाँ अनुमान को तथ्य नहीं मानना चाहिए। "
-        "हमने इस खबर के लिए एक से अधिक स्रोतों की रिपोर्ट देखी है। "
+        f"{source_claim} "
         "नई आधिकारिक जानकारी आने पर इस खबर का आकलन भी अपडेट होना चाहिए।"
     )
     return {
