@@ -102,7 +102,7 @@ subprocess.check_call([
 import transformers
 from transformers.utils import FLAX_WEIGHTS_NAME
 import torch
-from diffusers import CogVideoXPipeline
+import diffusers
 from diffusers.utils import export_to_video
 
 assert torch.cuda.is_available(), "Kaggle GPU is unavailable; refusing CPU fallback."
@@ -119,33 +119,91 @@ prompts = json.loads(__SCENE_PROMPTS_JSON__)
 out = Path("/kaggle/working")
 out.mkdir(parents=True, exist_ok=True)
 
-pipe = CogVideoXPipeline.from_pretrained(
-    "zai-org/CogVideoX-2b",
-    torch_dtype=torch.float16,
-    use_safetensors=True,
-)
-pipe.enable_sequential_cpu_offload()
-pipe.vae.enable_slicing()
-pipe.vae.enable_tiling()
+# Try compact video engines first, then the existing CogVideoX backend.
+# Only one diffusion pipeline is resident at a time.
+engine_candidates = [
+    ("ltx-video-2b", "LTXPipeline", "Lightricks/LTX-Video-0.9.8-2B-distilled", 8.0, 16.0, 8),
+    ("wan22-ti2v-5b", "WanPipeline", "Wan-AI/Wan2.2-TI2V-5B-Diffusers", 12.0, 24.0, 12),
+    ("cogvideox-2b", "CogVideoXPipeline", "zai-org/CogVideoX-2b", 8.0, 16.0, 12),
+]
+pipe = None
+selected_engine = None
+load_errors = []
+for engine_id, class_name, model_id, minimum_vram, recommended_vram, steps in engine_candidates:
+    if props.total_memory / (1024 ** 3) < minimum_vram:
+        load_errors.append(f"{engine_id}: needs {minimum_vram} GiB VRAM")
+        continue
+    pipeline_class = getattr(diffusers, class_name, None)
+    if pipeline_class is None:
+        load_errors.append(f"{engine_id}: {class_name} is not in Diffusers {diffusers.__version__}")
+        continue
+    try:
+        print(f"Loading video engine {engine_id}: {model_id}")
+        candidate = pipeline_class.from_pretrained(
+            model_id, torch_dtype=torch.float16, use_safetensors=True
+        )
+        if hasattr(candidate, "enable_model_cpu_offload"):
+            candidate.enable_model_cpu_offload()
+        else:
+            candidate.to("cuda")
+        vae = getattr(candidate, "vae", None)
+        if vae is not None:
+            if hasattr(vae, "enable_slicing"):
+                vae.enable_slicing()
+            if hasattr(vae, "enable_tiling"):
+                vae.enable_tiling()
+        pipe = candidate
+        selected_engine = {
+            "id": engine_id, "model": model_id, "pipeline_class": class_name,
+            "steps": steps, "diffusers_version": diffusers.__version__,
+        }
+        print(f"VIDEO ENGINE READY: {json.dumps(selected_engine)}")
+        break
+    except Exception as exc:
+        load_errors.append(f"{engine_id}: {type(exc).__name__}: {exc}")
+        print(f"VIDEO ENGINE LOAD FAILED: {load_errors[-1]}")
+        try:
+            del candidate
+            import gc
+            gc.collect()
+            torch.cuda.empty_cache()
+        except Exception:
+            pass
+if pipe is None:
+    raise RuntimeError("No configured video engine could load: " + " | ".join(load_errors))
 
 manifest = {
-    "model": "zai-org/CogVideoX-2b",
+    "engine": selected_engine,
     "gpu": props.name,
     "vram_gib": round(props.total_memory / 1024**3, 2),
+    "load_fallbacks": load_errors,
     "clips": []
 }
 for index, prompt in enumerate(prompts[:30], start=1):
     print(f"Generating cinematic scene {index}/30 (four-second target)")
     torch.manual_seed(7300 + index)
-    result = pipe(
-        prompt=prompt,
-        num_videos_per_prompt=1,
-        num_inference_steps=12,
-        num_frames=33,
-        guidance_scale=6,
-    )
+    import inspect
+    call_signature = inspect.signature(pipe.__call__)
+    supported = call_signature.parameters
+    call_kwargs = {"prompt": prompt}
+    candidate_kwargs = {
+        "num_videos_per_prompt": 1,
+        "num_inference_steps": selected_engine["steps"],
+        "num_frames": 33,
+        "height": 832,
+        "width": 480,
+        "guidance_scale": 5.0,
+        "frame_rate": 8,
+    }
+    for key, value in candidate_kwargs.items():
+        if key in supported:
+            call_kwargs[key] = value
+    result = pipe(**call_kwargs)
+    frames = result.frames[0] if result.frames and isinstance(result.frames[0], list) else result.frames
+    if not frames:
+        raise RuntimeError(f"{selected_engine['id']} returned no frames for scene {index}")
     target = out / f"scene_{index:02d}.mp4"
-    export_to_video(result.frames[0], str(target), fps=8)
+    export_to_video(frames, str(target), fps=8)
     if not target.exists():
         raise RuntimeError(
             f"Scene {index} export produced no file at {target}. "
@@ -163,10 +221,26 @@ for index, prompt in enumerate(prompts[:30], start=1):
     with target.open("rb") as clip_file:
         if clip_file.read(8)[4:8] != b"ftyp":
             raise RuntimeError(f"Scene {index} export is not a valid MP4 container")
+    probe = subprocess.run([
+        "ffprobe", "-v", "error", "-select_streams", "v:0",
+        "-show_entries", "stream=codec_name,width,height,nb_frames",
+        "-show_entries", "format=duration", "-of", "json", str(target)
+    ], capture_output=True, text=True)
+    if probe.returncode != 0:
+        raise RuntimeError(f"ffprobe rejected scene {index}: {probe.stderr[-1200:]}")
+    media_info = json.loads(probe.stdout)
+    streams = media_info.get("streams", [])
+    duration = float(media_info.get("format", {}).get("duration", 0) or 0)
+    if not streams or duration < 1.0:
+        raise RuntimeError(f"Scene {index} MP4 has no valid video stream/duration: {media_info}")
     manifest["clips"].append({
-        "file": target.name, "bytes": target.stat().st_size, "prompt": prompt
+        "file": target.name, "bytes": target.stat().st_size,
+        "duration_seconds": duration, "media": media_info, "prompt": prompt
     })
-    del result
+    # Persist after every successful scene so a later failure never loses prior clips.
+    (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
+    print(f"SCENE CHECK PASSED: {index}/30, {duration:.2f}s, {target.stat().st_size} bytes")
+    del result, frames
     import gc
     gc.collect()
     torch.cuda.empty_cache()
