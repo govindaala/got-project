@@ -108,7 +108,7 @@ def make_voice(fact):
         input=fact["script"], text=True, check=True
     )
 
-def render_video(fact, presenter_video=None):
+def render_video(fact):
     log_hardware_plan()
     silent = OUT / "cartoon_silent.mp4"
     narration = AUDIO
@@ -126,6 +126,11 @@ def render_video(fact, presenter_video=None):
             str(slowed)
         ], check=True)
         narration = slowed
+    presenter_video = None
+    if os.getenv("PRESENTER_ENABLED", "false").lower() == "true":
+        presenter_video = render_talking_presenter(
+            narration, OUT / "presenter", os.getenv("PRESENTER_IMAGE")
+        )
     documentary = render_documentary(fact, narration, silent, OUT)
     if presenter_video:
         composite = OUT / "presenter_composite.mp4"
@@ -268,14 +273,7 @@ def main():
     if os.getenv("CINEMATIC_GPU", "").lower() == "true":
         generate_cinematic_scenes(fact, OUT / "ai_scenes")
     make_voice(fact)
-    presenter_video = None
-    if os.getenv("PRESENTER_ENABLED", "false").lower() == "true":
-        presenter_video = render_talking_presenter(
-            narration if (narration := (OUT / "voice_55s.wav" if (OUT / "voice_55s.wav").exists() else AUDIO)) else AUDIO,
-            OUT / "presenter",
-            os.getenv("PRESENTER_IMAGE"),
-        )
-    render_video(fact, presenter_video=presenter_video)
+    render_video(fact)
     if os.getenv("PREVIEW_ONLY", "").lower() == "true":
         print(f"PREVIEW READY: {VIDEO}")
         print("Upload skipped. Inspect the output artifact before choosing publish.")
