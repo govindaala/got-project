@@ -33,6 +33,7 @@ jobs:
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY1 }}
       KAGGLE_ACCELERATOR: ${{ inputs.accelerator || 'NvidiaTeslaT4' }}
+      KAGGLE_KERNEL_SLUG: got-project-gpu-check-${{ github.run_id }}
     steps:
       - name: Check Kaggle credentials are configured
         shell: bash
@@ -118,7 +119,7 @@ kaggle kernels push --help | sed -n "1,180p"
           python - <<'PY'
           import json, os
           metadata = {
-              "id": f"{os.environ['KAGGLE_USERNAME']}/got-project-gpu-check-v2",
+              "id": f"{os.environ['KAGGLE_USERNAME']}/got-project-gpu-check-{os.environ['GITHUB_RUN_ID']}",
               "title": "GOT Project GPU Check",
               "code_file": "gpu_check.py",
               "language": "python",
@@ -144,13 +145,13 @@ kaggle kernels push --help | sed -n "1,180p"
         run: |
           set -euo pipefail
           kaggle kernels push -p kaggle-gpu-kernel --timeout 3600 --accelerator "$KAGGLE_ACCELERATOR"
-          echo "kernel_handle=$KAGGLE_USERNAME/got-project-gpu-check-v2" >> "$GITHUB_OUTPUT"
+          echo "kernel_handle=$KAGGLE_USERNAME/${KAGGLE_KERNEL_SLUG}" >> "$GITHUB_OUTPUT"
 
       - name: Wait for Kaggle GPU run
         shell: bash
         run: |
           set -euo pipefail
-          handle="$KAGGLE_USERNAME/got-project-gpu-check-v2"
+          handle="$KAGGLE_USERNAME/$KAGGLE_KERNEL_SLUG"
           for attempt in $(seq 1 90); do
             status="$(kaggle kernels status "$handle" 2>&1 || true)"
             echo "Poll $attempt/90: $status"
@@ -172,7 +173,7 @@ kaggle kernels push --help | sed -n "1,180p"
         shell: bash
         run: |
           set -euo pipefail
-          kaggle kernels output "$KAGGLE_USERNAME/got-project-gpu-check-v2" -p output --force
+          kaggle kernels output "$KAGGLE_USERNAME/$KAGGLE_KERNEL_SLUG" -p output --force
           test -s output/gpu-report.json
           cat output/gpu-report.json
 
@@ -199,7 +200,7 @@ kaggle kernels push --help | sed -n "1,180p"
             echo "## Kaggle GPU diagnostic"
             echo ""
             echo "- Requested accelerator: $KAGGLE_ACCELERATOR"
-            echo "- Kaggle kernel: $KAGGLE_USERNAME/got-project-gpu-check-v2"
+            echo "- Kaggle kernel: $KAGGLE_USERNAME/${KAGGLE_KERNEL_SLUG}"
             if test -s output/gpu-report.json; then
               echo "- GPU report: downloaded"
               echo ""
