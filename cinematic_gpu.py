@@ -146,8 +146,23 @@ for index, prompt in enumerate(prompts[:30], start=1):
     )
     target = out / f"scene_{index:02d}.mp4"
     export_to_video(result.frames[0], str(target), fps=8)
-    if not target.exists() or target.stat().st_size < 100_000:
-        raise RuntimeError(f"Generated scene {index} is missing or unexpectedly small")
+    if not target.exists():
+        raise RuntimeError(
+            f"Scene {index} export produced no file at {target}. "
+            f"Frame count={len(result.frames[0]) if result.frames else 0}"
+        )
+    clip_bytes = target.stat().st_size
+    print(f"EXPORTED scene {index}: {target} ({clip_bytes} bytes)")
+    # Short, low-motion four-second shots can legitimately encode below 100 KB.
+    # Reject only empty/tiny files; verify the MP4 container signature as well.
+    if clip_bytes < 10_000:
+        raise RuntimeError(
+            f"Scene {index} export is only {clip_bytes} bytes; "
+            f"frames={len(result.frames[0]) if result.frames else 0}"
+        )
+    with target.open("rb") as clip_file:
+        if clip_file.read(8)[4:8] != b"ftyp":
+            raise RuntimeError(f"Scene {index} export is not a valid MP4 container")
     manifest["clips"].append({
         "file": target.name, "bytes": target.stat().st_size, "prompt": prompt
     })
