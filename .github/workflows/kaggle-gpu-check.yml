@@ -54,8 +54,8 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install --upgrade kaggle six
           kaggle --version
-echo "=== Kaggle kernels push options ==="
-kaggle kernels push --help | sed -n "1,180p"
+          echo "=== Kaggle kernels push options ==="
+          kaggle kernels push --help | sed -n "1,180p"
 
       - name: Prepare GPU diagnostic kernel
         shell: bash
