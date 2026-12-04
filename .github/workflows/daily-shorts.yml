@@ -47,16 +47,6 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Read publication request
-        id: request
-        if: github.event_name == 'push'
-        run: |
-          python - <<'PY'
-          import json, os
-          request = json.load(open("publish_request.json", encoding="utf-8"))
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write("preset=" + request["preset"] + "\\n")
-          PY
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
