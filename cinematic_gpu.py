@@ -31,29 +31,45 @@ def _run(
     return result.stdout
 
 
-def _scene_prompts(fact: dict, count: int = 5) -> list[str]:
-    source = fact.get("visual_scenes") or []
-    prompts = []
-    for item in source:
-        text = " ".join(str(item).split())
-        if text and text not in prompts:
-            prompts.append(text)
-        if len(prompts) == count:
-            break
-    while len(prompts) < count:
-        base = prompts[len(prompts) % len(prompts)] if prompts else (
-            "A cinematic Indian current-affairs documentary scene"
-        )
-        variation = [
-            "wide establishing shot, slow dolly-in",
-            "medium shot, slow lateral tracking camera",
-            "low-angle shot, subtle crane movement",
-            "close-up details, shallow depth of field",
-            "aerial establishing shot, smooth forward motion",
-        ][len(prompts) % 5]
-        prompts.append(f"{base}, {variation}, realistic motion, coherent natural movement, 9:16 vertical composition")
-    return prompts
-
+def _scene_prompts(fact: dict, count: int = 30) -> list[str]:
+    # Thirty independent four-second shots: one Kaggle kernel, one model load.
+    shots = [
+        "Establishing aerial view of India's Parliament complex at dawn, Indian flag moving gently, slow cinematic push-in",
+        "Close-up of the Indian Constitution resting on a dark wooden desk, warm side light, slow focus pull",
+        "Wide view of Lok Sabha chamber before a constitutional debate, members as distant non-identifiable figures",
+        "Close-up of a large printed map of India on a legislative committee table, hands carefully unfolding it",
+        "Animated editorial map of India with state boundaries appearing one by one, restrained neutral colors",
+        "Parliament seat icons multiplying uniformly across a clean India map, precise broadcast infographic animation",
+        "Close-up of a calculator, population tables and census documents on a policy analyst's desk",
+        "Documentary street scene in a northern Indian town, citizens walking past public buildings, natural movement",
+        "Documentary street scene in a southern Indian city, busy public square and state transport, natural movement",
+        "Two generic state assembly buildings shown in balanced split screen, slow lateral camera move",
+        "A balanced brass weighing scale with two miniature state maps on either side, subtle movement",
+        "Close-up of a hand tracing state borders on a transparent map sheet, careful measured movement",
+        "Wide view of a state legislative assembly hall, empty seats and central speaker's chair",
+        "Citizens from different regions watching a public news display, faces not individually identifiable",
+        "Close-up of women entering a modern legislative chamber, dignified documentary framing",
+        "A row of empty parliamentary seats with nameplates out of focus, slow tracking shot",
+        "Election officials examining constituency boundary maps and public records at a large table",
+        "Close-up of a pen marking a proposed constituency boundary on a paper map",
+        "A public consultation room with citizens and officials discussing a large wall map",
+        "Aerial view of a long Indian parliamentary avenue with traffic moving slowly, overcast light",
+        "Close-up of a ballot box and inked voter finger as symbolic democratic imagery, no party marks",
+        "A large transparent map overlay across a neutral Indian city skyline, cinematic slow pan",
+        "Judicial gavel and Constitution book on a courtroom desk, dignified light, slow push-in",
+        "Exterior of India's Supreme Court in New Delhi, realistic architecture, slow forward camera movement",
+        "Courtroom silhouettes listening to arguments, judges and lawyers not identifiable, respectful documentary style",
+        "Close-up of constitutional text and handwritten annotations, shallow depth of field",
+        "A group of diverse citizens standing together outside a public institution, hopeful serious mood",
+        "Parliament building at sunset, national flag in foreground, slow cinematic pull-back",
+        "India map with balanced scales and equal-sized state outlines, clean editorial motion graphic",
+        "Final wide cinematic shot of the Constitution of India before the Parliament silhouette, dignified hopeful finish"
+    ]
+    style = "Vertical 9:16, photorealistic high-end Indian political documentary, coherent natural motion, cinematic lighting, subtle camera movement, accurate architecture, no fabricated identifiable politicians, no party logos, no readable generated text."
+    prompts = [f"{shot}. {style}" for shot in shots]
+    if count <= len(prompts):
+        return prompts[:count]
+    return prompts + [f"{prompts[i % len(prompts)]} Alternate documentary camera angle, {style}" for i in range(count - len(prompts))]
 
 def generate_cinematic_scenes(fact: dict, output_dir: str | Path) -> list[Path]:
     username = os.getenv("KAGGLE_USERNAME", "").strip()
@@ -70,7 +86,7 @@ def generate_cinematic_scenes(fact: dict, output_dir: str | Path) -> list[Path]:
     kernel_dir.mkdir(parents=True, exist_ok=True)
     result_dir.mkdir(parents=True, exist_ok=True)
 
-    prompts = _scene_prompts(fact)
+    prompts = _scene_prompts(fact, count=30)
     kernel_code = r'''import json, subprocess, sys, time
 from pathlib import Path
 
@@ -118,14 +134,14 @@ manifest = {
     "vram_gib": round(props.total_memory / 1024**3, 2),
     "clips": []
 }
-for index, prompt in enumerate(prompts[:5], start=1):
-    print(f"Generating cinematic scene {index}/5")
+for index, prompt in enumerate(prompts[:30], start=1):
+    print(f"Generating cinematic scene {index}/30 (four-second target)")
     torch.manual_seed(7300 + index)
     result = pipe(
         prompt=prompt,
         num_videos_per_prompt=1,
-        num_inference_steps=20,
-        num_frames=49,
+        num_inference_steps=12,
+        num_frames=33,
         guidance_scale=6,
     )
     target = out / f"scene_{index:02d}.mp4"
@@ -181,7 +197,7 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2))
     # Bound GitHub runner time. Kaggle CLI currently has no supported cancel command;
     # on timeout, report the last status and stop a queued session in Kaggle UI.
     last_status = ""
-    deadline = time.monotonic() + 60 * 60
+    deadline = time.monotonic() + 165 * 60
     while time.monotonic() < deadline:
         last_status = _run(["kaggle", "kernels", "status", handle], timeout=90, env=env)
         normalized = last_status.lower()
@@ -194,7 +210,7 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2))
         time.sleep(30)
     if not completed:
         raise TimeoutError(
-            "Kaggle GPU job did not complete within 60 minutes. Last status: "
+            "Kaggle GPU job did not complete within 165 minutes. Last status: "
             + last_status.strip()
             + ". Kaggle CLI does not expose a supported cancel command; stop any queued "
               "session from Kaggle's Active Sessions UI before retrying."
@@ -208,7 +224,7 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2))
     if not manifest_path.is_file():
         raise RuntimeError("Kaggle completed without returning the AI scene manifest.")
     clips = sorted(result_dir.glob("scene_*.mp4"))
-    if len(clips) < 5:
-        raise RuntimeError(f"Only {len(clips)} AI clips returned; at least five are required.")
-    print(f"Verified {len(clips)} generated CogVideoX clips on Kaggle GPU.")
+    if len(clips) != 30:
+        raise RuntimeError(f"Only {len(clips)} AI clips returned; exactly 30 are required.")
+    print(f"Verified all {len(clips)} four-second CogVideoX clips on Kaggle GPU.")
     return clips
