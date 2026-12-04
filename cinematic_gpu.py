@@ -71,9 +71,6 @@ def generate_cinematic_scenes(fact: dict, output_dir: str | Path) -> list[Path]:
     result_dir.mkdir(parents=True, exist_ok=True)
 
     prompts = _scene_prompts(fact)
-    (kernel_dir / "scene_prompts.json").write_text(
-        json.dumps(prompts, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
     kernel_code = r'''import json, subprocess, sys, time
 from pathlib import Path
 
@@ -102,7 +99,7 @@ print(
 import diffusers
 print(f"VERSIONS: torch={torch.__version__}, transformers={transformers.__version__}, diffusers={diffusers.__version__}")
 
-prompts = json.loads(Path("/kaggle/working/scene_prompts.json").read_text(encoding="utf-8"))
+prompts = json.loads(__SCENE_PROMPTS_JSON__)
 out = Path("/kaggle/working")
 out.mkdir(parents=True, exist_ok=True)
 
@@ -146,7 +143,7 @@ for index, prompt in enumerate(prompts[:5], start=1):
 (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
 print(json.dumps(manifest, ensure_ascii=False, indent=2))
 '''
-    (kernel_dir / "generate.py").write_text(kernel_code, encoding="utf-8")
+    # Kaggle script kernels do not reliably package arbitrary sidecar files. Embed\n    # the small prompt payload directly in generate.py so the kernel is self-contained.\n    prompt_payload = json.dumps(json.dumps(prompts, ensure_ascii=False))\n    kernel_code = kernel_code.replace("__SCENE_PROMPTS_JSON__", prompt_payload)\n    (kernel_dir / "generate.py").write_text(kernel_code, encoding="utf-8")
     metadata = {
         "id": f"{username}/{KAGGLE_KERNEL_NAME}",
         "title": KAGGLE_KERNEL_NAME,
