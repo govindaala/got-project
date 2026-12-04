@@ -19,10 +19,15 @@ import requests
 
 IST = ZoneInfo("Asia/Kolkata")
 FEEDS = [
-    ("Google News India", "https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en", False),
-    ("Indian Express", "https://indianexpress.com/section/india/feed/", False),
-    ("The Hindu", "https://www.thehindu.com/news/national/feeder/default.rss", False),
-    ("PIB", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3", True),
+    ("BBC Hindi", "https://feeds.bbci.co.uk/hindi/rss.xml", False, "hi"),
+    ("Dainik Bhaskar", "https://www.bhaskar.com/rss-feed/1061/", False, "hi"),
+    ("Amar Ujala", "https://www.amarujala.com/rss/breaking-news.xml", False, "hi"),
+    ("Aaj Tak", "https://www.aajtak.in/rssfeeds?id=home", False, "hi"),
+    ("Live Hindustan", "https://feed.livehindustan.com/rss/3127", False, "hi"),
+    ("Google News India", "https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en", False, "en"),
+    ("Indian Express", "https://indianexpress.com/section/india/feed/", False, "en"),
+    ("The Hindu", "https://www.thehindu.com/news/national/feeder/default.rss", False, "en"),
+    ("PIB", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3", True, "en"),
 ]
 HEADERS = {"User-Agent": "DailyIndiaNewsBot/1.0 (+https://github.com/govindaala/got-project)"}
 STOP = {
@@ -61,7 +66,7 @@ def collect_items(now: datetime | None = None) -> list[dict]:
     items = []
     session = requests.Session()
     session.headers.update(HEADERS)
-    for publisher, url, official in FEEDS:
+    for publisher, url, official, language in FEEDS:
         try:
             response = session.get(url, timeout=(8, 18))
             response.raise_for_status()
@@ -70,12 +75,16 @@ def collect_items(now: datetime | None = None) -> list[dict]:
                 title = clean(entry.get("title", ""), 220)
                 summary = clean(entry.get("summary", "") or entry.get("description", ""), 650)
                 link = entry.get("link", "")
+                source_meta = entry.get("source", {}) or {}
+                source_url = source_meta.get("href", "") if hasattr(source_meta, "get") else ""
+                source_name = source_meta.get("title", "") if hasattr(source_meta, "get") else ""
                 when = published_at(entry)
                 if not title or not link or when < cutoff:
                     continue
-                domain = (urlparse(link).netloc or urlparse(url).netloc).lower()
+                domain = (urlparse(source_url or link).netloc or urlparse(url).netloc).lower()
                 items.append({
-                    "publisher": publisher, "domain": domain, "official": official,
+                    "publisher": clean(source_name, 100) or publisher,
+                    "domain": domain, "official": official, "language": language,
                     "title": title, "summary": summary, "url": link, "published": when,
                 })
         except Exception as exc:
@@ -91,7 +100,8 @@ def _similarity(a: dict, b: dict) -> float:
 
 
 def select_verified_story(items: list[dict]) -> dict:
-    ranked = sorted(items, key=lambda x: x["published"], reverse=True)
+    # Prefer Hindi-language reporting when stories are similarly recent.
+    ranked = sorted(items, key=lambda x: (x["published"], x.get("language") == "hi"), reverse=True)
     for candidate in ranked:
         related = [x for x in ranked if x["domain"] != candidate["domain"] and _similarity(candidate, x) >= 0.22]
         sources = {candidate["domain"]} | {x["domain"] for x in related}
