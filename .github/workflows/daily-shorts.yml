@@ -24,11 +24,12 @@ on:
         required: true
         type: choice
         options:
+          - daily_news
           - daily_fact
           - delimitation_2026
           - delimitation_sc_review_2026
           - delimitation_critical_2026
-        default: daily_fact
+        default: daily_news
 
 permissions:
   contents: read
@@ -57,7 +58,9 @@ jobs:
         run: pip install -r requirements.txt
       - name: Build and publish Short
         env:
-          CONTENT_PRESET: ${{ github.event_name == 'push' && 'delimitation_critical_2026' || (inputs.content_preset == 'delimitation_sc_review_2026' && 'delimitation_sc_review_2026' || (inputs.content_preset == 'delimitation_2026' && 'delimitation_2026' || (inputs.content_preset == 'delimitation_critical_2026' && 'delimitation_critical_2026' || ''))) }}
+          CONTENT_PRESET: ${{ github.event_name == 'workflow_dispatch' && inputs.content_preset || (github.event_name == 'push' && 'delimitation_critical_2026' || 'daily_news') }}
+          EXECUTION_DEVICE: auto
+          WHISPER_MODEL: base
           YT_CLIENT_SECRETS_JSON: ${{ secrets.JSON1 }}
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
           CHECK_CONNECTION_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'connection_check' }}
