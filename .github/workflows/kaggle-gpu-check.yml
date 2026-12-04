@@ -21,6 +21,7 @@ concurrency:
 
 jobs:
   kaggle-gpu:
+    environment: YT_TOKEN_ID
     runs-on: ubuntu-latest
     timeout-minutes: 75
     env:
