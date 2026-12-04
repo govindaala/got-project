@@ -66,25 +66,34 @@ python -m unittest discover -s tests -v
 Keep OAuth files private. GitHub Environment secret values cannot be read back after saving; retain a secure local copy.
 
 
-## AI editorial and cinematic documentary mode
+## Local, zero-paid-API AI cinematic mode
 
-Daily news mode now has two optional OpenAI-backed stages:
+The paid OpenAI text and image API integrations have been removed from the video
+pipeline. The project does not require an AI API key, paid inference credits, or a
+hosted AI provider.
 
-1. `editorial.py` sends the selected headline, RSS summary, source URLs and verification metadata to a text model. The prompt forbids invented government/opposition positions or public-impact claims and asks for a 45–60 second Hindi script plus claims that need manual checking.
-2. `cinematic_visuals.py` requests up to three vertical 9:16 photorealistic editorial stills. The existing Pillow renderer places these stills behind Hindi captions and applies a subtle Ken Burns zoom. If the image API is unavailable, the local illustrated renderer remains available.
+Optional local components:
+- **Ollama + Qwen 2.5 7B Instruct**: local Hindi editorial rewrite, when installed.
+- **SDXL-Turbo + Diffusers**: local 9:16 cinematic editorial still generation on a
+  CUDA or Apple MPS device.
+- **Piper**: local Hindi narration.
+- **Faster-Whisper**: local word-level Hindi caption timing.
+- **Pillow + FFmpeg**: scene composition, transitions, camera motion, audio mix,
+  and final 1080x1920 MP4 encoding.
+- **CPU/GPU auto selection**: local inference and NVENC encoding use available
+  hardware and fall back to CPU when required.
 
-Configure GitHub Environment secret `OPENAI_API_KEY` in the existing `YT_TOKEN_ID` environment to enable both stages. Without it, the news engine uses its conservative RSS-based script and local illustrations. Image generation and text editing use paid API usage and may incur charges. Optional repository/environment variables:
-- `NEWS_EDITOR_MODEL` (default `gpt-4.1-mini`)
-- `NEWS_IMAGE_MODEL` (default `gpt-image-1`)
+See [LOCAL_AI_SETUP.md](LOCAL_AI_SETUP.md) for one-time installation. SDXL-Turbo
+weights are downloaded from the public Hugging Face model repository without an
+API key. The image model is optional: if it is absent or the machine has no
+supported accelerator, the existing offline graphics renderer is used.
 
-The AI editor only sees the RSS headline/summary and URLs; it does not independently open and read every linked article. Its `claims_to_verify` list is a human-review checklist, not proof that claims have been verified. Do not treat AI-generated scenes as documentary photographs of actual events. They are illustrative visuals and must not be presented as evidence or real event footage.
-
-## First-run checklist
-
-1. Add `OPENAI_API_KEY` to the `YT_TOKEN_ID` GitHub Environment if you want AI narration and cinematic stills.
-2. Run Actions manually in `preview` mode with `daily_news`.
-3. Inspect the generated script, source URLs, images, captions, audio and duration in the artifact.
-4. Only then run `publish`. Scheduled runs create a preview artifact by default and do not upload publicly. To enable unattended public uploads later, explicitly set repository variable `AUTO_PUBLISH_DAILY=true`. Manual workflow runs can still select `publish` when you intentionally want to upload.
+The GitHub-hosted Actions runner is CPU-only; it cannot access the GPU in your
+personal computer. For the best local cinematic render, run the project on the
+computer where the model weights and GPU are installed. SDXL-Turbo produces still
+images, not generated moving footage; the renderer animates them with scene cuts,
+Ken Burns movement, captions, narration and FFmpeg. Generated images are illustrative,
+not actual footage or documentary evidence.
 
 Run tests:
 ```bash
