@@ -104,14 +104,36 @@ def _similarity(a: dict, b: dict) -> float:
     return len(left & right) / max(1, len(left | right))
 
 
+IMPORTANCE_TERMS = [
+    "संसद", "लोकसभा", "राज्यसभा", "सरकार", "प्रधानमंत्री", "सुप्रीम कोर्ट",
+    "उच्चतम न्यायालय", "बजट", "आरबीआई", "रिजर्व बैंक", "चुनाव", "किसान",
+    "रोजगार", "महंगाई", "अर्थव्यवस्था", "नीति", "योजना", "रक्षा", "सुरक्षा",
+    "बाढ़", "भूकंप", "रेल", "जीएसटी", "शिक्षा", "स्वास्थ्य", "cabinet",
+    "parliament", "supreme court", "budget", "reserve bank", "election",
+    "farmers", "jobs", "inflation", "economy", "policy", "defence", "defense",
+]
+
+
 def select_verified_story(items: list[dict]) -> dict:
-    # Prefer Hindi-language reporting when stories are similarly recent.
-    ranked = sorted(items, key=lambda x: (x["published"], x.get("language") == "hi"), reverse=True)
+    # Rank verified candidates by public importance, independent corroboration,
+    # and recency; prefer Hindi reporting when the score is otherwise equal.
+    now = datetime.now(IST)
+    candidates = []
+    ranked = sorted(items, key=lambda x: x["published"], reverse=True)
     for candidate in ranked:
         related = [x for x in ranked if x["domain"] != candidate["domain"] and _similarity(candidate, x) >= 0.22]
         sources = {candidate["domain"]} | {x["domain"] for x in related}
         if len(sources) >= 2 or candidate["official"]:
-            return {"lead": candidate, "corroborating": related[:3], "source_count": len(sources)}
+            text = (candidate["title"] + " " + candidate.get("summary", "")).lower()
+            importance = sum(1 for term in IMPORTANCE_TERMS if term in text)
+            age_hours = max(0.0, (now - candidate["published"]).total_seconds() / 3600)
+            score = min(len(sources), 4) * 4 + min(importance, 6) * 1.5 + max(0.0, 30 - age_hours) / 30
+            if candidate.get("language") == "hi":
+                score += 0.25
+            candidates.append((score, candidate, related, len(sources)))
+    if candidates:
+        _score, lead, related, source_count = max(candidates, key=lambda item: item[0])
+        return {"lead": lead, "corroborating": related[:3], "source_count": source_count}
     raise RuntimeError(
         "आज की खबरों के लिए दो स्वतंत्र प्रकाशक नहीं मिले और कोई उपयुक्त आधिकारिक प्राथमिक स्रोत भी उपलब्ध नहीं है। "
         "असत्यापित खबर पर वीडियो प्रकाशित नहीं किया गया।"
