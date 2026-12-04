@@ -1,70 +1,67 @@
-# Open-source cinematic video stack
+# Open-source video and image engine integration
 
-## Important: Sora is not open source
+## Integration status
 
-OpenAI Sora is a proprietary product/model, not a public source-code and weights
-package that can be copied into this repository. We must not claim to embed Sora.
-The project instead uses independently released open models and their own
-licenses/checkpoints.
+The repository now contains a resource-aware registry and lazy Diffusers loader.
+A registered backend is not proof that its weights are downloaded or that its
+inference has passed on Kaggle. Heavy models are not installed together on the
+GitHub CPU runner.
 
-## Pipeline roles
+## Video engines
 
-| Stage | Project | Role |
+| Backend | Purpose | State |
 |---|---|---|
-| Script/story structure | MoneyPrinterTurbo, MoneyPrinter, ShortGPT | Reuse ideas/modules for script-to-video orchestration; keep our Hindi fact-checking and source gates |
-| Main moving B-roll | CogVideoX 2B (current Kaggle T4 target) | Practical first backend for short generated shots |
-| Higher-quality B-roll upgrade | Wan 2.2 TI2V-5B | Optional backend when VRAM and runtime support it; do not assume it fits a 16 GB T4 |
-| Research / high-memory backend | Open-Sora | Optional high-memory experiments, not the T4 default |
-| Presenter lip-sync | Tencent MuseTalk 1.5 | Audio-driven mouth movement on a portrait/video; separate stage from B-roll |
-| Alternative lip-sync research | ByteDance LatentSync 1.5 | Evaluate separately; upstream README reports 8 GB minimum for 1.5 and 18 GB for 1.6 |
-| Hindi voice | Piper | Local narration; no paid voice API |
-| Captions | Faster-Whisper + SRT | Speech alignment and Hindi subtitles |
-| Finishing | FFmpeg | Scene edit, colour, sound mix, transitions, 1080x1920 H.264 |
+| CogVideoX-2B | Text-to-video | Existing first smoke-test backend |
+| Wan 2.2 TI2V-5B | Text/image-to-video | Registered; disabled pending isolated runtime verification |
+| HunyuanVideo 1.5 | Text-to-video | Registered; disabled pending official runtime and license verification |
+| LTX-Video 0.9.8 2B distilled | Text/image-to-video | Registered; disabled pending checkpoint/runtime verification |
+| AnimateDiff + SD 1.5 | Image-to-video animation | Registered; disabled; needs a compatible base checkpoint and motion adapter |
 
-## Five repository integration policy
+The manager selects only an enabled backend whose configured minimum VRAM fits
+the detected CUDA device. It does not silently run video diffusion on CPU.
+Load one heavy video model at a time and release it before loading another.
 
-MoneyPrinterTurbo, ShortGPT, MoneyPrinter, Open-Sora and CogVideo are not five
-interchangeable video models. The first three are workflow/application codebases;
-Open-Sora and CogVideo provide video-generation model code/checkpoints. Reuse
-modules only after license and dependency review. Do not copy whole repositories
-or install every requirements file into one Python environment: conflicting
-PyTorch/CUDA/dependency versions are likely. Keep each heavy model in an isolated
-environment or container and exchange MP4/WAV/JSON artifacts.
+## Image and conditioning engines
 
-## Current runtime plan
+- SDXL-Turbo: existing local still-generation path in cinematic_visuals.py.
+- ControlNet: optional SDXL Canny/edge conditioning when both a compatible local
+  ControlNet checkpoint and a control image are configured.
+- LoRA: optional Diffusers adapter loading; LoRA and base checkpoint families
+  must match.
 
-1. Kaggle kernel metadata selects the accelerator. The CLI push command must not
-   pass undocumented accelerator flags; machine_shape belongs in kernel-metadata.json.
-2. Verify torch.cuda.is_available(), device name, VRAM and a real CUDA tensor
-   operation before loading a video model.
-3. Run CogVideoX B-roll clips and write a manifest containing model, prompt,
-   seed, GPU name and file hashes.
-4. Create narration with Piper and align captions with Whisper.
-5. Run MuseTalk 1.5 as a separate audio-driven presenter stage. Set
-   MUSETALK_DIR and PRESENTER_IMAGE; install upstream checkpoints and
-   dependencies separately. The image must be a synthetic fictional presenter
-   or a real person whose permission has been obtained.
-6. Composite the presenter with the generated B-roll, mix narration/music/SFX,
-   render vertical 1080x1920 and run duration/audio/video validation.
-7. Only publish after the MP4 passes validation and the preview is inspected.
+## Other stages
 
-## Licensing and disclosure
+- Piper: Hindi narration.
+- Faster-Whisper: transcription/alignment and captions.
+- MuseTalk 1.5: optional synthetic presenter lip-sync, not B-roll generation.
+- FFmpeg: CPU-first editing and final vertical 1080x1920 H.264 render; NVENC
+  only when the runtime exposes it.
+- GitHub Actions CPU: orchestration, script processing, TTS, subtitles, FFmpeg,
+  tests, and artifact packaging.
+- Kaggle GPU: diffusion inference. TPU is not treated as a CUDA GPU.
 
-- Check the exact code and weight license for each model revision before
-  monetized publication. Code license and checkpoint license can differ.
-- MuseTalk's upstream README states the code is MIT and discusses commercial
-  use of its trained weights, while also requiring compliance with licenses
-  for its other model components and datasets.
-- AI-generated presenter footage must be disclosed as synthetic. Never animate
-  a real public figure or another identifiable person without permission.
-- Generated B-roll is illustrative, not documentary evidence. Preserve source
-  links and attribution for factual claims and any external assets.
+## Diagnostics
 
-## Not yet a completed feature
+    from video_engine_manager import plan_video_engine, engine_status
+    print(engine_status())
+    print(plan_video_engine())
 
-This file documents the intended modular stack. It does not mean that Wan,
-Open-Sora or MuseTalk has already been installed, benchmarked, or successfully
-run on the current Kaggle kernel. The first acceptance milestone must be five returned CogVideoX clips. The
-presenter stage is only an adapter at this point: it must be installed on the
-same GPU execution host, configured with a portrait, and validated before a
-photorealistic talking-presenter upload can be claimed.
+Set VIDEO_ENGINE to request an enabled engine. Disabled or under-memory models
+are not loaded. The plan explains why no model was selected.
+
+## Licensing
+
+- Wan 2.2 code repository: Apache-2.0; verify selected checkpoint/model-card terms.
+- LTX-Video v0.9.x code: Apache-2.0; weights have separate terms. LTX-2.x and
+  LTX-2.5 use separate community-license terms.
+- HunyuanVideo 1.5: Tencent community license, not Apache-2.0; verify territory
+  and commercial-use terms before monetized publishing.
+- AnimateDiff and ControlNet: inspect code, base checkpoint, and motion/control
+  checkpoint terms independently.
+- SDXL-Turbo and every LoRA: verify exact model-card terms before use.
+
+## Validation
+
+Unit tests validate registry, fallback selection, and VRAM gating. They do not
+prove a model runs on Kaggle. Keep optional video backends disabled until each
+has its own short smoke test that returns a valid MP4 and machine-readable report.
