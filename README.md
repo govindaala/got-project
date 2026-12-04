@@ -46,3 +46,32 @@ The scheduled workflow uses GitHub's IANA timezone support for 09:00 Asia/Kolkat
 - The initial facts file is a small starter pool. Expand it with reviewed, reputable sources before treating this as a high-volume facts channel.
 - The pipeline will fail safely if a required secret, provider credit, model, or OAuth token is unavailable. It does not claim success unless YouTube returns a video ID.
 - Check YouTube's current API policies and channel eligibility before enabling unattended public uploads.
+
+
+## Daily India news mode (added)
+
+The scheduled 09:00 Asia/Kolkata run now selects `daily_news` rather than the rotating facts pool.
+The news engine reads RSS feeds from Google News India, Indian Express, The Hindu and PIB.
+It selects a recent story only when it finds at least two distinct publisher domains, or a
+single official PIB primary-source item. If that minimum check fails, it stops rather than
+inventing a story. The selected headline, available feed summary and source URLs are carried
+into the script/video description. This is an automated first-pass filter, not a substitute
+for a human fact-check; inspect the artifact and source links before relying on sensitive or
+high-impact claims.
+
+For manual runs, choose `daily_news` in the workflow input. `daily_fact` remains available.
+
+## CPU/GPU hybrid execution (added)
+
+- `EXECUTION_DEVICE=auto` prefers CUDA when PyTorch detects it, then Apple MPS, otherwise CPU.
+- Faster-Whisper uses CUDA/float16 when detected and retries CPU/int8 if model initialization fails.
+- FFmpeg uses NVIDIA NVENC only when both the encoder and an NVIDIA device are detected.
+- If final NVENC encoding fails, the same render is retried with CPU/libx264.
+- GitHub-hosted `ubuntu-latest` is treated as CPU-only unless a GPU is actually exposed; no GPU is assumed.
+- PIL scene drawing and much of the current animation pipeline remain CPU work. This is hybrid execution,
+  not a claim that every task is accelerated by a GPU.
+
+Run local checks with:
+```bash
+python -m unittest discover -s tests -v
+```
