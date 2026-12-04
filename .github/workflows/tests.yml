@@ -3,7 +3,7 @@ name: Daily News Engine Tests
 on:
   pull_request:
   push:
-    branches: [feat/cpu-gpu-daily-india-news]
+    branches: ["**"]
 
 permissions:
   contents: read
