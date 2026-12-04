@@ -155,7 +155,7 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2))
         "kernel_type": "script",
         "is_private": True,
         "enable_gpu": True,
-        "machine_shape": os.getenv("KAGGLE_ACCELERATOR", "NvidiaTeslaT4"),
+        "machine_shape": os.getenv("KAGGLE_ACCELERATOR", "NvidiaL4"),
         "enable_internet": True,
         "dataset_sources": [],
         "competition_sources": [],
@@ -172,7 +172,7 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2))
     env["KAGGLE_API_TOKEN"] = token
     handle = f"{username}/{KAGGLE_KERNEL_NAME}"
     _run(
-        ["kaggle", "kernels", "push", "-p", str(kernel_dir), "--accelerator", "NvidiaTeslaT4"],
+        ["kaggle", "kernels", "push", "-p", str(kernel_dir)],
         timeout=900, env=env,
     )
 
