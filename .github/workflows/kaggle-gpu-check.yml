@@ -26,17 +26,17 @@ jobs:
     timeout-minutes: 75
     env:
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
-      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
       KAGGLE_ACCELERATOR: ${{ inputs.accelerator }}
     steps:
       - name: Check Kaggle credentials are configured
         shell: bash
         run: |
-          if [[ -z "$KAGGLE_USERNAME" || -z "$KAGGLE_KEY" ]]; then
-            echo "::error::Add KAGGLE_USERNAME and KAGGLE_KEY in GitHub repository Settings > Secrets and variables > Actions."
+          if [[ -z "$KAGGLE_USERNAME" || -z "$KAGGLE_API_TOKEN" ]]; then
+            echo "::error::Add KAGGLE_USERNAME and the full Kaggle API token in the YT_TOKEN_ID environment secrets (stored as KAGGLE_KEY).
             exit 1
           fi
-          echo "Kaggle credentials are present (values are not printed)."
+          echo "Kaggle username and API token are present (values are not printed)."
 
       - name: Set up Python
         uses: actions/setup-python@v5
