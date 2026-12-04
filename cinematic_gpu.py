@@ -146,7 +146,6 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2))
         "is_private": True,
         "enable_gpu": True,
         "enable_internet": True,
-        "machine_shape": os.getenv("KAGGLE_ACCELERATOR", "NvidiaTeslaT4"),
         "dataset_sources": [],
         "competition_sources": [],
         "kernel_sources": [],
@@ -162,7 +161,7 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2))
     env["KAGGLE_API_TOKEN"] = token
     handle = f"{username}/{KAGGLE_KERNEL_NAME}"
     _run(
-        ["kaggle", "kernels", "push", "-p", str(kernel_dir), "--timeout", "3600"],
+        ["kaggle", "kernels", "push", "-p", str(kernel_dir), "--timeout", "3600", "--accelerator", os.getenv("KAGGLE_ACCELERATOR", "NvidiaTeslaT4")],
         timeout=900, env=env,
     )
 
@@ -177,7 +176,7 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2))
             raise RuntimeError("Kaggle CogVideoX inference failed; no slideshow fallback is allowed.")
         time.sleep(30)
     if not completed:
-        _run(["kaggle", "kernels", "logs", handle], timeout=180)
+        _run(["kaggle", "kernels", "logs", handle], timeout=180, env=env)
         raise RuntimeError("Kaggle CogVideoX inference exceeded the polling window.")
 
     _run(
