@@ -210,4 +210,5 @@ def render_documentary(fact: dict, audio_path: str | Path, output_path: str | Pa
         "-pix_fmt", "yuv420p", str(silent)
     ], check=True)
     captions = make_captions(audio, fact.get("script", ""), duration, work)
+    (work / "headline.txt").write_text(str(fact.get("headline") or fact.get("topic") or ""), encoding="utf-8")
     return {"video": str(silent), "captions": str(captions), "duration": duration, "assets": len(images)}
