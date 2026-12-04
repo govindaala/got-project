@@ -80,17 +80,25 @@ from pathlib import Path
 # Kaggle's base image supplies CUDA/PyTorch. Install only the inference stack.
 subprocess.check_call([
     sys.executable, "-m", "pip", "install", "--quiet",
-    "diffusers==0.32.2", "transformers>=4.45.0", "accelerate>=1.1.0",
-    "imageio-ffmpeg", "sentencepiece"
+    "six==1.17.0", "diffusers==0.32.2", "transformers==4.46.3",
+    "accelerate==1.1.1", "imageio-ffmpeg", "sentencepiece"
 ])
 
+# Fail before downloading model weights if the pinned stack is incompatible.
+import transformers
+from transformers.utils import FLAX_WEIGHTS_NAME
 import torch
 from diffusers import CogVideoXPipeline
 from diffusers.utils import export_to_video
 
 assert torch.cuda.is_available(), "Kaggle GPU is unavailable; refusing CPU fallback."
+gpu_count = torch.cuda.device_count()
 props = torch.cuda.get_device_properties(0)
-print(f"REAL GPU INFERENCE: {props.name}, {props.total_memory / 1024**3:.1f} GiB VRAM")
+print(
+    f"GPU PREFLIGHT PASSED: {props.name}, {props.total_memory / 1024**3:.1f} GiB VRAM, "
+    f"visible CUDA devices={gpu_count}"
+)
+print(f"VERSIONS: torch={torch.__version__}, transformers={transformers.__version__}, diffusers=0.32.2")
 
 prompts = json.loads(Path("/kaggle/working/scene_prompts.json").read_text(encoding="utf-8"))
 out = Path("/kaggle/working")
@@ -156,29 +164,38 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2))
         json.dumps(metadata, indent=2), encoding="utf-8"
     )
 
-    _run([sys.executable, "-m", "pip", "install", "--quiet", "--upgrade", "kaggle"], timeout=900)
+    _run([sys.executable, "-m", "pip", "install", "--quiet", "--upgrade", "six==1.17.0", "kaggle"], timeout=900)
     env = os.environ.copy()
     env["KAGGLE_USERNAME"] = username
     env["KAGGLE_API_TOKEN"] = token
     handle = f"{username}/{KAGGLE_KERNEL_NAME}"
     _run(
-        ["kaggle", "kernels", "push", "-p", str(kernel_dir)],
+        ["kaggle", "kernels", "push", "-p", str(kernel_dir), "--accelerator", "NvidiaTeslaT4"],
         timeout=900, env=env,
     )
 
     completed = False
-    for attempt in range(150):
-        status = _run(["kaggle", "kernels", "status", handle], timeout=120, env=env)
-        if "complete" in status.lower() or "success" in status.lower():
+    # Bound GitHub runner time. Kaggle CLI currently has no supported cancel command;
+    # on timeout, report the last status and stop a queued session in Kaggle UI.
+    last_status = ""
+    deadline = time.monotonic() + 10 * 60
+    while time.monotonic() < deadline:
+        last_status = _run(["kaggle", "kernels", "status", handle], timeout=90, env=env)
+        normalized = last_status.lower()
+        if "complete" in normalized or "success" in normalized:
             completed = True
             break
-        if "error" in status.lower() or "failed" in status.lower():
+        if "error" in normalized or "failed" in normalized:
             _run(["kaggle", "kernels", "logs", handle], timeout=180, env=env)
             raise RuntimeError("Kaggle CogVideoX inference failed; no slideshow fallback is allowed.")
-        time.sleep(30)
+        time.sleep(20)
     if not completed:
-        _run(["kaggle", "kernels", "logs", handle], timeout=180, env=env)
-        raise RuntimeError("Kaggle CogVideoX inference exceeded the polling window.")
+        raise TimeoutError(
+            "Kaggle GPU job did not complete within 10 minutes. Last status: "
+            + last_status.strip()
+            + ". Kaggle CLI does not expose a supported cancel command; stop any queued "
+              "session from Kaggle's Active Sessions UI before retrying."
+        )
 
     _run(
         ["kaggle", "kernels", "output", handle, "-p", str(result_dir), "--force"],
