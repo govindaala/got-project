@@ -154,25 +154,51 @@ def _background():
 
 _BG = None
 
+CINEMATIC_IMAGE_CACHE = {}
+
 def draw_scene(fact, sentence, kind, t, frame, scene_no, scene_count):
-    # Reuse a pre-rendered gradient; animate the foreground and stars per frame.
-    im = _background().copy()
-    d=ImageDraw.Draw(im)
-    for i in range(24):
-        x=(i*139+frame*2)%W; y=(i*197+frame)%H
-        d.ellipse((x,y,x+3,y+3),fill=(95,135,175))
-    # floor and scene-specific illustration
-    d.ellipse((-90,1030,810,1370),fill=(23,48,77))
-    if kind=="parliament": draw_parliament(d,t)
-    elif kind=="seats": draw_seat_chart(d,t)
-    elif kind=="balance": draw_balance(d,t)
-    elif kind=="women": draw_women(d,t)
-    elif kind=="vote": draw_vote(d,t)
-    elif kind=="constitution": draw_constitution(d,t)
-    else: draw_india(d,t)
-    # A small animated reporter walks across the bottom throughout the video
-    x=70+int((frame*3.0)%(W-140))
-    draw_person(d,x,945,t,color=(255,197,126),scale=.68,walking=True)
+    # AI-generated documentary stills receive a subtle Ken Burns zoom. If the
+    # image API is not configured, keep the deterministic local illustration.
+    stills = fact.get("cinematic_images", [])
+    documentary_background = False
+    if stills:
+        path = stills[min(scene_no, len(stills) - 1)]
+        try:
+            if path not in CINEMATIC_IMAGE_CACHE:
+                CINEMATIC_IMAGE_CACHE[path] = Image.open(path).convert("RGB")
+            source = CINEMATIC_IMAGE_CACHE[path]
+            scale = max(W / source.width, H / source.height) * (1.0 + 0.035 * math.sin(t * 0.35))
+            resized = source.resize((int(source.width * scale), int(source.height * scale)), Image.Resampling.LANCZOS)
+            left = max(0, (resized.width - W) // 2)
+            top = max(0, (resized.height - H) // 2)
+            im = resized.crop((left, top, left + W, top + H))
+            shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            sd = ImageDraw.Draw(shade)
+            sd.rectangle((0, 0, W, 220), fill=(0, 0, 0, 115))
+            sd.rectangle((0, 1010, W, H), fill=(0, 0, 0, 150))
+            im = Image.alpha_composite(im.convert("RGBA"), shade).convert("RGB")
+            documentary_background = True
+        except Exception as exc:
+            print(f"Could not load cinematic still {path}: {exc}")
+            im = _background().copy()
+    else:
+        im = _background().copy()
+
+    d = ImageDraw.Draw(im)
+    if not documentary_background:
+        for i in range(24):
+            x=(i*139+frame*2)%W; y=(i*197+frame)%H
+            d.ellipse((x,y,x+3,y+3),fill=(95,135,175))
+        d.ellipse((-90,1030,810,1370),fill=(23,48,77))
+        if kind=="parliament": draw_parliament(d,t)
+        elif kind=="seats": draw_seat_chart(d,t)
+        elif kind=="balance": draw_balance(d,t)
+        elif kind=="women": draw_women(d,t)
+        elif kind=="vote": draw_vote(d,t)
+        elif kind=="constitution": draw_constitution(d,t)
+        else: draw_india(d,t)
+        x=70+int((frame*3.0)%(W-140))
+        draw_person(d,x,945,t,color=(255,197,126),scale=.68,walking=True)
     # top headline and current narration beat
     d.rounded_rectangle((24,28,W-24,190),radius=26,fill=(5,13,32),outline=(117,174,220),width=3)
     text_center(d,fact.get("headline",fact.get("topic","परिसीमन")),55,font(32,True))

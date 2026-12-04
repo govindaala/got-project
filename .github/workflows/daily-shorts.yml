@@ -1,6 +1,8 @@
 name: Daily Hindi Facts Short
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
     paths:
@@ -24,11 +26,12 @@ on:
         required: true
         type: choice
         options:
+          - daily_news
           - daily_fact
           - delimitation_2026
           - delimitation_sc_review_2026
           - delimitation_critical_2026
-        default: daily_fact
+        default: daily_news
 
 permissions:
   contents: read
@@ -38,7 +41,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install system packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+      - name: Run automated tests
+        run: python -m unittest discover -s tests -v
+
   build-and-publish:
+    if: github.event_name != 'pull_request'
     environment:
       name: YT_TOKEN_ID
     runs-on: ubuntu-latest
@@ -57,11 +80,16 @@ jobs:
         run: pip install -r requirements.txt
       - name: Build and publish Short
         env:
-          CONTENT_PRESET: ${{ github.event_name == 'push' && 'delimitation_critical_2026' || (inputs.content_preset == 'delimitation_sc_review_2026' && 'delimitation_sc_review_2026' || (inputs.content_preset == 'delimitation_2026' && 'delimitation_2026' || (inputs.content_preset == 'delimitation_critical_2026' && 'delimitation_critical_2026' || ''))) }}
+          CONTENT_PRESET: ${{ github.event_name == 'workflow_dispatch' && inputs.content_preset || (github.event_name == 'push' && 'delimitation_critical_2026' || 'daily_news') }}
+          EXECUTION_DEVICE: auto
+          WHISPER_MODEL: base
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          NEWS_EDITOR_MODEL: ${{ vars.NEWS_EDITOR_MODEL || 'gpt-4.1-mini' }}
+          NEWS_IMAGE_MODEL: ${{ vars.NEWS_IMAGE_MODEL || 'gpt-image-1' }}
           YT_CLIENT_SECRETS_JSON: ${{ secrets.JSON1 }}
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
           CHECK_CONNECTION_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'connection_check' }}
-          PREVIEW_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'preview' }}
+          PREVIEW_ONLY: ${{ (github.event_name == 'workflow_dispatch' && inputs.mode == 'preview') || (github.event_name == 'schedule' && vars.AUTO_PUBLISH_DAILY != 'true') }}
         run: python main.py
       - name: Save rendered video for inspection
         if: always()

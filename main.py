@@ -12,6 +12,7 @@ from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 from cartoon_video import create_cartoon_animation
+from hardware import ffmpeg_encoder_args, ffmpeg_video_encoder, log_hardware_plan
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "output"
@@ -31,6 +32,9 @@ def require_env(name):
 
 def choose_fact():
     preset = os.getenv("CONTENT_PRESET", "").strip()
+    if preset == "daily_news":
+        from news_engine import build_daily_news
+        return build_daily_news()
     if preset == "delimitation_critical_2026":
         return {
             "topic": "परिसीमन: लोकतंत्र किसकी निजी संपत्ति?",
@@ -90,6 +94,7 @@ def make_voice(fact):
     )
 
 def render_video(fact):
+    log_hardware_plan()
     silent = OUT / "cartoon_silent.mp4"
     narration = AUDIO
     probe = subprocess.run([
@@ -106,6 +111,13 @@ def render_video(fact):
             str(slowed)
         ], check=True)
         narration = slowed
+    if fact.get("visual_scenes"):
+        try:
+            from cinematic_visuals import generate_news_stills
+            fact["cinematic_images"] = generate_news_stills(fact, OUT)
+        except Exception as exc:
+            print(f"Cinematic image generation unavailable; using local scenes: {exc}")
+            fact["cinematic_images"] = []
     create_cartoon_animation(fact, narration, silent, OUT)
     final_probe = subprocess.run([
         "ffprobe", "-v", "error", "-show_entries", "format=duration",
@@ -117,14 +129,29 @@ def render_video(fact):
             f"Audio is only {final_duration:.1f}s after timing adjustment; "
             "refusing to publish a Short below 55 seconds."
         )
-    subprocess.run([
+    encode_command = [
         "ffmpeg", "-y", "-i", str(silent), "-i", str(narration),
         "-vf", "scale=1080:1920:flags=lanczos,format=yuv420p",
         "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+        *ffmpeg_encoder_args(),
         "-c:a", "aac", "-b:a", "192k", "-shortest",
         "-movflags", "+faststart", str(VIDEO)
-    ], check=True)
+    ]
+    try:
+        subprocess.run(encode_command, check=True)
+    except subprocess.CalledProcessError:
+        if ffmpeg_video_encoder() == "libx264":
+            raise
+        print("GPU video encoding failed; retrying the same render with CPU/libx264.")
+        encode_command = [
+            "ffmpeg", "-y", "-i", str(silent), "-i", str(narration),
+            "-vf", "scale=1080:1920:flags=lanczos,format=yuv420p",
+            "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+            *ffmpeg_encoder_args(force_cpu=True),
+            "-c:a", "aac", "-b:a", "192k", "-shortest",
+            "-movflags", "+faststart", str(VIDEO)
+        ]
+        subprocess.run(encode_command, check=True)
     print("Finished: 55-second minimum animated cartoon Short with Hindi narration.")
 
 def youtube_client():
@@ -182,7 +209,7 @@ def upload(fact):
     body = {
         "snippet": {
             "title": fact["headline"][:95] + " #Shorts",
-            "description": f'{fact["script"]}\n\nस्रोत: {fact["source"]}\n\n#Shorts #HindiFacts #AmazingFacts',
+            "description": f'{fact["script"]}\n\nस्रोत: {fact["source"]}\n\n' + (("संपादकीय सत्यापन हेतु: " + " | ".join(fact.get("claims_to_verify", [])) + "\n\n") if fact.get("claims_to_verify") else "") + "#Shorts #IndiaNews #HindiNews",
             "categoryId": "27",
             "defaultLanguage": "hi",
             "defaultAudioLanguage": "hi"
