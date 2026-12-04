@@ -141,7 +141,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          kaggle kernels push -p kaggle-gpu-kernel --timeout 3600
+          kaggle kernels push -p kaggle-gpu-kernel --timeout 3600 --accelerator "$KAGGLE_ACCELERATOR"
           echo "kernel_handle=$KAGGLE_USERNAME/got-project-gpu-check" >> "$GITHUB_OUTPUT"
 
       - name: Wait for Kaggle GPU run
@@ -173,6 +173,21 @@ jobs:
           kaggle kernels output "$KAGGLE_USERNAME/got-project-gpu-check" -p output --force
           test -s output/gpu-report.json
           cat output/gpu-report.json
+
+      - name: Fail unless a real CUDA GPU computation passed
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("output/gpu-report.json").read_text())
+          if not report.get("cuda_available"):
+              raise SystemExit("GPU NOT ALLOCATED: PyTorch reports CUDA unavailable. See gpu-report.json.")
+          if report.get("cuda_compute_test") != "passed":
+              raise SystemExit("GPU COMPUTE TEST FAILED: CUDA is visible but matrix multiplication did not pass.")
+          print("PASS: CUDA is available and real GPU matrix multiplication completed.")
+          print("GPU(s):", ", ".join(d.get("name", "unknown") for d in report.get("gpu_devices", [])))
+          PY
 
       - name: Add result summary
         if: always()
