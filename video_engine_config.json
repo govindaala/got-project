@@ -1,0 +1,17 @@
+{
+  "primary_broll": "cogvideox-2b",
+  "optional_broll": [
+    {"id": "wan2.2-ti2v-5b", "min_vram_gib_recommended": 24, "enabled": false},
+    {"id": "open-sora", "min_vram_gib_recommended": 48, "enabled": false, "purpose": "research/high-memory experiments"}
+  ],
+  "presenter": {
+    "engine": "musetalk-1.5",
+    "enabled": false,
+    "requires_env": ["MUSETALK_DIR", "PRESENTER_IMAGE"],
+    "requires_audio": true
+  },
+  "voice": "piper",
+  "captions": "faster-whisper",
+  "finishing": "ffmpeg",
+  "output": {"width": 1080, "height": 1920, "fps": 24}
+}

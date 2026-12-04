@@ -162,7 +162,7 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2))
     env["KAGGLE_API_TOKEN"] = token
     handle = f"{username}/{KAGGLE_KERNEL_NAME}"
     _run(
-        ["kaggle", "kernels", "push", "-p", str(kernel_dir), "--timeout", "3600", "--accelerator", os.getenv("KAGGLE_ACCELERATOR", "NvidiaTeslaT4")],
+        ["kaggle", "kernels", "push", "-p", str(kernel_dir)],
         timeout=900, env=env,
     )
 

@@ -13,6 +13,7 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 from documentary_video import render_documentary
 from cinematic_gpu import generate_cinematic_scenes
+from presenter_engine import render_talking_presenter
 from hardware import ffmpeg_encoder_args, ffmpeg_video_encoder, log_hardware_plan
 
 ROOT = Path(__file__).parent
@@ -125,7 +126,23 @@ def render_video(fact):
             str(slowed)
         ], check=True)
         narration = slowed
+    presenter_video = None
+    if os.getenv("PRESENTER_ENABLED", "false").lower() == "true":
+        presenter_video = render_talking_presenter(
+            narration, OUT / "presenter", os.getenv("PRESENTER_IMAGE")
+        )
     documentary = render_documentary(fact, narration, silent, OUT)
+    if presenter_video:
+        composite = OUT / "presenter_composite.mp4"
+        subprocess.run([
+            "ffmpeg", "-y", "-i", str(silent), "-i", str(presenter_video),
+            "-filter_complex",
+            "[1:v]scale=400:-2,setsar=1[anchor];"
+            "[0:v][anchor]overlay=x=W-w-36:y=H-h-230:shortest=1[v]",
+            "-map", "[v]", "-an", "-c:v", "libx264", "-preset", "veryfast",
+            "-crf", "20", "-pix_fmt", "yuv420p", str(composite)
+        ], check=True)
+        silent = composite
     print(
         f"Documentary render ready: {documentary['duration']:.1f}s, "
         f"{documentary.get('video_scenes', 0)} AI motion scenes, "
