@@ -7,10 +7,9 @@ on:
   push:
     branches: [main, feat/modular-open-video-engines]
     paths:
+      # Code pushes and model-engine changes must never launch paid/limited GPU work.
+      # Only an explicit publication request may start the long Kaggle workflow.
       - publish_request.json
-      - .github/workflows/daily-shorts.yml
-      - cinematic_gpu.py
-      - kaggle-cinematic-kernel/**
   schedule:
     - cron: "0 9 * * *"
       timezone: "Asia/Kolkata"
