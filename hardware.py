@@ -20,8 +20,14 @@ def detect_device() -> str:
             if requested == "mps" and getattr(torch.backends, "mps", None) and torch.backends.mps.is_available():
                 return "mps"
         except Exception:
-            if requested == "cuda" and shutil.which("nvidia-smi"):
-                return "cuda"
+            pass
+        if requested == "cuda" and shutil.which("nvidia-smi"):
+            try:
+                probe = subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True, timeout=10)
+                if probe.returncode == 0 and probe.stdout.strip():
+                    return "cuda"
+            except Exception:
+                pass
         print(f"Requested device {requested!r} is unavailable; falling back to CPU.")
         return "cpu"
 
