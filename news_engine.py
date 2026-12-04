@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import html
 import re
-from collections import Counter
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from urllib.parse import urlparse
@@ -47,7 +46,7 @@ def tokens(text: str) -> set[str]:
     return {x.lower() for x in re.findall(r"[\w]{3,}", text, flags=re.UNICODE) if x.lower() not in STOP}
 
 
-def published_at(entry) -> datetime:
+def published_at(entry) -> datetime | None:
     raw = entry.get("published") or entry.get("updated")
     if raw:
         try:
@@ -56,7 +55,13 @@ def published_at(entry) -> datetime:
                 dt = dt.replace(tzinfo=timezone.utc)
             return dt.astimezone(IST)
         except Exception:
-            pass
+            try:
+                dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=timezone.utc)
+                return dt.astimezone(IST)
+            except Exception:
+                pass
     return None
 
 
