@@ -38,6 +38,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: kaggle-tpu-v5e8-probe-${{ github.run_id }}
-          path: /tmp/kaggle-tpu-v5e8-*/output/tpu_probe.json
+          path: tpu_probe_report.json
           if-no-files-found: ignore
           retention-days: 7
