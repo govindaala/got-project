@@ -1,3 +1,4 @@
+# GPU smoke test: NVIDIA visibility, CUDA availability, and real matrix multiplication.
 name: Kaggle Free GPU Check
 
 on:
