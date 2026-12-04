@@ -141,7 +141,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          kaggle kernels push -p kaggle-gpu-kernel --timeout 3600 --accelerator "$KAGGLE_ACCELERATOR"
+          kaggle kernels push -p kaggle-gpu-kernel --timeout 3600 --accelerator "$KAGGLE_ACCELERATOR" --accelerator "$KAGGLE_ACCELERATOR"
           echo "kernel_handle=$KAGGLE_USERNAME/got-project-gpu-check" >> "$GITHUB_OUTPUT"
 
       - name: Wait for Kaggle GPU run
