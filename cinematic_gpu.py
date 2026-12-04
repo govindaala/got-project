@@ -143,7 +143,11 @@ for index, prompt in enumerate(prompts[:5], start=1):
 (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
 print(json.dumps(manifest, ensure_ascii=False, indent=2))
 '''
-    # Kaggle script kernels do not reliably package arbitrary sidecar files. Embed\n    # the small prompt payload directly in generate.py so the kernel is self-contained.\n    prompt_payload = json.dumps(json.dumps(prompts, ensure_ascii=False))\n    kernel_code = kernel_code.replace("__SCENE_PROMPTS_JSON__", prompt_payload)\n    (kernel_dir / "generate.py").write_text(kernel_code, encoding="utf-8")
+        # Kaggle script kernels do not reliably package arbitrary sidecar files.
+    # Embed the small prompt payload directly in generate.py so the kernel is self-contained.
+    prompt_payload = json.dumps(json.dumps(prompts, ensure_ascii=False))
+    kernel_code = kernel_code.replace("__SCENE_PROMPTS_JSON__", prompt_payload)
+    (kernel_dir / "generate.py").write_text(kernel_code, encoding="utf-8")
     metadata = {
         "id": f"{username}/{KAGGLE_KERNEL_NAME}",
         "title": KAGGLE_KERNEL_NAME,
