@@ -73,7 +73,7 @@ print("GPU_SMOKE_REPORT:", json.dumps(report))
 '''
         (root / "smoke.py").write_text(code)
         metadata = {
-            "id": f"{user}/{SLUG}", "title": "GOT Project CogVideoX GPU Smoke Test",
+            "id": f"{user}/{SLUG}", "title": SLUG,
             "code_file": "smoke.py", "language": "python", "kernel_type": "script",
             "is_private": True, "enable_gpu": True, "machine_shape": "NvidiaTeslaT4",
             "enable_internet": True, "dataset_sources": [], "competition_sources": [],
