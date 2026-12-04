@@ -7,6 +7,7 @@ hosted LLM, paid stock API or GPU is required.
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import textwrap
@@ -174,7 +175,14 @@ def render_documentary(fact: dict, audio_path: str | Path, output_path: str | Pa
     if duration <= 0:
         raise RuntimeError("Narration has no duration.")
 
-    images = fetch_assets(fact, work)
+    ai_dir = work / "ai_scenes"
+    ai_clips = sorted(ai_dir.glob("scene_*.mp4")) if ai_dir.is_dir() else []
+    require_ai = os.getenv("REQUIRE_CINEMATIC_VIDEO", "").lower() == "true"
+    if require_ai and len(ai_clips) < 5:
+        raise RuntimeError(f"Only {len(ai_clips)} AI-generated video clips found; refusing still-image fallback.")
+    images = [] if ai_clips else fetch_assets(fact, work)
+    if not ai_clips and require_ai:
+        raise RuntimeError("No generated video clips found; refusing still-image fallback.")
     sentences = split_sentences(fact.get("script", ""))
     # Allocate the timeline by sentence length, then cycle through the licensed stills.
     weights = [max(1, len(re.sub(r"\s", "", s))) for s in sentences]
@@ -184,21 +192,34 @@ def render_documentary(fact: dict, audio_path: str | Path, output_path: str | Pa
     segment_dir.mkdir(parents=True, exist_ok=True)
     segment_paths = []
     for index, segment_duration in enumerate(durations):
-        image = images[min(index, len(images) - 1)] if index < len(images) else images[index % len(images)]
         segment = segment_dir / f"scene_{index:03d}.mp4"
-        frames = max(1, round(segment_duration * FPS))
-        vf = (
-            f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
-            f"crop={WIDTH}:{HEIGHT},"
-            f"zoompan=z='min(zoom+0.0007,1.08)':"
-            f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
-            f"d={frames}:s={WIDTH}x{HEIGHT}:fps={FPS},setsar=1,format=yuv420p"
-        )
-        subprocess.run([
-            "ffmpeg", "-y", "-loop", "1", "-i", str(image), "-t", f"{segment_duration:.3f}",
-            "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-            "-pix_fmt", "yuv420p", str(segment)
-        ], check=True)
+        if ai_clips:
+            clip = ai_clips[index % len(ai_clips)]
+            vf = (
+                f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
+                f"crop={WIDTH}:{HEIGHT},fps={FPS},setsar=1,format=yuv420p"
+            )
+            subprocess.run([
+                "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(clip),
+                "-t", f"{segment_duration:.3f}", "-vf", vf, "-an",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                "-pix_fmt", "yuv420p", str(segment)
+            ], check=True)
+        else:
+            image = images[index % len(images)]
+            frames = max(1, round(segment_duration * FPS))
+            vf = (
+                f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
+                f"crop={WIDTH}:{HEIGHT},"
+                f"zoompan=z='min(zoom+0.0007,1.08)':"
+                f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+                f"d={frames}:s={WIDTH}x{HEIGHT}:fps={FPS},setsar=1,format=yuv420p"
+            )
+            subprocess.run([
+                "ffmpeg", "-y", "-loop", "1", "-i", str(image), "-t", f"{segment_duration:.3f}",
+                "-vf", vf, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                "-pix_fmt", "yuv420p", str(segment)
+            ], check=True)
         segment_paths.append(segment)
 
     concat_file = segment_dir / "concat.txt"
@@ -211,4 +232,4 @@ def render_documentary(fact: dict, audio_path: str | Path, output_path: str | Pa
     ], check=True)
     captions = make_captions(audio, fact.get("script", ""), duration, work)
     (work / "headline.txt").write_text(str(fact.get("headline") or fact.get("topic") or ""), encoding="utf-8")
-    return {"video": str(silent), "captions": str(captions), "duration": duration, "assets": len(images)}
+    return {"video": str(silent), "captions": str(captions), "duration": duration, "assets": len(images), "video_scenes": len(ai_clips)}
