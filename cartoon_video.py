@@ -154,6 +154,8 @@ def _background():
 
 _BG = None
 
+CINEMATIC_IMAGE_CACHE = {}
+
 def draw_scene(fact, sentence, kind, t, frame, scene_no, scene_count):
     # AI-generated documentary stills receive a subtle Ken Burns zoom. If the
     # image API is not configured, keep the deterministic local illustration.
@@ -162,7 +164,9 @@ def draw_scene(fact, sentence, kind, t, frame, scene_no, scene_count):
     if stills:
         path = stills[min(scene_no, len(stills) - 1)]
         try:
-            source = Image.open(path).convert("RGB")
+            if path not in CINEMATIC_IMAGE_CACHE:
+                CINEMATIC_IMAGE_CACHE[path] = Image.open(path).convert("RGB")
+            source = CINEMATIC_IMAGE_CACHE[path]
             scale = max(W / source.width, H / source.height) * (1.0 + 0.035 * math.sin(t * 0.35))
             resized = source.resize((int(source.width * scale), int(source.height * scale)), Image.Resampling.LANCZOS)
             left = max(0, (resized.width - W) // 2)
