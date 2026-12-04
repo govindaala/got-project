@@ -116,7 +116,7 @@ jobs:
           python - <<'PY'
           import json, os
           metadata = {
-              "id": f"{os.environ['KAGGLE_USERNAME']}/got-project-gpu-check",
+              "id": f"{os.environ['KAGGLE_USERNAME']}/got-project-gpu-check-v2",
               "title": "GOT Project GPU Check",
               "code_file": "gpu_check.py",
               "language": "python",
@@ -141,14 +141,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          kaggle kernels push -p kaggle-gpu-kernel --timeout 3600 --accelerator "$KAGGLE_ACCELERATOR" --accelerator "$KAGGLE_ACCELERATOR"
-          echo "kernel_handle=$KAGGLE_USERNAME/got-project-gpu-check" >> "$GITHUB_OUTPUT"
+          kaggle kernels push -p kaggle-gpu-kernel --timeout 3600 --accelerator "$KAGGLE_ACCELERATOR"
+          echo "kernel_handle=$KAGGLE_USERNAME/got-project-gpu-check-v2" >> "$GITHUB_OUTPUT"
 
       - name: Wait for Kaggle GPU run
         shell: bash
         run: |
           set -euo pipefail
-          handle="$KAGGLE_USERNAME/got-project-gpu-check"
+          handle="$KAGGLE_USERNAME/got-project-gpu-check-v2"
           for attempt in $(seq 1 90); do
             status="$(kaggle kernels status "$handle" 2>&1 || true)"
             echo "Poll $attempt/90: $status"
@@ -170,7 +170,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          kaggle kernels output "$KAGGLE_USERNAME/got-project-gpu-check" -p output --force
+          kaggle kernels output "$KAGGLE_USERNAME/got-project-gpu-check-v2" -p output --force
           test -s output/gpu-report.json
           cat output/gpu-report.json
 
@@ -197,7 +197,7 @@ jobs:
             echo "## Kaggle GPU diagnostic"
             echo ""
             echo "- Requested accelerator: $KAGGLE_ACCELERATOR"
-            echo "- Kaggle kernel: $KAGGLE_USERNAME/got-project-gpu-check"
+            echo "- Kaggle kernel: $KAGGLE_USERNAME/got-project-gpu-check-v2"
             if test -s output/gpu-report.json; then
               echo "- GPU report: downloaded"
               echo ""
