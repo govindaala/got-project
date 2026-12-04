@@ -54,7 +54,7 @@ def choose_fact():
         return {
             "topic": "परिसीमन: लोकतंत्र किसकी निजी संपत्ति?",
             "headline": "भारत का लोकतंत्र किसकी निजी संपत्ति?",
-            "script": "आखिर भारत के लोकतंत्र के साथ हो क्या रहा है? देश में महंगाई, बेरोजगारी और किसानों के सवाल अपनी जगह हैं, लेकिन अब सवाल है देश के राजनीतिक नक्शे का! मोदी सरकार परिसीमन के जरिए संसद की सीटों का गणित बदल रही है। दुनिया के बड़े अखबार भी सवाल उठा रहे हैं—क्या इस प्रक्रिया से सत्ताधारी दल को लंबे समय का राजनीतिक फायदा मिल सकता है? दक्षिण भारत की चिंता रही है कि जनसंख्या नियंत्रित करने के बाद कहीं उसे राजनीतिक प्रतिनिधित्व में नुकसान न उठाना पड़े। सरकार का कहना है कि हर राज्य की सीटें 50 प्रतिशत बढ़ेंगी और राज्यों का मौजूदा अनुपात 2051 तक बना रहेगा। लेकिन निर्वाचन क्षेत्रों की सीमाएं कौन तय करेगा, और कितनी पारदर्शिता से? सबसे बड़ा सवाल—जिस सरकार को चुनाव लड़ना है, उसी के कार्यकाल में चुनावी नक्शा बदलने की प्रक्रिया पर जनता आंख बंद करके भरोसा क्यों करे? सुनिए सरकार! देश आपका हो सकता है, सत्ता आपके पास हो सकती है, बहुमत आपका हो सकता है... लेकिन भारत का लोकतंत्र आपकी निजी संपत्ति नहीं है! परिसीमन चाहिए तो निष्पक्षता की गारंटी दीजिए। देश को नया चुनावी नक्शा नहीं, न्यायपूर्ण लोकतंत्र चाहिए!",
+            "script": "आखिर भारत के लोकतंत्र के साथ हो क्या रहा है? महंगाई, बेरोजगारी और किसानों के सवालों के बीच अब देश के राजनीतिक नक्शे पर बहस तेज है। मुद्दा है परिसीमन—यानी लोकसभा और विधानसभा क्षेत्रों की सीमाओं तथा प्रतिनिधित्व का पुनर्निर्धारण। सरकार इसे संसद का विस्तार और महिला आरक्षण लागू करने की दिशा में जरूरी कदम बताती है। प्रस्ताव में राज्यों की सीटें पचास प्रतिशत बढ़ाने और राज्यों के बीच मौजूदा अनुपात को 2051 तक बनाए रखने की बात कही गई है। लेकिन सवाल सिर्फ सीटें बढ़ने का नहीं है। सवाल है कि नई सीमाएं कैसे तय होंगी, किस आधार पर तय होंगी और पूरी प्रक्रिया कितनी पारदर्शी होगी? दक्षिण भारत के कई राज्यों की चिंता है कि उन्होंने जनसंख्या नियंत्रण में बेहतर काम किया, तो कहीं उन्हें भविष्य में राजनीतिक प्रतिनिधित्व के मामले में नुकसान न उठाना पड़े। दूसरी ओर, अधिक आबादी वाले राज्यों की हिस्सेदारी और प्रतिनिधित्व का सवाल भी वास्तविक है। इसीलिए परिसीमन को केवल उत्तर बनाम दक्षिण की लड़ाई बनाकर नहीं देखा जा सकता। यह संघवाद, समान प्रतिनिधित्व और हर नागरिक के वोट के मूल्य से जुड़ा प्रश्न है। सरकार कहती है कि राज्यों का अनुपात सुरक्षित रहेगा। तो फिर जनता के सामने पूरा फार्मूला, आंकड़े और स्वतंत्र जांच की व्यवस्था साफ-साफ क्यों न रखी जाए? निर्वाचन क्षेत्रों की सीमाएं तय करने वाली प्रक्रिया पर सभी दलों, राज्यों और नागरिकों का भरोसा जरूरी है। क्या आपत्तियां दर्ज होंगी? क्या सुनवाई होगी? क्या आंकड़े सार्वजनिक होंगे? और क्या अंतिम फैसले पर निष्पक्ष निगरानी होगी? लोकतंत्र में बहुमत सरकार चलाने का अधिकार देता है, लेकिन चुनावी नियमों को मनमाने ढंग से बदलने का अधिकार नहीं। सुनिए सरकार—देश आपका हो सकता है, सत्ता आपके पास हो सकती है, बहुमत आपका हो सकता है; लेकिन भारत का लोकतंत्र आपकी निजी संपत्ति नहीं है। परिसीमन चाहिए तो निष्पक्षता की गारंटी दीजिए। देश को सिर्फ बड़ा संसद भवन नहीं, भरोसेमंद और न्यायपूर्ण प्रतिनिधित्व चाहिए!",
             "source": "https://www.reuters.com/world/india/indias-parliament-approves-landmark-bill-expand-legislatures-2026-12-03/ | https://apnews.com/article/8cc0a99f68b8a9b778668dc35bf1d019 | https://www.channelnewsasia.com/asia/india-delimitation-bill-lok-sabha-expanded-parliament-analysts-6599116 | https://www.theguardian.com/commentisfree/2025/mar/09/the-guardian-view-on-modi-redrawing-indias-electoral-map-deepening-a-dangerous-north-south-divide",
             "visual_scenes": [
                 "Vertical 9:16 animated editorial documentary scene of India's Parliament building under a dramatic cloudy sky, Indian flag moving in the wind, slow camera push-in, serious news documentary lighting, no party symbols, no readable text",
@@ -117,10 +117,10 @@ def render_video(fact):
         "-of", "default=noprint_wrappers=1:nokey=1", str(AUDIO)
     ], capture_output=True, text=True, check=True)
     audio_duration = float(probe.stdout.strip())
-    if audio_duration < 55.0:
-        # Slow the narration slightly when needed so the Short never falls below 55 seconds.
-        factor = max(0.5, audio_duration / 56.0)
-        slowed = OUT / "voice_55s.wav"
+    if audio_duration < 112.0:
+        # Target an approximately two-minute explainer while preserving natural narration.
+        factor = max(0.5, audio_duration / 116.0)
+        slowed = OUT / "voice_116s.wav"
         subprocess.run([
             "ffmpeg", "-y", "-i", str(AUDIO), "-filter:a", f"atempo={factor:.4f}",
             str(slowed)
@@ -153,10 +153,10 @@ def render_video(fact):
         "-of", "default=noprint_wrappers=1:nokey=1", str(narration)
     ], capture_output=True, text=True, check=True)
     final_duration = float(final_probe.stdout.strip())
-    if final_duration < 55.0:
+    if final_duration < 105.0:
         raise RuntimeError(
             f"Audio is only {final_duration:.1f}s after timing adjustment; "
-            "refusing to publish a Short below 55 seconds."
+            "refusing to accept an under-length two-minute explainer."
         )
     encode_command = [
         "ffmpeg", "-y", "-i", str(silent), "-i", str(narration),
@@ -181,7 +181,7 @@ def render_video(fact):
             "-movflags", "+faststart", str(VIDEO)
         ]
         subprocess.run(encode_command, check=True)
-    print("Finished: 55-second minimum licensed-image documentary Short with Hindi narration and burned-in captions.")
+    print(f"Finished: {final_duration:.1f}-second Hindi documentary with narration and burned-in captions.")
 
 def youtube_client():
     # OAuth Playground returns access_token; google-auth expects token.
