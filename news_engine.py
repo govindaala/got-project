@@ -181,3 +181,10 @@ def build_daily_news(now: datetime | None = None) -> dict:
             "official_primary_source": lead["official"],
         },
     }
+
+    from editorial import edit_news_story
+    try:
+        result = edit_news_story(result)
+    except Exception as exc:
+        print(f"AI news editor unavailable; retaining conservative draft: {exc}")
+    return result
