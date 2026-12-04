@@ -5,9 +5,12 @@ This repository builds vertical Hindi YouTube Shorts. The scheduled workflow is 
 ## Daily India news mode
 
 The scheduled run selects `daily_news`. The first-pass news engine reads:
-- Google News India RSS
-- The Indian Express India RSS
-- The Hindu national news RSS
+- BBC Hindi RSS
+- Dainik Bhaskar national RSS
+- Amar Ujala breaking-news RSS
+- Aaj Tak home RSS
+- Live Hindustan RSS
+- Google News India, The Indian Express and The Hindu RSS
 - Press Information Bureau (PIB) RSS
 
 A non-official story must have a similar headline reported by at least two distinct publisher domains. A single PIB primary-source item is allowed as an official-source exception. If the source threshold is not met, the news engine stops instead of inventing a story. Source links are included in the video description.
