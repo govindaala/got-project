@@ -1,0 +1,51 @@
+name: Kaggle CogVideoX GPU Smoke Test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - cinematic_gpu.py
+      - kaggle_gpu_smoke.py
+      - .github/workflows/kaggle-gpu-smoke.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaggle-cogvideox-gpu-smoke
+  cancel-in-progress: false
+
+jobs:
+  gpu-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: YT_TOKEN_ID
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check Kaggle credentials
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY1 }}
+        run: |
+          test -n "$KAGGLE_USERNAME"
+          test -n "$KAGGLE_API_TOKEN"
+      - name: Run one-clip CogVideoX GPU smoke test
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY1 }}
+        run: python kaggle_gpu_smoke.py
+      - name: Save smoke-test video and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cogvideox-gpu-smoke-${{ github.run_id }}
+          path: |
+            gpu_smoke.mp4
+            gpu_smoke_report.json
+          if-no-files-found: ignore
+          retention-days: 7
