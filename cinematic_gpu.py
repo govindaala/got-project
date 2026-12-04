@@ -154,11 +154,10 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2))
     )
 
     _run([sys.executable, "-m", "pip", "install", "--quiet", "--upgrade", "kaggle"], timeout=900)
-    env = os.environ.copy()
-    env["KAGGLE_USERNAME"] = username
-    env["KAGGLE_API_TOKEN"] = token
+    os.environ["KAGGLE_USERNAME"] = username
+    os.environ["KAGGLE_API_TOKEN"] = token
     handle = f"{username}/{KAGGLE_KERNEL_NAME}"
-    _run(["kaggle", "kernels", "push", "-p", str(kernel_dir), "--timeout", "3600"], timeout=900)
+    _run(["kaggle", "kernels", "push", "-p", str(kernel_dir)], timeout=900)
 
     completed = False
     for attempt in range(150):
