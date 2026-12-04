@@ -13,6 +13,10 @@ class VideoEngineManagerTests(unittest.TestCase):
                 "min_vram_gib": 8, "recommended_vram_gib": 16, "enabled": True
             },
             "video_backends": [
+                {"id": "ltx-video-2b", "task": "text-image-to-video",
+                 "model_id": "Lightricks/LTX-Video-0.9.8-2B-distilled",
+                 "pipeline_class": "LTXPipeline", "min_vram_gib": 8,
+                 "recommended_vram_gib": 16, "enabled": True},
                 {"id": "wan22-ti2v-5b", "task": "text-image-to-video",
                  "model_id": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
                  "pipeline_class": "WanPipeline", "min_vram_gib": 12,
@@ -26,7 +30,11 @@ class VideoEngineManagerTests(unittest.TestCase):
 
     def test_catalog_contains_registered_backends(self):
         self.assertEqual(set(engine_catalog(self.config)),
-                         {"cogvideox-2b", "wan22-ti2v-5b", "hunyuanvideo-1.5"})
+                         {"cogvideox-2b", "ltx-video-2b", "wan22-ti2v-5b", "hunyuanvideo-1.5"})
+
+    def test_default_prefers_enabled_compact_ltx_backend(self):
+        plan = plan_video_engine(vram_gib=16, config=self.config)
+        self.assertEqual(plan["selected"], "ltx-video-2b")
 
     def test_selector_uses_preferred_when_it_fits(self):
         plan = plan_video_engine(vram_gib=16, config=self.config, preferred="wan22-ti2v-5b")
