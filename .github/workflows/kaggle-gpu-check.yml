@@ -147,6 +147,28 @@ jobs:
           kaggle kernels push -p kaggle-gpu-kernel --timeout 3600 --accelerator "$KAGGLE_ACCELERATOR"
           echo "kernel_handle=$KAGGLE_USERNAME/${KAGGLE_KERNEL_SLUG}" >> "$GITHUB_OUTPUT"
 
+      - name: Verify Kaggle saved accelerator settings
+        shell: bash
+        run: |
+          set -euo pipefail
+          handle="$KAGGLE_USERNAME/$KAGGLE_KERNEL_SLUG"
+          mkdir -p output/pulled-metadata
+          kaggle kernels pull "$handle" -p output/pulled-metadata --metadata
+          echo "=== Persisted Kaggle kernel metadata ==="
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("output/pulled-metadata/kernel-metadata.json")
+          if not p.exists():
+              raise SystemExit("Kaggle did not return persisted kernel metadata.")
+          m = json.loads(p.read_text())
+          for key in ("id", "title", "machine_shape", "enable_gpu", "docker_image", "docker_image_pin", "docker_image_pinning_type"):
+              if key in m:
+                  print(f"{key}: {m[key]}")
+          if m.get("machine_shape") != "NvidiaTeslaT4":
+              raise SystemExit("Kaggle did not persist the requested NvidiaTeslaT4 accelerator.")
+          PY
+
       - name: Wait for Kaggle GPU run
         shell: bash
         run: |
