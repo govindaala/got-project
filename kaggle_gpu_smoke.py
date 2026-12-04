@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
-"""One-clip CogVideoX CUDA smoke test on Kaggle T4 x2 before full production run.
-
-The smoke workflow never publishes to YouTube.
-"""
+"""One-clip CogVideoX CUDA smoke test on Kaggle before full production inference."""
 from __future__ import annotations
 import json, os, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 
 SLUG = "got-project-cogvideox-gpu-smoke"
+MAX_QUEUE_WAIT_SECONDS = 60 * 60  # Kaggle GPU queues can exceed ten minutes.
 
 def run(cmd, env, timeout=300):
     p = subprocess.run(cmd, env=env, text=True, stdout=subprocess.PIPE,
@@ -29,20 +27,24 @@ def main():
         root = Path(td)
         code = r'''import json, subprocess, sys, gc
 from pathlib import Path
+
+# Diffusers >=0.34 contains the Transformers 5.x FLAX_WEIGHTS_NAME compatibility fix.
 subprocess.check_call([
-    sys.executable, "-m", "pip", "install", "--quiet",
-    "six==1.17.0", "diffusers==0.32.2", "transformers==4.46.3",
-    "accelerate==1.1.1", "imageio-ffmpeg", "sentencepiece"
+    sys.executable, "-m", "pip", "install", "--quiet", "--no-cache-dir",
+    "diffusers==0.35.1", "transformers==4.57.6",
+    "accelerate==1.2.1", "huggingface_hub<1.0",
+    "imageio-ffmpeg", "sentencepiece", "safetensors"
 ])
-import transformers, torch
-from transformers.utils import FLAX_WEIGHTS_NAME
+import torch, transformers, diffusers
 from diffusers import CogVideoXPipeline
 from diffusers.utils import export_to_video
+
 assert torch.cuda.is_available(), "CUDA unavailable; refusing CPU fallback"
 props = torch.cuda.get_device_properties(0)
 print("GPU:", props.name, "VRAM_GiB:", round(props.total_memory / 1024**3, 2))
 print("CUDA_VISIBLE_DEVICES:", torch.cuda.device_count())
-print("VERSIONS:", torch.__version__, transformers.__version__)
+print("VERSIONS:", torch.__version__, transformers.__version__, diffusers.__version__)
+
 pipe = CogVideoXPipeline.from_pretrained(
     "zai-org/CogVideoX-2b", torch_dtype=torch.float16, use_safetensors=True
 )
@@ -64,9 +66,9 @@ report = {
     "cuda_devices_visible": torch.cuda.device_count(),
     "torch": torch.__version__,
     "transformers": transformers.__version__,
-    "diffusers": "0.32.2",
+    "diffusers": diffusers.__version__,
     "video_bytes": target.stat().st_size,
-    "model": "zai-org/CogVideoX-2b",
+    "model": "zai-org/CogVideoX-2b"
 }
 Path("/kaggle/working/gpu_smoke_report.json").write_text(json.dumps(report, indent=2))
 print("GPU_SMOKE_REPORT:", json.dumps(report))
@@ -80,12 +82,10 @@ print("GPU_SMOKE_REPORT:", json.dumps(report))
             "kernel_sources": [], "model_sources": []
         }
         (root / "kernel-metadata.json").write_text(json.dumps(metadata, indent=2))
-        run([sys.executable, "-m", "pip", "install", "--quiet", "--upgrade",
-             "six==1.17.0", "kaggle"], env)
+        run([sys.executable, "-m", "pip", "install", "--quiet", "--upgrade", "six", "kaggle"], env)
         handle = f"{user}/{SLUG}"
-        run(["kaggle", "kernels", "push", "-p", str(root),
-             "--accelerator", "NvidiaTeslaT4"], env, timeout=300)
-        deadline = time.monotonic() + 600
+        run(["kaggle", "kernels", "push", "-p", str(root), "--accelerator", "NvidiaTeslaT4"], env, timeout=300)
+        deadline = time.monotonic() + MAX_QUEUE_WAIT_SECONDS
         last = ""
         while time.monotonic() < deadline:
             last = run(["kaggle", "kernels", "status", handle], env, timeout=90)
@@ -95,15 +95,17 @@ print("GPU_SMOKE_REPORT:", json.dumps(report))
             if "error" in low or "failed" in low:
                 run(["kaggle", "kernels", "logs", handle], env, timeout=180)
                 raise RuntimeError("Kaggle CogVideoX GPU smoke test failed.")
-            time.sleep(20)
+            time.sleep(30)
         else:
-            raise TimeoutError("Kaggle GPU job exceeded 10-minute wait cap. Last status: " + last.strip())
+            raise TimeoutError(
+                f"Kaggle GPU remained queued/running for {MAX_QUEUE_WAIT_SECONDS // 60} minutes. "
+                "No model failure is inferred; inspect Kaggle Active Sessions before retrying."
+            )
         run(["kaggle", "kernels", "logs", handle], env, timeout=180)
         out = root / "output"
         out.mkdir()
         run(["kaggle", "kernels", "output", handle, "-p", str(out), "--force"], env, timeout=300)
-        report = out / "gpu_smoke_report.json"
-        video = out / "gpu_smoke.mp4"
+        report, video = out / "gpu_smoke_report.json", out / "gpu_smoke.mp4"
         if not report.exists() or not video.exists():
             raise RuntimeError("Kaggle run completed but smoke video/report was not returned.")
         workspace = Path(os.getenv("GITHUB_WORKSPACE", "."))
