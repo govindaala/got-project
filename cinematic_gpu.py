@@ -123,7 +123,7 @@ out.mkdir(parents=True, exist_ok=True)
 # Only one diffusion pipeline is resident at a time.
 engine_candidates = [
     ("ltx-video-2b", "LTXPipeline", "Lightricks/LTX-Video-0.9.8-2B-distilled", 8.0, 16.0, 8),
-    ("wan22-ti2v-5b", "WanPipeline", "Wan-AI/Wan2.2-TI2V-5B-Diffusers", 12.0, 24.0, 12),
+    ("wan21-t2v-1.3b", "WanPipeline", "Wan-AI/Wan2.1-T2V-1.3B-Diffusers", 8.0, 13.0, 12),
     ("cogvideox-2b", "CogVideoXPipeline", "zai-org/CogVideoX-2b", 8.0, 16.0, 12),
 ]
 pipe = None
@@ -192,8 +192,11 @@ for index, prompt in enumerate(prompts[:30], start=1):
         "num_frames": 33,
         "height": 832,
         "width": 480,
-        "guidance_scale": 5.0,
+        "guidance_scale": 1.0 if selected_engine["id"] == "ltx-video-2b" else 5.0,
         "frame_rate": 8,
+        "decode_timestep": 0.05,
+        "decode_noise_scale": 0.025,
+        "image_cond_noise_scale": 0.025,
     }
     for key, value in candidate_kwargs.items():
         if key in supported:
