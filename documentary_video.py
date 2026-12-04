@@ -185,9 +185,15 @@ def render_documentary(fact: dict, audio_path: str | Path, output_path: str | Pa
         raise RuntimeError("No generated video clips found; refusing still-image fallback.")
     sentences = split_sentences(fact.get("script", ""))
     # Allocate the timeline by sentence length, then cycle through the licensed stills.
-    weights = [max(1, len(re.sub(r"\s", "", s))) for s in sentences]
-    total_weight = sum(weights)
-    durations = [duration * weight / total_weight for weight in weights]
+    if ai_clips:
+        # Build five deliberate B-roll sequences rather than cutting on every sentence.
+        base_duration = duration / len(ai_clips)
+        durations = [base_duration] * len(ai_clips)
+        durations[-1] += duration - sum(durations)
+    else:
+        weights = [max(1, len(re.sub(r"\s", "", s))) for s in sentences]
+        total_weight = sum(weights)
+        durations = [duration * weight / total_weight for weight in weights]
     segment_dir = work / "documentary_segments"
     segment_dir.mkdir(parents=True, exist_ok=True)
     segment_paths = []
