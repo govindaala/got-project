@@ -209,7 +209,7 @@ def upload(fact):
     body = {
         "snippet": {
             "title": fact["headline"][:95] + " #Shorts",
-            "description": f'{fact["script"]}\n\nस्रोत: {fact["source"]}\n\n#Shorts #HindiFacts #AmazingFacts',
+            "description": f'{fact["script"]}\n\nस्रोत: {fact["source"]}\n\n' + (("संपादकीय सत्यापन हेतु: " + " | ".join(fact.get("claims_to_verify", [])) + "\n\n") if fact.get("claims_to_verify") else "") + "#Shorts #IndiaNews #HindiNews",
             "categoryId": "27",
             "defaultLanguage": "hi",
             "defaultAudioLanguage": "hi"
