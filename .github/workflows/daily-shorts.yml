@@ -7,6 +7,7 @@ on:
     branches: [main, feat/modular-open-video-engines]
     paths:
       - publish_request.json
+      - .github/workflows/daily-shorts.yml
       - cinematic_gpu.py
       - kaggle-cinematic-kernel/**
   schedule:
