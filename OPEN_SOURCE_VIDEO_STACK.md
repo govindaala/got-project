@@ -64,7 +64,7 @@ environment or container and exchange MP4/WAV/JSON artifacts.
 
 This file documents the intended modular stack. It does not mean that Wan,
 Open-Sora or MuseTalk has already been installed, benchmarked, or successfully
-run on the current Kaggle kernel. The first verified end-to-end milestone is
-five returned CogVideoX clips; the presenter stage must then be separately
-installed and validated before a photorealistic talking-presenter upload can
-be claimed.
+run on the current Kaggle kernel. The first acceptance milestone must be five returned CogVideoX clips. The
+presenter stage is only an adapter at this point: it must be installed on the
+same GPU execution host, configured with a portrait, and validated before a
+photorealistic talking-presenter upload can be claimed.
