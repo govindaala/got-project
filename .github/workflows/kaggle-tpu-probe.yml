@@ -2,6 +2,11 @@ name: Kaggle TPU v5e-8 Hardware Probe
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - kaggle_tpu_probe.py
+      - .github/workflows/kaggle-tpu-probe.yml
 
 permissions:
   contents: read
