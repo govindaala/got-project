@@ -6,7 +6,7 @@ from cinematic_gpu import _scene_prompts, generate_cinematic_scenes
 
 
 class CinematicGpuTests(unittest.TestCase):
-    def test_builds_five_scene_prompts(self):
+    def test_builds_thirty_four_second_scene_prompts(self):
         fact = {
             "visual_scenes": [
                 "Indian Parliament exterior, moving flag",
@@ -15,7 +15,7 @@ class CinematicGpuTests(unittest.TestCase):
             ]
         }
         prompts = _scene_prompts(fact)
-        self.assertEqual(len(prompts), 5)
+        self.assertEqual(len(prompts), 30)
         self.assertEqual(len(set(prompts)), 5)
 
     def test_gpu_generation_fails_closed_without_kaggle_credentials(self):
