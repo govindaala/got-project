@@ -90,7 +90,7 @@ props = torch.cuda.get_device_properties(0)
 print(f"REAL GPU INFERENCE: {props.name}, {props.total_memory / 1024**3:.1f} GiB VRAM")
 
 prompts = json.loads(Path("/kaggle/working/scene_prompts.json").read_text(encoding="utf-8"))
-out = Path("/kaggle/working/ai_scenes")
+out = Path("/kaggle/working")
 out.mkdir(parents=True, exist_ok=True)
 
 pipe = CogVideoXPipeline.from_pretrained(
@@ -175,10 +175,10 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2))
         raise RuntimeError("Kaggle CogVideoX inference exceeded the polling window.")
 
     _run(["kaggle", "kernels", "output", handle, "-p", str(result_dir), "--force"], timeout=1800)
-    manifest_path = result_dir / "ai_scenes" / "manifest.json"
+    manifest_path = result_dir / "manifest.json"
     if not manifest_path.is_file():
         raise RuntimeError("Kaggle completed without returning the AI scene manifest.")
-    clips = sorted((result_dir / "ai_scenes").glob("scene_*.mp4"))
+    clips = sorted(result_dir.glob("scene_*.mp4"))
     if len(clips) < 5:
         raise RuntimeError(f"Only {len(clips)} AI clips returned; at least five are required.")
     print(f"Verified {len(clips)} generated CogVideoX clips on Kaggle GPU.")
