@@ -17,9 +17,12 @@ from pathlib import Path
 KAGGLE_KERNEL_NAME = "got-project-cinematic-video"
 
 
-def _run(command: list[str], *, cwd: Path | None = None, timeout: int = 1800) -> str:
+def _run(
+    command: list[str], *, cwd: Path | None = None,
+    timeout: int = 1800, env: dict[str, str] | None = None,
+) -> str:
     result = subprocess.run(
-        command, cwd=str(cwd) if cwd else None, text=True,
+        command, cwd=str(cwd) if cwd else None, env=env, text=True,
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout,
     )
     print(result.stdout)
@@ -158,23 +161,29 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2))
     env["KAGGLE_USERNAME"] = username
     env["KAGGLE_API_TOKEN"] = token
     handle = f"{username}/{KAGGLE_KERNEL_NAME}"
-    _run(["kaggle", "kernels", "push", "-p", str(kernel_dir), "--timeout", "3600"], timeout=900)
+    _run(
+        ["kaggle", "kernels", "push", "-p", str(kernel_dir), "--timeout", "3600"],
+        timeout=900, env=env,
+    )
 
     completed = False
     for attempt in range(150):
-        status = _run(["kaggle", "kernels", "status", handle], timeout=120)
+        status = _run(["kaggle", "kernels", "status", handle], timeout=120, env=env)
         if "complete" in status.lower() or "success" in status.lower():
             completed = True
             break
         if "error" in status.lower() or "failed" in status.lower():
-            _run(["kaggle", "kernels", "logs", handle], timeout=180)
+            _run(["kaggle", "kernels", "logs", handle], timeout=180, env=env)
             raise RuntimeError("Kaggle CogVideoX inference failed; no slideshow fallback is allowed.")
         time.sleep(30)
     if not completed:
         _run(["kaggle", "kernels", "logs", handle], timeout=180)
         raise RuntimeError("Kaggle CogVideoX inference exceeded the polling window.")
 
-    _run(["kaggle", "kernels", "output", handle, "-p", str(result_dir), "--force"], timeout=1800)
+    _run(
+        ["kaggle", "kernels", "output", handle, "-p", str(result_dir), "--force"],
+        timeout=1800, env=env,
+    )
     manifest_path = result_dir / "manifest.json"
     if not manifest_path.is_file():
         raise RuntimeError("Kaggle completed without returning the AI scene manifest.")
