@@ -1,6 +1,10 @@
 name: Kaggle Free GPU Check
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kaggle-gpu-check.yml'
   workflow_dispatch:
     inputs:
       accelerator:
@@ -33,7 +37,7 @@ jobs:
         shell: bash
         run: |
           if [[ -z "$KAGGLE_USERNAME" || -z "$KAGGLE_API_TOKEN" ]]; then
-            echo "::error::Add KAGGLE_USERNAME and the full Kaggle API token in the YT_TOKEN_ID environment secrets (stored as KAGGLE_KEY).
+            echo "::error::Add KAGGLE_USERNAME and the full Kaggle API token in the YT_TOKEN_ID environment secrets (stored as KAGGLE_KEY)."
             exit 1
           fi
           echo "Kaggle username and API token are present (values are not printed)."
