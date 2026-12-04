@@ -111,6 +111,13 @@ def render_video(fact):
             str(slowed)
         ], check=True)
         narration = slowed
+    if fact.get("visual_scenes"):
+        try:
+            from cinematic_visuals import generate_news_stills
+            fact["cinematic_images"] = generate_news_stills(fact, OUT)
+        except Exception as exc:
+            print(f"Cinematic image generation unavailable; using local scenes: {exc}")
+            fact["cinematic_images"] = []
     create_cartoon_animation(fact, narration, silent, OUT)
     final_probe = subprocess.run([
         "ffprobe", "-v", "error", "-show_entries", "format=duration",
