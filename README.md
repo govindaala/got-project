@@ -64,3 +64,29 @@ python -m unittest discover -s tests -v
 5. Run `connection_check` before any public upload.
 
 Keep OAuth files private. GitHub Environment secret values cannot be read back after saving; retain a secure local copy.
+
+
+## AI editorial and cinematic documentary mode
+
+Daily news mode now has two optional OpenAI-backed stages:
+
+1. `editorial.py` sends the selected headline, RSS summary, source URLs and verification metadata to a text model. The prompt forbids invented government/opposition positions or public-impact claims and asks for a 45–60 second Hindi script plus claims that need manual checking.
+2. `cinematic_visuals.py` requests up to three vertical 9:16 photorealistic editorial stills. The existing Pillow renderer places these stills behind Hindi captions and applies a subtle Ken Burns zoom. If the image API is unavailable, the local illustrated renderer remains available.
+
+Configure GitHub Environment secret `OPENAI_API_KEY` in the existing `YT_TOKEN_ID` environment to enable both stages. Without it, the news engine uses its conservative RSS-based script and local illustrations. Image generation and text editing use paid API usage and may incur charges. Optional repository/environment variables:
+- `NEWS_EDITOR_MODEL` (default `gpt-4.1-mini`)
+- `NEWS_IMAGE_MODEL` (default `gpt-image-1`)
+
+The AI editor only sees the RSS headline/summary and URLs; it does not independently open and read every linked article. Its `claims_to_verify` list is a human-review checklist, not proof that claims have been verified. Do not treat AI-generated scenes as documentary photographs of actual events. They are illustrative visuals and must not be presented as evidence or real event footage.
+
+## First-run checklist
+
+1. Add `OPENAI_API_KEY` to the `YT_TOKEN_ID` GitHub Environment if you want AI narration and cinematic stills.
+2. Run Actions manually in `preview` mode with `daily_news`.
+3. Inspect the generated script, source URLs, images, captions, audio and duration in the artifact.
+4. Only then run `publish`. Scheduled publishing remains enabled by the existing workflow configuration; disable or change the schedule if you do not want unattended public uploads.
+
+Run tests:
+```bash
+python -m unittest discover -s tests -v
+```
