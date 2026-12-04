@@ -1,0 +1,185 @@
+"""Run real CogVideoX text-to-video inference on a Kaggle GPU and fetch clips.
+
+This module deliberately fails closed: when cinematic generation is requested,
+missing credentials, GPU inference errors, or fewer than five clips stop the
+build instead of silently falling back to a still-image slideshow.
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+
+KAGGLE_KERNEL_NAME = "got-project-cinematic-video"
+
+
+def _run(command: list[str], *, cwd: Path | None = None, timeout: int = 1800) -> str:
+    result = subprocess.run(
+        command, cwd=str(cwd) if cwd else None, text=True,
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout,
+    )
+    print(result.stdout)
+    if result.returncode:
+        raise RuntimeError(f"Command failed ({result.returncode}): {' '.join(command)}")
+    return result.stdout
+
+
+def _scene_prompts(fact: dict, count: int = 5) -> list[str]:
+    source = fact.get("visual_scenes") or []
+    prompts = []
+    for item in source:
+        text = " ".join(str(item).split())
+        if text and text not in prompts:
+            prompts.append(text)
+        if len(prompts) == count:
+            break
+    while len(prompts) < count:
+        base = prompts[len(prompts) % len(prompts)] if prompts else (
+            "A cinematic Indian current-affairs documentary scene"
+        )
+        variation = [
+            "wide establishing shot, slow dolly-in",
+            "medium shot, slow lateral tracking camera",
+            "low-angle shot, subtle crane movement",
+            "close-up details, shallow depth of field",
+            "aerial establishing shot, smooth forward motion",
+        ][len(prompts) % 5]
+        prompts.append(f"{base}, {variation}, realistic motion, coherent natural movement, 9:16 vertical composition")
+    return prompts
+
+
+def generate_cinematic_scenes(fact: dict, output_dir: str | Path) -> list[Path]:
+    username = os.getenv("KAGGLE_USERNAME", "").strip()
+    token = os.getenv("KAGGLE_API_TOKEN", "").strip()
+    if not username or not token:
+        raise RuntimeError(
+            "Cinematic GPU generation requires KAGGLE_USERNAME and KAGGLE_KEY1 "
+            "secrets in the YT_TOKEN_ID GitHub environment."
+        )
+
+    root = Path(__file__).resolve().parent
+    kernel_dir = root / "kaggle-cinematic-kernel"
+    result_dir = Path(output_dir)
+    kernel_dir.mkdir(parents=True, exist_ok=True)
+    result_dir.mkdir(parents=True, exist_ok=True)
+
+    prompts = _scene_prompts(fact)
+    (kernel_dir / "scene_prompts.json").write_text(
+        json.dumps(prompts, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    kernel_code = r'''import json, subprocess, sys, time
+from pathlib import Path
+
+# Kaggle's base image supplies CUDA/PyTorch. Install only the inference stack.
+subprocess.check_call([
+    sys.executable, "-m", "pip", "install", "--quiet",
+    "diffusers==0.32.2", "transformers>=4.45.0", "accelerate>=1.1.0",
+    "imageio-ffmpeg", "sentencepiece"
+])
+
+import torch
+from diffusers import CogVideoXPipeline
+from diffusers.utils import export_to_video
+
+assert torch.cuda.is_available(), "Kaggle GPU is unavailable; refusing CPU fallback."
+props = torch.cuda.get_device_properties(0)
+print(f"REAL GPU INFERENCE: {props.name}, {props.total_memory / 1024**3:.1f} GiB VRAM")
+
+prompts = json.loads(Path("/kaggle/working/scene_prompts.json").read_text(encoding="utf-8"))
+out = Path("/kaggle/working")
+out.mkdir(parents=True, exist_ok=True)
+
+pipe = CogVideoXPipeline.from_pretrained(
+    "zai-org/CogVideoX-2b",
+    torch_dtype=torch.float16,
+    use_safetensors=True,
+)
+pipe.enable_sequential_cpu_offload()
+pipe.vae.enable_slicing()
+pipe.vae.enable_tiling()
+
+manifest = {
+    "model": "zai-org/CogVideoX-2b",
+    "gpu": props.name,
+    "vram_gib": round(props.total_memory / 1024**3, 2),
+    "clips": []
+}
+for index, prompt in enumerate(prompts[:5], start=1):
+    print(f"Generating cinematic scene {index}/5")
+    torch.manual_seed(7300 + index)
+    result = pipe(
+        prompt=prompt,
+        num_videos_per_prompt=1,
+        num_inference_steps=20,
+        num_frames=49,
+        guidance_scale=6,
+    )
+    target = out / f"scene_{index:02d}.mp4"
+    export_to_video(result.frames[0], str(target), fps=8)
+    if not target.exists() or target.stat().st_size < 100_000:
+        raise RuntimeError(f"Generated scene {index} is missing or unexpectedly small")
+    manifest["clips"].append({
+        "file": target.name, "bytes": target.stat().st_size, "prompt": prompt
+    })
+    del result
+    import gc
+    gc.collect()
+    torch.cuda.empty_cache()
+
+(out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
+print(json.dumps(manifest, ensure_ascii=False, indent=2))
+'''
+    (kernel_dir / "generate.py").write_text(kernel_code, encoding="utf-8")
+    metadata = {
+        "id": f"{username}/{KAGGLE_KERNEL_NAME}",
+        "title": "GOT Project Cinematic Scene Generator",
+        "code_file": "generate.py",
+        "language": "python",
+        "kernel_type": "script",
+        "is_private": True,
+        "enable_gpu": True,
+        "enable_internet": True,
+        "machine_shape": os.getenv("KAGGLE_ACCELERATOR", "NvidiaTeslaT4"),
+        "dataset_sources": [],
+        "competition_sources": [],
+        "kernel_sources": [],
+        "model_sources": [],
+    }
+    (kernel_dir / "kernel-metadata.json").write_text(
+        json.dumps(metadata, indent=2), encoding="utf-8"
+    )
+
+    _run([sys.executable, "-m", "pip", "install", "--quiet", "--upgrade", "kaggle"], timeout=900)
+    env = os.environ.copy()
+    env["KAGGLE_USERNAME"] = username
+    env["KAGGLE_API_TOKEN"] = token
+    handle = f"{username}/{KAGGLE_KERNEL_NAME}"
+    _run(["kaggle", "kernels", "push", "-p", str(kernel_dir), "--timeout", "3600"], timeout=900)
+
+    completed = False
+    for attempt in range(150):
+        status = _run(["kaggle", "kernels", "status", handle], timeout=120)
+        if "complete" in status.lower() or "success" in status.lower():
+            completed = True
+            break
+        if "error" in status.lower() or "failed" in status.lower():
+            _run(["kaggle", "kernels", "logs", handle], timeout=180)
+            raise RuntimeError("Kaggle CogVideoX inference failed; no slideshow fallback is allowed.")
+        time.sleep(30)
+    if not completed:
+        _run(["kaggle", "kernels", "logs", handle], timeout=180)
+        raise RuntimeError("Kaggle CogVideoX inference exceeded the polling window.")
+
+    _run(["kaggle", "kernels", "output", handle, "-p", str(result_dir), "--force"], timeout=1800)
+    manifest_path = result_dir / "manifest.json"
+    if not manifest_path.is_file():
+        raise RuntimeError("Kaggle completed without returning the AI scene manifest.")
+    clips = sorted(result_dir.glob("scene_*.mp4"))
+    if len(clips) < 5:
+        raise RuntimeError(f"Only {len(clips)} AI clips returned; at least five are required.")
+    print(f"Verified {len(clips)} generated CogVideoX clips on Kaggle GPU.")
+    return clips
