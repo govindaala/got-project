@@ -64,6 +64,16 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Read publication request
+        id: request
+        if: github.event_name == 'push'
+        run: |
+          python - <<'PY'
+          import json, os
+          request = json.load(open("publish_request.json", encoding="utf-8"))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("preset=" + request["preset"] + "\n")
+          PY
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -76,7 +86,7 @@ jobs:
         run: pip install -r requirements.txt
       - name: Build and publish Short
         env:
-          CONTENT_PRESET: ${{ github.event_name == 'workflow_dispatch' && inputs.content_preset || (github.event_name == 'push' && 'delimitation_critical_2026' || 'daily_news') }}
+          CONTENT_PRESET: ${{ github.event_name == 'workflow_dispatch' && inputs.content_preset || (github.event_name == 'push' && steps.request.outputs.preset || 'daily_news') }}
           EXECUTION_DEVICE: auto
           WHISPER_MODEL: base
           YT_CLIENT_SECRETS_JSON: ${{ secrets.JSON1 }}

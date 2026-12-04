@@ -35,6 +35,19 @@ def choose_fact():
     if preset == "daily_news":
         from news_engine import build_daily_news
         return build_daily_news()
+    if preset == "cross_voting_2026":
+        return {
+            "topic": "परिसीमन वोटिंग: विरोध, क्रॉस-वोटिंग और रिकॉर्ड का सवाल",
+            "headline": "सदन में विरोध, वोटिंग में समर्थन? 10 सांसदों का मामला",
+            "script": "संसद में परिसीमन बिल पर भाषणों में विरोध था, कुछ सांसदों ने बिल की प्रतियां भी फाड़ीं। लेकिन वोटिंग के रिकॉर्ड ने अलग कहानी दिखाई। लोकसभा में संविधान संशोधन विधेयक 363 वोट पक्ष में और 166 विरोध में पारित हुआ। लोकसभा रिकॉर्ड और मीडिया रिपोर्टों के मुताबिक विपक्षी दलों तथा निर्दलीय सदस्यों के दस नाम पक्ष में वोट करने वालों में आए। RJD के मीसा भारती, अभय कुमार सिन्हा और सुरेंद्र प्रसाद यादव। TMC के कीर्ति आज़ाद। AAP के मलविंदर सिंह कंग। और निर्दलीय पप्पू यादव, इंजीनियर राशिद, मोहम्मद हनीफा, सरबजीत सिंह खालसा तथा उमेशभाई पटेल। इनमें कुछ नामों ने अपने वोट की रिकॉर्डिंग पर सवाल उठाए। मीसा भारती ने पहले पक्ष में वोट देने से इनकार किया था; बाद में लोकसभा रिकॉर्ड सामने आया। कीर्ति आज़ाद ने कहा कि उन्होंने अपने विवेक से महिला आरक्षण के समर्थन में वोट दिया। AAP ने मलविंदर कंग पर पार्टी व्हिप तोड़ने का आरोप लगाकर कार्रवाई की। लेकिन चंद्रशेखर आज़ाद को क्रॉस-वोटर बताना गलत है। उनका कहना है कि उन्होंने बिल के खिलाफ वोट किया, मगर तीन डिवीज़न में उनका वोट रिकॉर्ड नहीं हुआ। उन्होंने लोकसभा अध्यक्ष से जांच मांगी। पप्पू यादव ने भी अपने वोट की रिकॉर्डिंग पर आपत्ति जताई। और JD(U) सांसदों के बारे में जो दावे घूम रहे हैं, उनकी पुष्टि इन उपलब्ध वोटिंग सूचियों से नहीं होती। सवाल सीधा है—सांसद सदन में क्या कहते हैं, वोट किस तरफ दर्ज होता है, और अगर रिकॉर्ड गलत है तो उसकी जवाबदेही किसकी है? लोकतंत्र में आरोप नहीं, सार्वजनिक रिकॉर्ड और निष्पक्ष जांच जरूरी है।",
+            "source": "https://www.indiatoday.in/india/story/delimitation-bill-opposition-mps-cross-vote-rjd-misa-bharti-pappu-yadav-3052141-2026-12-02 | https://www.hindustantimes.com/india-news/rjd-aap-tmc-delimitation-bill-cross-voting-parliament-india-bloc-101796239471488.html | https://m.thewire.in/article/politics/unwell-halted-plane-not-recorded-the-cross-voters-and-absentees-from-the-delimitation-bill/amp | https://indianexpress.com/article/cities/lucknow/my-vote-on-delimitation-not-recorded-chandra-shekhar-aazad-writes-to-lok-sabha-speaker-seeks-probe-10988884/",
+            "visual_scenes": [
+                "Vertical 9:16 Indian Parliament Lok Sabha chamber during a heated constitutional debate, wide-angle documentary photograph, authentic Indian legislative interior",
+                "Vertical 9:16 close-up of printed parliamentary voting division list and a hand highlighting names with a red pencil, official paper document, editorial documentary still",
+                "Vertical 9:16 Indian political leaders speaking at Parliament microphones, generic press scrum and camera flashes, realistic news documentary photography, avoid fabricated identifiable faces",
+                "Vertical 9:16 close-up of a formal letter addressed to Lok Sabha Speaker on a wooden desk beside Indian Constitution, pen and official parliamentary papers, documentary photograph"
+            ]
+        }
     if preset == "delimitation_critical_2026":
         return {
             "topic": "परिसीमन: लोकतंत्र किसकी निजी संपत्ति?",
