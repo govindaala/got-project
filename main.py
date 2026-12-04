@@ -12,7 +12,7 @@ from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 from cartoon_video import create_cartoon_animation
-from hardware import ffmpeg_encoder_args, log_hardware_plan
+from hardware import ffmpeg_encoder_args, ffmpeg_video_encoder, log_hardware_plan
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "output"
@@ -122,14 +122,29 @@ def render_video(fact):
             f"Audio is only {final_duration:.1f}s after timing adjustment; "
             "refusing to publish a Short below 55 seconds."
         )
-    subprocess.run([
+    encode_command = [
         "ffmpeg", "-y", "-i", str(silent), "-i", str(narration),
         "-vf", "scale=1080:1920:flags=lanczos,format=yuv420p",
         "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
         *ffmpeg_encoder_args(),
         "-c:a", "aac", "-b:a", "192k", "-shortest",
         "-movflags", "+faststart", str(VIDEO)
-    ], check=True)
+    ]
+    try:
+        subprocess.run(encode_command, check=True)
+    except subprocess.CalledProcessError:
+        if ffmpeg_video_encoder() == "libx264":
+            raise
+        print("GPU video encoding failed; retrying the same render with CPU/libx264.")
+        encode_command = [
+            "ffmpeg", "-y", "-i", str(silent), "-i", str(narration),
+            "-vf", "scale=1080:1920:flags=lanczos,format=yuv420p",
+            "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+            *ffmpeg_encoder_args(force_cpu=True),
+            "-c:a", "aac", "-b:a", "192k", "-shortest",
+            "-movflags", "+faststart", str(VIDEO)
+        ]
+        subprocess.run(encode_command, check=True)
     print("Finished: 55-second minimum animated cartoon Short with Hindi narration.")
 
 def youtube_client():
