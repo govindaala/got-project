@@ -14,15 +14,21 @@ def _tokens(text: str) -> list[str]:
     return re.findall(r"[\w]+", text, flags=re.UNICODE)
 
 
-@lru_cache(maxsize=1)
-def _load_model(model_size: str):
+@lru_cache(maxsize=2)
+def _load_model(model_size: str, device: str, compute_type: str):
     from faster_whisper import WhisperModel
-    return WhisperModel(model_size, device="cpu", compute_type="int8")
+    return WhisperModel(model_size, device=device, compute_type=compute_type)
 
 
 def align_narration(audio_path: str, script: str, model_size: str = "base") -> dict:
     """Return sentence scene timings and compact word-timed subtitle cues."""
-    model = _load_model(model_size)
+    from hardware import detect_device
+    selected = detect_device()
+    try:
+        model = _load_model(model_size, "cuda", "float16") if selected == "cuda" else _load_model(model_size, "cpu", "int8")
+    except Exception as exc:
+        print(f"Whisper {selected} initialization failed; using CPU/int8: {exc}")
+        model = _load_model(model_size, "cpu", "int8")
     segments, _info = model.transcribe(
         str(audio_path),
         language="hi",
