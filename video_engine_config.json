@@ -11,14 +11,14 @@
   },
   "video_backends": [
     {
-      "id": "wan22-ti2v-5b",
+      "id": "wan21-t2v-1.3b",
       "task": "text-image-to-video",
-      "model_id": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+      "model_id": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
       "pipeline_class": "WanPipeline",
-      "min_vram_gib": 12,
-      "recommended_vram_gib": 24,
+      "min_vram_gib": 8,
+      "recommended_vram_gib": 13,
       "enabled": true,
-      "notes": "Enabled as a sequential fallback; runtime class/signature and MP4 output are checked before a scene is accepted."
+      "notes": "Enabled lightweight Wan 2.1 1.3B backend for consumer GPUs; actual runtime and MP4 still require smoke test."
     },
     {
       "id": "hunyuanvideo-1.5",
@@ -52,6 +52,16 @@
       "recommended_vram_gib": 12,
       "enabled": false,
       "notes": "Requires a compatible SD 1.5 base checkpoint plus motion adapter; legacy experimental backend."
+    },
+    {
+      "id": "wan22-ti2v-5b",
+      "task": "text-image-to-video",
+      "model_id": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+      "pipeline_class": "WanPipeline",
+      "min_vram_gib": 24,
+      "recommended_vram_gib": 24,
+      "enabled": false,
+      "notes": "High-memory 34.2 GB checkpoint; disabled on T4 16 GB-class GPUs. Enable only on a verified >=24 GiB runtime."
     }
   ],
   "image_engines": {
@@ -64,18 +74,26 @@
       "model_id": "diffusers/controlnet-canny-sdxl-1.0",
       "pipeline_class": "StableDiffusionXLControlNetPipeline",
       "enabled": false,
-      "requires_env": ["LOCAL_CONTROLNET_MODEL_PATH", "CONTROL_IMAGE_PATH"]
+      "requires_env": [
+        "LOCAL_CONTROLNET_MODEL_PATH",
+        "CONTROL_IMAGE_PATH"
+      ]
     },
     "lora": {
       "enabled": true,
       "interface": "Diffusers load_lora_weights",
-      "requires_env": ["LOCAL_IMAGE_LORA_PATH"]
+      "requires_env": [
+        "LOCAL_IMAGE_LORA_PATH"
+      ]
     }
   },
   "presenter": {
     "engine": "musetalk-1.5",
     "enabled": false,
-    "requires_env": ["MUSETALK_DIR", "PRESENTER_IMAGE"],
+    "requires_env": [
+      "MUSETALK_DIR",
+      "PRESENTER_IMAGE"
+    ],
     "requires_audio": true
   },
   "voice": "piper",
@@ -87,5 +105,9 @@
     "allow_cpu_diffusion": false,
     "load_one_video_model_at_a_time": true
   },
-  "output": {"width": 1080, "height": 1920, "fps": 24}
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24
+  }
 }
