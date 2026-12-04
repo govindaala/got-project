@@ -107,7 +107,7 @@ print("TPU_PROBE_RESULT:", json.dumps(report))
             json.dumps(metadata, indent=2), encoding="utf-8"
         )
 
-        run([sys.executable, "-m", "pip", "install", "--quiet", "--upgrade", "kaggle"], env=env, timeout=300)
+        run([sys.executable, "-m", "pip", "install", "--quiet", "--upgrade", "six", "kaggle"], env=env, timeout=300)
         handle = f"{username}/{KERNEL_SLUG}"
         run(["kaggle", "kernels", "push", "-p", str(folder), "--accelerator", "TpuV5E8"], env=env, timeout=300)
 
