@@ -129,7 +129,7 @@ def render_video(fact):
         )
     encode_command = [
         "ffmpeg", "-y", "-i", str(silent), "-i", str(narration),
-        "-vf", f"subtitles={OUT / 'captions.srt'}:fontsdir=/usr/share/fonts/truetype/noto:force_style='FontName=Noto Sans Devanagari,FontSize=18,Outline=3,Shadow=1,Alignment=2,MarginV=170',scale=1080:1920:flags=lanczos,format=yuv420p",
+        "-vf", f"subtitles={OUT / 'captions.srt'}:fontsdir=/usr/share/fonts/truetype/noto:force_style='FontName=Noto Sans Devanagari,FontSize=18,Outline=3,Shadow=1,Alignment=2,MarginV=170',drawtext=fontfile=/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf:textfile={OUT / 'headline.txt'}:fontcolor=white:fontsize=52:box=1:boxcolor=black@0.55:boxborderw=18:x=(w-text_w)/2:y=70,scale=1080:1920:flags=lanczos,format=yuv420p",
         "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
         *ffmpeg_encoder_args(),
         "-c:a", "aac", "-b:a", "192k", "-shortest",
@@ -143,7 +143,7 @@ def render_video(fact):
         print("GPU video encoding failed; retrying the same render with CPU/libx264.")
         encode_command = [
             "ffmpeg", "-y", "-i", str(silent), "-i", str(narration),
-            "-vf", f"subtitles={OUT / 'captions.srt'}:fontsdir=/usr/share/fonts/truetype/noto:force_style='FontName=Noto Sans Devanagari,FontSize=18,Outline=3,Shadow=1,Alignment=2,MarginV=170',scale=1080:1920:flags=lanczos,format=yuv420p",
+            "-vf", f"subtitles={OUT / 'captions.srt'}:fontsdir=/usr/share/fonts/truetype/noto:force_style='FontName=Noto Sans Devanagari,FontSize=18,Outline=3,Shadow=1,Alignment=2,MarginV=170',drawtext=fontfile=/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf:textfile={OUT / 'headline.txt'}:fontcolor=white:fontsize=52:box=1:boxcolor=black@0.55:boxborderw=18:x=(w-text_w)/2:y=70,scale=1080:1920:flags=lanczos,format=yuv420p",
             "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
             *ffmpeg_encoder_args(force_cpu=True),
             "-c:a", "aac", "-b:a", "192k", "-shortest",
