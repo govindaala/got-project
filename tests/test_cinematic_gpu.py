@@ -1,0 +1,29 @@
+import os
+import unittest
+from unittest.mock import patch
+
+from cinematic_gpu import _scene_prompts, generate_cinematic_scenes
+
+
+class CinematicGpuTests(unittest.TestCase):
+    def test_builds_five_scene_prompts(self):
+        fact = {
+            "visual_scenes": [
+                "Indian Parliament exterior, moving flag",
+                "Close-up of parliamentary voting papers",
+                "A constitutional courtroom",
+            ]
+        }
+        prompts = _scene_prompts(fact)
+        self.assertEqual(len(prompts), 5)
+        self.assertEqual(len(set(prompts)), 5)
+        self.assertTrue(all("cinematic" in prompt.lower() or "vertical" in prompt.lower() for prompt in prompts))
+
+    def test_gpu_generation_fails_closed_without_kaggle_credentials(self):
+        with patch.dict(os.environ, {"KAGGLE_USERNAME": "", "KAGGLE_API_TOKEN": ""}, clear=False):
+            with self.assertRaisesRegex(RuntimeError, "KAGGLE_USERNAME"):
+                generate_cinematic_scenes({"visual_scenes": []}, "output/ai_scenes")
+
+
+if __name__ == "__main__":
+    unittest.main()
