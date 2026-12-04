@@ -4,9 +4,6 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - kaggle_tpu_probe.py
-      - .github/workflows/kaggle-tpu-probe.yml
 
 permissions:
   contents: read
