@@ -204,10 +204,15 @@ def youtube_client():
 def upload(fact):
     youtube = youtube_client()
     today = datetime.now().strftime("%Y-%m-%d")
+    credits_file = OUT / "ASSET_ATTRIBUTION.txt"
+    asset_credits = (
+        "\n\nVisual asset credits:\n" + credits_file.read_text(encoding="utf-8")
+        if credits_file.exists() else ""
+    )
     body = {
         "snippet": {
             "title": fact["headline"][:95] + " #Shorts",
-            "description": f'{fact["script"]}\n\nस्रोत: {fact["source"]}\n\n' + (("संपादकीय सत्यापन हेतु: " + " | ".join(fact.get("claims_to_verify", [])) + "\n\n") if fact.get("claims_to_verify") else "") + "#Shorts #IndiaNews #HindiNews",
+            "description": (f'{fact["script"]}\\n\\nस्रोत: {fact["source"]}\\n\\n' + (("संपादकीय सत्यापन हेतु: " + " | ".join(fact.get("claims_to_verify", [])) + "\\n\\n") if fact.get("claims_to_verify") else "") + "#Shorts #IndiaNews #HindiNews" + asset_credits)[:5000],
             "categoryId": "27",
             "defaultLanguage": "hi",
             "defaultAudioLanguage": "hi"
