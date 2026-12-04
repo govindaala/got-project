@@ -164,7 +164,7 @@ def build_daily_news(now: datetime | None = None) -> dict:
         f"{source_claim} "
         "नई आधिकारिक जानकारी आने पर इस खबर का आकलन भी अपडेट होना चाहिए।"
     )
-    return {
+    result = {
         "topic": lead["title"],
         "headline": lead["title"][:78],
         "script": script,
