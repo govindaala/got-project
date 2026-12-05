@@ -1,7 +1,7 @@
 {
   "preset": "delimitation_critical_2026",
-  "title": "Image-sequence preview at 30 FPS",
-  "requested_at": "2026-12-05T00:00:00Z",
+  "title": "Image-sequence 30 FPS preview",
+  "requested_at": "2026-12-05T05:00:00Z",
   "mode": "preview",
   "source_run_id": ""
 }
