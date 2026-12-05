@@ -123,6 +123,62 @@ def choose_fact():
 
 
 def make_voice(fact):
+    """Generate narration using Saurabh's supplied recording as the F5-TTS voice reference."""
+    reference_source = Path(os.getenv("F5_REFERENCE_AUDIO", str(ROOT / "aavaj.mp3"))).expanduser()
+    required = os.getenv("F5_TTS_REQUIRED", "true").strip().lower() in {"1", "true", "yes", "on"}
+    f5_enabled = os.getenv("F5_TTS_ENABLED", "true").strip().lower() in {"1", "true", "yes", "on"}
+
+    if not f5_enabled:
+        if required:
+            raise RuntimeError("F5-TTS is required for Saurabh's voice; F5_TTS_ENABLED cannot be false.")
+    elif not reference_source.is_file():
+        raise FileNotFoundError(
+            f"Required Saurabh voice reference was not found: {reference_source}. "
+            "Keep aavaj.mp3 in the repository root or set F5_REFERENCE_AUDIO."
+        )
+    else:
+        try:
+            reference_seconds = max(6, min(20, int(os.getenv("F5_REFERENCE_SECONDS", "15"))))
+            reference_audio = OUT / "saurabh_reference_24k.wav"
+            subprocess.run([
+                "ffmpeg", "-y", "-i", str(reference_source), "-t", str(reference_seconds),
+                "-vn", "-ac", "1", "-ar", "24000", "-c:a", "pcm_s16le", str(reference_audio)
+            ], check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=180)
+
+            # F5-TTS needs the exact spoken words paired with the reference waveform.
+            # Transcribe the supplied clip itself; never substitute a synthetic Piper sample.
+            from faster_whisper import WhisperModel
+            whisper_model = WhisperModel(
+                os.getenv("F5_REFERENCE_WHISPER_MODEL", "base"),
+                device="cpu", compute_type="int8"
+            )
+            segments, _ = whisper_model.transcribe(
+                str(reference_audio), language="hi", beam_size=5, vad_filter=True
+            )
+            reference_text = " ".join(segment.text.strip() for segment in segments).strip()
+            if len(reference_text) < 8:
+                raise RuntimeError(
+                    "Whisper could not recover enough Hindi speech from aavaj.mp3 "
+                    "to condition F5-TTS. No synthetic voice fallback will be used."
+                )
+
+            from f5_tts_adapter import synthesize_hindi
+            synthesize_hindi(
+                fact["script"], AUDIO, reference_audio, reference_text, OUT / "f5_tts"
+            )
+            print(
+                "Hindi narration generated with Saurabh's supplied reference voice "
+                f"(Whisper transcript: {reference_text[:180]})."
+            )
+            return
+        except Exception as exc:
+            if required:
+                raise RuntimeError(
+                    "Saurabh-voice F5-TTS generation failed; stopping rather than "
+                    f"publishing with a different voice. Cause: {exc}"
+                ) from exc
+            print(f"F5-TTS unavailable; using Piper fallback because it was explicitly allowed: {exc}")
+
     model = MODEL_DIR / "hi_IN-pratham-medium.onnx"
     config = MODEL_DIR / "hi_IN-pratham-medium.onnx.json"
     base = "https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/hi/hi_IN/pratham/medium/"
@@ -131,29 +187,6 @@ def make_voice(fact):
             response = requests.get(base + name, timeout=180)
             response.raise_for_status()
             path.write_bytes(response.content)
-
-    # Prefer the IIT Madras/SpringLab Hindi F5-TTS model. Piper creates a short,
-    # consistent male reference prompt; Piper remains the safe fallback if F5
-    # dependencies, model files, or GPU inference are unavailable.
-    f5_enabled = os.getenv("F5_TTS_ENABLED", "true").strip().lower() in {"1", "true", "yes", "on"}
-    if f5_enabled:
-        try:
-            reference_text = "नमस्कार, आप देख रहे हैं भारत की आज की प्रमुख खबरें।"
-            reference_audio = OUT / "f5_male_reference.wav"
-            subprocess.run(
-                ["python", "-m", "piper", "--model", str(model), "--config", str(config),
-                 "--output_file", str(reference_audio)],
-                input=reference_text, text=True, check=True, timeout=180,
-            )
-            from f5_tts_adapter import synthesize_hindi
-            synthesize_hindi(
-                fact["script"], AUDIO, reference_audio, reference_text, OUT / "f5_tts"
-            )
-            print("Hindi narration generated with SPRINGLab F5-TTS.")
-            return
-        except Exception as exc:
-            print(f"F5-TTS unavailable; falling back to the existing Hindi Piper voice: {exc}")
-
     subprocess.run(
         ["python", "-m", "piper", "--model", str(model), "--config", str(config), "--output_file", str(AUDIO)],
         input=fact["script"], text=True, check=True
