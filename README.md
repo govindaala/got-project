@@ -124,10 +124,14 @@ Do not treat this as guaranteed face identity consistency.
 
 Install PyTorch/torchaudio for the target runtime, then install
 `requirements-f5tts.txt` in a separate environment. The selected Hindi model is
-`SPRINGLab/F5-Hindi-24KHz` (CC-BY-4.0). The pipeline creates a short Hindi male
-reference sample with the existing Piper voice and uses it to condition F5-TTS.
-Set `F5_TTS_ENABLED=false` to use Piper only. If F5-TTS is unavailable or fails,
-the existing Piper narration remains the fallback.
+`SPRINGLab/F5-Hindi-24KHz` (CC-BY-4.0). The pipeline uses the repository-root `aavaj.mp3` recording as the F5-TTS reference
+voice. It extracts a short mono 24 kHz segment, transcribes that exact segment with
+Faster-Whisper (Hindi), and passes both the recording and its transcript to F5-TTS.
+The narration build fails closed if the reference file, transcription, or F5-TTS
+inference fails; it will not silently publish using Piper or another voice.
+Configure `F5_REFERENCE_AUDIO`, `F5_REFERENCE_SECONDS` (6–20 seconds), and
+`F5_REFERENCE_WHISPER_MODEL` only when needed. The reference recording must be
+used with the speaker's permission.
 
 ### LTX-2.5 status
 
