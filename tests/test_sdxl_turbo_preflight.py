@@ -26,8 +26,9 @@ class SDXLTurboPreflightTests(unittest.TestCase):
             for component in ("unet", "vae", "scheduler"):
                 (root / component).mkdir()
             report = inspect_model(root)
-            self.assertTrue(report["pass"])
+            self.assertTrue(report["model_layout_valid"])
             self.assertEqual(set(report["components"]), {"unet", "vae", "scheduler"})
+            self.assertIn("diffusers_version", report)
             self.assertFalse(report["inference_started"])
             self.assertFalse(report["image_rendered"])
 
