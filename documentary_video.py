@@ -183,7 +183,7 @@ def render_documentary(fact: dict, audio_path: str | Path, output_path: str | Pa
     if require_ai and len(ai_clips) < 5:
         raise RuntimeError(f"Only {len(ai_clips)} AI-generated video clips found; refusing still-image fallback.")
     generated_dir = work / "ai_images"
-    generated_images = sorted(generated_dir.glob("image_*.jpg")) if generated_dir.is_dir() else []
+    generated_images = sorted(generated_dir.rglob("image_*.jpg")) if generated_dir.is_dir() else []
     images = [] if ai_clips else (generated_images if generated_images else fetch_assets(fact, work))
     if generated_images:
         print(f"Using {len(generated_images)} script-driven AI still images at {FPS} FPS.")
