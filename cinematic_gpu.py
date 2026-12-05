@@ -87,7 +87,6 @@ subprocess.check_call([
 
 # Fail before downloading model weights if the pinned stack is incompatible.
 import transformers
-from transformers.utils import FLAX_WEIGHTS_NAME
 import torch
 from diffusers import CogVideoXPipeline
 from diffusers.utils import export_to_video
@@ -173,7 +172,7 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2))
     env["KAGGLE_API_TOKEN"] = token
     handle = f"{username}/{KAGGLE_KERNEL_NAME}"
     _run(
-        ["kaggle", "kernels", "push", "-p", str(kernel_dir), "--accelerator", "NvidiaTeslaT4"],
+        ["kaggle", "kernels", "push", "-p", str(kernel_dir)],
         timeout=900, env=env,
     )
 
