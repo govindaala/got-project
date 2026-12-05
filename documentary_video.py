@@ -22,7 +22,9 @@ ALLOWED_LICENSES = {
     "CC0", "Public domain", "Public domain mark", "CC BY 4.0",
     "CC BY-SA 4.0", "CC BY 3.0", "CC BY-SA 3.0",
 }
-FPS = 24
+FPS = int(os.getenv("OUTPUT_FPS", "30"))
+if FPS not in (24, 30, 60):
+    raise ValueError("OUTPUT_FPS must be 24, 30, or 60")
 WIDTH, HEIGHT = 1080, 1920
 
 
@@ -180,13 +182,17 @@ def render_documentary(fact: dict, audio_path: str | Path, output_path: str | Pa
     require_ai = os.getenv("REQUIRE_CINEMATIC_VIDEO", "").lower() == "true"
     if require_ai and len(ai_clips) < 5:
         raise RuntimeError(f"Only {len(ai_clips)} AI-generated video clips found; refusing still-image fallback.")
-    images = [] if ai_clips else fetch_assets(fact, work)
+    generated_dir = work / "ai_images"
+    generated_images = sorted(generated_dir.glob("image_*.jpg")) if generated_dir.is_dir() else []
+    images = [] if ai_clips else (generated_images if generated_images else fetch_assets(fact, work))
+    if generated_images:
+        print(f"Using {len(generated_images)} script-driven AI still images at {FPS} FPS.")
     if not ai_clips and require_ai:
         raise RuntimeError("No generated video clips found; refusing still-image fallback.")
     sentences = split_sentences(fact.get("script", ""))
     # Allocate the timeline by sentence length, then cycle through the licensed stills.
     if ai_clips:
-        # Build five deliberate B-roll sequences rather than cutting on every sentence.
+        # Build deliberate B-roll sequences rather than cutting on every sentence.
         base_duration = duration / len(ai_clips)
         durations = [base_duration] * len(ai_clips)
         durations[-1] += duration - sum(durations)
@@ -234,7 +240,7 @@ def render_documentary(fact: dict, audio_path: str | Path, output_path: str | Pa
     subprocess.run([
         "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
         "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-        "-pix_fmt", "yuv420p", str(silent)
+        "-pix_fmt", "yuv420p", "-r", str(FPS), str(silent)
     ], check=True)
     captions = make_captions(audio, fact.get("script", ""), duration, work)
     (work / "headline.txt").write_text(str(fact.get("headline") or fact.get("topic") or ""), encoding="utf-8")
