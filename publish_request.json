@@ -4,5 +4,5 @@
   "requested_at": "2026-12-05T07:05:00+05:30",
   "mode": "publish",
   "source_run_id": "47463156542",
-  "retry_reason": "publish_existing_preview_artifact_without_regenerating_video"
+  "retry_reason": "retry_publish_existing_preview_after_granting_actions_read_permission"
 }
