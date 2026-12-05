@@ -95,8 +95,15 @@ subprocess.check_call([
     sys.executable, "-m", "pip", "install", "--quiet",
     "six==1.17.0", "diffusers==0.35.1", "transformers==4.57.6",
     "accelerate==1.2.1", "huggingface_hub<1.0", "imageio-ffmpeg",
-    "sentencepiece", "safetensors"
+    "sentencepiece", "safetensors", "ftfy==6.3.1", "pillow<13"
 ])
+# Gradio is not used by this batch kernel. Remove its preinstalled packages so
+# their newer Hub requirement cannot conflict with the pinned Diffusers stack.
+subprocess.run([
+    sys.executable, "-m", "pip", "uninstall", "-y", "gradio", "gradio-client"
+], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+import ftfy
+print(f"TEXT CLEANER READY: ftfy={ftfy.__version__}")
 
 # Fail before downloading model weights if the pinned stack is incompatible.
 import transformers
@@ -122,7 +129,8 @@ out.mkdir(parents=True, exist_ok=True)
 # Try compact video engines first, then the existing CogVideoX backend.
 # Only one diffusion pipeline is resident at a time.
 engine_candidates = [
-    ("ltx-video-2b", "LTXPipeline", "Lightricks/LTX-Video-0.9.8-2B-distilled", 8.0, 16.0, 8),
+    # Wan 2.2 was downloaded and loaded successfully on the previous T4 run.
+    ("wan22-ti2v-5b", "WanPipeline", "Wan-AI/Wan2.2-TI2V-5B-Diffusers", 12.0, 15.0, 12),
     ("wan21-t2v-1.3b", "WanPipeline", "Wan-AI/Wan2.1-T2V-1.3B-Diffusers", 8.0, 13.0, 12),
     ("cogvideox-2b", "CogVideoXPipeline", "zai-org/CogVideoX-2b", 8.0, 16.0, 12),
 ]
