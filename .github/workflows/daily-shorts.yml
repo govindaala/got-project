@@ -122,8 +122,11 @@ jobs:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY1 }}
           KAGGLE_ACCELERATOR: NvidiaL4
-          CINEMATIC_GPU: 'true'
-          REQUIRE_CINEMATIC_VIDEO: 'true'
+          CINEMATIC_GPU: 'false'
+          IMAGE_SEQUENCE_MODE: 'true'
+          IMAGE_SCENE_COUNT: '20'
+          OUTPUT_FPS: '30'
+          REQUIRE_CINEMATIC_VIDEO: 'false'
           CHECK_CONNECTION_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'connection_check' }}
           PUBLISH_EXISTING_VIDEO: ${{ github.event_name == 'push' && steps.request.outputs.mode == 'publish' }}
           UPDATE_VIDEO_METADATA: ${{ github.event_name == 'push' && steps.request.outputs.mode == 'metadata_update' }}
