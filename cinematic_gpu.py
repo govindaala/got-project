@@ -55,6 +55,11 @@ def _scene_prompts(fact: dict, count: int = 5) -> list[str]:
     return prompts
 
 
+def _embed_scene_prompts(prompts: list[str]) -> str:
+    """Return a safely quoted JSON string literal for the remote Kaggle script."""
+    return json.dumps(json.dumps(prompts, ensure_ascii=False), ensure_ascii=False)
+
+
 def generate_cinematic_scenes(fact: dict, output_dir: str | Path) -> list[Path]:
     username = os.getenv("KAGGLE_USERNAME", "").strip()
     token = os.getenv("KAGGLE_API_TOKEN", "").strip()
@@ -145,7 +150,7 @@ for index, prompt in enumerate(prompts[:5], start=1):
 (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
 print(json.dumps(manifest, ensure_ascii=False, indent=2))
 '''
-    kernel_code = kernel_code.replace("__SCENE_PROMPTS_JSON__", json.dumps(prompts, ensure_ascii=False))
+    kernel_code = kernel_code.replace("__SCENE_PROMPTS_JSON__", _embed_scene_prompts(prompts))
     (kernel_dir / "generate.py").write_text(kernel_code, encoding="utf-8")
     metadata = {
         "id": f"{username}/{KAGGLE_KERNEL_NAME}",
