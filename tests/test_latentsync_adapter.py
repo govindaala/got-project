@@ -20,6 +20,7 @@ class LatentSyncAdapterTests(unittest.TestCase):
             root = Path(tmp)
             (root / "inference.sh").write_text("#!/bin/sh")
             (root / "checkpoints" / "whisper").mkdir(parents=True)
+            (root / "checkpoints" / "whisper" / "tiny.pt").write_bytes(b"fixture")
             (root / "checkpoints" / "whisper" / "tiny.pt").write_bytes(b"test")
             report = adapter.inspect_latentsync(root, root / "checkpoints")
         self.assertEqual(report["missing_checkpoints"], ["latentsync_unet.pt"])
