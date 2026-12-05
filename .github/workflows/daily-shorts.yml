@@ -36,6 +36,12 @@ on:
           - delimitation_critical_2026
           - cross_voting_2026
         default: daily_news
+      output_fps:
+        description: "Output frame rate (30 recommended; 60 for fast-motion footage)"
+        required: true
+        type: choice
+        options: ["30", "60"]
+        default: "30"
 
 permissions:
   contents: read
@@ -125,7 +131,7 @@ jobs:
           CINEMATIC_GPU: 'false'
           IMAGE_SEQUENCE_MODE: 'true'
           IMAGE_SCENE_COUNT: '20'
-          OUTPUT_FPS: '30'
+          OUTPUT_FPS: ${{ github.event_name == 'workflow_dispatch' && inputs.output_fps || '30' }}
           REQUIRE_CINEMATIC_VIDEO: 'false'
           CHECK_CONNECTION_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'connection_check' }}
           PUBLISH_EXISTING_VIDEO: ${{ github.event_name == 'push' && steps.request.outputs.mode == 'publish' }}
