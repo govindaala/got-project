@@ -126,9 +126,10 @@ print("IMAGE_SEQUENCE_COMPLETE", len(manifest))
     else:
         raise TimeoutError("Kaggle image-generation job did not finish in 150 minutes: " + last.strip())
     _run(["kaggle", "kernels", "output", handle, "-p", str(result_dir), "--force"], env=env, timeout=1800)
-    images = sorted(result_dir.glob("image_*.jpg"))
-    manifest = result_dir / "manifest.json"
-    if not manifest.is_file() or len(images) != len(prompts):
+    images = sorted(result_dir.rglob("image_*.jpg"))
+    manifests = list(result_dir.rglob("manifest.json"))
+    manifest = manifests[0] if manifests else None
+    if manifest is None or len(images) != len(prompts):
         raise RuntimeError(f"Expected {len(prompts)} generated images and manifest; received {len(images)}.")
     print(f"Verified {len(images)} generated still images.")
     return images
