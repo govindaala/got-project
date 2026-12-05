@@ -28,9 +28,19 @@
     {
       "id": "cogvideox-2b",
       "role": "text_to_video",
-      "status": "existing_adapter_needs_reliability_fix",
+      "status": "adapter_added_preflight_ci_and_local_inference_gated",
       "target_vram_gib": 16,
-      "test": "single short smoke clip only after explicit test request"
+      "test": "single short smoke clip only after explicit test request",
+      "model_id": "zai-org/CogVideoX-2b",
+      "pipeline": "diffusers.CogVideoXPipeline",
+      "tasks": [
+        "text_to_video"
+      ],
+      "notes": [
+        "Local adapter supports read-only preflight and opt-in inference using local weights only.",
+        "Inference requires ALLOW_COGVIDEOX_INFERENCE=true; no automatic model download.",
+        "Sequential CPU offload is enabled for low-memory single GPUs; performance may be slow."
+      ]
     },
     {
       "id": "wan-2.2-ti2v-5b",
@@ -69,7 +79,17 @@
     {
       "id": "latentsync-1.5",
       "role": "audio_driven_lipsync",
-      "status": "planned_not_integrated"
+      "status": "adapter_added_read_only_preflight_ci_pending_upstream_runtime",
+      "model_id": "ByteDance/LatentSync-1.5",
+      "tasks": [
+        "audio_driven_lipsync"
+      ],
+      "minimum_single_gpu_vram_gib": 8,
+      "notes": [
+        "Adapter checks upstream repository, inference script, checkpoints, FFmpeg and per-GPU VRAM without downloading or loading weights.",
+        "Official inference requires upstream isolated environment via setup_env.sh; runtime execution is not yet wired into the main video pipeline.",
+        "LatentSync 1.5 upstream inference minimum is 8 GiB VRAM."
+      ]
     }
   ],
   "speech": {
