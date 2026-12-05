@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [feat/cpu-gpu-daily-india-news]
+    branches: [main, feat/cpu-gpu-daily-india-news]
 
 permissions:
   contents: read
