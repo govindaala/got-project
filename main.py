@@ -183,7 +183,7 @@ def render_video(fact):
         subprocess.run(encode_command, check=True)
     print(f"Finished: {final_duration:.1f}-second Hindi documentary with narration and burned-in captions.")
 
-def youtube_client(required_scope=None):
+def youtube_client():
     # OAuth Playground returns access_token; google-auth expects token.
     client_info = json.loads(require_env("YT_CLIENT_SECRETS_JSON"))
     token_raw = require_env("YT_TOKEN_JSON").strip()
@@ -215,7 +215,7 @@ def youtube_client(required_scope=None):
     token_uri = token_info.get("token_uri") or client_info.get("token_uri") or "https://oauth2.googleapis.com/token"
     client_id = token_info.get("client_id") or client_info.get("client_id")
     client_secret = token_info.get("client_secret") or client_info.get("client_secret")
-    scopes = [required_scope] if required_scope else (token_info.get("scopes") or ["https://www.googleapis.com/auth/youtube.upload"])
+    scopes = token_info.get("scopes") or ["https://www.googleapis.com/auth/youtube.upload"]
 
     creds = Credentials(
         token=access_token,
@@ -263,48 +263,8 @@ def upload(fact):
     print("Published:", "https://www.youtube.com/watch?v=" + response["id"])
 
 
-def update_video_metadata():
-    """Update metadata on an already-published video; never uploads or renders."""
-    request = json.loads((ROOT / "metadata_request.json").read_text(encoding="utf-8"))
-    video_id = request["video_id"]
-    metadata = request["snippet"]
-    if not video_id or not metadata.get("title") or not metadata.get("description"):
-        raise RuntimeError("Metadata request must include video_id, title and description.")
-    if len(metadata["title"]) > 100:
-        raise RuntimeError(f"YouTube title is too long: {len(metadata['title'])} characters.")
-    if len(metadata["description"]) > 5000:
-        raise RuntimeError("YouTube description exceeds 5000 characters.")
-    tags = metadata.get("tags", [])
-    if sum(len(tag) for tag in tags) + max(0, len(tags) - 1) > 500:
-        raise RuntimeError("Combined YouTube tags exceed the 500-character limit.")
-    youtube = youtube_client(required_scope="https://www.googleapis.com/auth/youtube.force-ssl")
-    current = youtube.videos().list(part="snippet", id=video_id).execute()
-    if not current.get("items"):
-        raise RuntimeError(f"YouTube video not found or not accessible: {video_id}")
-    old = current["items"][0]["snippet"]
-    body_snippet = {
-        "title": metadata["title"],
-        "description": metadata["description"],
-        "categoryId": old.get("categoryId", "25"),
-        "tags": tags,
-        "defaultLanguage": "hi",
-        "defaultAudioLanguage": "hi",
-    }
-    result = youtube.videos().update(
-        part="snippet",
-        body={"id": video_id, "snippet": body_snippet}
-    ).execute()
-    print("VIDEO_METADATA_UPDATED")
-    print("Video URL: https://www.youtube.com/watch?v=" + video_id)
-    print("Title:", result["snippet"]["title"])
-    print("Description characters:", len(result["snippet"].get("description", "")))
-    print("Tags:", ", ".join(result["snippet"].get("tags", [])))
-
 
 def main():
-    if os.getenv("UPDATE_VIDEO_METADATA", "").lower() == "true":
-        update_video_metadata()
-        return
     if os.getenv("CHECK_CONNECTION_ONLY", "").lower() == "true":
         youtube_client()
         print("YouTube OAuth connection check passed. No video was generated or uploaded.")
