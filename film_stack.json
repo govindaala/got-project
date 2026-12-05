@@ -157,8 +157,9 @@
       "role": "primary_hindi_narration",
       "notes": [
         "Uses SPRINGLab Hindi F5-TTS Small checkpoint (768 dim, 18 layers, 12 heads).",
-        "A short male Hindi Piper sample is used as the voice reference; Piper remains fallback if F5 dependencies or inference fail.",
-        "Install requirements-f5tts.txt in a dedicated environment with matching PyTorch/torchaudio before runtime use."
+        "Uses repository-root aavaj.mp3 (Saurabh's supplied recording) as the real reference waveform; Faster-Whisper transcribes the same segment for the exact F5 ref_text.",
+        "Piper is not used as a substitute when Saurabh voice is required; generation fails closed on missing audio, failed transcription, or F5 inference.",
+        "Install requirements-f5tts.txt with matching PyTorch/torchaudio in the runtime before inference; runtime and GPU performance still require a real smoke test."
       ]
     }
   },
