@@ -114,6 +114,7 @@ jobs:
           REQUIRE_CINEMATIC_VIDEO: 'true'
           CHECK_CONNECTION_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'connection_check' }}
           PUBLISH_EXISTING_VIDEO: ${{ github.event_name == 'push' && steps.request.outputs.mode == 'publish' }}
+          UPDATE_VIDEO_METADATA: ${{ github.event_name == 'push' && steps.request.outputs.mode == 'metadata_update' }}
           PREVIEW_ONLY: ${{ (github.event_name == 'push' && steps.request.outputs.mode != 'publish' && steps.request.outputs.mode != 'public_upload') || (github.event_name == 'workflow_dispatch' && inputs.mode != 'publish') || (github.event_name == 'schedule' && vars.AUTO_PUBLISH_DAILY != 'true') }}
         run: python main.py
       - name: Save rendered video for inspection
