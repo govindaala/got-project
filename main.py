@@ -269,6 +269,12 @@ def main():
         return
 
     fact = choose_fact()
+    if os.getenv("PUBLISH_EXISTING_VIDEO", "").lower() == "true":
+        if not VIDEO.is_file() or VIDEO.stat().st_size < 1_000_000:
+            raise RuntimeError(f"Existing video artifact is missing or too small: {VIDEO}")
+        print(f"Publishing previously rendered video: {VIDEO} ({VIDEO.stat().st_size} bytes)")
+        upload(fact)
+        return
     print("Today's topic:", fact["topic"])
     if os.getenv("CINEMATIC_GPU", "").lower() == "true":
         generate_cinematic_scenes(fact, OUT / "ai_scenes")
