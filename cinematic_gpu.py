@@ -102,7 +102,7 @@ print(
 import diffusers
 print(f"VERSIONS: torch={torch.__version__}, transformers={transformers.__version__}, diffusers={diffusers.__version__}")
 
-prompts = json.loads(Path("/kaggle/working/scene_prompts.json").read_text(encoding="utf-8"))
+prompts = json.loads(__SCENE_PROMPTS_JSON__)
 out = Path("/kaggle/working")
 out.mkdir(parents=True, exist_ok=True)
 
@@ -146,6 +146,7 @@ for index, prompt in enumerate(prompts[:5], start=1):
 (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
 print(json.dumps(manifest, ensure_ascii=False, indent=2))
 '''
+    kernel_code = kernel_code.replace("__SCENE_PROMPTS_JSON__", json.dumps(prompts, ensure_ascii=False))
     (kernel_dir / "generate.py").write_text(kernel_code, encoding="utf-8")
     metadata = {
         "id": f"{username}/{KAGGLE_KERNEL_NAME}",
