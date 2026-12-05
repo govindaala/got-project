@@ -2,7 +2,7 @@ import os
 import unittest
 from unittest.mock import patch
 
-from cinematic_gpu import _scene_prompts, generate_cinematic_scenes
+from cinematic_gpu import _embed_scene_prompts, _scene_prompts, generate_cinematic_scenes
 
 
 class CinematicGpuTests(unittest.TestCase):
@@ -17,6 +17,11 @@ class CinematicGpuTests(unittest.TestCase):
         prompts = _scene_prompts(fact)
         self.assertEqual(len(prompts), 5)
         self.assertEqual(len(set(prompts)), 5)
+
+    def test_embedded_prompts_are_valid_json_string_for_remote_script(self):
+        prompts = ["भारतीय संसद का दृश्य", "A cinematic close-up"]
+        embedded = _embed_scene_prompts(prompts)
+        self.assertEqual(json.loads(embedded), prompts)
 
     def test_gpu_generation_fails_closed_without_kaggle_credentials(self):
         with patch.dict(os.environ, {"KAGGLE_USERNAME": "", "KAGGLE_API_TOKEN": ""}, clear=False):
