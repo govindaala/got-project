@@ -22,6 +22,13 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Install only the pinned Python inference stack; no model repository is fetched.
+subprocess.check_call([
+    sys.executable, "-m", "pip", "install", "--quiet", "--no-cache-dir",
+    "diffusers==0.35.1", "transformers==4.57.6", "accelerate==1.2.1",
+    "huggingface_hub<1.0", "safetensors", "sentencepiece", "imageio-ffmpeg"
+])
+
 report = {
     "mode": "COGVIDEOX_PREFLIGHT_ONLY",
     "weights_downloaded": False,
@@ -132,7 +139,7 @@ def main() -> int:
             "model_sources": [],
         }
         (root / "kernel-metadata.json").write_text(json.dumps(metadata, indent=2))
-        run([sys.executable, "-m", "pip", "install", "--quiet", "kaggle==1.8.3"], env, 600)
+        run([sys.executable, "-m", "pip", "install", "--quiet", "kaggle"], env, 600)
         handle = f"{username}/{SLUG}"
         run(["kaggle", "kernels", "push", "-p", str(root)], env, 300)
 
