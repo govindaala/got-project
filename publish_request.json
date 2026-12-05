@@ -1,8 +1,8 @@
 {
   "preset": "delimitation_critical_2026",
-  "title": "भारत का लोकतंत्र किसी सरकार की निजी संपत्ति नहीं | परिसीमन",
-  "requested_at": "2026-12-05T07:05:00+05:30",
-  "mode": "publish",
-  "source_run_id": "47463156542",
-  "retry_reason": "retry_publish_existing_preview_after_granting_actions_read_permission"
+  "title": "परिसीमन 2026: 50% ज्यादा सीटें, फिर विवाद क्यों?",
+  "requested_at": "2026-12-05T00:00:00Z",
+  "mode": "metadata_update",
+  "source_run_id": "",
+  "retry_reason": "Update metadata of already published video using YouTube Data API; no rendering or upload."
 }
