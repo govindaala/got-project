@@ -102,10 +102,17 @@ def inspect_hardware() -> dict:
         report["ffmpeg"] = {"available": False}
     return report
 
+def _module_installed(name: str) -> bool:
+    try:
+        return importlib.util.find_spec(name) is not None
+    except (ImportError, ModuleNotFoundError, ValueError):
+        # Dotted optional modules (e.g. google.colab) may have no parent package.
+        return False
+
 def build_report() -> dict:
     stack = json.loads(STACK_FILE.read_text(encoding="utf-8"))
     modules = {
-        name: {"installed": importlib.util.find_spec(name) is not None, "purpose": purpose}
+        name: {"installed": _module_installed(name), "purpose": purpose}
         for name, purpose in MODULES.items()
     }
     return {
