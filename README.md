@@ -135,3 +135,23 @@ ComfyUI's official LTX-2.5 I2V workflow is the selected animation target, but it
 not yet marked production-ready. The T4 kernel compatibility and a real Kaggle
 smoke clip must pass before it is enabled in scheduled generation. The existing
 CogVideoX/Kaggle route remains separate; two T4 GPUs do not combine their VRAM.
+
+### ComfyUI LTX-2.5 animation adapter
+
+The pipeline can now submit the generated scene images to a running ComfyUI server.
+Export the LTX-2.5 Image-to-Video graph in **API format** and configure:
+
+- `COMFYUI_LTX_ENABLED=true`
+- `COMFYUI_URL=http://127.0.0.1:8188`
+- `COMFYUI_LTX_WORKFLOW=/path/to/ltx_i2v_api.json`
+- `COMFYUI_IMAGE_NODE_ID` — API workflow node ID for the Load Image node
+- `COMFYUI_PROMPT_NODE_ID` — node ID containing the motion prompt
+- `COMFYUI_PROMPT_INPUT=text` (change only if the selected node uses another input name)
+
+The adapter uploads each scene still, queues one I2V generation per image, waits for completion,
+and downloads the MP4 clips into `output/ai_scenes`. Keep the ComfyUI server on a trusted,
+private network; do not expose it publicly without authentication and network restrictions.
+
+This adapter is wired, but the official LTX workflow's exact node IDs and a real T4 run have
+not yet been validated. Do not enable it in scheduled publishing until a short Kaggle T4
+smoke clip, audio/video decode checks and identity review pass.
