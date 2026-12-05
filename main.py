@@ -13,6 +13,7 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 from documentary_video import render_documentary
 from cinematic_gpu import generate_cinematic_scenes
+from image_sequence_gpu import generate_image_scenes
 from presenter_engine import render_talking_presenter
 from hardware import ffmpeg_encoder_args, ffmpeg_video_encoder, log_hardware_plan
 
@@ -278,7 +279,9 @@ def main():
         upload(fact)
         return
     print("Today's topic:", fact["topic"])
-    if os.getenv("CINEMATIC_GPU", "").lower() == "true":
+    if os.getenv("IMAGE_SEQUENCE_MODE", "false").lower() == "true":
+        generate_image_scenes(fact, OUT / "ai_images")
+    elif os.getenv("CINEMATIC_GPU", "").lower() == "true":
         generate_cinematic_scenes(fact, OUT / "ai_scenes")
     make_voice(fact)
     render_video(fact)
