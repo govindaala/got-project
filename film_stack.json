@@ -35,8 +35,20 @@
     {
       "id": "wan-2.2-ti2v-5b",
       "role": "text_image_to_video",
-      "status": "planned_not_installed",
-      "recommended_vram_gib": 24
+      "status": "adapter_added_preflight_and_ci_pending_runtime_validation",
+      "recommended_vram_gib": 24,
+      "model_id": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+      "pipeline": "diffusers.WanPipeline",
+      "tasks": [
+        "text_to_video",
+        "image_to_video"
+      ],
+      "minimum_single_gpu_vram_gib": 24,
+      "notes": [
+        "VRAM requirement is per physical GPU; two 16 GiB T4 cards do not automatically pool memory.",
+        "Diffusers main branch is required for current Wan 2.2 TI2V-5B pipeline support.",
+        "Adapter defaults to read-only preflight; inference requires ALLOW_WAN22_INFERENCE=true and local checkpoint weights."
+      ]
     },
     {
       "id": "open-sora",
