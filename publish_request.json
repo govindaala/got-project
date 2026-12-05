@@ -2,6 +2,7 @@
   "preset": "delimitation_critical_2026",
   "title": "भारत का लोकतंत्र किसी सरकार की निजी संपत्ति नहीं | परिसीमन",
   "requested_at": "2026-12-05T07:05:00+05:30",
-  "mode": "preview",
-  "retry_reason": "switch_primary_engine_to_wan21_1.3b_because_wan22_5b_retains_27.39GiB_host_RAM_and_kaggle_kills_scene2"
+  "mode": "publish",
+  "source_run_id": "47463156542",
+  "retry_reason": "publish_existing_preview_artifact_without_regenerating_video"
 }
