@@ -130,9 +130,12 @@ out.mkdir(parents=True, exist_ok=True)
 # Try compact video engines first, then the existing CogVideoX backend.
 # Only one diffusion pipeline is resident at a time.
 engine_candidates = [
-    # Wan 2.2 was downloaded and loaded successfully on the previous T4 run.
-    ("wan22-ti2v-5b", "WanPipeline", "Wan-AI/Wan2.2-TI2V-5B-Diffusers", 12.0, 15.0, 12),
+    # T4 Kaggle host RAM is the limiting resource: Wan 2.2 5B leaves RSS at
+    # ~27 GiB even after a scene is freed, so it is not safe for 30-shot runs.
+    # Use the 1.3B Wan model as the primary engine to keep CPU RAM bounded.
     ("wan21-t2v-1.3b", "WanPipeline", "Wan-AI/Wan2.1-T2V-1.3B-Diffusers", 8.0, 13.0, 12),
+    # Keep 5B only as a fallback if the smaller model cannot be loaded.
+    ("wan22-ti2v-5b", "WanPipeline", "Wan-AI/Wan2.2-TI2V-5B-Diffusers", 12.0, 15.0, 12),
     ("cogvideox-2b", "CogVideoXPipeline", "zai-org/CogVideoX-2b", 8.0, 16.0, 12),
 ]
 pipe = None
