@@ -15,7 +15,7 @@ class CogVideoXPreflightTests(unittest.TestCase):
     def test_preflight_checks_cuda_and_pipeline_import(self):
         self.assertIn('torch.cuda.is_available()', REMOTE_PREFLIGHT)
         self.assertIn('from diffusers import CogVideoXPipeline', REMOTE_PREFLIGHT)
-        self.assertIn('"cuda_compute_test":', REMOTE_PREFLIGHT)
+        self.assertIn('report["cuda_compute_test"]', REMOTE_PREFLIGHT)
 
 
 if __name__ == "__main__":
