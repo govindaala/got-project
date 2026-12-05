@@ -12,6 +12,9 @@ TOPIC_MAP = {
     "संविधान": ["भारतीय संविधान", "Constitution of India"],
     "सुप्रीम कोर्ट": ["सुप्रीम कोर्ट", "Supreme Court of India"],
     "महिला आरक्षण": ["महिला आरक्षण", "Women Reservation"],
+    "सोना": ["Gold Price India", "Indian Gold Prices", "Gold Import Duty"],
+    "रुपया": ["USD INR", "Indian Rupee", "Rupee vs Dollar"],
+    "प्रवासी भारतीय": ["Indian diaspora", "Indian Americans", "NRI India"],
 }
 
 def tokens(text):
@@ -57,6 +60,11 @@ def build_youtube_metadata(fact, asset_credits=""):
         if len(hashtags) == 3:
             break
     parts = [f"{topic} पर तथ्य-आधारित हिंदी विश्लेषण।", "", script]
+    if "प्रवासी भारतीय" in corpus:
+        parts += [
+            "",
+            "For Indians in the United States and the wider Indian diaspora: a Hindi explainer on India's gold prices, the USD-INR exchange rate, import duties, family savings and remittances. The narration is in Indian Hindi; the figures and sources are linked below."
+        ]
     if source:
         parts += ["", "स्रोत / आगे पढ़ें:", source]
     verify = fact.get("claims_to_verify", [])
