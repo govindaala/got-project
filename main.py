@@ -38,6 +38,20 @@ def choose_fact():
     if preset == "daily_news":
         from news_engine import build_daily_news
         return build_daily_news()
+    if preset == "mangalsutra_rupee_diaspora_2026":
+        return {
+            "topic": "मंगलसूत्र, सोने की कीमत, रुपया-डॉलर और भारतीय प्रवासी परिवार",
+            "headline": "मंगलसूत्र, सोने की कीमत और रुपया-डॉलर | Gold Price India",
+            "script": "जब किसी राजनीतिक भाषण में मंगलसूत्र का नाम आता है, तो बहस सिर्फ यह नहीं होनी चाहिए कि कौन किसका गहना छीनेगा। एक दूसरा सवाल भी है: आम परिवार के लिए सोना खरीदना और बचाकर रखना कितना आसान हुआ? भारत में सोने का घरेलू भाव तीन चीजों से प्रभावित होता है—अंतरराष्ट्रीय डॉलर कीमत, डॉलर के मुकाबले रुपया, और आयात शुल्क। रिज़र्व बैंक के आँकड़ों में मुंबई का औसत भाव 2014-15 में लगभग सत्ताईस हजार चार सौ पंद्रह रुपये प्रति दस ग्राम था; 2024-25 में करीब पचहत्तर हजार आठ सौ बयालीस रुपये। यह वृद्धि पूरी तरह सरकार के कारण नहीं—वैश्विक सोने की कीमत भी बढ़ी। लेकिन सरकारी नीति का हिस्सा जरूर है: 2019 में सोने पर आयात शुल्क दस से बढ़ाकर साढ़े बारह प्रतिशत किया गया; जुलाई 2024 में पंद्रह से घटाकर छह प्रतिशत। संसद में दिए गए रिज़र्व बैंक आधारित आँकड़ों के अनुसार, एक डॉलर 2014 के अंत में तिरसठ रुपये तैंतीस पैसे था; 2025 के अंत में नवासी रुपये बानवे पैसे। यानी एक डॉलर खरीदने के लिए अब अधिक रुपये लगते हैं। सरकार अकेले विनिमय दर तय नहीं करती, लेकिन निर्यात, आयात निर्भरता, महँगाई और उत्पादकता पर उसकी नीतियाँ असर डालती हैं। अमेरिका में रहने वाले भारतीय परिवार भी इसे महसूस करते हैं—डॉलर में कमाई और भारत में रुपये में भेजी रकम का मूल्य विनिमय दर से बदलता है। इसलिए मंगलसूत्र की चिंता का पूरा हिसाब महिलाओं की आय, बचत और खरीदने की क्षमता से भी होना चाहिए।",
+            "source": "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/0HANDBOOK2017C9CF31D4B78241C9843272E441CD7010.PDF | https://www.rbi.org.in/scripts/PublicationsView.aspx?id=23860 | https://sansad.in/getFile/lsapps/loksabhaquestions/annex/187/AU3789_jfVKF5.pdf | https://www.indiabudget.gov.in/budget2024-25%28I%29/doc/bspeech/bs201920.pdf | https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/jul/doc2024723352501.pdf",
+            "visual_scenes": [
+                "Vertical 9:16 cinematic macro shot of a traditional Indian mangalsutra necklace displayed beside gold bangles in a modest Indian jewellery shop, warm natural light, realistic documentary photography, no readable price labels, no logos",
+                "Vertical 9:16 cinematic documentary scene inside a busy Indian gold jewellery market, family comparing simple gold jewellery at a counter, authentic everyday setting, natural expressions, no visible brand names or readable text",
+                "Vertical 9:16 cinematic macro visual of Indian rupee banknotes and US dollar banknotes on a desk with a calculator, shallow depth of field, realistic financial documentary photography, no legible serial numbers or readable text",
+                "Vertical 9:16 cinematic documentary view of a commercial port with cargo containers and a customs inspection area, symbolic gold import supply chain, realistic Indian port atmosphere, no logos, no readable text",
+                "Vertical 9:16 cinematic scene of an Indian-origin family in a US home on a video call with relatives in India, warm natural light, subtle Indian cultural details, realistic documentary style, no recognizable people, no text"
+            ]
+        }
     if preset == "cross_voting_2026":
         return {
             "topic": "परिसीमन वोटिंग: विरोध, क्रॉस-वोटिंग और रिकॉर्ड का सवाल",
