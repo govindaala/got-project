@@ -99,3 +99,59 @@ Run tests:
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+
+## Image-first characters, ComfyUI/LTX-2.5 and Hindi F5-TTS
+
+The new experimental pipeline order is recorded in `film_stack.json`:
+
+1. Create a reusable character bible and a character reference sheet.
+2. Generate individual 9:16 scene stills from the same character descriptions.
+3. Animate those stills with the ComfyUI LTX-2.5 Image-to-Video workflow.
+4. Generate Hindi narration with the SPRINGLab F5-TTS Hindi Small model.
+5. Align captions with Faster-Whisper and compose with FFmpeg.
+
+### Image-first generation
+
+Install the local image dependencies and place SDXL-Turbo weights at `models/sdxl-turbo`.
+Set `GENERATE_IMAGE_FIRST=true` to create a character sheet followed by scene images.
+Set `REQUIRE_IMAGE_FIRST=true` to fail rather than fall back to licensed Commons images.
+The current character matching is prompt-level only; the generated sheet is saved as a
+reference artifact, but is not yet wired as an IP-Adapter/identity-conditioning input.
+Do not treat this as guaranteed face identity consistency.
+
+### Hindi F5-TTS
+
+Install PyTorch/torchaudio for the target runtime, then install
+`requirements-f5tts.txt` in a separate environment. The selected Hindi model is
+`SPRINGLab/F5-Hindi-24KHz` (CC-BY-4.0). The pipeline creates a short Hindi male
+reference sample with the existing Piper voice and uses it to condition F5-TTS.
+Set `F5_TTS_ENABLED=false` to use Piper only. If F5-TTS is unavailable or fails,
+the existing Piper narration remains the fallback.
+
+### LTX-2.5 status
+
+ComfyUI's official LTX-2.5 I2V workflow is the selected animation target, but it is
+not yet marked production-ready. The T4 kernel compatibility and a real Kaggle
+smoke clip must pass before it is enabled in scheduled generation. The existing
+CogVideoX/Kaggle route remains separate; two T4 GPUs do not combine their VRAM.
+
+### ComfyUI LTX-2.5 animation adapter
+
+The pipeline can now submit the generated scene images to a running ComfyUI server.
+Export the LTX-2.5 Image-to-Video graph in **API format** and configure:
+
+- `COMFYUI_LTX_ENABLED=true`
+- `COMFYUI_URL=http://127.0.0.1:8188`
+- `COMFYUI_LTX_WORKFLOW=/path/to/ltx_i2v_api.json`
+- `COMFYUI_IMAGE_NODE_ID` — API workflow node ID for the Load Image node
+- `COMFYUI_PROMPT_NODE_ID` — node ID containing the motion prompt
+- `COMFYUI_PROMPT_INPUT=text` (change only if the selected node uses another input name)
+
+The adapter uploads each scene still, queues one I2V generation per image, waits for completion,
+and downloads the MP4 clips into `output/ai_scenes`. Keep the ComfyUI server on a trusted,
+private network; do not expose it publicly without authentication and network restrictions.
+
+This adapter is wired, but the official LTX workflow's exact node IDs and a real T4 run have
+not yet been validated. Do not enable it in scheduled publishing until a short Kaggle T4
+smoke clip, audio/video decode checks and identity review pass.

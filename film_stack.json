@@ -107,6 +107,36 @@
         "Official inference requires upstream isolated environment via setup_env.sh; runtime execution is not yet wired into the main video pipeline.",
         "LatentSync 1.5 upstream inference minimum is 8 GiB VRAM."
       ]
+    },
+    {
+      "id": "sdxl-turbo-image-first",
+      "role": "character_reference_sheet_and_scene_stills",
+      "status": "adapter_added_runtime_not_verified",
+      "model_id": "stabilityai/sdxl-turbo",
+      "tasks": [
+        "character_reference_sheet",
+        "text_to_image"
+      ],
+      "notes": [
+        "Generates a character reference sheet first, then scene stills using a shared character description and fixed seed policy.",
+        "Current identity consistency is prompt-level only; strict visual identity locking needs a reference-conditioned ComfyUI/IP-Adapter or LTX Ingredients workflow.",
+        "Requires locally available weights and CUDA; CPU diffusion is disabled by default."
+      ]
+    },
+    {
+      "id": "ltx-2.5-22b-distilled",
+      "role": "image_to_video",
+      "status": "research_selected_comfyui_workflow_not_yet_runtime_validated",
+      "model_id": "Lightricks/LTX-2.5",
+      "tasks": [
+        "image_to_video",
+        "first_last_frame_video"
+      ],
+      "notes": [
+        "Use ComfyUI LTX-2.5 I2V template with image-first stills; do not claim T4 compatibility until a Kaggle T4 smoke clip passes.",
+        "Lower-VRAM ComfyUI INT8 ConvRot checkpoints are the intended initial path; T4 kernel and VAE compatibility remain unverified.",
+        "Keep this as a separate inference environment from the existing Diffusers stack."
+      ]
     }
   ],
   "speech": {
@@ -118,6 +148,18 @@
     },
     "qwen2.5-7b-instruct": {
       "status": "optional_ollama_setup_documented_not_verified"
+    },
+    "f5_tts_hindi": {
+      "status": "adapter_added_runtime_not_verified",
+      "model_id": "SPRINGLab/F5-Hindi-24KHz",
+      "language": "hi",
+      "license": "CC-BY-4.0",
+      "role": "primary_hindi_narration",
+      "notes": [
+        "Uses SPRINGLab Hindi F5-TTS Small checkpoint (768 dim, 18 layers, 12 heads).",
+        "A short male Hindi Piper sample is used as the voice reference; Piper remains fallback if F5 dependencies or inference fail.",
+        "Install requirements-f5tts.txt in a dedicated environment with matching PyTorch/torchaudio before runtime use."
+      ]
     }
   },
   "postproduction": {
@@ -143,5 +185,14 @@
       "video_decode_validation",
       "audio_sync_validation"
     ]
-  }
+  },
+  "pipeline_order": [
+    "script_and_scene_breakdown",
+    "character_reference_sheet",
+    "scene_image_generation",
+    "comfyui_ltx25_image_to_video",
+    "f5_tts_hindi_narration",
+    "whisper_caption_alignment",
+    "ffmpeg_final_composition"
+  ]
 }

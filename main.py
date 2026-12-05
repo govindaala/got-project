@@ -131,6 +131,29 @@ def make_voice(fact):
             response = requests.get(base + name, timeout=180)
             response.raise_for_status()
             path.write_bytes(response.content)
+
+    # Prefer the IIT Madras/SpringLab Hindi F5-TTS model. Piper creates a short,
+    # consistent male reference prompt; Piper remains the safe fallback if F5
+    # dependencies, model files, or GPU inference are unavailable.
+    f5_enabled = os.getenv("F5_TTS_ENABLED", "true").strip().lower() in {"1", "true", "yes", "on"}
+    if f5_enabled:
+        try:
+            reference_text = "नमस्कार, आप देख रहे हैं भारत की आज की प्रमुख खबरें।"
+            reference_audio = OUT / "f5_male_reference.wav"
+            subprocess.run(
+                ["python", "-m", "piper", "--model", str(model), "--config", str(config),
+                 "--output_file", str(reference_audio)],
+                input=reference_text, text=True, check=True, timeout=180,
+            )
+            from f5_tts_adapter import synthesize_hindi
+            synthesize_hindi(
+                fact["script"], AUDIO, reference_audio, reference_text, OUT / "f5_tts"
+            )
+            print("Hindi narration generated with SPRINGLab F5-TTS.")
+            return
+        except Exception as exc:
+            print(f"F5-TTS unavailable; falling back to the existing Hindi Piper voice: {exc}")
+
     subprocess.run(
         ["python", "-m", "piper", "--model", str(model), "--config", str(config), "--output_file", str(AUDIO)],
         input=fact["script"], text=True, check=True
@@ -293,8 +316,17 @@ def main():
 
     fact = choose_fact()
     print("Today's topic:", fact["topic"])
-    if os.getenv("CINEMATIC_GPU", "").lower() == "true":
+    comfyui_ltx_enabled = os.getenv("COMFYUI_LTX_ENABLED", "false").strip().lower() in {"1", "true", "yes", "on"}
+    if os.getenv("CINEMATIC_GPU", "").lower() == "true" and not comfyui_ltx_enabled:
         generate_cinematic_scenes(fact, OUT / "ai_scenes")
+    if comfyui_ltx_enabled:
+        from image_character_pipeline import generate_image_first_assets
+        from comfyui_ltx_adapter import generate_i2v_clips
+        print("Stage 1/3: generating character reference sheet and scene images.")
+        scene_images = generate_image_first_assets(fact, OUT)
+        print("Stage 2/3: animating scene images through ComfyUI/LTX-2.5.")
+        generate_i2v_clips(scene_images, fact.get("visual_scenes", []), OUT / "ai_scenes")
+    print("Stage 3/3: generating Hindi narration with F5-TTS (Piper fallback).")
     make_voice(fact)
     render_video(fact)
     if os.getenv("PREVIEW_ONLY", "").lower() == "true":
