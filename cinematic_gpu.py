@@ -214,7 +214,9 @@ for index, prompt in enumerate(prompts[:30], start=1):
     for key, value in candidate_kwargs.items():
         if key in supported:
             call_kwargs[key] = value
-    result = pipe(**call_kwargs)
+    # Diffusers internally disables autograd, but make inference-only intent explicit.
+    with torch.inference_mode():
+        result = pipe(**call_kwargs)
     # Diffusers pipelines may return frames as nested Python lists OR a NumPy
     # batch array shaped [batch, frames, height, width, channels]. Never test
     # an ndarray directly for truthiness: NumPy raises an ambiguous-truth error.
@@ -222,6 +224,7 @@ for index, prompt in enumerate(prompts[:30], start=1):
     raw_frames = getattr(result, "frames", None)
     if raw_frames is None:
         raise RuntimeError(f"{selected_engine['id']} returned frames=None for scene {index}")
+    first = None
     if isinstance(raw_frames, np.ndarray):
         if raw_frames.ndim == 5:
             raw_frames = raw_frames[0]
@@ -285,10 +288,7 @@ for index, prompt in enumerate(prompts[:30], start=1):
     # Persist after every successful scene so a later failure never loses prior clips.
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
     print(f"SCENE CHECK PASSED: {index}/30, {duration:.2f}s, {target.stat().st_size} bytes")
-    del result, frames
-    import gc
-    gc.collect()
-    torch.cuda.empty_cache()
+    # Release every reference to the decoded batch. In particular, raw_frames\n    # otherwise keeps the full NumPy video batch alive into the next scene,\n    # causing cumulative host-RAM growth and Kaggle OOM kills.\n    del result, raw_frames, frames, first, call_kwargs, call_signature, supported, candidate_kwargs\n    import gc\n    gc.collect()\n    torch.cuda.empty_cache()\n    if hasattr(torch.cuda, "ipc_collect"):\n        torch.cuda.ipc_collect()\n    try:\n        import psutil\n        ram_used = psutil.Process().memory_info().rss / (1024 ** 3)\n        gpu_used = torch.cuda.memory_allocated(0) / (1024 ** 3)\n        gpu_reserved = torch.cuda.memory_reserved(0) / (1024 ** 3)\n        print(f"MEMORY AFTER CLEANUP: host_rss={ram_used:.2f} GiB, gpu_allocated={gpu_used:.2f} GiB, gpu_reserved={gpu_reserved:.2f} GiB")\n    except Exception as memory_error:\n        print(f"MEMORY DIAGNOSTICS UNAVAILABLE: {memory_error}")
 
 (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
 print(json.dumps(manifest, ensure_ascii=False, indent=2))
