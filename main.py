@@ -131,6 +131,29 @@ def make_voice(fact):
             response = requests.get(base + name, timeout=180)
             response.raise_for_status()
             path.write_bytes(response.content)
+
+    # Prefer the IIT Madras/SpringLab Hindi F5-TTS model. Piper creates a short,
+    # consistent male reference prompt; Piper remains the safe fallback if F5
+    # dependencies, model files, or GPU inference are unavailable.
+    f5_enabled = os.getenv("F5_TTS_ENABLED", "true").strip().lower() in {"1", "true", "yes", "on"}
+    if f5_enabled:
+        try:
+            reference_text = "नमस्कार, आप देख रहे हैं भारत की आज की प्रमुख खबरें।"
+            reference_audio = OUT / "f5_male_reference.wav"
+            subprocess.run(
+                ["python", "-m", "piper", "--model", str(model), "--config", str(config),
+                 "--output_file", str(reference_audio)],
+                input=reference_text, text=True, check=True, timeout=180,
+            )
+            from f5_tts_adapter import synthesize_hindi
+            synthesize_hindi(
+                fact["script"], AUDIO, reference_audio, reference_text, OUT / "f5_tts"
+            )
+            print("Hindi narration generated with SPRINGLab F5-TTS.")
+            return
+        except Exception as exc:
+            print(f"F5-TTS unavailable; falling back to the existing Hindi Piper voice: {exc}")
+
     subprocess.run(
         ["python", "-m", "piper", "--model", str(model), "--config", str(config), "--output_file", str(AUDIO)],
         input=fact["script"], text=True, check=True
