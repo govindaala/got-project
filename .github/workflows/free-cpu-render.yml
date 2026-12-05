@@ -24,6 +24,8 @@ concurrency:
 
 jobs:
   render:
+    # Safety gate: no MP4 rendering until the owner explicitly enables it.
+    if: vars.ALLOW_VIDEO_GENERATION == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:

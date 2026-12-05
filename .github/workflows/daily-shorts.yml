@@ -58,7 +58,8 @@ jobs:
         run: python -m unittest discover -s tests -v
 
   build-and-publish:
-    if: github.event_name != 'pull_request'
+    # Safety gate: keep all scheduled/manual/push video generation disabled until explicitly re-enabled.
+    if: github.event_name != 'pull_request' && vars.ALLOW_VIDEO_GENERATION == 'true'
     environment:
       name: YT_TOKEN_ID
     runs-on: ubuntu-latest
