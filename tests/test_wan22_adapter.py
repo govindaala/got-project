@@ -32,7 +32,7 @@ class Wan22AdapterTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "model_index.json").write_text(json.dumps({"_class_name": "WanPipeline"}))
-            for name in wan.inspect_wan22.__annotations__.get("return", {}).get("required_subfolders", []):
+            for name in ("transformer", "vae", "text_encoder", "tokenizer", "scheduler"):
                 (root / name).mkdir()
             report = wan.inspect_wan22(root)
             self.assertTrue(report["model_directory_exists"])
