@@ -6,6 +6,7 @@ from datetime import datetime
 from pathlib import Path
 
 import requests
+from seo_engine import build_youtube_metadata
 from PIL import Image, ImageDraw, ImageFont
 from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
@@ -241,14 +242,9 @@ def upload(fact):
         "\n\nVisual asset credits:\n" + credits_file.read_text(encoding="utf-8")
         if credits_file.exists() else ""
     )
+    optimized_snippet = build_youtube_metadata(fact, asset_credits)
     body = {
-        "snippet": {
-            "title": fact["headline"][:95] + " #Shorts",
-            "description": (f'{fact["script"]}\n\nस्रोत: {fact["source"]}\n\n' + (("संपादकीय सत्यापन हेतु: " + " | ".join(fact.get("claims_to_verify", [])) + "\n\n") if fact.get("claims_to_verify") else "") + "#Shorts #IndiaNews #HindiNews" + asset_credits)[:5000],
-            "categoryId": "27",
-            "defaultLanguage": "hi",
-            "defaultAudioLanguage": "hi"
-        },
+        "snippet": optimized_snippet,
         "status": {
             "privacyStatus": "public",
             "selfDeclaredMadeForKids": False
