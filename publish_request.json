@@ -1,8 +1,7 @@
 {
   "preset": "delimitation_critical_2026",
-  "title": "परिसीमन 2026: 50% ज्यादा सीटें, फिर विवाद क्यों?",
+  "title": "Image-sequence preview at 30 FPS",
   "requested_at": "2026-12-05T00:00:00Z",
-  "mode": "metadata_update",
-  "source_run_id": "",
-  "retry_reason": "Update metadata of already published video using YouTube Data API; no rendering or upload."
+  "mode": "preview",
+  "source_run_id": ""
 }
