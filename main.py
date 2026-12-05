@@ -316,9 +316,10 @@ def main():
 
     fact = choose_fact()
     print("Today's topic:", fact["topic"])
-    if os.getenv("CINEMATIC_GPU", "").lower() == "true":
+    comfyui_ltx_enabled = os.getenv("COMFYUI_LTX_ENABLED", "false").strip().lower() in {"1", "true", "yes", "on"}
+    if os.getenv("CINEMATIC_GPU", "").lower() == "true" and not comfyui_ltx_enabled:
         generate_cinematic_scenes(fact, OUT / "ai_scenes")
-    if os.getenv("COMFYUI_LTX_ENABLED", "false").strip().lower() in {"1", "true", "yes", "on"}:
+    if comfyui_ltx_enabled:
         from image_character_pipeline import generate_image_first_assets
         from comfyui_ltx_adapter import generate_i2v_clips
         print("Stage 1/3: generating character reference sheet and scene images.")
