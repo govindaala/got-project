@@ -318,6 +318,14 @@ def main():
     print("Today's topic:", fact["topic"])
     if os.getenv("CINEMATIC_GPU", "").lower() == "true":
         generate_cinematic_scenes(fact, OUT / "ai_scenes")
+    if os.getenv("COMFYUI_LTX_ENABLED", "false").strip().lower() in {"1", "true", "yes", "on"}:
+        from image_character_pipeline import generate_image_first_assets
+        from comfyui_ltx_adapter import generate_i2v_clips
+        print("Stage 1/3: generating character reference sheet and scene images.")
+        scene_images = generate_image_first_assets(fact, OUT)
+        print("Stage 2/3: animating scene images through ComfyUI/LTX-2.5.")
+        generate_i2v_clips(scene_images, fact.get("visual_scenes", []), OUT / "ai_scenes")
+    print("Stage 3/3: generating Hindi narration with F5-TTS (Piper fallback).")
     make_voice(fact)
     render_video(fact)
     if os.getenv("PREVIEW_ONLY", "").lower() == "true":
