@@ -215,15 +215,44 @@ for index, prompt in enumerate(prompts[:30], start=1):
         if key in supported:
             call_kwargs[key] = value
     result = pipe(**call_kwargs)
-    frames = result.frames[0] if result.frames and isinstance(result.frames[0], list) else result.frames
-    if not frames:
-        raise RuntimeError(f"{selected_engine['id']} returned no frames for scene {index}")
+    # Diffusers pipelines may return frames as nested Python lists OR a NumPy
+    # batch array shaped [batch, frames, height, width, channels]. Never test
+    # an ndarray directly for truthiness: NumPy raises an ambiguous-truth error.
+    import numpy as np
+    raw_frames = getattr(result, "frames", None)
+    if raw_frames is None:
+        raise RuntimeError(f"{selected_engine['id']} returned frames=None for scene {index}")
+    if isinstance(raw_frames, np.ndarray):
+        if raw_frames.ndim == 5:
+            raw_frames = raw_frames[0]
+        if raw_frames.ndim != 4:
+            raise RuntimeError(
+                f"Unexpected frame array shape for scene {index}: {raw_frames.shape}"
+            )
+        frames = [frame for frame in raw_frames]
+    elif isinstance(raw_frames, (list, tuple)):
+        if len(raw_frames) == 0:
+            frames = []
+        else:
+            first = raw_frames[0]
+            if isinstance(first, (list, tuple)):
+                frames = list(first)
+            elif isinstance(first, np.ndarray) and first.ndim == 4:
+                frames = [frame for frame in first]
+            else:
+                frames = list(raw_frames)
+    else:
+        raise RuntimeError(
+            f"Unsupported frames container for scene {index}: {type(raw_frames).__name__}"
+        )
+    if len(frames) == 0:
+        raise RuntimeError(f"{selected_engine['id']} returned zero frames for scene {index}")
     target = out / f"scene_{index:02d}.mp4"
     export_to_video(frames, str(target), fps=8)
     if not target.exists():
         raise RuntimeError(
             f"Scene {index} export produced no file at {target}. "
-            f"Frame count={len(result.frames[0]) if result.frames else 0}"
+            f"Frame count={len(frames)}"
         )
     clip_bytes = target.stat().st_size
     print(f"EXPORTED scene {index}: {target} ({clip_bytes} bytes)")
@@ -232,7 +261,7 @@ for index, prompt in enumerate(prompts[:30], start=1):
     if clip_bytes < 10_000:
         raise RuntimeError(
             f"Scene {index} export is only {clip_bytes} bytes; "
-            f"frames={len(result.frames[0]) if result.frames else 0}"
+            f"frames={len(frames)}"
         )
     with target.open("rb") as clip_file:
         if clip_file.read(8)[4:8] != b"ftyp":
