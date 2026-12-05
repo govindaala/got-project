@@ -288,7 +288,23 @@ for index, prompt in enumerate(prompts[:30], start=1):
     # Persist after every successful scene so a later failure never loses prior clips.
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
     print(f"SCENE CHECK PASSED: {index}/30, {duration:.2f}s, {target.stat().st_size} bytes")
-    # Release every reference to the decoded batch. In particular, raw_frames\n    # otherwise keeps the full NumPy video batch alive into the next scene,\n    # causing cumulative host-RAM growth and Kaggle OOM kills.\n    del result, raw_frames, frames, first, call_kwargs, call_signature, supported, candidate_kwargs\n    import gc\n    gc.collect()\n    torch.cuda.empty_cache()\n    if hasattr(torch.cuda, "ipc_collect"):\n        torch.cuda.ipc_collect()\n    try:\n        import psutil\n        ram_used = psutil.Process().memory_info().rss / (1024 ** 3)\n        gpu_used = torch.cuda.memory_allocated(0) / (1024 ** 3)\n        gpu_reserved = torch.cuda.memory_reserved(0) / (1024 ** 3)\n        print(f"MEMORY AFTER CLEANUP: host_rss={ram_used:.2f} GiB, gpu_allocated={gpu_used:.2f} GiB, gpu_reserved={gpu_reserved:.2f} GiB")\n    except Exception as memory_error:\n        print(f"MEMORY DIAGNOSTICS UNAVAILABLE: {memory_error}")
+    # Release every reference to the decoded batch. In particular, raw_frames
+    # otherwise keeps the full NumPy video batch alive into the next scene,
+    # causing cumulative host-RAM growth and Kaggle OOM kills.
+    del result, raw_frames, frames, first, call_kwargs, call_signature, supported, candidate_kwargs
+    import gc
+    gc.collect()
+    torch.cuda.empty_cache()
+    if hasattr(torch.cuda, "ipc_collect"):
+        torch.cuda.ipc_collect()
+    try:
+        import psutil
+        ram_used = psutil.Process().memory_info().rss / (1024 ** 3)
+        gpu_used = torch.cuda.memory_allocated(0) / (1024 ** 3)
+        gpu_reserved = torch.cuda.memory_reserved(0) / (1024 ** 3)
+        print(f"MEMORY AFTER CLEANUP: host_rss={ram_used:.2f} GiB, gpu_allocated={gpu_used:.2f} GiB, gpu_reserved={gpu_reserved:.2f} GiB")
+    except Exception as memory_error:
+        print(f"MEMORY DIAGNOSTICS UNAVAILABLE: {memory_error}")
 
 (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
 print(json.dumps(manifest, ensure_ascii=False, indent=2))
