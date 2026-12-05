@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "mode": "benchmark_only",
+    "allow_video_generation": false,
+    "allow_youtube_upload": false,
+    "download_weights_during_audit": false,
+    "separate_environments_for_conflicting_ml_stacks": true
+  },
+  "execution_backends": [
+    {
+      "id": "kaggle",
+      "role": "primary_gpu_test_host",
+      "enabled": true,
+      "accelerator_target": "NvidiaTeslaT4",
+      "observed_configuration": "T4 x2 was selected in the Kaggle notebook UI; prior diagnostic reported 2 visible CUDA devices and about 14.6 GiB on device 0",
+      "actual_availability": "per-run queue/quota; never assume allocated"
+    },
+    {
+      "id": "colab",
+      "role": "future_optional_gpu_backend",
+      "enabled": false,
+      "integration_phase": "after core benchmark and model adapter contracts are stable",
+      "availability": "free-tier GPU is not guaranteed; runtime hardware and quotas are dynamic"
+    }
+  ],
+  "models": [
+    {
+      "id": "cogvideox-2b",
+      "role": "text_to_video",
+      "status": "existing_adapter_needs_reliability_fix",
+      "target_vram_gib": 16,
+      "test": "single short smoke clip only after explicit test request"
+    },
+    {
+      "id": "wan-2.2-ti2v-5b",
+      "role": "text_image_to_video",
+      "status": "planned_not_installed",
+      "recommended_vram_gib": 24
+    },
+    {
+      "id": "open-sora",
+      "role": "research_text_to_video",
+      "status": "planned_not_installed",
+      "recommended_vram_gib": 48
+    },
+    {
+      "id": "sdxl-turbo",
+      "role": "text_to_image",
+      "status": "adapter_exists_weights_not_verified"
+    },
+    {
+      "id": "musetalk-1.5",
+      "role": "audio_driven_lipsync",
+      "status": "adapter_exists_weights_not_verified"
+    },
+    {
+      "id": "latentsync-1.5",
+      "role": "audio_driven_lipsync",
+      "status": "planned_not_integrated"
+    }
+  ],
+  "speech": {
+    "piper_tts": {
+      "status": "dependency_in_requirements"
+    },
+    "faster_whisper": {
+      "status": "adapter_exists"
+    },
+    "qwen2.5-7b-instruct": {
+      "status": "optional_ollama_setup_documented_not_verified"
+    }
+  },
+  "postproduction": {
+    "ffmpeg": "existing",
+    "pillow": "existing",
+    "wikimedia_commons": "documentary_renderer_exists"
+  },
+  "workflow_sources": {
+    "moneyprinterturbo": "architecture_reference_only",
+    "shortgpt": "architecture_reference_only",
+    "moneyprinter": "architecture_reference_only",
+    "open_sora": "model_reference",
+    "cogvideo": "model_reference"
+  },
+  "future_adapter_contract": {
+    "input": "job.json plus media assets",
+    "output": "clips plus manifest.json with backend/model/device/versions/seed/timings/checksums",
+    "required_checks": [
+      "hardware_preflight",
+      "dependency_preflight",
+      "model_weight_presence",
+      "short_inference_smoke",
+      "video_decode_validation",
+      "audio_sync_validation"
+    ]
+  }
+}
