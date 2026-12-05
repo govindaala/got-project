@@ -90,18 +90,19 @@ def generate_cinematic_scenes(fact: dict, output_dir: str | Path) -> list[Path]:
     kernel_code = r'''import json, subprocess, sys, time
 from pathlib import Path
 
-# Kaggle's base image supplies CUDA/PyTorch. Install only the inference stack.
+# This is a headless inference kernel. Remove unrelated preinstalled apps
+# BEFORE resolving the pinned stack (uninstalling after pip install is too late).
+subprocess.run([
+    sys.executable, "-m", "pip", "uninstall", "-y",
+    "gradio", "gradio-client", "dopamine-rl"
+], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+# Kaggle supplies CUDA/PyTorch; retain its torch build and install inference deps.
 subprocess.check_call([
     sys.executable, "-m", "pip", "install", "--quiet",
     "six==1.17.0", "diffusers==0.35.1", "transformers==4.57.6",
     "accelerate==1.2.1", "huggingface_hub<1.0", "imageio-ffmpeg",
     "sentencepiece", "safetensors", "ftfy==6.3.1", "pillow<13"
 ])
-# Gradio is not used by this batch kernel. Remove its preinstalled packages so
-# their newer Hub requirement cannot conflict with the pinned Diffusers stack.
-subprocess.run([
-    sys.executable, "-m", "pip", "uninstall", "-y", "gradio", "gradio-client"
-], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 import ftfy
 print(f"TEXT CLEANER READY: ftfy={ftfy.__version__}")
 
@@ -158,8 +159,10 @@ for engine_id, class_name, model_id, minimum_vram, recommended_vram, steps in en
         if vae is not None:
             if hasattr(vae, "enable_slicing"):
                 vae.enable_slicing()
-            if hasattr(vae, "enable_tiling"):
-                vae.enable_tiling()
+            # Wan 2.2's tiled temporal VAE decoder fails on the T4 at 33 frames
+            # (latent shortcut tensors disagree on temporal length). Use full decode.
+            if hasattr(vae, "disable_tiling"):
+                vae.disable_tiling()
         pipe = candidate
         selected_engine = {
             "id": engine_id, "model": model_id, "pipeline_class": class_name,
@@ -197,7 +200,9 @@ for index, prompt in enumerate(prompts[:30], start=1):
     candidate_kwargs = {
         "num_videos_per_prompt": 1,
         "num_inference_steps": selected_engine["steps"],
-        "num_frames": 33,
+        # 17 frames is a valid 4n+1 temporal length and keeps VAE decode bounded.
+        # 30 x ~2.1s clips still produce a 60+ second cinematic sequence.
+        "num_frames": 17,
         "height": 832,
         "width": 480,
         "guidance_scale": 1.0 if selected_engine["id"] == "ltx-video-2b" else 5.0,
