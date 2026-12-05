@@ -61,13 +61,13 @@ def inspect_model(model_path: str | Path) -> dict:
         ]
     except Exception as exc:
         report["torch_error"] = repr(exc)
-    report["pass"] = bool(
+    report["model_layout_valid"] = bool(
         report["model_directory_exists"]
         and report["model_index_exists"]
         and report["pipeline_class"] in {"StableDiffusionXLPipeline", "AutoPipelineForText2Image"}
         and not report["missing_components"]
-        and report["diffusers_version"] is not None
     )
+    report["pass"] = bool(report["model_layout_valid"] and report["diffusers_version"] is not None)
     return report
 
 
