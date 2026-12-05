@@ -1,0 +1,6 @@
+# LatentSync has a tightly coupled upstream dependency stack.
+# Keep it in a dedicated environment; do not combine with requirements-wan22.txt
+# or the main CogVideoX environment. Official setup: https://github.com/bytedance/LatentSync
+# Install by cloning the upstream repository and running: bash setup_env.sh
+# LatentSync 1.5 inference requires >=8 GiB VRAM according to the upstream README.
+# This file intentionally pins no duplicate torch/diffusers packages.
