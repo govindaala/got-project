@@ -78,6 +78,7 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write("preset=" + request["preset"] + "\n")
               output.write("mode=" + request.get("mode", "preview") + "\n")
+              output.write("source_run_id=" + str(request.get("source_run_id", "")) + "\n")
           PY
       - uses: actions/setup-python@v5
         with:
@@ -89,6 +90,15 @@ jobs:
           sudo apt-get install -y ffmpeg fonts-noto-core
       - name: Install Python packages
         run: pip install -r requirements.txt
+      - name: Download the already-rendered preview for publication
+        if: github.event_name == 'push' && steps.request.outputs.mode == 'publish'
+        uses: actions/download-artifact@v4
+        with:
+          name: daily-short-${{ steps.request.outputs.source_run_id }}
+          path: output/
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ steps.request.outputs.source_run_id }}
       - name: Build and publish Short
         env:
           CONTENT_PRESET: ${{ github.event_name == 'workflow_dispatch' && inputs.content_preset || (github.event_name == 'push' && steps.request.outputs.preset || 'daily_news') }}
@@ -102,6 +112,7 @@ jobs:
           CINEMATIC_GPU: 'true'
           REQUIRE_CINEMATIC_VIDEO: 'true'
           CHECK_CONNECTION_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'connection_check' }}
+          PUBLISH_EXISTING_VIDEO: ${{ github.event_name == 'push' && steps.request.outputs.mode == 'publish' }}
           PREVIEW_ONLY: ${{ (github.event_name == 'push' && steps.request.outputs.mode != 'publish' && steps.request.outputs.mode != 'public_upload') || (github.event_name == 'workflow_dispatch' && inputs.mode != 'publish') || (github.event_name == 'schedule' && vars.AUTO_PUBLISH_DAILY != 'true') }}
         run: python main.py
       - name: Save rendered video for inspection
