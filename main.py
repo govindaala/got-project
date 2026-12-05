@@ -38,6 +38,19 @@ def choose_fact():
     if preset == "daily_news":
         from news_engine import build_daily_news
         return build_daily_news()
+    if preset == "bachche_ka_bhi_hissa_2026":
+        return {
+            "topic": "बच्चे भी माता-पिता को खुशियाँ देते हैं",
+            "headline": "बच्चे एहसानमंद हैं, या हम उनके भी ऋणी हैं?",
+            "script": "आज मेरे बेटे का जन्मदिन है। ऐसे दिन अक्सर सुनने को मिलता है—माता-पिता ने बच्चों को पाला, कितने कष्ट उठाए, कितने त्याग किए। लेकिन एक सवाल है: क्या बच्चे ने कभी आवेदन दिया था कि मुझे जन्म दीजिए, फिर मेरे पालन-पोषण का हिसाब मुझसे लीजिएगा? माता-पिता ने बच्चे को जीवन दिया, यह सच है। लेकिन उसी बच्चे ने भी तो उन्हें मुस्कुराने की वजह दी, उनके भीतर ममता-पितृत्व जगाया, घर को नई आवाज़ और नए अर्थ दिए। रातों की नींद माता-पिता ने खोई, तो बच्चे ने भी अपनी पूरी दुनिया उन्हीं दो चेहरों में खोजी। फिर त्याग का हिसाब सिर्फ एक तरफ क्यों? बच्चा कोई कर्ज़ नहीं, जिसे बड़ा होकर ब्याज समेत चुकाना हो। वह कोई निवेश नहीं, जिससे बुढ़ापे में लाभांश माँगा जाए। पालन-पोषण प्रेम है, सौदा नहीं। और जन्मदिन पर असली खुशी यह नहीं कि हमने एक बच्चा बड़ा किया—यह है कि उसके साथ हम भी इंसान के रूप में कुछ बड़े हुए।",
+            "visual_scenes": [
+                "Vertical 9:16 cinematic intimate documentary scene, tiny newborn baby's hand gently holding a parent's finger, warm natural window light, tender realistic Indian family atmosphere, shallow depth of field, no visible identifiable faces, no text",
+                "Vertical 9:16 cinematic scene of a tired Indian parent sitting beside a sleeping toddler at night, soft bedside lamp, quiet loving expression, realistic home, respectful documentary photography, no recognizable faces, no text",
+                "Vertical 9:16 joyful scene of a small child laughing while playing with both parents on the floor of a modest Indian home, candid natural movement, warm afternoon light, cinematic realism, faces non-identifiable, no text",
+                "Vertical 9:16 symbolic cinematic close-up of a child's small shoes beside adult shoes at the doorway, morning sunlight and long shadows, visual metaphor for growing together, realistic documentary style, no text",
+                "Vertical 9:16 cinematic birthday moment, a small cake with one candle, child and parents seen as soft silhouettes sharing a joyful moment, warm lights, intimate Indian home, no readable writing, no logos"
+            ]
+        }
     if preset == "mangalsutra_rupee_india_2026":
         return {
             "topic": "मंगलसूत्र, सोने की महँगाई और रुपये की कीमत",
