@@ -14,7 +14,7 @@ import time
 from pathlib import Path
 
 
-KAGGLE_KERNEL_NAME = "got-project-cinematic-scene-generator"
+KAGGLE_KERNEL_NAME = "got-project-cinematic-ltx-production"
 
 
 def _run(
