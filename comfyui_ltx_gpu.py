@@ -120,7 +120,9 @@ workflow = {
  "73":{"class_type":"KSamplerSelect","inputs":{"sampler_name":"euler"}},
  "77":{"class_type":"LTXVImgToVideo","inputs":{"positive":["6",0],"negative":["7",0],"vae":["44",2],"image":["78",0],"width":384,"height":672,"length":49,"batch_size":1,"strength":0.15}},
  "78":{"class_type":"LoadImage","inputs":{"image":"scene_01.png"}},
- "80":{"class_type":"CreateVideo","inputs":{"fps":12,"images":["8",0]}},
+ "82":{"class_type":"UpscaleModelLoader","inputs":{"model_name":"RealESRGAN_x4plus.pth"}},
+ "83":{"class_type":"ImageUpscaleWithModel","inputs":{"upscale_model":["82",0],"image":["8",0]}},
+ "80":{"class_type":"CreateVideo","inputs":{"fps":12,"images":["83",0]}},
  "81":{"class_type":"SaveVideo","inputs":{"filename_prefix":"ltx_scenes/scene","format":"mp4","codec":"h264","video":["80",0]}}
 }
 workflow["6"]["inputs"]["text"] = prompts[0]
@@ -159,7 +161,7 @@ node_info_response.raise_for_status()
 node_info = node_info_response.json()
 required_nodes = ["CLIPLoader", "CheckpointLoaderSimple", "CLIPTextEncode",
                   "LTXVConditioning", "LTXVImgToVideo", "LoadImage", "LTXVScheduler",
-                  "SamplerCustom", "KSamplerSelect", "VAEDecode", "CreateVideo", "SaveVideo"]
+                  "SamplerCustom", "KSamplerSelect", "VAEDecode", "UpscaleModelLoader", "ImageUpscaleWithModel", "CreateVideo", "SaveVideo"]
 missing_nodes = [name for name in required_nodes if name not in node_info]
 if missing_nodes:
     raise RuntimeError("ComfyUI is missing required LTX nodes: " + ", ".join(missing_nodes))
