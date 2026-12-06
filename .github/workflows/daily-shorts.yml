@@ -90,7 +90,9 @@ jobs:
           pip install -r requirements.txt
           pip install --no-cache-dir torch==2.5.1+cpu torchaudio==2.5.1+cpu --index-url https://download.pytorch.org/whl/cpu
           pip install --no-cache-dir -r requirements-f5tts.txt
-          python -c "import torch, torchaudio; print(torch.__version__, torchaudio.__version__); assert torch.__version__.startswith('2.5.1')"
+          # F5-TTS pulls the newest PyPI torch unless we restore the known CPU pair after dependency resolution.
+          pip install --no-cache-dir --force-reinstall --no-deps torch==2.5.1+cpu torchaudio==2.5.1+cpu --index-url https://download.pytorch.org/whl/cpu
+          python -c "import torch, torchaudio, f5_tts; print(f'Verified F5 runtime: torch={torch.__version__}, torchaudio={torchaudio.__version__}'); assert torch.__version__.startswith('2.5.1+') and torchaudio.__version__.startswith('2.5.1+')"
       - name: Build and publish Short
         env:
           CONTENT_PRESET: ${{ github.event_name == 'workflow_dispatch' && inputs.content_preset || (github.event_name == 'push' && steps.request.outputs.preset || 'daily_news') }}
