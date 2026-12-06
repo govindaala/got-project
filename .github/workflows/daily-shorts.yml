@@ -4,9 +4,10 @@ on:
   pull_request:
     branches: [main, feature/cinematic-gpu-engine-main]
   push:
-    branches: [main]
+    branches: [main, production/kaggle-end-to-end]
     paths:
       - publish_request.json
+      - .github/workflows/daily-shorts.yml
   schedule:
     - cron: "0 9 * * *"
       timezone: "Asia/Kolkata"
@@ -87,7 +88,6 @@ jobs:
           sudo apt-get install -y ffmpeg fonts-noto-core
       - name: Install Python packages
         run: |
-          pip install -r requirements.txt
           pip install -r requirements.txt
       - name: Build and publish Short
         env:
