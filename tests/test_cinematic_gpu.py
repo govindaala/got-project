@@ -17,7 +17,7 @@ class CinematicGpuTests(unittest.TestCase):
         }
         prompts = _scene_prompts(fact)
         self.assertGreaterEqual(len(prompts), 15)
-        self.assertEqual(len(set(prompts)), 5)
+        self.assertEqual(len(set(prompts)), len(prompts))
 
     def test_embedded_prompts_are_valid_json_string_for_remote_script(self):
         prompts = ["भारतीय संसद का दृश्य", "A cinematic close-up"]
