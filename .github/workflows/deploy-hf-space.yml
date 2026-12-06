@@ -20,14 +20,14 @@ jobs:
         run: pip install --upgrade huggingface_hub
       - name: Create public ZeroGPU Space and upload app
         env:
-          HUGGING_TOKEN: ${{ secrets.hugging_token }}
+          HUGGING_TOKEN: ${{ secrets.HUGGING_TOKEN }}
         run: |
           python - <<'PY'
           import os
           from huggingface_hub import HfApi
           token = os.environ.get("HUGGING_TOKEN", "").strip()
           if not token:
-              raise SystemExit("Missing HUGGING_TOKEN. Add a Hugging Face write token as a GitHub Actions secret named hugging_token.")
+              raise SystemExit("Missing HUGGING_TOKEN. Add a Hugging Face write token as a GitHub Actions secret named HUGGING_TOKEN.")
           api = HfApi(token=token)
           username = api.whoami()["name"]
           repo_id = f"{username}/govind-hindi-voice"
