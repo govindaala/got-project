@@ -44,16 +44,11 @@ def main() -> None:
         raise FileNotFoundError("f5_tts_adapter.py is missing.")
     print(f"Audio-only topic: {NARRATION_TITLE}", flush=True)
 
-    kernel_code = r'''import base64, json, subprocess, sys, gc, urllib.request
+    kernel_code = r'''import base64, json, subprocess, sys, gc
 from pathlib import Path
 
 reference_audio = Path("/kaggle/working/aavaj.mp3")
-urllib.request.urlretrieve(
-    "https://raw.githubusercontent.com/govindaala/got-project/main/aavaj.mp3",
-    str(reference_audio)
-)
-if not reference_audio.is_file() or reference_audio.stat().st_size < 100000:
-    raise RuntimeError("Could not download the original aavaj.mp3 reference from the repository.")
+reference_audio.write_bytes(base64.b64decode("__REFERENCE_AUDIO_B64__"))
 adapter_source = base64.b64decode("__F5_ADAPTER_B64__").decode("utf-8")
 Path("/kaggle/working/f5_tts_adapter.py").write_text(adapter_source, encoding="utf-8")
 narration_text = __NARRATION_TEXT__
@@ -119,6 +114,19 @@ manifest = {
 (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 print(json.dumps(manifest, ensure_ascii=False, indent=2), flush=True)
 '''
+    reference_clip = OUT / "aavaj_reference_15s.mp3"
+    OUT.mkdir(parents=True, exist_ok=True)
+    run([
+        "ffmpeg", "-y", "-i", str(reference_path), "-t", "15", "-vn",
+        "-ac", "1", "-ar", "24000", "-codec:a", "libmp3lame", "-b:a", "96k",
+        str(reference_clip)
+    ], timeout=180)
+    if not reference_clip.is_file() or reference_clip.stat().st_size < 10_000:
+        raise RuntimeError("Could not prepare the 15-second original voice reference clip.")
+
+    kernel_code = kernel_code.replace(
+        "__REFERENCE_AUDIO_B64__", base64.b64encode(reference_clip.read_bytes()).decode("ascii")
+    )
     kernel_code = kernel_code.replace(
         "__F5_ADAPTER_B64__", base64.b64encode(adapter_path.read_bytes()).decode("ascii")
     )
