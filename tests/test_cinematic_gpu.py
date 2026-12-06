@@ -7,7 +7,7 @@ from cinematic_gpu import _embed_scene_prompts, _scene_prompts, generate_cinemat
 
 
 class CinematicGpuTests(unittest.TestCase):
-    def test_builds_five_scene_prompts(self):
+    def test_builds_at_least_fifteen_scene_prompts(self):
         fact = {
             "visual_scenes": [
                 "Indian Parliament exterior, moving flag",
@@ -16,7 +16,7 @@ class CinematicGpuTests(unittest.TestCase):
             ]
         }
         prompts = _scene_prompts(fact)
-        self.assertEqual(len(prompts), 5)
+        self.assertGreaterEqual(len(prompts), 15)
         self.assertEqual(len(set(prompts)), 5)
 
     def test_embedded_prompts_are_valid_json_string_for_remote_script(self):
