@@ -132,21 +132,22 @@
       ],
       "notes": [
         "LTX-2.5 22B is a separate higher-memory ComfyUI stack and is not the model used by the active T4 pipeline.",
-        "The active T4 route uses Lightricks/LTX-Video through Diffusers FP16 with model CPU offload."
+        "The active T4 route uses Lightricks LTX-Video 0.9.5 2B through local ComfyUI; 22B LTX-2.5 is not selected for this GPU."
       ]
     },
     {
       "id": "ltx-video-2b",
       "role": "text_to_video",
-      "status": "wired_to_kaggle_t4_pending_real_runtime_validation",
+      "status": "wired_to_local_comfyui_on_kaggle_t4_pending_real_runtime_validation",
       "model_id": "Lightricks/LTX-Video",
-      "pipeline": "diffusers.LTXPipeline",
+      "version": "0.9.5-2B",
+      "pipeline": "ComfyUI native LTXV graph via local /prompt API",
       "tasks": [
         "text_to_video"
       ],
       "target": "15-25 portrait clips, about 3-4 seconds each",
       "notes": [
-        "FP16 plus model CPU offload for T4-class VRAM.",
+        "ComfyUI runs locally on Kaggle; uses the official 2B LTX-Video 0.9.5 checkpoint and T5 text encoder.",
         "Kaggle generation and MP4 decode still need a successful end-to-end run before claiming production readiness."
       ]
     }
@@ -201,7 +202,7 @@
   },
   "pipeline_order": [
     "news_script_and_scene_breakdown",
-    "15_to_25_ltx_video_short_clips_on_kaggle_t4",
+    "15_to_25_comfyui_ltx_video_short_clips_on_kaggle_t4",
     "f5_tts_hindi_narration_using_aavaj_mp3",
     "whisper_caption_alignment",
     "ffmpeg_cut_assembly_and_final_composition"
