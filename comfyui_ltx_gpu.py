@@ -116,7 +116,7 @@ upscale_dir.mkdir(parents=True, exist_ok=True)
 upscale_model = upscale_dir / "RealESRGAN_x4plus.pth"
 if not upscale_model.exists():
     urllib.request.urlretrieve(
-        "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/RealESRGAN_x4plus.pth",
+        "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth",
         str(upscale_model)
     )
 if upscale_model.stat().st_size < 50_000_000:
