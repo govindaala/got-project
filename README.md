@@ -133,31 +133,8 @@ Configure `F5_REFERENCE_AUDIO`, `F5_REFERENCE_SECONDS` (6–20 seconds), and
 `F5_REFERENCE_WHISPER_MODEL` only when needed. The reference recording must be
 used with the speaker's permission.
 
-### Kaggle LTX-Video generation
+### Kaggle ComfyUI + LTX-Video generation
 
-The active Kaggle cinematic path uses the Lightricks LTX-Video Diffusers pipeline
-(`Lightricks/LTX-Video`) with FP16 and model CPU offload. It renders 15-25 separate
-portrait clips (512x896, 49 frames at 12 fps), targeting 3-4 seconds per cut, on the Kaggle T4 GPU. This is the
-smaller LTX-Video model family, selected for the T4 memory budget; it is not the
-22B LTX-2.5 workflow. LTX-2.5's full two-stage ComfyUI workflow is a different,
-substantially larger model stack and is not enabled on a 16-GiB-class T4.
+The active visual-generation route runs **ComfyUI locally inside the Kaggle GPU session** and submits each scene through ComfyUI's local `/prompt` API. It uses the official Lightricks **LTX-Video 0.9.5 2B** checkpoint, not CogVideoX and not the 22B LTX-2.5 model. This smaller 2B checkpoint is selected for the available T4-class GPU. The graph creates 49-frame clips at 12 fps (about 4.1 seconds), portrait 384x672, and saves each MP4 separately. The workflow generates 15-25 clips, then the existing FFmpeg renderer joins them with the F5-TTS narration made from repository-root `aavaj.mp3`.
 
-### Optional ComfyUI LTX-2.5 animation adapter
-
-The optional adapter can submit generated scene images to a separately running ComfyUI server.
-Export the LTX-2.5 Image-to-Video graph in **API format** and configure:
-
-- `COMFYUI_LTX_ENABLED=true`
-- `COMFYUI_URL=http://127.0.0.1:8188`
-- `COMFYUI_LTX_WORKFLOW=/path/to/ltx_i2v_api.json`
-- `COMFYUI_IMAGE_NODE_ID` — API workflow node ID for the Load Image node
-- `COMFYUI_PROMPT_NODE_ID` — node ID containing the motion prompt
-- `COMFYUI_PROMPT_INPUT=text` (change only if the selected node uses another input name)
-
-The adapter uploads each scene still, queues one I2V generation per image, waits for completion,
-and downloads the MP4 clips into `output/ai_scenes`. Keep the ComfyUI server on a trusted,
-private network; do not expose it publicly without authentication and network restrictions.
-
-This adapter is wired, but the official LTX workflow's exact node IDs and a real T4 run have
-not yet been validated. Do not enable it in scheduled publishing until a short Kaggle T4
-smoke clip, audio/video decode checks and identity review pass.
+ComfyUI and the model weights are installed/downloaded in the Kaggle runtime; no Comfy Cloud account or paid inference API is used. The first real run must still validate model downloads, node availability, GPU memory, clip count and MP4 decoding before this is considered production-ready.
