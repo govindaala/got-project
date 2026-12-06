@@ -24,6 +24,8 @@ FEEDS = [
     ("Aaj Tak", "https://www.aajtak.in/rssfeeds?id=home", False, "hi"),
     ("Live Hindustan", "https://feed.livehindustan.com/rss/3127", False, "hi"),
     ("Google News India", "https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en", False, "en"),
+    ("Google News Politics", "https://news.google.com/rss/search?q=India+politics+OR+Parliament+OR+government&hl=en-IN&gl=IN&ceid=IN:en", False, "en"),
+    ("Google News Economy", "https://news.google.com/rss/search?q=India+economy+OR+farmers+OR+jobs+OR+inflation&hl=en-IN&gl=IN&ceid=IN:en", False, "en"),
     ("Indian Express", "https://indianexpress.com/section/india/feed/", False, "en"),
     ("The Hindu", "https://www.thehindu.com/news/national/feeder/default.rss", False, "en"),
     ("PIB", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3", True, "en"),
@@ -86,9 +88,13 @@ def collect_items(now: datetime | None = None) -> list[dict]:
                 when = published_at(entry)
                 if not title or not link or not when or when < cutoff:
                     continue
-                domain = (urlparse(source_url or link).netloc or urlparse(url).netloc).lower()
+                publisher_name = clean(source_name, 100) or publisher
+                source_domain = urlparse(source_url).netloc.lower() if source_url else ""
+                if not source_domain or "news.google." in source_domain:
+                    source_domain = re.sub(r"[^a-z0-9]+", "-", publisher_name.lower()).strip("-") + ".publisher"
+                domain = source_domain.removeprefix("www.")
                 items.append({
-                    "publisher": clean(source_name, 100) or publisher,
+                    "publisher": publisher_name,
                     "domain": domain, "official": official, "language": language,
                     "title": title, "summary": summary, "url": link, "published": when,
                 })
@@ -111,6 +117,8 @@ IMPORTANCE_TERMS = [
     "बाढ़", "भूकंप", "रेल", "जीएसटी", "शिक्षा", "स्वास्थ्य", "cabinet",
     "parliament", "supreme court", "budget", "reserve bank", "election",
     "farmers", "jobs", "inflation", "economy", "policy", "defence", "defense",
+    "india", "indian", "minister", "ministry", "government", "court", "cabinet",
+    "लोकतंत्र", "अदालत", "मंत्रालय", "मंत्री", "विधेयक", "संसदीय",
 ]
 
 
@@ -126,6 +134,8 @@ def select_verified_story(items: list[dict]) -> dict:
         if len(sources) >= 2 or candidate["official"]:
             text = (candidate["title"] + " " + candidate.get("summary", "")).lower()
             importance = sum(1 for term in IMPORTANCE_TERMS if term in text)
+            if importance == 0:
+                continue
             age_hours = max(0.0, (now - candidate["published"]).total_seconds() / 3600)
             score = min(len(sources), 4) * 4 + min(importance, 6) * 1.5 + max(0.0, 30 - age_hours) / 30
             if candidate.get("language") == "hi":
