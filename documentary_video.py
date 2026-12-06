@@ -208,8 +208,9 @@ def render_documentary(fact: dict, audio_path: str | Path, output_path: str | Pa
         if ai_clips:
             clip = ai_clips[index % len(ai_clips)]
             vf = (
+                f"minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
                 f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
-                f"crop={WIDTH}:{HEIGHT},minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,setsar=1,format=yuv420p"
+                f"crop={WIDTH}:{HEIGHT},setsar=1,format=yuv420p"
             )
             subprocess.run([
                 "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(clip),
