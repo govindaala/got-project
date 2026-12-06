@@ -1,0 +1,54 @@
+name: Deploy Hindi Voice Generator to Hugging Face
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install Hub client
+        run: pip install --upgrade huggingface_hub
+      - name: Create public ZeroGPU Space and upload app
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          token = os.environ.get("HF_TOKEN", "").strip()
+          if not token:
+              raise SystemExit("Missing HF_TOKEN. Add a Hugging Face write token as a GitHub Actions secret named HF_TOKEN.")
+          api = HfApi(token=token)
+          username = api.whoami()["name"]
+          repo_id = f"{username}/govind-hindi-voice"
+          api.create_repo(
+              repo_id=repo_id,
+              repo_type="space",
+              space_sdk="gradio",
+              private=False,
+              exist_ok=True,
+          )
+          api.upload_folder(
+              folder_path="hf-space",
+              repo_id=repo_id,
+              repo_type="space",
+              commit_message="Deploy Govind Hindi F5 voice generator",
+          )
+          try:
+              api.request_space_hardware(repo_id=repo_id, hardware="zero")
+              print("Requested Hugging Face ZeroGPU hardware.")
+          except Exception as exc:
+              print("Automatic ZeroGPU hardware selection was not available:", exc)
+              print("Select ZeroGPU in Space Settings > Hardware.")
+          print("SPACE_URL=https://huggingface.co/spaces/" + repo_id)
+          print("SPACE_APP_URL=https://" + repo_id.replace("/", "-") + ".hf.space")
+          PY
