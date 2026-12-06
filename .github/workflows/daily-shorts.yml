@@ -88,21 +88,12 @@ jobs:
       - name: Install Python packages
         run: |
           pip install -r requirements.txt
-          pip install --no-cache-dir torch==2.5.1+cpu torchaudio==2.5.1+cpu --index-url https://download.pytorch.org/whl/cpu
-          pip install --no-cache-dir -r requirements-f5tts.txt
-          # F5-TTS pulls the newest PyPI torch unless we restore the known CPU pair after dependency resolution.
-          pip install --no-cache-dir --force-reinstall --no-deps torch==2.5.1+cpu torchaudio==2.5.1+cpu --index-url https://download.pytorch.org/whl/cpu
-          python -c "import torch, torchaudio, f5_tts; print(f'Verified F5 runtime: torch={torch.__version__}, torchaudio={torchaudio.__version__}'); assert torch.__version__.startswith('2.5.1+') and torchaudio.__version__.startswith('2.5.1+')"
+          pip install -r requirements.txt
       - name: Build and publish Short
         env:
           CONTENT_PRESET: ${{ github.event_name == 'workflow_dispatch' && inputs.content_preset || (github.event_name == 'push' && steps.request.outputs.preset || 'daily_news') }}
           EXECUTION_DEVICE: auto
           WHISPER_MODEL: base
-          F5_TTS_ENABLED: 'true'
-          F5_TTS_REQUIRED: 'true'
-          F5_REFERENCE_AUDIO: aavaj.mp3
-          F5_REFERENCE_SECONDS: '15'
-          F5_REFERENCE_WHISPER_MODEL: base
           YT_CLIENT_SECRETS_JSON: ${{ secrets.JSON1 }}
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
