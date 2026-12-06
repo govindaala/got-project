@@ -27,14 +27,14 @@ on:
         required: true
         type: choice
         options:
+          - auto
           - bachche_ka_bhi_hissa_2026
-          - daily_news
-          - daily_fact
-          - delimitation_2026
-          - delimitation_sc_review_2026
-          - delimitation_critical_2026
+          - mangalsutra_rupee_india_2026
           - cross_voting_2026
-        default: bachche_ka_bhi_hissa_2026
+          - delimitation_critical_2026
+          - delimitation_sc_review_2026
+          - delimitation_2026
+        default: auto
 
 permissions:
   contents: read
