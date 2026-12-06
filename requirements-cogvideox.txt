@@ -1,8 +1,0 @@
-# Isolated local CogVideoX-2B Diffusers environment.
-# Install the CUDA-matched PyTorch build separately for the target Kaggle image.
-diffusers>=0.32.0
-transformers>=4.45.0
-accelerate>=1.1.1
-safetensors>=0.4.5
-sentencepiece
-imageio-ffmpeg
