@@ -22,7 +22,7 @@ ALLOWED_LICENSES = {
     "CC0", "Public domain", "Public domain mark", "CC BY 4.0",
     "CC BY-SA 4.0", "CC BY 3.0", "CC BY-SA 3.0",
 }
-FPS = 24
+FPS = 60
 WIDTH, HEIGHT = 1080, 1920
 
 
@@ -209,7 +209,7 @@ def render_documentary(fact: dict, audio_path: str | Path, output_path: str | Pa
             clip = ai_clips[index % len(ai_clips)]
             vf = (
                 f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
-                f"crop={WIDTH}:{HEIGHT},fps={FPS},setsar=1,format=yuv420p"
+                f"crop={WIDTH}:{HEIGHT},minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,setsar=1,format=yuv420p"
             )
             subprocess.run([
                 "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(clip),
