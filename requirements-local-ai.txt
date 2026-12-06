@@ -1,6 +1,0 @@
-# Install PyTorch separately for your OS/GPU from https://pytorch.org/get-started/locally/
-diffusers>=0.32.2
-transformers>=4.46.0
-accelerate>=1.1.0
-safetensors>=0.4.5
-huggingface_hub>=0.26.0
