@@ -1,4 +1,4 @@
-"""Run LTX-Video text-to-video inference on a Kaggle GPU and fetch clips.
+"""Build deterministic scene prompts for the Kaggle ComfyUI/LTX image-to-video pipeline.
 
 This module deliberately fails closed: when cinematic generation is requested,
 missing credentials, GPU inference errors, or fewer than five clips stop the
