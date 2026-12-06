@@ -1,7 +1,7 @@
 {
   "preset": "daily_news",
   "title": "आज की पाँच बड़ी खबरें | व्यंग्यात्मक हिंदी न्यूज़",
-  "requested_at": "2026-12-06T10:23:58.019Z",
+  "requested_at": "2026-12-06T10:27:00Z",
   "mode": "preview",
   "execution_target": "kaggle_t4_gpu",
   "renderer": "SDXL-Turbo + ComfyUI LTX-Video + F5-Hindi-24KHz",
