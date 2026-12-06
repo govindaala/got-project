@@ -57,7 +57,7 @@
       "technology": "Faster-Whisper + FFmpeg",
       "output": "daily-facts-short.mp4",
       "target_resolution": "1080x1920",
-      "target_fps": 24
+      "target_fps": 60
     },
     {
       "stage": 6,
@@ -89,6 +89,7 @@
     "T4 x2 devices do not combine into one 32 GiB VRAM pool.",
     "No AI-generated visual is presented as documentary footage.",
     "A failed required stage stops the build; it does not silently fall back to a slideshow.",
-    "SDXL-Turbo is used for the image-first stage because it is practical on a T4-class GPU; Flux 12B was not selected for this constrained free runtime."
+    "SDXL-Turbo is used for the image-first stage because it is practical on a T4-class GPU; Flux 12B was not selected for this constrained free runtime.",
+    "The 12 fps LTX clips are converted to 60 fps with FFmpeg motion-compensated minterpolate before final assembly; this is not RIFE."
   ]
 }
