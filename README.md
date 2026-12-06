@@ -1,18 +1,19 @@
 # got-project — Hindi News Video Automation
 
-यह repository एक ही production pipeline चलाती है: हिंदी समाचार चयन → हिंदी स्क्रिप्ट → ComfyUI/LTX वीडियो → आपकी reference voice से F5-TTS → Whisper captions → FFmpeg final MP4 → YouTube preview/publish.
+यह repository एक ही production pipeline चलाती है: हिंदी समाचार चयन → scene images → LTX image-to-video → आपकी reference voice से F5-TTS → Whisper captions → FFmpeg final MP4 → YouTube preview/publish.
 
 ## Active production stack
 
-1. **News:** RSS publishers + source corroboration. A non-government story requires corroboration from at least two publisher domains; otherwise the build stops.
-2. **Visuals:** Kaggle GPU kernel runs local ComfyUI with Lightricks LTX-Video 0.9.5 2B. It generates 15–25 short portrait clips with a shared visual style and deterministic per-scene seeds.
-3. **Voice:** SPRINGLab F5-Hindi-24KHz, conditioned on repository-root `aavaj.mp3`. The reference segment is transcribed with Faster-Whisper and the exact transcript is passed to F5-TTS. If required voice generation fails, the build stops.
-4. **Captions and edit:** Faster-Whisper alignment + FFmpeg, 1080×1920, 24 FPS, Hindi subtitles, normalized narration.
-5. **YouTube:** YouTube Data API v3 OAuth. Preview is the default. Public upload requires an explicit publish mode.
+1. **News:** RSS publishers + source corroboration + public-interest filters. Non-government stories require corroboration from at least two publisher domains. Travel/SEO/lifestyle spam is filtered.
+2. **Scene images:** SDXL-Turbo FP16 runs on the Kaggle GPU. It creates 15–25 vertical scene images with a shared visual style and deterministic seeds. Its weights are released before loading LTX to control VRAM.
+3. **Video:** ComfyUI runs locally on Kaggle with Lightricks LTX-Video 0.9.5 2B. The official native LTX image-to-video node animates each scene image into a roughly 4.1-second MP4 clip.
+4. **Voice:** SPRINGLab F5-Hindi-24KHz runs on the Kaggle GPU after ComfyUI is stopped and VRAM is released. The user's `aavaj.mp3` is transcribed with Faster-Whisper and used as the voice reference. No alternate voice is allowed.
+5. **Captions and edit:** Faster-Whisper alignment + FFmpeg, 1080×1920, 24 FPS, Hindi subtitles and normalized narration.
+6. **YouTube:** YouTube Data API v3 OAuth. Preview is the default; public upload requires explicit publish mode.
 
 ## Daily automation
 
-The `Daily Hindi Facts Short` workflow is scheduled for 09:00 Asia/Kolkata. It can also be started manually from GitHub Actions. Scheduled runs remain in preview unless the repository environment variable `AUTO_PUBLISH_DAILY=true` is deliberately enabled.
+The `Daily Hindi Facts Short` workflow is scheduled for 09:00 Asia/Kolkata. It can also be started manually from GitHub Actions. Scheduled runs remain in preview unless `AUTO_PUBLISH_DAILY=true` is deliberately enabled in the GitHub Environment.
 
 ## Required GitHub Environment secrets
 
@@ -27,11 +28,11 @@ Do not commit credentials or model weights.
 
 ## Runtime notes
 
-- Kaggle GPU availability and queue time are controlled by Kaggle; the workflow waits up to the configured limit and records kernel logs on timeout.
+- Kaggle GPU availability and queue time are controlled by Kaggle; the workflow waits up to 150 minutes and records kernel logs on timeout.
 - T4 x2 does **not** create one 32 GiB VRAM pool. Each CUDA device has its own memory.
-- The current active LTX graph is text-to-video. Flux, Wan, CogVideoX, Open-Sora, LatentSync, and alternate render backends have been retired from the production repository to prevent conflicting paths.
+- Flux, CogVideoX, Wan, Open-Sora, LatentSync, alternate render backends, and the local CPU renderer have been retired from the active repository.
 - AI-generated visuals are illustrative and must not be represented as real news footage.
-- A generated video is not considered ready until the MP4, narration, captions, duration, and clip count all pass validation.
+- A generated video is not ready until clip count, MP4 decoding, voice, captions, duration and final MP4 validation pass.
 
 ## Local tests
 
