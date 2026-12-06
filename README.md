@@ -133,16 +133,18 @@ Configure `F5_REFERENCE_AUDIO`, `F5_REFERENCE_SECONDS` (6–20 seconds), and
 `F5_REFERENCE_WHISPER_MODEL` only when needed. The reference recording must be
 used with the speaker's permission.
 
-### LTX-2.5 status
+### Kaggle LTX-Video generation
 
-ComfyUI's official LTX-2.5 I2V workflow is the selected animation target, but it is
-not yet marked production-ready. The T4 kernel compatibility and a real Kaggle
-smoke clip must pass before it is enabled in scheduled generation. The existing
-CogVideoX/Kaggle route remains separate; two T4 GPUs do not combine their VRAM.
+The active Kaggle cinematic path uses the Lightricks LTX-Video Diffusers pipeline
+(`Lightricks/LTX-Video`) with FP16 and model CPU offload. It renders five separate
+portrait clips (512x896, 49 frames at 12 fps) on the Kaggle T4 GPU. This is the
+smaller LTX-Video model family, selected for the T4 memory budget; it is not the
+22B LTX-2.5 workflow. LTX-2.5's full two-stage ComfyUI workflow is a different,
+substantially larger model stack and is not enabled on a 16-GiB-class T4.
 
-### ComfyUI LTX-2.5 animation adapter
+### Optional ComfyUI LTX-2.5 animation adapter
 
-The pipeline can now submit the generated scene images to a running ComfyUI server.
+The optional adapter can submit generated scene images to a separately running ComfyUI server.
 Export the LTX-2.5 Image-to-Video graph in **API format** and configure:
 
 - `COMFYUI_LTX_ENABLED=true`
