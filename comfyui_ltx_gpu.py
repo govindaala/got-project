@@ -37,10 +37,13 @@ if not repo.exists():
 subprocess.check_call([sys.executable, "-m", "pip", "install", "--quiet", "-r", str(repo / "requirements.txt")])
 subprocess.check_call([sys.executable, "-m", "pip", "install", "--quiet", "huggingface_hub", "imageio-ffmpeg"])
 
-import torch
+import torch, gc
 assert torch.cuda.is_available(), "Kaggle GPU unavailable; refusing CPU fallback."
+gpu_count = torch.cuda.device_count()
 props = torch.cuda.get_device_properties(0)
-print(f"GPU PREFLIGHT: {props.name}, {props.total_memory/1024**3:.1f} GiB")
+print(f"GPU PREFLIGHT: {gpu_count} CUDA device(s); primary={props.name}, {props.total_memory/1024**3:.1f} GiB per device")
+if props.total_memory < 12 * 1024**3:
+    raise RuntimeError("LTX-Video 2B requires a T4-class GPU with at least 12 GiB device memory.")
 
 # Official LTX 0.9.5 2B checkpoint: chosen to fit the available T4 class GPU.
 from huggingface_hub import hf_hub_download
@@ -101,6 +104,16 @@ if not ready:
     raise TimeoutError("ComfyUI did not start within 15 minutes.")
 
 import requests
+node_info_response = requests.get(base + "/object_info", timeout=60)
+node_info_response.raise_for_status()
+node_info = node_info_response.json()
+required_nodes = ["CLIPLoader", "CheckpointLoaderSimple", "CLIPTextEncode",
+                  "LTXVConditioning", "EmptyLTXVLatentVideo", "LTXVScheduler",
+                  "SamplerCustom", "KSamplerSelect", "VAEDecode", "CreateVideo", "SaveVideo"]
+missing_nodes = [name for name in required_nodes if name not in node_info]
+if missing_nodes:
+    raise RuntimeError("ComfyUI is missing required LTX nodes: " + ", ".join(missing_nodes))
+print("COMFYUI NODE PREFLIGHT PASSED: " + ", ".join(required_nodes), flush=True)
 out = Path("/kaggle/working/ltx_scenes")
 out.mkdir(parents=True, exist_ok=True)
 manifest = {"model":"Lightricks/LTX-Video 0.9.5 2B","engine":"ComfyUI","gpu":props.name,"vram_gib":round(props.total_memory/1024**3,2),"encoder":encoder_name,"clips":[]}
@@ -146,6 +159,7 @@ for index, prompt in enumerate(prompts, start=1):
     manifest["clips"].append({"file":target.name,"bytes":target.stat().st_size,"prompt":prompt})
     (out/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
     print(f"VERIFIED scene {index}: {target.stat().st_size} bytes",flush=True)
+    gc.collect()
     torch.cuda.empty_cache()
 
 (out/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
