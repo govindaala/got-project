@@ -1,140 +1,45 @@
-# Daily India News & Hindi Shorts
+# got-project — Hindi News Video Automation
 
-This repository builds vertical Hindi YouTube Shorts. The scheduled workflow is configured for 09:00 Asia/Kolkata.
+यह repository एक ही production pipeline चलाती है: हिंदी समाचार चयन → हिंदी स्क्रिप्ट → ComfyUI/LTX वीडियो → आपकी reference voice से F5-TTS → Whisper captions → FFmpeg final MP4 → YouTube preview/publish.
 
-## Daily India news mode
+## Active production stack
 
-The scheduled run selects `daily_news`. The first-pass news engine reads:
-- BBC Hindi RSS
-- Dainik Bhaskar national RSS
-- Amar Ujala breaking-news RSS
-- Aaj Tak home RSS
-- Live Hindustan RSS
-- Google News India, The Indian Express and The Hindu RSS
-- Press Information Bureau (PIB) RSS
+1. **News:** RSS publishers + source corroboration. A non-government story requires corroboration from at least two publisher domains; otherwise the build stops.
+2. **Visuals:** Kaggle GPU kernel runs local ComfyUI with Lightricks LTX-Video 0.9.5 2B. It generates 15–25 short portrait clips with a shared visual style and deterministic per-scene seeds.
+3. **Voice:** SPRINGLab F5-Hindi-24KHz, conditioned on repository-root `aavaj.mp3`. The reference segment is transcribed with Faster-Whisper and the exact transcript is passed to F5-TTS. If required voice generation fails, the build stops.
+4. **Captions and edit:** Faster-Whisper alignment + FFmpeg, 1080×1920, 24 FPS, Hindi subtitles, normalized narration.
+5. **YouTube:** YouTube Data API v3 OAuth. Preview is the default. Public upload requires an explicit publish mode.
 
-A non-official story must have a similar headline reported by at least two distinct publisher domains. A single PIB primary-source item is allowed as an official-source exception. If the source threshold is not met, the news engine stops instead of inventing a story. Source links are included in the video description.
+## Daily automation
 
-This is a conservative RSS-based first pass, not a complete editorial fact-check. Feed summaries may be incomplete, and the generated narration is template-based. Human review is still recommended for allegations, legal matters, communal issues, elections, casualties, and other high-impact claims.
+The `Daily Hindi Facts Short` workflow is scheduled for 09:00 Asia/Kolkata. It can also be started manually from GitHub Actions. Scheduled runs remain in preview unless the repository environment variable `AUTO_PUBLISH_DAILY=true` is deliberately enabled.
 
-## CPU/GPU hybrid execution
+## Required GitHub Environment secrets
 
-- `EXECUTION_DEVICE=auto` prefers CUDA when PyTorch detects it, then Apple MPS, then an NVIDIA `nvidia-smi` probe for CTranslate2/Faster-Whisper, otherwise CPU.
-- Faster-Whisper uses CUDA/float16 when available and retries CPU/int8 if GPU initialization fails.
-- FFmpeg uses NVIDIA NVENC only when both the encoder and NVIDIA hardware are detected.
-- If final NVENC encoding fails, the same final render is retried with CPU/libx264.
-- GitHub-hosted `ubuntu-latest` is treated as CPU-only unless a GPU is actually exposed. Do not assume a hosted runner has a GPU.
-- PIL scene drawing and the current cartoon animation renderer remain CPU work. This change does not yet make every rendering stage GPU accelerated.
+Configure these in the `YT_TOKEN_ID` GitHub Environment:
 
-## Current video renderer limitation
+- `JSON1`: Google OAuth client JSON
+- `YT_TOKEN_JSON`: OAuth token JSON containing a refresh token
+- `KAGGLE_USERNAME`: Kaggle username
+- `KAGGLE_KEY1`: Kaggle API token
 
-The current renderer still creates illustrated/cartoon scenes with Pillow. The `visual_scenes` prompts from the news payload are not yet connected to a photorealistic image/video generation provider. A cinematic photo/video scene engine is a separate next milestone; do not mistake this first news automation pass for completed photorealistic video generation.
+Do not commit credentials or model weights.
 
-## Run manually
+## Runtime notes
 
-Open **Actions → Daily Hindi Facts Short → Run workflow**:
-- `connection_check`: checks YouTube OAuth only.
-- `preview`: creates an artifact without uploading.
-- `publish`: uploads publicly.
-- Content preset `daily_news` creates a daily India news Short; `daily_fact` retains the facts mode.
+- Kaggle GPU availability and queue time are controlled by Kaggle; the workflow waits up to the configured limit and records kernel logs on timeout.
+- T4 x2 does **not** create one 32 GiB VRAM pool. Each CUDA device has its own memory.
+- The current active LTX graph is text-to-video. Flux, Wan, CogVideoX, Open-Sora, LatentSync, and alternate render backends have been retired from the production repository to prevent conflicting paths.
+- AI-generated visuals are illustrative and must not be represented as real news footage.
+- A generated video is not considered ready until the MP4, narration, captions, duration, and clip count all pass validation.
 
-The scheduled job currently uploads Public automatically when successful. Review the first news outputs and source quality before relying on unattended publication.
-
-## Required GitHub Actions secrets
-
-The workflow maps:
-- `JSON1` → `YT_CLIENT_SECRETS_JSON` (Google OAuth client JSON)
-- `YT_TOKEN_JSON` → `YT_TOKEN_JSON` (OAuth refresh token JSON or raw refresh token)
-
-The job uses the GitHub Environment named `YT_TOKEN_ID`. Add both secrets to that same environment. Never commit OAuth credentials or paste them into chat.
-
-## Local checks
+## Local tests
 
 ```bash
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-## YouTube API setup
+## YouTube authorization
 
-1. Create/select a Google Cloud project and enable YouTube Data API v3.
-2. Configure OAuth consent and create a Desktop app OAuth client.
-3. Authorize the target channel with the `youtube.upload` scope using the repository's `authorize_youtube.py` script.
-4. Store the OAuth client JSON in GitHub Environment secret `JSON1` and the token JSON in `YT_TOKEN_JSON`.
-5. Run `connection_check` before any public upload.
-
-Keep OAuth files private. GitHub Environment secret values cannot be read back after saving; retain a secure local copy.
-
-
-## Local, zero-paid-API AI cinematic mode
-
-The paid OpenAI text and image API integrations have been removed from the video
-pipeline. The project does not require an AI API key, paid inference credits, or a
-hosted AI provider.
-
-Optional local components:
-- **Ollama + Qwen 2.5 7B Instruct**: local Hindi editorial rewrite, when installed.
-- **SDXL-Turbo + Diffusers**: local 9:16 cinematic editorial still generation on a
-  CUDA or Apple MPS device.
-- **Piper**: local Hindi narration.
-- **Faster-Whisper**: local word-level Hindi caption timing.
-- **Pillow + FFmpeg**: scene composition, transitions, camera motion, audio mix,
-  and final 1080x1920 MP4 encoding.
-- **CPU/GPU auto selection**: local inference and NVENC encoding use available
-  hardware and fall back to CPU when required.
-
-See [LOCAL_AI_SETUP.md](LOCAL_AI_SETUP.md) for one-time installation. SDXL-Turbo
-weights are downloaded from the public Hugging Face model repository without an
-API key. The image model is optional: if it is absent or the machine has no
-supported accelerator, the existing offline graphics renderer is used.
-
-The GitHub-hosted Actions runner is CPU-only; it cannot access the GPU in your
-personal computer. For the best local cinematic render, run the project on the
-computer where the model weights and GPU are installed. SDXL-Turbo produces still
-images, not generated moving footage; the renderer animates them with scene cuts,
-Ken Burns movement, captions, narration and FFmpeg. Generated images are illustrative,
-not actual footage or documentary evidence.
-
-Run tests:
-```bash
-python -m unittest discover -s tests -v
-```
-
-
-## Image-first characters, ComfyUI/LTX-2.5 and Hindi F5-TTS
-
-The new experimental pipeline order is recorded in `film_stack.json`:
-
-1. Create a reusable character bible and a character reference sheet.
-2. Generate individual 9:16 scene stills from the same character descriptions.
-3. Animate those stills with the ComfyUI LTX-2.5 Image-to-Video workflow.
-4. Generate Hindi narration with the SPRINGLab F5-TTS Hindi Small model.
-5. Align captions with Faster-Whisper and compose with FFmpeg.
-
-### Image-first generation
-
-Install the local image dependencies and place SDXL-Turbo weights at `models/sdxl-turbo`.
-Set `GENERATE_IMAGE_FIRST=true` to create a character sheet followed by scene images.
-Set `REQUIRE_IMAGE_FIRST=true` to fail rather than fall back to licensed Commons images.
-The current character matching is prompt-level only; the generated sheet is saved as a
-reference artifact, but is not yet wired as an IP-Adapter/identity-conditioning input.
-Do not treat this as guaranteed face identity consistency.
-
-### Hindi F5-TTS
-
-Install PyTorch/torchaudio for the target runtime, then install
-`requirements-f5tts.txt` in a separate environment. The selected Hindi model is
-`SPRINGLab/F5-Hindi-24KHz` (CC-BY-4.0). The pipeline uses the repository-root `aavaj.mp3` recording as the F5-TTS reference
-voice. It extracts a short mono 24 kHz segment, transcribes that exact segment with
-Faster-Whisper (Hindi), and passes both the recording and its transcript to F5-TTS.
-The narration build fails closed if the reference file, transcription, or F5-TTS
-inference fails; it will not silently publish using Piper or another voice.
-Configure `F5_REFERENCE_AUDIO`, `F5_REFERENCE_SECONDS` (6–20 seconds), and
-`F5_REFERENCE_WHISPER_MODEL` only when needed. The reference recording must be
-used with the speaker's permission.
-
-### Kaggle ComfyUI + LTX-Video generation
-
-The active visual-generation route runs **ComfyUI locally inside the Kaggle GPU session** and submits each scene through ComfyUI's local `/prompt` API. It uses the official Lightricks **LTX-Video 0.9.5 2B** checkpoint, not CogVideoX and not the 22B LTX-2.5 model. This smaller 2B checkpoint is selected for the available T4-class GPU. The graph creates 49-frame clips at 12 fps (about 4.1 seconds), portrait 384x672, and saves each MP4 separately. The workflow generates 15-25 clips, then the existing FFmpeg renderer joins them with the F5-TTS narration made from repository-root `aavaj.mp3`.
-
-ComfyUI and the model weights are installed/downloaded in the Kaggle runtime; no Comfy Cloud account or paid inference API is used. The first real run must still validate model downloads, node availability, GPU memory, clip count and MP4 decoding before this is considered production-ready.
+Use `authorize_youtube.py` with the YouTube Data API v3 `youtube.upload` scope. Keep OAuth credentials private and store the refresh token in the GitHub Environment secret `YT_TOKEN_JSON`.
