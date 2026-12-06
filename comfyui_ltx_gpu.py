@@ -290,6 +290,36 @@ manifest["voice"] = {
     "reference": "aavaj.mp3",
     "reference_transcript": reference_text
 }
+
+# Generate a quiet, original instrumental bed with MusicGen-small.
+from transformers import AutoProcessor, MusicgenForConditionalGeneration
+music_processor = AutoProcessor.from_pretrained("facebook/musicgen-small")
+music_model = MusicgenForConditionalGeneration.from_pretrained(
+    "facebook/musicgen-small", torch_dtype=torch.float16
+).to("cuda")
+music_inputs = music_processor(
+    text=["Subtle instrumental cinematic documentary underscore for a serious Indian current affairs news explainer, restrained orchestral strings, gentle low percussion, warm ambient pulse, no vocals, no singing, no speech, no recognizable melody."],
+    padding=True, return_tensors="pt"
+).to("cuda")
+music_audio = music_model.generate(
+    **music_inputs, max_new_tokens=768, do_sample=True, guidance_scale=3.0
+)
+import soundfile as sf
+music_array = music_audio[0].detach().float().cpu().numpy()
+if music_array.ndim == 2:
+    music_array = music_array.T
+music_path = out / "music.wav"
+sf.write(str(music_path), music_array, int(music_model.config.audio_encoder.sampling_rate))
+if not music_path.is_file() or music_path.stat().st_size < 100_000:
+    raise RuntimeError("MusicGen did not produce a valid background music track.")
+manifest["music"] = {
+    "file": "music.wav",
+    "model": "facebook/musicgen-small",
+    "sample_rate": int(music_model.config.audio_encoder.sampling_rate)
+}
+del music_model, music_processor, music_inputs, music_audio
+gc.collect()
+torch.cuda.empty_cache()
 (out/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
 print(json.dumps(manifest,ensure_ascii=False,indent=2))
 '''
