@@ -1,4 +1,4 @@
-# F5-TTS 1.2.0 is paired with PyTorch 2.5.1 in the workflow.
+# F5-TTS 1.2.0 runtime; keep Hub below 1.x for its legacy inference CLI.
 f5-tts==1.2.0
-huggingface_hub>=0.26.0,<2
-soundfile>=0.12.1
+huggingface_hub==0.36.0
+soundfile>=0.12.1,<1
