@@ -180,7 +180,8 @@ print(json.dumps(manifest,ensure_ascii=False,indent=2))
     handle = f"{username}/{KAGGLE_KERNEL_NAME}"
     _run(["kaggle", "kernels", "push", "-p", str(kernel_dir)], timeout=900, env=env)
 
-    deadline = time.monotonic() + 60 * 60
+    max_wait_minutes = max(30, int(os.getenv("KAGGLE_MAX_WAIT_MINUTES", "150")))
+    deadline = time.monotonic() + max_wait_minutes * 60
     last_status = ""
     while time.monotonic() < deadline:
         last_status = _run(["kaggle", "kernels", "status", handle], timeout=90, env=env)
@@ -192,7 +193,15 @@ print(json.dumps(manifest,ensure_ascii=False,indent=2))
             raise RuntimeError("Kaggle ComfyUI/LTX inference failed; refusing still-image fallback.")
         time.sleep(30)
     else:
-        raise TimeoutError("Kaggle ComfyUI/LTX generation exceeded 60 minutes: " + last_status.strip())
+        try:
+            logs = _run(["kaggle", "kernels", "logs", handle], timeout=180, env=env)
+            (result_dir / "kaggle_kernel_timeout.log").write_text(logs, encoding="utf-8")
+        except Exception as log_exc:
+            print(f"Could not retrieve Kaggle logs after timeout: {log_exc}")
+        raise TimeoutError(
+            f"Kaggle ComfyUI/LTX generation exceeded {max_wait_minutes} minutes: "
+            + last_status.strip()
+        )
 
     _run(["kaggle", "kernels", "output", handle, "-p", str(result_dir), "--force"], timeout=1800, env=env)
     manifest_path = result_dir / "manifest.json"
