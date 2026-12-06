@@ -177,7 +177,43 @@ required_nodes = ["CLIPLoader", "CheckpointLoaderSimple", "CLIPTextEncode",
 missing_nodes = [name for name in required_nodes if name not in node_info]
 if missing_nodes:
     raise RuntimeError("ComfyUI is missing required LTX nodes: " + ", ".join(missing_nodes))
-print("COMFYUI NODE PREFLIGHT PASSED: " + ", ".join(required_nodes), flush=True)
+
+# Validate the actual live ComfyUI object_info schema, not only node names.
+expected_inputs = {
+    "CLIPLoader": {"clip_name", "device", "type"},
+    "CheckpointLoaderSimple": {"ckpt_name"},
+    "CLIPTextEncode": {"clip", "text"},
+    "VAEDecode": {"samples", "vae"},
+    "LTXVConditioning": {"positive", "negative", "frame_rate"},
+    "LTXVScheduler": {"latent", "steps", "base_shift", "max_shift", "stretch", "terminal"},
+    "SamplerCustom": {"add_noise", "cfg", "latent_image", "model", "negative", "positive", "sampler", "sigmas", "noise_seed"},
+    "KSamplerSelect": {"sampler_name"},
+    "LTXVImgToVideo": {"positive", "negative", "vae", "image", "width", "height", "length", "batch_size", "strength"},
+    "LoadImage": {"image"},
+    "UpscaleModelLoader": {"model_name"},
+    "ImageUpscaleWithModel": {"upscale_model", "image"},
+    "CreateVideo": {"fps", "images"},
+    "SaveVideo": {"filename_prefix", "format", "codec", "video"},
+}
+schema_errors = []
+for node_name, expected in expected_inputs.items():
+    schema = node_info[node_name].get("input", {})
+    available = set(schema.get("required", {})) | set(schema.get("optional", {}))
+    absent = sorted(expected - available)
+    if absent:
+        schema_errors.append(f"{node_name}: missing inputs {absent}")
+if schema_errors:
+    raise RuntimeError("ComfyUI LTX node schema mismatch: " + "; ".join(schema_errors))
+
+# Ensure every authored graph input exists in the live node schema before queuing.
+for node_id, node in workflow.items():
+    node_name = node["class_type"]
+    schema = node_info[node_name].get("input", {})
+    available = set(schema.get("required", {})) | set(schema.get("optional", {}))
+    unknown = sorted(set(node["inputs"]) - available)
+    if unknown:
+        raise RuntimeError(f"Workflow node {node_id} ({node_name}) has unknown inputs: {unknown}")
+print("COMFYUI NODE SCHEMA PREFLIGHT PASSED: " + ", ".join(required_nodes), flush=True)
 out = Path("/kaggle/working/ltx_scenes")
 out.mkdir(parents=True, exist_ok=True)
 manifest = {"model":"Lightricks/LTX-Video 0.9.5 2B","engine":"ComfyUI","gpu":props.name,"vram_gib":round(props.total_memory/1024**3,2),"encoder":encoder_name,"upscaler":"RealESRGAN_x4plus.pth (4x)","clips":[]}
@@ -197,7 +233,8 @@ for index, prompt in enumerate(prompts, start=1):
     graph["78"]["inputs"]["image"] = uploaded_image
     graph["72"]["inputs"]["noise_seed"] = 7300 + index
     queued = requests.post(base + "/prompt", json={"prompt":graph}, timeout=180)
-    queued.raise_for_status()
+    if not queued.ok:
+        raise RuntimeError(f"ComfyUI rejected scene {index} workflow: {queued.status_code} {queued.text[:8000]}")
     prompt_id = queued.json().get("prompt_id")
     if not prompt_id:
         raise RuntimeError("ComfyUI returned no prompt_id.")
@@ -291,35 +328,7 @@ manifest["voice"] = {
     "reference_transcript": reference_text
 }
 
-# Generate a quiet, original instrumental bed with MusicGen-small.
-from transformers import AutoProcessor, MusicgenForConditionalGeneration
-music_processor = AutoProcessor.from_pretrained("facebook/musicgen-small")
-music_model = MusicgenForConditionalGeneration.from_pretrained(
-    "facebook/musicgen-small", torch_dtype=torch.float16
-).to("cuda")
-music_inputs = music_processor(
-    text=["Subtle instrumental cinematic documentary underscore for a serious Indian current affairs news explainer, restrained orchestral strings, gentle low percussion, warm ambient pulse, no vocals, no singing, no speech, no recognizable melody."],
-    padding=True, return_tensors="pt"
-).to("cuda")
-music_audio = music_model.generate(
-    **music_inputs, max_new_tokens=768, do_sample=True, guidance_scale=3.0
-)
-import soundfile as sf
-music_array = music_audio[0].detach().float().cpu().numpy()
-if music_array.ndim == 2:
-    music_array = music_array.T
-music_path = out / "music.wav"
-sf.write(str(music_path), music_array, int(music_model.config.audio_encoder.sampling_rate))
-if not music_path.is_file() or music_path.stat().st_size < 100_000:
-    raise RuntimeError("MusicGen did not produce a valid background music track.")
-manifest["music"] = {
-    "file": "music.wav",
-    "model": "facebook/musicgen-small",
-    "sample_rate": int(music_model.config.audio_encoder.sampling_rate)
-}
-del music_model, music_processor, music_inputs, music_audio
-gc.collect()
-torch.cuda.empty_cache()
+# MusicGen is intentionally omitted: the final mix uses the narration only.
 (out/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
 print(json.dumps(manifest,ensure_ascii=False,indent=2))
 '''
