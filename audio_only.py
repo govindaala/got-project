@@ -10,13 +10,13 @@ import sys
 import time
 from pathlib import Path
 
-from main import choose_fact
-
 KERNEL_NAME = "got-project-hindi-audio-only"
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "output"
 KERNEL_DIR = ROOT / "kaggle-audio-only-kernel"
 RESULT_DIR = OUT / "kaggle-audio-result"
+NARRATION_TITLE = "बच्चे एहसानमंद हैं, या हम उनके भी ऋणी हैं?"
+NARRATION_TEXT = """आज मेरे बेटे का जन्मदिन है। ऐसे दिन अक्सर सुनने को मिलता है—माता-पिता ने बच्चों को पाला, कितने कष्ट उठाए, कितने त्याग किए। लेकिन एक सवाल है: क्या बच्चे ने कभी आवेदन दिया था कि मुझे जन्म दीजिए, फिर मेरे पालन-पोषण का हिसाब मुझसे लीजिएगा? माता-पिता ने बच्चे को जीवन दिया, यह सच है। लेकिन उसी बच्चे ने भी तो उन्हें मुस्कुराने की वजह दी, उनके भीतर ममता-पितृत्व जगाया, घर को नई आवाज़ और नए अर्थ दिए। रातों की नींद माता-पिता ने खोई, तो बच्चे ने भी अपनी पूरी दुनिया उन्हीं दो चेहरों में खोजी। फिर त्याग का हिसाब सिर्फ एक तरफ क्यों? बच्चा कोई कर्ज़ नहीं, जिसे बड़ा होकर ब्याज समेत चुकाना हो। वह कोई निवेश नहीं, जिससे बुढ़ापे में लाभांश माँगा जाए। पालन-पोषण प्रेम है, सौदा नहीं। और जन्मदिन पर असली खुशी यह नहीं कि हमने एक बच्चा बड़ा किया—यह है कि उसके साथ हम भी इंसान के रूप में कुछ बड़े हुए।"""
 
 
 def run(command: list[str], *, timeout: int = 1800, env=None) -> str:
@@ -39,17 +39,12 @@ def main() -> None:
     if not reference_path.is_file() or reference_path.stat().st_size < 10_000:
         raise FileNotFoundError("The repository's original aavaj.mp3 reference is missing.")
 
-    fact = choose_fact()
-    narration = str(fact.get("script", "")).strip()
-    if not narration:
-        raise ValueError("The selected content preset has no narration script.")
-    print(f"Audio-only topic: {fact.get('headline') or fact.get('topic')}", flush=True)
-
     adapter_path = ROOT / "f5_tts_adapter.py"
     if not adapter_path.is_file():
         raise FileNotFoundError("f5_tts_adapter.py is missing.")
+    print(f"Audio-only topic: {NARRATION_TITLE}", flush=True)
 
-    kernel_code = r'''import base64, json, os, subprocess, sys, gc
+    kernel_code = r'''import base64, json, subprocess, sys, gc
 from pathlib import Path
 
 reference_audio = Path("/kaggle/working/aavaj.mp3")
@@ -119,11 +114,13 @@ manifest = {
 (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 print(json.dumps(manifest, ensure_ascii=False, indent=2), flush=True)
 '''
-    reference_b64 = base64.b64encode(reference_path.read_bytes()).decode("ascii")
-    adapter_b64 = base64.b64encode(adapter_path.read_bytes()).decode("ascii")
-    kernel_code = kernel_code.replace("__REFERENCE_AUDIO_B64__", reference_b64)
-    kernel_code = kernel_code.replace("__F5_ADAPTER_B64__", adapter_b64)
-    kernel_code = kernel_code.replace("__NARRATION_TEXT__", repr(narration))
+    kernel_code = kernel_code.replace(
+        "__REFERENCE_AUDIO_B64__", base64.b64encode(reference_path.read_bytes()).decode("ascii")
+    )
+    kernel_code = kernel_code.replace(
+        "__F5_ADAPTER_B64__", base64.b64encode(adapter_path.read_bytes()).decode("ascii")
+    )
+    kernel_code = kernel_code.replace("__NARRATION_TEXT__", repr(NARRATION_TEXT))
 
     KERNEL_DIR.mkdir(parents=True, exist_ok=True)
     (KERNEL_DIR / "generate.py").write_text(kernel_code, encoding="utf-8")
@@ -161,6 +158,7 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2), flush=True)
             break
         if "error" in state or "failed" in state:
             logs = run(["kaggle", "kernels", "logs", handle], timeout=180, env=env)
+            OUT.mkdir(parents=True, exist_ok=True)
             (OUT / "kaggle_audio_failure.log").write_text(logs, encoding="utf-8")
             raise RuntimeError("Kaggle F5-TTS audio generation failed.")
         time.sleep(30)
@@ -182,6 +180,7 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2), flush=True)
     manifest = json.loads(manifest_source.read_text(encoding="utf-8"))
     if manifest.get("status") != "success" or manifest.get("model") != "SPRINGLab/F5-Hindi-24KHz":
         raise RuntimeError("Returned audio manifest does not match the requested F5-Hindi model.")
+    OUT.mkdir(parents=True, exist_ok=True)
     final_mp3 = OUT / mp3_source.name
     shutil.copy2(mp3_source, final_mp3)
     shutil.copy2(manifest_source, OUT / "audio_manifest.json")
