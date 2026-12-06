@@ -22,8 +22,8 @@ ALLOWED_LICENSES = {
     "CC0", "Public domain", "Public domain mark", "CC BY 4.0",
     "CC BY-SA 4.0", "CC BY 3.0", "CC BY-SA 3.0",
 }
-FPS = 60
-WIDTH, HEIGHT = 1080, 1920
+FPS = 24
+WIDTH, HEIGHT = 480, 854
 
 
 def split_sentences(script: str) -> list[str]:
