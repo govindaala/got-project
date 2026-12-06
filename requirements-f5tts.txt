@@ -1,4 +1,4 @@
-# Install PyTorch/torchaudio separately for the selected CUDA runtime first.
-f5-tts>=1.1.0
-huggingface_hub>=0.26.0
+# F5-TTS 1.2.0 is paired with PyTorch 2.5.1 in the workflow.
+f5-tts==1.2.0
+huggingface_hub>=0.26.0,<2
 soundfile>=0.12.1
