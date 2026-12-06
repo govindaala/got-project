@@ -1,8 +1,0 @@
-# Open-Sora 1.3 has a CUDA- and xformers-sensitive dependency stack.
-# Install in a dedicated environment; do not merge with LatentSync, Wan 2.2,
-# or the main CogVideoX environment.
-# Official source/ref: https://github.com/hpcaitech/Open-Sora/tree/opensora/v1.3
-# Follow the upstream CUDA-matched requirements/requirements-cu121.txt
-# (or choose the matching PyTorch/xformers builds for the Kaggle CUDA runtime).
-# Then install the checkout with: pip install -v .
-# Optional acceleration (flash-attn, apex) is intentionally not required here.
