@@ -108,6 +108,18 @@ except Exception as exc:
     shutil.copy2(encoder, text_dir / "t5xxl_fp16.safetensors")
     encoder_name = "t5xxl_fp16.safetensors"
 
+# Official Real-ESRGAN x4 model for frame-level AI upscaling in ComfyUI.
+upscale_dir = repo / "models" / "upscale_models"
+upscale_dir.mkdir(parents=True, exist_ok=True)
+upscale_model = upscale_dir / "RealESRGAN_x4plus.pth"
+if not upscale_model.exists():
+    urllib.request.urlretrieve(
+        "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/RealESRGAN_x4plus.pth",
+        str(upscale_model)
+    )
+if upscale_model.stat().st_size < 50_000_000:
+    raise RuntimeError("Real-ESRGAN x4 model download is incomplete.")
+
 workflow = {
  "6":{"class_type":"CLIPTextEncode","inputs":{"clip":["38",0],"text":"__PROMPT__"}},
  "7":{"class_type":"CLIPTextEncode","inputs":{"clip":["38",0],"text":"low quality, worst quality, deformed, distorted, disfigured, motion smear, motion artifacts, fused fingers, bad anatomy, weird hands, text, watermark, logo"}},
