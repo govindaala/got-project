@@ -31,7 +31,11 @@ def _run(
     return result.stdout
 
 
-def _scene_prompts(fact: dict, count: int = 5) -> list[str]:
+def _scene_prompts(fact: dict, count: int | None = None) -> list[str]:
+    # Aim for roughly 3-4 seconds per generated clip across the finished narration.
+    # Whitespace token count is a practical duration proxy for the Hindi script.
+    if count is None:
+        count = max(15, min(25, round(len(str(fact.get('script', '')).split()) / 8)))
     source = fact.get("visual_scenes") or []
     prompts = []
     for item in source:
@@ -127,8 +131,8 @@ manifest = {
     "vram_gib": round(props.total_memory / 1024**3, 2),
     "clips": []
 }
-for index, prompt in enumerate(prompts[:5], start=1):
-    print(f"Generating cinematic scene {index}/5")
+for index, prompt in enumerate(prompts, start=1):
+    print(f"Generating LTX scene {index}/{len(prompts)}")
     torch.manual_seed(7300 + index)
     result = pipe(
         prompt=prompt,
@@ -216,7 +220,7 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2))
     if not manifest_path.is_file():
         raise RuntimeError("Kaggle completed without returning the AI scene manifest.")
     clips = sorted(result_dir.glob("scene_*.mp4"))
-    if len(clips) < 5:
-        raise RuntimeError(f"Only {len(clips)} AI clips returned; at least five are required.")
+    if len(clips) < 15:
+        raise RuntimeError(f"Only {len(clips)} AI clips returned; at least fifteen are required.")
     print(f"Verified {len(clips)} generated LTX-Video clips on Kaggle GPU.")
     return clips
