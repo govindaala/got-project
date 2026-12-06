@@ -27,7 +27,7 @@ def generate_comfyui_ltx_scenes(fact: dict, output_dir: str | Path) -> list[Path
         json.dumps(prompts, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
-    kernel_code = r'''import json, os, subprocess, sys, time, urllib.request, base64, gc
+    kernel_code = r'''import json, os, subprocess, sys, time, urllib.request, base64, gc, shutil
 from pathlib import Path
 
 reference_audio_source = Path("/kaggle/working/aavaj.mp3")
@@ -119,8 +119,8 @@ workflow = {
  "73":{"class_type":"KSamplerSelect","inputs":{"sampler_name":"euler"}},
  "77":{"class_type":"LTXVImgToVideo","inputs":{"positive":["6",0],"negative":["7",0],"vae":["44",2],"image":["78",0],"width":384,"height":672,"length":49,"batch_size":1,"strength":0.15}},
  "78":{"class_type":"LoadImage","inputs":{"image":"scene_01.png"}},
- "80":{"class_type":"CreateVideo","inputs":{"bit_depth":"auto","codec":"none","color_space":"sRGB","fps":12,"images":["8",0]}},
- "81":{"class_type":"SaveVideo","inputs":{"filename_prefix":"ltx_scenes/scene","format":"mp4","format.codec":"h264","video":["80",0]}}
+ "80":{"class_type":"CreateVideo","inputs":{"fps":12,"images":["8",0]}},
+ "81":{"class_type":"SaveVideo","inputs":{"filename_prefix":"ltx_scenes/scene","format":"mp4","codec":"h264","video":["80",0]}}
 }
 workflow["6"]["inputs"]["text"] = prompts[0]
 
