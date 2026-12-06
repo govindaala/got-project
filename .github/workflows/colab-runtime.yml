@@ -1,0 +1,35 @@
+name: Google Colab GPU Runtime Connection
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Check Google Colab API access or allocate an eligible GPU runtime"
+        required: true
+        type: choice
+        options:
+          - check
+          - create
+        default: check
+
+permissions:
+  contents: read
+
+jobs:
+  colab-runtime:
+    runs-on: ubuntu-latest
+    environment:
+      name: YT_TOKEN_ID
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Colab API client dependencies
+        run: pip install "google-auth>=2.35.0" "requests>=2.32.0"
+      - name: Authenticate and check eligible Colab GPUs
+        env:
+          COLAB_OAUTH_TOKEN_JSON: ${{ secrets.COLAB_OAUTH_TOKEN_JSON }}
+          COLAB_GPU_PREFERENCE: T4,L4,A100
+        run: python colab_runtime.py --mode "${{ inputs.mode }}"
