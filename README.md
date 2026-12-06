@@ -8,7 +8,7 @@
 2. **Scene images:** SDXL-Turbo FP16 runs on the Kaggle GPU. It creates 15–25 vertical scene images with a shared visual style and deterministic seeds. Its weights are released before loading LTX to control VRAM.
 3. **Video:** ComfyUI runs locally on Kaggle with Lightricks LTX-Video 0.9.5 2B. The official native LTX image-to-video node animates each scene image into a roughly 4.1-second MP4 clip.
 4. **Voice:** SPRINGLab F5-Hindi-24KHz runs on the Kaggle GPU after ComfyUI is stopped and VRAM is released. The user's `aavaj.mp3` is transcribed with Faster-Whisper and used as the voice reference. No alternate voice is allowed.
-5. **Captions and edit:** Faster-Whisper alignment + FFmpeg, 1080×1920, 24 FPS, Hindi subtitles and normalized narration.
+5. **Captions and edit:** Faster-Whisper alignment + FFmpeg, 1080×1920, 60 FPS, Hindi subtitles and normalized narration.
 6. **YouTube:** YouTube Data API v3 OAuth. Preview is the default; public upload requires explicit publish mode.
 
 ## Daily automation
