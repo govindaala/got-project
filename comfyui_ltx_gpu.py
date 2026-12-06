@@ -52,6 +52,42 @@ print(f"GPU PREFLIGHT: {gpu_count} CUDA device(s); primary={props.name}, {props.
 if props.total_memory < 12 * 1024**3:
     raise RuntimeError("LTX-Video 2B requires a T4-class GPU with at least 12 GiB device memory.")
 
+# Generate a scene still for every LTX clip, then release SDXL before loading LTX.
+prompts = json.loads(__SCENE_PROMPTS_JSON__)
+subprocess.check_call([
+    sys.executable, "-m", "pip", "install", "--quiet",
+    "diffusers==0.35.1", "transformers==4.57.6", "accelerate==1.2.1",
+    "safetensors", "sentencepiece"
+])
+from diffusers import AutoPipelineForText2Image
+image_dir = Path("/kaggle/working/ltx_reference_images")
+image_dir.mkdir(parents=True, exist_ok=True)
+image_pipe = AutoPipelineForText2Image.from_pretrained(
+    "stabilityai/sdxl-turbo", torch_dtype=torch.float16,
+    variant="fp16", use_safetensors=True
+)
+image_pipe.enable_model_cpu_offload()
+reference_images = []
+for index, prompt in enumerate(prompts, start=1):
+    image_path = image_dir / f"scene_{index:02d}.png"
+    result = image_pipe(
+        prompt=prompt, height=1024, width=576,
+        num_inference_steps=4, guidance_scale=0.0,
+        generator=torch.Generator(device="cpu").manual_seed(7300 + index)
+    )
+    result.images[0].save(image_path)
+    if image_path.stat().st_size < 20000:
+        raise RuntimeError(f"SDXL-Turbo scene image {index} is unexpectedly small.")
+    reference_images.append(image_path)
+    del result
+    gc.collect()
+    torch.cuda.empty_cache()
+del image_pipe
+gc.collect()
+torch.cuda.empty_cache()
+shutil.rmtree(Path.home() / ".cache" / "huggingface" / "hub" / "models--stabilityai--sdxl-turbo", ignore_errors=True)
+print(f"SDXL-Turbo produced {len(reference_images)} scene reference images.", flush=True)
+
 # Official LTX 0.9.5 2B checkpoint: chosen to fit the available T4 class GPU.
 from huggingface_hub import hf_hub_download
 ckpt_dir = repo / "models" / "checkpoints"
@@ -71,20 +107,20 @@ except Exception as exc:
     shutil.copy2(encoder, text_dir / "t5xxl_fp16.safetensors")
     encoder_name = "t5xxl_fp16.safetensors"
 
-prompts = json.loads(__SCENE_PROMPTS_JSON__)
 workflow = {
  "6":{"class_type":"CLIPTextEncode","inputs":{"clip":["38",0],"text":"__PROMPT__"}},
  "7":{"class_type":"CLIPTextEncode","inputs":{"clip":["38",0],"text":"low quality, worst quality, deformed, distorted, disfigured, motion smear, motion artifacts, fused fingers, bad anatomy, weird hands, text, watermark, logo"}},
  "8":{"class_type":"VAEDecode","inputs":{"samples":["72",0],"vae":["44",2]}},
  "38":{"class_type":"CLIPLoader","inputs":{"clip_name":encoder_name,"device":"default","type":"ltxv"}},
  "44":{"class_type":"CheckpointLoaderSimple","inputs":{"ckpt_name":"ltx-video-2b-v0.9.5.safetensors"}},
- "69":{"class_type":"LTXVConditioning","inputs":{"frame_rate":12,"negative":["7",0],"positive":["6",0]}},
- "70":{"class_type":"EmptyLTXVLatentVideo","inputs":{"batch_size":1,"height":672,"length":49,"width":384}},
- "71":{"class_type":"LTXVScheduler","inputs":{"base_shift":0.95,"latent":["70",0],"max_shift":2.05,"steps":20,"stretch":True,"terminal":0.1}},
- "72":{"class_type":"SamplerCustom","inputs":{"add_noise":True,"cfg":3,"latent_image":["70",0],"model":["44",0],"negative":["69",1],"noise_seed":7301,"positive":["69",0],"sampler":["73",0],"sigmas":["71",0]}},
+ "69":{"class_type":"LTXVConditioning","inputs":{"frame_rate":12,"negative":["77",1],"positive":["77",0]}},
+ "71":{"class_type":"LTXVScheduler","inputs":{"base_shift":0.95,"latent":["77",2],"max_shift":2.05,"steps":20,"stretch":True,"terminal":0.1}},
+ "72":{"class_type":"SamplerCustom","inputs":{"add_noise":True,"cfg":3,"latent_image":["77",2],"model":["44",0],"negative":["69",1],"noise_seed":7301,"positive":["69",0],"sampler":["73",0],"sigmas":["71",0]}},
  "73":{"class_type":"KSamplerSelect","inputs":{"sampler_name":"euler"}},
- "78":{"class_type":"CreateVideo","inputs":{"bit_depth":"auto","codec":"none","color_space":"sRGB","fps":12,"images":["8",0]}},
- "79":{"class_type":"SaveVideo","inputs":{"filename_prefix":"ltx_scenes/scene","format":"mp4","format.codec":"h264","video":["78",0]}}
+ "77":{"class_type":"LTXVImgToVideo","inputs":{"positive":["6",0],"negative":["7",0],"vae":["44",2],"image":["78",0],"width":384,"height":672,"length":49,"batch_size":1,"strength":0.15}},
+ "78":{"class_type":"LoadImage","inputs":{"image":"scene_01.png"}},
+ "80":{"class_type":"CreateVideo","inputs":{"bit_depth":"auto","codec":"none","color_space":"sRGB","fps":12,"images":["8",0]}},
+ "81":{"class_type":"SaveVideo","inputs":{"filename_prefix":"ltx_scenes/scene","format":"mp4","format.codec":"h264","video":["80",0]}}
 }
 workflow["6"]["inputs"]["text"] = prompts[0]
 
@@ -115,7 +151,7 @@ node_info_response = requests.get(base + "/object_info", timeout=60)
 node_info_response.raise_for_status()
 node_info = node_info_response.json()
 required_nodes = ["CLIPLoader", "CheckpointLoaderSimple", "CLIPTextEncode",
-                  "LTXVConditioning", "EmptyLTXVLatentVideo", "LTXVScheduler",
+                  "LTXVConditioning", "LTXVImgToVideo", "LoadImage", "LTXVScheduler",
                   "SamplerCustom", "KSamplerSelect", "VAEDecode", "CreateVideo", "SaveVideo"]
 missing_nodes = [name for name in required_nodes if name not in node_info]
 if missing_nodes:
@@ -125,8 +161,19 @@ out = Path("/kaggle/working/ltx_scenes")
 out.mkdir(parents=True, exist_ok=True)
 manifest = {"model":"Lightricks/LTX-Video 0.9.5 2B","engine":"ComfyUI","gpu":props.name,"vram_gib":round(props.total_memory/1024**3,2),"encoder":encoder_name,"clips":[]}
 for index, prompt in enumerate(prompts, start=1):
+    image_path = reference_images[index - 1]
+    with open(image_path, "rb") as image_file:
+        upload = requests.post(
+            base + "/upload/image",
+            files={"image": (image_path.name, image_file, "image/png")},
+            data={"type": "input", "overwrite": "true"},
+            timeout=180
+        )
+    upload.raise_for_status()
+    uploaded_image = upload.json()["name"]
     graph = json.loads(json.dumps(workflow))
     graph["6"]["inputs"]["text"] = prompt
+    graph["78"]["inputs"]["image"] = uploaded_image
     graph["72"]["inputs"]["noise_seed"] = 7300 + index
     queued = requests.post(base + "/prompt", json={"prompt":graph}, timeout=180)
     queued.raise_for_status()
