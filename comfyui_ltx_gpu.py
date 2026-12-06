@@ -217,7 +217,13 @@ for index, prompt in enumerate(prompts, start=1):
     target.write_bytes(response.content)
     if target.stat().st_size < 20000:
         raise RuntimeError(f"Scene {index} MP4 is unexpectedly small.")
-    manifest["clips"].append({"file":target.name,"bytes":target.stat().st_size,"prompt":prompt})
+    clip_duration = float(subprocess.check_output([
+        "ffprobe", "-v", "error", "-show_entries", "format=duration",
+        "-of", "default=noprint_wrappers=1:nokey=1", str(target)
+    ], text=True).strip())
+    if not 3.5 <= clip_duration <= 4.5:
+        raise RuntimeError(f"Scene {index} duration is {clip_duration:.2f}s; expected a 3-4 second scene.")
+    manifest["clips"].append({"file":target.name,"bytes":target.stat().st_size,"duration_seconds":round(clip_duration,2),"prompt":prompt})
     (out/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
     print(f"VERIFIED scene {index}: {target.stat().st_size} bytes",flush=True)
     gc.collect()
@@ -333,5 +339,11 @@ print(json.dumps(manifest,ensure_ascii=False,indent=2))
     clips = sorted(result_dir.glob("scene_*.mp4"))
     if len(clips) < 15:
         raise RuntimeError(f"Only {len(clips)} ComfyUI/LTX clips returned; at least 15 required.")
-    print(f"Verified {len(clips)} ComfyUI/LTX video clips from Kaggle GPU.")
+    voice_path = result_dir / "voice.wav"
+    if not voice_path.is_file() or voice_path.stat().st_size < 10_000:
+        raise RuntimeError("Kaggle did not return the required F5-TTS voice.wav.")
+    returned_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if len(returned_manifest.get("clips", [])) < 15 or not returned_manifest.get("voice", {}).get("duration_seconds"):
+        raise RuntimeError("Kaggle output manifest failed the clip/voice completeness gate.")
+    print(f"Verified {len(clips)} ComfyUI/LTX video clips and F5-Hindi voice from Kaggle GPU.")
     return clips
