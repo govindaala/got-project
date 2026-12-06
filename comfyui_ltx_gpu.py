@@ -126,9 +126,15 @@ workflow["6"]["inputs"]["text"] = prompts[0]
 
 # Start ComfyUI with low-VRAM mode; all inference stays on this Kaggle GPU.
 server_log = open("/kaggle/working/comfyui.log", "w")
+comfy_env = os.environ.copy()
+if gpu_count >= 2:
+    comfy_env["CUDA_VISIBLE_DEVICES"] = "1"
+    print("GPU split: ComfyUI/LTX on physical GPU 1; SDXL/F5-TTS on physical GPU 0.", flush=True)
+else:
+    print("GPU split: one visible GPU; SDXL, LTX and F5-TTS will run sequentially.", flush=True)
 server = subprocess.Popen(
  [sys.executable, str(repo/"main.py"), "--listen", "127.0.0.1", "--port", "8188", "--disable-auto-launch", "--lowvram", "--cpu-vae"],
- cwd=str(repo), stdout=server_log, stderr=subprocess.STDOUT
+ cwd=str(repo), stdout=server_log, stderr=subprocess.STDOUT, env=comfy_env
 )
 base = "http://127.0.0.1:8188"
 ready = False
