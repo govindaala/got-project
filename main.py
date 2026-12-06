@@ -359,7 +359,7 @@ def main():
         scene_images = generate_image_first_assets(fact, OUT)
         print("Stage 2/3: animating scene images through ComfyUI/LTX-2.5.")
         generate_i2v_clips(scene_images, fact.get("visual_scenes", []), OUT / "ai_scenes")
-    print("Stage 3/3: generating Hindi narration with F5-TTS (Piper fallback).")
+    print("Stage 3/3: generating Hindi narration with the required F5-TTS voice reference.")
     make_voice(fact)
     render_video(fact)
     if os.getenv("PREVIEW_ONLY", "").lower() == "true":
