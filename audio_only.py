@@ -44,11 +44,16 @@ def main() -> None:
         raise FileNotFoundError("f5_tts_adapter.py is missing.")
     print(f"Audio-only topic: {NARRATION_TITLE}", flush=True)
 
-    kernel_code = r'''import base64, json, subprocess, sys, gc
+    kernel_code = r'''import base64, json, subprocess, sys, gc, urllib.request
 from pathlib import Path
 
 reference_audio = Path("/kaggle/working/aavaj.mp3")
-reference_audio.write_bytes(base64.b64decode("__REFERENCE_AUDIO_B64__"))
+urllib.request.urlretrieve(
+    "https://raw.githubusercontent.com/govindaala/got-project/main/aavaj.mp3",
+    str(reference_audio)
+)
+if not reference_audio.is_file() or reference_audio.stat().st_size < 100000:
+    raise RuntimeError("Could not download the original aavaj.mp3 reference from the repository.")
 adapter_source = base64.b64decode("__F5_ADAPTER_B64__").decode("utf-8")
 Path("/kaggle/working/f5_tts_adapter.py").write_text(adapter_source, encoding="utf-8")
 narration_text = __NARRATION_TEXT__
