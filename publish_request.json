@@ -1,7 +1,7 @@
 {
   "preset": "daily_news",
   "title": "दैनिक हिंदी समाचार | सत्ता से जनता तक",
-  "requested_at": "2026-12-06T20:00:00+05:30",
+  "requested_at": "2026-12-06T06:45:28.154+05:30",
   "mode": "preview",
   "execution_target": "kaggle_t4_gpu"
 }
