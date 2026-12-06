@@ -1,4 +1,4 @@
-import os, subprocess, tempfile, traceback
+import subprocess, tempfile, traceback
 from pathlib import Path
 import requests
 import gradio as gr
@@ -8,15 +8,25 @@ TITLE = "बच्चे एहसानमंद हैं, या हम उ�
 DEFAULT_TEXT = """आज मेरे बेटे का जन्मदिन है। ऐसे दिन अक्सर सुनने को मिलता है—माता-पिता ने बच्चों को पाला, कितने कष्ट उठाए, कितने त्याग किए। लेकिन एक सवाल है: क्या बच्चे ने कभी आवेदन दिया था कि मुझे जन्म दीजिए, फिर मेरे पालन-पोषण का हिसाब मुझसे लीजिएगा? माता-पिता ने बच्चे को जीवन दिया, यह सच है। लेकिन उसी बच्चे ने भी तो उन्हें मुस्कुराने की वजह दी, उनके भीतर ममता-पितृत्व जगाया, घर को नई आवाज़ और नए अर्थ दिए। रातों की नींद माता-पिता ने खोई, तो बच्चे ने भी अपनी पूरी दुनिया उन्हीं दो चेहरों में खोजी। फिर त्याग का हिसाब सिर्फ एक तरफ क्यों? बच्चा कोई कर्ज़ नहीं, जिसे बड़ा होकर ब्याज समेत चुकाना हो। वह कोई निवेश नहीं, जिससे बुढ़ापे में लाभांश माँगा जाए। पालन-पोषण प्रेम है, सौदा नहीं। और जन्मदिन पर असली खुशी यह नहीं कि हमने एक बच्चा बड़ा किया—यह है कि उसके साथ हम भी इंसान के रूप में कुछ बड़े हुए।"""
 
 @spaces.GPU(duration=300)
+def synthesize_on_gpu(text, ref_wav, ref_text, work_dir):
+    from f5_tts_adapter import synthesize_hindi
+    work = Path(work_dir)
+    wav = work / "narration.wav"
+    synthesize_hindi(text, wav, ref_wav, ref_text, work / "f5")
+    mp3 = work / "Govind_Hindi_Voice.mp3"
+    subprocess.run(["ffmpeg","-y","-i",str(wav),"-vn","-codec:a","libmp3lame","-b:a","192k","-ar","24000","-ac","1",str(mp3)],check=True,capture_output=True,text=True)
+    if not mp3.exists() or mp3.stat().st_size < 10000:
+        raise RuntimeError("MP3 validation failed.")
+    return str(mp3)
+
 def make_audio(text):
     logs = []
-    def log(s):
-        logs.append(s)
+    def log(s): logs.append(s)
     try:
         if not text.strip():
             raise ValueError("कृपया हिंदी लेख भरें।")
         work = Path(tempfile.mkdtemp(prefix="hf_hindi_tts_"))
-        log("1/5 मूल आवाज़ aavaj.mp3 डाउनलोड हो रही है…")
+        log("1/4 मूल आवाज़ aavaj.mp3 डाउनलोड हो रही है…")
         ref_mp3 = work / "aavaj.mp3"
         url = "https://raw.githubusercontent.com/govindaala/got-project/main/aavaj.mp3"
         response = requests.get(url, timeout=90)
@@ -26,11 +36,11 @@ def make_audio(text):
             raise RuntimeError("GitHub से मिली aavaj.mp3 फ़ाइल खाली/अधूरी है।")
         log(f"मूल आवाज़ प्राप्त: {ref_mp3.stat().st_size:,} bytes")
 
-        log("2/5 आवाज़ को 24 kHz mono में बदला जा रहा है…")
+        log("2/4 मूल आवाज़ का 15 सेकंड संदर्भ तैयार…")
         ref_wav = work / "aavaj_reference_24k.wav"
         subprocess.run(["ffmpeg","-y","-i",str(ref_mp3),"-t","15","-vn","-ac","1","-ar","24000","-c:a","pcm_s16le",str(ref_wav)],check=True,capture_output=True,text=True)
 
-        log("3/5 मूल आवाज़ का हिंदी transcript निकाला जा रहा है (CPU)…")
+        log("3/4 मूल आवाज़ का हिंदी transcript (CPU) तैयार…")
         from faster_whisper import WhisperModel
         whisper = WhisperModel("base", device="cpu", compute_type="int8")
         segments, _ = whisper.transcribe(str(ref_wav), language="hi", beam_size=5, vad_filter=True)
@@ -38,24 +48,15 @@ def make_audio(text):
         del whisper
         if len(ref_text) < 8:
             raise RuntimeError("aavaj.mp3 से पर्याप्त हिंदी transcript नहीं मिला।")
-        log("मूल आवाज़ का transcript तैयार।")
 
-        log("4/5 Hugging Face GPU पर SPRINGLab/F5-Hindi-24KHz से आवाज़ बनाई जा रही है…")
-        from f5_tts_adapter import synthesize_hindi
-        out = work / "audio"
-        out.mkdir()
-        wav = out / "narration.wav"
-        synthesize_hindi(text, wav, ref_wav, ref_text, out / "f5")
-        mp3 = out / "Govind_Hindi_Voice.mp3"
-        subprocess.run(["ffmpeg","-y","-i",str(wav),"-vn","-codec:a","libmp3lame","-b:a","192k","-ar","24000","-ac","1",str(mp3)],check=True,capture_output=True,text=True)
-        if not mp3.exists() or mp3.stat().st_size < 10000:
-            raise RuntimeError("MP3 validation failed.")
-        log(f"5/5 तैयार: {mp3.stat().st_size:,} bytes")
-        log("मॉडल: SPRINGLab/F5-Hindi-24KHz | GPU: Hugging Face ZeroGPU")
-        return str(mp3), "\n".join(logs)
+        log("4/4 Hugging Face ZeroGPU पर F5-Hindi आवाज़ बनाई जा रही है…")
+        mp3 = synthesize_on_gpu(text, str(ref_wav), ref_text, str(work))
+        log(f"तैयार: {Path(mp3).stat().st_size:,} bytes")
+        log("मॉडल: SPRINGLab/F5-Hindi-24KHz | आउटपुट: MP3 192 kbps")
+        return mp3, "\n".join(logs)
     except Exception as e:
         logs.append("ERROR: " + str(e))
-        logs.append(traceback.format_exc()[-5000:])
+        logs.append(traceback.format_exc()[-4000:])
         return None, "\n".join(logs)
 
 with gr.Blocks(title="Govind Hindi Voice Generator") as demo:
