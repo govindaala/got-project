@@ -180,7 +180,7 @@ if missing_nodes:
 print("COMFYUI NODE PREFLIGHT PASSED: " + ", ".join(required_nodes), flush=True)
 out = Path("/kaggle/working/ltx_scenes")
 out.mkdir(parents=True, exist_ok=True)
-manifest = {"model":"Lightricks/LTX-Video 0.9.5 2B","engine":"ComfyUI","gpu":props.name,"vram_gib":round(props.total_memory/1024**3,2),"encoder":encoder_name,"clips":[]}
+manifest = {"model":"Lightricks/LTX-Video 0.9.5 2B","engine":"ComfyUI","gpu":props.name,"vram_gib":round(props.total_memory/1024**3,2),"encoder":encoder_name,"upscaler":"RealESRGAN_x4plus.pth (4x)","clips":[]}
 for index, prompt in enumerate(prompts, start=1):
     image_path = reference_images[index - 1]
     with open(image_path, "rb") as image_file:
