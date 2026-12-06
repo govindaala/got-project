@@ -55,10 +55,10 @@
     {
       "stage": 5,
       "name": "captions_and_postproduction",
-      "technology": "Faster-Whisper + FFmpeg minterpolate (60fps)",
+      "technology": "Faster-Whisper + FFmpeg minterpolate (24fps)",
       "output": "daily-facts-short.mp4",
-      "target_resolution": "1080x1920",
-      "target_fps": 60
+      "target_resolution": "480x854",
+      "target_fps": 24
     },
     {
       "stage": 6,
@@ -91,7 +91,7 @@
     "No AI-generated visual is presented as documentary footage.",
     "A failed required stage stops the build; it does not silently fall back to a slideshow.",
     "SDXL-Turbo is used for the image-first stage because it is practical on a T4-class GPU; Flux 12B was not selected for this constrained free runtime.",
-    "The 12 fps LTX clips are converted to 60 fps with FFmpeg motion-compensated minterpolate before final assembly; this is not RIFE.",
+    "The 12 fps LTX clips are converted to 24 fps with FFmpeg motion-compensated minterpolate before final assembly; this is not RIFE.",
     "Real-ESRGAN x4 upscales LTX decoded frames before video encoding; FFmpeg motion-compensated minterpolate converts 12 fps source clips to 60 fps for final assembly."
   ]
 }
