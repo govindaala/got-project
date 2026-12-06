@@ -44,8 +44,9 @@ def _scene_prompts(fact: dict, count: int | None = None) -> list[str]:
             prompts.append(text)
         if len(prompts) == count:
             break
+    base_prompts = list(prompts)
     while len(prompts) < count:
-        base = prompts[len(prompts) % len(prompts)] if prompts else (
+        base = base_prompts[len(prompts) % len(base_prompts)] if base_prompts else (
             "A cinematic Indian current-affairs documentary scene"
         )
         variation = [
