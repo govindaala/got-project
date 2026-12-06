@@ -35,7 +35,11 @@ def require_env(name):
 
 
 def choose_fact():
-    """Load editorial scripts from scripts.md; keep content out of application code."""
+    """Select one editorial script from scripts.md.
+
+    CONTENT_PRESET may name a script explicitly. Empty/auto and legacy
+    daily_news/daily_fact values select a deterministic daily rotation.
+    """
     import ast
     import re
 
@@ -44,22 +48,38 @@ def choose_fact():
         raise RuntimeError("Missing scripts.md; editorial content must live outside main.py.")
     content = scripts_path.read_text(encoding="utf-8")
     blocks = re.findall(
-        r"^## ([^\n]+)\s+```python\s+([\s\S]*?)^```\s*$",
+        r"^## ([^\\n]+)\\s+```python\\s+([\\s\\S]*?)^```\\s*$",
         content,
         flags=re.MULTILINE,
     )
-    scripts = {name.strip(): ast.literal_eval(code.strip()) for name, code in blocks}
-    preset = os.getenv("CONTENT_PRESET", "").strip()
-    if preset:
-        if preset not in scripts:
-            raise RuntimeError(f"CONTENT_PRESET '{preset}' was not found in scripts.md")
-        return scripts[preset]
-    facts = json.loads((ROOT / "facts.json").read_text(encoding="utf-8"))
-    if not facts:
-        raise RuntimeError("facts.json is empty; no content available.")
+    scripts = {}
+    for name, code in blocks:
+        try:
+            item = ast.literal_eval(code.strip())
+        except (SyntaxError, ValueError) as exc:
+            raise RuntimeError(f"Invalid Python-dictionary block for script '{name.strip()}' in scripts.md") from exc
+        if not isinstance(item, dict) or not item.get("script") or not item.get("visual_scenes"):
+            raise RuntimeError(f"Script '{name.strip()}' must contain script and visual_scenes.")
+        scripts[name.strip()] = item
+
+    if not scripts:
+        raise RuntimeError("No valid script entries found in scripts.md.")
+    requested = os.getenv("CONTENT_PRESET", "").strip()
+    if requested and requested not in {"auto", "daily_news", "daily_fact"}:
+        if requested not in scripts:
+            raise RuntimeError(
+                f"CONTENT_PRESET '{requested}' not found. Available scripts: {', '.join(sorted(scripts))}"
+            )
+        print(f"Selected script preset: {requested}")
+        return scripts[requested]
+
+    # Stable date-based rotation: same script for repeated retries on the same day.
+    names = sorted(scripts)
     day = datetime.now().strftime("%Y-%m-%d")
-    index = int(hashlib.sha256(day.encode()).hexdigest(), 16) % len(facts)
-    return facts[index]
+    index = int(hashlib.sha256(day.encode()).hexdigest(), 16) % len(names)
+    selected = names[index]
+    print(f"Automatic daily script selection: {selected} ({index + 1}/{len(names)})")
+    return scripts[selected]
 
 
 def make_voice(fact):
