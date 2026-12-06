@@ -1,8 +1,13 @@
 {
-  "preset": "bachche_ka_bhi_hissa_2026",
-  "title": "बच्चे एहसानमंद हैं, या हम उनके भी ऋणी हैं?",
-  "requested_at": "2026-12-06T07:04:00.000Z",
-  "mode": "audio_only",
+  "preset": "daily_news",
+  "title": "आज की पाँच बड़ी खबरें | व्यंग्यात्मक हिंदी न्यूज़",
+  "requested_at": "2026-12-06T10:23:58.019Z",
+  "mode": "preview",
   "execution_target": "kaggle_t4_gpu",
-  "renderer": "SPRINGLab/F5-Hindi-24KHz"
+  "renderer": "SDXL-Turbo + ComfyUI LTX-Video + F5-Hindi-24KHz",
+  "output": "video",
+  "duration_seconds": 120,
+  "image_first": true,
+  "clip_strategy": "short_scene_clips",
+  "youtube": "preview_only"
 }
