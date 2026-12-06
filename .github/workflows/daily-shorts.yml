@@ -108,7 +108,7 @@ jobs:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY1 }}
           KAGGLE_ACCELERATOR: NvidiaTeslaT4
-          # Generate the five moving cinematic scenes on the Kaggle T4 GPU; fail closed if unavailable.
+          # Generate five short LTX-Video clips on the Kaggle T4 GPU; fail closed if unavailable.
           CINEMATIC_GPU: 'true'
           REQUIRE_CINEMATIC_VIDEO: 'true'
           CHECK_CONNECTION_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'connection_check' }}
