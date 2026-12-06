@@ -13,26 +13,28 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "Choose connection check, preview without upload, or publish"
+        description: "Generate standalone audio, check connection, preview video, or publish"
         required: true
         type: choice
         options:
+          - audio_only
           - connection_check
           - preview
           - publish
         default: preview
       content_preset:
-        description: "Choose the 60-second-plus updated delimitation explainer or daily facts"
+        description: "Choose the narration/article"
         required: true
         type: choice
         options:
+          - bachche_ka_bhi_hissa_2026
           - daily_news
           - daily_fact
           - delimitation_2026
           - delimitation_sc_review_2026
           - delimitation_critical_2026
           - cross_voting_2026
-        default: daily_news
+        default: bachche_ka_bhi_hissa_2026
 
 permissions:
   contents: read
@@ -58,7 +60,6 @@ jobs:
         run: python -m unittest discover -s tests -v
 
   build-and-publish:
-    # Scheduled runs build a preview artifact by default; uploads remain separately gated by AUTO_PUBLISH_DAILY.
     if: github.event_name != 'pull_request'
     environment:
       name: YT_TOKEN_ID
@@ -86,10 +87,27 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core
       - name: Install Python packages
-        run: |
-          pip install -r requirements.txt
-          pip install -r requirements.txt
+        run: pip install -r requirements.txt
+      - name: Generate standalone F5-Hindi MP3 on Kaggle GPU
+        id: audio
+        if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'audio_only') || (github.event_name == 'push' && steps.request.outputs.mode == 'audio_only')
+        env:
+          CONTENT_PRESET: ${{ github.event_name == 'workflow_dispatch' && inputs.content_preset || steps.request.outputs.preset || 'bachche_ka_bhi_hissa_2026' }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY1 }}
+          KAGGLE_ACCELERATOR: NvidiaTeslaT4
+          KAGGLE_MAX_WAIT_MINUTES: '150'
+        run: python audio_only.py
+      - name: Upload the MP3 file
+        if: success() && ((github.event_name == 'workflow_dispatch' && inputs.mode == 'audio_only') || (github.event_name == 'push' && steps.request.outputs.mode == 'audio_only'))
+        uses: actions/upload-artifact@v4
+        with:
+          name: children-voice-mp3-${{ github.run_id }}
+          path: output/bachche_ehsaan_ya_rin.mp3
+          if-no-files-found: error
+          retention-days: 7
       - name: Build and publish Short
+        if: (github.event_name == 'workflow_dispatch' && inputs.mode != 'audio_only') || (github.event_name == 'push' && steps.request.outputs.mode != 'audio_only') || github.event_name == 'schedule'
         env:
           CONTENT_PRESET: ${{ github.event_name == 'workflow_dispatch' && inputs.content_preset || (github.event_name == 'push' && steps.request.outputs.preset || 'daily_news') }}
           EXECUTION_DEVICE: auto
@@ -100,14 +118,13 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY1 }}
           KAGGLE_ACCELERATOR: NvidiaTeslaT4
           KAGGLE_MAX_WAIT_MINUTES: '150'
-          # Run local ComfyUI + LTX-Video 2B generation on the Kaggle T4; fail closed if unavailable.
           CINEMATIC_GPU: 'true'
           REQUIRE_CINEMATIC_VIDEO: 'true'
           CHECK_CONNECTION_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'connection_check' }}
           PREVIEW_ONLY: ${{ (github.event_name == 'push' && steps.request.outputs.mode != 'publish' && steps.request.outputs.mode != 'public_upload') || (github.event_name == 'workflow_dispatch' && inputs.mode != 'publish') || (github.event_name == 'schedule' && vars.AUTO_PUBLISH_DAILY != 'true') }}
         run: python main.py
       - name: Save rendered video for inspection
-        if: always()
+        if: always() && !((github.event_name == 'workflow_dispatch' && inputs.mode == 'audio_only') || (github.event_name == 'push' && steps.request.outputs.mode == 'audio_only'))
         uses: actions/upload-artifact@v4
         with:
           name: daily-short-${{ github.run_id }}
