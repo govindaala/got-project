@@ -92,7 +92,7 @@ jobs:
         id: audio
         if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'audio_only') || (github.event_name == 'push' && steps.request.outputs.mode == 'audio_only')
         env:
-          CONTENT_PRESET: ${{ github.event_name == 'workflow_dispatch' && inputs.content_preset || steps.request.outputs.preset || 'bachche_ka_bhi_hissa_2026' }}
+          CONTENT_PRESET: ${{ github.event_name == 'workflow_dispatch' && inputs.content_preset || steps.request.outputs.preset || 'auto' }}
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY1 }}
           KAGGLE_ACCELERATOR: NvidiaTeslaT4
@@ -109,7 +109,7 @@ jobs:
       - name: Build and publish Short
         if: (github.event_name == 'workflow_dispatch' && inputs.mode != 'audio_only') || (github.event_name == 'push' && steps.request.outputs.mode != 'audio_only') || github.event_name == 'schedule'
         env:
-          CONTENT_PRESET: ${{ github.event_name == 'workflow_dispatch' && inputs.content_preset || (github.event_name == 'push' && steps.request.outputs.preset || 'daily_news') }}
+          CONTENT_PRESET: ${{ github.event_name == 'workflow_dispatch' && inputs.content_preset || (github.event_name == 'push' && steps.request.outputs.preset || 'auto') }}
           EXECUTION_DEVICE: auto
           WHISPER_MODEL: base
           YT_CLIENT_SECRETS_JSON: ${{ secrets.JSON1 }}
