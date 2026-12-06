@@ -2,6 +2,7 @@ import json
 import os
 import subprocess
 import hashlib
+import shutil
 from datetime import datetime
 from pathlib import Path
 
@@ -123,37 +124,13 @@ def choose_fact():
 
 
 def make_voice(fact):
-    """Generate narration only with the user's supplied F5-TTS voice reference."""
-    reference_source = Path(os.getenv("F5_REFERENCE_AUDIO", str(ROOT / "aavaj.mp3"))).expanduser()
-    if not reference_source.is_file():
-        raise FileNotFoundError(f"Required voice reference is missing: {reference_source}")
+    """Use the F5-Hindi WAV generated on Kaggle; no alternate voice is allowed."""
+    kaggle_voice = OUT / "ai_scenes" / "voice.wav"
+    if not kaggle_voice.is_file() or kaggle_voice.stat().st_size < 10_000:
+        raise RuntimeError("Kaggle did not return the required F5-TTS voice.wav; refusing a different voice.")
+    shutil.copy2(kaggle_voice, AUDIO)
+    print(f"Using Kaggle GPU F5-TTS narration: {AUDIO} ({AUDIO.stat().st_size} bytes)")
 
-    reference_seconds = max(6, min(20, int(os.getenv("F5_REFERENCE_SECONDS", "15"))))
-    reference_audio = OUT / "voice_reference_24k.wav"
-    subprocess.run([
-        "ffmpeg", "-y", "-i", str(reference_source), "-t", str(reference_seconds),
-        "-vn", "-ac", "1", "-ar", "24000", "-c:a", "pcm_s16le", str(reference_audio)
-    ], check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=180)
-
-    from faster_whisper import WhisperModel
-    whisper_model = WhisperModel(
-        os.getenv("F5_REFERENCE_WHISPER_MODEL", "base"),
-        device="cpu", compute_type="int8"
-    )
-    segments, _ = whisper_model.transcribe(
-        str(reference_audio), language="hi", beam_size=5, vad_filter=True
-    )
-    reference_text = " ".join(segment.text.strip() for segment in segments).strip()
-    if len(reference_text) < 8:
-        raise RuntimeError("Whisper could not transcribe the supplied Hindi voice sample accurately.")
-
-    from f5_tts_adapter import synthesize_hindi
-    synthesize_hindi(
-        fact["script"], AUDIO, reference_audio, reference_text, OUT / "f5_tts"
-    )
-    if not AUDIO.is_file() or AUDIO.stat().st_size < 10_000:
-        raise RuntimeError("F5-TTS did not produce a valid narration WAV.")
-    print(f"F5-TTS narration generated from aavaj.mp3 reference ({len(reference_text)} transcript characters).")
 
 def render_video(fact):
     log_hardware_plan()
