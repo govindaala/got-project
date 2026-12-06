@@ -1,4 +1,4 @@
-"""Run real CogVideoX text-to-video inference on a Kaggle GPU and fetch clips.
+"""Run LTX-Video text-to-video inference on a Kaggle GPU and fetch clips.
 
 This module deliberately fails closed: when cinematic generation is requested,
 missing credentials, GPU inference errors, or fewer than five clips stop the
@@ -93,7 +93,7 @@ subprocess.check_call([
 # Fail before downloading model weights if the pinned stack is incompatible.
 import transformers
 import torch
-from diffusers import CogVideoXPipeline
+from diffusers import LTXPipeline
 from diffusers.utils import export_to_video
 
 assert torch.cuda.is_available(), "Kaggle GPU is unavailable; refusing CPU fallback."
@@ -110,17 +110,19 @@ prompts = json.loads(__SCENE_PROMPTS_JSON__)
 out = Path("/kaggle/working")
 out.mkdir(parents=True, exist_ok=True)
 
-pipe = CogVideoXPipeline.from_pretrained(
-    "zai-org/CogVideoX-2b",
+pipe = LTXPipeline.from_pretrained(
+    "Lightricks/LTX-Video",
     torch_dtype=torch.float16,
     use_safetensors=True,
 )
-pipe.enable_sequential_cpu_offload()
+# T4 has 16 GiB-class VRAM and does not support BF16. FP16 + model CPU offload
+# keeps the LTX 2B pipeline within the available memory budget.
+pipe.enable_model_cpu_offload()
 pipe.vae.enable_slicing()
 pipe.vae.enable_tiling()
 
 manifest = {
-    "model": "zai-org/CogVideoX-2b",
+    "model": "Lightricks/LTX-Video",
     "gpu": props.name,
     "vram_gib": round(props.total_memory / 1024**3, 2),
     "clips": []
@@ -131,12 +133,14 @@ for index, prompt in enumerate(prompts[:5], start=1):
     result = pipe(
         prompt=prompt,
         num_videos_per_prompt=1,
-        num_inference_steps=20,
+        num_inference_steps=30,
         num_frames=49,
-        guidance_scale=6,
+        width=512,
+        height=896,
+        guidance_scale=5.0,
     )
     target = out / f"scene_{index:02d}.mp4"
-    export_to_video(result.frames[0], str(target), fps=8)
+    export_to_video(result.frames[0], str(target), fps=12)
     if not target.exists() or target.stat().st_size < 100_000:
         raise RuntimeError(f"Generated scene {index} is missing or unexpectedly small")
     manifest["clips"].append({
@@ -194,7 +198,7 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2))
             break
         if "error" in normalized or "failed" in normalized:
             _run(["kaggle", "kernels", "logs", handle], timeout=180, env=env)
-            raise RuntimeError("Kaggle CogVideoX inference failed; no slideshow fallback is allowed.")
+            raise RuntimeError("Kaggle LTX-Video inference failed; no slideshow fallback is allowed.")
         time.sleep(30)
     if not completed:
         raise TimeoutError(
@@ -214,5 +218,5 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2))
     clips = sorted(result_dir.glob("scene_*.mp4"))
     if len(clips) < 5:
         raise RuntimeError(f"Only {len(clips)} AI clips returned; at least five are required.")
-    print(f"Verified {len(clips)} generated CogVideoX clips on Kaggle GPU.")
+    print(f"Verified {len(clips)} generated LTX-Video clips on Kaggle GPU.")
     return clips
