@@ -33,9 +33,9 @@ from pathlib import Path
 reference_audio_source = Path("/kaggle/working/aavaj.mp3")
 reference_audio_source.write_bytes(base64.b64decode("__AAVAJ_MP3_BASE64__"))
 Path("/kaggle/working/f5_tts_adapter.py").write_text(
-    json.loads(r'''__F5_ADAPTER_SOURCE_JSON__'''), encoding="utf-8"
+    json.loads(r"""__F5_ADAPTER_SOURCE_JSON__"""), encoding="utf-8"
 )
-narration_text = json.loads(r'''__NARRATION_TEXT_JSON__''')
+narration_text = json.loads(r"""__NARRATION_TEXT_JSON__""")
 
 # ComfyUI runs locally on the Kaggle T4; no paid Comfy Cloud/API is used.
 repo = Path("/kaggle/working/ComfyUI")
