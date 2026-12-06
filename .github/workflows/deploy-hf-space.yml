@@ -37,6 +37,7 @@ jobs:
               space_sdk="gradio",
               private=False,
               exist_ok=True,
+              space_hardware="zero-a10g",
           )
           api.upload_folder(
               folder_path="hf-space",
@@ -44,12 +45,7 @@ jobs:
               repo_type="space",
               commit_message="Deploy Govind Hindi F5 voice generator",
           )
-          try:
-              api.request_space_hardware(repo_id=repo_id, hardware="zero")
-              print("Requested Hugging Face ZeroGPU hardware.")
-          except Exception as exc:
-              print("Automatic ZeroGPU hardware selection was not available:", exc)
-              print("Select ZeroGPU in Space Settings > Hardware.")
+          print("Space created directly with ZeroGPU hardware.")
           print("SPACE_URL=https://huggingface.co/spaces/" + repo_id)
           print("SPACE_APP_URL=https://" + repo_id.replace("/", "-") + ".hf.space")
           PY
