@@ -13,7 +13,7 @@ from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 from documentary_video import render_documentary
-from cinematic_gpu import generate_cinematic_scenes
+from comfyui_ltx_gpu import generate_comfyui_ltx_scenes
 from presenter_engine import render_talking_presenter
 from hardware import ffmpeg_encoder_args, ffmpeg_video_encoder, log_hardware_plan
 
@@ -349,16 +349,9 @@ def main():
 
     fact = choose_fact()
     print("Today's topic:", fact["topic"])
-    comfyui_ltx_enabled = os.getenv("COMFYUI_LTX_ENABLED", "false").strip().lower() in {"1", "true", "yes", "on"}
-    if os.getenv("CINEMATIC_GPU", "").lower() == "true" and not comfyui_ltx_enabled:
-        generate_cinematic_scenes(fact, OUT / "ai_scenes")
-    if comfyui_ltx_enabled:
-        from image_character_pipeline import generate_image_first_assets
-        from comfyui_ltx_adapter import generate_i2v_clips
-        print("Stage 1/3: generating character reference sheet and scene images.")
-        scene_images = generate_image_first_assets(fact, OUT)
-        print("Stage 2/3: animating scene images through ComfyUI/LTX-2.5.")
-        generate_i2v_clips(scene_images, fact.get("visual_scenes", []), OUT / "ai_scenes")
+    if os.getenv("CINEMATIC_GPU", "").lower() == "true":
+        print("Stage 1/3: generating 3-4 second scenes with ComfyUI + LTX-Video on Kaggle GPU.")
+        generate_comfyui_ltx_scenes(fact, OUT / "ai_scenes")
     print("Stage 3/3: generating Hindi narration with the required F5-TTS voice reference.")
     make_voice(fact)
     render_video(fact)
