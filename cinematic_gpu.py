@@ -50,10 +50,14 @@ def _scene_prompts(fact: dict, count: int | None = None) -> list[str]:
         "aerial establishing shot, smooth forward motion",
     ]
     while len(prompts) < count:
+        scene_number = len(prompts) + 1
         base = base_prompts[len(prompts) % len(base_prompts)] if base_prompts else (
-            "A cinematic Indian current-affairs documentary scene"
+            f"A cinematic Indian current-affairs documentary scene, sequence beat {scene_number:02d}"
         )
-        prompts.append(f"{base}, {variations[len(prompts) % len(variations)]}")
+        prompts.append(
+            f"{base}, {variations[len(prompts) % len(variations)]}, "
+            f"distinct sequence beat {scene_number:02d}"
+        )
     style_lock = (
         "cinematic Indian current-affairs documentary, photorealistic natural lighting, "
         "consistent muted teal-and-amber grade, 35mm documentary lens, subtle film grain, "
