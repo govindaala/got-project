@@ -1,0 +1,7 @@
+gradio>=5.0,<6
+spaces
+huggingface_hub==0.36.0
+f5-tts==1.2.0
+faster-whisper==1.1.0
+soundfile>=0.12.1,<1
+requests>=2.32.0
