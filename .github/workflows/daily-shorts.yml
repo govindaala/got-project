@@ -105,8 +105,9 @@ jobs:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY1 }}
           KAGGLE_ACCELERATOR: NvidiaTeslaT4
-          CINEMATIC_GPU: 'true'
-          REQUIRE_CINEMATIC_VIDEO: 'true'
+          # Kaggle is currently queueing GPU kernels indefinitely; use the verified CPU documentary renderer.
+          CINEMATIC_GPU: 'false'
+          REQUIRE_CINEMATIC_VIDEO: 'false'
           CHECK_CONNECTION_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'connection_check' }}
           PREVIEW_ONLY: ${{ (github.event_name == 'push' && steps.request.outputs.mode != 'publish' && steps.request.outputs.mode != 'public_upload') || (github.event_name == 'workflow_dispatch' && inputs.mode != 'publish') || (github.event_name == 'schedule' && vars.AUTO_PUBLISH_DAILY != 'true') }}
         run: python main.py
