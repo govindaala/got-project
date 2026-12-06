@@ -136,8 +136,8 @@ used with the speaker's permission.
 ### Kaggle LTX-Video generation
 
 The active Kaggle cinematic path uses the Lightricks LTX-Video Diffusers pipeline
-(`Lightricks/LTX-Video`) with FP16 and model CPU offload. It renders five separate
-portrait clips (512x896, 49 frames at 12 fps) on the Kaggle T4 GPU. This is the
+(`Lightricks/LTX-Video`) with FP16 and model CPU offload. It renders 15-25 separate
+portrait clips (512x896, 49 frames at 12 fps), targeting 3-4 seconds per cut, on the Kaggle T4 GPU. This is the
 smaller LTX-Video model family, selected for the T4 memory budget; it is not the
 22B LTX-2.5 workflow. LTX-2.5's full two-stage ComfyUI workflow is a different,
 substantially larger model stack and is not enabled on a 16-GiB-class T4.
