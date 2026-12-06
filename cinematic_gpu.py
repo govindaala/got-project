@@ -57,7 +57,13 @@ def _scene_prompts(fact: dict, count: int | None = None) -> list[str]:
             "aerial establishing shot, smooth forward motion",
         ][len(prompts) % 5]
         prompts.append(f"{base}, {variation}, realistic motion, coherent natural movement, 9:16 vertical composition")
-    return prompts
+    style_lock = (
+        "cinematic Indian current-affairs documentary, photorealistic natural lighting, "
+        "consistent muted teal-and-amber grade, 35mm documentary lens, subtle film grain, "
+        "realistic Indian locations, physically plausible movement, no captions, no logos, "
+        "no watermarks, vertical 9:16 composition"
+    )
+    return [f"{prompt}, {style_lock}" for prompt in prompts]
 
 
 def _embed_scene_prompts(prompts: list[str]) -> str:
