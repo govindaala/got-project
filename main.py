@@ -141,15 +141,11 @@ def render_video(fact):
         "-of", "default=noprint_wrappers=1:nokey=1", str(AUDIO)
     ], capture_output=True, text=True, check=True)
     audio_duration = float(probe.stdout.strip())
-    if audio_duration < 55.0:
-        # Slow the narration slightly when needed so the Short never falls below 55 seconds.
-        factor = max(0.5, audio_duration / 56.0)
-        slowed = OUT / "voice_55s.wav"
-        subprocess.run([
-            "ffmpeg", "-y", "-i", str(AUDIO), "-filter:a", f"atempo={factor:.4f}",
-            str(slowed)
-        ], check=True)
-        narration = slowed
+    if audio_duration <= 0:
+        raise RuntimeError("Generated narration is empty; refusing to render.")
+    # Duration is content-driven: the complete F5-TTS narration determines
+    # the video length. Do not stretch, truncate, or enforce a fixed minimum.
+    print(f"Content-driven target duration: {audio_duration:.1f}s from the generated script narration.")
     presenter_video = None
     if os.getenv("PRESENTER_ENABLED", "false").lower() == "true":
         presenter_video = render_talking_presenter(
@@ -177,11 +173,9 @@ def render_video(fact):
         "-of", "default=noprint_wrappers=1:nokey=1", str(narration)
     ], capture_output=True, text=True, check=True)
     final_duration = float(final_probe.stdout.strip())
-    if final_duration < 55.0:
-        raise RuntimeError(
-            f"Audio is only {final_duration:.1f}s after timing adjustment; "
-            "refusing to publish a Short below 55 seconds."
-        )
+    if final_duration <= 0:
+        raise RuntimeError("Narration duration is invalid; refusing to publish.")
+    print(f"Final narration duration: {final_duration:.1f}s; duration is determined by script content.")
     encode_command = [
         "ffmpeg", "-y", "-i", str(silent), "-i", str(narration),
         "-vf", f"subtitles={OUT / 'captions.srt'}:fontsdir=/usr/share/fonts/truetype/noto:force_style='FontName=Noto Sans Devanagari,FontSize=13,Outline=2,Shadow=1,Alignment=2,MarginV=76',drawtext=fontfile=/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf:textfile={OUT / 'headline.txt'}:fontcolor=white:fontsize=27:box=1:boxcolor=black@0.55:boxborderw=18:x=(w-text_w)/2:y=70,fps=24,scale=480:854:flags=lanczos,format=yuv420p",
@@ -205,7 +199,7 @@ def render_video(fact):
             "-movflags", "+faststart", str(VIDEO)
         ]
         subprocess.run(encode_command, check=True)
-    print("Finished: 55-second minimum licensed-image documentary Short with Hindi narration and burned-in captions.")
+    print(f"Finished: content-driven {final_duration:.1f}s documentary video with Hindi narration and burned-in captions.")
 
 def youtube_client():
     # OAuth Playground returns access_token; google-auth expects token.
