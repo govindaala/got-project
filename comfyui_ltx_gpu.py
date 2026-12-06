@@ -7,6 +7,7 @@ import os
 import subprocess
 import sys
 import time
+import shutil
 from pathlib import Path
 
 from cinematic_gpu import KAGGLE_KERNEL_NAME, _run, _scene_prompts, _embed_scene_prompts
@@ -386,17 +387,38 @@ print(json.dumps(manifest,ensure_ascii=False,indent=2))
         )
 
     _run(["kaggle", "kernels", "output", handle, "-p", str(result_dir), "--force"], timeout=1800, env=env)
-    manifest_path = result_dir / "manifest.json"
-    if not manifest_path.is_file():
-        raise RuntimeError("Kaggle completed without a ComfyUI/LTX manifest.")
-    clips = sorted(result_dir.glob("scene_*.mp4"))
-    if len(clips) < 15:
-        raise RuntimeError(f"Only {len(clips)} ComfyUI/LTX clips returned; at least 15 required.")
-    voice_path = result_dir / "voice.wav"
-    if not voice_path.is_file() or voice_path.stat().st_size < 10_000:
+    # Kaggle preserves paths relative to /kaggle/working, so outputs may arrive
+    # under ltx_scenes/. Accept both nested and flat layouts, then normalize them
+    # into result_dir because the downstream renderer expects ai_scenes/scene_*.mp4.
+    manifest_candidates = [result_dir / "ltx_scenes" / "manifest.json", result_dir / "manifest.json"]
+    manifest_path = next((path for path in manifest_candidates if path.is_file()), None)
+    if manifest_path is None:
+        raise RuntimeError(
+            "Kaggle completed without a ComfyUI/LTX manifest. "
+            f"Available files: {[p.relative_to(result_dir).as_posix() for p in result_dir.rglob('*') if p.is_file()][:40]}"
+        )
+    output_root = manifest_path.parent
+    source_clips = sorted(output_root.glob("scene_*.mp4"))
+    if len(source_clips) < 15:
+        raise RuntimeError(f"Only {len(source_clips)} ComfyUI/LTX clips returned; at least 15 required.")
+    source_voice = output_root / "voice.wav"
+    if not source_voice.is_file() or source_voice.stat().st_size < 10_000:
         raise RuntimeError("Kaggle did not return the required F5-TTS voice.wav.")
     returned_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if len(returned_manifest.get("clips", [])) < 15 or not returned_manifest.get("voice", {}).get("duration_seconds"):
         raise RuntimeError("Kaggle output manifest failed the clip/voice completeness gate.")
+
+    clips = []
+    for source in source_clips:
+        target = result_dir / source.name
+        if source.resolve() != target.resolve():
+            shutil.copy2(source, target)
+        clips.append(target)
+    voice_path = result_dir / "voice.wav"
+    if source_voice.resolve() != voice_path.resolve():
+        shutil.copy2(source_voice, voice_path)
+    normalized_manifest = result_dir / "manifest.json"
+    if manifest_path.resolve() != normalized_manifest.resolve():
+        shutil.copy2(manifest_path, normalized_manifest)
     print(f"Verified {len(clips)} ComfyUI/LTX video clips and F5-Hindi voice from Kaggle GPU.")
     return clips
