@@ -23,7 +23,7 @@ ALLOWED_LICENSES = {
     "CC BY-SA 4.0", "CC BY 3.0", "CC BY-SA 3.0",
 }
 FPS = 24
-WIDTH, HEIGHT = 1080, 1920
+WIDTH, HEIGHT = 480, 854
 
 
 def split_sentences(script: str) -> list[str]:
@@ -181,22 +181,8 @@ def render_documentary(fact: dict, audio_path: str | Path, output_path: str | Pa
     if require_ai and len(ai_clips) < 15:
         raise RuntimeError(f"Only {len(ai_clips)} AI-generated video clips found; at least 15 are required for 3-4 second scene cuts.")
     images = []
-    if not ai_clips:
-        # Optional image-first path: create a character reference sheet before
-        # scene stills, then use the generated stills as the actual video inputs.
-        use_image_first = os.getenv("GENERATE_IMAGE_FIRST", "false").strip().lower() in {"1", "true", "yes", "on"}
-        if use_image_first:
-            try:
-                from image_character_pipeline import generate_image_first_assets
-                images = generate_image_first_assets(fact, work)
-                if images:
-                    print(f"Image-first pipeline produced {len(images)} scene stills after its character sheet.")
-            except Exception as exc:
-                if os.getenv("REQUIRE_IMAGE_FIRST", "false").strip().lower() in {"1", "true", "yes", "on"}:
-                    raise RuntimeError(f"Required image-first/character pipeline failed: {exc}") from exc
-                print(f"Image-first pipeline unavailable; using licensed Commons stills: {exc}")
-        if not images:
-            images = fetch_assets(fact, work)
+    if not ai_clips and not require_ai:
+        images = fetch_assets(fact, work)
     if not ai_clips and require_ai:
         raise RuntimeError("No generated video clips found; refusing still-image fallback.")
     sentences = split_sentences(fact.get("script", ""))
@@ -222,8 +208,9 @@ def render_documentary(fact: dict, audio_path: str | Path, output_path: str | Pa
         if ai_clips:
             clip = ai_clips[index % len(ai_clips)]
             vf = (
+                f"minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
                 f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
-                f"crop={WIDTH}:{HEIGHT},fps={FPS},setsar=1,format=yuv420p"
+                f"crop={WIDTH}:{HEIGHT},setsar=1,format=yuv420p"
             )
             subprocess.run([
                 "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(clip),

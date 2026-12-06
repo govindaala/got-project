@@ -1,210 +1,97 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "project_mode": "production_single_pipeline",
   "policy": {
-    "mode": "benchmark_only",
-    "allow_video_generation": false,
-    "allow_youtube_upload": false,
-    "download_weights_during_audit": false,
-    "separate_environments_for_conflicting_ml_stacks": true
+    "preview_first": true,
+    "public_upload_requires_explicit_publish_mode": true,
+    "no_silent_fallback": true,
+    "free_open_source_inference": true
   },
-  "execution_backends": [
-    {
-      "id": "kaggle",
-      "role": "primary_gpu_test_host",
-      "enabled": true,
-      "accelerator_target": "NvidiaTeslaT4",
-      "observed_configuration": "T4 x2 was selected in the Kaggle notebook UI; prior diagnostic reported 2 visible CUDA devices and about 14.6 GiB on device 0",
-      "actual_availability": "per-run queue/quota; never assume allocated"
-    },
-    {
-      "id": "colab",
-      "role": "future_optional_gpu_backend",
-      "enabled": false,
-      "integration_phase": "after core benchmark and model adapter contracts are stable",
-      "availability": "free-tier GPU is not guaranteed; runtime hardware and quotas are dynamic"
-    }
-  ],
-  "models": [
-    {
-      "id": "cogvideox-2b",
-      "role": "text_to_video",
-      "status": "legacy_adapter_not_used_by_daily_pipeline",
-      "target_vram_gib": 16,
-      "test": "single short smoke clip only after explicit test request",
-      "model_id": "zai-org/CogVideoX-2b",
-      "pipeline": "diffusers.CogVideoXPipeline",
-      "tasks": [
-        "text_to_video"
-      ],
-      "notes": [
-        "The daily cinematic path no longer calls CogVideoX; use LTX-Video instead."
-      ]
-    },
-    {
-      "id": "wan-2.2-ti2v-5b",
-      "role": "text_image_to_video",
-      "status": "adapter_added_preflight_and_ci_pending_runtime_validation",
-      "recommended_vram_gib": 24,
-      "model_id": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
-      "pipeline": "diffusers.WanPipeline",
-      "tasks": [
-        "text_to_video",
-        "image_to_video"
-      ],
-      "minimum_single_gpu_vram_gib": 24,
-      "notes": [
-        "VRAM requirement is per physical GPU; two 16 GiB T4 cards do not automatically pool memory.",
-        "Diffusers main branch is required for current Wan 2.2 TI2V-5B pipeline support.",
-        "Adapter defaults to read-only preflight; inference requires ALLOW_WAN22_INFERENCE=true and local checkpoint weights."
-      ]
-    },
-    {
-      "id": "open-sora",
-      "role": "research_text_to_video",
-      "status": "open_sora_13_adapter_added_read_only_preflight_ci_pending_runtime",
-      "recommended_vram_gib": 48,
-      "model_id": "hpcai-tech/OpenSora-STDiT-v4",
-      "upstream_ref": "opensora/v1.3",
-      "tasks": [
-        "text_to_video",
-        "image_to_video"
-      ],
-      "checkpoint_ids": [
-        "hpcai-tech/OpenSora-STDiT-v4",
-        "hpcai-tech/OpenSora-STDiT-v4-i2v",
-        "hpcai-tech/OpenSora-VAE-v1.3"
-      ],
-      "notes": [
-        "Adapter targets official Open-Sora 1.3 1.1B model family, not 2.0 11B.",
-        "Read-only preflight checks upstream checkout/config, local checkpoint inventory, CUDA GPU inventory, ColossalAI and timm.",
-        "No universal upstream VRAM minimum is encoded; per-device VRAM is reported and must be validated on Kaggle before inference.",
-        "Dedicated CUDA/xformers environment is required; no packages or weights are installed automatically."
-      ]
-    },
-    {
-      "id": "sdxl-turbo",
-      "role": "text_to_image",
-      "status": "adapter_exists_weights_not_verified"
-    },
-    {
-      "id": "musetalk-1.5",
-      "role": "audio_driven_lipsync",
-      "status": "adapter_exists_weights_not_verified"
-    },
-    {
-      "id": "latentsync-1.5",
-      "role": "audio_driven_lipsync",
-      "status": "adapter_added_read_only_preflight_ci_pending_upstream_runtime",
-      "model_id": "ByteDance/LatentSync-1.5",
-      "tasks": [
-        "audio_driven_lipsync"
-      ],
-      "minimum_single_gpu_vram_gib": 8,
-      "notes": [
-        "Adapter checks upstream repository, inference script, checkpoints, FFmpeg and per-GPU VRAM without downloading or loading weights.",
-        "Official inference requires upstream isolated environment via setup_env.sh; runtime execution is not yet wired into the main video pipeline.",
-        "LatentSync 1.5 upstream inference minimum is 8 GiB VRAM."
-      ]
-    },
-    {
-      "id": "sdxl-turbo-image-first",
-      "role": "character_reference_sheet_and_scene_stills",
-      "status": "adapter_added_runtime_not_verified",
-      "model_id": "stabilityai/sdxl-turbo",
-      "tasks": [
-        "character_reference_sheet",
-        "text_to_image"
-      ],
-      "notes": [
-        "Generates a character reference sheet first, then scene stills using a shared character description and fixed seed policy.",
-        "Current identity consistency is prompt-level only; strict visual identity locking needs a reference-conditioned ComfyUI/IP-Adapter or LTX Ingredients workflow.",
-        "Requires locally available weights and CUDA; CPU diffusion is disabled by default."
-      ]
-    },
-    {
-      "id": "ltx-2.5-22b-distilled",
-      "role": "image_to_video",
-      "status": "not_selected_for_kaggle_t4",
-      "model_id": "Lightricks/LTX-2.5",
-      "tasks": [
-        "image_to_video",
-        "first_last_frame_video"
-      ],
-      "notes": [
-        "LTX-2.5 22B is a separate higher-memory ComfyUI stack and is not the model used by the active T4 pipeline.",
-        "The active T4 route uses Lightricks LTX-Video 0.9.5 2B through local ComfyUI; 22B LTX-2.5 is not selected for this GPU."
-      ]
-    },
-    {
-      "id": "ltx-video-2b",
-      "role": "text_to_video",
-      "status": "wired_to_local_comfyui_on_kaggle_t4_pending_real_runtime_validation",
-      "model_id": "Lightricks/LTX-Video",
-      "version": "0.9.5-2B",
-      "pipeline": "ComfyUI native LTXV graph via local /prompt API",
-      "tasks": [
-        "text_to_video"
-      ],
-      "target": "15-25 portrait clips, about 3-4 seconds each",
-      "notes": [
-        "ComfyUI runs locally on Kaggle; uses the official 2B LTX-Video 0.9.5 checkpoint and T5 text encoder.",
-        "Kaggle generation and MP4 decode still need a successful end-to-end run before claiming production readiness."
-      ]
-    }
-  ],
-  "speech": {
-    "piper_tts": {
-      "status": "dependency_in_requirements"
-    },
-    "faster_whisper": {
-      "status": "adapter_exists"
-    },
-    "qwen2.5-7b-instruct": {
-      "status": "optional_ollama_setup_documented_not_verified"
-    },
-    "f5_tts_hindi": {
-      "status": "adapter_added_runtime_not_verified",
-      "model_id": "SPRINGLab/F5-Hindi-24KHz",
-      "language": "hi",
-      "license": "CC-BY-4.0",
-      "role": "primary_hindi_narration",
-      "notes": [
-        "Uses SPRINGLab Hindi F5-TTS Small checkpoint (768 dim, 18 layers, 12 heads).",
-        "Uses repository-root aavaj.mp3 (Saurabh's supplied recording) as the real reference waveform; Faster-Whisper transcribes the same segment for the exact F5 ref_text.",
-        "Piper is not used as a substitute when Saurabh voice is required; generation fails closed on missing audio, failed transcription, or F5 inference.",
-        "Install requirements-f5tts.txt with matching PyTorch/torchaudio in the runtime before inference; runtime and GPU performance still require a real smoke test."
-      ]
-    }
-  },
-  "postproduction": {
-    "ffmpeg": "existing",
-    "pillow": "existing",
-    "wikimedia_commons": "documentary_renderer_exists"
-  },
-  "workflow_sources": {
-    "moneyprinterturbo": "architecture_reference_only",
-    "shortgpt": "architecture_reference_only",
-    "moneyprinter": "architecture_reference_only",
-    "open_sora": "model_reference",
-    "cogvideo": "model_reference"
-  },
-  "future_adapter_contract": {
-    "input": "job.json plus media assets",
-    "output": "clips plus manifest.json with backend/model/device/versions/seed/timings/checksums",
-    "required_checks": [
-      "hardware_preflight",
-      "dependency_preflight",
-      "model_weight_presence",
-      "short_inference_smoke",
-      "video_decode_validation",
-      "audio_sync_validation"
+  "execution": {
+    "orchestrator": "GitHub Actions",
+    "gpu_runtime": "Kaggle Kernels API",
+    "accelerator": "NvidiaTeslaT4",
+    "gpu_allocation": "runtime-dependent; per-device VRAM is never pooled",
+    "max_kernel_wait_minutes": 150,
+    "gpu_pipeline_order": [
+      "SDXL-Turbo image generation",
+      "release SDXL weights and CUDA cache",
+      "ComfyUI LTX image-to-video",
+      "stop ComfyUI and release VRAM",
+      "F5-Hindi voice synthesis"
     ]
   },
-  "pipeline_order": [
-    "news_script_and_scene_breakdown",
-    "15_to_25_comfyui_ltx_video_short_clips_on_kaggle_t4",
-    "f5_tts_hindi_narration_using_aavaj_mp3",
-    "whisper_caption_alignment",
-    "ffmpeg_cut_assembly_and_final_composition"
+  "pipeline": [
+    {
+      "stage": 1,
+      "name": "news_research_and_script",
+      "technology": "RSS feeds + source corroboration + public-interest filters",
+      "output": "verified_story.json"
+    },
+    {
+      "stage": 2,
+      "name": "scene_image_generation",
+      "technology": "SDXL-Turbo FP16 on Kaggle T4 with shared visual style and deterministic seeds",
+      "output": "scene_XX.png"
+    },
+    {
+      "stage": 3,
+      "name": "cinematic_video",
+      "technology": "ComfyUI + Lightricks LTX-Video 0.9.5 2B",
+      "task": "image_to_video",
+      "clip_seconds": 4.08,
+      "clip_count": "15-25",
+      "resolution": "384x672",
+      "fps": 12,
+      "output": "scene_XX.mp4",
+      "upscaler": "Real-ESRGAN x4"
+    },
+    {
+      "stage": 4,
+      "name": "voice",
+      "technology": "SPRINGLab F5-Hindi-24KHz on Kaggle GPU + aavaj.mp3",
+      "output": "voice.wav"
+    },
+    {
+      "stage": 5,
+      "name": "captions_and_postproduction",
+      "technology": "Faster-Whisper + FFmpeg minterpolate (24fps)",
+      "output": "daily-facts-short.mp4",
+      "target_resolution": "480x854",
+      "target_fps": 24
+    },
+    {
+      "stage": 6,
+      "name": "youtube",
+      "technology": "YouTube Data API v3 OAuth",
+      "default_mode": "preview"
+    }
+  ],
+  "removed_from_production": [
+    "Flux/Flux Schnell (not selected for T4 memory budget)",
+    "CogVideoX",
+    "Wan 2.1/2.2",
+    "Open-Sora",
+    "LatentSync",
+    "Piper voice fallback",
+    "Ollama optional editing",
+    "Comfy Cloud"
+  ],
+  "validation_gates": [
+    "Kaggle GPU preflight",
+    "ComfyUI node schema preflight",
+    "all expected clips present",
+    "MP4 decode validation",
+    "voice duration >=55 seconds",
+    "caption file present",
+    "final MP4 ffprobe validation"
+  ],
+  "notes": [
+    "T4 x2 devices do not combine into one 32 GiB VRAM pool.",
+    "No AI-generated visual is presented as documentary footage.",
+    "A failed required stage stops the build; it does not silently fall back to a slideshow.",
+    "SDXL-Turbo is used for the image-first stage because it is practical on a T4-class GPU; Flux 12B was not selected for this constrained free runtime.",
+    "The 12 fps LTX clips are converted to 24 fps with FFmpeg motion-compensated minterpolate before final assembly; this is not RIFE.",
+    "Real-ESRGAN x4 upscales LTX decoded frames before video encoding; FFmpeg motion-compensated minterpolate converts 12 fps source clips to 60 fps for final assembly."
   ]
 }

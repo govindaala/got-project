@@ -24,6 +24,23 @@ class NewsEngineTests(unittest.TestCase):
         }
         self.assertEqual(select_verified_story([item])["source_count"], 1)
 
+    def test_rejects_hotel_seo_story_even_when_two_publishers_repeat_it(self):
+        now = datetime.now(ZoneInfo("Asia/Kolkata"))
+        items = [
+            {
+                "domain": "one.example", "title": "India hotel booking tips for girls before a trip",
+                "published": now, "official": False, "publisher": "One",
+                "summary": "Travel hotel booking tips", "url": "https://one.example/a",
+            },
+            {
+                "domain": "two.example", "title": "India hotel booking tips for girls before a trip",
+                "published": now, "official": False, "publisher": "Two",
+                "summary": "Travel hotel booking tips", "url": "https://two.example/a",
+            },
+        ]
+        with self.assertRaises(RuntimeError):
+            select_verified_story(items)
+
     def test_encoder_args_have_codec(self):
         args = ffmpeg_encoder_args()
         self.assertIn("-c:v", args)

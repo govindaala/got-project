@@ -1,7 +1,7 @@
 """Hindi F5-TTS adapter using the SPRINGLab Hindi Small checkpoint.
 
-The model is downloaded only when this backend is selected. A short Piper-generated
-Hindi reference is used as the voice prompt when the caller does not provide one.
+The model is downloaded only inside the Kaggle GPU kernel. The caller must supply
+both the speaker's reference waveform and its exact transcribed text.
 """
 from __future__ import annotations
 

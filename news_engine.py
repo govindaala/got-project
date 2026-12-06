@@ -117,14 +117,22 @@ IMPORTANCE_TERMS = [
     "बाढ़", "भूकंप", "रेल", "जीएसटी", "शिक्षा", "स्वास्थ्य", "cabinet",
     "parliament", "supreme court", "budget", "reserve bank", "election",
     "farmers", "jobs", "inflation", "economy", "policy", "defence", "defense",
-    "india", "indian", "minister", "ministry", "government", "court", "cabinet",
+    "minister", "ministry", "government", "court", "cabinet",
     "लोकतंत्र", "अदालत", "मंत्रालय", "मंत्री", "विधेयक", "संसदीय",
 ]
 
 
+LOW_VALUE_TERMS = [
+    "hotel", "booking", "girls", "trip", "travel", "tourism", "restaurant",
+    "astrology", "horoscope", "recipe", "fashion", "beauty", "celebrity",
+    "movie", "film review", "web series", "ott", "viral video", "wedding",
+    "lottery", "coupon", "discount", "shopping", "weekend getaway",
+]
+
+
 def select_verified_story(items: list[dict]) -> dict:
-    # Rank verified candidates by public importance, independent corroboration,
-    # and recency; prefer Hindi reporting when the score is otherwise equal.
+    # Rank corroborated public-interest reporting; reject SEO/travel/lifestyle
+    # content even when a publisher's generic India feed happens to include it.
     now = datetime.now(IST)
     candidates = []
     ranked = sorted(items, key=lambda x: x["published"], reverse=True)
@@ -133,6 +141,8 @@ def select_verified_story(items: list[dict]) -> dict:
         sources = {candidate["domain"]} | {x["domain"] for x in related}
         if len(sources) >= 2 or candidate["official"]:
             text = (candidate["title"] + " " + candidate.get("summary", "")).lower()
+            if any(term in text for term in LOW_VALUE_TERMS):
+                continue
             importance = sum(1 for term in IMPORTANCE_TERMS if term in text)
             if importance == 0:
                 continue
@@ -192,9 +202,4 @@ def build_daily_news(now: datetime | None = None) -> dict:
         },
     }
 
-    from editorial import edit_news_story
-    try:
-        result = edit_news_story(result)
-    except Exception as exc:
-        print(f"AI news editor unavailable; retaining conservative draft: {exc}")
     return result
