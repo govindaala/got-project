@@ -28,7 +28,7 @@
     {
       "id": "cogvideox-2b",
       "role": "text_to_video",
-      "status": "adapter_added_preflight_ci_and_local_inference_gated",
+      "status": "legacy_adapter_not_used_by_daily_pipeline",
       "target_vram_gib": 16,
       "test": "single short smoke clip only after explicit test request",
       "model_id": "zai-org/CogVideoX-2b",
@@ -37,9 +37,7 @@
         "text_to_video"
       ],
       "notes": [
-        "Local adapter supports read-only preflight and opt-in inference using local weights only.",
-        "Inference requires ALLOW_COGVIDEOX_INFERENCE=true; no automatic model download.",
-        "Sequential CPU offload is enabled for low-memory single GPUs; performance may be slow."
+        "The daily cinematic path no longer calls CogVideoX; use LTX-Video instead."
       ]
     },
     {
@@ -126,16 +124,30 @@
     {
       "id": "ltx-2.5-22b-distilled",
       "role": "image_to_video",
-      "status": "research_selected_comfyui_workflow_not_yet_runtime_validated",
+      "status": "not_selected_for_kaggle_t4",
       "model_id": "Lightricks/LTX-2.5",
       "tasks": [
         "image_to_video",
         "first_last_frame_video"
       ],
       "notes": [
-        "Use ComfyUI LTX-2.5 I2V template with image-first stills; do not claim T4 compatibility until a Kaggle T4 smoke clip passes.",
-        "Lower-VRAM ComfyUI INT8 ConvRot checkpoints are the intended initial path; T4 kernel and VAE compatibility remain unverified.",
-        "Keep this as a separate inference environment from the existing Diffusers stack."
+        "LTX-2.5 22B is a separate higher-memory ComfyUI stack and is not the model used by the active T4 pipeline.",
+        "The active T4 route uses Lightricks/LTX-Video through Diffusers FP16 with model CPU offload."
+      ]
+    },
+    {
+      "id": "ltx-video-2b",
+      "role": "text_to_video",
+      "status": "wired_to_kaggle_t4_pending_real_runtime_validation",
+      "model_id": "Lightricks/LTX-Video",
+      "pipeline": "diffusers.LTXPipeline",
+      "tasks": [
+        "text_to_video"
+      ],
+      "target": "15-25 portrait clips, about 3-4 seconds each",
+      "notes": [
+        "FP16 plus model CPU offload for T4-class VRAM.",
+        "Kaggle generation and MP4 decode still need a successful end-to-end run before claiming production readiness."
       ]
     }
   ],
@@ -188,12 +200,10 @@
     ]
   },
   "pipeline_order": [
-    "script_and_scene_breakdown",
-    "character_reference_sheet",
-    "scene_image_generation",
-    "comfyui_ltx25_image_to_video",
-    "f5_tts_hindi_narration",
+    "news_script_and_scene_breakdown",
+    "15_to_25_ltx_video_short_clips_on_kaggle_t4",
+    "f5_tts_hindi_narration_using_aavaj_mp3",
     "whisper_caption_alignment",
-    "ffmpeg_final_composition"
+    "ffmpeg_cut_assembly_and_final_composition"
   ]
 }
