@@ -12,26 +12,33 @@
     "gpu_runtime": "Kaggle Kernels API",
     "accelerator": "NvidiaTeslaT4",
     "gpu_allocation": "runtime-dependent; per-device VRAM is never pooled",
-    "max_kernel_wait_minutes": 150
+    "max_kernel_wait_minutes": 150,
+    "gpu_pipeline_order": [
+      "SDXL-Turbo image generation",
+      "release SDXL weights and CUDA cache",
+      "ComfyUI LTX image-to-video",
+      "stop ComfyUI and release VRAM",
+      "F5-Hindi voice synthesis"
+    ]
   },
   "pipeline": [
     {
       "stage": 1,
       "name": "news_research_and_script",
-      "technology": "RSS feeds + source corroboration",
+      "technology": "RSS feeds + source corroboration + public-interest filters",
       "output": "verified_story.json"
     },
     {
       "stage": 2,
-      "name": "scene_prompts",
-      "technology": "deterministic Hindi scene breakdown with shared visual style and per-scene seeds",
-      "output": "scene_prompts.json"
+      "name": "scene_image_generation",
+      "technology": "SDXL-Turbo FP16 on Kaggle T4 with shared visual style and deterministic seeds",
+      "output": "scene_XX.png"
     },
     {
       "stage": 3,
       "name": "cinematic_video",
       "technology": "ComfyUI + Lightricks LTX-Video 0.9.5 2B",
-      "task": "text_to_video",
+      "task": "image_to_video",
       "clip_seconds": 4.08,
       "clip_count": "15-25",
       "resolution": "384x672",
@@ -41,7 +48,7 @@
     {
       "stage": 4,
       "name": "voice",
-      "technology": "SPRINGLab F5-Hindi-24KHz + user-supplied aavaj.mp3",
+      "technology": "SPRINGLab F5-Hindi-24KHz on Kaggle GPU + aavaj.mp3",
       "output": "voice.wav"
     },
     {
@@ -60,13 +67,13 @@
     }
   ],
   "removed_from_production": [
+    "Flux/Flux Schnell (not selected for T4 memory budget)",
     "CogVideoX",
     "Wan 2.1/2.2",
     "Open-Sora",
     "LatentSync",
     "Piper voice fallback",
     "Ollama optional editing",
-    "SDXL-Turbo optional fallback",
     "Comfy Cloud"
   ],
   "validation_gates": [
@@ -81,6 +88,7 @@
   "notes": [
     "T4 x2 devices do not combine into one 32 GiB VRAM pool.",
     "No AI-generated visual is presented as documentary footage.",
-    "A failed required stage stops the build; it does not silently fall back to a slideshow."
+    "A failed required stage stops the build; it does not silently fall back to a slideshow.",
+    "SDXL-Turbo is used for the image-first stage because it is practical on a T4-class GPU; Flux 12B was not selected for this constrained free runtime."
   ]
 }
