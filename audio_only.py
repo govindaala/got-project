@@ -115,9 +115,6 @@ manifest = {
 print(json.dumps(manifest, ensure_ascii=False, indent=2), flush=True)
 '''
     kernel_code = kernel_code.replace(
-        "__REFERENCE_AUDIO_B64__", base64.b64encode(reference_path.read_bytes()).decode("ascii")
-    )
-    kernel_code = kernel_code.replace(
         "__F5_ADAPTER_B64__", base64.b64encode(adapter_path.read_bytes()).decode("ascii")
     )
     kernel_code = kernel_code.replace("__NARRATION_TEXT__", repr(NARRATION_TEXT))
