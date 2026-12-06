@@ -178,8 +178,8 @@ def render_documentary(fact: dict, audio_path: str | Path, output_path: str | Pa
     ai_dir = work / "ai_scenes"
     ai_clips = sorted(ai_dir.glob("scene_*.mp4")) if ai_dir.is_dir() else []
     require_ai = os.getenv("REQUIRE_CINEMATIC_VIDEO", "").lower() == "true"
-    if require_ai and len(ai_clips) < 5:
-        raise RuntimeError(f"Only {len(ai_clips)} AI-generated video clips found; refusing still-image fallback.")
+    if require_ai and len(ai_clips) < 15:
+        raise RuntimeError(f"Only {len(ai_clips)} AI-generated video clips found; at least 15 are required for 3-4 second scene cuts.")
     images = []
     if not ai_clips:
         # Optional image-first path: create a character reference sheet before
@@ -202,8 +202,12 @@ def render_documentary(fact: dict, audio_path: str | Path, output_path: str | Pa
     sentences = split_sentences(fact.get("script", ""))
     # Allocate the timeline by sentence length, then cycle through the licensed stills.
     if ai_clips:
-        # Build five deliberate B-roll sequences rather than cutting on every sentence.
+        # Use each short AI-generated clip once; the target is a 3-4 second visual beat.
         base_duration = duration / len(ai_clips)
+        if base_duration > 4.5:
+            raise RuntimeError(
+                f"Each generated scene would need {base_duration:.1f}s; create more 3-4 second LTX clips."
+            )
         durations = [base_duration] * len(ai_clips)
         durations[-1] += duration - sum(durations)
     else:
