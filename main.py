@@ -44,7 +44,7 @@ def choose_fact():
         raise RuntimeError("Missing scripts.md; editorial content must live outside main.py.")
     content = scripts_path.read_text(encoding="utf-8")
     blocks = re.findall(
-        r"^## ([^\\n]+)\\s+\\`\\`\\`python\\s+([\\s\\S]*?)^\\`\\`\\`\\s*$",
+        r"^## ([^\n]+)\s+```python\s+([\s\S]*?)^```\s*$",
         content,
         flags=re.MULTILINE,
     )
