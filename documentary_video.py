@@ -181,22 +181,8 @@ def render_documentary(fact: dict, audio_path: str | Path, output_path: str | Pa
     if require_ai and len(ai_clips) < 15:
         raise RuntimeError(f"Only {len(ai_clips)} AI-generated video clips found; at least 15 are required for 3-4 second scene cuts.")
     images = []
-    if not ai_clips:
-        # Optional image-first path: create a character reference sheet before
-        # scene stills, then use the generated stills as the actual video inputs.
-        use_image_first = os.getenv("GENERATE_IMAGE_FIRST", "false").strip().lower() in {"1", "true", "yes", "on"}
-        if use_image_first:
-            try:
-                from image_character_pipeline import generate_image_first_assets
-                images = generate_image_first_assets(fact, work)
-                if images:
-                    print(f"Image-first pipeline produced {len(images)} scene stills after its character sheet.")
-            except Exception as exc:
-                if os.getenv("REQUIRE_IMAGE_FIRST", "false").strip().lower() in {"1", "true", "yes", "on"}:
-                    raise RuntimeError(f"Required image-first/character pipeline failed: {exc}") from exc
-                print(f"Image-first pipeline unavailable; using licensed Commons stills: {exc}")
-        if not images:
-            images = fetch_assets(fact, work)
+    if not ai_clips and not require_ai:
+        images = fetch_assets(fact, work)
     if not ai_clips and require_ai:
         raise RuntimeError("No generated video clips found; refusing still-image fallback.")
     sentences = split_sentences(fact.get("script", ""))
