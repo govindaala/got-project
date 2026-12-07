@@ -110,18 +110,7 @@ except Exception as exc:
     shutil.copy2(encoder, text_dir / "t5xxl_fp16.safetensors")
     encoder_name = "t5xxl_fp16.safetensors"
 
-# Official Real-ESRGAN x4 model for frame-level AI upscaling in ComfyUI.
-upscale_dir = repo / "models" / "upscale_models"
-upscale_dir.mkdir(parents=True, exist_ok=True)
-upscale_model = upscale_dir / "RealESRGAN_x4plus.pth"
-if not upscale_model.exists():
-    urllib.request.urlretrieve(
-        "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth",
-        str(upscale_model)
-    )
-if upscale_model.stat().st_size < 50_000_000:
-    raise RuntimeError("Real-ESRGAN x4 model download is incomplete.")
-
+# Skip 4x frame upscaling: final output is 480x854, so upscaling every frame wastes GPU time and VRAM.
 workflow = {
  "6":{"class_type":"CLIPTextEncode","inputs":{"clip":["38",0],"text":"__PROMPT__"}},
  "7":{"class_type":"CLIPTextEncode","inputs":{"clip":["38",0],"text":"low quality, worst quality, deformed, distorted, disfigured, motion smear, motion artifacts, fused fingers, bad anatomy, weird hands, text, watermark, logo"}},
@@ -134,9 +123,7 @@ workflow = {
  "73":{"class_type":"KSamplerSelect","inputs":{"sampler_name":"euler"}},
  "77":{"class_type":"LTXVImgToVideo","inputs":{"positive":["6",0],"negative":["7",0],"vae":["44",2],"image":["78",0],"width":384,"height":672,"length":49,"batch_size":1,"strength":0.15}},
  "78":{"class_type":"LoadImage","inputs":{"image":"scene_01.png"}},
- "82":{"class_type":"UpscaleModelLoader","inputs":{"model_name":"RealESRGAN_x4plus.pth"}},
- "83":{"class_type":"ImageUpscaleWithModel","inputs":{"upscale_model":["82",0],"image":["8",0]}},
- "80":{"class_type":"CreateVideo","inputs":{"fps":12,"images":["83",0]}},
+ "80":{"class_type":"CreateVideo","inputs":{"fps":12,"images":["8",0]}},
  "81":{"class_type":"SaveVideo","inputs":{"filename_prefix":"ltx_scenes/scene","format":"mp4","codec":"h264","video":["80",0]}}
 }
 workflow["6"]["inputs"]["text"] = prompts[0]
@@ -175,14 +162,14 @@ node_info_response.raise_for_status()
 node_info = node_info_response.json()
 required_nodes = ["CLIPLoader", "CheckpointLoaderSimple", "CLIPTextEncode",
                   "LTXVConditioning", "LTXVImgToVideo", "LoadImage", "LTXVScheduler",
-                  "SamplerCustom", "KSamplerSelect", "VAEDecode", "UpscaleModelLoader", "ImageUpscaleWithModel", "CreateVideo", "SaveVideo"]
+                  "SamplerCustom", "KSamplerSelect", "VAEDecode", "CreateVideo", "SaveVideo"]
 missing_nodes = [name for name in required_nodes if name not in node_info]
 if missing_nodes:
     raise RuntimeError("ComfyUI is missing required LTX nodes: " + ", ".join(missing_nodes))
 print("COMFYUI NODE PREFLIGHT PASSED: " + ", ".join(required_nodes), flush=True)
 out = Path("/kaggle/working/ltx_scenes")
 out.mkdir(parents=True, exist_ok=True)
-manifest = {"model":"Lightricks/LTX-Video 0.9.5 2B","engine":"ComfyUI","gpu":props.name,"vram_gib":round(props.total_memory/1024**3,2),"encoder":encoder_name,"upscaler":"RealESRGAN_x4plus.pth (4x)","clips":[]}
+manifest = {"model":"Lightricks/LTX-Video 0.9.5 2B","engine":"ComfyUI","gpu":props.name,"vram_gib":round(props.total_memory/1024**3,2),"encoder":encoder_name,"upscaler":"none (native LTX frames; final output is 480x854)","clips":[]}
 for index, prompt in enumerate(prompts, start=1):
     image_path = reference_images[index - 1]
     with open(image_path, "rb") as image_file:
