@@ -260,7 +260,6 @@ for index, prompt in enumerate(prompts, start=1):
 server.terminate()
 server.wait(timeout=60)
 server_log.close()
-del server
 gc.collect()
 torch.cuda.empty_cache()
 
