@@ -215,15 +215,24 @@ for index, prompt in enumerate(prompts, start=1):
     if not prompt_id:
         raise RuntimeError("ComfyUI returned no prompt_id.")
     print(f"ComfyUI/LTX scene {index}/{len(prompts)} queued: {prompt_id}", flush=True)
-    deadline = time.monotonic() + 3600
+    deadline = time.monotonic() + 1200
     history = None
     while time.monotonic() < deadline:
         response = requests.get(base + "/history/" + prompt_id, timeout=60)
         response.raise_for_status()
         payload = response.json()
         history = payload.get(prompt_id)
-        if history and history.get("outputs"):
-            break
+        if history:
+            status_info = history.get("status") or {}
+            status_text = str(status_info.get("status_str", "")).lower()
+            outputs = history.get("outputs") or {}
+            if status_text in {"error", "failed"} or (status_info.get("completed") and not outputs):
+                raise RuntimeError(
+                    f"ComfyUI scene {index} failed early: "
+                    + json.dumps(status_info, ensure_ascii=False)[:4000]
+                )
+            if outputs:
+                break
         time.sleep(5)
     if not history or not history.get("outputs"):
         raise TimeoutError(f"ComfyUI LTX scene {index} timed out.")
