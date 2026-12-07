@@ -91,6 +91,7 @@ def open_youtube_in_virtual_browser(youtube_url):
     extract_video_id(youtube_url)  # Validate the URL before opening a browser.
     print("Starting virtual Chromium browser...")
     manager = sync_playwright().start()
+    browser = None
     try:
         browser = manager.chromium.launch(
             headless=False,
@@ -130,7 +131,11 @@ def open_youtube_in_virtual_browser(youtube_url):
         print("Browser playback confirmed. Virtual screen and audio are ready.")
         return manager, browser, page
     except Exception:
-        manager.stop()
+        try:
+            if browser:
+                browser.close()
+        finally:
+            manager.stop()
         raise
 
 
