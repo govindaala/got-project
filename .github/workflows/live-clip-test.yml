@@ -1,0 +1,67 @@
+name: GOT Live Clip Pipeline Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      test_pattern:
+        description: "Create a synthetic test source (no third-party content)"
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: got-live-clip-test
+  cancel-in-progress: false
+
+jobs:
+  build-test-clips:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version
+          ffprobe -version
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate and validate test clips
+        env:
+          TEST_PATTERN: ${{ inputs.test_pattern }}
+          CLIP_SECONDS: "55"
+          MAX_CLIPS_PER_RUN: "3"
+        run: |
+          if [ "${TEST_PATTERN}" = "true" ]; then
+            python clip_maker.py --test-pattern
+          else
+            echo "For a real source, use a locally supplied file with documented reuse rights."
+            exit 1
+          fi
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          items = json.loads(Path("output_videos/metadata.json").read_text(encoding="utf-8"))
+          assert len(items) == 3, f"Expected 3 complete clips, got {len(items)}"
+          assert all(item["upload_allowed"] is False for item in items)
+          assert all(item["license_status"] == "not_cleared" for item in items)
+          print("PIPELINE QA PASSED: 3 clips, rights gate closed, no publishing.")
+          PY
+
+      - name: Save test clips as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-live-clip-test-${{ github.run_id }}
+          path: output_videos/
+          if-no-files-found: error
+          retention-days: 7
