@@ -52,3 +52,18 @@ No upload is performed by the test workflow. For a separate optional dry-run/upl
 ## Retired files
 
 The prior video-generation scripts and workflows were removed from `main` after creating the backup branch above.
+
+
+## GOT Live Relay (authorized direct media sources)
+
+A separate manual workflow is available at **Actions → GOT Live Relay**.
+
+- Input one authorized direct MP4/HLS media URL, choose a maximum duration (up to 90 minutes), and select visibility.
+- The workflow requires an explicit rights-confirmation checkbox.
+- It uses the existing `YT_TOKEN_ID` environment secrets: `JSON1` (OAuth client JSON) and `YT_TOKEN` (refresh token); `YT_TOKEN_JSON` is an optional fallback.
+- It creates a temporary YouTube Live broadcast and RTMP stream, sends the media through FFmpeg, then completes the broadcast when the source ends or the selected duration is reached.
+- The workflow rejects YouTube watch/short URLs and does not scrape or download YouTube videos. A direct media URL must be provided by a source that authorizes the intended retransmission.
+- Default visibility is **private**. GitHub-hosted runners are temporary and may be interrupted; this is a test relay, not a guaranteed broadcast host.
+- The runner is ephemeral; no source media is saved as a workflow artifact.
+
+The first actual broadcast should be tested with a short, authorized direct media file and **private** visibility. Confirm the channel and stream settings before using a longer duration.
