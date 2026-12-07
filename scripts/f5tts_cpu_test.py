@@ -18,12 +18,19 @@ if torch.cuda.is_available():
     raise RuntimeError("Expected CPU-only PyTorch, but CUDA is available.")
 
 reference = ROOT / "reference.wav"
+# Use the COMPLETE source recording. Do not trim it to a short preview.
 subprocess.run([
-    "ffmpeg", "-y", "-i", "aavaj.mp3", "-t", "15", "-vn",
+    "ffmpeg", "-y", "-i", "aavaj.mp3", "-vn",
     "-ac", "1", "-ar", "24000", "-c:a", "pcm_s16le", str(reference)
 ], check=True)
 
-print("Transcribing aavaj.mp3 on CPU...", flush=True)
+reference_duration = float(subprocess.check_output([
+    "ffprobe", "-v", "error", "-show_entries", "format=duration",
+    "-of", "default=noprint_wrappers=1:nokey=1", str(reference)
+], text=True).strip())
+print(f"Using FULL reference recording: {reference_duration:.2f} seconds", flush=True)
+
+print("Transcribing the COMPLETE reference recording on CPU...", flush=True)
 whisper = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=2)
 segments, _ = whisper.transcribe(str(reference), language="hi", beam_size=5, vad_filter=True)
 reference_text = " ".join(segment.text.strip() for segment in segments).strip()
@@ -36,10 +43,11 @@ if devanagari_chars < 8:
     raise RuntimeError("Hindi ASR returned too little Devanagari text; verify the reference transcript.")
 
 narration = (
-    "क्या आप जानते हैं? ऑक्टोपस के तीन दिल होते हैं। "
-    "इसके दो दिल खून को गलफड़ों तक पहुँचाते हैं, "
-    "और तीसरा दिल पूरे शरीर में खून भेजता है। "
-    "यही वजह है कि ऑक्टोपस का रक्त संचार बाकी कई जीवों से अलग होता है।"
+    "क्या आप जानते हैं? हमारे सौरमंडल में एक ऐसा ग्रह है, जिसका एक दिन उसके एक साल से भी लंबा होता है। "
+    "यह ग्रह है शुक्र। शुक्र को अपनी धुरी पर एक चक्कर पूरा करने में लगभग 243 पृथ्वी-दिन लगते हैं, "
+    "जबकि सूर्य की एक परिक्रमा वह लगभग 225 पृथ्वी-दिन में पूरी कर लेता है। "
+    "यानी शुक्र पर साल पहले पूरा हो जाता है, दिन बाद में। "
+    "और एक दिलचस्प बात, शुक्र अपनी धुरी पर अधिकतर ग्रहों की उलटी दिशा में घूमता है।"
 )
 wav = ROOT / "voice.wav"
 synthesize_hindi(narration, wav, reference, reference_text, ROOT / "f5-work")
@@ -72,15 +80,17 @@ poster_path = ROOT / "poster.png"
 poster.save(poster_path)
 
 headline = ROOT / "headline.txt"
-headline.write_text("ऑक्टोपस के तीन दिल!", encoding="utf-8")
+headline.write_text("शुक्र ग्रह का दिन उसके साल से लंबा!", encoding="utf-8")
 
 # Keep captions within the actual narration duration; never pad the audio
 # to an arbitrary 15 seconds. Sentence text remains the original script.
 sentences = [
-    "क्या आप जानते हैं? ऑक्टोपस के तीन दिल होते हैं।",
-    "इसके दो दिल खून को गलफड़ों तक पहुँचाते हैं,",
-    "और तीसरा दिल पूरे शरीर में खून भेजता है।",
-    "इसका रक्त संचार कई जीवों से अलग होता है।",
+    "क्या आप जानते हैं? हमारे सौरमंडल में एक ऐसा ग्रह है,",
+    "जिसका एक दिन उसके एक साल से भी लंबा होता है।",
+    "यह ग्रह है शुक्र। इसे अपनी धुरी पर घूमने में लगभग 243 पृथ्वी-दिन लगते हैं,",
+    "जबकि सूर्य की परिक्रमा यह लगभग 225 पृथ्वी-दिन में पूरी करता है।",
+    "यानी शुक्र पर साल पहले पूरा हो जाता है, दिन बाद में।",
+    "शुक्र अपनी धुरी पर अधिकतर ग्रहों की उलटी दिशा में घूमता है।",
 ]
 weights = [len(s.replace(" ", "")) for s in sentences]
 total = sum(weights)
@@ -123,11 +133,14 @@ if video.stat().st_size > 12_000_000:
 
 manifest = {
     "status": "success",
+    "reference_audio_duration_seconds": round(reference_duration, 2),
+    "reference_audio_used_in_full": True,
     "audio_duration_seconds": round(duration, 2),
     "video_duration_seconds": round(video_duration, 2),
     "video_bytes": video.stat().st_size,
     "audio_bytes": mp3.stat().st_size,
     "voice_speed": 0.88,
+    "topic": "Venus: a day is longer than its year",
     "captions": "script text, timed to narration duration",
     "video": "480x854 H.264 CRF27, AAC 96 kbps",
 }
