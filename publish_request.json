@@ -1,7 +1,7 @@
 {
   "preset": "delimitation_critical_2026",
   "title": "850 सीटें बनाम 42 हजार की मजदूरी | व्यंग्यात्मक हिंदी न्यूज़",
-  "requested_at": "2026-12-07T01:00:00+05:30",
+  "requested_at": "2026-12-07T06:04:00+05:30",
   "mode": "publish",
   "execution_target": "kaggle_t4_gpu",
   "renderer": "SDXL-Turbo + ComfyUI LTX-Video + F5-Hindi-24KHz",
