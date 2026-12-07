@@ -190,9 +190,9 @@ def render_documentary(fact: dict, audio_path: str | Path, output_path: str | Pa
     if ai_clips:
         # Use each short AI-generated clip once; the target is a 3-4 second visual beat.
         base_duration = duration / len(ai_clips)
-        if base_duration > 4.5:
+        if base_duration > 5.0:
             raise RuntimeError(
-                f"Each generated scene would need {base_duration:.1f}s; create more 3-4 second LTX clips."
+                f"Each generated scene would need {base_duration:.1f}s; create more LTX clips (maximum 5.0s per visual beat)."
             )
         durations = [base_duration] * len(ai_clips)
         durations[-1] += duration - sum(durations)
