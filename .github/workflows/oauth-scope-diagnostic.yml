@@ -95,9 +95,24 @@ jobs:
               "https://www.googleapis.com/auth/youtube.force-ssl",
           }
           if live_scopes.intersection(scopes):
-              print("RESULT: A broad YouTube scope is present. Next, test Live API access with a non-publishing read-only request.")
+              print("RESULT: A broad YouTube scope is present.")
           else:
-              print("RESULT: No broad YouTube management scope was returned. The current token may not authorize Live API operations.")
+              print("RESULT: No broad YouTube management scope was returned.")
+
+          # Harmless read-only Live API probe: list at most one existing broadcast.
+          live_url = "https://www.googleapis.com/youtube/v3/liveBroadcasts?part=id%2Cstatus&mine=true&maxResults=1"
+          live_request = urllib.request.Request(live_url, headers={"Authorization": "Bearer " + access_token})
+          try:
+              with urllib.request.urlopen(live_request, timeout=20) as response:
+                  live_result = json.loads(response.read().decode())
+              print("LIVE API TEST: PASS — liveBroadcasts.list returned HTTP 200.")
+              print("Existing broadcast records returned: " + str(len(live_result.get("items", []))))
+          except urllib.error.HTTPError as exc:
+              print("LIVE API TEST: FAIL — liveBroadcasts.list returned HTTP " + str(exc.code) + ".")
+              print("No broadcast was created, changed, started, or stopped.")
+          except Exception as exc:
+              print("LIVE API TEST: ERROR — " + type(exc).__name__ + ".")
+              print("No broadcast was created, changed, started, or stopped.")
 
           print("SECURITY: Access token, refresh token, client secret, and client ID were not printed.")
           PY
