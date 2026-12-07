@@ -140,6 +140,17 @@ server = subprocess.Popen(
  [sys.executable, str(repo/"main.py"), "--listen", "127.0.0.1", "--port", "8188", "--disable-auto-launch", "--lowvram", "--cpu-vae"],
  cwd=str(repo), stdout=server_log, stderr=subprocess.STDOUT, env=comfy_env
 )
+import atexit
+def _stop_comfyui():
+    if server.poll() is None:
+        server.terminate()
+        try:
+            server.wait(timeout=60)
+        except subprocess.TimeoutExpired:
+            server.kill()
+            server.wait(timeout=30)
+    server_log.close()
+atexit.register(_stop_comfyui)
 base = "http://127.0.0.1:8188"
 ready = False
 for _ in range(180):
@@ -166,7 +177,20 @@ required_nodes = ["CLIPLoader", "CheckpointLoaderSimple", "CLIPTextEncode",
 missing_nodes = [name for name in required_nodes if name not in node_info]
 if missing_nodes:
     raise RuntimeError("ComfyUI is missing required LTX nodes: " + ", ".join(missing_nodes))
-print("COMFYUI NODE PREFLIGHT PASSED: " + ", ".join(required_nodes), flush=True)
+
+# Check the workflow input contract, not just whether node names exist.
+for node_id, node in workflow.items():
+    class_name = node["class_type"]
+    schema = node_info.get(class_name, {}).get("input", {})
+    required = schema.get("required", {})
+    required_names = set(required.keys()) if isinstance(required, dict) else set()
+    supplied_names = set(node.get("inputs", {}).keys())
+    absent = sorted(required_names - supplied_names)
+    if absent:
+        raise RuntimeError(
+            f"ComfyUI workflow node {node_id} ({class_name}) is missing required inputs: {absent}"
+        )
+print("COMFYUI NODE AND INPUT-SCHEMA PREFLIGHT PASSED: " + ", ".join(required_nodes), flush=True)
 out = Path("/kaggle/working/ltx_scenes")
 out.mkdir(parents=True, exist_ok=True)
 manifest = {"model":"Lightricks/LTX-Video 0.9.5 2B","engine":"ComfyUI","gpu":props.name,"vram_gib":round(props.total_memory/1024**3,2),"encoder":encoder_name,"upscaler":"none (native LTX frames; final output is 480x854)","clips":[]}
@@ -216,7 +240,7 @@ for index, prompt in enumerate(prompts, start=1):
         raise RuntimeError(f"ComfyUI scene {index} completed without a video output.")
     response = requests.get(base + "/view", params={"filename":video_item["filename"],"subfolder":video_item.get("subfolder",""),"type":video_item.get("type","output")}, timeout=600)
     response.raise_for_status()
-    target = out / f"scene_{index:02d}.mp4"
+    target = out / f"scene_{index:04d}.mp4"
     target.write_bytes(response.content)
     if target.stat().st_size < 20000:
         raise RuntimeError(f"Scene {index} MP4 is unexpectedly small.")
@@ -235,6 +259,7 @@ for index, prompt in enumerate(prompts, start=1):
 (out/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
 server.terminate()
 server.wait(timeout=60)
+server_log.close()
 del server
 gc.collect()
 torch.cuda.empty_cache()
