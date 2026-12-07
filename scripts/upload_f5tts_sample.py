@@ -15,14 +15,45 @@ def required(name):
         raise RuntimeError(f"Missing required GitHub secret: {name}")
     return value
 
+def parse_client_json():
+    raw = required("YT_CLIENT_SECRETS_JSON")
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError("JSON1 must contain the complete Google OAuth client JSON file, not a plain token.") from exc
+    if not isinstance(data, dict):
+        raise RuntimeError("JSON1 must be a JSON object.")
+    return data.get("installed") or data.get("web") or data
+
+def parse_token_secret():
+    raw = os.getenv("YT_TOKEN_JSON", "").strip()
+    if raw:
+        try:
+            data = json.loads(raw)
+            if isinstance(data, dict):
+                # Support both a normal token.json and nested credential exports.
+                if isinstance(data.get("credentials"), dict):
+                    nested = data["credentials"]
+                    data = {**data, **nested}
+                return data
+        except json.JSONDecodeError:
+            # Some repositories store the refresh token as a plain string
+            # despite the secret name ending in _JSON.
+            pass
+
+    # Older credential setup may store the refresh token in YT_TOKEN.
+    raw_token = os.getenv("YT_TOKEN", "").strip() or raw
+    if raw_token:
+        return {"refresh_token": raw_token}
+    raise RuntimeError("Set YT_TOKEN_JSON to a Google token JSON object, or set YT_TOKEN to the OAuth refresh token.")
+
 def youtube_client():
-    client_info = json.loads(required("YT_CLIENT_SECRETS_JSON"))
-    token_info = json.loads(required("YT_TOKEN_JSON"))
-    client_info = client_info.get("installed") or client_info.get("web") or client_info
+    client_info = parse_client_json()
+    token_info = parse_token_secret()
 
     refresh_token = token_info.get("refresh_token")
     if not refresh_token:
-        raise RuntimeError("YT_TOKEN_JSON does not contain refresh_token.")
+        raise RuntimeError("The configured YouTube token does not contain refresh_token. Use the OAuth refresh token, not a short-lived access token.")
 
     creds = Credentials(
         token=token_info.get("token") or token_info.get("access_token"),
@@ -32,6 +63,8 @@ def youtube_client():
         client_secret=token_info.get("client_secret") or client_info.get("client_secret"),
         scopes=token_info.get("scopes") or ["https://www.googleapis.com/auth/youtube.upload"],
     )
+    if not creds.client_id or not creds.client_secret:
+        raise RuntimeError("Google OAuth client_id/client_secret are missing. Check JSON1 and YT_TOKEN_JSON pairing.")
     creds.refresh(Request())
     if not creds.valid:
         raise RuntimeError("YouTube OAuth refresh did not produce a valid access token.")
