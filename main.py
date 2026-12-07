@@ -159,6 +159,8 @@ def render_video(fact):
         ]
         return command
 
+    # Never let a previous run's MP4 masquerade as the current render.
+    VIDEO.unlink(missing_ok=True)
     encode_command = build_encode_command()
     try:
         subprocess.run(encode_command, check=True)
@@ -167,6 +169,33 @@ def render_video(fact):
             raise
         print("GPU video encoding failed; retrying the same render with CPU/libx264.")
         subprocess.run(build_encode_command(force_cpu=True), check=True)
+    if not VIDEO.is_file() or VIDEO.stat().st_size < 100_000:
+        raise RuntimeError("Final MP4 is missing or unexpectedly small; refusing to publish.")
+    probe = subprocess.run([
+        "ffprobe", "-v", "error",
+        "-show_entries", "format=duration:stream=codec_type,width,height",
+        "-of", "json", str(VIDEO)
+    ], capture_output=True, text=True, check=True)
+    media = json.loads(probe.stdout)
+    streams = media.get("streams", [])
+    video_streams = [s for s in streams if s.get("codec_type") == "video"]
+    audio_streams = [s for s in streams if s.get("codec_type") == "audio"]
+    if not video_streams or not audio_streams:
+        raise RuntimeError("Final MP4 must contain both video and narration audio.")
+    video_stream = video_streams[0]
+    if (video_stream.get("width"), video_stream.get("height")) != (480, 854):
+        raise RuntimeError(
+            f"Final MP4 resolution is {video_stream.get('width')}x{video_stream.get('height')}; expected 480x854."
+        )
+    rendered_duration = float(media.get("format", {}).get("duration", 0))
+    if rendered_duration <= 0 or abs(rendered_duration - final_duration) > 2.0:
+        raise RuntimeError(
+            f"Audio/video duration mismatch: rendered {rendered_duration:.2f}s, narration {final_duration:.2f}s."
+        )
+    print(
+        f"FINAL QA PASSED: {VIDEO.stat().st_size} bytes, 480x854, "
+        f"{rendered_duration:.1f}s, video+audio streams verified."
+    )
     print(f"Finished: content-driven {final_duration:.1f}s documentary video with Hindi narration and burned-in captions.")
 
 def youtube_client():
