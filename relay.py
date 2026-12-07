@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""GOT Live Relay: stream an authorized direct media URL to the configured YouTube channel.
-
-This deliberately does not extract/download media from YouTube watch pages.
-"""
+"""GOT Live Relay: resolve YouTube URLs through an admin-maintained authorized feed map."""
 import argparse
 import json
 import os
@@ -11,7 +8,7 @@ import subprocess
 import sys
 import time
 from datetime import datetime, timedelta, timezone
-from urllib.parse import urlparse
+from urllib.parse import urlparse, parse_qs
 
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
@@ -20,28 +17,59 @@ from googleapiclient.errors import HttpError
 
 
 YOUTUBE_SCOPE = "https://www.googleapis.com/auth/youtube"
-YOUTUBE_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be", "www.ssyoutube.com", "ssyoutube.com"}
+YOUTUBE_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"}
 
 
 def parse_args():
     p = argparse.ArgumentParser()
-    p.add_argument("--source-url", default=os.getenv("SOURCE_URL", ""))
+    p.add_argument("--youtube-url", default=os.getenv("YOUTUBE_URL", ""))
     p.add_argument("--duration-minutes", type=int, default=int(os.getenv("DURATION_MINUTES", "90")))
     p.add_argument("--privacy", choices=("private", "unlisted", "public"), default=os.getenv("PRIVACY", "private"))
     p.add_argument("--title", default=os.getenv("STREAM_TITLE", "GOT Authorized Live Relay"))
     return p.parse_args()
 
 
-def validate_source(url):
-    parsed = urlparse(url)
+def extract_video_id(url):
+    parsed = urlparse(url.strip())
     host = (parsed.hostname or "").lower()
     if parsed.scheme not in ("http", "https") or not host:
-        raise ValueError("SOURCE_URL must be a direct http(s) media URL.")
-    if host in YOUTUBE_HOSTS or host.endswith(".youtube.com") or host.endswith(".youtu.be"):
-        raise ValueError("YouTube watch/short links are not accepted as media sources. Supply an authorized direct MP4/HLS media URL.")
+        raise ValueError("Paste a valid YouTube video URL.")
+    if host not in YOUTUBE_HOSTS and not host.endswith(".youtube.com"):
+        raise ValueError("Only YouTube video links are accepted.")
+    video_id = ""
+    if host == "youtu.be":
+        video_id = parsed.path.strip("/").split("/")[0]
+    elif parsed.path == "/watch":
+        video_id = parse_qs(parsed.query).get("v", [""])[0]
+    else:
+        parts = [part for part in parsed.path.split("/") if part]
+        if len(parts) >= 2 and parts[0] in ("shorts", "embed", "live"):
+            video_id = parts[1]
+    if not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id or ""):
+        raise ValueError("Could not identify a video ID in that YouTube URL.")
+    return video_id
+
+
+def resolve_approved_source(youtube_url):
+    video_id = extract_video_id(youtube_url)
+    raw_map = os.getenv("APPROVED_YOUTUBE_FEEDS_JSON", "").strip()
+    if not raw_map:
+        raise RuntimeError("YouTube link accepted, but APPROVED_YOUTUBE_FEEDS_JSON is not configured.")
+    try:
+        feed_map = json.loads(raw_map)
+    except json.JSONDecodeError:
+        raise RuntimeError("APPROVED_YOUTUBE_FEEDS_JSON is not valid JSON.")
+    source = feed_map.get(video_id)
+    if not isinstance(source, str) or not source.strip():
+        raise RuntimeError("YouTube link accepted, but no authorized media feed is registered for this video ID.")
+    parsed = urlparse(source.strip())
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme not in ("http", "https") or not host or host in YOUTUBE_HOSTS or host.endswith(".youtube.com"):
+        raise RuntimeError("Registered feed must be an authorized direct HTTP(S) media URL.")
     if parsed.username or parsed.password:
-        raise ValueError("URLs containing embedded credentials are not accepted.")
-    return url
+        raise RuntimeError("Registered feed URLs must not contain embedded credentials.")
+    print("YouTube video URL validated; authorized feed mapping found.")
+    return source.strip()
 
 
 def youtube_client():
@@ -152,7 +180,7 @@ def main():
     args = parse_args()
     if not 1 <= args.duration_minutes <= 90:
         raise SystemExit("DURATION_MINUTES must be between 1 and 90.")
-    source = validate_source(args.source_url)
+    source = resolve_approved_source(args.youtube_url)
 
     youtube = youtube_client()
     print("YouTube OAuth: refreshed successfully.")
