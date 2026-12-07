@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - ".github/workflows/f5tts-cpu-test.yml"
+      - ".github/workflows/f5tts-youtube-upload.yml"
       - "f5_tts_adapter.py"
       - "scripts/f5tts_cpu_test.py"
       - "aavaj.mp3"
