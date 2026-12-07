@@ -1,0 +1,103 @@
+name: GOT OAuth Scope Diagnostic
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-oauth-scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: YT_TOKEN_ID
+    steps:
+      - name: Inspect granted Google OAuth scopes safely
+        env:
+          YT_CLIENT_SECRETS_JSON: ${{ secrets.JSON1 }}
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.parse
+          import urllib.request
+          import urllib.error
+
+          def parse_secret(name):
+              raw = os.environ.get(name, "")
+              if not raw:
+                  return {}
+              try:
+                  return json.loads(raw)
+              except Exception:
+                  print(f"{name}: present, but not valid JSON")
+                  return {}
+
+          token_data = parse_secret("YT_TOKEN_JSON")
+          client_data = parse_secret("YT_CLIENT_SECRETS_JSON")
+
+          refresh_token = token_data.get("refresh_token")
+          client_id = token_data.get("client_id")
+          client_secret = token_data.get("client_secret")
+
+          if not (client_id and client_secret):
+              for key in ("installed", "web"):
+                  section = client_data.get(key, {})
+                  client_id = client_id or section.get("client_id")
+                  client_secret = client_secret or section.get("client_secret")
+
+          if not (refresh_token and client_id and client_secret):
+              print("DIAGNOSTIC: Cannot inspect. Required OAuth fields are missing from the configured GitHub secrets.")
+              sys.exit(1)
+
+          token_uri = token_data.get("token_uri", "https://oauth2.googleapis.com/token")
+          payload = urllib.parse.urlencode({
+              "client_id": client_id,
+              "client_secret": client_secret,
+              "refresh_token": refresh_token,
+              "grant_type": "refresh_token",
+          }).encode()
+
+          request = urllib.request.Request(token_uri, data=payload, method="POST")
+          try:
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  refreshed = json.loads(response.read().decode())
+          except urllib.error.HTTPError as exc:
+              print(f"DIAGNOSTIC: Google token refresh failed (HTTP {exc.code}). No token values were printed.")
+              sys.exit(1)
+          except Exception as exc:
+              print(f"DIAGNOSTIC: Google token refresh failed ({type(exc).__name__}). No token values were printed.")
+              sys.exit(1)
+
+          access_token = refreshed.get("access_token")
+          if not access_token:
+              print("DIAGNOSTIC: Google did not return an access token.")
+              sys.exit(1)
+
+          info_url = "https://oauth2.googleapis.com/tokeninfo?" + urllib.parse.urlencode({"access_token": access_token})
+          try:
+              with urllib.request.urlopen(info_url, timeout=20) as response:
+                  info = json.loads(response.read().decode())
+          except Exception as exc:
+              print(f"DIAGNOSTIC: Token scope lookup failed ({type(exc).__name__}). No token values were printed.")
+              sys.exit(1)
+
+          scopes = sorted(info.get("scope", "").split())
+          print("Granted OAuth scopes:")
+          for scope in scopes:
+              print(" - " + scope)
+
+          live_scopes = {
+              "https://www.googleapis.com/auth/youtube",
+              "https://www.googleapis.com/auth/youtube.force-ssl",
+          }
+          if live_scopes.intersection(scopes):
+              print("RESULT: A broad YouTube scope is present. Next, test Live API access with a non-publishing read-only request.")
+          else:
+              print("RESULT: No broad YouTube management scope was returned. The current token may not authorize Live API operations.")
+
+          print("SECURITY: Access token, refresh token, client secret, and client ID were not printed.")
+          PY
