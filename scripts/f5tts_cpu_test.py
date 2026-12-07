@@ -1,14 +1,14 @@
 from pathlib import Path
-import sys
+import json
 import subprocess
+import sys
 
-# Make repository-root modules (including f5_tts_adapter.py) importable when
-# this script is launched as `python scripts/f5tts_cpu_test.py`.
 ROOT_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT_DIR))
+
 import torch
 from faster_whisper import WhisperModel
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 from f5_tts_adapter import synthesize_hindi
 
 ROOT = Path("output/f5tts-cpu-test")
@@ -25,47 +25,112 @@ subprocess.run([
 
 print("Transcribing aavaj.mp3 on CPU...", flush=True)
 whisper = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=2)
-segments, _ = whisper.transcribe(str(reference), language="hi", beam_size=1, vad_filter=True)
+segments, _ = whisper.transcribe(str(reference), language="hi", beam_size=5, vad_filter=True)
 reference_text = " ".join(segment.text.strip() for segment in segments).strip()
 del whisper, segments
 print("Reference transcript:", reference_text, flush=True)
 if len(reference_text) < 8:
     raise RuntimeError("Could not transcribe reference sample; do not guess its transcript.")
-# F5-TTS needs actual Hindi words, not a Latin-script phonetic guess.
 devanagari_chars = sum("\u0900" <= ch <= "\u097f" for ch in reference_text)
 if devanagari_chars < 8:
-    raise RuntimeError(
-        "Hindi ASR returned too little Devanagari text. Supply a verified Hindi "
-        "transcript for the reference clip rather than conditioning F5-TTS on a bad transcript."
-    )
+    raise RuntimeError("Hindi ASR returned too little Devanagari text; verify the reference transcript.")
 
-narration = "क्या आप जानते हैं? ऑक्टोपस के तीन दिल होते हैं। दो दिल खून को गलफड़ों तक पहुँचाते हैं, जबकि तीसरा पूरे शरीर में खून भेजता है।"
+narration = (
+    "क्या आप जानते हैं? ऑक्टोपस के तीन दिल होते हैं। "
+    "इसके दो दिल खून को गलफड़ों तक पहुँचाते हैं, "
+    "और तीसरा दिल पूरे शरीर में खून भेजता है। "
+    "यही वजह है कि ऑक्टोपस का रक्त संचार बाकी कई जीवों से अलग होता है।"
+)
 wav = ROOT / "voice.wav"
 synthesize_hindi(narration, wav, reference, reference_text, ROOT / "f5-work")
 if not wav.exists() or wav.stat().st_size < 10000:
     raise RuntimeError("F5-TTS did not produce valid audio.")
 
+def probe_duration(path):
+    return float(subprocess.check_output([
+        "ffprobe", "-v", "error", "-show_entries", "format=duration",
+        "-of", "default=noprint_wrappers=1:nokey=1", str(path)
+    ], text=True).strip())
+
+duration = probe_duration(wav)
+if duration <= 0:
+    raise RuntimeError("Generated narration duration is invalid.")
+
+mp3 = ROOT / "voice.mp3"
 subprocess.run([
-    "ffmpeg", "-y", "-i", str(wav), "-codec:a", "libmp3lame",
-    "-b:a", "192k", str(ROOT / "voice.mp3")
+    "ffmpeg", "-y", "-i", str(wav), "-vn", "-codec:a", "libmp3lame",
+    "-b:a", "96k", "-ar", "24000", "-ac", "1", str(mp3)
 ], check=True)
 
+# Create a clean background only. Devanagari text is rendered by FFmpeg/libass,
+# not Pillow's basic text renderer, which can mishandle Indic shaping.
 font_path = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf"
 poster = Image.new("RGB", (480, 854), (18, 32, 55))
 draw = ImageDraw.Draw(poster)
-draw.text((30, 110), "क्या आप जानते हैं?", font=ImageFont.truetype(font_path, 34), fill="white")
-for y, line in zip((290, 370, 450, 530), ("ऑक्टोपस के", "तीन दिल होते हैं।", "दो दिल गलफड़ों तक", "खून पहुँचाते हैं।")):
-    draw.text((30, y), line, font=ImageFont.truetype(font_path, 30), fill="#FDE68A")
+draw.rectangle((0, 0, 480, 14), fill=(245, 184, 45))
 poster_path = ROOT / "poster.png"
 poster.save(poster_path)
+
+headline = ROOT / "headline.txt"
+headline.write_text("ऑक्टोपस के तीन दिल!", encoding="utf-8")
+
+# Keep captions within the actual narration duration; never pad the audio
+# to an arbitrary 15 seconds. Sentence text remains the original script.
+sentences = [
+    "क्या आप जानते हैं? ऑक्टोपस के तीन दिल होते हैं।",
+    "इसके दो दिल खून को गलफड़ों तक पहुँचाते हैं,",
+    "और तीसरा दिल पूरे शरीर में खून भेजता है।",
+    "इसका रक्त संचार कई जीवों से अलग होता है।",
+]
+weights = [len(s.replace(" ", "")) for s in sentences]
+total = sum(weights)
+cursor = 0.0
+srt = []
+for i, (sentence, weight) in enumerate(zip(sentences, weights), start=1):
+    end = duration if i == len(sentences) else cursor + duration * weight / total
+    def stamp(value):
+        ms = max(0, round(value * 1000))
+        h, ms = divmod(ms, 3600000)
+        m, ms = divmod(ms, 60000)
+        sec, ms = divmod(ms, 1000)
+        return f"{h:02}:{m:02}:{sec:02},{ms:03}"
+    srt.append(f"{i}\n{stamp(cursor)} --> {stamp(end)}\n{sentence}\n")
+    cursor = end
+captions = ROOT / "captions.srt"
+captions.write_text("\n".join(srt), encoding="utf-8")
 
 video = ROOT / "f5tts-cpu-test.mp4"
 subprocess.run([
     "ffmpeg", "-y", "-loop", "1", "-framerate", "24", "-i", str(poster_path),
-    "-i", str(wav), "-t", "15", "-vf", "scale=480:854,format=yuv420p",
-    "-af", "apad=pad_dur=15", "-c:v", "libx264", "-preset", "veryfast",
-    "-crf", "25", "-c:a", "aac", "-b:a", "128k", "-shortest",
+    "-i", str(wav),
+    "-vf",
+    f"drawtext=fontfile={font_path}:textfile={headline}:fontcolor=white:fontsize=36:"
+    "text_shaping=1:box=1:boxcolor=black@0.45:boxborderw=18:"
+    "x=(w-text_w)/2:y=100,"
+    f"subtitles={captions}:fontsdir=/usr/share/fonts/truetype/noto:"
+    "force_style='FontName=Noto Sans Devanagari,FontSize=16,Outline=2,Shadow=1,Alignment=2,MarginV=90',"
+    "scale=480:854:flags=lanczos,format=yuv420p",
+    "-t", f"{duration:.3f}", "-c:v", "libx264", "-preset", "medium",
+    "-crf", "27", "-c:a", "aac", "-b:a", "96k", "-shortest",
     "-movflags", "+faststart", str(video)
 ], check=True)
 
+video_duration = probe_duration(video)
+if abs(video_duration - duration) > 0.35:
+    raise RuntimeError(f"Audio/video duration mismatch: audio={duration:.2f}s, video={video_duration:.2f}s.")
+if video.stat().st_size > 12_000_000:
+    raise RuntimeError(f"MP4 unexpectedly large: {video.stat().st_size} bytes.")
+
+manifest = {
+    "status": "success",
+    "audio_duration_seconds": round(duration, 2),
+    "video_duration_seconds": round(video_duration, 2),
+    "video_bytes": video.stat().st_size,
+    "audio_bytes": mp3.stat().st_size,
+    "voice_speed": 0.88,
+    "captions": "script text, timed to narration duration",
+    "video": "480x854 H.264 CRF27, AAC 96 kbps",
+}
+(ROOT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+print(json.dumps(manifest, ensure_ascii=False, indent=2), flush=True)
 print("CPU F5-TTS sample completed:", wav, video, flush=True)
