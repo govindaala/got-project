@@ -118,23 +118,52 @@ def create_broadcast(youtube, title, privacy):
     return result["id"]
 
 
-def create_stream(youtube):
-    body = {
-        "snippet": {"title": "GOT temporary relay stream"},
-        "cdn": {
-            "ingestionType": "rtmp",
-            "resolution": "variable",
-            "frameRate": "variable",
-        },
-        "contentDetails": {"isReusable": False},
-    }
-    result = youtube.liveStreams().insert(part="snippet,cdn,contentDetails", body=body).execute()
-    ingestion = result.get("cdn", {}).get("ingestionInfo", {})
+def create_or_reuse_stream(youtube):
+    """Find the dedicated reusable RTMP stream; create it once if absent."""
+    stream_title = "GOT Permanent Reusable Stream"
+    listed = youtube.liveStreams().list(
+        part="id,snippet,cdn,contentDetails",
+        mine=True,
+        maxResults=50,
+    ).execute().get("items", [])
+
+    reusable = next(
+        (
+            item for item in listed
+            if item.get("snippet", {}).get("title") == stream_title
+            and item.get("contentDetails", {}).get("isReusable") is True
+        ),
+        None,
+    )
+
+    if reusable is None:
+        body = {
+            "snippet": {"title": stream_title},
+            "cdn": {
+                "ingestionType": "rtmp",
+                "resolution": "variable",
+                "frameRate": "variable",
+            },
+            "contentDetails": {"isReusable": True},
+        }
+        reusable = youtube.liveStreams().insert(
+            part="snippet,cdn,contentDetails",
+            body=body,
+        ).execute()
+        print("Created the reusable YouTube RTMP stream.")
+    else:
+        print("Reusing the existing YouTube RTMP stream.")
+
+    ingestion = reusable.get("cdn", {}).get("ingestionInfo", {})
     address = ingestion.get("ingestionAddress")
     key = ingestion.get("streamName")
     if not address or not key:
-        raise RuntimeError("YouTube did not return an RTMP ingestion endpoint.")
-    return result["id"], address.rstrip("/") + "/" + key
+        raise RuntimeError(
+            "YouTube did not return the reusable RTMP ingestion endpoint/key. "
+            "Check YouTube Live API permissions and stream readiness."
+        )
+    # Never log the RTMP key or the combined target URL.
+    return reusable["id"], address.rstrip("/") + "/" + key
 
 
 def bind(youtube, broadcast_id, stream_id):
@@ -186,7 +215,7 @@ def main():
     print("YouTube OAuth: refreshed successfully.")
     broadcast_id = create_broadcast(youtube, args.title, args.privacy)
     print("Created YouTube broadcast:", broadcast_id)
-    stream_id, rtmp_target = create_stream(youtube)
+    stream_id, rtmp_target = create_or_reuse_stream(youtube)
     print("Created temporary RTMP stream.")
     bind(youtube, broadcast_id, stream_id)
     print("Broadcast and stream bound.")
