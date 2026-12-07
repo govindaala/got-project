@@ -29,10 +29,17 @@ def required(name):
 def youtube_client():
     client_info = json.loads(required("YT_CLIENT_SECRETS_JSON"))
     client_info = client_info.get("installed") or client_info.get("web") or client_info
-    token_info = json.loads(required("YT_TOKEN_JSON"))
+    raw_token = os.getenv("YT_TOKEN_JSON", "").strip()
+    if raw_token:
+        try:
+            token_info = json.loads(raw_token)
+        except json.JSONDecodeError:
+            token_info = {"refresh_token": raw_token}
+    else:
+        token_info = {}
     if isinstance(token_info.get("credentials"), dict):
         token_info = {**token_info, **token_info["credentials"]}
-    refresh_token = token_info.get("refresh_token")
+    refresh_token = token_info.get("refresh_token") or os.getenv("YT_TOKEN", "").strip()
     if not refresh_token:
         raise RuntimeError("YT_TOKEN_JSON must contain an OAuth refresh_token.")
     credentials = Credentials(
