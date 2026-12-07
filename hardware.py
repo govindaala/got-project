@@ -84,8 +84,8 @@ def ffmpeg_video_encoder() -> str:
 def ffmpeg_encoder_args(force_cpu: bool = False) -> list[str]:
     encoder = "libx264" if force_cpu else ffmpeg_video_encoder()
     if encoder == "h264_nvenc":
-        return ["-c:v", encoder, "-preset", "p4", "-cq", "21", "-b:v", "0"]
-    return ["-c:v", "libx264", "-preset", "veryfast", "-crf", "21"]
+        return ["-c:v", encoder, "-preset", "p5", "-cq", "24", "-b:v", "0"]
+    return ["-c:v", "libx264", "-preset", "medium", "-crf", "24"]
 
 
 def log_hardware_plan() -> dict:
