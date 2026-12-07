@@ -23,10 +23,23 @@ YOUTUBE_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"}
 def parse_args():
     p = argparse.ArgumentParser()
     p.add_argument("--youtube-url", default=os.getenv("YOUTUBE_URL", ""))
+    p.add_argument("--media-url", default=os.getenv("MEDIA_URL", ""))
     p.add_argument("--duration-minutes", type=int, default=int(os.getenv("DURATION_MINUTES", "90")))
     p.add_argument("--privacy", choices=("private", "unlisted", "public"), default=os.getenv("PRIVACY", "private"))
     p.add_argument("--title", default=os.getenv("STREAM_TITLE", "GOT Authorized Live Relay"))
     return p.parse_args()
+
+
+def validate_direct_media_url(source):
+    parsed = urlparse(source.strip())
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme not in ("http", "https") or not host:
+        raise ValueError("Enter a direct HTTP(S) media URL, not a YouTube watch-page URL.")
+    if host in YOUTUBE_HOSTS or host.endswith(".youtube.com"):
+        raise ValueError("A YouTube watch/live page is not a direct media source. Use an authorized MP4 or HLS URL.")
+    if parsed.username or parsed.password:
+        raise ValueError("Media URLs must not contain embedded credentials.")
+    return source.strip()
 
 
 def extract_video_id(url):
@@ -209,7 +222,11 @@ def main():
     args = parse_args()
     if not 1 <= args.duration_minutes <= 90:
         raise SystemExit("DURATION_MINUTES must be between 1 and 90.")
-    source = resolve_approved_source(args.youtube_url)
+    if args.media_url.strip():
+        source = validate_direct_media_url(args.media_url)
+        print("Direct media source URL validated.")
+    else:
+        source = resolve_approved_source(args.youtube_url)
 
     youtube = youtube_client()
     print("YouTube OAuth: refreshed successfully.")
