@@ -30,34 +30,45 @@ def _run(
         raise RuntimeError(f"Command failed ({result.returncode}): {' '.join(command)}")
     return result.stdout
 def _scene_prompts(fact: dict, count: int | None = None) -> list[str]:
+    """Create enough distinct visual beats for the complete narration.
+
+    LTX clips are approximately four seconds each. The narration is typically
+    spoken at 2–3 words/second, so one visual beat per seven script words is a
+    conservative estimate. There is deliberately no 25-scene ceiling: long
+    scripts must not silently stretch a short fixed set of clips over the audio.
+    """
     words = len(str(fact.get("script", "")).split())
     if count is None:
-        count = max(15, min(25, round(words / 8)))
+        count = max(15, (words + 6) // 7)
+    if count < 1:
+        raise ValueError("Scene count must be at least one.")
+
     source = fact.get("visual_scenes") or []
-    prompts = []
+    base_prompts = []
     for item in source:
         prompt = " ".join(str(item).split())
-        if prompt and prompt not in prompts:
-            prompts.append(prompt)
-        if len(prompts) == count:
-            break
-    base_prompts = list(prompts)
+        if prompt and prompt not in base_prompts:
+            base_prompts.append(prompt)
+
+    if not base_prompts:
+        topic = " ".join(str(fact.get("topic", "Indian current affairs")).split())
+        base_prompts = [f"Documentary visual about {topic}"]
+
     variations = [
         "wide establishing shot, slow dolly-in",
         "medium shot, slow lateral tracking camera",
         "low-angle shot, subtle crane movement",
         "close-up details, shallow depth of field",
         "aerial establishing shot, smooth forward motion",
+        "over-the-shoulder documentary shot, gentle camera drift",
     ]
-    while len(prompts) < count:
-        scene_number = len(prompts) + 1
-        base = base_prompts[len(prompts) % len(base_prompts)] if base_prompts else (
-            f"A cinematic Indian current-affairs documentary scene, sequence beat {scene_number:02d}"
-        )
-        prompts.append(
-            f"{base}, {variations[len(prompts) % len(variations)]}, "
-            f"distinct sequence beat {scene_number:02d}"
-        )
+    prompts = []
+    for index in range(count):
+        base = base_prompts[index % len(base_prompts)]
+        variation = variations[index % len(variations)]
+        beat = index + 1
+        prompts.append(f"{base}, {variation}, distinct sequence beat {beat:03d}")
+
     style_lock = (
         "cinematic Indian current-affairs documentary, photorealistic natural lighting, "
         "consistent muted teal-and-amber grade, 35mm documentary lens, subtle film grain, "
