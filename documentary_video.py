@@ -131,7 +131,7 @@ def make_captions(audio_path: Path, script: str, duration: float, out_dir: Path)
     timings = []
     try:
         from speech_timing import align_narration
-        aligned = align_narration(str(audio_path), script, model_size="tiny")
+        aligned = align_narration(str(audio_path), script, model_size=os.getenv("WHISPER_MODEL", "base"))
         timings = [(max(0.0, x["start"]), min(duration, x["end"]), x["sentence"]) for x in aligned["sentences"]]
         if len(timings) != len(sentences):
             timings = []
@@ -215,7 +215,7 @@ def render_documentary(fact: dict, audio_path: str | Path, output_path: str | Pa
             subprocess.run([
                 "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(clip),
                 "-t", f"{segment_duration:.3f}", "-vf", vf, "-an",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                "-c:v", "libx264", "-preset", "medium", "-crf", "24",
                 "-pix_fmt", "yuv420p", str(segment)
             ], check=True)
         else:
