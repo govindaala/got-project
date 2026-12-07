@@ -47,3 +47,13 @@ This implementation intentionally does not scrape YouTube, extract protected pla
 ## Other workflows
 
 The repository may contain separate clip-generation and upload workflows. They are independent of this Live Relay workflow.
+
+## OBS-style server-side workflow
+
+A second workflow is available at **Actions → GOT OBS-style Server Live → Run workflow**. It accepts:
+- `media_url`: an authorized direct HTTP(S) MP4 URL or HLS playlist URL ending in/serving a media playlist (often `.m3u8`)
+- `stream_title`: the title for the YouTube Live broadcast
+
+The GitHub Actions runner downloads/reads the media source with FFmpeg and sends it to the channel's reusable RTMP stream. It does not require OBS or a computer to remain on. Visibility remains **Private** and runtime is capped at **90 minutes**. It uses the existing `JSON1`, `YT_TOKEN`, and optional `YT_TOKEN_JSON` secrets; it does **not** require `APPROVED_YOUTUBE_FEEDS_JSON`.
+
+Important: paste a direct media URL, not a YouTube watch/live page URL. If the video exists only as a YouTube page, this workflow cannot turn that page into a media feed. Use an original video file hosted at an authorized location or an authorized direct HLS/MP4 feed. The source host must allow the GitHub runner to access it. Do not use a source unless you have permission to retransmit it.
