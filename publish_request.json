@@ -1,7 +1,7 @@
 {
   "preset": "delimitation_critical_2026",
   "title": "भारत का लोकतंत्र किसकी निजी संपत्ति?",
-  "requested_at": "2026-12-07T01:39:07.403Z",
+  "requested_at": "2026-12-07T01:40:47.389Z",
   "mode": "preview",
   "execution_target": "kaggle_t4_gpu",
   "renderer": "SDXL-Turbo + ComfyUI LTX-Video + F5-Hindi-24KHz",
