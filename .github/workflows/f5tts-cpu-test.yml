@@ -77,6 +77,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: f5tts-hindi-cpu-sample
-          path: output/f5tts-cpu-test/
+          path: |
+            output/f5tts-cpu-test/f5tts-cpu-test.mp4
+            output/f5tts-cpu-test/voice.mp3
+            output/f5tts-cpu-test/captions.srt
+            output/f5tts-cpu-test/manifest.json
           if-no-files-found: error
           retention-days: 7
