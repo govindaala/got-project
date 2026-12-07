@@ -24,13 +24,20 @@ subprocess.run([
 ], check=True)
 
 print("Transcribing aavaj.mp3 on CPU...", flush=True)
-whisper = WhisperModel("tiny", device="cpu", compute_type="int8", cpu_threads=2)
+whisper = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=2)
 segments, _ = whisper.transcribe(str(reference), language="hi", beam_size=1, vad_filter=True)
 reference_text = " ".join(segment.text.strip() for segment in segments).strip()
 del whisper, segments
 print("Reference transcript:", reference_text, flush=True)
 if len(reference_text) < 8:
     raise RuntimeError("Could not transcribe reference sample; do not guess its transcript.")
+# F5-TTS needs actual Hindi words, not a Latin-script phonetic guess.
+devanagari_chars = sum("\u0900" <= ch <= "\u097f" for ch in reference_text)
+if devanagari_chars < 8:
+    raise RuntimeError(
+        "Hindi ASR returned too little Devanagari text. Supply a verified Hindi "
+        "transcript for the reference clip rather than conditioning F5-TTS on a bad transcript."
+    )
 
 narration = "क्या आप जानते हैं? ऑक्टोपस के तीन दिल होते हैं। दो दिल खून को गलफड़ों तक पहुँचाते हैं, जबकि तीसरा पूरे शरीर में खून भेजता है।"
 wav = ROOT / "voice.wav"
