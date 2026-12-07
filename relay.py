@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GOT Live Relay: resolve YouTube URLs through an admin-maintained authorized feed map."""
+"""GOT Live Relay — Browser screen + audio capture to YouTube Live."""
 import argparse
 import json
 import os
@@ -8,88 +8,56 @@ import subprocess
 import sys
 import time
 from datetime import datetime, timedelta, timezone
-from playwright.sync_api import sync_playwright
 from urllib.parse import urlparse, parse_qs
 
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
-
+from playwright.sync_api import sync_playwright
 
 YOUTUBE_SCOPE = "https://www.googleapis.com/auth/youtube"
 YOUTUBE_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"}
 
 
 def parse_args():
-    p = argparse.ArgumentParser()
+    p = argparse.ArgumentParser(description="GOT Browser Screen Live Relay")
     p.add_argument("--youtube-url", default=os.getenv("YOUTUBE_URL", ""))
-    p.add_argument("--media-url", default=os.getenv("MEDIA_URL", ""))
     p.add_argument("--duration-minutes", type=int, default=int(os.getenv("DURATION_MINUTES", "90")))
-    p.add_argument("--privacy", choices=("private", "unlisted", "public"), default=os.getenv("PRIVACY", "private"))
-    p.add_argument("--title", default=os.getenv("STREAM_TITLE", "GOT Authorized Live Relay"))
+    p.add_argument("--privacy", choices=("private", "unlisted", "public"),
+                   default=os.getenv("PRIVACY", "private"))
+    p.add_argument("--title", default=os.getenv("STREAM_TITLE", "GOT Browser Live Relay"))
     return p.parse_args()
 
 
-def validate_direct_media_url(source):
-    parsed = urlparse(source.strip())
-    host = (parsed.hostname or "").lower()
-    if parsed.scheme not in ("http", "https") or not host:
-        raise ValueError("Enter a direct HTTP(S) media URL, not a YouTube watch-page URL.")
-    if host in YOUTUBE_HOSTS or host.endswith(".youtube.com"):
-        raise ValueError("A YouTube watch/live page is not a direct media source. Use an authorized MP4 or HLS URL.")
-    if parsed.username or parsed.password:
-        raise ValueError("Media URLs must not contain embedded credentials.")
-    return source.strip()
-
-
-def extract_video_id(url):
+def extract_video_id(url: str) -> str:
     parsed = urlparse(url.strip())
     host = (parsed.hostname or "").lower()
     if parsed.scheme not in ("http", "https") or not host:
         raise ValueError("Paste a valid YouTube video URL.")
     if host not in YOUTUBE_HOSTS and not host.endswith(".youtube.com"):
         raise ValueError("Only YouTube video links are accepted.")
+
     video_id = ""
     if host == "youtu.be":
         video_id = parsed.path.strip("/").split("/")[0]
     elif parsed.path == "/watch":
         video_id = parse_qs(parsed.query).get("v", [""])[0]
     else:
-        parts = [part for part in parsed.path.split("/") if part]
+        parts = [p for p in parsed.path.split("/") if p]
         if len(parts) >= 2 and parts[0] in ("shorts", "embed", "live"):
             video_id = parts[1]
+
     if not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id or ""):
         raise ValueError("Could not identify a video ID in that YouTube URL.")
     return video_id
 
 
-def resolve_approved_source(youtube_url):
-    video_id = extract_video_id(youtube_url)
-    raw_map = os.getenv("APPROVED_YOUTUBE_FEEDS_JSON", "").strip()
-    if not raw_map:
-        raise RuntimeError("YouTube link accepted, but APPROVED_YOUTUBE_FEEDS_JSON is not configured.")
-    try:
-        feed_map = json.loads(raw_map)
-    except json.JSONDecodeError:
-        raise RuntimeError("APPROVED_YOUTUBE_FEEDS_JSON is not valid JSON.")
-    source = feed_map.get(video_id)
-    if not isinstance(source, str) or not source.strip():
-        raise RuntimeError("YouTube link accepted, but no authorized media feed is registered for this video ID.")
-    parsed = urlparse(source.strip())
-    host = (parsed.hostname or "").lower()
-    if parsed.scheme not in ("http", "https") or not host or host in YOUTUBE_HOSTS or host.endswith(".youtube.com"):
-        raise RuntimeError("Registered feed must be an authorized direct HTTP(S) media URL.")
-    if parsed.username or parsed.password:
-        raise RuntimeError("Registered feed URLs must not contain embedded credentials.")
-    print("YouTube video URL validated; authorized feed mapping found.")
-    return source.strip()
-
-
-def open_youtube_in_virtual_browser(youtube_url):
-    """Play an authorized YouTube page in Chromium; capture its rendered screen/audio."""
-    extract_video_id(youtube_url)  # Validate the URL before opening a browser.
+def open_youtube_in_virtual_browser(youtube_url: str):
+    """Open YouTube page in Chromium and wait until playback is confirmed."""
+    extract_video_id(youtube_url)  # validate early
     print("Starting virtual Chromium browser...")
+
     manager = sync_playwright().start()
     browser = None
     try:
@@ -107,24 +75,28 @@ def open_youtube_in_virtual_browser(youtube_url):
         )
         page = browser.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=1)
         page.goto(youtube_url, wait_until="domcontentloaded", timeout=90000)
-        print("YouTube page opened; waiting for normal browser playback...")
+        print("YouTube page opened; waiting for video element...")
+
         page.locator("video").first.wait_for(state="visible", timeout=90000)
-        # Ask the page's normal HTML video element to play; this does not extract
-        # media URLs, use cookies, or bypass DRM/access restrictions.
+
+        # Try to start playback (no URL extraction, no cookies bypass)
         try:
             page.locator("video").first.evaluate("(v) => v.play()")
         except Exception:
             pass
+
         page.wait_for_function(
             """() => {
                 const v = document.querySelector('video');
-                return !!v && !v.paused && v.readyState >= 2 && v.currentTime > 2;
+                return !!v && !v.paused && v.readyState >= 2 && v.currentTime > 1;
             }""",
             timeout=120000,
         )
+
+        # Confirm that time is actually advancing
         first_time = page.locator("video").first.evaluate("(v) => v.currentTime")
         page.wait_for_function(
-            "(t) => { const v = document.querySelector('video'); return !!v && v.currentTime > t + 3; }",
+            "(t) => { const v = document.querySelector('video'); return !!v && v.currentTime > t + 2; }",
             arg=first_time,
             timeout=30000,
         )
@@ -159,12 +131,15 @@ def youtube_client():
             refresh_token = token_data.get("refresh_token") or refresh_token
         except Exception:
             pass
+
     if not client_raw or not refresh_token:
-        raise RuntimeError("Missing GitHub Environment secrets JSON1 and YT_TOKEN.")
+        raise RuntimeError("Missing GitHub Environment secrets JSON1 and YT_TOKEN / YT_TOKEN_JSON.")
+
     client_data = json.loads(client_raw)
     client = client_data.get("installed") or client_data.get("web") or {}
     if not all(client.get(k) for k in ("client_id", "client_secret")):
         raise RuntimeError("JSON1 is not a valid Google OAuth client JSON.")
+
     creds = Credentials(
         token=None,
         refresh_token=refresh_token,
@@ -177,7 +152,7 @@ def youtube_client():
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
-def create_broadcast(youtube, title, privacy):
+def create_broadcast(youtube, title: str, privacy: str) -> str:
     start = (datetime.now(timezone.utc) + timedelta(minutes=2)).isoformat(timespec="seconds").replace("+00:00", "Z")
     body = {
         "snippet": {"title": title[:100], "scheduledStartTime": start},
@@ -242,7 +217,7 @@ def create_or_reuse_stream(youtube):
     return reusable["id"], address.rstrip("/") + "/" + key
 
 
-def bind(youtube, broadcast_id, stream_id):
+def bind(youtube, broadcast_id: str, stream_id: str):
     youtube.liveBroadcasts().bind(
         part="id,contentDetails",
         id=broadcast_id,
@@ -250,7 +225,7 @@ def bind(youtube, broadcast_id, stream_id):
     ).execute()
 
 
-def wait_until_live(youtube, broadcast_id, timeout=300):
+def wait_until_live(youtube, broadcast_id: str, timeout: int = 300) -> bool:
     deadline = time.time() + timeout
     while time.time() < deadline:
         item = youtube.liveBroadcasts().list(
@@ -268,7 +243,7 @@ def wait_until_live(youtube, broadcast_id, timeout=300):
     return False
 
 
-def complete_broadcast(youtube, broadcast_id):
+def complete_broadcast(youtube, broadcast_id: str):
     try:
         youtube.liveBroadcasts().transition(
             broadcastStatus="complete",
@@ -283,23 +258,25 @@ def complete_broadcast(youtube, broadcast_id):
 
 def main():
     args = parse_args()
+
     if not 1 <= args.duration_minutes <= 90:
         raise SystemExit("DURATION_MINUTES must be between 1 and 90.")
     if not args.youtube_url.strip():
         raise SystemExit("Paste a YouTube watch/live URL in the workflow input.")
 
-    # Start and verify ordinary browser playback before creating a broadcast.
     manager, browser, page = open_youtube_in_virtual_browser(args.youtube_url)
     youtube = None
     broadcast_id = None
     proc = None
+
     try:
         youtube = youtube_client()
         print("YouTube OAuth: refreshed successfully.")
+
         broadcast_id = create_broadcast(youtube, args.title, args.privacy)
         print("Created YouTube broadcast:", broadcast_id)
+
         stream_id, rtmp_target = create_or_reuse_stream(youtube)
-        print("Created temporary RTMP stream.")
         bind(youtube, broadcast_id, stream_id)
         print("Broadcast and stream bound.")
 
@@ -316,14 +293,19 @@ def main():
             "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
             "-f", "flv", rtmp_target,
         ]
-        print(f"Capturing the browser screen and audio (maximum {args.duration_minutes} minutes).")
+
+        print(f"Capturing browser screen and audio (max {args.duration_minutes} minutes)...")
         proc = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+
         if not wait_until_live(youtube, broadcast_id):
             raise RuntimeError("YouTube did not report the broadcast as LIVE within five minutes.")
+
         print("LIVE confirmed. Browser screen and audio are being relayed.")
         deadline = time.monotonic() + args.duration_minutes * 60
+
         while proc.poll() is None and time.monotonic() < deadline:
             time.sleep(5)
+
         if proc.poll() is None:
             print("Maximum duration reached; stopping capture.")
             proc.terminate()
@@ -339,6 +321,7 @@ def main():
             raise RuntimeError("FFmpeg capture failed. " + details[:900])
         else:
             print("Screen capture process ended.")
+
     finally:
         if proc and proc.poll() is None:
             proc.terminate()
@@ -347,8 +330,10 @@ def main():
             except subprocess.TimeoutExpired:
                 proc.kill()
                 proc.wait()
+
         if youtube and broadcast_id:
             complete_broadcast(youtube, broadcast_id)
+
         close_virtual_browser(manager, browser)
         print("Virtual browser and runner resources closed.")
 
@@ -359,6 +344,6 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as exc:
-        # Avoid printing source URLs or OAuth data, which may contain secrets.
+        # Avoid printing source URLs or OAuth data.
         print("GOT LIVE RELAY FAILED:", type(exc).__name__, str(exc)[:300], file=sys.stderr)
         sys.exit(1)
