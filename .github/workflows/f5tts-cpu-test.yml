@@ -1,4 +1,5 @@
 name: F5-TTS CPU Voice Test
+run-name: F5-TTS CPU retry - ${{ github.run_number }}
 
 on:
   workflow_dispatch:
