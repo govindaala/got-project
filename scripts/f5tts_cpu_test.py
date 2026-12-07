@@ -1,5 +1,11 @@
 from pathlib import Path
+import sys
 import subprocess
+
+# Make repository-root modules (including f5_tts_adapter.py) importable when
+# this script is launched as `python scripts/f5tts_cpu_test.py`.
+ROOT_DIR = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT_DIR))
 import torch
 from faster_whisper import WhisperModel
 from PIL import Image, ImageDraw, ImageFont
