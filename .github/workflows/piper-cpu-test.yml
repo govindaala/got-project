@@ -1,0 +1,100 @@
+name: Piper CPU Voice Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  piper-cpu-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg and Hindi fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Piper TTS on CPU runner
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "piper-tts==1.2.0"
+          python -m piper --help
+
+      - name: Download the original Hindi Piper voice
+        run: |
+          mkdir -p output/voice
+          curl -fL --retry 3 \
+            https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/hi/hi_IN/pratham/medium/hi_IN-pratham-medium.onnx \
+            -o output/voice/hi_IN-pratham-medium.onnx
+          curl -fL --retry 3 \
+            https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/hi/hi_IN/pratham/medium/hi_IN-pratham-medium.onnx.json \
+            -o output/voice/hi_IN-pratham-medium.onnx.json
+          test -s output/voice/hi_IN-pratham-medium.onnx
+          test -s output/voice/hi_IN-pratham-medium.onnx.json
+
+      - name: Generate Hindi narration using CPU only
+        run: |
+          printf '%s\n' 'क्या आप जानते हैं? ऑक्टोपस के तीन दिल होते हैं। दो दिल खून को गलफड़ों तक भेजते हैं, जबकि तीसरा पूरे शरीर में खून पहुँचाता है। समुद्र की दुनिया सचमुच हैरान करने वाली है!' | \
+            python -m piper \
+              --model output/voice/hi_IN-pratham-medium.onnx \
+              --config output/voice/hi_IN-pratham-medium.onnx.json \
+              --output_file output/voice.wav
+          test -s output/voice.wav
+          ffmpeg -y -i output/voice.wav -codec:a libmp3lame -b:a 192k output/voice.mp3
+          test -s output/voice.mp3
+
+      - name: Create a simple 15-second fact video
+        run: |
+          python - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          from pathlib import Path
+          p = Path("output")
+          im = Image.new("RGB", (480, 854), (18, 32, 55))
+          d = ImageDraw.Draw(im)
+          font_path = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf"
+          title = ImageFont.truetype(font_path, 34)
+          body = ImageFont.truetype(font_path, 27)
+          d.text((36, 100), "क्या आप जानते हैं?", font=title, fill="white", stroke_width=1, stroke_fill="#111827")
+          lines = ["ऑक्टोपस के", "तीन दिल होते हैं।", "", "दो दिल खून को", "गलफड़ों तक भेजते हैं,",
+                   "जबकि तीसरा पूरे", "शरीर में खून पहुँचाता है।"]
+          y = 260
+          for line in lines:
+              d.text((36, y), line, font=body, fill="#FDE68A")
+              y += 64
+          d.text((36, 760), "DAILY FACT", font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 18), fill="#CBD5E1")
+          im.save(p / "fact-poster.png")
+          PY
+          ffmpeg -y -loop 1 -framerate 24 -i output/fact-poster.png -i output/voice.wav \
+            -t 15 -vf "scale=480:854,format=yuv420p" \
+            -af "apad=pad_dur=15" -c:v libx264 -preset veryfast -crf 25 \
+            -c:a aac -b:a 128k -shortest -movflags +faststart output/piper-cpu-test.mp4
+          test -s output/piper-cpu-test.mp4
+
+      - name: Validate audio and video
+        run: |
+          echo "=== AUDIO ==="
+          ffprobe -v error -show_entries format=duration,size -of json output/voice.mp3
+          echo "=== VIDEO ==="
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,width,height -of json output/piper-cpu-test.mp4
+
+      - name: Upload test files
+        uses: actions/upload-artifact@v4
+        with:
+          name: piper-cpu-voice-test-${{ github.run_id }}
+          path: |
+            output/voice.mp3
+            output/voice.wav
+            output/piper-cpu-test.mp4
+            output/fact-poster.png
+          if-no-files-found: error
+          retention-days: 7
