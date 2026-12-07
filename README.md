@@ -1,71 +1,49 @@
-# GOT — Live / Clip Test Pipeline
+# GOT — Live Relay
 
-The active workflow is now a **manual, non-publishing clip-pipeline test**.
-The previous AI video-generation pipeline has been retired from the active branch.
-Its pre-pivot source is preserved on branch `backup/pre-live-pivot-2026-12-07`.
+## One-link workflow
 
-## Current test flow
+Open **Actions → GOT Live Relay → Run workflow**, paste the YouTube video URL, and start the job. The workflow uses these fixed defaults:
 
-1. GitHub Actions is started manually from **Actions → GOT Live Clip Pipeline Test**.
-2. The default test creates a synthetic 3-minute FFmpeg source (no external channel footage).
-3. `clip_maker.py` produces up to three complete 55-second vertical clips at 1080×1920.
-4. `output_videos/metadata.json` records each file and its rights status.
-5. The workflow uploads the files only as a GitHub Actions artifact for inspection. It does **not** publish to YouTube.
+- Visibility: **Private**
+- Maximum duration: **90 minutes**
+- YouTube reusable RTMP stream: created once and reused when available
+- Broadcast: created and bound automatically through the YouTube Live Streaming API
+- Relay: FFmpeg sends the approved media feed to YouTube and the broadcast is completed when the relay ends
 
-## Using a real source later
+The operator-facing workflow has only one input: the YouTube URL.
 
-Only use a local source file for which GOT has documented rights to reproduce and edit.
-Run:
+## Required one-time setup
 
-```bash
-python clip_maker.py --input /path/to/authorized_source.mp4
-```
+In **Settings → Environments → YT_TOKEN_ID → Environment secrets**, configure:
 
-The generated metadata defaults to `license_status: not_cleared` and `upload_allowed: false`.
-Do not change those fields until the source licence explicitly permits the intended YouTube use, including commercial use where applicable.
+- `JSON1`: Google OAuth client JSON
+- `YT_TOKEN`: OAuth refresh token (or use `YT_TOKEN_JSON` if configured)
+- `APPROVED_YOUTUBE_FEEDS_JSON`: administrator-maintained map from YouTube video ID to an authorized direct media feed URL
 
-## YouTube uploader
-
-`upload.py` is kept separate from clip generation. It is a dry-run by default.
-It only considers records explicitly marked `license_status: authorized` and `upload_allowed: true`.
-Actual upload requires the explicit `--publish` flag and the existing GitHub Environment secrets:
-
-- `JSON1` → expose to the script as `YT_CLIENT_SECRETS_JSON`
-- `YT_TOKEN_JSON` → OAuth refresh-token JSON
-
-Example (after rights clearance and setting the environment variables):
-
-```bash
-python upload.py --publish --privacy private
-```
-
-No upload is performed by the test workflow. For a separate optional dry-run/upload, use **Actions → GOT Upload Approved Clips**, enter the source test run ID, and leave `publish=false` for a dry-run. Actual upload requires deliberately setting `publish=true`; test-pattern clips are always rejected by the rights gate.
-
-## Important limits
-
-- This is a **clip-processing test**, not a 24/7 live relay server.
-- It does not scrape YouTube, use browser cookies, or download Sansad TV.
-- GitHub Actions is a transient runner; it is not an always-on streaming host.
-- A source licence and YouTube YPP/Reused Content eligibility are separate checks.
-- Existing OAuth secrets are not modified. Live Broadcast API access will require an OAuth token with an appropriate Live API scope before a real live-streaming module is enabled.
-
-## Retired files
-
-The prior video-generation scripts and workflows were removed from `main` after creating the backup branch above.
-
-
-## GOT Live Relay (YouTube URL input)
-
-Open **Actions → GOT Live Relay** and paste a YouTube watch, youtu.be, Shorts, or live URL into the single video-link input.
-
-The workflow extracts the video ID and resolves it through the admin-maintained `APPROVED_YOUTUBE_FEEDS_JSON` environment secret. Configure it at **Settings → Environments → YT_TOKEN_ID → Environment secrets**. Its JSON format maps each YouTube video ID to a media feed authorized for retransmission:
+Example:
 
 ```json
 {
-  "VIDEO_ID_11_CHARS": "https://your-authorized-provider.example/path/video.m3u8"
+  "gmtuuyp3KTw": "https://your-authorized-provider.example/path/video.m3u8"
 }
 ```
 
-The operator enters only the YouTube URL; the feed mapping is configured once by the administrator. If no authorized feed is mapped, the workflow stops before creating a broadcast and reports why. A YouTube watch page is not itself a media feed; this implementation does not scrape YouTube, use browser cookies, or use third-party download sites.
+The mapped feed must be an authorized direct HTTP(S) media URL, such as an MP4 or HLS playlist. Do not put a YouTube watch/live page URL in this map.
 
-Duration is selectable up to 90 minutes. Visibility defaults to private. The workflow creates a temporary YouTube Live broadcast/RTMP stream, relays the registered feed with FFmpeg, completes the broadcast, and discards runner-local temporary files. Test first with a short authorized feed and private visibility. This is not an always-on host.
+## Important source limitation
+
+A YouTube watch/live URL identifies a video page; it is **not** a direct media feed that the YouTube Live Streaming API or this relay can ingest. This workflow extracts the video ID and looks up its approved feed in `APPROVED_YOUTUBE_FEEDS_JSON`. If no mapping exists, it stops before creating a broadcast.
+
+This implementation intentionally does not scrape YouTube, extract protected playback URLs, use browser cookies, or use third-party downloader services. A video can be relayed only when its owner/operator has an authorized direct media feed and the rights to retransmit it.
+
+## Runtime and limitations
+
+- Maximum relay duration is fixed at 90 minutes.
+- The broadcast is created as **Private** for safer testing.
+- GitHub Actions is a temporary runner, not an always-on streaming server.
+- Actual end-to-end Live operation still needs a short test using a valid authorized media feed and a channel with YouTube Live API access.
+- YouTube API manages broadcasts and stream resources; FFmpeg performs the actual media encoding and RTMP transmission.
+
+## Other workflows
+
+The repository may contain separate clip-generation and upload workflows. They are independent of this Live Relay workflow.
