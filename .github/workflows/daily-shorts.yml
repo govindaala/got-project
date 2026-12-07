@@ -103,7 +103,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: children-voice-mp3-${{ github.run_id }}
-          path: output/bachche_ehsaan_ya_rin.mp3
+          path: output/daily-narration.mp3
           if-no-files-found: error
           retention-days: 7
       - name: Build and publish Short
