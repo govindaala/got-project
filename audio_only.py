@@ -10,13 +10,13 @@ import sys
 import time
 from pathlib import Path
 
+from main import choose_fact
+
 KERNEL_NAME = "got-project-hindi-audio-only"
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "output"
 KERNEL_DIR = ROOT / "kaggle-audio-only-kernel"
 RESULT_DIR = OUT / "kaggle-audio-result"
-NARRATION_TITLE = "बच्चे एहसानमंद हैं, या हम उनके भी ऋणी हैं?"
-NARRATION_TEXT = """आज मेरे बेटे का जन्मदिन है। ऐसे दिन अक्सर सुनने को मिलता है—माता-पिता ने बच्चों को पाला, कितने कष्ट उठाए, कितने त्याग किए। लेकिन एक सवाल है: क्या बच्चे ने कभी आवेदन दिया था कि मुझे जन्म दीजिए, फिर मेरे पालन-पोषण का हिसाब मुझसे लीजिएगा? माता-पिता ने बच्चे को जीवन दिया, यह सच है। लेकिन उसी बच्चे ने भी तो उन्हें मुस्कुराने की वजह दी, उनके भीतर ममता-पितृत्व जगाया, घर को नई आवाज़ और नए अर्थ दिए। रातों की नींद माता-पिता ने खोई, तो बच्चे ने भी अपनी पूरी दुनिया उन्हीं दो चेहरों में खोजी। फिर त्याग का हिसाब सिर्फ एक तरफ क्यों? बच्चा कोई कर्ज़ नहीं, जिसे बड़ा होकर ब्याज समेत चुकाना हो। वह कोई निवेश नहीं, जिससे बुढ़ापे में लाभांश माँगा जाए। पालन-पोषण प्रेम है, सौदा नहीं। और जन्मदिन पर असली खुशी यह नहीं कि हमने एक बच्चा बड़ा किया—यह है कि उसके साथ हम भी इंसान के रूप में कुछ बड़े हुए।"""
 
 
 def run(command: list[str], *, timeout: int = 1800, env=None) -> str:
@@ -42,7 +42,12 @@ def main() -> None:
     adapter_path = ROOT / "f5_tts_adapter.py"
     if not adapter_path.is_file():
         raise FileNotFoundError("f5_tts_adapter.py is missing.")
-    print(f"Audio-only topic: {NARRATION_TITLE}", flush=True)
+    fact = choose_fact()
+    narration_title = str(fact.get("headline") or fact.get("topic") or "हिंदी नैरेशन")
+    narration_text = str(fact.get("script") or "").strip()
+    if not narration_text:
+        raise RuntimeError("Selected scripts.md entry has no narration text.")
+    print(f"Audio-only topic: {narration_title}", flush=True)
 
     kernel_code = r'''import base64, json, subprocess, sys, gc
 from pathlib import Path
@@ -52,6 +57,7 @@ reference_audio.write_bytes(base64.b64decode("__REFERENCE_AUDIO_B64__"))
 adapter_source = base64.b64decode("__F5_ADAPTER_B64__").decode("utf-8")
 Path("/kaggle/working/f5_tts_adapter.py").write_text(adapter_source, encoding="utf-8")
 narration_text = __NARRATION_TEXT__
+narration_title = __NARRATION_TITLE__
 
 subprocess.check_call([sys.executable, "-m", "pip", "install", "--quiet",
     "f5-tts==1.2.0", "huggingface_hub==0.36.0",
@@ -86,10 +92,10 @@ out.mkdir(parents=True, exist_ok=True)
 wav_path = out / "narration.wav"
 synthesize_hindi(narration_text, wav_path, reference_wav, reference_text, out / "f5_tts")
 
-mp3_path = out / "bachche_ehsaan_ya_rin.mp3"
+mp3_path = out / "daily-narration.mp3"
 subprocess.run(["ffmpeg", "-y", "-i", str(wav_path), "-vn",
     "-codec:a", "libmp3lame", "-b:a", "192k", "-ar", "24000", "-ac", "1",
-    "-metadata", "title=बच्चे एहसानमंद हैं, या हम उनके भी ऋणी हैं?",
+    "-metadata", "title=" + narration_title,
     "-metadata", "artist=Govind", str(mp3_path)],
     check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
 
@@ -101,6 +107,7 @@ if mp3_path.stat().st_size < 20_000 or duration < 25:
 manifest = {
     "status": "success",
     "file": mp3_path.name,
+    "topic": narration_title,
     "bytes": mp3_path.stat().st_size,
     "duration_seconds": round(duration, 2),
     "format": "MP3, 192 kbps, mono, 24 kHz",
@@ -130,7 +137,8 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2), flush=True)
     kernel_code = kernel_code.replace(
         "__F5_ADAPTER_B64__", base64.b64encode(adapter_path.read_bytes()).decode("ascii")
     )
-    kernel_code = kernel_code.replace("__NARRATION_TEXT__", repr(NARRATION_TEXT))
+    kernel_code = kernel_code.replace("__NARRATION_TEXT__", repr(narration_text))
+    kernel_code = kernel_code.replace("__NARRATION_TITLE__", repr(narration_title))
 
     KERNEL_DIR.mkdir(parents=True, exist_ok=True)
     (KERNEL_DIR / "generate.py").write_text(kernel_code, encoding="utf-8")
@@ -183,7 +191,7 @@ print(json.dumps(manifest, ensure_ascii=False, indent=2), flush=True)
 
     RESULT_DIR.mkdir(parents=True, exist_ok=True)
     run(["kaggle", "kernels", "output", handle, "-p", str(RESULT_DIR), "--force"], timeout=1800, env=env)
-    mp3_source = RESULT_DIR / "bachche_ehsaan_ya_rin.mp3"
+    mp3_source = RESULT_DIR / "daily-narration.mp3"
     manifest_source = RESULT_DIR / "manifest.json"
     if not mp3_source.is_file() or mp3_source.stat().st_size < 20_000 or not manifest_source.is_file():
         raise RuntimeError("Kaggle completed but did not return a validated MP3 and manifest.")
