@@ -85,6 +85,39 @@ def resolve_approved_source(youtube_url):
     return source.strip()
 
 
+def preflight_media(source):
+    """Verify the source is reachable and contains video before creating a YouTube broadcast."""
+    print("Checking direct media source before scheduling the broadcast...")
+    try:
+        result = subprocess.run(
+            [
+                "ffprobe", "-v", "error",
+                "-show_entries", "stream=codec_type",
+                "-of", "json", source,
+            ],
+            capture_output=True,
+            text=True,
+            timeout=60,
+            check=False,
+        )
+    except subprocess.TimeoutExpired:
+        raise RuntimeError("Media source check timed out. Verify that the MP4/HLS URL is reachable.")
+    except FileNotFoundError:
+        raise RuntimeError("ffprobe is missing. Install FFmpeg before starting the relay.")
+    if result.returncode != 0:
+        raise RuntimeError(
+            "Media source could not be opened by FFmpeg. Use a reachable direct MP4/HLS URL "
+            "that you are authorized to retransmit. No YouTube broadcast was created."
+        )
+    try:
+        streams = json.loads(result.stdout or "{}").get("streams", [])
+    except json.JSONDecodeError:
+        streams = []
+    if not any(stream.get("codec_type") == "video" for stream in streams):
+        raise RuntimeError("The media source has no readable video stream. No YouTube broadcast was created.")
+    print("Media source check passed: video stream found.")
+
+
 def youtube_client():
     client_raw = os.getenv("YT_CLIENT_SECRETS_JSON", "").strip()
     refresh_token = os.getenv("YT_TOKEN", "").strip()
@@ -227,6 +260,9 @@ def main():
         print("Direct media source URL validated.")
     else:
         source = resolve_approved_source(args.youtube_url)
+
+    # Do not create an Upcoming broadcast until FFmpeg can read the media source.
+    preflight_media(source)
 
     youtube = youtube_client()
     print("YouTube OAuth: refreshed successfully.")
