@@ -8,7 +8,7 @@ ROOT_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT_DIR))
 
 import torch
-from sarvamai import SarvamAI
+from faster_whisper import WhisperModel
 from PIL import Image, ImageDraw
 from f5_tts_adapter import synthesize_hindi
 
@@ -31,45 +31,26 @@ reference_duration = float(subprocess.check_output([
 ], text=True).strip())
 print(f"Using FULL reference recording: {reference_duration:.2f} seconds", flush=True)
 
-api_key = os.getenv("SARVAM_API_KEY")
-if not api_key:
-    raise RuntimeError(
-        "SARVAM_API_KEY GitHub Actions secret is missing. Add it in "
-        "Settings > Secrets and variables > Actions before running this workflow."
-    )
-
-print("Transcribing the COMPLETE reference recording with Sarvam Saaras v4 Batch API...", flush=True)
-client = SarvamAI(api_subscription_key=api_key)
-job = client.speech_to_text_job.create_job(
-    model="saaras:v4",
-    mode="transcribe",
-    language_code="hi-IN",
-    keyterms=["F5-TTS", "Hindi", "YouTube", "voice cloning"],
+print("Transcribing the COMPLETE reference recording with open-source Whisper large-v3 on CPU...", flush=True)
+# Local inference only: no paid API, account, or API key.
+whisper = WhisperModel("large-v3", device="cpu", compute_type="int8")
+segments, info = whisper.transcribe(
+    str(reference),
+    language="hi",
+    task="transcribe",
+    beam_size=5,
+    vad_filter=True,
 )
-job.upload_files(file_paths=[str(reference)])
-job.start()
-job.wait_until_complete(poll_interval=5, timeout=1800)
-file_results = job.get_file_results()
-if not file_results.get("successful"):
-    raise RuntimeError(f"Sarvam transcription failed: {file_results.get('failed')}")
-transcript_dir = ROOT / "sarvam-transcript"
-transcript_dir.mkdir(parents=True, exist_ok=True)
-job.download_outputs(output_dir=str(transcript_dir))
-transcript_files = sorted(transcript_dir.glob("*.json"))
-if not transcript_files:
-    raise RuntimeError("Sarvam completed but did not provide a transcript JSON file.")
-transcript_data = json.loads(transcript_files[0].read_text(encoding="utf-8"))
-reference_text = (transcript_data.get("transcript") or "").strip()
-language_code = transcript_data.get("language_code")
-print("Sarvam detected language:", language_code, flush=True)
-print("Sarvam reference transcript:", reference_text, flush=True)
+reference_text = " ".join(segment.text.strip() for segment in segments).strip()
+print("Whisper detected language:", info.language, flush=True)
+print("Whisper reference transcript:", reference_text, flush=True)
 if len(reference_text) < 40:
-    raise RuntimeError("Sarvam transcript is suspiciously short; refusing to condition F5-TTS.")
-devanagari_chars = sum("\u0900" <= ch <= "\u097f" for ch in reference_text)
+    raise RuntimeError("Whisper transcript is suspiciously short; refusing to condition F5-TTS.")
+devanagari_chars = sum("\\u0900" <= ch <= "\\u097f" for ch in reference_text)
 if devanagari_chars < 30:
-    raise RuntimeError("Sarvam did not return enough Devanagari Hindi text; refusing unsafe F5-TTS conditioning.")
-if language_code and not language_code.lower().startswith("hi"):
-    raise RuntimeError(f"Expected Hindi reference audio, but Sarvam detected {language_code}.")
+    raise RuntimeError("Whisper did not return enough Devanagari Hindi text; refusing unsafe F5-TTS conditioning.")
+if info.language != "hi":
+    raise RuntimeError(f"Expected Hindi reference audio, but Whisper detected {info.language}.")
 (ROOT / "reference_transcript.txt").write_text(reference_text, encoding="utf-8")
 
 narration = (
@@ -170,6 +151,7 @@ manifest = {
     "video_bytes": video.stat().st_size,
     "audio_bytes": mp3.stat().st_size,
     "voice_speed": 0.88,
+    "transcription_model": "faster-whisper large-v3 (open-source, local CPU)",
     "topic": "Venus: a day is longer than its year",
     "captions": "script text, timed to narration duration",
     "video": "480x854 H.264 CRF27, AAC 96 kbps",
