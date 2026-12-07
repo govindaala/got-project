@@ -375,28 +375,92 @@ print(json.dumps(manifest,ensure_ascii=False,indent=2))
     handle = f"{username}/{KAGGLE_KERNEL_NAME}"
     _run(["kaggle", "kernels", "push", "-p", str(kernel_dir)], timeout=900, env=env)
 
-    max_wait_minutes = max(30, int(os.getenv("KAGGLE_MAX_WAIT_MINUTES", "150")))
-    deadline = time.monotonic() + max_wait_minutes * 60
+    # Kaggle queue time is not inference time. Track the two independently so
+    # a GPU allocation delay cannot consume the entire 150-minute render budget.
+    max_total_wait = max(45, int(os.getenv("KAGGLE_MAX_WAIT_MINUTES", "150")))
+    max_queue_wait = max(10, int(os.getenv("KAGGLE_QUEUE_WAIT_MINUTES", "30")))
+    max_run_wait = max(30, int(os.getenv("KAGGLE_RUN_WAIT_MINUTES", str(max_total_wait - max_queue_wait))))
+    started_at = time.monotonic()
+    queue_started_at = started_at
+    execution_started_at = None
     last_status = ""
-    while time.monotonic() < deadline:
-        last_status = _run(["kaggle", "kernels", "status", handle], timeout=90, env=env)
-        normalized = last_status.lower()
-        if "complete" in normalized or "success" in normalized:
-            break
-        if "error" in normalized or "failed" in normalized:
-            _run(["kaggle", "kernels", "logs", handle], timeout=180, env=env)
-            raise RuntimeError("Kaggle ComfyUI/LTX inference failed; refusing still-image fallback.")
-        time.sleep(30)
-    else:
+    last_state = "UNKNOWN"
+
+    def _capture_kaggle_logs(label: str) -> None:
         try:
             logs = _run(["kaggle", "kernels", "logs", handle], timeout=180, env=env)
-            (result_dir / "kaggle_kernel_timeout.log").write_text(logs, encoding="utf-8")
+            (result_dir / f"kaggle_kernel_{label}.log").write_text(logs, encoding="utf-8")
         except Exception as log_exc:
-            print(f"Could not retrieve Kaggle logs after timeout: {log_exc}")
+            print(f"Could not retrieve Kaggle {label} logs: {log_exc}", flush=True)
+
+    while time.monotonic() - started_at < max_total_wait * 60:
+        last_status = _run(["kaggle", "kernels", "status", handle], timeout=90, env=env)
+        normalized = last_status.upper()
+        if "KERNELWORKERSTATUS.QUEUED" in normalized or "QUEUED" in normalized:
+            last_state = "QUEUED"
+            if execution_started_at is None:
+                queued_minutes = (time.monotonic() - queue_started_at) / 60
+                print(
+                    f"KAGGLE_QUEUE_WAIT: {queued_minutes:.1f}/{max_queue_wait} minutes; "
+                    "GPU has not been allocated yet.",
+                    flush=True,
+                )
+                if queued_minutes >= max_queue_wait:
+                    _capture_kaggle_logs("queue_timeout")
+                    raise TimeoutError(
+                        f"Kaggle GPU allocation queue exceeded {max_queue_wait} minutes. "
+                        "The kernel has not started inference; this is a Kaggle capacity/quota "
+                        "or accelerator-availability issue, not an LTX model error. "
+                        "Do not blindly resubmit while this kernel is still queued. "
+                        f"Last Kaggle status: {last_status.strip()}"
+                    )
+        elif any(token in normalized for token in (
+            "KERNELWORKERSTATUS.RUNNING", "KERNELWORKERSTATUS.COMPLETE",
+            "KERNELWORKERSTATUS.COMPLETED", "RUNNING"
+        )):
+            if execution_started_at is None:
+                execution_started_at = time.monotonic()
+                print(
+                    f"KAGGLE_GPU_ALLOCATED after {(execution_started_at - queue_started_at)/60:.1f} minutes; "
+                    "inference timer started.",
+                    flush=True,
+                )
+            last_state = "RUNNING"
+            if "COMPLETE" in normalized or "COMPLETED" in normalized:
+                break
+            running_minutes = (time.monotonic() - execution_started_at) / 60
+            if running_minutes >= max_run_wait:
+                _capture_kaggle_logs("execution_timeout")
+                raise TimeoutError(
+                    f"Kaggle GPU was allocated, but inference exceeded {max_run_wait} minutes. "
+                    "This is an execution/model/runtime problem, not a queue delay. "
+                    f"Last Kaggle status: {last_status.strip()}"
+                )
+        elif any(token in normalized for token in ("ERROR", "FAILED", "CANCEL")):
+            _capture_kaggle_logs("failure")
+            raise RuntimeError(
+                "Kaggle kernel entered a failed/cancelled state; refusing still-image fallback. "
+                + last_status.strip()
+            )
+        elif "COMPLETE" in normalized or "SUCCESS" in normalized:
+            last_state = "COMPLETE"
+            break
+        else:
+            print(f"KAGGLE_STATUS_UNRECOGNIZED: {last_status.strip()}", flush=True)
+
+        time.sleep(45)
+
+    else:
+        _capture_kaggle_logs("total_timeout")
         raise TimeoutError(
-            f"Kaggle ComfyUI/LTX generation exceeded {max_wait_minutes} minutes: "
+            f"Kaggle total wait exceeded {max_total_wait} minutes; last state={last_state}. "
             + last_status.strip()
         )
+
+    if last_state not in {"COMPLETE", "RUNNING"} and not any(
+        token in last_status.upper() for token in ("COMPLETE", "SUCCESS")
+    ):
+        raise RuntimeError(f"Kaggle kernel did not reach a successful terminal state: {last_status.strip()}")
 
     _run(["kaggle", "kernels", "output", handle, "-p", str(result_dir), "--force"], timeout=1800, env=env)
 
