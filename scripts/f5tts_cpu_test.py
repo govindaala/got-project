@@ -46,7 +46,7 @@ print("Whisper detected language:", info.language, flush=True)
 print("Whisper reference transcript:", reference_text, flush=True)
 if len(reference_text) < 40:
     raise RuntimeError("Whisper transcript is suspiciously short; refusing to condition F5-TTS.")
-devanagari_chars = sum("\\u0900" <= ch <= "\\u097f" for ch in reference_text)
+devanagari_chars = sum("\u0900" <= ch <= "\u097f" for ch in reference_text)
 if devanagari_chars < 30:
     raise RuntimeError("Whisper did not return enough Devanagari Hindi text; refusing unsafe F5-TTS conditioning.")
 if info.language != "hi":
