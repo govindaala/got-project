@@ -7,18 +7,32 @@ on:
       - main
     paths:
       - ".github/workflows/f5tts-cpu-test.yml"
+      - "f5_tts_adapter.py"
+      - "scripts/f5tts_cpu_test.py"
+      - "aavaj.mp3"
 
 permissions:
   contents: read
 
 jobs:
   f5tts-cpu:
-    name: Install F5-TTS on CPU runner
+    name: Generate Hindi voice clone on CPU
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      HF_HOME: ${{ github.workspace }}/.cache/huggingface
+      F5_TTS_TIMEOUT: "4800"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Install system tools and Hindi fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+          test -s /usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -32,5 +46,23 @@ jobs:
           python -m pip install f5-tts faster-whisper Pillow
       - name: Verify CPU and reference audio
         run: |
-          python -c "import torch; print(torch.__version__, torch.cuda.is_available()); assert not torch.cuda.is_available()"
+          python -c "import torch; print('PyTorch:', torch.__version__); print('CUDA available:', torch.cuda.is_available()); assert not torch.cuda.is_available()"
           test -s aavaj.mp3
+          ffmpeg -v error -i aavaj.mp3 -f null -
+      - name: Clone voice and create 15-second video
+        run: |
+          python scripts/f5tts_cpu_test.py
+      - name: Validate generated files
+        run: |
+          test -s output/f5tts-cpu-test/voice.wav
+          test -s output/f5tts-cpu-test/voice.mp3
+          test -s output/f5tts-cpu-test/f5tts-cpu-test.mp4
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 output/f5tts-cpu-test/voice.mp3
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 output/f5tts-cpu-test/f5tts-cpu-test.mp4
+      - name: Upload F5-TTS CPU outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: f5tts-hindi-cpu-sample
+          path: output/f5tts-cpu-test/
+          if-no-files-found: error
+          retention-days: 7
