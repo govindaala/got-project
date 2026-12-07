@@ -54,7 +54,7 @@ jobs:
           python -c "import torch, torchaudio; print('PyTorch:', torch.__version__); print('TorchAudio:', torchaudio.__version__); print('CUDA available:', torch.cuda.is_available()); assert not torch.cuda.is_available()"
           test -s aavaj.mp3
           ffmpeg -v error -i aavaj.mp3 -f null -
-      - name: Clone voice and create 15-second video
+      - name: Clone voice and create duration-synced video
         run: |
           python scripts/f5tts_cpu_test.py
       - name: Validate generated files
@@ -64,6 +64,15 @@ jobs:
           test -s output/f5tts-cpu-test/f5tts-cpu-test.mp4
           ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 output/f5tts-cpu-test/voice.mp3
           ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 output/f5tts-cpu-test/f5tts-cpu-test.mp4
+          python - <<'PY'
+          import subprocess
+          root = "output/f5tts-cpu-test/"
+          def duration(path):
+              return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",path], text=True))
+          audio, video = duration(root+"voice.wav"), duration(root+"f5tts-cpu-test.mp4")
+          assert abs(audio-video) <= 0.35, f"Audio/video duration mismatch: {audio:.2f}s vs {video:.2f}s"
+          print(f"SYNC QA PASSED: audio={audio:.2f}s video={video:.2f}s")
+          PY
       - name: Upload F5-TTS CPU outputs
         uses: actions/upload-artifact@v4
         with:
