@@ -54,16 +54,18 @@ No upload is performed by the test workflow. For a separate optional dry-run/upl
 The prior video-generation scripts and workflows were removed from `main` after creating the backup branch above.
 
 
-## GOT Live Relay (authorized direct media sources)
+## GOT Live Relay (YouTube URL input)
 
-A separate manual workflow is available at **Actions → GOT Live Relay**.
+Open **Actions → GOT Live Relay** and paste a YouTube watch, youtu.be, Shorts, or live URL into the single video-link input.
 
-- Input one authorized direct MP4/HLS media URL, choose a maximum duration (up to 90 minutes), and select visibility.
-- The workflow requires an explicit rights-confirmation checkbox.
-- It uses the existing `YT_TOKEN_ID` environment secrets: `JSON1` (OAuth client JSON) and `YT_TOKEN` (refresh token); `YT_TOKEN_JSON` is an optional fallback.
-- It creates a temporary YouTube Live broadcast and RTMP stream, sends the media through FFmpeg, then completes the broadcast when the source ends or the selected duration is reached.
-- The workflow rejects YouTube watch/short URLs and does not scrape or download YouTube videos. A direct media URL must be provided by a source that authorizes the intended retransmission.
-- Default visibility is **private**. GitHub-hosted runners are temporary and may be interrupted; this is a test relay, not a guaranteed broadcast host.
-- The runner is ephemeral; no source media is saved as a workflow artifact.
+The workflow extracts the video ID and resolves it through the admin-maintained `APPROVED_YOUTUBE_FEEDS_JSON` environment secret. Configure it at **Settings → Environments → YT_TOKEN_ID → Environment secrets**. Its JSON format maps each YouTube video ID to a media feed authorized for retransmission:
 
-The first actual broadcast should be tested with a short, authorized direct media file and **private** visibility. Confirm the channel and stream settings before using a longer duration.
+```json
+{
+  "VIDEO_ID_11_CHARS": "https://your-authorized-provider.example/path/video.m3u8"
+}
+```
+
+The operator enters only the YouTube URL; the feed mapping is configured once by the administrator. If no authorized feed is mapped, the workflow stops before creating a broadcast and reports why. A YouTube watch page is not itself a media feed; this implementation does not scrape YouTube, use browser cookies, or use third-party download sites.
+
+Duration is selectable up to 90 minutes. Visibility defaults to private. The workflow creates a temporary YouTube Live broadcast/RTMP stream, relays the registered feed with FFmpeg, completes the broadcast, and discards runner-local temporary files. Test first with a short authorized feed and private visibility. This is not an always-on host.
