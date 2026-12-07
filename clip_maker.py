@@ -49,12 +49,12 @@ def make_clip(source, destination, start, test_label):
         "[0:v]scale=1080:-2[fg];"
         "[bg][fg]overlay=(W-w)/2:(H-h)/2,"
         f"drawtext=text='{test_label}':fontcolor=white:fontsize=34:"
-        "box=1:boxcolor=black@0.65:boxborderw=12:x=36:y=90"
+        "box=1:boxcolor=black@0.65:boxborderw=12:x=36:y=90[outv]"
     )
     run([
         "ffmpeg", "-y", "-ss", str(start), "-i", str(source),
         "-t", str(CLIP_SECONDS), "-filter_complex", filter_graph,
-        "-map", "0:a:0?", "-map", "0:v:0",
+        "-map", "[outv]", "-map", "0:a:0?",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
         "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
         str(destination)
