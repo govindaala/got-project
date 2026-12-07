@@ -39,7 +39,7 @@ Example (after rights clearance and setting the environment variables):
 python upload.py --publish --privacy private
 ```
 
-No upload is performed by the test workflow.
+No upload is performed by the test workflow. For a separate optional dry-run/upload, use **Actions → GOT Upload Approved Clips**, enter the source test run ID, and leave `publish=false` for a dry-run. Actual upload requires deliberately setting `publish=true`; test-pattern clips are always rejected by the rights gate.
 
 ## Important limits
 
