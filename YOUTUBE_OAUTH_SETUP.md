@@ -1,4 +1,6 @@
-# YouTube OAuth setup (one time)
+# YouTube OAuth setup for GOT uploader
+
+This setup is only for the separate, optional `upload.py` tool. The clip-test workflow does not use YouTube OAuth and never publishes videos.
 
 1. In Google Cloud Console, create/select a project and enable **YouTube Data API v3**.
 2. Configure the OAuth consent screen. If the app is in Testing mode, add the Google account that owns/manages the target YouTube channel as a test user.
@@ -9,11 +11,18 @@
    python -m pip install -r requirements.txt
    python authorize_youtube.py
    ```
-6. A browser opens. Sign in with the Google account that has the intended YouTube channel, review the requested YouTube upload permission, and approve.
-7. The script writes `token.json`. Open it locally and copy its entire JSON content into GitHub Actions secret `YT_TOKEN_JSON`.
-8. Copy the entire downloaded OAuth client JSON into GitHub Actions secret `YT_CLIENT_SECRETS_JSON`.
-9. Add your Pollinations key as `POLLINATIONS_API_KEY`.
+6. Sign in with the Google account that manages the intended YouTube channel and approve the upload permission.
+7. Copy the complete local `token.json` content into GitHub Environment `YT_TOKEN_ID` secret `YT_TOKEN_JSON`.
+8. Copy the complete OAuth client JSON into GitHub Environment `YT_TOKEN_ID` secret `JSON1`.
+9. The workflow maps `JSON1` to `YT_CLIENT_SECRETS_JSON` and `YT_TOKEN_JSON` to the uploader automatically. The legacy `YT_TOKEN` fallback is also supported.
 
-Do not send either JSON file or its contents in ChatGPT, email, or a public issue. Do not commit them. The repository's `.gitignore` excludes local credential files.
+## Upload safety
 
-After adding all secrets, use **Actions → Daily Hindi Facts Short → Run workflow**. Check the run log and the video on the correct channel before relying on the daily schedule. The workflow publishes Public automatically when the upload succeeds.
+- The uploader is dry-run by default.
+- A record is eligible only if its metadata explicitly says `license_status: authorized` and `upload_allowed: true`.
+- The optional workflow defaults to `publish=false` and `privacy=private`.
+- Do not mark a source as authorized unless the written licence covers the actual YouTube use, including commercial monetization if intended.
+
+## Live Streaming OAuth
+
+The existing token was authorized for `youtube.upload`. Creating YouTube Live broadcasts/streams requires a broader Live API OAuth scope, so the current token must not be assumed to support Live API calls. A separate re-consent step will be needed when the source licence and live-stream design are approved. Do not paste credentials into ChatGPT or commit them to the repository.
