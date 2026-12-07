@@ -1,0 +1,141 @@
+name: F5-TTS CPU Voice Test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/f5tts-cpu-test.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  f5tts-cpu-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      HF_HOME: ${{ runner.temp }}/hf-cache
+      F5_TTS_TIMEOUT: "4200"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg and Hindi fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install CPU-only PyTorch and F5-TTS dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install "f5-tts==1.2.0" faster-whisper Pillow
+          python - <<'PY'
+          import torch
+          print("PyTorch:", torch.__version__)
+          print("CUDA available:", torch.cuda.is_available())
+          assert not torch.cuda.is_available(), "This workflow must run CPU-only."
+          PY
+
+      - name: Verify supplied reference voice
+        run: |
+          test -s aavaj.mp3
+          ffprobe -v error -show_entries format=duration,size -of json aavaj.mp3
+
+      - name: Generate F5-Hindi voice using supplied sample on CPU
+        run: |
+          python - <<'PY'
+          import subprocess
+          from pathlib import Path
+          from faster_whisper import WhisperModel
+          from f5_tts_adapter import synthesize_hindi
+
+          out = Path("output/f5tts-cpu-test")
+          out.mkdir(parents=True, exist_ok=True)
+          ref_wav = out / "aavaj_reference.wav"
+          subprocess.run([
+              "ffmpeg", "-y", "-i", "aavaj.mp3", "-t", "15",
+              "-vn", "-ac", "1", "-ar", "24000", "-c:a", "pcm_s16le",
+              str(ref_wav)
+          ], check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+
+          print("Transcribing supplied reference sample on CPU...", flush=True)
+          whisper = WhisperModel("tiny", device="cpu", compute_type="int8")
+          segments, _ = whisper.transcribe(str(ref_wav), language="hi", beam_size=3, vad_filter=True)
+          reference_text = " ".join(s.text.strip() for s in segments).strip()
+          del whisper, segments
+          if len(reference_text) < 8:
+              raise RuntimeError("Could not transcribe aavaj.mp3; refusing to guess the reference transcript.")
+          print("Reference transcript:", reference_text, flush=True)
+
+          narration = "क्या आप जानते हैं? ऑक्टोपस के तीन दिल होते हैं। दो दिल खून को गलफड़ों तक पहुँचाते हैं, जबकि तीसरा पूरे शरीर में खून भेजता है।"
+          wav = out / "f5-hindi-voice.wav"
+          synthesize_hindi(
+              narration,
+              wav,
+              ref_wav,
+              reference_text,
+              out / "f5-work"
+          )
+          if not wav.is_file() or wav.stat().st_size < 10000:
+              raise RuntimeError("F5-TTS did not create a valid WAV.")
+          subprocess.run([
+              "ffmpeg", "-y", "-i", str(wav), "-vn",
+              "-codec:a", "libmp3lame", "-b:a", "192k", "-ar", "24000", "-ac", "1",
+              str(out / "voice.mp3")
+          ], check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+          PY
+
+      - name: Create a simple 15-second sample video
+        run: |
+          python - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          from pathlib import Path
+          p = Path("output/f5tts-cpu-test")
+          im = Image.new("RGB", (480, 854), (18, 32, 55))
+          d = ImageDraw.Draw(im)
+          fp = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf"
+          title = ImageFont.truetype(fp, 34)
+          body = ImageFont.truetype(fp, 29)
+          d.text((36, 100), "क्या आप जानते हैं?", font=title, fill="white")
+          for y, line in zip([290, 360, 430, 500], ["ऑक्टोपस के", "तीन दिल होते हैं।", "दो दिल गलफड़ों तक", "खून पहुँचाते हैं।"]):
+              d.text((36, y), line, font=body, fill="#FDE68A")
+          im.save(p / "fact-poster.png")
+          PY
+          ffmpeg -y -loop 1 -framerate 24 -i output/f5tts-cpu-test/fact-poster.png \
+            -i output/f5tts-cpu-test/f5-hindi-voice.wav -t 15 \
+            -vf "scale=480:854,format=yuv420p" -af "apad=pad_dur=15" \
+            -c:v libx264 -preset veryfast -crf 25 -c:a aac -b:a 128k \
+            -shortest -movflags +faststart output/f5tts-cpu-test/f5tts-cpu-test.mp4
+          test -s output/f5tts-cpu-test/voice.mp3
+          test -s output/f5tts-cpu-test/f5tts-cpu-test.mp4
+
+      - name: Validate output and confirm CPU execution
+        run: |
+          python - <<'PY'
+          import json, torch
+          assert not torch.cuda.is_available()
+          print(json.dumps({
+              "model": "SPRINGLab/F5-Hindi-24KHz",
+              "reference_voice": "aavaj.mp3",
+              "device": "CPU",
+              "cuda_available": torch.cuda.is_available()
+          }, ensure_ascii=False, indent=2))
+          PY
+          ffprobe -v error -show_entries format=duration,size -of json output/f5tts-cpu-test/voice.mp3
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,width,height -of json output/f5tts-cpu-test/f5tts-cpu-test.mp4
+
+      - name: Upload F5-TTS CPU test artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: f5tts-cpu-voice-test-${{ github.run_id }}
+          path: output/f5tts-cpu-test/
+          if-no-files-found: error
+          retention-days: 7
