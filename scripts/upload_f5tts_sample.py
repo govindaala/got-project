@@ -77,13 +77,13 @@ def main():
     youtube = youtube_client()
     body = {
         "snippet": {
-            "title": "ऑक्टोपस के तीन दिल होते हैं! 🐙 #Shorts",
+            "title": "शुक्र ग्रह पर एक दिन उसके साल से लंबा है! 🪐 #Shorts",
             "description": (
-                "क्या आप जानते हैं? ऑक्टोपस के तीन दिल होते हैं। "
-                "दो दिल खून को गलफड़ों तक पहुँचाते हैं, जबकि तीसरा पूरे शरीर में खून भेजता है।\n\n"
-                "#Octopus #AmazingFacts #HindiFacts #Shorts"
+                "शुक्र ग्रह अपनी धुरी पर एक चक्कर लगभग 243 पृथ्वी-दिन में पूरा करता है, "
+                "जबकि सूर्य की परिक्रमा लगभग 225 पृथ्वी-दिन में। इसलिए शुक्र का दिन उसके साल से लंबा है।\n\n"
+                "#Venus #SpaceFacts #HindiFacts #Astronomy #Shorts"
             ),
-            "tags": ["ऑक्टोपस", "Octopus", "Amazing Facts", "Hindi Facts", "Science Facts", "Shorts"],
+            "tags": ["शुक्र ग्रह", "Venus", "Space Facts", "Hindi Facts", "Astronomy", "Science Facts", "Shorts"],
             "categoryId": "27",
         },
         "status": {
