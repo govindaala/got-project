@@ -1,0 +1,31 @@
+name: F5-TTS CPU Preflight
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/f5tts-cpu-preflight.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  cpu-preflight:
+    name: Verify GitHub CPU runner
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Check Python and CPU
+        run: |
+          python3 --version
+          nproc
+          lscpu | head -n 20
+          python3 - <<'PY'
+          import platform
+          print("Platform:", platform.platform())
+          print("CPU preflight passed")
+          PY
