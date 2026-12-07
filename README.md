@@ -1,46 +1,54 @@
-# got-project — Hindi News Video Automation
+# GOT — Live / Clip Test Pipeline
 
-यह repository एक ही production pipeline चलाती है: हिंदी समाचार चयन → scene images → LTX image-to-video → आपकी reference voice से F5-TTS → Whisper captions → FFmpeg final MP4 → YouTube preview/publish.
+The active workflow is now a **manual, non-publishing clip-pipeline test**.
+The previous AI video-generation pipeline has been retired from the active branch.
+Its pre-pivot source is preserved on branch `backup/pre-live-pivot-2026-12-07`.
 
-## Active production stack
+## Current test flow
 
-1. **News:** RSS publishers + source corroboration + public-interest filters. Non-government stories require corroboration from at least two publisher domains. Travel/SEO/lifestyle spam is filtered.
-2. **Scene images:** SDXL-Turbo FP16 runs on the Kaggle GPU. It creates 15–25 vertical scene images with a shared visual style and deterministic seeds. Its weights are released before loading LTX to control VRAM.
-3. **Video:** ComfyUI runs locally on Kaggle with Lightricks LTX-Video 0.9.5 2B. The official native LTX image-to-video node animates each scene image into a roughly 4.1-second MP4 clip. ComfyUI then applies the official Real-ESRGAN x4 model to decoded frames before saving each clip.
-4. **Voice:** SPRINGLab F5-Hindi-24KHz runs on the Kaggle GPU after ComfyUI is stopped and VRAM is released. The user's `aavaj.mp3` is transcribed with Faster-Whisper and used as the voice reference. No alternate voice is allowed.
-5. **Captions and edit:** Faster-Whisper alignment + FFmpeg, 480×854, 24 FPS, Hindi subtitles and normalized narration.
-6. **YouTube:** YouTube Data API v3 OAuth. Preview is the default; public upload requires explicit publish mode.
+1. GitHub Actions is started manually from **Actions → GOT Live Clip Pipeline Test**.
+2. The default test creates a synthetic 3-minute FFmpeg source (no external channel footage).
+3. `clip_maker.py` produces up to three complete 55-second vertical clips at 1080×1920.
+4. `output_videos/metadata.json` records each file and its rights status.
+5. The workflow uploads the files only as a GitHub Actions artifact for inspection. It does **not** publish to YouTube.
 
-## Daily automation
+## Using a real source later
 
-The `Daily Hindi Facts Short` workflow is scheduled for 09:00 Asia/Kolkata. It can also be started manually from GitHub Actions. Scheduled runs remain in preview unless `AUTO_PUBLISH_DAILY=true` is deliberately enabled in the GitHub Environment.
-
-## Required GitHub Environment secrets
-
-Configure these in the `YT_TOKEN_ID` GitHub Environment:
-
-- `JSON1`: Google OAuth client JSON
-- `YT_TOKEN_JSON`: OAuth token JSON containing a refresh token
-- `KAGGLE_USERNAME`: Kaggle username
-- `KAGGLE_KEY1`: Kaggle API token
-
-Do not commit credentials or model weights.
-
-## Runtime notes
-
-- Kaggle GPU availability and queue time are controlled by Kaggle; the workflow waits up to 150 minutes and records kernel logs on timeout.
-- T4 x2 does **not** create one 32 GiB VRAM pool. Each CUDA device has its own memory.
-- Flux, CogVideoX, Wan, Open-Sora, LatentSync, alternate render backends, and the local CPU renderer have been retired from the active repository.
-- AI-generated visuals are illustrative and must not be represented as real news footage.
-- A generated video is not ready until clip count, MP4 decoding, voice, captions, duration and final MP4 validation pass.
-
-## Local tests
+Only use a local source file for which GOT has documented rights to reproduce and edit.
+Run:
 
 ```bash
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
+python clip_maker.py --input /path/to/authorized_source.mp4
 ```
 
-## YouTube authorization
+The generated metadata defaults to `license_status: not_cleared` and `upload_allowed: false`.
+Do not change those fields until the source licence explicitly permits the intended YouTube use, including commercial use where applicable.
 
-Use `authorize_youtube.py` with the YouTube Data API v3 `youtube.upload` scope. Keep OAuth credentials private and store the refresh token in the GitHub Environment secret `YT_TOKEN_JSON`.
+## YouTube uploader
+
+`upload.py` is kept separate from clip generation. It is a dry-run by default.
+It only considers records explicitly marked `license_status: authorized` and `upload_allowed: true`.
+Actual upload requires the explicit `--publish` flag and the existing GitHub Environment secrets:
+
+- `JSON1` → expose to the script as `YT_CLIENT_SECRETS_JSON`
+- `YT_TOKEN_JSON` → OAuth refresh-token JSON
+
+Example (after rights clearance and setting the environment variables):
+
+```bash
+python upload.py --publish --privacy private
+```
+
+No upload is performed by the test workflow.
+
+## Important limits
+
+- This is a **clip-processing test**, not a 24/7 live relay server.
+- It does not scrape YouTube, use browser cookies, or download Sansad TV.
+- GitHub Actions is a transient runner; it is not an always-on streaming host.
+- A source licence and YouTube YPP/Reused Content eligibility are separate checks.
+- Existing OAuth secrets are not modified. Live Broadcast API access will require an OAuth token with an appropriate Live API scope before a real live-streaming module is enabled.
+
+## Retired files
+
+The prior video-generation scripts and workflows were removed from `main` after creating the backup branch above.
