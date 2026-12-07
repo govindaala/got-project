@@ -2,10 +2,10 @@ name: Upload F5-TTS CPU Sample to YouTube
 
 on:
   workflow_dispatch:
-  push:
+  workflow_run:
+    workflows: ["F5 Hindi CPU Clone Test"]
+    types: [completed]
     branches: [main]
-    paths:
-      - ".github/workflows/f5tts-youtube-upload.yml"
 
 permissions:
   actions: read
@@ -17,6 +17,7 @@ concurrency:
 
 jobs:
   upload:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
     name: Download verified F5-TTS artifact and publish
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -30,7 +31,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: f5tts-hindi-cpu-sample
-          run-id: 47772437838
+          run-id: ${{ github.event.workflow_run.id }}
           repository: ${{ github.repository }}
           github-token: ${{ github.token }}
           path: output/f5tts-cpu-test
