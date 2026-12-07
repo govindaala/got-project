@@ -8,6 +8,7 @@ import subprocess
 import sys
 import time
 from datetime import datetime, timedelta, timezone
+from playwright.sync_api import sync_playwright
 from urllib.parse import urlparse, parse_qs
 
 from google.auth.transport.requests import Request
@@ -85,37 +86,61 @@ def resolve_approved_source(youtube_url):
     return source.strip()
 
 
-def preflight_media(source):
-    """Verify the source is reachable and contains video before creating a YouTube broadcast."""
-    print("Checking direct media source before scheduling the broadcast...")
+def open_youtube_in_virtual_browser(youtube_url):
+    """Play an authorized YouTube page in Chromium; capture its rendered screen/audio."""
+    extract_video_id(youtube_url)  # Validate the URL before opening a browser.
+    print("Starting virtual Chromium browser...")
+    manager = sync_playwright().start()
     try:
-        result = subprocess.run(
-            [
-                "ffprobe", "-v", "error",
-                "-show_entries", "stream=codec_type",
-                "-of", "json", source,
+        browser = manager.chromium.launch(
+            headless=False,
+            args=[
+                "--no-sandbox",
+                "--disable-dev-shm-usage",
+                "--autoplay-policy=no-user-gesture-required",
+                "--kiosk",
+                "--disable-infobars",
+                "--no-first-run",
             ],
-            capture_output=True,
-            text=True,
-            timeout=60,
-            check=False,
+            env={**os.environ, "PULSE_SINK": "got_sink"},
         )
-    except subprocess.TimeoutExpired:
-        raise RuntimeError("Media source check timed out. Verify that the MP4/HLS URL is reachable.")
-    except FileNotFoundError:
-        raise RuntimeError("ffprobe is missing. Install FFmpeg before starting the relay.")
-    if result.returncode != 0:
-        raise RuntimeError(
-            "Media source could not be opened by FFmpeg. Use a reachable direct MP4/HLS URL "
-            "that you are authorized to retransmit. No YouTube broadcast was created."
+        page = browser.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=1)
+        page.goto(youtube_url, wait_until="domcontentloaded", timeout=90000)
+        print("YouTube page opened; waiting for normal browser playback...")
+        page.locator("video").first.wait_for(state="visible", timeout=90000)
+        # Ask the page's normal HTML video element to play; this does not extract
+        # media URLs, use cookies, or bypass DRM/access restrictions.
+        try:
+            page.locator("video").first.evaluate("(v) => v.play()")
+        except Exception:
+            pass
+        page.wait_for_function(
+            """() => {
+                const v = document.querySelector('video');
+                return !!v && !v.paused && v.readyState >= 2 && v.currentTime > 2;
+            }""",
+            timeout=120000,
         )
+        first_time = page.locator("video").first.evaluate("(v) => v.currentTime")
+        page.wait_for_function(
+            "(t) => { const v = document.querySelector('video'); return !!v && v.currentTime > t + 3; }",
+            arg=first_time,
+            timeout=30000,
+        )
+        print("Browser playback confirmed. Virtual screen and audio are ready.")
+        return manager, browser, page
+    except Exception:
+        manager.stop()
+        raise
+
+
+def close_virtual_browser(manager, browser):
     try:
-        streams = json.loads(result.stdout or "{}").get("streams", [])
-    except json.JSONDecodeError:
-        streams = []
-    if not any(stream.get("codec_type") == "video" for stream in streams):
-        raise RuntimeError("The media source has no readable video stream. No YouTube broadcast was created.")
-    print("Media source check passed: video stream found.")
+        if browser:
+            browser.close()
+    finally:
+        if manager:
+            manager.stop()
 
 
 def youtube_client():
@@ -255,46 +280,47 @@ def main():
     args = parse_args()
     if not 1 <= args.duration_minutes <= 90:
         raise SystemExit("DURATION_MINUTES must be between 1 and 90.")
-    if args.media_url.strip():
-        source = validate_direct_media_url(args.media_url)
-        print("Direct media source URL validated.")
-    else:
-        source = resolve_approved_source(args.youtube_url)
+    if not args.youtube_url.strip():
+        raise SystemExit("Paste a YouTube watch/live URL in the workflow input.")
 
-    # Do not create an Upcoming broadcast until FFmpeg can read the media source.
-    preflight_media(source)
-
-    youtube = youtube_client()
-    print("YouTube OAuth: refreshed successfully.")
-    broadcast_id = create_broadcast(youtube, args.title, args.privacy)
-    print("Created YouTube broadcast:", broadcast_id)
-    stream_id, rtmp_target = create_or_reuse_stream(youtube)
-    print("Created temporary RTMP stream.")
-    bind(youtube, broadcast_id, stream_id)
-    print("Broadcast and stream bound.")
-
-    command = [
-        "ffmpeg", "-hide_banner", "-nostdin", "-loglevel", "error", "-re",
-        "-reconnect", "1", "-reconnect_streamed", "1", "-reconnect_delay_max", "10",
-        "-i", source,
-        "-map", "0:v:0", "-map", "0:a:0?",
-        "-c:v", "libx264", "-preset", "veryfast", "-tune", "zerolatency",
-        "-b:v", "2500k", "-maxrate", "2500k", "-bufsize", "5000k",
-        "-pix_fmt", "yuv420p", "-g", "120",
-        "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
-        "-f", "flv", rtmp_target,
-    ]
-    print(f"Starting FFmpeg relay (maximum {args.duration_minutes} minutes).")
-    proc = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    # Start and verify ordinary browser playback before creating a broadcast.
+    manager, browser, page = open_youtube_in_virtual_browser(args.youtube_url)
+    youtube = None
+    broadcast_id = None
+    proc = None
     try:
+        youtube = youtube_client()
+        print("YouTube OAuth: refreshed successfully.")
+        broadcast_id = create_broadcast(youtube, args.title, args.privacy)
+        print("Created YouTube broadcast:", broadcast_id)
+        stream_id, rtmp_target = create_or_reuse_stream(youtube)
+        print("Created temporary RTMP stream.")
+        bind(youtube, broadcast_id, stream_id)
+        print("Broadcast and stream bound.")
+
+        command = [
+            "ffmpeg", "-hide_banner", "-nostdin", "-loglevel", "warning",
+            "-thread_queue_size", "1024",
+            "-f", "x11grab", "-framerate", "30", "-video_size", "1280x720",
+            "-i", ":99.0",
+            "-thread_queue_size", "1024",
+            "-f", "pulse", "-i", "got_sink.monitor",
+            "-c:v", "libx264", "-preset", "veryfast", "-tune", "zerolatency",
+            "-b:v", "2500k", "-maxrate", "2500k", "-bufsize", "5000k",
+            "-pix_fmt", "yuv420p", "-g", "60",
+            "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
+            "-f", "flv", rtmp_target,
+        ]
+        print(f"Capturing the browser screen and audio (maximum {args.duration_minutes} minutes).")
+        proc = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
         if not wait_until_live(youtube, broadcast_id):
             raise RuntimeError("YouTube did not report the broadcast as LIVE within five minutes.")
-        print("LIVE confirmed. Relay is running.")
+        print("LIVE confirmed. Browser screen and audio are being relayed.")
         deadline = time.monotonic() + args.duration_minutes * 60
         while proc.poll() is None and time.monotonic() < deadline:
             time.sleep(5)
         if proc.poll() is None:
-            print("Maximum duration reached; stopping FFmpeg.")
+            print("Maximum duration reached; stopping capture.")
             proc.terminate()
             try:
                 proc.wait(timeout=20)
@@ -302,21 +328,26 @@ def main():
                 proc.kill()
                 proc.wait()
         elif proc.returncode != 0:
-            raise RuntimeError(f"FFmpeg exited with code {proc.returncode}. Check the source URL and media format.")
+            details = ""
+            if proc.stderr:
+                details = proc.stderr.read(1200)
+            raise RuntimeError("FFmpeg capture failed. " + details[:900])
         else:
-            print("Source media ended; stopping relay.")
+            print("Screen capture process ended.")
     finally:
-        if proc.poll() is None:
+        if proc and proc.poll() is None:
             proc.terminate()
             try:
                 proc.wait(timeout=15)
             except subprocess.TimeoutExpired:
                 proc.kill()
                 proc.wait()
-        complete_broadcast(youtube, broadcast_id)
-        print("Temporary runner files will be discarded when the GitHub Actions job ends.")
+        if youtube and broadcast_id:
+            complete_broadcast(youtube, broadcast_id)
+        close_virtual_browser(manager, browser)
+        print("Virtual browser and runner resources closed.")
 
-    print("GOT relay finished.")
+    print("GOT browser screen relay finished.")
 
 
 if __name__ == "__main__":
