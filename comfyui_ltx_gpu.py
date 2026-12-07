@@ -7,6 +7,7 @@ import os
 import subprocess
 import sys
 import time
+import shutil
 from pathlib import Path
 
 from cinematic_gpu import KAGGLE_KERNEL_NAME, _run, _scene_prompts, _embed_scene_prompts
@@ -398,6 +399,19 @@ print(json.dumps(manifest,ensure_ascii=False,indent=2))
         )
 
     _run(["kaggle", "kernels", "output", handle, "-p", str(result_dir), "--force"], timeout=1800, env=env)
+
+    # Kaggle may preserve the /kaggle/working/ltx_scenes directory in its
+    # downloaded output. Flatten that one level because the rest of this
+    # application expects scene_*.mp4, voice.wav and music.wav in result_dir.
+    nested_output = result_dir / "ltx_scenes"
+    if nested_output.is_dir():
+        for item in nested_output.iterdir():
+            destination = result_dir / item.name
+            if item.is_file():
+                shutil.copy2(item, destination)
+            elif item.is_dir():
+                shutil.copytree(item, destination, dirs_exist_ok=True)
+
     manifest_path = result_dir / "manifest.json"
     if not manifest_path.is_file():
         raise RuntimeError("Kaggle completed without a ComfyUI/LTX manifest.")
