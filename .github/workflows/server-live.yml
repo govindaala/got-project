@@ -1,4 +1,4 @@
-name: GOT OBS-style Browser Screen Live
+name: GOT Browser Screen Live
 
 on:
   workflow_dispatch:
@@ -21,6 +21,11 @@ on:
           - unlisted
           - public
         default: private
+      duration_minutes:
+        description: "Maximum relay duration in minutes (1-90)"
+        required: true
+        default: "15"
+        type: string
 
 permissions:
   contents: read
@@ -44,12 +49,18 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg xvfb pulseaudio pulseaudio-utils
           ffmpeg -version
+
+          # Virtual display
           nohup Xvfb :99 -screen 0 1280x720x24 -ac +extension GLX +render -noreset >/tmp/got-xvfb.log 2>&1 &
-          pulseaudio --start --exit-idle-time=-1
-          pactl load-module module-null-sink sink_name=got_sink sink_properties=device.description=GOTVirtualAudio
-          pactl set-default-sink got_sink
-          pactl info
-          pactl list short sources
+          sleep 2
+
+          # PulseAudio + virtual sink
+          pulseaudio --start --exit-idle-time=-1 || true
+          sleep 1
+          pactl load-module module-null-sink sink_name=got_sink sink_properties=device.description=GOTVirtualAudio || true
+          pactl set-default-sink got_sink || true
+          pactl info || true
+          pactl list short sources || true
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -63,12 +74,12 @@ jobs:
           python -m playwright install chromium
           sudo "$(which python)" -m playwright install-deps chromium
 
-      - name: Open YouTube page and relay captured screen/audio (max 90 minutes)
+      - name: Open YouTube page and relay captured screen/audio
         env:
           DISPLAY: ":99"
-          MEDIA_URL: ""
+          PYTHONUNBUFFERED: "1"
           YOUTUBE_URL: ${{ inputs.youtube_url }}
-          DURATION_MINUTES: "90"
+          DURATION_MINUTES: ${{ inputs.duration_minutes }}
           PRIVACY: ${{ inputs.privacy }}
           YT_CLIENT_SECRETS_JSON: ${{ secrets.JSON1 }}
           YT_TOKEN: ${{ secrets.YT_TOKEN }}
