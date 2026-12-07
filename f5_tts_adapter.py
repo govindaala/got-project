@@ -101,7 +101,7 @@ def synthesize_hindi(
         "-c",
         str(config),
     ]
-    print("Starting F5-Hindi inference on GPU...", flush=True)
+    print("Starting F5-Hindi inference; CUDA is unavailable, so PyTorch will use CPU.", flush=True)
     subprocess.run(
         command,
         check=True,
