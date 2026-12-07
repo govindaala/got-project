@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   upload:
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_sha == 'f0439bda03faa66157a70a7b34d496e96a06b4b6')
     name: Download verified F5-TTS artifact and publish
     runs-on: ubuntu-latest
     timeout-minutes: 45
