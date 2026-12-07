@@ -164,7 +164,7 @@ def main():
     print("Broadcast and stream bound.")
 
     command = [
-        "ffmpeg", "-hide_banner", "-nostdin", "-loglevel", "error",
+        "ffmpeg", "-hide_banner", "-nostdin", "-loglevel", "error", "-re",
         "-reconnect", "1", "-reconnect_streamed", "1", "-reconnect_delay_max", "10",
         "-i", source,
         "-map", "0:v:0", "-map", "0:a:0?",
