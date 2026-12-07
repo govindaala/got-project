@@ -151,10 +151,10 @@ def render_video(fact):
         else:
             audio_map = ["-map", "0:v:0", "-map", "1:a:0", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11"]
         command += [
-            "-vf", f"subtitles={OUT / 'captions.srt'}:fontsdir=/usr/share/fonts/truetype/noto:force_style='FontName=Noto Sans Devanagari,FontSize=13,Outline=2,Shadow=1,Alignment=2,MarginV=76',drawtext=fontfile=/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf:textfile={OUT / 'headline.txt'}:fontcolor=white:fontsize=27:box=1:boxcolor=black@0.55:boxborderw=18:x=(w-text_w)/2:y=70,fps=24,scale=480:854:flags=lanczos,format=yuv420p",
+            "-vf", f"subtitles={OUT / 'captions.srt'}:fontsdir=/usr/share/fonts/truetype/noto:force_style='FontName=Noto Sans Devanagari,FontSize=15,Outline=2,Shadow=1,Alignment=2,MarginV=76',drawtext=fontfile=/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf:textfile={OUT / 'headline.txt'}:fontcolor=white:fontsize=27:box=1:boxcolor=black@0.55:boxborderw=18:x=(w-text_w)/2:y=70,fps=24,scale=480:854:flags=lanczos,format=yuv420p",
             *audio_map,
             *ffmpeg_encoder_args(force_cpu=force_cpu),
-            "-c:a", "aac", "-b:a", "192k", "-shortest",
+            "-c:a", "aac", "-b:a", "128k", "-shortest",
             "-movflags", "+faststart", str(VIDEO)
         ]
         return command
