@@ -135,29 +135,38 @@ def render_video(fact):
     if final_duration <= 0:
         raise RuntimeError("Narration duration is invalid; refusing to publish.")
     print(f"Final narration duration: {final_duration:.1f}s; duration is determined by script content.")
-    encode_command = [
-        "ffmpeg", "-y", "-i", str(silent), "-i", str(narration),
-        "-vf", f"subtitles={OUT / 'captions.srt'}:fontsdir=/usr/share/fonts/truetype/noto:force_style='FontName=Noto Sans Devanagari,FontSize=13,Outline=2,Shadow=1,Alignment=2,MarginV=76',drawtext=fontfile=/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf:textfile={OUT / 'headline.txt'}:fontcolor=white:fontsize=27:box=1:boxcolor=black@0.55:boxborderw=18:x=(w-text_w)/2:y=70,fps=24,scale=480:854:flags=lanczos,format=yuv420p",
-        "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
-        *ffmpeg_encoder_args(),
-        "-c:a", "aac", "-b:a", "192k", "-shortest",
-        "-movflags", "+faststart", str(VIDEO)
-    ]
+    music = OUT / "ai_scenes" / "music.wav"
+    has_music = music.is_file() and music.stat().st_size > 100_000
+
+    def build_encode_command(force_cpu=False):
+        command = ["ffmpeg", "-y", "-i", str(silent), "-i", str(narration)]
+        if has_music:
+            # MusicGen output is looped to narration length and mixed quietly under speech.
+            command += ["-stream_loop", "-1", "-i", str(music)]
+            audio_map = [
+                "-filter_complex",
+                "[2:a]volume=0.10[bg];[1:a][bg]amix=inputs=2:duration=first:dropout_transition=2,loudnorm=I=-16:TP=-1.5:LRA=11[a]",
+                "-map", "0:v:0", "-map", "[a]"
+            ]
+        else:
+            audio_map = ["-map", "0:v:0", "-map", "1:a:0", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11"]
+        command += [
+            "-vf", f"subtitles={OUT / 'captions.srt'}:fontsdir=/usr/share/fonts/truetype/noto:force_style='FontName=Noto Sans Devanagari,FontSize=13,Outline=2,Shadow=1,Alignment=2,MarginV=76',drawtext=fontfile=/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf:textfile={OUT / 'headline.txt'}:fontcolor=white:fontsize=27:box=1:boxcolor=black@0.55:boxborderw=18:x=(w-text_w)/2:y=70,fps=24,scale=480:854:flags=lanczos,format=yuv420p",
+            *audio_map,
+            *ffmpeg_encoder_args(force_cpu=force_cpu),
+            "-c:a", "aac", "-b:a", "192k", "-shortest",
+            "-movflags", "+faststart", str(VIDEO)
+        ]
+        return command
+
+    encode_command = build_encode_command()
     try:
         subprocess.run(encode_command, check=True)
     except subprocess.CalledProcessError:
         if ffmpeg_video_encoder() == "libx264":
             raise
         print("GPU video encoding failed; retrying the same render with CPU/libx264.")
-        encode_command = [
-            "ffmpeg", "-y", "-i", str(silent), "-i", str(narration),
-            "-vf", f"subtitles={OUT / 'captions.srt'}:fontsdir=/usr/share/fonts/truetype/noto:force_style='FontName=Noto Sans Devanagari,FontSize=13,Outline=2,Shadow=1,Alignment=2,MarginV=76',drawtext=fontfile=/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf:textfile={OUT / 'headline.txt'}:fontcolor=white:fontsize=27:box=1:boxcolor=black@0.55:boxborderw=18:x=(w-text_w)/2:y=70,fps=24,scale=480:854:flags=lanczos,format=yuv420p",
-            "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
-            *ffmpeg_encoder_args(force_cpu=True),
-            "-c:a", "aac", "-b:a", "192k", "-shortest",
-            "-movflags", "+faststart", str(VIDEO)
-        ]
-        subprocess.run(encode_command, check=True)
+        subprocess.run(build_encode_command(force_cpu=True), check=True)
     print(f"Finished: content-driven {final_duration:.1f}s documentary video with Hindi narration and burned-in captions.")
 
 def youtube_client():
