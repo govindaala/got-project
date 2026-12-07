@@ -1,14 +1,13 @@
 {
   "preset": "delimitation_critical_2026",
-  "title": "850 सीटें बनाम 42 हजार की मजदूरी | व्यंग्यात्मक हिंदी न्यूज़",
-  "requested_at": "2026-12-07T01:00:15.249Z",
+  "title": "भारत का लोकतंत्र किसकी निजी संपत्ति?",
+  "requested_at": "2026-12-07T01:39:07.403Z",
   "mode": "preview",
   "execution_target": "kaggle_t4_gpu",
   "renderer": "SDXL-Turbo + ComfyUI LTX-Video + F5-Hindi-24KHz",
   "output": "video",
-  "duration_seconds": 120,
   "image_first": true,
-  "clip_strategy": "short_scene_clips",
+  "clip_strategy": "dynamic_scene_count_from_script",
   "youtube": "preview_artifact_for_manual_QA",
   "voice_reference": "aavaj.mp3",
   "perspective": "left_critical_satire_factual_distinction"
