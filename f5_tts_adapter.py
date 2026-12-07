@@ -95,6 +95,7 @@ def synthesize_hindi(
         f"output_dir = {json.dumps(output.parent.as_posix(), ensure_ascii=False)}\n"
         f"output_file = {json.dumps(output.name, ensure_ascii=False)}\n"
         "remove_silence = true\n"
+        f"speed = {float(os.getenv('F5_TTS_SPEED', '0.88'))}\n"
         'vocoder_name = "vocos"\n'
         "nfe_step = 24\n"
         f"model_cfg = {json.dumps(cfg.as_posix(), ensure_ascii=False)}\n"
