@@ -42,16 +42,14 @@ def synthesize_hindi(
         cache_dir=os.getenv("HF_HOME") or None,
     )
 
-    # Convert the trusted SafeTensors state dict: this F5-TTS CLI path uses torch.load().
-    from safetensors.torch import load_file
-    import torch
+    # Hugging Face cache blobs have no file extension. F5-TTS selects its
+    # SafeTensors loader by extension, so expose the same downloaded bytes
+    # under a .safetensors filename instead of converting the checkpoint.
+    import shutil
 
-    converted_checkpoint = work / "model_2500000_converted.pt"
-    if not converted_checkpoint.is_file():
-        print("Converting SPRINGLab SafeTensors checkpoint for F5-TTS...", flush=True)
-        state_dict = load_file(str(checkpoint), device="cpu")
-        torch.save(state_dict, converted_checkpoint)
-        del state_dict
+    checkpoint_safetensors = work / "model_2500000.safetensors"
+    if not checkpoint_safetensors.is_file():
+        shutil.copy2(checkpoint, checkpoint_safetensors)
 
     # SPRINGLab F5-TTS Small architecture (151M parameters).
     cfg = work / "f5_hindi_small.yaml"
@@ -100,7 +98,7 @@ def synthesize_hindi(
         'vocoder_name = "vocos"\n'
         "nfe_step = 24\n"
         f"model_cfg = {json.dumps(cfg.as_posix(), ensure_ascii=False)}\n"
-        f"ckpt_file = {json.dumps(converted_checkpoint.resolve().as_posix(), ensure_ascii=False)}\n"
+        f"ckpt_file = {json.dumps(checkpoint_safetensors.resolve().as_posix(), ensure_ascii=False)}\n"
         f"vocab_file = {json.dumps(Path(vocab).resolve().as_posix(), ensure_ascii=False)}\n",
         encoding="utf-8",
     )
