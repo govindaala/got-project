@@ -13,10 +13,11 @@ jobs:
     environment:
       name: YT_TOKEN_ID
     steps:
-      - name: Inspect granted Google OAuth scopes safely
+      - name: Inspect existing YouTube credential combinations safely
         env:
           YT_CLIENT_SECRETS_JSON: ${{ secrets.JSON1 }}
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+          YT_TOKEN: ${{ secrets.YT_TOKEN }}
         run: |
           python - <<'PY'
           import json
@@ -26,55 +27,69 @@ jobs:
           import urllib.request
           import urllib.error
 
-          def parse_secret(name):
-              raw = os.environ.get(name, "")
-              if not raw:
-                  return {}
+          def parse_json(raw):
               try:
-                  return json.loads(raw)
+                  return json.loads(raw) if raw else {}
               except Exception:
-                  print(f"{name}: present, but not valid JSON")
                   return {}
 
-          token_data = parse_secret("YT_TOKEN_JSON")
-          client_data = parse_secret("YT_CLIENT_SECRETS_JSON")
+          client_data = parse_json(os.environ.get("YT_CLIENT_SECRETS_JSON", ""))
+          client_id = None
+          client_secret = None
+          for key in ("installed", "web"):
+              section = client_data.get(key, {})
+              client_id = client_id or section.get("client_id")
+              client_secret = client_secret or section.get("client_secret")
 
-          refresh_token = token_data.get("refresh_token")
-          client_id = token_data.get("client_id")
-          client_secret = token_data.get("client_secret")
+          # Try the full token JSON first; then the separate YT_TOKEN secret
+          # (which may itself be token JSON or a raw refresh-token string).
+          candidates = []
+          token_json = parse_json(os.environ.get("YT_TOKEN_JSON", ""))
+          if token_json.get("refresh_token"):
+              candidates.append(("YT_TOKEN_JSON", token_json))
+
+          raw_yt_token = os.environ.get("YT_TOKEN", "").strip()
+          yt_token_data = parse_json(raw_yt_token)
+          if yt_token_data.get("refresh_token"):
+              candidates.append(("YT_TOKEN (JSON)", yt_token_data))
+          elif raw_yt_token:
+              candidates.append(("YT_TOKEN (raw string)", {"refresh_token": raw_yt_token}))
 
           if not (client_id and client_secret):
-              for key in ("installed", "web"):
-                  section = client_data.get(key, {})
-                  client_id = client_id or section.get("client_id")
-                  client_secret = client_secret or section.get("client_secret")
-
-          if not (refresh_token and client_id and client_secret):
-              print("DIAGNOSTIC: Cannot inspect. Required OAuth fields are missing from the configured GitHub secrets.")
+              print("DIAGNOSTIC: JSON1 is missing OAuth client_id/client_secret fields.")
+              sys.exit(1)
+          if not candidates:
+              print("DIAGNOSTIC: Neither YT_TOKEN_JSON nor YT_TOKEN contains a refresh token.")
               sys.exit(1)
 
-          token_uri = token_data.get("token_uri", "https://oauth2.googleapis.com/token")
-          payload = urllib.parse.urlencode({
-              "client_id": client_id,
-              "client_secret": client_secret,
-              "refresh_token": refresh_token,
-              "grant_type": "refresh_token",
-          }).encode()
+          success = False
+          for label, token_data in candidates:
+              refresh_token = token_data["refresh_token"]
+              token_uri = token_data.get("token_uri", "https://oauth2.googleapis.com/token")
+              payload = urllib.parse.urlencode({
+                  "client_id": client_id,
+                  "client_secret": client_secret,
+                  "refresh_token": refresh_token,
+                  "grant_type": "refresh_token",
+              }).encode()
+              request = urllib.request.Request(token_uri, data=payload, method="POST")
+              try:
+                  with urllib.request.urlopen(request, timeout=20) as response:
+                      refreshed = json.loads(response.read().decode())
+                  access_token = refreshed.get("access_token")
+                  if not access_token:
+                      print(label + ": refresh did not return an access token.")
+                      continue
+                  print("TOKEN SOURCE: " + label + " — refresh succeeded.")
+                  success = True
+                  break
+              except urllib.error.HTTPError as exc:
+                  print(label + ": refresh failed (HTTP " + str(exc.code) + ").")
+              except Exception as exc:
+                  print(label + ": refresh failed (" + type(exc).__name__ + ").")
 
-          request = urllib.request.Request(token_uri, data=payload, method="POST")
-          try:
-              with urllib.request.urlopen(request, timeout=20) as response:
-                  refreshed = json.loads(response.read().decode())
-          except urllib.error.HTTPError as exc:
-              print(f"DIAGNOSTIC: Google token refresh failed (HTTP {exc.code}). No token values were printed.")
-              sys.exit(1)
-          except Exception as exc:
-              print(f"DIAGNOSTIC: Google token refresh failed ({type(exc).__name__}). No token values were printed.")
-              sys.exit(1)
-
-          access_token = refreshed.get("access_token")
-          if not access_token:
-              print("DIAGNOSTIC: Google did not return an access token.")
+          if not success:
+              print("DIAGNOSTIC: No configured token combination could be refreshed.")
               sys.exit(1)
 
           info_url = "https://oauth2.googleapis.com/tokeninfo?" + urllib.parse.urlencode({"access_token": access_token})
@@ -82,7 +97,7 @@ jobs:
               with urllib.request.urlopen(info_url, timeout=20) as response:
                   info = json.loads(response.read().decode())
           except Exception as exc:
-              print(f"DIAGNOSTIC: Token scope lookup failed ({type(exc).__name__}). No token values were printed.")
+              print("DIAGNOSTIC: Scope lookup failed (" + type(exc).__name__ + ").")
               sys.exit(1)
 
           scopes = sorted(info.get("scope", "").split())
@@ -94,12 +109,9 @@ jobs:
               "https://www.googleapis.com/auth/youtube",
               "https://www.googleapis.com/auth/youtube.force-ssl",
           }
-          if live_scopes.intersection(scopes):
-              print("RESULT: A broad YouTube scope is present.")
-          else:
-              print("RESULT: No broad YouTube management scope was returned.")
+          print("BROAD YOUTUBE SCOPE: " + ("YES" if live_scopes.intersection(scopes) else "NO"))
 
-          # Harmless read-only Live API probe: list at most one existing broadcast.
+          # Read-only probe: no broadcast is created, changed, started, or stopped.
           live_url = "https://www.googleapis.com/youtube/v3/liveBroadcasts?part=id%2Cstatus&mine=true&maxResults=1"
           live_request = urllib.request.Request(live_url, headers={"Authorization": "Bearer " + access_token})
           try:
@@ -114,5 +126,5 @@ jobs:
               print("LIVE API TEST: ERROR — " + type(exc).__name__ + ".")
               print("No broadcast was created, changed, started, or stopped.")
 
-          print("SECURITY: Access token, refresh token, client secret, and client ID were not printed.")
+          print("SECURITY: No token, client secret, or client ID values were printed.")
           PY
