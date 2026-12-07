@@ -7,6 +7,9 @@ on:
     branches: [main]
     paths:
       - publish_request.json
+      - "**.py"
+      - "tests/**"
+      - ".github/workflows/daily-shorts.yml"
   schedule:
     - cron: "0 9 * * *"
       timezone: "Asia/Kolkata"
@@ -45,7 +48,7 @@ concurrency:
 
 jobs:
   test:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -60,7 +63,7 @@ jobs:
         run: python -m unittest discover -s tests -v
 
   build-and-publish:
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event_name == 'push' && contains(github.event.head_commit.modified, 'publish_request.json'))
     environment:
       name: YT_TOKEN_ID
     runs-on: ubuntu-latest
