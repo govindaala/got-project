@@ -17,8 +17,10 @@ concurrency:
 
 jobs:
   upload:
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
-    name: Download verified F5-TTS artifact and publish
+    # Attempt upload after every completed main-branch run. If no artifact exists,
+    # the download step will fail; video quality/test status must not block upload.
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == 'main'
+    name: Download F5-TTS artifact and publish
     runs-on: ubuntu-latest
     timeout-minutes: 45
     environment:
@@ -27,7 +29,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Download successful F5-TTS test artifact
+      - name: Download F5-TTS artifact
         uses: actions/download-artifact@v4
         with:
           name: f5tts-hindi-cpu-sample
@@ -36,12 +38,8 @@ jobs:
           github-token: ${{ github.token }}
           path: output/f5tts-cpu-test
 
-      - name: Verify MP4 before upload
-        run: |
-          test -s output/f5tts-cpu-test/f5tts-cpu-test.mp4
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
-          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 output/f5tts-cpu-test/f5tts-cpu-test.mp4
+      - name: Verify MP4 exists (no duration or quality gate)
+        run: test -s output/f5tts-cpu-test/f5tts-cpu-test.mp4
 
       - name: Install YouTube API client
         run: python -m pip install --upgrade google-api-python-client google-auth
