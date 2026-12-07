@@ -63,7 +63,7 @@ jobs:
         run: python -m unittest discover -s tests -v
 
   build-and-publish:
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event_name == 'push' && contains(github.event.head_commit.modified, 'publish_request.json'))
+    if: github.event_name != 'pull_request'
     environment:
       name: YT_TOKEN_ID
     runs-on: ubuntu-latest
@@ -77,23 +77,30 @@ jobs:
           python - <<'PY'
           import json, os
           request = json.load(open("publish_request.json", encoding="utf-8"))
+          event = json.load(open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8"))
+          modified = event.get("head_commit", {}).get("modified", [])
+          should_build = "publish_request.json" in modified
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write("preset=" + request["preset"] + "\n")
               output.write("mode=" + request.get("mode", "preview") + "\n")
+              output.write("should_build=" + str(should_build).lower() + "\n")
           PY
       - uses: actions/setup-python@v5
+        if: github.event_name != 'push' || steps.request.outputs.should_build == 'true'
         with:
           python-version: "3.11"
           cache: pip
       - name: Install system packages
+        if: github.event_name != 'push' || steps.request.outputs.should_build == 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core
       - name: Install Python packages
+        if: github.event_name != 'push' || steps.request.outputs.should_build == 'true'
         run: pip install -r requirements.txt
       - name: Generate standalone F5-Hindi MP3 on Kaggle GPU
         id: audio
-        if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'audio_only') || (github.event_name == 'push' && steps.request.outputs.mode == 'audio_only')
+        if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'audio_only') || (github.event_name == 'push' && steps.request.outputs.should_build == 'true' && steps.request.outputs.mode == 'audio_only')
         env:
           CONTENT_PRESET: ${{ github.event_name == 'workflow_dispatch' && inputs.content_preset || steps.request.outputs.preset || 'auto' }}
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
@@ -102,7 +109,7 @@ jobs:
           KAGGLE_MAX_WAIT_MINUTES: '150'
         run: python audio_only.py
       - name: Upload the MP3 file
-        if: success() && ((github.event_name == 'workflow_dispatch' && inputs.mode == 'audio_only') || (github.event_name == 'push' && steps.request.outputs.mode == 'audio_only'))
+        if: success() && ((github.event_name == 'workflow_dispatch' && inputs.mode == 'audio_only') || (github.event_name == 'push' && steps.request.outputs.should_build == 'true' && steps.request.outputs.mode == 'audio_only'))
         uses: actions/upload-artifact@v4
         with:
           name: children-voice-mp3-${{ github.run_id }}
@@ -110,7 +117,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - name: Build and publish Short
-        if: (github.event_name == 'workflow_dispatch' && inputs.mode != 'audio_only') || (github.event_name == 'push' && steps.request.outputs.mode != 'audio_only') || github.event_name == 'schedule'
+        if: (github.event_name == 'workflow_dispatch' && inputs.mode != 'audio_only') || (github.event_name == 'push' && steps.request.outputs.should_build == 'true' && steps.request.outputs.mode != 'audio_only') || github.event_name == 'schedule'
         env:
           CONTENT_PRESET: ${{ github.event_name == 'workflow_dispatch' && inputs.content_preset || (github.event_name == 'push' && steps.request.outputs.preset || 'auto') }}
           EXECUTION_DEVICE: auto
@@ -127,7 +134,7 @@ jobs:
           PREVIEW_ONLY: ${{ (github.event_name == 'push' && steps.request.outputs.mode != 'publish' && steps.request.outputs.mode != 'public_upload') || (github.event_name == 'workflow_dispatch' && inputs.mode != 'publish') || (github.event_name == 'schedule' && vars.AUTO_PUBLISH_DAILY != 'true') }}
         run: python main.py
       - name: Save rendered video for inspection
-        if: always() && !((github.event_name == 'workflow_dispatch' && inputs.mode == 'audio_only') || (github.event_name == 'push' && steps.request.outputs.mode == 'audio_only'))
+        if: always() && (github.event_name != 'push' || steps.request.outputs.should_build == 'true') && !((github.event_name == 'workflow_dispatch' && inputs.mode == 'audio_only') || (github.event_name == 'push' && steps.request.outputs.mode == 'audio_only'))
         uses: actions/upload-artifact@v4
         with:
           name: daily-short-${{ github.run_id }}
