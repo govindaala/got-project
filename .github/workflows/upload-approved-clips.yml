@@ -3,6 +3,10 @@ name: GOT Upload Approved Clips
 on:
   workflow_dispatch:
     inputs:
+      source_run_id:
+        description: "Run ID of the GOT Live Clip Pipeline Test that produced the artifact"
+        required: true
+        type: string
       publish:
         description: "Actually upload clips (must be explicitly enabled)"
         required: true
@@ -19,6 +23,7 @@ on:
         default: private
 
 permissions:
+  actions: read
   contents: read
 
 jobs:
@@ -29,6 +34,14 @@ jobs:
       name: YT_TOKEN_ID
     steps:
       - uses: actions/checkout@v4
+      - name: Download clips from the selected test run
+        uses: actions/download-artifact@v4
+        with:
+          name: got-live-clip-test-${{ inputs.source_run_id }}
+          run-id: ${{ inputs.source_run_id }}
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: output_videos
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
