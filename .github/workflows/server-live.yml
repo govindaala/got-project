@@ -61,7 +61,7 @@ jobs:
           python -m pip install -r requirements.txt
           python -m pip install playwright
           python -m playwright install chromium
-          sudo python -m playwright install-deps chromium
+          sudo "$(which python)" -m playwright install-deps chromium
 
       - name: Open YouTube page and relay captured screen/audio (max 90 minutes)
         env:
