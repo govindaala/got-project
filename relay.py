@@ -66,25 +66,59 @@ def is_youtube_url(url: str) -> bool:
     host = (urlparse(url).hostname or "").lower().rstrip(".")
     return host in YOUTUBE_HOSTS or host.endswith(".youtube.com")
 
+
 def download_source_video(source_url: str, work_dir: str) -> str:
-    """Download a public, non-DRM video with yt-dlp; no cookies or login bypass."""
+    """Download an authorized, non-DRM video; use supplied Netscape cookies when configured."""
     source_url = validate_source_url(source_url)
     output_template = str(Path(work_dir) / "source.%(ext)s")
+    cookie_text = os.getenv("YOUTUBE_COOKIES", "")
+    cookie_file = None
+
     command = [
         sys.executable, "-m", "yt_dlp",
         "--js-runtimes", "deno",
-        "--no-playlist", "--no-cookies", "--no-cache-dir",
+        "--no-playlist", "--no-cache-dir",
         "--max-filesize", "2G",
         "--format", "best[height<=1080]/best",
         "--merge-output-format", "mp4",
         "--output", output_template,
-        "--", source_url,
     ]
+
+    if cookie_text.strip():
+        normalized_cookie_text = cookie_text.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n")
+        first_line = normalized_cookie_text.splitlines()[0].strip() if normalized_cookie_text.splitlines() else ""
+        if not first_line.startswith("#") or "cookie" not in first_line.lower():
+            raise RuntimeError(
+                "YOUTUBE_COOKIES is present, but it does not look like a Netscape cookies.txt export. "
+                "Export cookies in Netscape cookies.txt format and replace the GitHub Environment secret."
+            )
+        cookie_file = Path(work_dir) / "youtube-cookies.txt"
+        cookie_file.write_text(normalized_cookie_text, encoding="utf-8")
+        try:
+            cookie_file.chmod(0o600)
+        except OSError:
+            pass
+        command.extend(["--cookies", str(cookie_file)])
+        print("Using the configured YouTube cookies secret for this download.", flush=True)
+    else:
+        command.append("--no-cookies")
+        print("No YOUTUBE_COOKIES secret was supplied; attempting public unauthenticated download.", flush=True)
+
+    command.extend(["--", source_url])
     print("Downloading source video to temporary server storage...", flush=True)
-    result = subprocess.run(command, capture_output=True, text=True)
+    try:
+        result = subprocess.run(command, capture_output=True, text=True)
+    finally:
+        if cookie_file:
+            try:
+                cookie_file.unlink(missing_ok=True)
+                print("Temporary YouTube cookies file removed.", flush=True)
+            except OSError:
+                print("Warning: could not remove the temporary cookies file immediately.", flush=True)
+
     if result.returncode != 0:
         details = (result.stderr or result.stdout or "No downloader details")[-1600:]
-        raise RuntimeError("Video download failed. The link may not offer a public downloadable file, may require login, or may use DRM. " + details)
+        raise RuntimeError("Video download failed. Check that the source is accessible to this account and that the cookies export is valid and current. " + details)
     candidates = [
         p for p in Path(work_dir).glob("source.*")
         if p.is_file() and not p.name.endswith((".part", ".ytdl", ".json"))
@@ -265,7 +299,6 @@ def open_source_in_virtual_browser(source_url: str, local_file: str = ""):
                 if wall:
                     raise RuntimeError(f"Playback blocked: {wall}")
 
-            # Search the main page and embedded frames (including cross-origin iframes).
             frames = list(page.frames)
             for frame in frames:
                 try:
@@ -348,6 +381,7 @@ def open_source_in_virtual_browser(source_url: str, local_file: str = ""):
         finally:
             manager.stop()
         raise
+
 
 def close_virtual_browser(manager, browser):
     try:
@@ -500,11 +534,7 @@ def bind(youtube, broadcast_id: str, stream_id: str):
 
 
 def wait_until_live(youtube, broadcast_id: str, stream_id: str, timeout: int = 300) -> bool:
-    """
-    Confirm ingestion using both YouTube API signals.
-    The broadcast lifecycle can lag behind Studio's live/preview display, so an
-    ACTIVE bound stream is also sufficient evidence that RTMP ingestion works.
-    """
+    """Confirm YouTube broadcast state or active RTMP ingest."""
     deadline = time.time() + timeout
     last_broadcast_state = "unknown"
     last_stream_state = "unknown"
@@ -524,13 +554,9 @@ def wait_until_live(youtube, broadcast_id: str, stream_id: str, timeout: int = 3
         )
 
         if broadcast_items:
-            last_broadcast_state = (
-                broadcast_items[0].get("status", {}).get("lifeCycleStatus", "unknown")
-            )
+            last_broadcast_state = broadcast_items[0].get("status", {}).get("lifeCycleStatus", "unknown")
         if stream_items:
-            last_stream_state = (
-                stream_items[0].get("status", {}).get("streamStatus", "unknown")
-            )
+            last_stream_state = stream_items[0].get("status", {}).get("streamStatus", "unknown")
 
         print(
             "YouTube status: broadcast="
@@ -541,15 +567,10 @@ def wait_until_live(youtube, broadcast_id: str, stream_id: str, timeout: int = 3
         if last_broadcast_state == "live":
             return True
         if last_stream_state == "active":
-            print(
-                "YouTube RTMP ingest is ACTIVE; continuing even though "
-                "broadcast lifecycle has not yet changed to live.",
-                flush=True,
-            )
+            print("YouTube RTMP ingest is ACTIVE; continuing.", flush=True)
             return True
         if last_broadcast_state in ("complete", "revoked", "error"):
             return False
-
         time.sleep(10)
 
     print(
@@ -558,6 +579,7 @@ def wait_until_live(youtube, broadcast_id: str, stream_id: str, timeout: int = 3
         flush=True,
     )
     return False
+
 
 def complete_broadcast(youtube, broadcast_id: str):
     try:
@@ -579,7 +601,6 @@ def main():
     if not args.source_url.strip():
         raise SystemExit("Paste a public webpage or video URL in the workflow input.")
 
-    # Auto mode downloads YouTube URLs with yt-dlp; other URLs stay in the browser.
     playback_mode = args.playback_mode
     if playback_mode == "auto":
         playback_mode = "download" if is_youtube_url(args.source_url) else "browser"
@@ -594,7 +615,11 @@ def main():
     local_video = ""
     if playback_mode == "download":
         download_temp = tempfile.TemporaryDirectory(prefix="got-live-")
-        local_video = download_source_video(args.source_url, download_temp.name)
+        try:
+            local_video = download_source_video(args.source_url, download_temp.name)
+        except Exception:
+            download_temp.cleanup()
+            raise
 
     try:
         manager, browser, page = open_source_in_virtual_browser(args.source_url, local_file=local_video)
@@ -619,52 +644,15 @@ def main():
         print("Broadcast and stream bound.", flush=True)
 
         command = [
-            "ffmpeg",
-            "-hide_banner",
-            "-nostdin",
-            "-loglevel",
-            "warning",
-            "-thread_queue_size",
-            "1024",
-            "-f",
-            "x11grab",
-            "-framerate",
-            "30",
-            "-video_size",
-            "1280x720",
-            "-i",
-            ":99.0",
-            "-thread_queue_size",
-            "1024",
-            "-f",
-            "pulse",
-            "-i",
-            "got_sink.monitor",
-            "-c:v",
-            "libx264",
-            "-preset",
-            "veryfast",
-            "-tune",
-            "zerolatency",
-            "-b:v",
-            "2500k",
-            "-maxrate",
-            "2500k",
-            "-bufsize",
-            "5000k",
-            "-pix_fmt",
-            "yuv420p",
-            "-g",
-            "60",
-            "-c:a",
-            "aac",
-            "-b:a",
-            "128k",
-            "-ar",
-            "44100",
-            "-f",
-            "flv",
-            rtmp_target,
+            "ffmpeg", "-hide_banner", "-nostdin", "-loglevel", "warning",
+            "-thread_queue_size", "1024", "-f", "x11grab", "-framerate", "30",
+            "-video_size", "1280x720", "-i", ":99.0",
+            "-thread_queue_size", "1024", "-f", "pulse", "-i", "got_sink.monitor",
+            "-c:v", "libx264", "-preset", "veryfast", "-tune", "zerolatency",
+            "-b:v", "2500k", "-maxrate", "2500k", "-bufsize", "5000k",
+            "-pix_fmt", "yuv420p", "-g", "60",
+            "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
+            "-f", "flv", rtmp_target,
         ]
 
         if playback_mode == "download":
@@ -675,16 +663,10 @@ def main():
             print(f"Maximum relay duration: {args.duration_minutes} minutes.", flush=True)
         else:
             print("Duration limit disabled; relay will run until stopped or the GitHub job timeout is reached.", flush=True)
-        proc = subprocess.Popen(
-            command,
-            stdout=subprocess.DEVNULL,
-            stderr=None,
-        )
+        proc = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=None)
 
         if not wait_until_live(youtube, broadcast_id, stream_id):
-            raise RuntimeError(
-                "YouTube did not report the broadcast as LIVE within five minutes."
-            )
+            raise RuntimeError("YouTube did not report the broadcast as LIVE within five minutes.")
 
         print("LIVE confirmed. Browser screen and audio are being relayed.", flush=True)
         deadline = time.monotonic() + args.duration_minutes * 60 if args.duration_mode == "limited" else None
