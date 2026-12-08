@@ -26,7 +26,7 @@ YOUTUBE_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"}
 def parse_args():
     p = argparse.ArgumentParser(description="GOT Browser Screen Live Relay")
     p.add_argument("--source-url", "--youtube-url", dest="source_url", default=os.getenv("SOURCE_URL", os.getenv("YOUTUBE_URL", "")))
-    p.add_argument("--playback-mode", choices=("browser", "download"), default=os.getenv("PLAYBACK_MODE", "browser"))
+    p.add_argument("--playback-mode", choices=("auto", "browser", "download"), default=os.getenv("PLAYBACK_MODE", "auto"))
     p.add_argument("--duration-mode", choices=("limited", "until_cancelled"), default=os.getenv("DURATION_MODE", "limited"))
     p.add_argument("--duration-minutes", type=int, default=int(os.getenv("DURATION_MINUTES", "50")))
     p.add_argument(
@@ -578,9 +578,20 @@ def main():
     if not args.source_url.strip():
         raise SystemExit("Paste a public webpage or video URL in the workflow input.")
 
+    # Auto mode downloads YouTube URLs with yt-dlp; other URLs stay in the browser.
+    playback_mode = args.playback_mode
+    if playback_mode == "auto":
+        playback_mode = "download" if is_youtube_url(args.source_url) else "browser"
+        print(
+            "YouTube URL detected: selecting yt-dlp download mode."
+            if playback_mode == "download"
+            else "Non-YouTube URL detected: selecting browser playback mode.",
+            flush=True,
+        )
+
     download_temp = None
     local_video = ""
-    if args.playback_mode == "download":
+    if playback_mode == "download":
         download_temp = tempfile.TemporaryDirectory(prefix="got-live-")
         local_video = download_source_video(args.source_url, download_temp.name)
 
@@ -655,7 +666,7 @@ def main():
             rtmp_target,
         ]
 
-        if args.playback_mode == "download":
+        if playback_mode == "download":
             print("Capturing the local downloaded video player screen and audio.", flush=True)
         else:
             print("Capturing browser screen and audio.", flush=True)
