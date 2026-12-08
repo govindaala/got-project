@@ -1,0 +1,81 @@
+name: GOT Gemini SEO Worker Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_url:
+        description: "Public video URL to download for an isolated Gemini SEO test"
+        required: true
+        type: string
+      gemini_model:
+        description: "Gemini model for this test"
+        required: false
+        default: "gemini-3.8-flash"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  gemini-seo-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment:
+      name: YT_TOKEN_ID
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install isolated worker dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --upgrade google-genai yt-dlp
+
+      - name: Download source video
+        env:
+          SOURCE_URL: ${{ inputs.source_url }}
+        run: |
+          set -euo pipefail
+          test -n "$SOURCE_URL"
+          yt-dlp \
+            --no-playlist \
+            --no-warnings \
+            --no-progress \
+            --max-filesize 2G \
+            --format "best[height<=1080]/best" \
+            --merge-output-format mp4 \
+            --output "source.%(ext)s" \
+            "$SOURCE_URL"
+
+          VIDEO_PATH="$(find . -maxdepth 1 -type f -name 'source.*' ! -name '*.part' ! -name '*.ytdl' -printf '%p\n' | head -n 1)"
+          if [ -z "$VIDEO_PATH" ]; then
+            echo "No downloaded video file was found."
+            exit 1
+          fi
+          if [ ! -s "$VIDEO_PATH" ]; then
+            echo "Downloaded video is empty."
+            exit 1
+          fi
+          echo "VIDEO_PATH=$VIDEO_PATH" >> "$GITHUB_ENV"
+          echo "Downloaded video ready for the separate Gemini worker."
+
+      - name: Run independent Gemini video SEO worker
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ inputs.gemini_model }}
+        run: |
+          set -euo pipefail
+          python gemini_worker.py --video "$VIDEO_PATH" --output gemini_seo.json --model "$GEMINI_MODEL"
+
+      - name: Save Gemini SEO result as downloadable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-gemini-seo-test
+          path: gemini_seo.json
+          if-no-files-found: error
+          retention-days: 7
