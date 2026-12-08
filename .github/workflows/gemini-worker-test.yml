@@ -36,13 +36,27 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install --upgrade google-genai yt-dlp
 
+      - name: Install FFmpeg for video download and merging
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
       - name: Download source video
         env:
           SOURCE_URL: ${{ inputs.source_url }}
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
         run: |
           set -euo pipefail
           test -n "$SOURCE_URL"
-          yt-dlp \
+          COOKIE_ARGS=()
+          COOKIE_FILE="$RUNNER_TEMP/got-youtube-cookies.txt"
+          if [ -n "$YOUTUBE_COOKIES" ]; then
+            printf '%s\n' "$YOUTUBE_COOKIES" > "$COOKIE_FILE"
+            chmod 600 "$COOKIE_FILE"
+            COOKIE_ARGS=(--cookies "$COOKIE_FILE")
+          fi
+
+          yt-dlp "${COOKIE_ARGS[@]}" \
             --no-playlist \
             --no-warnings \
             --no-progress \
@@ -51,6 +65,8 @@ jobs:
             --merge-output-format mp4 \
             --output "source.%(ext)s" \
             "$SOURCE_URL"
+
+          rm -f "$COOKIE_FILE"
 
           VIDEO_PATH="$(find . -maxdepth 1 -type f -name 'source.*' ! -name '*.part' ! -name '*.ytdl' -printf '%p\n' | head -n 1)"
           if [ -z "$VIDEO_PATH" ]; then
