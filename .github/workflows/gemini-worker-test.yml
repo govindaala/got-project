@@ -73,11 +73,16 @@ jobs:
             "$SOURCE_URL"; then
             echo "::group::yt-dlp available-format diagnostics"
             echo "Download failed. Checking which formats YouTube exposes to this runner:"
-            yt-dlp "${COOKIE_ARGS[@]}" \
-              --no-warnings \
-              --no-progress \
-              --list-formats \
-              "$SOURCE_URL" || true
+            for CLIENT in android web ios tv; do
+              echo "::group::YouTube client: $CLIENT"
+              yt-dlp "${COOKIE_ARGS[@]}" \
+                --extractor-args "youtube:player_client=$CLIENT" \
+                --no-warnings \
+                --no-progress \
+                --list-formats \
+                "$SOURCE_URL" || true
+              echo "::endgroup::"
+            done
             echo "::endgroup::"
             rm -f "$COOKIE_FILE"
             exit 1
