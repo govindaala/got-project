@@ -7,7 +7,9 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse, parse_qs
 
@@ -24,20 +26,18 @@ YOUTUBE_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"}
 def parse_args():
     p = argparse.ArgumentParser(description="GOT Browser Screen Live Relay")
     p.add_argument("--source-url", "--youtube-url", dest="source_url", default=os.getenv("SOURCE_URL", os.getenv("YOUTUBE_URL", "")))
-    p.add_argument(
-        "--duration-minutes",
-        type=int,
-        default=int(os.getenv("DURATION_MINUTES", "90")),
-    )
+    p.add_argument("--playback-mode", choices=("browser", "download"), default=os.getenv("PLAYBACK_MODE", "browser"))
+    p.add_argument("--duration-mode", choices=("limited", "until_cancelled"), default=os.getenv("DURATION_MODE", "limited"))
+    p.add_argument("--duration-minutes", type=int, default=int(os.getenv("DURATION_MINUTES", "50")))
     p.add_argument(
         "--privacy",
         choices=("private", "unlisted", "public"),
         default=os.getenv("PRIVACY", "private"),
     )
-    p.add_argument(
-        "--title",
-        default=os.getenv("STREAM_TITLE", "GOT Browser Live Relay"),
-    )
+    p.add_argument("--title", default=os.getenv("STREAM_TITLE", "GOT Browser Live Relay"))
+    p.add_argument("--description", default=os.getenv("VIDEO_DESCRIPTION", ""))
+    p.add_argument("--tags", default=os.getenv("VIDEO_TAGS", ""))
+    p.add_argument("--category-id", default=os.getenv("CATEGORY_ID", "25"))
     return p.parse_args()
 
 
@@ -65,6 +65,37 @@ def validate_source_url(url: str) -> str:
 def is_youtube_url(url: str) -> bool:
     host = (urlparse(url).hostname or "").lower().rstrip(".")
     return host in YOUTUBE_HOSTS or host.endswith(".youtube.com")
+
+def download_source_video(source_url: str, work_dir: str) -> str:
+    """Download a public, non-DRM video with yt-dlp; no cookies or login bypass."""
+    source_url = validate_source_url(source_url)
+    output_template = str(Path(work_dir) / "source.%(ext)s")
+    command = [
+        sys.executable, "-m", "yt_dlp",
+        "--no-playlist", "--no-cookies", "--no-cache-dir",
+        "--max-filesize", "2G",
+        "--format", "best[height<=1080]/best",
+        "--merge-output-format", "mp4",
+        "--output", output_template,
+        "--", source_url,
+    ]
+    print("Downloading source video to temporary server storage...", flush=True)
+    result = subprocess.run(command, capture_output=True, text=True)
+    if result.returncode != 0:
+        details = (result.stderr or result.stdout or "No downloader details")[-1600:]
+        raise RuntimeError("Video download failed. The link may not offer a public downloadable file, may require login, or may use DRM. " + details)
+    candidates = [
+        p for p in Path(work_dir).glob("source.*")
+        if p.is_file() and not p.name.endswith((".part", ".ytdl", ".json"))
+    ]
+    if not candidates:
+        raise RuntimeError("Downloader finished but no video file was created.")
+    video_path = max(candidates, key=lambda p: p.stat().st_size)
+    if video_path.stat().st_size <= 0:
+        raise RuntimeError("Downloaded video file is empty.")
+    print(f"Download complete: {video_path.name} ({video_path.stat().st_size} bytes).", flush=True)
+    return str(video_path)
+
 
 def dismiss_youtube_overlays(page, max_rounds: int = 8):
     """Clear consent banners and skippable ads. Not a bot-check bypass."""
@@ -171,10 +202,18 @@ def try_start_playback(page):
         pass
 
 
-def open_source_in_virtual_browser(source_url: str):
-    """Open a public webpage and confirm that a video element actually plays."""
-    source_url = validate_source_url(source_url)
-    youtube_source = is_youtube_url(source_url)
+def open_source_in_virtual_browser(source_url: str, local_file: str = ""):
+    """Open a public webpage or downloaded local video and confirm playback."""
+    if local_file:
+        local_path = Path(local_file).resolve()
+        if not local_path.is_file():
+            raise FileNotFoundError("Downloaded local video file was not found.")
+        open_url = local_path.as_uri()
+        youtube_source = False
+    else:
+        source_url = validate_source_url(source_url)
+        open_url = source_url
+        youtube_source = is_youtube_url(source_url)
     print("Starting virtual Chromium browser...", flush=True)
 
     manager = sync_playwright().start()
@@ -201,9 +240,10 @@ def open_source_in_virtual_browser(source_url: str):
             ),
         )
         page = context.new_page()
-        print("Opening source link:", source_url, flush=True)
-        page.goto(source_url, wait_until="domcontentloaded", timeout=60000)
-        validate_source_url(page.url)
+        print("Opening local downloaded video:" if local_file else "Opening source link:", open_url, flush=True)
+        page.goto(open_url, wait_until="domcontentloaded", timeout=60000)
+        if not local_file:
+            validate_source_url(page.url)
         print("Source page opened; detecting embedded video players...", flush=True)
         page.wait_for_timeout(2500)
 
@@ -345,14 +385,14 @@ def youtube_client():
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
-def create_broadcast(youtube, title: str, privacy: str) -> str:
+def create_broadcast(youtube, title: str, privacy: str, description: str = "", category_id: str = "25") -> str:
     start = (
         (datetime.now(timezone.utc) + timedelta(minutes=2))
         .isoformat(timespec="seconds")
         .replace("+00:00", "Z")
     )
     body = {
-        "snippet": {"title": title[:100], "scheduledStartTime": start},
+        "snippet": {"title": title[:100], "description": description[:5000], "categoryId": str(category_id), "scheduledStartTime": start},
         "status": {"privacyStatus": privacy},
         "contentDetails": {
             "enableAutoStart": True,
@@ -368,6 +408,30 @@ def create_broadcast(youtube, title: str, privacy: str) -> str:
         .execute()
     )
     return result["id"]
+
+
+def update_broadcast_tags(youtube, broadcast_id: str, title: str, description: str, raw_tags: str, category_id: str):
+    tags = []
+    for item in re.split(r"[,\n]", raw_tags or ""):
+        tag = item.strip()
+        if tag and tag not in tags:
+            tags.append(tag)
+    measured = sum(len(tag) + (2 if " " in tag else 0) for tag in tags) + max(0, len(tags) - 1)
+    if measured > 500:
+        raise ValueError("YouTube tags exceed the 500-character total limit.")
+    youtube.videos().update(
+        part="snippet",
+        body={
+            "id": broadcast_id,
+            "snippet": {
+                "title": title[:100],
+                "description": description[:5000],
+                "categoryId": str(category_id),
+                "tags": tags,
+            },
+        },
+    ).execute()
+    print(f"YouTube metadata saved: description={bool(description)}, tags={len(tags)}.", flush=True)
 
 
 def create_or_reuse_stream(youtube):
@@ -503,12 +567,18 @@ def complete_broadcast(youtube, broadcast_id: str):
 def main():
     args = parse_args()
 
-    if not 1 <= args.duration_minutes <= 90:
-        raise SystemExit("DURATION_MINUTES must be between 1 and 90.")
+    if args.duration_mode == "limited" and not 1 <= args.duration_minutes <= 90:
+        raise SystemExit("DURATION_MINUTES must be between 1 and 90 in limited mode.")
     if not args.source_url.strip():
         raise SystemExit("Paste a public webpage or video URL in the workflow input.")
 
-    manager, browser, page = open_source_in_virtual_browser(args.source_url)
+    download_temp = None
+    local_video = ""
+    if args.playback_mode == "download":
+        download_temp = tempfile.TemporaryDirectory(prefix="got-live-")
+        local_video = download_source_video(args.source_url, download_temp.name)
+
+    manager, browser, page = open_source_in_virtual_browser(args.source_url, local_file=local_video)
     youtube = None
     broadcast_id = None
     proc = None
@@ -517,7 +587,8 @@ def main():
         youtube = youtube_client()
         print("YouTube OAuth: refreshed successfully.", flush=True)
 
-        broadcast_id = create_broadcast(youtube, args.title, args.privacy)
+        broadcast_id = create_broadcast(youtube, args.title, args.privacy, args.description, args.category_id)
+        update_broadcast_tags(youtube, broadcast_id, args.title, args.description, args.tags, args.category_id)
         print("Created YouTube broadcast:", broadcast_id, flush=True)
 
         stream_id, rtmp_target = create_or_reuse_stream(youtube)
@@ -573,10 +644,14 @@ def main():
             rtmp_target,
         ]
 
-        print(
-            f"Capturing browser screen and audio (max {args.duration_minutes} minutes)...",
-            flush=True,
-        )
+        if args.playback_mode == "download":
+            print("Capturing the local downloaded video player screen and audio.", flush=True)
+        else:
+            print("Capturing browser screen and audio.", flush=True)
+        if args.duration_mode == "limited":
+            print(f"Maximum relay duration: {args.duration_minutes} minutes.", flush=True)
+        else:
+            print("Duration limit disabled; relay will run until stopped or the GitHub job timeout is reached.", flush=True)
         proc = subprocess.Popen(
             command,
             stdout=subprocess.DEVNULL,
@@ -589,12 +664,12 @@ def main():
             )
 
         print("LIVE confirmed. Browser screen and audio are being relayed.", flush=True)
-        deadline = time.monotonic() + args.duration_minutes * 60
+        deadline = time.monotonic() + args.duration_minutes * 60 if args.duration_mode == "limited" else None
 
-        while proc.poll() is None and time.monotonic() < deadline:
+        while proc.poll() is None and (deadline is None or time.monotonic() < deadline):
             time.sleep(5)
 
-        if proc.poll() is None:
+        if proc.poll() is None and deadline is not None:
             print("Maximum duration reached; stopping capture.", flush=True)
             proc.terminate()
             try:
@@ -620,6 +695,9 @@ def main():
             complete_broadcast(youtube, broadcast_id)
 
         close_virtual_browser(manager, browser)
+        if download_temp:
+            download_temp.cleanup()
+            print("Temporary downloaded video removed.", flush=True)
         print("Virtual browser and runner resources closed.", flush=True)
 
     print("GOT browser screen relay finished.", flush=True)
