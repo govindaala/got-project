@@ -36,10 +36,16 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install --upgrade google-genai yt-dlp
 
-      - name: Install FFmpeg for video download and merging
+      - name: Check FFmpeg (install only if missing)
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          if command -v ffmpeg >/dev/null 2>&1; then
+            echo "FFmpeg is already available:"
+            ffmpeg -version | head -n 1
+          else
+            echo "FFmpeg is missing; installing it now."
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
 
       - name: Download source video
         env:
