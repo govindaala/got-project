@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """GOT Live Relay — Browser screen + audio capture to YouTube Live."""
 import argparse
+import ipaddress
 import json
 import os
 import re
@@ -22,7 +23,7 @@ YOUTUBE_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"}
 
 def parse_args():
     p = argparse.ArgumentParser(description="GOT Browser Screen Live Relay")
-    p.add_argument("--youtube-url", default=os.getenv("YOUTUBE_URL", ""))
+    p.add_argument("--source-url", "--youtube-url", dest="source_url", default=os.getenv("SOURCE_URL", os.getenv("YOUTUBE_URL", "")))
     p.add_argument(
         "--duration-minutes",
         type=int,
@@ -40,28 +41,30 @@ def parse_args():
     return p.parse_args()
 
 
-def extract_video_id(url: str) -> str:
-    parsed = urlparse(url.strip())
-    host = (parsed.hostname or "").lower()
+def validate_source_url(url: str) -> str:
+    """Accept public HTTP(S) pages while rejecting local/private network targets."""
+    raw = (url or "").strip()
+    parsed = urlparse(raw)
+    host = (parsed.hostname or "").lower().rstrip(".")
     if parsed.scheme not in ("http", "https") or not host:
-        raise ValueError("Paste a valid YouTube video URL.")
-    if host not in YOUTUBE_HOSTS and not host.endswith(".youtube.com"):
-        raise ValueError("Only YouTube video links are accepted.")
+        raise ValueError("Paste a valid public http:// or https:// link.")
+    if parsed.username or parsed.password:
+        raise ValueError("URLs containing embedded usernames/passwords are not accepted.")
+    if host in {"localhost", "metadata.google.internal"} or host.endswith((".localhost", ".local", ".internal")):
+        raise ValueError("Local or internal network URLs are not accepted.")
+    try:
+        ip = ipaddress.ip_address(host)
+        if not ip.is_global:
+            raise ValueError("Private, loopback, and reserved IP addresses are not accepted.")
+    except ValueError as exc:
+        if "not accepted" in str(exc):
+            raise
+    return raw
 
-    video_id = ""
-    if host == "youtu.be":
-        video_id = parsed.path.strip("/").split("/")[0]
-    elif parsed.path == "/watch":
-        video_id = parse_qs(parsed.query).get("v", [""])[0]
-    else:
-        parts = [p for p in parsed.path.split("/") if p]
-        if len(parts) >= 2 and parts[0] in ("shorts", "embed", "live"):
-            video_id = parts[1]
 
-    if not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id or ""):
-        raise ValueError("Could not identify a video ID in that YouTube URL.")
-    return video_id
-
+def is_youtube_url(url: str) -> bool:
+    host = (urlparse(url).hostname or "").lower().rstrip(".")
+    return host in YOUTUBE_HOSTS or host.endswith(".youtube.com")
 
 def dismiss_youtube_overlays(page, max_rounds: int = 8):
     """Clear consent banners and skippable ads. Not a bot-check bypass."""
@@ -168,9 +171,10 @@ def try_start_playback(page):
         pass
 
 
-def open_youtube_in_virtual_browser(youtube_url: str):
-    """Open YouTube page in Chromium and wait until playback is confirmed."""
-    extract_video_id(youtube_url)
+def open_source_in_virtual_browser(source_url: str):
+    """Open a public webpage and confirm that a video element actually plays."""
+    source_url = validate_source_url(source_url)
+    youtube_source = is_youtube_url(source_url)
     print("Starting virtual Chromium browser...", flush=True)
 
     manager = sync_playwright().start()
@@ -197,62 +201,98 @@ def open_youtube_in_virtual_browser(youtube_url: str):
             ),
         )
         page = context.new_page()
-        page.goto(youtube_url, wait_until="domcontentloaded", timeout=60000)
-        print("YouTube page opened; clearing overlays...", flush=True)
+        print("Opening source link:", source_url, flush=True)
+        page.goto(source_url, wait_until="domcontentloaded", timeout=60000)
+        validate_source_url(page.url)
+        print("Source page opened; detecting embedded video players...", flush=True)
+        page.wait_for_timeout(2500)
 
-        page.wait_for_timeout(2000)
-        dismiss_youtube_overlays(page)
-
-        wall = detect_blocking_wall(page)
-        if wall:
-            raise RuntimeError(
-                f"Playback blocked: {wall}. "
-                "Choose a public video without bot/login/age walls."
-            )
-
-        page.locator("video").first.wait_for(state="visible", timeout=45000)
-        print("Video element visible; starting playback...", flush=True)
-
-        try_start_playback(page)
-        page.wait_for_timeout(1500)
-        dismiss_youtube_overlays(page)
-
-        deadline = time.time() + 75
-        while time.time() < deadline:
+        if youtube_source:
+            dismiss_youtube_overlays(page)
             wall = detect_blocking_wall(page)
             if wall:
-                raise RuntimeError(f"Playback blocked: {wall}")
-
-            dismiss_youtube_overlays(page)
-            try_start_playback(page)
-
-            try:
-                playing = page.locator("video").first.evaluate(
-                    """(v) => !!v && !v.paused && v.readyState >= 2 && v.currentTime > 0.5"""
+                raise RuntimeError(
+                    f"Playback blocked: {wall}. "
+                    "Use a public source without login, age, or bot-verification walls."
                 )
-                if playing:
-                    first_time = page.locator("video").first.evaluate(
-                        "(v) => v.currentTime"
-                    )
-                    page.wait_for_timeout(2500)
-                    advanced = page.locator("video").first.evaluate(
-                        """(t) => {
-                            const v = document.querySelector('video');
-                            return !!v && v.currentTime > t + 1;
-                        }""",
-                        first_time,
-                    )
-                    if advanced:
-                        print("Browser playback confirmed.", flush=True)
-                        return manager, browser, page
-            except Exception:
-                pass
 
-            page.wait_for_timeout(1500)
+        deadline = time.time() + 90
+        last_reason = "No HTML video element detected"
+        while time.time() < deadline:
+            if youtube_source:
+                wall = detect_blocking_wall(page)
+                if wall:
+                    raise RuntimeError(f"Playback blocked: {wall}")
+
+            # Search the main page and embedded frames (including cross-origin iframes).
+            frames = list(page.frames)
+            for frame in frames:
+                try:
+                    videos = frame.locator("video")
+                    count = min(videos.count(), 8)
+                except Exception:
+                    continue
+
+                for index in range(count):
+                    video = videos.nth(index)
+                    try:
+                        if not video.is_visible(timeout=500):
+                            continue
+                        state = video.evaluate(
+                            """(v) => ({
+                                paused: v.paused,
+                                ready: v.readyState,
+                                time: v.currentTime,
+                                width: v.videoWidth,
+                                height: v.videoHeight
+                            })"""
+                        )
+                        if state["width"] == 0 or state["height"] == 0:
+                            continue
+
+                        if state["paused"] or state["ready"] < 2:
+                            try:
+                                box = video.bounding_box()
+                                if box:
+                                    frame.locator("video").nth(index).click(timeout=1000)
+                            except Exception:
+                                pass
+                            try:
+                                video.evaluate(
+                                    """(v) => {
+                                        v.muted = false;
+                                        const p = v.play();
+                                        if (p && typeof p.catch === 'function') p.catch(() => {});
+                                    }"""
+                                )
+                            except Exception:
+                                pass
+
+                        first_time = video.evaluate("(v) => v.currentTime")
+                        page.wait_for_timeout(2200)
+                        advanced = video.evaluate(
+                            "(v, t) => !v.paused && v.readyState >= 2 && v.currentTime > t + 0.5",
+                            first_time,
+                        )
+                        if advanced:
+                            print(
+                                f"Video playback confirmed in frame: {frame.url}",
+                                flush=True,
+                            )
+                            if youtube_source:
+                                dismiss_youtube_overlays(page)
+                            return manager, browser, page
+                        last_reason = "Video player found, but playback did not advance"
+                    except Exception:
+                        continue
+
+            page.wait_for_timeout(1200)
 
         raise RuntimeError(
-            "Video did not start playing within \~75s "
-            "(ads, consent, autoplay block, or bot wall)."
+            f"Could not confirm a playing video after 90 seconds ({last_reason}). "
+            "The link may need login, use DRM/copy protection, block automation, "
+            "or use a player Chromium cannot detect. Only publicly accessible "
+            "and authorized video sources are supported."
         )
     except Exception:
         try:
@@ -261,7 +301,6 @@ def open_youtube_in_virtual_browser(youtube_url: str):
         finally:
             manager.stop()
         raise
-
 
 def close_virtual_browser(manager, browser):
     try:
@@ -426,10 +465,10 @@ def main():
 
     if not 1 <= args.duration_minutes <= 90:
         raise SystemExit("DURATION_MINUTES must be between 1 and 90.")
-    if not args.youtube_url.strip():
-        raise SystemExit("Paste a YouTube watch/live URL in the workflow input.")
+    if not args.source_url.strip():
+        raise SystemExit("Paste a public webpage or video URL in the workflow input.")
 
-    manager, browser, page = open_youtube_in_virtual_browser(args.youtube_url)
+    manager, browser, page = open_source_in_virtual_browser(args.source_url)
     youtube = None
     broadcast_id = None
     proc = None
