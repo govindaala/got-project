@@ -97,10 +97,17 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Set up Deno JavaScript runtime for YouTube extraction
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
       - name: Install browser and YouTube API dependencies
         run: |
           python -m pip install -r requirements.txt
-          python -m pip install playwright yt-dlp
+          python -m pip install --upgrade playwright "yt-dlp[default]"
+          deno --version
+          python -m yt_dlp --version
           python -m playwright install chromium
           sudo "$(which python)" -m playwright install-deps chromium
 
