@@ -63,14 +63,25 @@ jobs:
           fi
 
           # No fixed format filter: yt-dlp chooses the best format available for this video.
-          yt-dlp "${COOKIE_ARGS[@]}" \
+          if ! yt-dlp "${COOKIE_ARGS[@]}" \
             --no-playlist \
             --no-warnings \
             --no-progress \
             --max-filesize 2G \
             --merge-output-format mp4 \
             --output "source.%(ext)s" \
-            "$SOURCE_URL"
+            "$SOURCE_URL"; then
+            echo "::group::yt-dlp available-format diagnostics"
+            echo "Download failed. Checking which formats YouTube exposes to this runner:"
+            yt-dlp "${COOKIE_ARGS[@]}" \
+              --no-warnings \
+              --no-progress \
+              --list-formats \
+              "$SOURCE_URL" || true
+            echo "::endgroup::"
+            rm -f "$COOKIE_FILE"
+            exit 1
+          fi
 
           rm -f "$COOKIE_FILE"
 
