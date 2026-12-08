@@ -72,6 +72,7 @@ def download_source_video(source_url: str, work_dir: str) -> str:
     output_template = str(Path(work_dir) / "source.%(ext)s")
     command = [
         sys.executable, "-m", "yt_dlp",
+        "--js-runtimes", "deno",
         "--no-playlist", "--no-cookies", "--no-cache-dir",
         "--max-filesize", "2G",
         "--format", "best[height<=1080]/best",
