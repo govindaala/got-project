@@ -67,7 +67,7 @@ jobs:
             --no-warnings \
             --no-progress \
             --max-filesize 2G \
-            --format "best[height<=1080]/best" \
+            # Let yt-dlp automatically select the best format actually available.
             --merge-output-format mp4 \
             --output "source.%(ext)s" \
             "$SOURCE_URL"
