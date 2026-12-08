@@ -62,12 +62,12 @@ jobs:
             COOKIE_ARGS=(--cookies "$COOKIE_FILE")
           fi
 
+          # No fixed format filter: yt-dlp chooses the best format available for this video.
           yt-dlp "${COOKIE_ARGS[@]}" \
             --no-playlist \
             --no-warnings \
             --no-progress \
             --max-filesize 2G \
-            # Let yt-dlp automatically select the best format actually available.
             --merge-output-format mp4 \
             --output "source.%(ext)s" \
             "$SOURCE_URL"
