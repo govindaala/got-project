@@ -22,13 +22,14 @@ on:
           - public
         default: private
       playback_mode:
-        description: "Play the webpage in browser or download the public video first"
+        description: "Auto: download YouTube links with yt-dlp; browser links play in Chromium"
         required: true
         type: choice
         options:
+          - auto
           - browser
           - download
-        default: browser
+        default: auto
       duration_mode:
         description: "Stop after a fixed duration or run until cancelled/job timeout"
         required: true
