@@ -428,25 +428,65 @@ def bind(youtube, broadcast_id: str, stream_id: str):
     ).execute()
 
 
-def wait_until_live(youtube, broadcast_id: str, timeout: int = 300) -> bool:
+def wait_until_live(youtube, broadcast_id: str, stream_id: str, timeout: int = 300) -> bool:
+    """
+    Confirm ingestion using both YouTube API signals.
+    The broadcast lifecycle can lag behind Studio's live/preview display, so an
+    ACTIVE bound stream is also sufficient evidence that RTMP ingestion works.
+    """
     deadline = time.time() + timeout
+    last_broadcast_state = "unknown"
+    last_stream_state = "unknown"
+
     while time.time() < deadline:
-        item = (
+        broadcast_items = (
             youtube.liveBroadcasts()
             .list(part="status", id=broadcast_id)
             .execute()
             .get("items", [])
         )
-        if item:
-            state = item[0].get("status", {}).get("lifeCycleStatus")
-            print("YouTube broadcast state:", state, flush=True)
-            if state == "live":
-                return True
-            if state in ("complete", "revoked", "error"):
-                return False
-        time.sleep(10)
-    return False
+        stream_items = (
+            youtube.liveStreams()
+            .list(part="status", id=stream_id)
+            .execute()
+            .get("items", [])
+        )
 
+        if broadcast_items:
+            last_broadcast_state = (
+                broadcast_items[0].get("status", {}).get("lifeCycleStatus", "unknown")
+            )
+        if stream_items:
+            last_stream_state = (
+                stream_items[0].get("status", {}).get("streamStatus", "unknown")
+            )
+
+        print(
+            "YouTube status: broadcast="
+            f"{last_broadcast_state}, ingest={last_stream_state}",
+            flush=True,
+        )
+
+        if last_broadcast_state == "live":
+            return True
+        if last_stream_state == "active":
+            print(
+                "YouTube RTMP ingest is ACTIVE; continuing even though "
+                "broadcast lifecycle has not yet changed to live.",
+                flush=True,
+            )
+            return True
+        if last_broadcast_state in ("complete", "revoked", "error"):
+            return False
+
+        time.sleep(10)
+
+    print(
+        "Timed out waiting for YouTube ingest. Last states: "
+        f"broadcast={last_broadcast_state}, ingest={last_stream_state}",
+        flush=True,
+    )
+    return False
 
 def complete_broadcast(youtube, broadcast_id: str):
     try:
@@ -540,11 +580,10 @@ def main():
         proc = subprocess.Popen(
             command,
             stdout=subprocess.DEVNULL,
-            stderr=subprocess.PIPE,
-            text=True,
+            stderr=None,
         )
 
-        if not wait_until_live(youtube, broadcast_id):
+        if not wait_until_live(youtube, broadcast_id, stream_id):
             raise RuntimeError(
                 "YouTube did not report the broadcast as LIVE within five minutes."
             )
@@ -564,10 +603,7 @@ def main():
                 proc.kill()
                 proc.wait()
         elif proc.returncode != 0:
-            details = ""
-            if proc.stderr:
-                details = proc.stderr.read(1200)
-            raise RuntimeError("FFmpeg capture failed. " + details[:900])
+            raise RuntimeError(f"FFmpeg capture failed with exit code {proc.returncode}. See FFmpeg output above.")
         else:
             print("Screen capture process ended.", flush=True)
 
