@@ -3,8 +3,8 @@ name: GOT Browser Screen Live
 on:
   workflow_dispatch:
     inputs:
-      youtube_url:
-        description: "YouTube Watch / Live page URL to open in the server browser"
+      source_url:
+        description: "Public webpage or video URL; the relay will detect and play its video"
         required: true
         type: string
       stream_title:
@@ -74,10 +74,10 @@ jobs:
           python -m playwright install chromium
           sudo "$(which python)" -m playwright install-deps chromium
 
-      - name: Open YouTube page and relay captured screen/audio
+      - name: Open source page, detect video, and relay captured screen/audio
         env:
           DISPLAY: ":99"
-          YOUTUBE_URL: ${{ inputs.youtube_url }}
+          SOURCE_URL: ${{ inputs.source_url }}
           DURATION_MINUTES: ${{ inputs.duration_minutes }}
           PRIVACY: ${{ inputs.privacy }}
           YT_CLIENT_SECRETS_JSON: ${{ secrets.JSON1 }}
