@@ -290,6 +290,12 @@ def open_source_in_virtual_browser(source_url: str, local_file: str = ""):
                         if state["width"] == 0 or state["height"] == 0:
                             continue
 
+                        if local_file:
+                            try:
+                                video.evaluate("(v) => { v.loop = true; }")
+                            except Exception:
+                                pass
+
                         if state["paused"] or state["ready"] < 2:
                             try:
                                 box = video.bounding_box()
@@ -578,7 +584,12 @@ def main():
         download_temp = tempfile.TemporaryDirectory(prefix="got-live-")
         local_video = download_source_video(args.source_url, download_temp.name)
 
-    manager, browser, page = open_source_in_virtual_browser(args.source_url, local_file=local_video)
+    try:
+        manager, browser, page = open_source_in_virtual_browser(args.source_url, local_file=local_video)
+    except Exception:
+        if download_temp:
+            download_temp.cleanup()
+        raise
     youtube = None
     broadcast_id = None
     proc = None
