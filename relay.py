@@ -621,12 +621,15 @@ def main():
             download_temp.cleanup()
             raise
 
-    try:
-        manager, browser, page = open_source_in_virtual_browser(args.source_url, local_file=local_video)
-    except Exception:
-        if download_temp:
-            download_temp.cleanup()
-        raise
+    manager = browser = page = None
+    if playback_mode != "download":
+        try:
+            manager, browser, page = open_source_in_virtual_browser(args.source_url)
+        except Exception:
+            if download_temp:
+                download_temp.cleanup()
+            raise
+
     youtube = None
     broadcast_id = None
     proc = None
@@ -643,22 +646,32 @@ def main():
         bind(youtube, broadcast_id, stream_id)
         print("Broadcast and stream bound.", flush=True)
 
-        command = [
-            "ffmpeg", "-hide_banner", "-nostdin", "-loglevel", "warning",
-            "-thread_queue_size", "1024", "-f", "x11grab", "-framerate", "30",
-            "-video_size", "1280x720", "-i", ":99.0",
-            "-thread_queue_size", "1024", "-f", "pulse", "-i", "got_sink.monitor",
-            "-c:v", "libx264", "-preset", "veryfast", "-tune", "zerolatency",
-            "-b:v", "2500k", "-maxrate", "2500k", "-bufsize", "5000k",
-            "-pix_fmt", "yuv420p", "-g", "60",
-            "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
-            "-f", "flv", rtmp_target,
-        ]
-
         if playback_mode == "download":
-            print("Capturing the local downloaded video player screen and audio.", flush=True)
+            print("Streaming downloaded video file directly; browser chrome is not captured.", flush=True)
+            command = [
+                "ffmpeg", "-hide_banner", "-nostdin", "-loglevel", "warning",
+                "-stream_loop", "-1", "-re", "-i", local_video,
+                "-map", "0:v:0", "-map", "0:a?",
+                "-vf", "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1",
+                "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-tune", "zerolatency",
+                "-b:v", "2500k", "-maxrate", "2500k", "-bufsize", "5000k",
+                "-pix_fmt", "yuv420p", "-g", "60",
+                "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
+                "-f", "flv", rtmp_target,
+            ]
         else:
             print("Capturing browser screen and audio.", flush=True)
+            command = [
+                "ffmpeg", "-hide_banner", "-nostdin", "-loglevel", "warning",
+                "-thread_queue_size", "1024", "-f", "x11grab", "-framerate", "30",
+                "-video_size", "1280x720", "-i", ":99.0",
+                "-thread_queue_size", "1024", "-f", "pulse", "-i", "got_sink.monitor",
+                "-c:v", "libx264", "-preset", "veryfast", "-tune", "zerolatency",
+                "-b:v", "2500k", "-maxrate", "2500k", "-bufsize", "5000k",
+                "-pix_fmt", "yuv420p", "-g", "60",
+                "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
+                "-f", "flv", rtmp_target,
+            ]
         if args.duration_mode == "limited":
             print(f"Maximum relay duration: {args.duration_minutes} minutes.", flush=True)
         else:
@@ -699,7 +712,8 @@ def main():
         if youtube and broadcast_id:
             complete_broadcast(youtube, broadcast_id)
 
-        close_virtual_browser(manager, browser)
+        if browser or manager:
+            close_virtual_browser(manager, browser)
         if download_temp:
             download_temp.cleanup()
             print("Temporary downloaded video removed.", flush=True)
