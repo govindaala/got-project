@@ -5,6 +5,8 @@ on:
   push:
     paths:
       - '.github/workflows/test-nvidia-story-fallback.yml'
+      - 'space_shorts.py'
+      - '.github/workflows/daily-space-shorts.yml'
 
 permissions:
   contents: read
@@ -40,6 +42,12 @@ jobs:
 
           if not os.environ.get("NVIDIA_API_KEY", "").strip():
               raise SystemExit("FAIL: NVIDIA_API_KEY is missing in environment YT_TOKEN_ID.")
+
+          # Verify repeat-topic filtering catches reworded duplicates but accepts a new subject.
+          assert space_shorts.topic_is_duplicate("Black holes", ["Black holes"])
+          assert space_shorts.topic_is_duplicate("How black holes form", ["Black holes"])
+          assert not space_shorts.topic_is_duplicate("Europa ocean moon", ["Black holes", "Mars exploration"])
+          print("TOPIC_ROTATION_CHECK: PASS")
 
           prompt = """
           You are a careful Hindi science editor. Return ONLY a valid JSON array with exactly one story.
