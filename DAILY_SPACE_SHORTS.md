@@ -7,7 +7,7 @@ A separate Hindi Shorts workflow for space, ISRO, NASA, astronomy and related sc
 1. Exa Search API retrieves recent space-science source pages and extracts page text.
 2. Gemini 3.1 Flash-Lite uses only those Exa results to create Hindi narration, title, caption, description, tags, hashtags and source references.
 3. Piper Hindi neural TTS creates narration locally on the GitHub Actions runner.
-4. The renderer prefers Wikimedia Commons assets with per-file reuse licences; NASA media is fallback-only when no Commons asset is found. FFmpeg renders vertical MP4 Shorts.
+4. The renderer prefers Wikimedia Commons assets with per-file reuse licences, then NASA media. If neither provides related media, it attempts screenshots of up to two source pages already cited in the research. Playwright Chromium captures the visible page; FFmpeg renders vertical MP4 Shorts.
 5. The manifest includes the caption, full description, research source links, per-asset media credits, tags and hashtags.
 6. The workflow automatically uploads every video that passes the per-asset rights gate to YouTube.
 
@@ -16,7 +16,7 @@ A separate Hindi Shorts workflow for space, ISRO, NASA, astronomy and related sc
 - Upload is automatic for scheduled and manual runs; there is no separate publish toggle.
 - Visibility defaults to **public**. A manual run may choose public, unlisted or private. Scheduled uploads are also public.
 - Assets with explicit Public Domain, CC0, CC BY or CC BY-SA licence metadata and a licence URL can pass the automatic upload gate. The renderer searches this licensed Commons media first.
-- NASA-library assets without clear item-level licence metadata, and any other unclear media, remain review_required and are not uploaded automatically. This is intentional: NASA may host third-party copyrighted content, and NASA's permission to display it does not automatically grant reuse rights to others.
+- NASA-library assets without clear item-level licence metadata, source-page screenshots, and any other unclear media remain review_required and are not uploaded automatically. A screenshot is credited with the publisher/page URL, but attribution alone does not grant reuse rights. This is intentional: NASA may host third-party copyrighted content, and NASA's permission to display it does not automatically grant reuse rights to others.
 - If no video passes the rights gate, the workflow reports that nothing was uploaded and retains the generated videos and metadata in its artifact.
 
 ## Schedule and manual test
