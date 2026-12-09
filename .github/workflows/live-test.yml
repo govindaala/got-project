@@ -1,0 +1,225 @@
+name: GOT Live Test - Gemini SEO Loop Live
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_url:
+        description: "YouTube video URL to download, analyze, and rebroadcast"
+        required: true
+        type: string
+      rights_confirmed:
+        description: "Confirm you own this video or have explicit permission to download and rebroadcast it"
+        required: true
+        default: false
+        type: boolean
+      gemini_model:
+        description: "Gemini video-analysis model"
+        required: true
+        default: "gemini-3.5-flash-lite"
+        type: string
+      privacy:
+        description: "YouTube Live visibility"
+        required: true
+        type: choice
+        options:
+          - private
+          - unlisted
+          - public
+        default: private
+      duration_mode:
+        description: "Stop after a fixed duration or run until cancelled/job timeout"
+        required: true
+        type: choice
+        options:
+          - limited
+          - until_cancelled
+        default: limited
+      duration_minutes:
+        description: "Maximum live duration in minutes (1-90), used in limited mode"
+        required: false
+        default: "50"
+        type: string
+      category_id:
+        description: "YouTube category ID (25 = News & Politics)"
+        required: true
+        default: "25"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: got-live-test-gemini-seo
+  cancel-in-progress: false
+
+jobs:
+  live-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    environment:
+      name: YT_TOKEN_ID
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Confirm source rights and input
+        env:
+          SOURCE_URL: ${{ inputs.source_url }}
+          RIGHTS_CONFIRMED: ${{ inputs.rights_confirmed }}
+        run: |
+          set -euo pipefail
+          test -n "$SOURCE_URL" || { echo "A YouTube video URL is required."; exit 1; }
+          if [ "$RIGHTS_CONFIRMED" != "true" ]; then
+            echo "::error::Confirm that you own the video or have explicit permission to download and rebroadcast it."
+            exit 1
+          fi
+          case "$SOURCE_URL" in
+            https://www.youtube.com/*|https://youtube.com/*|https://youtu.be/*|https://m.youtube.com/*) ;;
+            *) echo "::error::Only a YouTube HTTPS video URL is accepted by this Live Test."; exit 1 ;;
+          esac
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Deno runtime for yt-dlp
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Install FFmpeg and Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install --upgrade google-genai "yt-dlp[default]"
+          ffmpeg -version | head -n 1
+          deno --version
+          yt-dlp --version
+
+      - name: Download the source video with yt-dlp
+        env:
+          SOURCE_URL: ${{ inputs.source_url }}
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
+        run: |
+          set -euo pipefail
+          COOKIE_ARGS=()
+          COOKIE_FILE="$RUNNER_TEMP/live-test-youtube-cookies.txt"
+          if [ -n "$YOUTUBE_COOKIES" ]; then
+            printf '%s\n' "$YOUTUBE_COOKIES" > "$COOKIE_FILE"
+            chmod 600 "$COOKIE_FILE"
+            COOKIE_ARGS=(--cookies "$COOKIE_FILE")
+          fi
+
+          yt-dlp "${COOKIE_ARGS[@]}" \
+            --js-runtimes deno \
+            --no-playlist \
+            --no-warnings \
+            --no-progress \
+            --max-filesize 2G \
+            --merge-output-format mp4 \
+            --output "live-test-source.%(ext)s" \
+            "$SOURCE_URL"
+          rm -f "$COOKIE_FILE"
+
+          VIDEO_PATH="$(find . -maxdepth 1 -type f -name 'live-test-source.*' ! -name '*.part' ! -name '*.ytdl' -printf '%p\n' | head -n 1)"
+          test -n "$VIDEO_PATH" || { echo "::error::yt-dlp completed without producing a video file."; exit 1; }
+          test -s "$VIDEO_PATH" || { echo "::error::Downloaded video file is empty."; exit 1; }
+          echo "VIDEO_PATH=$VIDEO_PATH" >> "$GITHUB_ENV"
+          echo "Downloaded source video is ready. The URL will not be sent to Gemini."
+
+      - name: Generate video-specific SEO with Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ inputs.gemini_model }}
+        run: |
+          set -euo pipefail
+          python live_test_gemini_worker.py \
+            --video "$VIDEO_PATH" \
+            --output gemini_seo.json \
+            --usage-output gemini_usage.json \
+            --model "$GEMINI_MODEL"
+
+      - name: Save Gemini SEO and API usage report before going live
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-live-test-gemini-report-${{ github.run_id }}
+          path: |
+            gemini_seo.json
+            gemini_usage.json
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Prepare YouTube Live metadata from Gemini JSON
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import os
+          import uuid
+          from pathlib import Path
+
+          data = json.loads(Path("gemini_seo.json").read_text(encoding="utf-8"))
+          title = str(data.get("title", "")).strip()[:100]
+          caption = str(data.get("caption", "")).strip()
+          description = str(data.get("description", "")).strip()
+          hashtags = data.get("hashtags", [])
+          if not title:
+              raise SystemExit("Gemini did not produce a usable title.")
+
+          desc_parts = [part for part in [caption, description, " ".join(str(x).strip() for x in hashtags if str(x).strip())] if part]
+          full_description = "\n\n".join(desc_parts)[:5000]
+
+          selected = []
+          for raw in data.get("tags", []):
+              tag = str(raw).strip()
+              if not tag or tag in selected:
+                  continue
+              candidate = selected + [tag]
+              measured = sum(len(x) + (2 if " " in x else 0) for x in candidate) + max(0, len(candidate) - 1)
+              if measured <= 500:
+                  selected.append(tag)
+
+          def write_env(name, value):
+              delimiter = "GOTLIVE_" + uuid.uuid4().hex
+              with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env_file:
+                  env_file.write(f"{name}<<{delimiter}\n{value}\n{delimiter}\n")
+
+          write_env("STREAM_TITLE", title)
+          write_env("VIDEO_DESCRIPTION", full_description)
+          write_env("VIDEO_TAGS", ", ".join(selected))
+          print("Gemini metadata prepared for YouTube Live.")
+          print(f"Title length: {len(title)}; description length: {len(full_description)}; tags: {len(selected)}.")
+          PY
+
+      - name: Start YouTube Live relay using the same downloaded file
+        env:
+          SOURCE_URL: ${{ inputs.source_url }}
+          LOCAL_VIDEO: ${{ env.VIDEO_PATH }}
+          DURATION_MODE: ${{ inputs.duration_mode }}
+          DURATION_MINUTES: ${{ inputs.duration_minutes }}
+          PRIVACY: ${{ inputs.privacy }}
+          CATEGORY_ID: ${{ inputs.category_id }}
+          STREAM_TITLE: ${{ env.STREAM_TITLE }}
+          VIDEO_DESCRIPTION: ${{ env.VIDEO_DESCRIPTION }}
+          VIDEO_TAGS: ${{ env.VIDEO_TAGS }}
+          YT_CLIENT_SECRETS_JSON: ${{ secrets.JSON1 }}
+          YT_TOKEN: ${{ secrets.YT_TOKEN }}
+          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+        run: |
+          set -euo pipefail
+          python live_test_relay.py \
+            --source-url "$SOURCE_URL" \
+            --local-video "$LOCAL_VIDEO" \
+            --playback-mode download \
+            --duration-mode "$DURATION_MODE" \
+            --duration-minutes "$DURATION_MINUTES" \
+            --privacy "$PRIVACY" \
+            --title "$STREAM_TITLE" \
+            --description "$VIDEO_DESCRIPTION" \
+            --tags "$VIDEO_TAGS" \
+            --category-id "$CATEGORY_ID"
+
