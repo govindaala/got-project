@@ -171,13 +171,22 @@ def commons_assets_for_story(item, story_dir, existing_count=0):
     """Fallback to Wikimedia Commons files with reuse-compatible per-file licenses."""
     terms=item.get("visual_scene_prompts",[]) or item.get("media_search_terms",[])
     if isinstance(terms,str): terms=[terms]
-    queries=[str(x).strip() for x in terms if str(x).strip()]
-    if not queries:
-        queries=[str(item.get("topic","")),str(item.get("title",""))]
+    queries=[]
+    for value in terms:
+        words=re.findall(r"[A-Za-z0-9-]+",str(value))
+        phrase=" ".join(words[:5]).strip()
+        if phrase and phrase.lower() not in {x.lower() for x in queries}:
+            queries.append(phrase)
+    for value in (item.get("topic",""),item.get("title",""),
+                  "galaxy nebula stars", "space telescope", "planet surface",
+                  "astronaut spacewalk", "Earth from space", "Saturn Jupiter"):
+        phrase=re.sub(r"[^A-Za-z0-9 -]"," ",str(value)).strip()
+        if phrase and phrase.lower() not in {x.lower() for x in queries}:
+            queries.append(phrase)
     allowed=re.compile(r"^(public domain|cc0|cc by(?:-sa)?(?: 2\.0| 3\.0| 4\.0)?)$",re.I)
     assets=[]
-    for query in queries[:4]:
-        params={"action":"query","generator":"search","gsrsearch":'filetype:bitmap "'+query+'"',
+    for query in queries[:12]:
+        params={"action":"query","generator":"search","gsrsearch":'filetype:bitmap '+query,
           "gsrnamespace":6,"gsrlimit":12,"prop":"imageinfo","iiprop":"url|extmetadata",
           "iiurlwidth":1800,"format":"json"}
         try:
@@ -219,17 +228,25 @@ def commons_assets_for_story(item, story_dir, existing_count=0):
 
 def internet_archive_assets_for_story(item, story_dir, max_assets=3):
     """Find and download Internet Archive videos only when item-level reuse rights are explicit."""
-    terms=item.get("media_search_terms",[])
+    terms=item.get("visual_scene_prompts",[]) or item.get("media_search_terms",[])
     if isinstance(terms,str): terms=[terms]
-    terms=[str(x).strip() for x in terms if str(x).strip()]
-    for fallback in (item.get("topic",""),item.get("title","")):
-        fallback=str(fallback).strip()
-        if fallback and fallback.isascii() and fallback not in terms:
+    # Search with short, topic-relevant phrases rather than long visual prompt sentences.
+    compact=[]
+    for value in terms:
+        words=re.findall(r"[A-Za-z0-9-]+",str(value))
+        phrase=" ".join(words[:5]).strip()
+        if phrase and phrase.lower() not in {x.lower() for x in compact}:
+            compact.append(phrase)
+    terms=compact[:6]
+    for fallback in (item.get("topic",""),item.get("title",""),
+                     "NASA space telescope astronomy", "planet galaxy nebula space"):
+        fallback=re.sub(r"[^A-Za-z0-9 -]"," ",str(fallback)).strip()
+        if fallback and fallback.lower() not in {x.lower() for x in terms}:
             terms.append(fallback)
     if not terms:
-        terms=["space science astronomy"]
+        terms=["space science astronomy", "NASA space telescope"]
     candidates=[]; seen=set()
-    for term in terms[:4]:
+    for term in terms[:8]:
         safe=term.replace("\\"," ").replace('"',' ').strip()
         if not safe: continue
         query='mediatype:movies AND (title:"'+safe+'" OR subject:"'+safe+'" OR description:"'+safe+'")'
@@ -261,7 +278,7 @@ def internet_archive_assets_for_story(item, story_dir, max_assets=3):
             if "creativecommons.org/publicdomain/mark/" in license_low or "creativecommons.org/publicdomain/zero/" in license_low:
                 license_name="Public Domain" if "mark/" in license_low else "CC0"
             else:
-                match=re.search(r"creativecommons\\.org/licenses/(by|by-sa)/(2\\.0|3\\.0|4\\.0)",license_low)
+                match=re.search(r"creativecommons\.org/licenses/(by|by-sa)/(2\.0|3\.0|4\.0)",license_low)
                 if match:
                     license_name="CC "+match.group(1).upper()+" "+match.group(2)
             if not license_name or not license_url.startswith("https://creativecommons.org/"):
@@ -458,25 +475,33 @@ def main():
         folder=OUT/name; folder.mkdir(parents=True,exist_ok=True)
         # NASA still images first; target 10-12 distinct visual scenes per story.
         assets=nasa_assets_for_story(item,folder,max_assets=12)
-        if len(assets)<10:
-            print("NASA_IMAGE_SHORTFALL",name,"got",len(assets),"target 10-12; filling with licensed Commons images.")
+        if len(assets)<12:
+            print("NASA_IMAGE_SHORTFALL",name,"got",len(assets),"; searching Wikimedia Commons for licensed still images.")
             extra=commons_assets_for_story(item,folder,existing_count=len(assets))
             seen_titles={str(a.get("title","")).lower() for a in assets}
+            seen_files={str(a.get("file","")).lower() for a in assets}
             for asset in extra:
                 key=str(asset.get("title","")).lower()
-                if key not in seen_titles:
-                    assets.append(asset); seen_titles.add(key)
+                file_key=str(asset.get("file","")).lower()
+                if key not in seen_titles and file_key not in seen_files:
+                    assets.append(asset); seen_titles.add(key); seen_files.add(file_key)
+                if len(assets)>=10: break
+        # Add up to two related, explicitly CC/PD-licensed video clips as separate scenes.
+        if len(assets)<12:
+            clips=internet_archive_assets_for_story(item,folder,max_assets=2)
+            for clip in clips:
+                if clip.get("file") not in {a.get("file") for a in assets}:
+                    assets.append(clip)
                 if len(assets)>=12: break
         if len(assets)<10:
-            print("VISUAL_SCENE_WARNING",name,"only",len(assets),"unique images found; rendering with available scenes.")
-        if not assets:
-            assets=internet_archive_assets_for_story(item,folder,max_assets=3)
-        if not assets and item.get("source_urls"):
-            assets=screenshot_source_pages(item,folder,max_pages=2)
-        if not assets:
-            print("VIDEO_SKIPPED",name,"No usable visual assets could be downloaded.")
+            print("QUALITY_GATE_FAIL",name,"only",len(assets),"licensed unique visual scenes; minimum is 10. Video will NOT be rendered or uploaded.")
             continue
-        print("MEDIA_ACCEPTED",name,"assets",len(assets),"; target is 10-12 distinct still-image scenes")
+        if not any(a.get("media_type")=="image" for a in assets):
+            print("QUALITY_GATE_FAIL",name,"no still images available; video will NOT be rendered.")
+            continue
+        assets=assets[:12]
+        print("MEDIA_ACCEPTED",name,"assets",len(assets),"images",sum(1 for a in assets if a.get("media_type")=="image"),
+              "related_video_clips",sum(1 for a in assets if a.get("media_type")=="video"))
         (folder/"media_assets.json").write_text(json.dumps(assets,ensure_ascii=False,indent=2),encoding="utf-8")
         wav=folder/"voice.wav"
         run(["piper","--model",str(VOICE),"--output_file",str(wav)],str(item["narration"]))
