@@ -70,11 +70,13 @@ def main():
         return
 
     eligible = []
+    blocked = 0
     for item in records:
         path = (ROOT / item["file_path"]).resolve()
         if ROOT not in path.parents or not path.is_file():
             raise RuntimeError(f"Missing or unsafe video path: {path}")
         if item.get("upload_allowed") is not True or item.get("license_status") != "authorized":
+            blocked += 1
             print(f"SKIP (rights not cleared): {path.name}")
             continue
         eligible.append((item, path))
@@ -83,9 +85,11 @@ def main():
         print(f"DRY RUN: {len(eligible)} rights-cleared video(s) eligible; no upload performed.")
         return
     if not eligible:
-        raise SystemExit("No files passed the explicit rights gate; nothing uploaded.")
+        print(f"UPLOAD_SUMMARY uploaded=0 blocked={blocked} eligible=0; generated files remain in the workflow artifact.")
+        return
 
     youtube = youtube_client()
+    uploaded = 0
     for item, path in eligible:
         body = {
             "snippet": {
@@ -109,6 +113,8 @@ def main():
             if status:
                 print(f"{path.name}: {int(status.progress() * 100)}%")
         print("UPLOAD_SUCCESS", "https://www.youtube.com/watch?v=" + response["id"])
+        uploaded += 1
+    print(f"UPLOAD_SUMMARY uploaded={uploaded} blocked={blocked} eligible={len(eligible)}")
 
 
 if __name__ == "__main__":
