@@ -145,7 +145,7 @@ def nasa_assets_for_story(item, story_dir, max_assets=12):
 
 def commons_assets_for_story(item, story_dir, existing_count=0):
     """Fallback to Wikimedia Commons files with reuse-compatible per-file licenses."""
-    terms=item.get("media_search_terms",[])
+    terms=item.get("visual_scene_prompts",[]) or item.get("media_search_terms",[])
     if isinstance(terms,str): terms=[terms]
     queries=[str(x).strip() for x in terms if str(x).strip()]
     if not queries:
