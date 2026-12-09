@@ -4,11 +4,12 @@ A separate Hindi Shorts workflow for space, ISRO, NASA, astronomy and related sc
 
 ## Pipeline
 
-1. Gemini with Google Search grounding proposes researched topics and creates Hindi narration, titles, captions and source links.
-2. Piper Hindi neural TTS creates narration locally on the GitHub Actions runner.
-3. Pillow creates original 9:16 space-themed visuals; FFmpeg renders MP4 Shorts.
-4. A manifest is prepared for the repository's existing rights-gated YouTube uploader.
-5. YouTube upload is available only when explicitly selected on a manual workflow run.
+1. Exa Search API retrieves recent space-science source pages and extracts page text.
+2. Gemini 3.1 Flash-Lite uses only those Exa results to create Hindi narration, titles, captions, descriptions, tags and source references. Gemini does not use paid Google Search grounding.
+3. Piper Hindi neural TTS creates narration locally on the GitHub Actions runner.
+4. Pillow creates original 9:16 space-themed visuals; FFmpeg renders MP4 Shorts.
+5. A manifest is prepared for the repository's existing rights-gated YouTube uploader.
+6. YouTube upload is available only when explicitly selected on a manual workflow run.
 
 ## Schedule and first-run safety
 
@@ -20,6 +21,7 @@ A separate Hindi Shorts workflow for space, ISRO, NASA, astronomy and related sc
 
 ## Secrets
 
+- Environment secret in `YT_TOKEN_ID`: `EXA_AI` (mapped to runtime variable `EXA_API_KEY`).
 - Repository secret: `GEMINI_API_KEY`.
 - Existing `YT_TOKEN_ID` environment secrets for upload: `JSON1`, `YT_TOKEN` and/or `YT_TOKEN_JSON`.
 
@@ -31,4 +33,4 @@ This workflow has its own concurrency group and does not import or modify `relay
 
 ## Current limitations
 
-The first version uses original generated space illustrations with title/caption overlays and a Hindi voice track. It does not download NASA/ISRO footage or third-party video clips. Search grounding and source links improve traceability but do not guarantee that every generated claim is correct; review the first batch before publishing.
+The first version uses original generated space illustrations with title/caption overlays and a Hindi voice track. It does not download NASA/ISRO footage or third-party video clips. Exa search results and source links improve traceability but do not guarantee that every generated claim is correct; review the first batch before publishing.
