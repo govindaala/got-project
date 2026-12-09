@@ -275,10 +275,14 @@ def render_media_reel(assets, folder, voice, output, title, caption):
     probe=subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration",
       "-of","default=noprint_wrappers=1:nokey=1",str(voice)],text=True)
     duration=float(probe.strip())+0.5
+    # Pass Unicode title through a UTF-8 text file. Inline drawtext text= breaks
+    # on filter-special characters such as colon, comma, percent and backslash.
+    title_file=folder/"overlay_title.txt"
+    title_file.write_text(str(title).replace("\\n"," ").strip(),encoding="utf-8")
     vf=("scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
         "drawbox=x=35:y=1350:w=1010:h=480:color=black@0.58:t=fill,"
         "drawtext=fontfile=/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf:"
-        "text='"+title.replace("'","")+"':fontcolor=white:fontsize=48:x=70:y=1430:"
+        "textfile="+str(title_file)+":fontcolor=white:fontsize=48:x=70:y=1430:"
         "line_spacing=12,format=yuv420p")
     run(["ffmpeg","-y","-loglevel","error","-stream_loop","-1","-i",str(silent),"-i",str(voice),
       "-vf",vf,"-t",str(duration),"-c:v","libx264","-preset","veryfast","-c:a","aac",
