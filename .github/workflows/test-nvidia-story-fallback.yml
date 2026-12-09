@@ -1,0 +1,116 @@
+name: Test NVIDIA Hindi Story Fallback
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/test-nvidia-story-fallback.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test-nvidia-fallback:
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install production Python dependency
+        run: python -m pip install --upgrade google-genai
+
+      - name: Force Gemini skip and test production NVIDIA fallback
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          NVIDIA_MODEL: nvidia/nemotron-3.5-bolt-e4b
+          GEMINI_API_KEY: ""
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          from pathlib import Path
+          import space_shorts
+
+          if not os.environ.get("NVIDIA_API_KEY", "").strip():
+              raise SystemExit("FAIL: NVIDIA_API_KEY is missing in environment YT_TOKEN_ID.")
+
+          prompt = """
+          You are a careful Hindi science editor. Return ONLY a valid JSON array with exactly one story.
+          Topic must be an evergreen, established space-science topic. No current news or invented facts.
+          Each object must contain:
+          - topic: short topic name
+          - title: Hindi title, maximum 70 characters
+          - narration: natural Hindi voiceover, 85 to 115 whitespace-separated words
+          - caption: short Hindi caption
+          - description: Hindi description
+          - tags: array of 5 to 10 strings
+          - hashtags: array of 3 to 5 strings
+          - source_urls: empty array
+          - source_notes: short note that this is evergreen background information
+          - visual_scene_prompts: array of 10 to 12 short English visual descriptions in narration order
+          Make the story engaging, accurate, easy to understand, and suitable for a YouTube Short.
+          """
+
+          print("TEST: production generate_stories_with_fallback()")
+          print("EXPECTED: Gemini skipped; NVIDIA Nemotron generates story JSON.")
+          raw = space_shorts.generate_stories_with_fallback(prompt, "gemini-3.1-flash-lite")
+          stories = space_shorts.parse_json_array(raw)
+
+          if len(stories) != 1 or not isinstance(stories[0], dict):
+              raise SystemExit("FAIL: Expected exactly one story object.")
+
+          story = stories[0]
+          required = ["topic", "title", "narration", "caption", "description",
+                      "tags", "hashtags", "source_urls", "source_notes",
+                      "visual_scene_prompts"]
+          missing = [key for key in required if key not in story]
+          if missing:
+              raise SystemExit("FAIL: Missing required fields: " + ", ".join(missing))
+
+          narration = str(story["narration"]).strip()
+          word_count = len(narration.split())
+          scenes = story["visual_scene_prompts"]
+          if not isinstance(scenes, list) or not 10 <= len(scenes) <= 12:
+              raise SystemExit("FAIL: visual_scene_prompts must contain 10-12 scenes.")
+          if not 85 <= word_count <= 115:
+              raise SystemExit(f"FAIL: Hindi narration has {word_count} words; expected 85-115.")
+          if not isinstance(story["tags"], list) or not isinstance(story["hashtags"], list):
+              raise SystemExit("FAIL: tags and hashtags must be arrays.")
+          if not all(str(scene).strip() for scene in scenes):
+              raise SystemExit("FAIL: One or more visual prompts are empty.")
+
+          output = {
+              "provider": "NVIDIA",
+              "model": os.environ.get("NVIDIA_MODEL"),
+              "topic": story["topic"],
+              "title": story["title"],
+              "narration_word_count": word_count,
+              "visual_scene_count": len(scenes),
+              "story": story
+          }
+          Path("nvidia_fallback_story_test.json").write_text(
+              json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8"
+          )
+          print("RESULT: NVIDIA FALLBACK GENERATED VALID HINDI STORY JSON")
+          print("MODEL:", output["model"])
+          print("TITLE:", output["title"])
+          print("NARRATION_WORDS:", word_count)
+          print("VISUAL_SCENES:", len(scenes))
+          print("JSON_SCHEMA: PASS")
+          PY
+
+      - name: Upload generated test story
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nvidia-hindi-fallback-story-test
+          path: nvidia_fallback_story_test.json
+          if-no-files-found: error
+          retention-days: 7
