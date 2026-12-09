@@ -58,7 +58,7 @@ for index,item in enumerate(research,1):
     upload_tags=[]
     tag_chars=0
     for raw_tag in item.get("tags",[]):
-        tag=re.sub(r"\\s+"," ",str(raw_tag).lstrip("#")).strip()[:40]
+        tag=re.sub(r"\s+"," ",str(raw_tag).lstrip("#")).strip()[:40]
         extra=len(tag)+(1 if upload_tags else 0)
         if tag and tag_chars+extra<=500:
             upload_tags.append(tag)
