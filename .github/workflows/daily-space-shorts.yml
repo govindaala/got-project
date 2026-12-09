@@ -74,6 +74,12 @@ jobs:
         env:
           COUNT: ${{ github.event_name == 'schedule' && '10' || inputs.count }}
         run: python space_shorts.py --count "${COUNT}"
+      - name: Save topic history for the next run
+        if: always() && hashFiles('space_shorts_history.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: space_shorts_history.json
+          key: space-shorts-history-${{ github.run_id }}
       - name: Prepare complete YouTube metadata and rights checks
         run: python prepare_space_upload.py
       - name: Automatically upload all rights-cleared Shorts
