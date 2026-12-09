@@ -39,6 +39,83 @@ def gemini_generate_with_retry(client, model, prompt, attempts=4):
                   "retrying_in_seconds",delay,flush=True)
             time.sleep(delay)
 
+def nvidia_generate(prompt, model=None, attempts=2):
+    """OpenAI-compatible NVIDIA NIM fallback for the same JSON story-generation task."""
+    api_key=os.environ.get("NVIDIA_API_KEY","").strip()
+    if not api_key:
+        raise RuntimeError("NVIDIA_API_KEY is not configured")
+    model=model or os.getenv("NVIDIA_MODEL","meta/llama-3.1-8b-instruct")
+    endpoint=os.getenv("NVIDIA_API_BASE","https://integrate.api.nvidia.com/v1/chat/completions").rstrip("/")
+    payload={
+      "model":model,
+      "messages":[
+        {"role":"system","content":"Follow the user's instructions exactly. Return valid JSON only, with no Markdown fences or commentary."},
+        {"role":"user","content":prompt}
+      ],
+      "temperature":0.3,
+      "max_tokens":8192
+    }
+    for attempt in range(attempts):
+        request=urllib.request.Request(endpoint,data=json.dumps(payload).encode("utf-8"),
+          headers={"Authorization":"Bearer "+api_key,"Content-Type":"application/json","Accept":"application/json"},
+          method="POST")
+        try:
+            with urllib.request.urlopen(request,timeout=120) as response:
+                data=json.loads(response.read().decode("utf-8"))
+            choices=data.get("choices") or []
+            text=(choices[0].get("message") or {}).get("content") if choices else None
+            if not isinstance(text,str) or not text.strip():
+                raise RuntimeError("NVIDIA returned an empty response")
+            print("AI_PROVIDER_SUCCESS: NVIDIA",model,flush=True)
+            return text.strip()
+        except urllib.error.HTTPError as exc:
+            status=exc.code
+            detail=exc.read().decode("utf-8","replace")[:400]
+            print("NVIDIA_API_ERROR",status,detail,flush=True)
+            transient=status in (408,409,425,429,500,502,503,504)
+            if not transient or attempt==attempts-1:
+                raise
+            delay=10*(attempt+1)
+            print("NVIDIA_RETRY_IN_SECONDS",delay,flush=True)
+            time.sleep(delay)
+        except Exception as exc:
+            if attempt==attempts-1:
+                raise
+            print("NVIDIA_TEMPORARY_ERROR",type(exc).__name__,"retrying",flush=True)
+            time.sleep(10*(attempt+1))
+    raise RuntimeError("NVIDIA generation failed")
+
+def generate_stories_with_fallback(prompt, gemini_model):
+    """Try Gemini first; after its retry budget, fall back to NVIDIA for the same task."""
+    gemini_key=os.environ.get("GEMINI_API_KEY","").strip()
+    if gemini_key:
+        try:
+            client=genai.Client(api_key=gemini_key)
+            response=gemini_generate_with_retry(client,gemini_model,prompt,attempts=4)
+            result=(response.text or "").strip()
+            if not result:
+                raise RuntimeError("Gemini returned an empty response")
+            print("AI_PROVIDER_SUCCESS: Gemini",gemini_model,flush=True)
+            return result
+        except Exception as exc:
+            print("GEMINI_PROVIDER_FAILED; switching_to_NVIDIA",type(exc).__name__,str(exc)[:300],flush=True)
+    else:
+        print("GEMINI_SKIPPED: GEMINI_API_KEY is missing; trying NVIDIA",flush=True)
+    try:
+        return nvidia_generate(prompt)
+    except Exception as exc:
+        raise RuntimeError("All configured text-generation providers failed. Gemini and NVIDIA could not complete story generation.") from exc
+
+def parse_json_array(text):
+    """Parse provider JSON, tolerating common Markdown fences without accepting other formats."""
+    cleaned=text.strip()
+    if cleaned.startswith("```"):
+        cleaned=re.sub(r"^\`\`\`(?:json)?\\s*|\\s*\`\`\`$", "", cleaned, flags=re.I)
+    data=json.loads(cleaned)
+    if not isinstance(data,list):
+        raise RuntimeError("AI response was not a JSON array.")
+    return data
+
 def http_json(url, headers=None, timeout=45):
     req=urllib.request.Request(url, headers=headers or {"User-Agent":"GOT-SpaceShorts/1.0"})
     with urllib.request.urlopen(req,timeout=timeout) as response:
@@ -425,7 +502,6 @@ def main():
     parser.add_argument("--model",default=os.getenv("GEMINI_MODEL","gemini-3.1-flash-lite"))
     args=parser.parse_args()
     sources=exa_research(args.count)
-    client=genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     try: used={x.lower() for x in json.loads(HISTORY.read_text()).get("used_topics",[])}
     except Exception: used=set()
     prompt=("You are the Hindi science editor for factual YouTube Shorts. Exa records are optional references, not mandatory citations. "
@@ -441,9 +517,8 @@ def main():
       "Do not repeat these topics: "+json.dumps(sorted(used)[-150:],ensure_ascii=False)+
       ". Return fewer only if you cannot make a reliable story. JSON only.\\nOPTIONAL EXA REFERENCE RECORDS:\\n"+
       json.dumps(sources,ensure_ascii=False))
-    result=gemini_generate_with_retry(client,args.model,prompt,attempts=4)
-    items=json.loads((result.text or "").strip())
-    if not isinstance(items,list): raise RuntimeError("Gemini response was not a JSON array.")
+    result_text=generate_stories_with_fallback(prompt,args.model)
+    items=parse_json_array(result_text)
     allowed={s["url"] for s in sources}; cleaned=[]
     for item in items:
         if not isinstance(item,dict): continue
