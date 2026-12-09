@@ -66,7 +66,8 @@ def main():
         raise SystemExit(f"Missing metadata file: {METADATA_FILE}")
     records = json.loads(METADATA_FILE.read_text(encoding="utf-8"))
     if not isinstance(records, list) or not records:
-        raise SystemExit("metadata.json must contain a non-empty list.")
+        print("NO_UPLOAD: metadata.json is empty; no rendered/right-reviewed videos are available. Nothing uploaded.")
+        return
 
     eligible = []
     for item in records:
