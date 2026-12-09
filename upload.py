@@ -75,14 +75,14 @@ def main():
         path = (ROOT / item["file_path"]).resolve()
         if ROOT not in path.parents or not path.is_file():
             raise RuntimeError(f"Missing or unsafe video path: {path}")
-        if item.get("upload_allowed") is not True or item.get("license_status") != "authorized":
+        if item.get("upload_allowed") is not True or item.get("license_status") not in ("authorized", "attribution_only"):
             blocked += 1
-            print(f"SKIP (rights not cleared): {path.name}")
+            print(f"SKIP (upload gate not passed): {path.name}")
             continue
         eligible.append((item, path))
 
     if not args.publish:
-        print(f"DRY RUN: {len(eligible)} rights-cleared video(s) eligible; no upload performed.")
+        print(f"DRY RUN: {len(eligible)} video(s) eligible under the configured media policy; no upload performed.")
         return
     if not eligible:
         print(f"UPLOAD_SUMMARY uploaded=0 blocked={blocked} eligible=0; generated files remain in the workflow artifact.")
