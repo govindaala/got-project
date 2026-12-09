@@ -101,7 +101,7 @@ def nasa_assets_for_story(item, story_dir):
         rights_text=(title+" "+description+" "+creator).lower()
         # Do not reject a NASA record merely because its descriptive text mentions copyright in general.
         # Exclude only explicit item-level restrictions.
-        if re.search(r"all rights reserved|used with permission|copyrighted material|©\\s*(?:19|20)\\d{2}",rights_text):
+        if re.search(r"all rights reserved|used with permission|copyrighted material|©\s*(?:19|20)\d{2}",rights_text):
             print("NASA_RIGHTS_SKIP",nasa_id)
             continue
         try:
@@ -173,7 +173,7 @@ def commons_assets_for_story(item, story_dir, existing_count=0):
             if not allowed.match(license_name) or not license_url:
                 continue
             file_url=info.get("url","")
-            if not file_url.startswith("https://") or not re.search(r"\\.(?:jpe?g|png|webp)(?:$|\\?)",file_url,re.I):
+            if not file_url.startswith("https://") or not re.search(r"\.(?:jpe?g|png|webp)(?:$|\?)",file_url,re.I):
                 continue
             target=story_dir/(f"commons_{existing_count+len(assets)+1}.jpg")
             try:
@@ -275,9 +275,11 @@ def main():
         if len(assets)<3:
             extra=commons_assets_for_story(item,folder,existing_count=len(assets))
             assets.extend(extra)
-        if len(assets)<3:
-            print("VIDEO_SKIPPED",name,"Only",len(assets),"licensed relevant assets; refusing generic filler.")
+        if len(assets)==0:
+            print("VIDEO_SKIPPED",name,"No usable related media found; refusing unrelated filler.")
             continue
+        # One or two related assets are enough; pan/zoom creates multiple scenes.
+        print("MEDIA_ACCEPTED",name,"assets",len(assets),"; minimum is 1")
         (folder/"media_assets.json").write_text(json.dumps(assets,ensure_ascii=False,indent=2),encoding="utf-8")
         wav=folder/"voice.wav"
         run(["piper","--model",str(VOICE),"--output_file",str(wav)],str(item["narration"]))
