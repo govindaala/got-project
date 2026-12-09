@@ -474,8 +474,8 @@ def main():
         name=re.sub(r"[^a-z0-9]+","-",item.get("topic","space").lower()).strip("-")[:40] or str(i)
         folder=OUT/name; folder.mkdir(parents=True,exist_ok=True)
         # NASA still images first; target 10-12 distinct visual scenes per story.
-        assets=nasa_assets_for_story(item,folder,max_assets=12)
-        if len(assets)<12:
+        assets=nasa_assets_for_story(item,folder,max_assets=10)
+        if len(assets)<10:
             print("NASA_IMAGE_SHORTFALL",name,"got",len(assets),"; searching Wikimedia Commons for licensed still images.")
             extra=commons_assets_for_story(item,folder,existing_count=len(assets))
             seen_titles={str(a.get("title","")).lower() for a in assets}
@@ -487,12 +487,11 @@ def main():
                     assets.append(asset); seen_titles.add(key); seen_files.add(file_key)
                 if len(assets)>=10: break
         # Add up to two related, explicitly CC/PD-licensed video clips as separate scenes.
-        if len(assets)<12:
-            clips=internet_archive_assets_for_story(item,folder,max_assets=2)
-            for clip in clips:
-                if clip.get("file") not in {a.get("file") for a in assets}:
-                    assets.append(clip)
-                if len(assets)>=12: break
+        clips=internet_archive_assets_for_story(item,folder,max_assets=2)
+        for clip in clips:
+            if clip.get("file") not in {a.get("file") for a in assets}:
+                assets.append(clip)
+            if len(assets)>=12: break
         if len(assets)<10:
             print("QUALITY_GATE_FAIL",name,"only",len(assets),"licensed unique visual scenes; minimum is 10. Video will NOT be rendered or uploaded.")
             continue
