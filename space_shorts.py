@@ -44,7 +44,7 @@ def nvidia_generate(prompt, model=None, attempts=2):
     api_key=os.environ.get("NVIDIA_API_KEY","").strip()
     if not api_key:
         raise RuntimeError("NVIDIA_API_KEY is not configured")
-    model=model or os.getenv("NVIDIA_MODEL","deepseek-ai/deepseek-v4-flash")
+    model=model or os.getenv("NVIDIA_MODEL","nvidia/nemotron-3.5-bolt-e4b")
     endpoint=os.getenv("NVIDIA_API_BASE","https://integrate.api.nvidia.com/v1/chat/completions").rstrip("/")
     payload={
       "model":model,
