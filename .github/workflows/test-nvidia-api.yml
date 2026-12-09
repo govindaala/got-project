@@ -9,6 +9,7 @@ permissions:
 jobs:
   test-nvidia:
     runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
     steps:
       - name: Check NVIDIA API authentication
         env:
