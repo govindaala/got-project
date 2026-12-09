@@ -219,7 +219,7 @@ def commons_assets_for_story(item, story_dir, existing_count=0):
                   "creator":credit,"credit":credit,"license":license_name,"license_url":license_url,
                   "rights_check":"Per-file Wikimedia Commons license metadata captured; attribution/share-alike terms must be followed"})
                 print("COMMONS_ASSET_OK",page.get("title"),license_name)
-                if existing_count+len(assets)>=12: return assets
+                if existing_count+len(assets)>=10: return assets
             except Exception as exc:
                 print("COMMONS_ASSET_SKIP",page.get("title"),str(exc)[:160])
     return assets
