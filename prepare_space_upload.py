@@ -40,7 +40,7 @@ for index,item in enumerate(research,1):
     for tag in item.get("hashtags",[])[:8]:
         tag=str(tag).strip()
         if tag:
-            hashtags.append(tag if tag.startswith("#") else "#"+re.sub(r"[^\\w]", "", tag))
+            hashtags.append(tag if tag.startswith("#") else "#"+re.sub(r"[^\w]", "", tag))
     hashtags=list(dict.fromkeys(x for x in hashtags if len(x)>1))
 
     # Research citations and per-file media credits are included in every upload.
