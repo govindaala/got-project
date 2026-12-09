@@ -20,7 +20,7 @@ jobs:
           import urllib.request
           import urllib.error
 
-          key = os.environ.get("YT_TOKEN_ID", "").strip()
+          key = os.environ.get("NVIDIA_API_KEY", "").strip()
           if not key:
               print("FAIL: GitHub Secret NVIDIA_API_KEY is missing or empty.")
               raise SystemExit(1)
