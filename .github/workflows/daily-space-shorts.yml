@@ -31,7 +31,7 @@ jobs:
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-      NVIDIA_MODEL: deepseek-ai/deepseek-v4-flash
+      NVIDIA_MODEL: nvidia/nemotron-3.5-bolt-e4b
       EXA_API_KEY: ${{ secrets.EXA_AI }}
       NASA_API_KEY: ${{ secrets.nasa_api }}
       GEMINI_MODEL: gemini-3.1-flash-lite
