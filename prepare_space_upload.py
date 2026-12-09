@@ -28,8 +28,8 @@ for index,item in enumerate(research,1):
     description=str(item.get("description","")).strip()
     if not description: continue
     description=description[:3500]+"\n\nResearch sources:\n"+"\n".join("- "+str(x) for x in urls)
-    description+="\n\nNASA media credits (please verify each asset's usage notice before publishing):\n"
-    description+="\n".join("- "+str(a["credit"])+" — "+str(a["source_page"]) for a in media)
+    description+="\n\nMedia credits and licenses (verify each asset's usage terms before publishing):\n"
+    description+="\n".join("- "+str(a["credit"])+" — "+str(a["source_page"])+" | "+str(a.get("license","NASA usage guidelines"))+" "+str(a.get("license_url","")) for a in media)
     description+="\n\n"+" ".join(item.get("hashtags",[])[:5])
     records.append({
       "file_path":str(video.relative_to(ROOT)),
