@@ -30,6 +30,8 @@ jobs:
       name: YT_TOKEN_ID
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      NVIDIA_MODEL: meta/llama-3.1-8b-instruct
       EXA_API_KEY: ${{ secrets.EXA_AI }}
       NASA_API_KEY: ${{ secrets.nasa_api }}
       GEMINI_MODEL: gemini-3.1-flash-lite
