@@ -41,8 +41,12 @@ def exa_research(count):
             with urllib.request.urlopen(request,timeout=45) as response:
                 data=json.loads(response.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
-            detail=exc.read().decode("utf-8","replace")[:1000]
-            raise RuntimeError(f"Exa Search API returned HTTP {exc.code}: {detail}") from exc
+            detail=exc.read().decode("utf-8","replace")[:500]
+            print("EXA_QUERY_ERROR",exc.code,detail)
+            continue
+        except Exception as exc:
+            print("EXA_QUERY_ERROR",str(exc)[:300])
+            continue
         for item in data.get("results",[]):
             url=str(item.get("url","")).strip()
             if not url.startswith("https://") or url in seen: continue
@@ -180,7 +184,7 @@ def commons_assets_for_story(item, story_dir, existing_count=0):
                   "creator":credit,"credit":credit,"license":license_name,"license_url":license_url,
                   "rights_check":"Per-file Wikimedia Commons license metadata captured; attribution/share-alike terms must be followed"})
                 print("COMMONS_ASSET_OK",page.get("title"),license_name)
-                if existing_count+len(assets)>=7: return assets
+                if existing_count+len(assets)>=12: return assets
             except Exception as exc:
                 print("COMMONS_ASSET_SKIP",page.get("title"),str(exc)[:160])
     return assets
