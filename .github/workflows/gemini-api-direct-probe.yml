@@ -1,0 +1,67 @@
+name: GOT Gemini Direct Video API Probe
+
+on:
+  push:
+    branches:
+      - gemini-api-direct-probe-20261209
+  workflow_dispatch:
+    inputs:
+      gemini_model:
+        description: "Gemini model to test"
+        required: false
+        default: "gemini-2.5-flash"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  direct-video-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: YT_TOKEN_ID
+    env:
+      GEMINI_MODEL: ${{ inputs.gemini_model || 'gemini-2.5-flash' }}
+    steps:
+      - name: Checkout isolated probe branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Gemini worker dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --upgrade google-genai
+
+      - name: Download a small public MP4 test clip (no YouTube / yt-dlp)
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error \
+            "https://samplelib.com/lib/preview/mp4/sample-5s.mp4" \
+            --output probe-video.mp4
+          test -s probe-video.mp4
+          file probe-video.mp4
+          echo "Direct MP4 test clip downloaded."
+
+      - name: Run the isolated Gemini video SEO worker
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -euo pipefail
+          python gemini_worker.py \
+            --video probe-video.mp4 \
+            --output gemini_probe_result.json \
+            --model "$GEMINI_MODEL"
+
+      - name: Upload test result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-gemini-direct-api-probe
+          path: gemini_probe_result.json
+          if-no-files-found: ignore
+          retention-days: 7
