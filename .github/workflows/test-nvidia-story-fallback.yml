@@ -27,6 +27,31 @@ jobs:
       - name: Install production Python dependency
         run: python -m pip install --upgrade google-genai
 
+      - name: Test NASA image download and preview fallback
+        run: |
+          python - <<'PY'
+          import tempfile
+          from pathlib import Path
+          import space_shorts
+
+          with tempfile.TemporaryDirectory() as tmp:
+              folder = Path(tmp)
+              assets = space_shorts.nasa_assets_for_story(
+                  {"visual_scene_prompts": ["James Webb Space Telescope"]},
+                  folder,
+                  max_assets=2
+              )
+              print("NASA_DOWNLOAD_TEST_ASSETS:", len(assets))
+              print("NASA_DOWNLOAD_TEST_FILES:", [a["file"] for a in assets])
+              if not assets:
+                  raise SystemExit("FAIL: NASA returned no downloadable images.")
+              for asset in assets:
+                  path = folder / asset["file"]
+                  if not path.is_file() or path.stat().st_size < 1024:
+                      raise SystemExit("FAIL: NASA image file is missing or too small: " + str(path))
+              print("NASA_DOWNLOAD_TEST: PASS")
+          PY
+
       - name: Force Gemini skip and test production NVIDIA fallback
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
