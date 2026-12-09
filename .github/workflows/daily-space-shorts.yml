@@ -66,6 +66,8 @@ jobs:
           test -s voices/hi_IN-pratham-medium.onnx
           test -s voices/hi_IN-pratham-medium.onnx.json
           piper --help >/dev/null
+      - name: Validate Python pipeline syntax
+        run: python -m py_compile space_shorts.py prepare_space_upload.py upload.py
       - name: Generate research-based Hindi Shorts
         env:
           COUNT: ${{ github.event_name == 'schedule' && '10' || inputs.count }}
