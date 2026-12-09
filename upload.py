@@ -75,7 +75,7 @@ def main():
         path = (ROOT / item["file_path"]).resolve()
         if ROOT not in path.parents or not path.is_file():
             raise RuntimeError(f"Missing or unsafe video path: {path}")
-        if item.get("upload_allowed") is not True or item.get("license_status") not in ("authorized", "attribution_only"):
+        if item.get("upload_allowed") is not True or item.get("license_status") not in ("authorized", "attribution_only", "nasa_media_guidelines"):
             blocked += 1
             print(f"SKIP (upload gate not passed): {path.name}")
             continue
