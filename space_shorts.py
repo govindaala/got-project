@@ -90,11 +90,13 @@ def nasa_assets_for_story(item, story_dir, max_assets=12):
         try:
             found=nasa_search(query)
             print("NASA_SEARCH",repr(query),"RESULTS",len(found))
+            added_for_query=0
             for entry in found:
                 meta=(entry.get("data") or [{}])[0]
                 nid=meta.get("nasa_id")
                 if nid and nid not in seen and (meta.get("media_type") or "").lower()=="image":
-                    seen.add(nid); candidates.append(entry)
+                    seen.add(nid); candidates.append(entry); added_for_query+=1
+                    if added_for_query>=2: break
         except Exception as exc:
             print("NASA_SEARCH_ERROR",repr(query),str(exc)[:250])
     print("NASA_TOTAL_IMAGE_CANDIDATES",len(candidates))
@@ -360,7 +362,7 @@ def render_media_reel(assets, folder, voice, output, title, caption):
                  "-preset","veryfast","-pix_fmt","yuv420p",str(clip)])
         clips.append(clip)
     concat_file=folder/"concat.txt"
-    concat_file.write_text("".join("file '"+p.name+"'\\n" for p in clips),encoding="utf-8")
+    concat_file.write_text("".join("file '"+p.name+"'\n" for p in clips),encoding="utf-8")
     silent=folder/"reel.mp4"
     run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",str(concat_file),
          "-c","copy",str(silent)])
