@@ -82,7 +82,9 @@ for index,item in enumerate(research,1):
       "review_note":(
           "Every media asset has an explicit Public Domain, CC0, CC BY or CC BY-SA licence and licence URL."
           if all_media_auto_licensed else
-          "At least one asset lacks explicit reusable licence metadata. Review that exact media item before enabling upload."
+          ("A news/article webpage screenshot is included. Attribution is provided, but attribution alone does not grant reuse rights; obtain permission or document a valid legal basis before publication."
+           if any(a.get("asset_kind")=="news_page_screenshot" for a in media) else
+           "At least one asset lacks explicit reusable licence metadata. Review that exact media item before enabling upload.")
       )
     })
 (DEST/"metadata.json").write_text(json.dumps(records,ensure_ascii=False,indent=2),encoding="utf-8")
