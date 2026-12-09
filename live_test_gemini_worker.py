@@ -113,6 +113,17 @@ def main():
                 "total_token_count": getattr(usage, "total_token_count", None) if usage else None,
                 "thoughts_token_count": getattr(usage, "thoughts_token_count", None) if usage else None,
                 "cached_content_token_count": getattr(usage, "cached_content_token_count", None) if usage else None,
+                "tool_use_prompt_token_count": getattr(usage, "tool_use_prompt_token_count", None) if usage else None,
+                "prompt_tokens_details": (
+                    [item.model_dump(mode="json") if hasattr(item, "model_dump") else str(item)
+                     for item in (getattr(usage, "prompt_tokens_details", None) or [])]
+                    if usage else []
+                ),
+                "candidates_tokens_details": (
+                    [item.model_dump(mode="json") if hasattr(item, "model_dump") else str(item)
+                     for item in (getattr(usage, "candidates_tokens_details", None) or [])]
+                    if usage else []
+                ),
                 "usage_metadata_available": usage is not None,
             }
             usage_path = Path(args.usage_output)
