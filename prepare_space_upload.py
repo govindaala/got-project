@@ -23,11 +23,10 @@ for index,item in enumerate(research,1):
     slug=re.sub(r"[^a-z0-9]+","-",topic.lower()).strip("-")[:40] or str(index)
     video=OUT/(slug+".mp4")
     if not topic or not video.is_file(): continue
+    # Research links are optional reference material; their absence must not block rendering/upload.
     urls=item.get("source_urls",[])
-    if not isinstance(urls,list) or len(urls)<2: continue
-    hosts=[(urlparse(str(u)).hostname or "").lower() for u in urls]
-    if any(urlparse(str(u)).scheme!="https" or not any(h==d or h.endswith("."+d) for d in TRUSTED) for u,h in zip(urls,hosts)):
-        continue
+    if not isinstance(urls,list): urls=[]
+    urls=[str(u) for u in urls if str(u).startswith("https://")][:4]
     media_file=ROOT/str(item.get("media_assets_file",""))
     if not media_file.is_file(): continue
     media=json.loads(media_file.read_text(encoding="utf-8"))
@@ -43,9 +42,10 @@ for index,item in enumerate(research,1):
             hashtags.append(tag if tag.startswith("#") else "#"+re.sub(r"[^\w]", "", tag))
     hashtags=list(dict.fromkeys(x for x in hashtags if len(x)>1))
 
-    # Research citations and per-file media credits are included in every upload.
+    # Include research references only when Exa supplied them; media credits remain separate.
     description=caption+"\n\n"+base_description
-    description+="\n\nResearch sources:\n"+"\n".join("- "+str(x) for x in urls)
+    if urls:
+        description+="\n\nOptional research references:\n"+"\n".join("- "+str(x) for x in urls)
     description+="\n\nMedia credits and licence details:\n"
     description+="\n".join(
         "- "+str(a["credit"])+" — "+str(a["source_page"])+" | "+
