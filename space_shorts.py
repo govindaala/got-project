@@ -108,7 +108,7 @@ def generate_stories_with_fallback(prompt, gemini_model):
 
 def topic_key(value):
     """Normalize a topic label for repeat detection across separate runs."""
-    words=re.findall(r"[a-z0-9]+",str(value).lower())
+    words=re.findall(r"\\w+",str(value).casefold(),flags=re.UNICODE)
     ignored={"the","a","an","of","in","on","and","for","how","why","what","is","are","का","की","के","में","और","से","पर"}
     return " ".join(word for word in words if word not in ignored)
 
