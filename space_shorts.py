@@ -153,7 +153,7 @@ def commons_assets_for_story(item, story_dir, existing_count=0):
     queries=[str(x).strip() for x in terms if str(x).strip()]
     if not queries:
         queries=[str(item.get("topic","")),str(item.get("title",""))]
-    allowed=re.compile(r"^(public domain|cc0|cc by(?:-sa)?(?: 2\\.0| 3\\.0| 4\\.0)?)$",re.I)
+    allowed=re.compile(r"^(public domain|cc0|cc by(?:-sa)?(?: 2\.0| 3\.0| 4\.0)?)$",re.I)
     assets=[]
     for query in queries[:4]:
         params={"action":"query","generator":"search","gsrsearch":'filetype:bitmap "'+query+'"',
