@@ -22,8 +22,8 @@ A separate Hindi Shorts workflow for space, ISRO, NASA, astronomy and related sc
 ## Schedule and manual test
 
 - Daily schedule: 06:00 IST, 10 Shorts generated.
-- Manual run: choose 10, 12 or 15 videos and the YouTube visibility.
-- For the next test, choose **1?** The workflow currently offers 10, 12 or 15, so the smallest available batch is 10.
+- Manual run: choose 1, 10, 12 or 15 videos and the YouTube visibility. The default is one video for the next test.
+- For the next test, keep the default count at **1** and choose **private** visibility.
 - Start with private visibility and check the YouTube channel after the workflow completes.
 
 ## Secrets
