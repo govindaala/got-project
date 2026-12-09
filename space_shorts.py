@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exa research + Gemini Hindi scripts + NASA real media Shorts pipeline."""
-import argparse, json, os, re, subprocess, time, urllib.request, urllib.error
+import argparse, difflib, json, os, re, subprocess, time, urllib.request, urllib.error
 from pathlib import Path
 from urllib.parse import urlencode, quote
 
@@ -105,6 +105,31 @@ def generate_stories_with_fallback(prompt, gemini_model):
         return nvidia_generate(prompt)
     except Exception as exc:
         raise RuntimeError("All configured text-generation providers failed. Gemini and NVIDIA could not complete story generation.") from exc
+
+def topic_key(value):
+    """Normalize a topic label for repeat detection across separate runs."""
+    words=re.findall(r"[a-z0-9]+",str(value).lower())
+    ignored={"the","a","an","of","in","on","and","for","how","why","what","is","are","का","की","के","में","और","से","पर"}
+    return " ".join(word for word in words if word not in ignored)
+
+def topic_is_duplicate(topic, previous_topics):
+    """Reject exact and near-duplicate topics, not just identical wording."""
+    candidate=topic_key(topic)
+    if not candidate:
+        return True
+    candidate_words=set(candidate.split())
+    for previous in previous_topics:
+        old=topic_key(previous)
+        if not old:
+            continue
+        if candidate==old:
+            return True
+        old_words=set(old.split())
+        overlap=len(candidate_words & old_words)/max(1,len(candidate_words | old_words))
+        similarity=difflib.SequenceMatcher(None,candidate,old).ratio()
+        if overlap>=0.65 or similarity>=0.82:
+            return True
+    return False
 
 def parse_json_array(text):
     """Parse provider JSON, tolerating common Markdown fences without accepting other formats."""
@@ -508,7 +533,9 @@ def main():
       "When records are supplied, use them to verify and enrich the story. Never invent facts, dates, URLs, quotes or statistics. "
       "When no records are supplied, choose only evergreen, well-established space-science topics; avoid breaking news, current mission status, "
       "precise current dates and unsupported numerical claims. Never pretend a web source was checked. "
-      "Return a JSON array of up to "+str(args.count)+" distinct Hindi stories about space, ISRO, NASA, astronomy, planetary science, telescopes or space research. "
+      "Return a JSON array of up to "+str(args.count)+" Hindi stories. Every story must cover a DIFFERENT subject, not merely a different title or wording. " 
+      "Across separate runs, deliberately rotate to fresh subjects from the full range of space science: planets, moons, exoplanets, stars, galaxies, black holes, nebulae, comets, asteroids, solar physics, cosmology, space technology, human spaceflight, ISRO, NASA, telescopes and historic discoveries. "
+      "Do not repeatedly choose the same popular topic (for example black holes, Mars or the Moon) when other well-established subjects are available. "
       "Each item: topic; title (Hindi, <=70 chars); narration (85-115 Hindi words); caption; description; tags array; hashtags array; "
       "source_urls: zero or more exact URLs from supplied Exa records; source_notes; "
       "visual_scene_prompts: 10-12 short ENGLISH descriptions of different visual beats in narration order. "
@@ -519,11 +546,14 @@ def main():
       json.dumps(sources,ensure_ascii=False))
     result_text=generate_stories_with_fallback(prompt,args.model)
     items=parse_json_array(result_text)
-    allowed={s["url"] for s in sources}; cleaned=[]
+    allowed={s["url"] for s in sources}; cleaned=[]; batch_topics=[]
     for item in items:
         if not isinstance(item,dict): continue
         topic=str(item.get("topic","")).strip()
-        if not topic or topic.lower() in used: continue
+        if not topic or topic_is_duplicate(topic, used) or topic_is_duplicate(topic, batch_topics):
+            print("REPEATED_OR_TOO_SIMILAR_TOPIC_SKIPPED",topic)
+            continue
+        batch_topics.append(topic)
         urls=[]
         for url in item.get("source_urls",[]):
             if url in allowed and url not in urls: urls.append(url)
@@ -540,7 +570,11 @@ def main():
         ]
         item["visual_scene_prompts"]=(scenes+fallback)[:12]
         cleaned.append(item)
-    if not cleaned: raise RuntimeError("Gemini returned no reliable distinct stories.")
+    if not cleaned: raise RuntimeError("AI returned no reliable, genuinely new topics.")
+    # Record selected topics immediately, even if a later media/licensing gate prevents rendering.
+    # This prevents the next scheduled/manual run from selecting the same subject again.
+    used.update(str(item.get("topic","")).strip() for item in cleaned)
+    HISTORY.write_text(json.dumps({"used_topics":sorted(used)[-500:]},ensure_ascii=False,indent=2),encoding="utf-8")
     OUT.mkdir(exist_ok=True)
     (OUT/"exa_sources.json").write_text(json.dumps(sources,ensure_ascii=False,indent=2),encoding="utf-8")
     (OUT/"research.json").write_text(json.dumps(cleaned,ensure_ascii=False,indent=2),encoding="utf-8")
@@ -586,7 +620,6 @@ def main():
         print("VIDEO_READY",mp4,"VISUAL_SCENES",len(assets),"NASA_IMAGES",sum(1 for a in assets if a.get("nasa_id"))); rendered+=1
         used.add(str(item.get("topic","")).strip().lower())
     (OUT/"research.json").write_text(json.dumps(cleaned,ensure_ascii=False,indent=2),encoding="utf-8")
-    HISTORY.write_text(json.dumps({"used_topics":sorted(used)[-500:]},ensure_ascii=False,indent=2),encoding="utf-8")
     print("RESEARCH_READY",len(cleaned),"stories; rendered",rendered,"videos.")
 
 if __name__=="__main__": main()
