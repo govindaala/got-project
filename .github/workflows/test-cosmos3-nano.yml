@@ -2,6 +2,9 @@ name: Test NVIDIA Cosmos3 Nano Video API
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/test-cosmos3-nano.yml'
 
 permissions:
   contents: read
