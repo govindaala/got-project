@@ -1,0 +1,144 @@
+name: Test NVIDIA Cosmos3 Nano Video API
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-cosmos3:
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 15
+    steps:
+      - name: Generate a short vertical space video
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          python - <<'PY'
+          import base64
+          import json
+          import os
+          import shutil
+          import subprocess
+          import sys
+          import time
+          import urllib.error
+          import urllib.request
+
+          key = os.environ.get("NVIDIA_API_KEY", "").strip()
+          if not key:
+              print("FAIL: NVIDIA_API_KEY is missing or empty in environment YT_TOKEN_ID.")
+              sys.exit(1)
+
+          payload = {
+              "model_mode": "text2video",
+              "prompt": (
+                  "A scientifically inspired cinematic view of planet Saturn floating "
+                  "in deep black space, its rings slowly moving across the frame, "
+                  "distant stars, realistic planetary textures, smooth camera movement. "
+                  "No text, no labels, no logos. Vertical composition."
+              ),
+              "resolution": "480_9_16",
+              "num_frames": 25,
+              "num_inference_steps": 35,
+              "fps": 24
+          }
+
+          request = urllib.request.Request(
+              "https://ai.api.nvidia.com/v1/cosmos/nvidia/cosmos3-nano",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={
+                  "Authorization": "Bearer " + key,
+                  "Content-Type": "application/json",
+                  "Accept": "application/json"
+              },
+              method="POST"
+          )
+
+          print("Endpoint: NVIDIA Cosmos3 Nano")
+          print("Mode: text2video | Resolution: 480_9_16 | Frames: 25")
+          started = time.time()
+
+          try:
+              with urllib.request.urlopen(request, timeout=600) as response:
+                  raw = response.read()
+                  print("HTTP_STATUS:", response.status)
+          except urllib.error.HTTPError as exc:
+              body = exc.read().decode("utf-8", errors="replace")
+              body = body.replace(key, "[REDACTED]")
+              print("HTTP_STATUS:", exc.code)
+              print("NVIDIA_ERROR_BODY:", body[:4000])
+              if exc.code == 404:
+                  print("DIAGNOSIS: The documented Cosmos endpoint is not available to this request/account, or the route is not active.")
+              elif exc.code in (401, 403):
+                  print("DIAGNOSIS: API key authentication or endpoint permission issue.")
+              elif exc.code == 422:
+                  print("DIAGNOSIS: Request rejected; inspect NVIDIA's validation/safety error above.")
+              elif exc.code == 429:
+                  print("DIAGNOSIS: Rate limit or quota reached.")
+              sys.exit(1)
+          except Exception as exc:
+              print("REQUEST_ERROR:", type(exc).__name__, str(exc)[:500])
+              print("A timeout does not prove generation stopped; do not automatically submit the same request again.")
+              sys.exit(1)
+
+          print("RESPONSE_BYTES:", len(raw))
+          try:
+              data = json.loads(raw.decode("utf-8"))
+          except Exception as exc:
+              print("FAIL: Response was not valid JSON:", type(exc).__name__)
+              print(raw[:1000].decode("utf-8", errors="replace"))
+              sys.exit(1)
+
+          video = data.get("b64_video")
+          if not video:
+              print("FAIL: HTTP request succeeded but response contains no b64_video.")
+              print("Response keys:", sorted(data.keys()))
+              sys.exit(1)
+
+          try:
+              video_bytes = base64.b64decode(video, validate=True)
+          except Exception as exc:
+              print("FAIL: Could not decode b64_video:", type(exc).__name__)
+              sys.exit(1)
+
+          if len(video_bytes) < 1024:
+              print("FAIL: Decoded video is unexpectedly small:", len(video_bytes))
+              sys.exit(1)
+
+          output = "cosmos3_nano_test.mp4"
+          with open(output, "wb") as f:
+              f.write(video_bytes)
+
+          print("VIDEO_FILE:", output)
+          print("VIDEO_BYTES:", len(video_bytes))
+          print("GENERATION_SECONDS:", round(time.time() - started, 1))
+
+          ffprobe = shutil.which("ffprobe")
+          if ffprobe:
+              check = subprocess.run(
+                  [ffprobe, "-v", "error", "-show_entries", "format=duration,size",
+                   "-of", "json", output],
+                  capture_output=True, text=True
+              )
+              if check.returncode == 0:
+                  print("FFPROBE_VALIDATION:", check.stdout.strip())
+              else:
+                  print("WARNING: ffprobe could not validate the MP4:", check.stderr[:1000])
+                  sys.exit(1)
+          else:
+              print("WARNING: ffprobe not installed; skipped media validation.")
+
+          print("RESULT: COSMOS3 VIDEO GENERATED AND DECODED")
+          PY
+
+      - name: Upload generated MP4 artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cosmos3-nano-test-video
+          path: cosmos3_nano_test.mp4
+          if-no-files-found: error
+          retention-days: 7
