@@ -53,11 +53,14 @@ def exa_research(count):
     return results
 
 def nasa_search(query):
-    params={"q":query,"media_type":"image,video","page_size":30}
-    # NASA Image and Video Library is public; the key is optional and may be ignored by this endpoint.
-    key=os.environ.get("NASA_API_KEY")
-    if key: params["api_key"]=key
-    data=http_json(NASA_API+"/search?"+urlencode(params))
+    # images.nasa.gov is public; no API key is required for this library endpoint.
+    # The supported pagination parameter is page, not page_size.
+    params={"q":query,"media_type":"image,video","page":1}
+    try:
+        data=http_json(NASA_API+"/search?"+urlencode(params))
+    except urllib.error.HTTPError as exc:
+        detail=exc.read().decode("utf-8","replace")[:800]
+        raise RuntimeError(f"NASA Image Library search HTTP {exc.code}: {detail}") from exc
     return data.get("collection",{}).get("items",[])
 
 def nasa_assets_for_story(item, story_dir):
