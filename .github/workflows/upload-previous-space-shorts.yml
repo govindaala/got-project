@@ -24,7 +24,7 @@ jobs:
         with:
           name: got-daily-space-shorts-48356292831
           run-id: 48356292831
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-token: ${{ github.token }}
           path: .
       - uses: actions/setup-python@v5
         with:
