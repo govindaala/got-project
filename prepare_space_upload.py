@@ -24,7 +24,7 @@ for index,item in enumerate(research,1):
     media_file=ROOT/str(item.get("media_assets_file",""))
     if not media_file.is_file(): continue
     media=json.loads(media_file.read_text(encoding="utf-8"))
-    if len(media)<3 or any(not a.get("source_page") or not a.get("credit") for a in media): continue
+    if len(media)<1 or any(not a.get("source_page") or not a.get("credit") for a in media): continue
     description=str(item.get("description","")).strip()
     if not description: continue
     description=description[:3500]+"\n\nResearch sources:\n"+"\n".join("- "+str(x) for x in urls)
