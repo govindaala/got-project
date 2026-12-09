@@ -271,10 +271,11 @@ def main():
     for i,item in enumerate(cleaned[:args.count],1):
         name=re.sub(r"[^a-z0-9]+","-",item.get("topic","space").lower()).strip("-")[:40] or str(i)
         folder=OUT/name; folder.mkdir(parents=True,exist_ok=True)
-        assets=nasa_assets_for_story(item,folder)
-        if len(assets)<3:
-            extra=commons_assets_for_story(item,folder,existing_count=len(assets))
-            assets.extend(extra)
+        # Prefer per-file licensed Wikimedia Commons media so the upload gate
+        # can verify reuse rights. NASA media is fallback-only and may require review.
+        assets=commons_assets_for_story(item,folder)
+        if not assets:
+            assets=nasa_assets_for_story(item,folder)
         if len(assets)==0:
             print("VIDEO_SKIPPED",name,"No usable related media found; refusing unrelated filler.")
             continue
