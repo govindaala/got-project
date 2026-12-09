@@ -145,6 +145,55 @@ def nasa_assets_for_story(item, story_dir):
             continue
     return assets
 
+
+def commons_assets_for_story(item, story_dir, existing_count=0):
+    """Fallback to Wikimedia Commons files with reuse-compatible per-file licenses."""
+    terms=item.get("media_search_terms",[])
+    if isinstance(terms,str): terms=[terms]
+    queries=[str(x).strip() for x in terms if str(x).strip()]
+    if not queries:
+        queries=[str(item.get("topic","")),str(item.get("title",""))]
+    allowed=re.compile(r"^(public domain|cc0|cc by(?:-sa)?(?: 2\\.0| 3\\.0| 4\\.0)?)$",re.I)
+    assets=[]
+    for query in queries[:4]:
+        params={"action":"query","generator":"search","gsrsearch":'filetype:bitmap "'+query+'"',
+          "gsrnamespace":6,"gsrlimit":12,"prop":"imageinfo","iiprop":"url|extmetadata",
+          "iiurlwidth":1800,"format":"json"}
+        try:
+            data=http_json("https://commons.wikimedia.org/w/api.php?"+urlencode(params),
+              headers={"User-Agent":"GOT-SpaceShorts/1.0 (media attribution workflow)"})
+        except Exception as exc:
+            print("COMMONS_SEARCH_ERROR",repr(query),str(exc)[:180]); continue
+        pages=(data.get("query") or {}).get("pages") or {}
+        for page in pages.values():
+            info=(page.get("imageinfo") or [{}])[0]
+            meta=info.get("extmetadata") or {}
+            license_name=str((meta.get("LicenseShortName") or {}).get("value","")).strip()
+            license_url=str((meta.get("LicenseUrl") or {}).get("value","")).strip()
+            if not allowed.match(license_name) or not license_url:
+                continue
+            file_url=info.get("url","")
+            if not file_url.startswith("https://") or not re.search(r"\\.(?:jpe?g|png|webp)(?:$|\\?)",file_url,re.I):
+                continue
+            target=story_dir/(f"commons_{existing_count+len(assets)+1}.jpg")
+            try:
+                req=urllib.request.Request(file_url,headers={"User-Agent":"GOT-SpaceShorts/1.0"})
+                with urllib.request.urlopen(req,timeout=90) as response:
+                    blob=response.read(20*1024*1024+1)
+                if len(blob)>20*1024*1024 or len(blob)<2048: continue
+                target.write_bytes(blob)
+                artist=str((meta.get("Artist") or {}).get("value","")).strip()
+                credit=re.sub(r"<[^>]+>","",artist) if artist else "Wikimedia Commons contributor"
+                assets.append({"title":page.get("title",""),"media_type":"image","file":target.name,
+                  "source_page":"https://commons.wikimedia.org/wiki/"+quote(page.get("title","").replace(" ","_")),
+                  "creator":credit,"credit":credit,"license":license_name,"license_url":license_url,
+                  "rights_check":"Per-file Wikimedia Commons license metadata captured; attribution/share-alike terms must be followed"})
+                print("COMMONS_ASSET_OK",page.get("title"),license_name)
+                if existing_count+len(assets)>=7: return assets
+            except Exception as exc:
+                print("COMMONS_ASSET_SKIP",page.get("title"),str(exc)[:160])
+    return assets
+
 def render_media_reel(assets, folder, voice, output, title, caption):
     """Build a vertical multi-scene reel from downloaded NASA photos/videos."""
     clips=[]
@@ -224,7 +273,10 @@ def main():
         folder=OUT/name; folder.mkdir(parents=True,exist_ok=True)
         assets=nasa_assets_for_story(item,folder)
         if len(assets)<3:
-            print("VIDEO_SKIPPED",name,"Only",len(assets),"rights-screened NASA assets; refusing generic filler.")
+            extra=commons_assets_for_story(item,folder,existing_count=len(assets))
+            assets.extend(extra)
+        if len(assets)<3:
+            print("VIDEO_SKIPPED",name,"Only",len(assets),"licensed relevant assets; refusing generic filler.")
             continue
         (folder/"media_assets.json").write_text(json.dumps(assets,ensure_ascii=False,indent=2),encoding="utf-8")
         wav=folder/"voice.wav"
