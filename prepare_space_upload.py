@@ -12,6 +12,17 @@ AUTO_LICENSES={
     "public domain","pd","cc0","cc by 2.0","cc by 3.0","cc by 4.0",
     "cc by-sa 2.0","cc by-sa 3.0","cc by-sa 4.0"
 }
+NASA_MEDIA_GUIDELINES_URL="https://www.nasa.gov/nasa-brand-center/images-and-media/"
+
+def nasa_guideline_asset(asset):
+    return (
+        asset.get("rights_basis")=="nasa_media_guidelines"
+        and str(asset.get("source_page","")).startswith("https://images.nasa.gov/details/")
+        and asset.get("license")=="NASA Media Usage Guidelines"
+        and asset.get("license_url")==NASA_MEDIA_GUIDELINES_URL
+        and bool(asset.get("credit"))
+        and bool(asset.get("rights_check"))
+    )
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/"space_shorts_output"
 DEST=ROOT/"output_videos"
@@ -77,13 +88,14 @@ for index,item in enumerate(research,1):
         (
             str(a.get("license","")).strip().lower() in AUTO_LICENSES
             and str(a.get("license_url","")).startswith("https://")
-        ) or (
+        ) or nasa_guideline_asset(a) or (
             a.get("asset_kind")=="news_page_screenshot"
             and str(a.get("source_page","")).startswith("https://")
             and bool(a.get("credit"))
         )
         for a in media
     )
+    has_nasa_guideline_media=any(nasa_guideline_asset(a) for a in media)
     has_screenshot=any(a.get("asset_kind")=="news_page_screenshot" for a in media)
     all_media_auto_licensed=all(
         str(a.get("license","")).strip().lower() in AUTO_LICENSES
@@ -99,13 +111,15 @@ for index,item in enumerate(research,1):
       "hashtags":hashtags,
       "category_id":"28",
       "upload_allowed":bool(media_publishable),
-      "license_status":("authorized" if all_media_auto_licensed else ("attribution_only" if media_publishable and has_screenshot else "review_required")),
+      "license_status":("authorized" if all_media_auto_licensed else ("nasa_media_guidelines" if media_publishable and has_nasa_guideline_media else ("attribution_only" if media_publishable and has_screenshot else "review_required"))),
       "review_note":(
           "Every media asset has an explicit Public Domain, CC0, CC BY or CC BY-SA licence and licence URL."
           if all_media_auto_licensed else
-          ("Source-page screenshot will be published with publisher/page credit as requested; attribution does not itself establish permission or a copyright exception."
-           if media_publishable and has_screenshot else
-           "At least one asset lacks explicit reusable licence metadata. Review that exact media item before enabling upload.")
+          ("NASA-hosted media had no copyright/permission marker in its search metadata and is published under NASA Media Usage Guidelines for factual/editorial use, with attribution and no implied NASA endorsement."
+           if media_publishable and has_nasa_guideline_media else
+           ("Source-page screenshot will be published with publisher/page credit as requested; attribution does not itself establish permission or a copyright exception."
+            if media_publishable and has_screenshot else
+            "At least one asset lacks verified reusable-rights metadata. Review that exact media item before enabling upload."))
       )
     })
 (DEST/"metadata.json").write_text(json.dumps(records,ensure_ascii=False,indent=2),encoding="utf-8")
