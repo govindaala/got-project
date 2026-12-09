@@ -139,7 +139,7 @@ def render_media_reel(assets, folder, voice, output, title, caption):
                  "-vf",vf,"-an","-c:v","libx264","-preset","veryfast",str(clip)])
         clips.append(clip)
     concat_file=folder/"concat.txt"
-    concat_file.write_text("".join("file '"+p.name+"\n" for p in clips),encoding="utf-8")
+    concat_file.write_text("".join("file '"+p.name+"'\n" for p in clips),encoding="utf-8")
     silent=folder/"reel.mp4"
     run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",str(concat_file),
          "-c","copy",str(silent)])
