@@ -240,16 +240,30 @@ def nasa_assets_for_story(item, story_dir, max_assets=12):
             print("NASA_RIGHTS_SKIP",nasa_id); continue
         try:
             manifest=http_json(NASA_API+"/asset/"+quote(nasa_id,safe=""))
+            manifest_items=manifest.get("collection",{}).get("items",[])
             choices=[]
-            for f in manifest.get("collection",{}).get("items",[]):
-                href=f.get("href","")
+            for file_item in manifest_items:
+                href=str(file_item.get("href","")).strip()
                 low=href.lower().split("?")[0]
-                if href.startswith("https://") and low.endswith((".jpg",".jpeg",".png")):
+                if href.startswith("https://") and low.endswith((".jpg",".jpeg",".png",".webp",".gif",".tif",".tiff")):
                     choices.append(href)
-            if not choices: continue
+            # The NASA search result also exposes a preview image. Use it if the asset
+            # manifest has no directly downloadable still-image URL.
+            if not choices:
+                for link in entry.get("links",[]):
+                    href=str(link.get("href","")).strip()
+                    rel=str(link.get("rel","")).lower()
+                    low=href.lower().split("?")[0]
+                    if rel=="preview" and href.startswith("https://") and low.endswith((".jpg",".jpeg",".png",".webp",".gif")):
+                        choices.append(href)
+            if not choices:
+                sample=[str(x.get("href",""))[-90:] for x in manifest_items[:3]]
+                print("NASA_MANIFEST_NO_SUPPORTED_IMAGE",nasa_id,"files",len(manifest_items),"sample",sample,flush=True)
+                continue
             preferred=[u for u in choices if not re.search(r"thumb|small|medium",u.lower())]
             chosen=preferred[0] if preferred else choices[0]
-            ext=".png" if ".png" in chosen.lower() else ".jpg"
+            match=re.search(r"\\.(jpg|jpeg|png|webp|gif|tif|tiff)(?:$|\\?)",chosen.lower())
+            ext="."+match.group(1) if match else ".jpg"
             target=story_dir/("nasa_"+str(len(assets)+1)+ext)
             req=urllib.request.Request(chosen,headers={"User-Agent":"GOT-SpaceShorts/1.0"})
             with urllib.request.urlopen(req,timeout=90) as response:
@@ -287,15 +301,35 @@ def commons_assets_for_story(item, story_dir, existing_count=0):
             queries.append(phrase)
     allowed=re.compile(r"^(public domain|cc0|cc by(?:-sa)?(?: 2\.0| 3\.0| 4\.0)?)$",re.I)
     assets=[]
-    for query in queries[:12]:
+    rate_limited=False
+    for query in queries[:8]:
         params={"action":"query","generator":"search","gsrsearch":'filetype:bitmap '+query,
           "gsrnamespace":6,"gsrlimit":12,"prop":"imageinfo","iiprop":"url|extmetadata",
           "iiurlwidth":1800,"format":"json"}
-        try:
-            data=http_json("https://commons.wikimedia.org/w/api.php?"+urlencode(params),
-              headers={"User-Agent":"GOT-SpaceShorts/1.0 (media attribution workflow)"})
-        except Exception as exc:
-            print("COMMONS_SEARCH_ERROR",repr(query),str(exc)[:180]); continue
+        data=None
+        for attempt in range(3):
+            try:
+                data=http_json("https://commons.wikimedia.org/w/api.php?"+urlencode(params),
+                  headers={"User-Agent":"GOT-SpaceShorts/1.1 (https://github.com/govindaala/got-project)"})
+                break
+            except urllib.error.HTTPError as exc:
+                if exc.code==429 and attempt<2:
+                    delay=8*(attempt+1)
+                    print("COMMONS_RATE_LIMIT_RETRY",repr(query),"attempt",attempt+1,"sleep",delay,flush=True)
+                    time.sleep(delay)
+                    rate_limited=True
+                    continue
+                print("COMMONS_SEARCH_ERROR",repr(query),str(exc)[:180])
+                data=None
+                break
+            except Exception as exc:
+                print("COMMONS_SEARCH_ERROR",repr(query),str(exc)[:180])
+                data=None
+                break
+        if data is None:
+            if rate_limited: break
+            continue
+        time.sleep(1.5)
         pages=(data.get("query") or {}).get("pages") or {}
         for page in pages.values():
             info=(page.get("imageinfo") or [{}])[0]
