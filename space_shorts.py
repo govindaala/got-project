@@ -17,6 +17,7 @@ def run(args, text=None):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--count", type=int, choices=[10,12,15], default=10)
+    parser.add_argument("--model", default=os.getenv("GEMINI_MODEL", "gemini-3.8-flash"))
     args=parser.parse_args()
     client=genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     try: used={x.lower() for x in json.loads(HISTORY.read_text()).get("used_topics",[])}
@@ -26,7 +27,7 @@ def main():
       "Each object must have topic, title (Hindi catchy but factual, <=70 characters), narration (85-115 Hindi words), caption (Hindi on-screen caption), description (complete YouTube description in Hindi), tags (YouTube search tags), hashtags (relevant #hashtags), source_urls (at least two direct HTTPS links), "
       "source_notes (brief source context). You must write ALL metadata yourself: title, caption, description, tags and hashtags. Never leave these blank. Use confirmed facts, avoid speculation, prefer NASA/ISRO/ESA/science journals. "
       "Do not invent facts or links. Do not repeat these previously used topics: "+json.dumps(sorted(used)[-150:],ensure_ascii=False)+". Return JSON only.")
-    result=client.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt,
+    result=client.models.generate_content(model=args.model, contents=prompt,
       config=types.GenerateContentConfig(tools=[types.Tool(google_search=types.GoogleSearch())],
       response_mime_type="application/json"))
     items=json.loads((result.text or "").strip())
