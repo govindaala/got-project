@@ -10,13 +10,13 @@ on:
         required: true
         type: choice
         options: ["1", "10", "12", "15"]
-        default: "1"
+        default: "10"
       privacy:
         description: "YouTube visibility for rights-cleared videos"
         required: true
         type: choice
-        options: ["private", "unlisted", "public"]
-        default: "private"
+        options: ["public", "unlisted", "private"]
+        default: "public"
 permissions:
   contents: read
 concurrency:
@@ -37,7 +37,7 @@ jobs:
       YT_CLIENT_SECRETS_JSON: ${{ secrets.JSON1 }}
       YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
       YT_TOKEN: ${{ secrets.YT_TOKEN }}
-      PRIVACY: ${{ github.event_name == 'workflow_dispatch' && inputs.privacy || 'private' }}
+      PRIVACY: ${{ github.event_name == 'workflow_dispatch' && inputs.privacy || 'public' }}
     steps:
       - uses: actions/checkout@v4
       - name: Restore topic history
