@@ -329,35 +329,37 @@ def screenshot_source_pages(item, story_dir, max_pages=2):
     return assets
 
 def render_media_reel(assets, folder, voice, output, title, caption):
-    """Build a vertical multi-scene reel from downloaded NASA photos/videos."""
-    clips=[]
-    for index,asset in enumerate(assets,1):
-        source=folder/asset["file"]
-        clip=folder/f"scene_{index:02d}.mp4"
-        if asset["media_type"]=="image":
-            vf=("scale=1200:2134:force_original_aspect_ratio=increase,"
-                "crop=1080:1920,zoompan=z='min(zoom+0.0008,1.08)':d=75:"
-                "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=25,"
-                "format=yuv420p")
-            run(["ffmpeg","-y","-loglevel","error","-loop","1","-i",str(source),
-                 "-vf",vf,"-t","3","-an","-c:v","libx264","-preset","veryfast",str(clip)])
-        else:
-            vf=("scale=1080:1920:force_original_aspect_ratio=increase,"
-                "crop=1080:1920,setsar=1,fps=25,format=yuv420p")
-            run(["ffmpeg","-y","-loglevel","error","-i",str(source),"-t","3",
-                 "-vf",vf,"-an","-c:v","libx264","-preset","veryfast",str(clip)])
-        clips.append(clip)
-    concat_file=folder/"concat.txt"
-    concat_file.write_text("".join("file '"+p.name+"'\n" for p in clips),encoding="utf-8")
-    silent=folder/"reel.mp4"
-    run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",str(concat_file),
-         "-c","copy",str(silent)])
-    # Narration-led output. The video is extended by looping the montage if narration runs longer.
+    """Give every downloaded asset its own timed scene across the narration."""
+    if not assets: raise RuntimeError("Cannot render a reel without visual assets.")
     probe=subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration",
       "-of","default=noprint_wrappers=1:nokey=1",str(voice)],text=True)
     duration=float(probe.strip())+0.5
-    # Pass Unicode title through a UTF-8 text file. Inline drawtext text= breaks
-    # on filter-special characters such as colon, comma, percent and backslash.
+    scene_duration=duration/len(assets)
+    clips=[]
+    for index,asset in enumerate(assets,1):
+        source=folder/asset["file"]
+        clip=folder/("scene_%02d.mp4" % index)
+        frames=max(25,int(round(scene_duration*25)))
+        if asset.get("media_type")=="image":
+            vf=("scale=1200:2134:force_original_aspect_ratio=increase,"
+                "crop=1080:1920,zoompan=z='min(zoom+0.00035,1.08)':d="+str(frames)+
+                ":x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=25,"
+                "format=yuv420p")
+            run(["ffmpeg","-y","-loglevel","error","-loop","1","-i",str(source),
+                 "-vf",vf,"-t",str(scene_duration),"-an","-c:v","libx264",
+                 "-preset","veryfast","-pix_fmt","yuv420p",str(clip)])
+        else:
+            vf=("scale=1080:1920:force_original_aspect_ratio=increase,"
+                "crop=1080:1920,setsar=1,fps=25,format=yuv420p")
+            run(["ffmpeg","-y","-loglevel","error","-stream_loop","-1","-i",str(source),
+                 "-vf",vf,"-t",str(scene_duration),"-an","-c:v","libx264",
+                 "-preset","veryfast","-pix_fmt","yuv420p",str(clip)])
+        clips.append(clip)
+    concat_file=folder/"concat.txt"
+    concat_file.write_text("".join("file '"+p.name+"'\\n" for p in clips),encoding="utf-8")
+    silent=folder/"reel.mp4"
+    run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",str(concat_file),
+         "-c","copy",str(silent)])
     title_file=folder/"overlay_title.txt"
     title_file.write_text(str(title).replace("\\n"," ").strip(),encoding="utf-8")
     vf=("scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
@@ -365,9 +367,10 @@ def render_media_reel(assets, folder, voice, output, title, caption):
         "drawtext=fontfile=/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf:"
         "textfile="+str(title_file)+":fontcolor=white:fontsize=48:x=70:y=1430:"
         "line_spacing=12,format=yuv420p")
-    run(["ffmpeg","-y","-loglevel","error","-stream_loop","-1","-i",str(silent),"-i",str(voice),
+    run(["ffmpeg","-y","-loglevel","error","-i",str(silent),"-i",str(voice),
       "-vf",vf,"-t",str(duration),"-c:v","libx264","-preset","veryfast","-c:a","aac",
       "-shortest",str(output)])
+
 
 def main():
     parser=argparse.ArgumentParser()
@@ -378,14 +381,18 @@ def main():
     client=genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     try: used={x.lower() for x in json.loads(HISTORY.read_text()).get("used_topics",[])}
     except Exception: used=set()
-    prompt=("You are the Hindi science editor for factual YouTube Shorts. Use ONLY supplied Exa source records; "
-      "do not invent facts, dates, URLs, quotes or statistics. Return a JSON array of up to "+str(args.count)+
-      " distinct supported stories about space, ISRO, NASA, astronomy, planetary science, telescopes or space research. "
-      "Each item: topic; title (Hindi, <=70 chars); narration (85-115 Hindi words); caption; description; "
-      "tags array; hashtags array; source_urls (at least two exact supplied URLs); source_notes; "
-      "media_search_terms: 3-5 concise ENGLISH search phrases for finding matching NASA photos/videos (e.g. exact mission name, telescope, planet, spacecraft). "
+    prompt=("You are the Hindi science editor for factual YouTube Shorts. Exa records are optional references, not mandatory citations. "
+      "When records are supplied, use them to verify and enrich the story. Never invent facts, dates, URLs, quotes or statistics. "
+      "When no records are supplied, choose only evergreen, well-established space-science topics; avoid breaking news, current mission status, "
+      "precise current dates and unsupported numerical claims. Never pretend a web source was checked. "
+      "Return a JSON array of up to "+str(args.count)+" distinct Hindi stories about space, ISRO, NASA, astronomy, planetary science, telescopes or space research. "
+      "Each item: topic; title (Hindi, <=70 chars); narration (85-115 Hindi words); caption; description; tags array; hashtags array; "
+      "source_urls: zero or more exact URLs from supplied Exa records; source_notes; "
+      "visual_scene_prompts: 10-12 short ENGLISH descriptions of different visual beats in narration order. "
+      "Visuals are for viewer engagement, not proof of the exact mission. Use varied general space imagery where suitable. "
+      "Do not require every visual to depict the named mission and do not claim generic imagery is footage of the specific event. "
       "Do not repeat these topics: "+json.dumps(sorted(used)[-150:],ensure_ascii=False)+
-      ". Return fewer if sources do not support the stories. JSON only.\nEXA SOURCE RECORDS:\n"+
+      ". Return fewer only if you cannot make a reliable story. JSON only.\\nOPTIONAL EXA REFERENCE RECORDS:\\n"+
       json.dumps(sources,ensure_ascii=False))
     result=client.models.generate_content(model=args.model,contents=prompt,
       config={"response_mime_type":"application/json"})
@@ -399,9 +406,20 @@ def main():
         urls=[]
         for url in item.get("source_urls",[]):
             if url in allowed and url not in urls: urls.append(url)
-        if len(urls)<2: continue
-        item["source_urls"]=urls[:4]; cleaned.append(item)
-    if not cleaned: raise RuntimeError("Gemini returned no distinct stories supported by two exact Exa URLs.")
+        item["source_urls"]=urls[:4]
+        scenes=item.get("visual_scene_prompts",[]) or item.get("media_search_terms",[])
+        if isinstance(scenes,str): scenes=[scenes]
+        scenes=[str(x).strip() for x in scenes if str(x).strip()]
+        fallback=[
+          "wide view of a spiral galaxy in deep space","planet surface landscape from orbit",
+          "space telescope observing distant stars","nebula and star field in deep space",
+          "spacecraft orbiting a planet","Earth seen from space",
+          "astronaut working outside a spacecraft","close view of the Sun and solar activity",
+          "lunar landscape with craters","distant planets and stars"
+        ]
+        item["visual_scene_prompts"]=(scenes+fallback)[:12]
+        cleaned.append(item)
+    if not cleaned: raise RuntimeError("Gemini returned no reliable distinct stories.")
     OUT.mkdir(exist_ok=True)
     (OUT/"exa_sources.json").write_text(json.dumps(sources,ensure_ascii=False,indent=2),encoding="utf-8")
     (OUT/"research.json").write_text(json.dumps(cleaned,ensure_ascii=False,indent=2),encoding="utf-8")
@@ -409,22 +427,27 @@ def main():
     for i,item in enumerate(cleaned[:args.count],1):
         name=re.sub(r"[^a-z0-9]+","-",item.get("topic","space").lower()).strip("-")[:40] or str(i)
         folder=OUT/name; folder.mkdir(parents=True,exist_ok=True)
-        # Prefer per-file licensed Wikimedia Commons media so the upload gate
-        # can verify reuse rights. NASA media is fallback-only and may require review.
-        assets=commons_assets_for_story(item,folder)
+        # NASA still images first; target 10-12 distinct visual scenes per story.
+        assets=nasa_assets_for_story(item,folder,max_assets=12)
+        if len(assets)<10:
+            print("NASA_IMAGE_SHORTFALL",name,"got",len(assets),"target 10-12; filling with licensed Commons images.")
+            extra=commons_assets_for_story(item,folder,existing_count=len(assets))
+            seen_titles={str(a.get("title","")).lower() for a in assets}
+            for asset in extra:
+                key=str(asset.get("title","")).lower()
+                if key not in seen_titles:
+                    assets.append(asset); seen_titles.add(key)
+                if len(assets)>=12: break
+        if len(assets)<10:
+            print("VISUAL_SCENE_WARNING",name,"only",len(assets),"unique images found; rendering with available scenes.")
         if not assets:
-            assets=nasa_assets_for_story(item,folder)
-        if not assets:
-            # Internet Archive is a further fallback; accept only item-level reusable licences.
             assets=internet_archive_assets_for_story(item,folder,max_assets=3)
-        if not assets:
-            # Last resort: capture the actual source pages already cited by Exa/Gemini.
+        if not assets and item.get("source_urls"):
             assets=screenshot_source_pages(item,folder,max_pages=2)
-        if len(assets)==0:
-            print("VIDEO_SKIPPED",name,"No related media or source-page screenshot could be captured.")
+        if not assets:
+            print("VIDEO_SKIPPED",name,"No usable visual assets could be downloaded.")
             continue
-        # One or two related assets are enough; pan/zoom creates multiple scenes.
-        print("MEDIA_ACCEPTED",name,"assets",len(assets),"; minimum is 1")
+        print("MEDIA_ACCEPTED",name,"assets",len(assets),"; target is 10-12 distinct still-image scenes")
         (folder/"media_assets.json").write_text(json.dumps(assets,ensure_ascii=False,indent=2),encoding="utf-8")
         wav=folder/"voice.wav"
         run(["piper","--model",str(VOICE),"--output_file",str(wav)],str(item["narration"]))
@@ -432,7 +455,7 @@ def main():
         render_media_reel(assets,folder,wav,mp4,str(item.get("title",""))[:55],str(item.get("caption",""))[:90])
         item["media_credits"]=[a["credit"]+" — "+a["source_page"] for a in assets]
         item["media_assets_file"]=str((folder/"media_assets.json").relative_to(ROOT))
-        print("VIDEO_READY",mp4,"NASA_ASSETS",len(assets)); rendered+=1
+        print("VIDEO_READY",mp4,"VISUAL_SCENES",len(assets),"NASA_IMAGES",sum(1 for a in assets if a.get("nasa_id"))); rendered+=1
         used.add(str(item.get("topic","")).strip().lower())
     (OUT/"research.json").write_text(json.dumps(cleaned,ensure_ascii=False,indent=2),encoding="utf-8")
     HISTORY.write_text(json.dumps({"used_topics":sorted(used)[-500:]},ensure_ascii=False,indent=2),encoding="utf-8")
