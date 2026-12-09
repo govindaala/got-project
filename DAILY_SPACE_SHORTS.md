@@ -14,7 +14,7 @@ A separate Hindi Shorts workflow for space, ISRO, NASA, astronomy and related sc
 ## Upload behavior
 
 - Upload is automatic for scheduled and manual runs; there is no separate publish toggle.
-- Visibility defaults to **private**. A manual run may choose private, unlisted or public.
+- Visibility defaults to **public**. A manual run may choose public, unlisted or private. Scheduled uploads are also public.
 - Assets with explicit Public Domain, CC0, CC BY or CC BY-SA licence metadata and a licence URL can pass the automatic upload gate. The renderer searches this licensed Commons media first.
 - NASA-library assets without clear item-level licence metadata, and any other unclear media, remain review_required and are not uploaded automatically. This is intentional: NASA may host third-party copyrighted content, and NASA's permission to display it does not automatically grant reuse rights to others.
 - If no video passes the rights gate, the workflow reports that nothing was uploaded and retains the generated videos and metadata in its artifact.
@@ -22,9 +22,9 @@ A separate Hindi Shorts workflow for space, ISRO, NASA, astronomy and related sc
 ## Schedule and manual test
 
 - Daily schedule: 06:00 IST, 10 Shorts generated.
-- Manual run: choose 1, 10, 12 or 15 videos and the YouTube visibility. The default is one video for the next test.
-- For the next test, keep the default count at **1** and choose **private** visibility.
-- Start with private visibility and check the YouTube channel after the workflow completes.
+- Manual run: choose 1, 10, 12 or 15 videos and the YouTube visibility. The default is 10 videos for the next test.
+- For the next test, keep the default count at **10** and choose **public** visibility.
+- Videos that pass the media rights gate will be published publicly on YouTube as soon as the upload succeeds.
 
 ## Secrets
 
