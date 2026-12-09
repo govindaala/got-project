@@ -233,7 +233,7 @@ def render_media_reel(assets, folder, voice, output, title, caption):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("--count",type=int,choices=[10,12,15],default=10)
+    parser.add_argument("--count",type=int,choices=[1,10,12,15],default=1)
     parser.add_argument("--model",default=os.getenv("GEMINI_MODEL","gemini-3.1-flash-lite"))
     args=parser.parse_args()
     sources=exa_research(args.count)
