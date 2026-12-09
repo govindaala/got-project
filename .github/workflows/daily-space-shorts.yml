@@ -9,8 +9,8 @@ on:
         description: "Number of Shorts to generate"
         required: true
         type: choice
-        options: ["10", "12", "15"]
-        default: "10"
+        options: ["1", "10", "12", "15"]
+        default: "1"
       privacy:
         description: "YouTube visibility for rights-cleared videos"
         required: true
