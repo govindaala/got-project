@@ -9,9 +9,9 @@ DEST=ROOT/"output_videos"
 research=json.loads((OUT/"research.json").read_text(encoding="utf-8"))
 DEST.mkdir(exist_ok=True)
 records=[]
-for item in research:
+for index, item in enumerate(research, 1):
     topic=str(item.get("topic","")).strip()
-    slug=re.sub(r"[^a-z0-9]+","-",topic.lower()).strip("-")[:40]
+    slug=re.sub(r"[^a-z0-9]+","-",topic.lower()).strip("-")[:40] or str(index)
     video=OUT/(slug+".mp4")
     if not topic or not video.is_file():
         continue
