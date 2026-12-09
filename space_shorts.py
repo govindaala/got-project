@@ -235,9 +235,13 @@ def nasa_assets_for_story(item, story_dir, max_assets=12):
         title=str(meta.get("title",""))
         description=str(meta.get("description",""))
         creator=str(meta.get("secondary_creator") or meta.get("photographer") or "NASA")
-        rights_text=(title+" "+description+" "+creator).lower()
-        if re.search(r"all rights reserved|used with permission|copyrighted material|©\s*(?:19|20)\d{2}",rights_text):
-            print("NASA_RIGHTS_SKIP",nasa_id); continue
+        rights_text=(title+" "+description+" "+creator+" "+
+                     str(meta.get("photographer",""))+" "+
+                     str(meta.get("secondary_creator",""))).lower()
+        # NASA permits factual/editorial reuse of its own material, but excludes
+        # third-party copyrighted items. Keep any explicit rights warning blocked.
+        if re.search(r"copyright|all rights?|used with permission|permission granted|©",rights_text):
+            print("NASA_RIGHTS_SKIP",nasa_id,"explicit copyright/permission marker"); continue
 
         choices=[]
         manifest_items=[]
@@ -301,7 +305,10 @@ def nasa_assets_for_story(item, story_dir, max_assets=12):
                   "nasa_id":nasa_id,"title":title,"media_type":"image",
                   "file":target.name,"source_page":"https://images.nasa.gov/details/"+nasa_id,
                   "creator":creator,"credit":"NASA / "+creator if creator!="NASA" else "NASA",
-                  "rights_check":"NASA library record had no explicit item-level copyright warning; confirm NASA media guidance and third-party credit before publication."
+                  "license":"NASA Media Usage Guidelines",
+                  "license_url":"https://www.nasa.gov/nasa-brand-center/images-and-media/",
+                  "rights_basis":"nasa_media_guidelines",
+                  "rights_check":"NASA search metadata contained no explicit copyright or permission marker; factual/editorial reuse follows NASA Media Usage Guidelines, with source credit and no implied NASA endorsement."
                 })
                 print("NASA_IMAGE_OK",nasa_id,title[:100],"source","preview" if "links" in entry and chosen in [x.get("href") for x in entry.get("links",[]) if x.get("rel")=="preview"] else "asset",flush=True)
                 downloaded=True
