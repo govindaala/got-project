@@ -24,7 +24,10 @@ for index, item in enumerate(research, 1):
     hosts=[(urlparse(str(u)).hostname or "").lower() for u in urls]
     if any(urlparse(str(u)).scheme != "https" or not any(h == d or h.endswith("."+d) for d in TRUSTED) for u,h in zip(urls,hosts)):
         continue
-    description=str(item.get("source_notes",""))[:800]+"\n\nस्रोत / Sources:\n"+"\n".join("- "+str(u) for u in urls)
+    description=str(item.get("description","")).strip()
+    if not description:
+        continue
+    description=description[:4000]+"\n\nस्रोत / Sources:\n"+"\n".join("- "+str(u) for u in urls)
     description+="\n\n"+" ".join(item.get("hashtags",[])[:5])
     records.append({
         "file_path":str(video.relative_to(ROOT)),
