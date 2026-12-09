@@ -110,7 +110,7 @@ def parse_json_array(text):
     """Parse provider JSON, tolerating common Markdown fences without accepting other formats."""
     cleaned=text.strip()
     if cleaned.startswith("```"):
-        cleaned=re.sub(r"^\`\`\`(?:json)?\\s*|\\s*\`\`\`$", "", cleaned, flags=re.I)
+        cleaned=re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned, flags=re.I)
     data=json.loads(cleaned)
     if not isinstance(data,list):
         raise RuntimeError("AI response was not a JSON array.")
