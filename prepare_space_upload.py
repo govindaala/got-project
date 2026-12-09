@@ -2,6 +2,9 @@
 """Build the existing rights-gated uploader manifest for generated space Shorts."""
 import json, re
 from pathlib import Path
+from urllib.parse import urlparse
+
+TRUSTED = ("nasa.gov", "isro.gov.in", "esa.int", "jaxa.jp", "noaa.gov", "nature.com", "science.org", "arxiv.org", "nsf.gov", "gov.in")
 
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/"space_shorts_output"
@@ -17,6 +20,9 @@ for index, item in enumerate(research, 1):
         continue
     urls=item.get("source_urls",[])
     if not isinstance(urls,list) or len(urls)<2:
+        continue
+    hosts=[(urlparse(str(u)).hostname or "").lower() for u in urls]
+    if any(urlparse(str(u)).scheme != "https" or not any(h == d or h.endswith("."+d) for d in TRUSTED) for u,h in zip(urls,hosts)):
         continue
     description=str(item.get("source_notes",""))[:800]+"\n\nस्रोत / Sources:\n"+"\n".join("- "+str(u) for u in urls)
     description+="\n\n"+" ".join(item.get("hashtags",[])[:5])
