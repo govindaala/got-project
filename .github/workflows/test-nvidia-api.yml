@@ -2,6 +2,9 @@ name: Test NVIDIA API Key
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/test-nvidia-api.yml'
 
 permissions:
   contents: read
@@ -27,7 +30,7 @@ jobs:
               raise SystemExit(1)
 
           payload = json.dumps({
-              "model": "deepseek-ai/deepseek-v4-flash",
+              "model": "nvidia/nemotron-3.5-bolt-e4b",
               "messages": [{"role": "user", "content": "Reply with exactly: NVIDIA API test successful"}],
               "max_tokens": 20,
               "temperature": 0
