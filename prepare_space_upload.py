@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
-"""Build a review-gated manifest; research citations do not grant media reuse rights."""
+"""Build a YouTube manifest with SEO metadata and a strict per-asset rights gate."""
 import json, re
 from pathlib import Path
 from urllib.parse import urlparse
 
 TRUSTED=("nasa.gov","isro.gov.in","esa.int","jaxa.jp","noaa.gov","nature.com","science.org","arxiv.org","nsf.gov","gov.in")
+# Auto-publish only media with a clear, reusable licence. NASA-library records
+# without item-level rights metadata remain review_required; NASA can host
+# third-party material even when NASA itself has permission to display it.
+AUTO_LICENSES={
+    "public domain","pd","cc0","cc by 2.0","cc by 3.0","cc by 4.0",
+    "cc by-sa 2.0","cc by-sa 3.0","cc by-sa 4.0"
+}
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/"space_shorts_output"
 DEST=ROOT/"output_videos"
@@ -25,21 +32,51 @@ for index,item in enumerate(research,1):
     if not media_file.is_file(): continue
     media=json.loads(media_file.read_text(encoding="utf-8"))
     if len(media)<1 or any(not a.get("source_page") or not a.get("credit") for a in media): continue
-    description=str(item.get("description","")).strip()
-    if not description: continue
-    description=description[:3500]+"\n\nResearch sources:\n"+"\n".join("- "+str(x) for x in urls)
-    description+="\n\nMedia credits and licenses (verify each asset's usage terms before publishing):\n"
-    description+="\n".join("- "+str(a["credit"])+" — "+str(a["source_page"])+" | "+str(a.get("license","NASA usage guidelines"))+" "+str(a.get("license_url","")) for a in media)
-    description+="\n\n"+" ".join(item.get("hashtags",[])[:5])
+
+    caption=str(item.get("caption","")).strip()
+    base_description=str(item.get("description","")).strip()
+    if not caption or not base_description: continue
+    hashtags=[]
+    for tag in item.get("hashtags",[])[:8]:
+        tag=str(tag).strip()
+        if tag:
+            hashtags.append(tag if tag.startswith("#") else "#"+re.sub(r"[^\\w]", "", tag))
+    hashtags=list(dict.fromkeys(x for x in hashtags if len(x)>1))
+
+    # Research citations and per-file media credits are included in every upload.
+    description=caption+"\n\n"+base_description
+    description+="\n\nResearch sources:\n"+"\n".join("- "+str(x) for x in urls)
+    description+="\n\nMedia credits and licence details:\n"
+    description+="\n".join(
+        "- "+str(a["credit"])+" — "+str(a["source_page"])+" | "+
+        str(a.get("license","Rights review required"))+" "+str(a.get("license_url",""))
+        for a in media
+    )
+    if hashtags:
+        description+="\n\n"+" ".join(hashtags)
+
+    all_media_auto_licensed=all(
+        str(a.get("license","")).strip().lower() in AUTO_LICENSES
+        and str(a.get("license_url","")).startswith("https://")
+        for a in media
+    )
     records.append({
       "file_path":str(video.relative_to(ROOT)),
       "title":str(item.get("title",topic))[:100],
+      "caption":caption,
       "description":description[:5000],
-      "tags":[str(t)[:40] for t in item.get("tags",[])[:15]],
+      "tags":[str(t).lstrip("#")[:40] for t in item.get("tags",[])[:15]],
+      "hashtags":hashtags,
       "category_id":"28",
-      "upload_allowed":False,
-      "license_status":"review_required",
-      "review_note":"NASA library record must be checked for third-party copyright and applicable usage restrictions before manual authorization."
+      "upload_allowed":bool(all_media_auto_licensed),
+      "license_status":"authorized" if all_media_auto_licensed else "review_required",
+      "review_note":(
+          "Every media asset has an explicit Public Domain, CC0, CC BY or CC BY-SA licence and licence URL."
+          if all_media_auto_licensed else
+          "At least one asset lacks explicit reusable licence metadata. Review that exact media item before enabling upload."
+      )
     })
 (DEST/"metadata.json").write_text(json.dumps(records,ensure_ascii=False,indent=2),encoding="utf-8")
-print("Prepared",len(records),"Shorts for manual media-rights review. Upload is blocked until each asset is verified.")
+ready=sum(1 for x in records if x["upload_allowed"])
+blocked=len(records)-ready
+print(f"Prepared {len(records)} Shorts: {ready} rights-cleared for automatic upload, {blocked} held for rights review.")
