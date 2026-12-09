@@ -262,7 +262,7 @@ def nasa_assets_for_story(item, story_dir, max_assets=12):
                 continue
             preferred=[u for u in choices if not re.search(r"thumb|small|medium",u.lower())]
             chosen=preferred[0] if preferred else choices[0]
-            match=re.search(r"\\.(jpg|jpeg|png|webp|gif|tif|tiff)(?:$|\\?)",chosen.lower())
+            match=re.search(r"\.(jpg|jpeg|png|webp|gif|tif|tiff)(?:$|\?)",chosen.lower())
             ext="."+match.group(1) if match else ".jpg"
             target=story_dir/("nasa_"+str(len(assets)+1)+ext)
             req=urllib.request.Request(chosen,headers={"User-Agent":"GOT-SpaceShorts/1.0"})
