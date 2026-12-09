@@ -55,6 +55,15 @@ for index,item in enumerate(research,1):
     if hashtags:
         description+="\n\n"+" ".join(hashtags)
 
+    upload_tags=[]
+    tag_chars=0
+    for raw_tag in item.get("tags",[]):
+        tag=re.sub(r"\\s+"," ",str(raw_tag).lstrip("#")).strip()[:40]
+        extra=len(tag)+(1 if upload_tags else 0)
+        if tag and tag_chars+extra<=500:
+            upload_tags.append(tag)
+            tag_chars+=extra
+
     all_media_auto_licensed=all(
         str(a.get("license","")).strip().lower() in AUTO_LICENSES
         and str(a.get("license_url","")).startswith("https://")
@@ -65,7 +74,7 @@ for index,item in enumerate(research,1):
       "title":str(item.get("title",topic))[:100],
       "caption":caption,
       "description":description[:5000],
-      "tags":[str(t).lstrip("#")[:40] for t in item.get("tags",[])[:15]],
+      "tags":upload_tags,
       "hashtags":hashtags,
       "category_id":"28",
       "upload_allowed":bool(all_media_auto_licensed),
