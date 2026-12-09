@@ -195,6 +195,96 @@ def commons_assets_for_story(item, story_dir, existing_count=0):
     return assets
 
 
+
+def internet_archive_assets_for_story(item, story_dir, max_assets=3):
+    """Find and download Internet Archive videos only when item-level reuse rights are explicit."""
+    terms=item.get("media_search_terms",[])
+    if isinstance(terms,str): terms=[terms]
+    terms=[str(x).strip() for x in terms if str(x).strip()]
+    for fallback in (item.get("topic",""),item.get("title","")):
+        fallback=str(fallback).strip()
+        if fallback and fallback.isascii() and fallback not in terms:
+            terms.append(fallback)
+    if not terms:
+        terms=["space science astronomy"]
+    candidates=[]; seen=set()
+    for term in terms[:4]:
+        safe=term.replace("\\"," ").replace('"',' ').strip()
+        if not safe: continue
+        query='mediatype:movies AND (title:"'+safe+'" OR subject:"'+safe+'" OR description:"'+safe+'")'
+        params=[("q",query),("fl[]","identifier"),("fl[]","title"),("fl[]","licenseurl"),
+                ("fl[]","rights"),("fl[]","creator"),("rows","8"),("output","json")]
+        try:
+            data=http_json("https://archive.org/advancedsearch.php?"+urlencode(params),
+              headers={"User-Agent":"GOT-SpaceShorts/1.0 (automated media search)"})
+            docs=data.get("response",{}).get("docs",[])
+            print("IA_SEARCH",repr(term),"RESULTS",len(docs))
+            for doc in docs:
+                ident=str(doc.get("identifier","")).strip()
+                if ident and ident not in seen:
+                    seen.add(ident); candidates.append(doc)
+        except Exception as exc:
+            print("IA_SEARCH_ERROR",repr(term),str(exc)[:200])
+    assets=[]
+    for doc in candidates:
+        ident=doc["identifier"]
+        try:
+            metadata=http_json("https://archive.org/metadata/"+quote(ident,safe=""),
+              headers={"User-Agent":"GOT-SpaceShorts/1.0 (automated media metadata)"})
+            meta=metadata.get("metadata") or {}
+            license_url=str(meta.get("licenseurl") or doc.get("licenseurl") or "").strip()
+            rights=str(meta.get("rights") or doc.get("rights") or "").strip()
+            license_url=license_url.replace("http://creativecommons.org/","https://creativecommons.org/")
+            license_low=license_url.lower().rstrip("/")
+            license_name=""
+            if "creativecommons.org/publicdomain/mark/" in license_low or "creativecommons.org/publicdomain/zero/" in license_low:
+                license_name="Public Domain" if "mark/" in license_low else "CC0"
+            else:
+                match=re.search(r"creativecommons\\.org/licenses/(by|by-sa)/(2\\.0|3\\.0|4\\.0)",license_low)
+                if match:
+                    license_name="CC "+match.group(1).upper()+" "+match.group(2)
+            if not license_name or not license_url.startswith("https://creativecommons.org/"):
+                print("IA_RIGHTS_SKIP",ident,"No approved item-level reuse licence",license_url or rights[:100])
+                continue
+            files=(metadata.get("files") or [])
+            choices=[]
+            for file_info in files:
+                filename=str(file_info.get("name",""))
+                low=filename.lower()
+                if file_info.get("private")=="true" or not low.endswith((".mp4",".webm",".m4v",".mov")):
+                    continue
+                try: size=int(file_info.get("size") or 0)
+                except (TypeError,ValueError): size=0
+                if size and size>80*1024*1024: continue
+                choices.append((0 if low.endswith(".mp4") else 1,size,filename))
+            if not choices:
+                print("IA_NO_VIDEO_FILE",ident); continue
+            choices.sort(key=lambda x:(x[0],x[1] or 10**12))
+            filename=choices[0][2]
+            download_url="https://archive.org/download/"+quote(ident,safe="")+"/"+quote(filename,safe="/")
+            target=story_dir/(f"internet_archive_{len(assets)+1}"+Path(filename).suffix.lower())
+            req=urllib.request.Request(download_url,headers={"User-Agent":"GOT-SpaceShorts/1.0 (automated media download)"})
+            with urllib.request.urlopen(req,timeout=120) as response:
+                blob=response.read(80*1024*1024+1)
+            if len(blob)>80*1024*1024 or len(blob)<2048:
+                print("IA_FILE_SIZE_SKIP",ident,len(blob)); continue
+            target.write_bytes(blob)
+            creator=str(meta.get("creator") or doc.get("creator") or "Internet Archive contributor")
+            assets.append({
+              "identifier":ident,"title":str(meta.get("title") or doc.get("title") or ident),
+              "media_type":"video","file":target.name,
+              "source_page":"https://archive.org/details/"+quote(ident,safe=""),
+              "creator":creator,"credit":creator+" / Internet Archive",
+              "license":license_name,"license_url":license_url,
+              "rights_check":"Item-level Internet Archive metadata supplied an approved Public Domain, CC0, CC BY or CC BY-SA licence."
+            })
+            print("IA_ASSET_OK",ident,license_name,filename)
+            if len(assets)>=max_assets: break
+        except Exception as exc:
+            print("IA_ASSET_SKIP",ident,str(exc)[:200])
+    return assets
+
+
 def screenshot_source_pages(item, story_dir, max_pages=2):
     """Capture the visible article/news page as a last-resort visual, with source attribution."""
     try:
@@ -333,6 +423,9 @@ def main():
         assets=commons_assets_for_story(item,folder)
         if not assets:
             assets=nasa_assets_for_story(item,folder)
+        if not assets:
+            # Internet Archive is a further fallback; accept only item-level reusable licences.
+            assets=internet_archive_assets_for_story(item,folder,max_assets=3)
         if not assets:
             # Last resort: capture the actual source pages already cited by Exa/Gemini.
             assets=screenshot_source_pages(item,folder,max_pages=2)
