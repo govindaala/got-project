@@ -194,6 +194,59 @@ def commons_assets_for_story(item, story_dir, existing_count=0):
                 print("COMMONS_ASSET_SKIP",page.get("title"),str(exc)[:160])
     return assets
 
+
+def screenshot_source_pages(item, story_dir, max_pages=2):
+    """Capture the visible article/news page as a last-resort visual, with source attribution."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception as exc:
+        print("SCREENSHOT_DEPENDENCY_MISSING", str(exc)[:180])
+        return []
+    assets=[]
+    urls=item.get("source_urls",[])
+    with sync_playwright() as p:
+        browser=None
+        try:
+            browser=p.chromium.launch(headless=True, args=["--no-sandbox"])
+            page=browser.new_page(viewport={"width":900,"height":1600}, device_scale_factor=1)
+            page.set_extra_http_headers({"User-Agent":"Mozilla/5.0 (compatible; GOT-SpaceShorts/1.0; +https://github.com/govindaala/got-project)"})
+            for url in urls[:max_pages]:
+                if not str(url).startswith("https://"):
+                    continue
+                try:
+                    response=page.goto(url, wait_until="domcontentloaded", timeout=35000)
+                    if response and response.status >= 400:
+                        print("SOURCE_SCREENSHOT_HTTP_SKIP",url,response.status); continue
+                    page.wait_for_timeout(1800)
+                    # Hide common cookie/consent overlays where possible without altering article content.
+                    page.evaluate("""() => {
+                      for (const el of document.querySelectorAll('[id*="cookie" i],[class*="cookie" i],[id*="consent" i],[class*="consent" i]')) {
+                        const s=getComputedStyle(el);
+                        if (s.position==='fixed' && (s.zIndex==='9999' || s.zIndex==='10000')) el.style.display='none';
+                      }
+                    }""")
+                    host=re.sub(r"[^a-z0-9]+","-",page.url.split("/")[2].lower()).strip("-")[:35] or "source"
+                    target=story_dir/f"source_screenshot_{len(assets)+1}_{host}.png"
+                    page.screenshot(path=str(target), full_page=False, animations="disabled")
+                    if target.is_file() and target.stat().st_size>5000:
+                        assets.append({
+                          "title":str(page.title())[:180],
+                          "media_type":"image",
+                          "asset_kind":"news_page_screenshot",
+                          "file":target.name,
+                          "source_page":page.url,
+                          "creator":host,
+                          "credit":f"Screenshot of article/page from {host}",
+                          "rights_check":"Copyright status not established by attribution; manual review required before publication"
+                        })
+                        print("SOURCE_SCREENSHOT_OK",page.url)
+                except Exception as exc:
+                    print("SOURCE_SCREENSHOT_SKIP",url,str(exc)[:220])
+        finally:
+            if browser:
+                browser.close()
+    return assets
+
 def render_media_reel(assets, folder, voice, output, title, caption):
     """Build a vertical multi-scene reel from downloaded NASA photos/videos."""
     clips=[]
@@ -276,8 +329,11 @@ def main():
         assets=commons_assets_for_story(item,folder)
         if not assets:
             assets=nasa_assets_for_story(item,folder)
+        if not assets:
+            # Last resort: capture the actual source pages already cited by Exa/Gemini.
+            assets=screenshot_source_pages(item,folder,max_pages=2)
         if len(assets)==0:
-            print("VIDEO_SKIPPED",name,"No usable related media found; refusing unrelated filler.")
+            print("VIDEO_SKIPPED",name,"No related media or source-page screenshot could be captured.")
             continue
         # One or two related assets are enough; pan/zoom creates multiple scenes.
         print("MEDIA_ACCEPTED",name,"assets",len(assets),"; minimum is 1")
