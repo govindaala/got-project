@@ -30,7 +30,14 @@ for index,item in enumerate(research,1):
     media_file=ROOT/str(item.get("media_assets_file",""))
     if not media_file.is_file(): continue
     media=json.loads(media_file.read_text(encoding="utf-8"))
-    if len(media)<1 or any(not a.get("source_page") or not a.get("credit") for a in media): continue
+    # Final publication gate: no low-visual videos may reach YouTube.
+    unique_files={str(a.get("file","")).lower() for a in media if a.get("file")}
+    image_count=sum(1 for a in media if a.get("media_type")=="image")
+    video_count=sum(1 for a in media if a.get("media_type")=="video")
+    if len(media)<10 or len(unique_files)<10 or image_count<1:
+        print(f"QUALITY_GATE_BLOCK {slug}: scenes={len(media)} unique_files={len(unique_files)} images={image_count}; minimum 10 distinct scenes required.")
+        continue
+    if any(not a.get("source_page") or not a.get("credit") for a in media): continue
 
     caption=str(item.get("caption","")).strip()
     base_description=str(item.get("description","")).strip()
