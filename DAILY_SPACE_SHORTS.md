@@ -16,7 +16,7 @@ A separate Hindi Shorts workflow for space, ISRO, NASA, astronomy and related sc
 - Upload is automatic for scheduled and manual runs; there is no separate publish toggle.
 - Visibility defaults to **public**. A manual run may choose public, unlisted or private. Scheduled uploads are also public.
 - Assets with explicit Public Domain, CC0, CC BY or CC BY-SA licence metadata and a licence URL can pass the automatic upload gate. The renderer searches this licensed Commons media first.
-- NASA-library assets without clear item-level licence metadata, source-page screenshots, and any other unclear media remain review_required and are not uploaded automatically. A screenshot is credited with the publisher/page URL, but attribution alone does not grant reuse rights. This is intentional: NASA may host third-party copyrighted content, and NASA's permission to display it does not automatically grant reuse rights to others.
+- NASA-library assets without clear item-level licence metadata and other unclear media remain review_required. Source-page screenshots are now allowed through the automatic upload gate with the publisher/page URL credited in the description, as requested. This attribution does not itself grant reuse rights or guarantee that a copyright exception applies. NASA may host third-party copyrighted content, and NASA's permission to display it does not automatically grant reuse rights to others.
 - If no video passes the rights gate, the workflow reports that nothing was uploaded and retains the generated videos and metadata in its artifact.
 
 ## Schedule and manual test
