@@ -49,7 +49,7 @@ for index,item in enumerate(research,1):
     description+="\n\nMedia credits and licence details:\n"
     description+="\n".join(
         "- "+str(a["credit"])+" — "+str(a["source_page"])+" | "+
-        str(a.get("license","Source-page screenshot; publisher credit provided, reuse permission not verified"))+" "+str(a.get("license_url",""))
+        str(a.get("license","Licence not stated; item-level rights review required"))+" "+str(a.get("license_url",""))
         for a in media
     )
     if hashtags:
