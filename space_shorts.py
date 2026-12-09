@@ -23,7 +23,8 @@ def http_json(url, headers=None, timeout=45):
 def exa_research(count):
     api_key=os.environ.get("EXA_API_KEY")
     if not api_key:
-        raise RuntimeError("Missing EXA_API_KEY. Check YT_TOKEN_ID environment secret EXA_AI.")
+        print("EXA_SKIPPED: no API key; Gemini will use evergreen, well-established topics only.")
+        return []
     queries=[
       "Recent space science discoveries, astronomy research, NASA ISRO ESA missions and telescope findings",
       "Important upcoming or recently completed space missions, planetary science and astrophysics results",
@@ -48,14 +49,14 @@ def exa_research(count):
             seen.add(url)
             results.append({"title":item.get("title",""),"url":url,
               "published_date":item.get("publishedDate"),"text":(item.get("text") or "")[:3500]})
-    if len(results)<4:
-        raise RuntimeError(f"Exa returned only {len(results)} usable source pages; refusing to invent research.")
+    if not results:
+        print("EXA_NO_RESULTS: continuing without web references; avoid time-sensitive or unsupported claims.")
     return results
 
 def nasa_search(query):
     # images.nasa.gov is public; no API key is required for this library endpoint.
     # The supported pagination parameter is page, not page_size.
-    params={"q":query,"media_type":"image,video","page":1}
+    params={"q":query,"media_type":"image","page":1}
     try:
         data=http_json(NASA_API+"/search?"+urlencode(params))
     except urllib.error.HTTPError as exc:
@@ -63,31 +64,36 @@ def nasa_search(query):
         raise RuntimeError(f"NASA Image Library search HTTP {exc.code}: {detail}") from exc
     return data.get("collection",{}).get("items",[])
 
-def nasa_assets_for_story(item, story_dir):
-    """Search several English phrases; download up to 7 relevant NASA library assets."""
-    phrases=item.get("media_search_terms",[])
-    if isinstance(phrases,str): phrases=[phrases]
-    phrases=[str(x).strip() for x in phrases if str(x).strip()]
-    # NASA's library search is primarily English; Hindi story titles often return no hits.
-    for fallback in (item.get("topic",""), item.get("title","")):
-        fallback=str(fallback).strip()
-        if fallback and fallback not in phrases and fallback.isascii():
-            phrases.append(fallback)
-    if not phrases:
-        phrases=["NASA space telescope", "space mission spacecraft"]
+def nasa_assets_for_story(item, story_dir, max_assets=12):
+    """Download up to 12 distinct NASA still images using broad scene prompts."""
+    prompts=item.get("visual_scene_prompts",[]) or item.get("media_search_terms",[])
+    if isinstance(prompts,str): prompts=[prompts]
+    prompts=[str(x).strip() for x in prompts if str(x).strip()]
+    broad=[
+      "galaxies deep space astronomy", "nebula star formation telescope",
+      "Earth planet from space", "Mars surface rover landscape",
+      "Moon surface lunar landscape", "astronaut spacewalk",
+      "space telescope observatory", "solar flare Sun",
+      "spacecraft orbit planet", "rocket launch space",
+      "Saturn rings planet", "Jupiter atmosphere planet"
+    ]
+    queries=[]
+    for q in prompts+broad:
+        if q and q.lower() not in {x.lower() for x in queries}: queries.append(q)
     candidates=[]; seen=set()
-    for query in phrases[:5]:
+    for query in queries[:24]:
+        if len(candidates)>=max_assets*5: break
         try:
             found=nasa_search(query)
             print("NASA_SEARCH",repr(query),"RESULTS",len(found))
             for entry in found:
                 meta=(entry.get("data") or [{}])[0]
                 nid=meta.get("nasa_id")
-                if nid and nid not in seen:
+                if nid and nid not in seen and (meta.get("media_type") or "").lower()=="image":
                     seen.add(nid); candidates.append(entry)
         except Exception as exc:
             print("NASA_SEARCH_ERROR",repr(query),str(exc)[:250])
-    print("NASA_TOTAL_CANDIDATES",len(candidates))
+    print("NASA_TOTAL_IMAGE_CANDIDATES",len(candidates))
     assets=[]; seen=set()
     for entry in candidates:
         meta=(entry.get("data") or [{}])[0]
@@ -97,54 +103,39 @@ def nasa_assets_for_story(item, story_dir):
         title=str(meta.get("title",""))
         description=str(meta.get("description",""))
         creator=str(meta.get("secondary_creator") or meta.get("photographer") or "NASA")
-        # NASA library can contain third-party material. Exclude records explicitly marked with copyright.
         rights_text=(title+" "+description+" "+creator).lower()
-        # Do not reject a NASA record merely because its descriptive text mentions copyright in general.
-        # Exclude only explicit item-level restrictions.
         if re.search(r"all rights reserved|used with permission|copyrighted material|©\s*(?:19|20)\d{2}",rights_text):
-            print("NASA_RIGHTS_SKIP",nasa_id)
-            continue
+            print("NASA_RIGHTS_SKIP",nasa_id); continue
         try:
             manifest=http_json(NASA_API+"/asset/"+quote(nasa_id,safe=""))
-            files=manifest.get("collection",{}).get("items",[])
-            media_type=(meta.get("media_type") or "").lower()
             choices=[]
-            for f in files:
+            for f in manifest.get("collection",{}).get("items",[]):
                 href=f.get("href","")
                 low=href.lower().split("?")[0]
-                if not href.startswith("https://"): continue
-                if media_type=="image" and low.endswith((".jpg",".jpeg",".png")):
-                    choices.append(href)
-                elif media_type=="video" and low.endswith(".mp4"):
+                if href.startswith("https://") and low.endswith((".jpg",".jpeg",".png")):
                     choices.append(href)
             if not choices: continue
-            # Prefer a moderate-size image/video file to avoid huge workflow downloads.
-            chosen=choices[0]
-            if media_type=="image":
-                preferred=[u for u in choices if not re.search(r"thumb|small|medium",u.lower())]
-                chosen=preferred[0] if preferred else choices[0]
-            else:
-                preferred=[u for u in choices if "1080" in u.lower() or "720" in u.lower()]
-                chosen=preferred[0] if preferred else choices[-1]
-            ext=".mp4" if media_type=="video" else (".png" if ".png" in chosen.lower() else ".jpg")
-            target=story_dir/(f"nasa_{len(assets)+1}{ext}")
+            preferred=[u for u in choices if not re.search(r"thumb|small|medium",u.lower())]
+            chosen=preferred[0] if preferred else choices[0]
+            ext=".png" if ".png" in chosen.lower() else ".jpg"
+            target=story_dir/("nasa_"+str(len(assets)+1)+ext)
             req=urllib.request.Request(chosen,headers={"User-Agent":"GOT-SpaceShorts/1.0"})
             with urllib.request.urlopen(req,timeout=90) as response:
                 blob=response.read(28*1024*1024+1)
             if len(blob)>28*1024*1024 or len(blob)<2048: continue
             target.write_bytes(blob)
             assets.append({
-              "nasa_id":nasa_id,"title":title,"media_type":media_type,
-              "file":target.name,"source_page":f"https://images.nasa.gov/details/{nasa_id}",
-              "creator":creator,"credit":f"NASA / {creator}" if creator!="NASA" else "NASA",
-              "rights_check":"NASA library record contained no explicit copyright restriction; verify item page before publication"
+              "nasa_id":nasa_id,"title":title,"media_type":"image",
+              "file":target.name,"source_page":"https://images.nasa.gov/details/"+nasa_id,
+              "creator":creator,"credit":"NASA / "+creator if creator!="NASA" else "NASA",
+              "rights_check":"NASA library record had no explicit item-level copyright warning; confirm NASA media guidance and third-party credit before publication."
             })
-            if len(assets)>=7: break
+            print("NASA_IMAGE_OK",nasa_id,title[:100])
+            if len(assets)>=max_assets: break
         except Exception as exc:
             print("NASA_ASSET_SKIP",nasa_id,str(exc)[:180])
-            continue
+    print("NASA_IMAGES_DOWNLOADED",len(assets),"TARGET",max_assets)
     return assets
-
 
 def commons_assets_for_story(item, story_dir, existing_count=0):
     """Fallback to Wikimedia Commons files with reuse-compatible per-file licenses."""
