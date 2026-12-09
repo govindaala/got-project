@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/"space_shorts_output"
+HISTORY=ROOT/"space_shorts_history.json"
 VOICE=Path("voices/hi_IN-pratham-medium.onnx")
 
 def run(args, text=None):
@@ -18,15 +19,18 @@ def main():
     parser.add_argument("--count", type=int, choices=[10,12,15], default=10)
     args=parser.parse_args()
     client=genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    try: used={x.lower() for x in json.loads(HISTORY.read_text()).get("used_topics",[])}
+    except Exception: used=set()
     prompt=("Use Google Search grounding. Return a JSON array of exactly "+str(args.count)+
       " distinct Hindi YouTube Shorts ideas only about space, ISRO, NASA, astronomy and related scientific research. "
       "Each object must have topic, title, narration (85-115 Hindi words), caption, source_urls (at least two direct HTTPS links), "
       "source_notes, tags and hashtags. Use confirmed facts, avoid speculation, prefer NASA/ISRO/ESA/science journals. "
-      "Do not invent facts or links. Return JSON only.")
+      "Do not invent facts or links. Do not repeat these previously used topics: "+json.dumps(sorted(used)[-150:],ensure_ascii=False)+". Return JSON only.")
     result=client.models.generate_content(model="gemini-2.5-flash", contents=prompt,
       config=types.GenerateContentConfig(tools=[types.Tool(google_search=types.GoogleSearch())],
       response_mime_type="application/json"))
     items=json.loads((result.text or "").strip())
+    items=[x for x in items if str(x.get("topic","")).strip().lower() not in used]
     OUT.mkdir(exist_ok=True)
     font_path="/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf"
     if not Path(font_path).exists(): font_path="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -59,5 +63,7 @@ def main():
           "-vf","scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,format=yuv420p",
           "-t",str(seconds),"-c:v","libx264","-preset","veryfast","-c:a","aac","-shortest",str(mp4)])
         print("VIDEO_READY",mp4)
+        used.add(str(item.get("topic","")).strip().lower())
+    HISTORY.write_text(json.dumps({"used_topics":sorted(used)[-500:]},ensure_ascii=False,indent=2))
     (OUT/"research.json").write_text(json.dumps(items,ensure_ascii=False,indent=2))
 if __name__=="__main__": main()
