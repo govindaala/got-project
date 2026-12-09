@@ -195,7 +195,7 @@ def nasa_search(query):
     return data.get("collection",{}).get("items",[])
 
 def nasa_assets_for_story(item, story_dir, max_assets=12):
-    """Download up to 12 distinct NASA still images using broad scene prompts."""
+    """Download NASA stills; fall back to search preview if the asset manifest is unavailable."""
     prompts=item.get("visual_scene_prompts",[]) or item.get("media_search_terms",[])
     if isinstance(prompts,str): prompts=[prompts]
     prompts=[str(x).strip() for x in prompts if str(x).strip()]
@@ -238,48 +238,79 @@ def nasa_assets_for_story(item, story_dir, max_assets=12):
         rights_text=(title+" "+description+" "+creator).lower()
         if re.search(r"all rights reserved|used with permission|copyrighted material|©\s*(?:19|20)\d{2}",rights_text):
             print("NASA_RIGHTS_SKIP",nasa_id); continue
+
+        choices=[]
+        manifest_items=[]
+        manifest_error=None
         try:
-            manifest=http_json(NASA_API+"/asset/"+quote(nasa_id,safe=""))
+            manifest=http_json(NASA_API+"/asset/"+quote(nasa_id,safe=""),timeout=60)
             manifest_items=manifest.get("collection",{}).get("items",[])
-            choices=[]
             for file_item in manifest_items:
                 href=str(file_item.get("href","")).strip()
                 low=href.lower().split("?")[0]
                 if href.startswith("https://") and low.endswith((".jpg",".jpeg",".png",".webp",".gif",".tif",".tiff")):
                     choices.append(href)
-            # The NASA search result also exposes a preview image. Use it if the asset
-            # manifest has no directly downloadable still-image URL.
-            if not choices:
-                for link in entry.get("links",[]):
-                    href=str(link.get("href","")).strip()
-                    rel=str(link.get("rel","")).lower()
-                    low=href.lower().split("?")[0]
-                    if rel=="preview" and href.startswith("https://") and low.endswith((".jpg",".jpeg",".png",".webp",".gif")):
-                        choices.append(href)
-            if not choices:
-                sample=[str(x.get("href",""))[-90:] for x in manifest_items[:3]]
-                print("NASA_MANIFEST_NO_SUPPORTED_IMAGE",nasa_id,"files",len(manifest_items),"sample",sample,flush=True)
-                continue
-            preferred=[u for u in choices if not re.search(r"thumb|small|medium",u.lower())]
-            chosen=preferred[0] if preferred else choices[0]
-            match=re.search(r"\.(jpg|jpeg|png|webp|gif|tif|tiff)(?:$|\?)",chosen.lower())
-            ext="."+match.group(1) if match else ".jpg"
-            target=story_dir/("nasa_"+str(len(assets)+1)+ext)
-            req=urllib.request.Request(chosen,headers={"User-Agent":"GOT-SpaceShorts/1.0"})
-            with urllib.request.urlopen(req,timeout=90) as response:
-                blob=response.read(28*1024*1024+1)
-            if len(blob)>28*1024*1024 or len(blob)<2048: continue
-            target.write_bytes(blob)
-            assets.append({
-              "nasa_id":nasa_id,"title":title,"media_type":"image",
-              "file":target.name,"source_page":"https://images.nasa.gov/details/"+nasa_id,
-              "creator":creator,"credit":"NASA / "+creator if creator!="NASA" else "NASA",
-              "rights_check":"NASA library record had no explicit item-level copyright warning; confirm NASA media guidance and third-party credit before publication."
-            })
-            print("NASA_IMAGE_OK",nasa_id,title[:100])
-            if len(assets)>=max_assets: break
         except Exception as exc:
-            print("NASA_ASSET_SKIP",nasa_id,str(exc)[:180])
+            manifest_error=str(exc)[:220]
+            print("NASA_MANIFEST_ERROR",nasa_id,manifest_error,flush=True)
+
+        # A search-result preview is still a NASA-hosted image. Use it when the
+        # full asset manifest fails or contains no supported still-image URL.
+        if not choices:
+            for link in entry.get("links",[]):
+                href=str(link.get("href","")).strip()
+                rel=str(link.get("rel","")).lower()
+                low=href.lower().split("?")[0]
+                if rel=="preview" and href.startswith("https://") and low.endswith((".jpg",".jpeg",".png",".webp",".gif",".tif",".tiff")):
+                    choices.append(href)
+        if not choices:
+            sample=[str(x.get("href",""))[-90:] for x in manifest_items[:3]]
+            print("NASA_NO_IMAGE_URL",nasa_id,"manifest_error",manifest_error,"files",len(manifest_items),"preview_links",len(entry.get("links",[])),"sample",sample,flush=True)
+            continue
+
+        preferred=[u for u in choices if not re.search(r"thumb|small|medium",u.lower())]
+        ordered=(preferred or choices)
+        downloaded=False
+        for chosen in ordered[:3]:
+            try:
+                req=urllib.request.Request(chosen,headers={
+                    "User-Agent":"Mozilla/5.0 (compatible; GOT-SpaceShorts/1.2; +https://github.com/govindaala/got-project)",
+                    "Accept":"image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"
+                })
+                with urllib.request.urlopen(req,timeout=90) as response:
+                    blob=response.read(28*1024*1024+1)
+                    content_type=response.headers.get("Content-Type","").split(";")[0].lower()
+                if len(blob)>28*1024*1024 or len(blob)<1024:
+                    raise RuntimeError("image payload size invalid: "+str(len(blob)))
+                signatures=[
+                    (blob.startswith(b"\xff\xd8\xff"),".jpg"),
+                    (blob.startswith(b"\x89PNG\r\n\x1a\n"),".png"),
+                    (blob.startswith(b"RIFF") and blob[8:12]==b"WEBP",".webp"),
+                    (blob.startswith((b"GIF87a",b"GIF89a")),".gif"),
+                    (blob.startswith((b"II*\x00",b"MM\x00*")),".tif")
+                ]
+                ext=next((suffix for ok,suffix in signatures if ok),None)
+                if not ext:
+                    mime_ext={"image/jpeg":".jpg","image/png":".png","image/webp":".webp","image/gif":".gif","image/tiff":".tif"}
+                    ext=mime_ext.get(content_type)
+                if not ext:
+                    raise RuntimeError("response is not a recognized image; content-type="+content_type)
+                target=story_dir/("nasa_"+str(len(assets)+1)+ext)
+                target.write_bytes(blob)
+                assets.append({
+                  "nasa_id":nasa_id,"title":title,"media_type":"image",
+                  "file":target.name,"source_page":"https://images.nasa.gov/details/"+nasa_id,
+                  "creator":creator,"credit":"NASA / "+creator if creator!="NASA" else "NASA",
+                  "rights_check":"NASA library record had no explicit item-level copyright warning; confirm NASA media guidance and third-party credit before publication."
+                })
+                print("NASA_IMAGE_OK",nasa_id,title[:100],"source","preview" if "links" in entry and chosen in [x.get("href") for x in entry.get("links",[]) if x.get("rel")=="preview"] else "asset",flush=True)
+                downloaded=True
+                break
+            except Exception as exc:
+                print("NASA_IMAGE_DOWNLOAD_ERROR",nasa_id,str(exc)[:220],flush=True)
+        if not downloaded:
+            print("NASA_ASSET_FAILED",nasa_id,"attempted_urls",len(ordered[:3]),flush=True)
+        if len(assets)>=max_assets: break
     print("NASA_IMAGES_DOWNLOADED",len(assets),"TARGET",max_assets)
     return assets
 
