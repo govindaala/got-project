@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exa research + Gemini Hindi scripts + NASA real media Shorts pipeline."""
-import argparse, json, os, re, subprocess, urllib.request, urllib.error
+import argparse, json, os, re, subprocess, time, urllib.request, urllib.error
 from pathlib import Path
 from urllib.parse import urlencode, quote
 
@@ -14,6 +14,30 @@ NASA_API="https://images-api.nasa.gov"
 
 def run(args, text=None):
     subprocess.run(args, input=text, text=True, check=True)
+
+def gemini_generate_with_retry(client, model, prompt, attempts=4):
+    """Retry temporary Gemini overload/rate-limit/server errors with backoff."""
+    for attempt in range(attempts):
+        try:
+            return client.models.generate_content(
+                model=model,
+                contents=prompt,
+                config={"response_mime_type":"application/json"}
+            )
+        except Exception as exc:
+            code=getattr(exc,"code",None) or getattr(exc,"status_code",None)
+            message=str(exc)
+            transient=(code in (429,500,502,503,504) or
+                       any(token in message for token in
+                           ("429 RESOURCE_EXHAUSTED","500 INTERNAL","502 BAD_GATEWAY",
+                            "503 UNAVAILABLE","504 DEADLINE_EXCEEDED")))
+            if not transient or attempt==attempts-1:
+                raise
+            delay=15*(2**attempt)
+            print("GEMINI_TEMPORARY_ERROR",code or "server/rate-limit",
+                  "attempt",attempt+1,"of",attempts,
+                  "retrying_in_seconds",delay,flush=True)
+            time.sleep(delay)
 
 def http_json(url, headers=None, timeout=45):
     req=urllib.request.Request(url, headers=headers or {"User-Agent":"GOT-SpaceShorts/1.0"})
@@ -400,8 +424,7 @@ def main():
       "Do not repeat these topics: "+json.dumps(sorted(used)[-150:],ensure_ascii=False)+
       ". Return fewer only if you cannot make a reliable story. JSON only.\\nOPTIONAL EXA REFERENCE RECORDS:\\n"+
       json.dumps(sources,ensure_ascii=False))
-    result=client.models.generate_content(model=args.model,contents=prompt,
-      config={"response_mime_type":"application/json"})
+    result=gemini_generate_with_retry(client,args.model,prompt,attempts=4)
     items=json.loads((result.text or "").strip())
     if not isinstance(items,list): raise RuntimeError("Gemini response was not a JSON array.")
     allowed={s["url"] for s in sources}; cleaned=[]
