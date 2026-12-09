@@ -49,7 +49,7 @@ for index,item in enumerate(research,1):
     description+="\n\nMedia credits and licence details:\n"
     description+="\n".join(
         "- "+str(a["credit"])+" — "+str(a["source_page"])+" | "+
-        str(a.get("license","Rights review required"))+" "+str(a.get("license_url",""))
+        str(a.get("license","Source-page screenshot; publisher credit provided, reuse permission not verified"))+" "+str(a.get("license_url",""))
         for a in media
     )
     if hashtags:
@@ -64,6 +64,20 @@ for index,item in enumerate(research,1):
             upload_tags.append(tag)
             tag_chars+=extra
 
+    # Source-page screenshots are allowed through the upload pipeline on the user's
+    # requested attribution basis. Attribution is included, but is not itself a copyright licence.
+    media_publishable=all(
+        (
+            str(a.get("license","")).strip().lower() in AUTO_LICENSES
+            and str(a.get("license_url","")).startswith("https://")
+        ) or (
+            a.get("asset_kind")=="news_page_screenshot"
+            and str(a.get("source_page","")).startswith("https://")
+            and bool(a.get("credit"))
+        )
+        for a in media
+    )
+    has_screenshot=any(a.get("asset_kind")=="news_page_screenshot" for a in media)
     all_media_auto_licensed=all(
         str(a.get("license","")).strip().lower() in AUTO_LICENSES
         and str(a.get("license_url","")).startswith("https://")
@@ -77,13 +91,13 @@ for index,item in enumerate(research,1):
       "tags":upload_tags,
       "hashtags":hashtags,
       "category_id":"28",
-      "upload_allowed":bool(all_media_auto_licensed),
-      "license_status":"authorized" if all_media_auto_licensed else "review_required",
+      "upload_allowed":bool(media_publishable),
+      "license_status":("authorized" if all_media_auto_licensed else ("attribution_only" if media_publishable and has_screenshot else "review_required")),
       "review_note":(
           "Every media asset has an explicit Public Domain, CC0, CC BY or CC BY-SA licence and licence URL."
           if all_media_auto_licensed else
-          ("A news/article webpage screenshot is included. Attribution is provided, but attribution alone does not grant reuse rights; obtain permission or document a valid legal basis before publication."
-           if any(a.get("asset_kind")=="news_page_screenshot" for a in media) else
+          ("Source-page screenshot will be published with publisher/page credit as requested; attribution does not itself establish permission or a copyright exception."
+           if media_publishable and has_screenshot else
            "At least one asset lacks explicit reusable licence metadata. Review that exact media item before enabling upload.")
       )
     })
