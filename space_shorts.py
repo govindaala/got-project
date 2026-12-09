@@ -64,10 +64,30 @@ def nasa_search(query):
     return data.get("collection",{}).get("items",[])
 
 def nasa_assets_for_story(item, story_dir):
-    """Download up to 7 relevant NASA-owned images/videos with per-asset source/credit records."""
-    terms=[str(item.get("topic","")),str(item.get("title",""))]
-    query=" ".join(x for x in terms if x)[:180]
-    candidates=nasa_search(query)
+    """Search several English phrases; download up to 7 relevant NASA library assets."""
+    phrases=item.get("media_search_terms",[])
+    if isinstance(phrases,str): phrases=[phrases]
+    phrases=[str(x).strip() for x in phrases if str(x).strip()]
+    # NASA's library search is primarily English; Hindi story titles often return no hits.
+    for fallback in (item.get("topic",""), item.get("title","")):
+        fallback=str(fallback).strip()
+        if fallback and fallback not in phrases and fallback.isascii():
+            phrases.append(fallback)
+    if not phrases:
+        phrases=["NASA space telescope", "space mission spacecraft"]
+    candidates=[]; seen=set()
+    for query in phrases[:5]:
+        try:
+            found=nasa_search(query)
+            print("NASA_SEARCH",repr(query),"RESULTS",len(found))
+            for entry in found:
+                meta=(entry.get("data") or [{}])[0]
+                nid=meta.get("nasa_id")
+                if nid and nid not in seen:
+                    seen.add(nid); candidates.append(entry)
+        except Exception as exc:
+            print("NASA_SEARCH_ERROR",repr(query),str(exc)[:250])
+    print("NASA_TOTAL_CANDIDATES",len(candidates))
     assets=[]; seen=set()
     for entry in candidates:
         meta=(entry.get("data") or [{}])[0]
@@ -79,7 +99,10 @@ def nasa_assets_for_story(item, story_dir):
         creator=str(meta.get("secondary_creator") or meta.get("photographer") or "NASA")
         # NASA library can contain third-party material. Exclude records explicitly marked with copyright.
         rights_text=(title+" "+description+" "+creator).lower()
-        if any(term in rights_text for term in ("copyright","©","all rights reserved","used with permission")):
+        # Do not reject a NASA record merely because its descriptive text mentions copyright in general.
+        # Exclude only explicit item-level restrictions.
+        if re.search(r"all rights reserved|used with permission|copyrighted material|©\\s*(?:19|20)\\d{2}",rights_text):
+            print("NASA_RIGHTS_SKIP",nasa_id)
             continue
         try:
             manifest=http_json(NASA_API+"/asset/"+quote(nasa_id,safe=""))
@@ -172,7 +195,8 @@ def main():
       "do not invent facts, dates, URLs, quotes or statistics. Return a JSON array of up to "+str(args.count)+
       " distinct supported stories about space, ISRO, NASA, astronomy, planetary science, telescopes or space research. "
       "Each item: topic; title (Hindi, <=70 chars); narration (85-115 Hindi words); caption; description; "
-      "tags array; hashtags array; source_urls (at least two exact supplied URLs); source_notes. "
+      "tags array; hashtags array; source_urls (at least two exact supplied URLs); source_notes; "
+      "media_search_terms: 3-5 concise ENGLISH search phrases for finding matching NASA photos/videos (e.g. exact mission name, telescope, planet, spacecraft). "
       "Do not repeat these topics: "+json.dumps(sorted(used)[-150:],ensure_ascii=False)+
       ". Return fewer if sources do not support the stories. JSON only.\nEXA SOURCE RECORDS:\n"+
       json.dumps(sources,ensure_ascii=False))
