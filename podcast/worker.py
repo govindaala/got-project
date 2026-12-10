@@ -170,10 +170,12 @@ class AudioPipe:
 
     def _write(self):
         silence = b"\x00" * 3840  # 20 ms, 48 kHz, stereo, 16-bit
-        while not self.stop.is_set():
+        while True:
             try:
                 chunk = self.items.get(timeout=0.02)
             except queue.Empty:
+                if self.stop.is_set():
+                    break
                 chunk = silence
             if chunk is None:
                 break
@@ -191,11 +193,13 @@ class AudioPipe:
 
     def close(self):
         self.stop.set()
+        # Drain queued speech before closing the encoder input.
+        self.items.put(None)
+        self.thread.join(timeout=30)
         try:
             self.process.stdin.close()
         except Exception:
             pass
-        self.thread.join(timeout=3)
 
 
 def youtube_client():
@@ -288,7 +292,7 @@ def facebook_pages(title, description):
             ingest = live.get("secure_stream_url") or live.get("stream_url")
             if not ingest:
                 raise RuntimeError("Meta did not return an RTMP ingest URL")
-            targets.append({"name": pname, "id": pid, "live_id": live["id"], "url": ingest})
+            targets.append({"name": pname, "id": pid, "live_id": live["id"], "url": ingest, "page_token": token})
             print(f"FACEBOOK_PAGE_READY: {pname} ({pid})")
         except Exception as exc:
             failures.append(pname + ": " + str(exc))
@@ -308,15 +312,17 @@ def make_cover(path, topic):
             px[x, y] = (5 + int(9*x/1280), 12 + int(12*y/720), 34 + int(24*x/1280))
     draw = ImageDraw.Draw(img)
     font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    hindi_path = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf"
     font = ImageFont.truetype(font_path, 56)
     small = ImageFont.truetype(font_path, 34)
+    hindi = ImageFont.truetype(hindi_path, 34) if Path(hindi_path).exists() else small
     draw.rounded_rectangle((35, 35, 1245, 685), radius=32, outline=(0, 185, 255), width=5)
     draw.text((75, 90), "GEMINI  •  HOST", font=small, fill=(90, 190, 255))
     draw.text((790, 90), "NVIDIA  •  GUEST", font=small, fill=(120, 235, 100))
     draw.line((640, 150, 640, 560), fill=(70, 95, 140), width=3)
     draw.text((80, 260), "AI PODCAST", font=font, fill="white")
     draw.text((80, 350), "LIVE DEBATE", font=small, fill=(255, 205, 40))
-    draw.text((80, 450), topic[:42], font=small, fill="white")
+    draw.text((80, 450), topic[:42], font=hindi, fill="white")
     draw.text((80, 610), "FACEBOOK PAGES  +  YOUTUBE LIVE", font=small, fill=(210, 225, 255))
     img.save(path)
 
@@ -355,6 +361,9 @@ def run():
     page_targets = []
     try:
         if args.go_live:
+            # Preflight both TTS voices before creating any public broadcasts.
+            tts_wav("नमस्कार, आज की चर्चा में आपका स्वागत है।", os.getenv("GEMINI_HOST_VOICE", "Kore"))
+            tts_wav("धन्यवाद, मैं इस विषय पर अलग दृष्टिकोण रखता हूँ।", os.getenv("NVIDIA_GUEST_VOICE", "Puck"))
             yt, broadcast_id, youtube_target = start_youtube(title, "Gemini host and NVIDIA guest. रिसर्च-आधारित हिंदी चर्चा।")
             page_targets = facebook_pages(title, "Gemini और NVIDIA के बीच AI के भविष्य पर हिंदी लाइव चर्चा।")
             targets = [youtube_target] + [p["url"] for p in page_targets]
@@ -399,7 +408,7 @@ def run():
                 print("YOUTUBE_COMPLETE_WARNING: " + type(exc).__name__)
         for page in page_targets:
             try:
-                graph_request("POST", "/" + page["live_id"], need("FB_TOKEN"), end_live_video="true")
+                graph_request("POST", "/" + page["live_id"], page["page_token"], end_live_video="true")
             except Exception as exc:
                 print("FACEBOOK_END_WARNING: " + page["name"] + ": " + str(exc))
     print("PODCAST_WORKER_FINISHED")
