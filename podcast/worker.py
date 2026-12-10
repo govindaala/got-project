@@ -109,14 +109,14 @@ def make_turn(speaker, topic, history, research):
             "अभी तक की चर्चा और रिसर्च का उपयोग करें। NVIDIA से सीधे बात करें, "
             "एक स्पष्ट सवाल/प्रतितर्क उठाएं और चर्चा आगे बढ़ाएं। 90-150 शब्द बोलें। "
             "केवल JSON: {\"speech\":\"...\",\"search_query\":\"\"}. "
-            "नए/बदलते तथ्य चाहिए तो search_query दें, वरना खाली रखें।\nरिसर्च:\n" + research
+            "नए/बदलते तथ्य चाहिए तो search_query दें, वरना खाली रखें।\nसंपादकीय नियम:\n" + editorial_rules + "\nरिसर्च:\n" + research
         )
         raw = gemini_text(instruction, history)
     else:
         instruction = (
             "विषय: " + topic + ". होस्ट Gemini की पिछली बात का सीधा जवाब दें। "
             "स्वतंत्र राय रखें, जरूरत पर असहमति जताएं और उदाहरण दें। 90-150 शब्द।\n"
-            "उपलब्ध रिसर्च:\n" + research
+            "संपादकीय नियम:\n" + editorial_rules + "\nउपलब्ध रिसर्च:\n" + research
         )
         raw = nvidia_text(instruction, history)
     speech, search_query = parse_turn(raw)
