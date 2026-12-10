@@ -37,7 +37,11 @@ def post_with_retry(url, *, headers=None, json=None, timeout=90, label="API", at
         try:
             response = requests.post(url, headers=headers, json=json, timeout=timeout)
             retryable = response.status_code in (408, 429) or response.status_code >= 500
-            if not retryable or attempt == attempts:
+            if not retryable:
+                return response
+            if attempt == attempts:
+                detail = (response.text or "")[:1200].replace("\\n", " ")
+                print(f"{label}_FINAL_HTTP_ERROR: HTTP {response.status_code}; {detail}", flush=True)
                 return response
             retry_after = response.headers.get("Retry-After", "")
             try:
