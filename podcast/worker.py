@@ -383,7 +383,7 @@ def _drain_ffmpeg_stderr(pipe):
     for raw_line in iter(pipe.readline, b""):
         line = raw_line.decode("utf-8", errors="replace")
         # FFmpeg includes the full RTMP URL (including its stream key) in some errors.
-        line = re.sub(r"(?i)rtmps?://[^\\s|]+", "[REDACTED_RTMP_URL]", line)
+        line = re.sub(r"(?i)rtmps?://[^\s|]+", "[REDACTED_RTMP_URL]", line)
         print("FFMPEG: " + line.rstrip(), flush=True)
 
 
