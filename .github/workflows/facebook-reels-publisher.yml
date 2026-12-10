@@ -1,0 +1,59 @@
+name: GOT Facebook Reels Publisher
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Source GOT Space Shorts run
+        required: true
+        type: string
+        default: '48356292831'
+      publish:
+        description: Actually publish Reels (false prepares and validates only)
+        required: true
+        type: boolean
+        default: false
+      max_videos:
+        description: Maximum videos in this run
+        required: true
+        type: choice
+        options: ['1','2','3','4','5','6','7','8','9','10']
+        default: '10'
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: got-facebook-reels-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment:
+      name: YT_TOKEN_ID
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download source artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: got-daily-space-shorts-${{ inputs.source_run_id }}
+          run-id: ${{ inputs.source_run_id }}
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: source_artifact
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare and optionally publish Reels
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          FB_PAGE_ID: '300322056968342'
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          NVIDIA_MODEL: ${{ vars.NVIDIA_MODEL }}
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+          PUBLISH: ${{ inputs.publish }}
+          MAX_VIDEOS: ${{ inputs.max_videos }}
+        run: python scripts/facebook_reels_publisher.py
