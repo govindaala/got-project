@@ -124,7 +124,7 @@ def make_turn(speaker, topic, history, research):
         followup = ("इस नई रिसर्च को ध्यान में रखकर अपना अगला मौखिक उत्तर दें। "
                     "केवल बोले जाने वाले हिंदी शब्द दें; JSON नहीं।\n" + fresh)
         if speaker == "GEMINI":
-            speech = gemini_text(followup, history + [{"speaker": speaker, "text": speech}]).strip()
+            speech = parse_turn(gemini_text(followup, history + [{"speaker": speaker, "text": speech}]))[0]
         else:
             speech = parse_turn(nvidia_text(followup, history + [{"speaker": speaker, "text": speech}]))[0]
     return speech
