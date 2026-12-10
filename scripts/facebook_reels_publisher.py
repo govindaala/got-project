@@ -61,8 +61,15 @@ def publish_reel(path, caption, token):
     if not vid: raise RuntimeError('Meta did not return video_id')
     url=started.get('upload_url') or ('https://rupload.facebook.com/video-upload/v27.0/'+str(vid))
     size=path.stat().st_size
-    req=urllib.request.Request(url,data=path.read_bytes(),method='POST',headers={'Authorization':'OAuth '+token,'file_size':str(size),'Content-Type':'application/octet-stream'})
-    with urllib.request.urlopen(req,timeout=600) as r: print('UPLOAD_RESPONSE:',r.read().decode('utf-8','replace')[:300])
+    req=urllib.request.Request(url,data=path.read_bytes(),method='POST',headers={'Authorization':'OAuth '+token,'offset':'0','file_size':str(size),'Content-Type':'application/octet-stream'})
+    try:
+        with urllib.request.urlopen(req,timeout=600) as r:
+            upload_body=r.read().decode('utf-8','replace')
+            print('UPLOAD_HTTP_STATUS:',r.status)
+            print('UPLOAD_RESPONSE:',upload_body[:1000])
+    except urllib.error.HTTPError as e:
+        detail=e.read().decode('utf-8','replace')[:2000]
+        raise RuntimeError('Meta Reels upload HTTP %s: %s'%(e.code,detail))
     finished=graph('/'+PAGE_ID+'/video_reels',{'upload_phase':'finish','video_id':vid,'video_state':'PUBLISHED','description':caption},token)
     return vid,finished
 
