@@ -1,4 +1,4 @@
-name: Facebook and Instagram Token Audit
+name: Facebook and Instagram Full Token Audit
 
 on:
   workflow_dispatch:
@@ -9,204 +9,262 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     environment:
       name: YT_TOKEN_ID
     steps:
-      - name: Diagnose Meta permissions, all Pages and linked Instagram accounts
+      - name: Full read-only Facebook Pages and Instagram audit
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
         run: |
           python - <<'PY'
           import json, os, sys, urllib.parse, urllib.request, urllib.error
 
-          token = os.getenv("FB_TOKEN", "").strip()
-          if not token:
-              print("FB_TOKEN: MISSING or EMPTY in GitHub Environment YT_TOKEN_ID")
+          TOKEN = os.getenv("FB_TOKEN", "").strip()
+          BASE = "https://graph.facebook.com/v27.0"
+          if not TOKEN:
+              print("FATAL: FB_TOKEN is empty or unavailable in GitHub Environment YT_TOKEN_ID.")
               sys.exit(1)
 
-          # Pin the Graph API version shown in the Meta Explorer. Never print tokens.
-          BASE = "https://graph.facebook.com/v27.0"
-
-          def get(path, params=None, access_token=None):
+          def request(path, params=None, token=None):
               q = dict(params or {})
-              q["access_token"] = access_token or token
+              q["access_token"] = token or TOKEN
               url = BASE + path + "?" + urllib.parse.urlencode(q)
               req = urllib.request.Request(url, headers={"Accept": "application/json"})
               try:
-                  with urllib.request.urlopen(req, timeout=30) as r:
-                      return r.status, json.loads(r.read().decode("utf-8"))
-              except urllib.error.HTTPError as e:
+                  with urllib.request.urlopen(req, timeout=35) as response:
+                      return response.status, json.loads(response.read().decode("utf-8"))
+              except urllib.error.HTTPError as exc:
                   try:
-                      body = json.loads(e.read().decode("utf-8"))
+                      body = json.loads(exc.read().decode("utf-8"))
                   except Exception:
                       body = {}
-                  err = body.get("error", {})
-                  return e.code, {"_error": {
-                      "message": err.get("message", "Graph API request failed"),
-                      "type": err.get("type", "Unknown"),
-                      "code": err.get("code"),
-                      "error_subcode": err.get("error_subcode")
+                  e = body.get("error", {})
+                  return exc.code, {"_error": {
+                      "message": e.get("message", "Meta Graph API request failed"),
+                      "type": e.get("type"), "code": e.get("code"),
+                      "error_subcode": e.get("error_subcode"),
+                      "fbtrace_id": e.get("fbtrace_id")
                   }}
-              except Exception as e:
-                  return 0, {"_error": {"message": type(e).__name__}}
+              except Exception as exc:
+                  return 0, {"_error": {"message": type(exc).__name__}}
 
-          def err_text(data):
+          def error_text(data):
               e = data.get("_error", {})
-              return "HTTP/API code {} / subcode {} — {}".format(
-                  e.get("code"), e.get("error_subcode"), e.get("message", "Request failed"))
+              bits = []
+              if e.get("code") is not None: bits.append("code=" + str(e["code"]))
+              if e.get("error_subcode") is not None: bits.append("subcode=" + str(e["error_subcode"]))
+              if e.get("type"): bits.append("type=" + str(e["type"]))
+              if e.get("message"): bits.append(str(e["message"]))
+              if e.get("fbtrace_id"): bits.append("fbtrace_id=" + str(e["fbtrace_id"]))
+              return " | ".join(bits) or "Unknown API error"
 
-          def pages_all(path, params=None):
-              """Follow Graph pagination only on graph.facebook.com; never expose URL/token."""
-              results, next_url, first = [], None, True
-              while True:
-                  if first:
-                      status, data = get(path, params)
-                      first = False
-                  else:
-                      parsed = urllib.parse.urlparse(next_url)
-                      if parsed.scheme != "https" or parsed.netloc != "graph.facebook.com":
-                          print("  PAGINATION STOPPED: Meta returned an unexpected pagination host.")
-                          break
-                      try:
-                          with urllib.request.urlopen(urllib.request.Request(
-                              next_url, headers={"Accept": "application/json"}), timeout=30) as r:
-                              status, data = r.status, json.loads(r.read().decode("utf-8"))
-                      except urllib.error.HTTPError as e:
-                          try: body = json.loads(e.read().decode("utf-8"))
-                          except Exception: body = {}
-                          er = body.get("error", {})
-                          return results, e.code, {"_error": {
-                              "message": er.get("message", "Pagination request failed"),
-                              "code": er.get("code"), "error_subcode": er.get("error_subcode")}}
-                      except Exception as e:
-                          return results, 0, {"_error": {"message": type(e).__name__}}
+          def paged(path, params=None, token=None):
+              items, next_url = [], None
+              status, data = request(path, params, token)
+              if status != 200:
+                  return items, status, data
+              items.extend(data.get("data", []))
+              next_url = data.get("paging", {}).get("next")
+              while next_url:
+                  parsed = urllib.parse.urlparse(next_url)
+                  if parsed.scheme != "https" or parsed.netloc != "graph.facebook.com":
+                      return items, 0, {"_error":{"message":"Pagination host rejected for safety."}}
+                  try:
+                      req = urllib.request.Request(next_url, headers={"Accept":"application/json"})
+                      with urllib.request.urlopen(req, timeout=35) as response:
+                          status, data = response.status, json.loads(response.read().decode("utf-8"))
+                  except urllib.error.HTTPError as exc:
+                      try: body = json.loads(exc.read().decode("utf-8"))
+                      except Exception: body = {}
+                      e = body.get("error", {})
+                      return items, exc.code, {"_error":{"message":e.get("message","Pagination failed"),"code":e.get("code"),"error_subcode":e.get("error_subcode")}}
+                  except Exception as exc:
+                      return items, 0, {"_error":{"message":type(exc).__name__}}
                   if status != 200:
-                      return results, status, data
-                  results.extend(data.get("data", []))
+                      return items, status, data
+                  items.extend(data.get("data", []))
                   next_url = data.get("paging", {}).get("next")
-                  if not next_url:
-                      break
-                  if len(results) > 5000:
-                      print("  PAGINATION STOPPED: safety limit of 5000 records reached.")
-                      break
-              return results, 200, {}
+                  if len(items) >= 5000:
+                      return items, status, {"_error":{"message":"Safety stop: 5000 records reached."}}
+              return items, 200, {}
 
-          print("=== META TOKEN DIAGNOSTIC (READ ONLY; NO POSTS WILL BE CREATED) ===")
+          def show_result(label, status, data):
+              print("    " + label + ": " + ("PASS" if status == 200 else "FAILED"))
+              if status != 200:
+                  print("      " + error_text(data))
 
-          status, me = get("/me", {"fields": "id,name"})
-          if status != 200 or "id" not in me:
-              print("PROFILE CHECK FAILED: " + err_text(me))
-              print("Check whether FB_TOKEN is a valid, unexpired USER access token.")
+          print("=" * 76)
+          print("META FACEBOOK + INSTAGRAM TOKEN AUDIT | READ ONLY")
+          print("No publishing, editing, deleting, scheduling, or asset changes are performed.")
+          print("=" * 76)
+
+          status, me = request("/me", {"fields":"id,name"})
+          if status != 200 or not me.get("id"):
+              print("USER TOKEN CHECK: FAILED — " + error_text(me))
+              print("Check FB_TOKEN, token expiry, and whether it is a USER access token.")
               sys.exit(1)
-          print("FACEBOOK USER: {} | ID: {}".format(me.get("name", "(unknown)"), me["id"]))
+          print("\n[1] FACEBOOK USER")
+          print("Name: " + str(me.get("name", "(not returned)")))
+          print("User ID: " + str(me.get("id")))
 
-          status, perm_data = get("/me/permissions")
-          granted, declined, other = set(), set(), {}
+          status, p = request("/me/permissions")
+          granted, declined, other = [], [], []
+          print("\n[2] ALL TOKEN PERMISSIONS")
           if status == 200:
-              print("\n=== PERMISSION STATUS ===")
-              for item in perm_data.get("data", []):
-                  name, state = item.get("permission"), item.get("status")
-                  if not name: continue
-                  print("  {} : {}".format(name, state))
-                  if state == "granted": granted.add(name)
-                  elif state == "declined": declined.add(name)
-                  else: other[name] = state
+              for item in p.get("data", []):
+                  name, state = item.get("permission"), item.get("status", "unknown")
+                  print("  - {} : {}".format(name, state))
+                  if state == "granted": granted.append(name)
+                  elif state == "declined": declined.append(name)
+                  else: other.append((name, state))
+              print("Granted count: {}".format(len(granted)))
+              print("Declined count: {}".format(len(declined)))
+              print("Other/pending count: {}".format(len(other)))
           else:
-              print("PERMISSION ENDPOINT FAILED: " + err_text(perm_data))
+              print("PERMISSION LIST FAILED: " + error_text(p))
+          granted_set = set(granted)
 
-          required = {
-              "Facebook Page discovery": ["pages_show_list"],
-              "Facebook Page reading": ["pages_read_engagement"],
-              "Facebook Page publishing": ["pages_manage_posts"],
-              "Instagram account discovery": ["instagram_basic"],
-              "Instagram publishing": ["instagram_content_publish"]
-          }
-          print("\n=== REQUIRED PERMISSION CHECK ===")
-          for purpose, scopes in required.items():
-              missing = [s for s in scopes if s not in granted]
-              print("  {}: {}".format(purpose, "PASS" if not missing else "MISSING " + ", ".join(missing)))
-          if declined:
-              print("  Explicitly declined by user: " + ", ".join(sorted(declined)))
-          if "pages_manage_posts" not in granted:
-              print("  REASON: This token was not granted pages_manage_posts. The audit cannot determine from a user token alone whether Meta hid it because the app use case/product is not configured, the permission is unavailable to this app, or the consent flow did not request/grant it. Check App Dashboard > Use cases/Permissions and Features.")
-          if "instagram_basic" not in granted or "instagram_content_publish" not in granted:
-              print("  REASON: Instagram scopes are not granted to this token. Instagram account discovery/publishing through Facebook Login will not work until the app supports and the user grants these scopes.")
+          checks = [
+              ("Facebook Page discovery", "pages_show_list"),
+              ("Facebook Page engagement/read", "pages_read_engagement"),
+              ("Facebook Page publishing", "pages_manage_posts"),
+              ("Instagram basic/profile access", "instagram_basic"),
+              ("Instagram content publishing", "instagram_content_publish"),
+              ("Business Portfolio asset discovery", "business_management"),
+          ]
+          print("\n[3] REQUIRED SCOPE CHECK")
+          for label, scope in checks:
+              print("  {} [{}]: {}".format(label, scope, "GRANTED" if scope in granted_set else "MISSING"))
 
-          page_fields = "id,name,category,tasks,instagram_business_account{id,username,name,account_type}"
-          page_list, status, pages_error = pages_all("/me/accounts", {"fields": page_fields, "limit": 100})
+          # Request Page access tokens internally for per-Page checks. Never print or persist them.
+          page_fields = "id,name,category,tasks,access_token,instagram_business_account{id,username,name,account_type,media_count}"
+          pages, status, pdata = paged("/me/accounts", {"fields":page_fields, "limit":100})
+          print("\n[4] FACEBOOK PAGES")
           if status != 200:
-              print("\nFACEBOOK PAGE LIST FAILED: " + err_text(pages_error))
-              print("Common checks: pages_show_list granted; user has Page access; token has not expired.")
-              page_list = []
-          print("\n=== FACEBOOK PAGES ===")
-          print("TOTAL ACCESSIBLE PAGES: {}".format(len(page_list)))
-          linked_ig_ids = set()
-          for i, page in enumerate(page_list, 1):
-              tasks = page.get("tasks") or []
-              print("\n{}. {} | PAGE ID {}".format(i, page.get("name", "(unnamed)"), page.get("id")))
-              print("   TASKS: {}".format(", ".join(tasks) if tasks else "(none returned)"))
-              print("   CREATE_CONTENT TASK: {}".format("YES" if "CREATE_CONTENT" in tasks else "NO"))
-              print("   PAGES_MANAGE_POSTS SCOPE: {}".format("GRANTED" if "pages_manage_posts" in granted else "MISSING"))
-              ig = page.get("instagram_business_account")
-              if ig and ig.get("id"):
-                  linked_ig_ids.add(str(ig["id"]))
-                  print("   LINKED PROFESSIONAL INSTAGRAM: {} | ID {}".format(
-                      ig.get("username") or ig.get("name") or "(username not returned)", ig["id"]))
-                  if "instagram_basic" in granted:
-                      ig_status, detail = get("/" + str(ig["id"]), {
-                          "fields": "id,username,name,account_type,media_count"
-                      })
-                      if ig_status == 200:
-                          print("   INSTAGRAM PROFILE READ: PASS | TYPE {} | MEDIA {}".format(
-                              detail.get("account_type", "(not returned)"),
-                              detail.get("media_count", "(not returned)")))
-                      else:
-                          print("   INSTAGRAM PROFILE READ: FAILED — " + err_text(detail))
-                  else:
-                      print("   INSTAGRAM PROFILE READ: NOT TESTED — instagram_basic is missing.")
-              else:
-                  print("   LINKED PROFESSIONAL INSTAGRAM: NOT RETURNED")
-                  if "instagram_basic" not in granted:
-                      print("   LIKELY BLOCKER: instagram_basic is missing, so the linked-account field may be omitted.")
-                  else:
-                      print("   POSSIBLE REASONS: no IG professional account linked to this Page; linked account is personal; wrong Page link; or Meta did not expose the field.")
-
-          # Also inspect Business Portfolio Instagram assets where business_management permits it.
-          print("\n=== BUSINESS PORTFOLIO INSTAGRAM ASSETS ===")
-          if "business_management" not in granted:
-              print("NOT CHECKED: business_management permission is missing.")
+              print("Page discovery FAILED: " + error_text(pdata))
+              print("No Page count can be confirmed from this run.")
+              pages = []
           else:
-              businesses, bstatus, berr = pages_all("/me/businesses", {"fields": "id,name", "limit": 100})
-              if bstatus != 200:
-                  print("BUSINESS LIST FAILED: " + err_text(berr))
-              else:
-                  print("BUSINESSES ACCESSIBLE: {}".format(len(businesses)))
-                  for b in businesses:
-                      bid = str(b.get("id"))
-                      print("\nBUSINESS: {} | ID {}".format(b.get("name", "(unnamed)"), bid))
-                      for edge in ("owned_instagram_accounts", "client_instagram_accounts"):
-                          assets, ast, ae = pages_all("/" + bid + "/" + edge, {
-                              "fields": "id,username,name,account_type", "limit": 100
-                          })
-                          if ast == 200:
-                              print("  {}: {}".format(edge, len(assets)))
-                              for asset in assets:
-                                  aid = str(asset.get("id"))
-                                  linked_ig_ids.add(aid)
-                                  print("    IG: {} | ID {} | TYPE {}".format(
-                                      asset.get("username") or asset.get("name") or "(unknown)",
-                                      aid, asset.get("account_type", "(not returned)")))
-                          else:
-                              print("  {}: NOT ACCESSIBLE — {}".format(edge, err_text(ae)))
+              print("TOTAL FACEBOOK PAGES ACCESSIBLE TO THIS TOKEN: {}".format(len(pages)))
 
-          print("\n=== SUMMARY / IMPORTANT LIMITATIONS ===")
-          print("Facebook Pages returned: {}".format(len(page_list)))
-          print("Unique professional Instagram accounts discovered: {}".format(len(linked_ig_ids)))
-          print("This API route does NOT enumerate ordinary personal/consumer Instagram profiles.")
-          print("For Instagram publishing via Facebook Login, each Instagram account must be Business or Creator and linked to a Facebook Page, and the token needs instagram_basic + instagram_content_publish.")
-          print("A Page's CREATE_CONTENT task is a Page role/task signal; it does not replace the pages_manage_posts permission.")
-          print("Missing scopes in this report show what the token lacks. They do not by themselves prove why the Meta UI hid a scope; app use case/product configuration and app access level must be checked in Meta App Dashboard.")
-          print("\nSECURITY: No user token, Page token, app secret, or full API URL was printed.")
-          print("READ ONLY: This workflow does not publish, edit, delete, or schedule anything.")
+          ig_by_id = {}
+          page_ids_seen = set()
+          for index, page in enumerate(pages, 1):
+              pid = str(page.get("id", ""))
+              if pid and pid in page_ids_seen:
+                  continue
+              if pid: page_ids_seen.add(pid)
+              pname = page.get("name", "(unnamed Page)")
+              tasks = page.get("tasks") or []
+              page_token = page.get("access_token")
+              print("\n  PAGE {}: {}".format(index, pname))
+              print("    Page ID: {}".format(pid or "(not returned)"))
+              print("    Category: {}".format(page.get("category", "(not returned)")))
+              print("    Page tasks returned by Meta: {}".format(", ".join(tasks) if tasks else "(none returned)"))
+              for task in ["CREATE_CONTENT", "MODERATE", "MESSAGING", "ADVERTISE", "ANALYZE", "MANAGE"]:
+                  print("      {}: {}".format(task, "YES" if task in tasks else "NO / NOT RETURNED"))
+              print("    User-token scope pages_manage_posts: {}".format("GRANTED" if "pages_manage_posts" in granted_set else "MISSING"))
+              print("    Page Access Token: {}".format("RETURNED (kept secret)" if page_token else "NOT RETURNED"))
+
+              if pid and page_token:
+                  ps, pd = request("/" + pid, {"fields":"id,name,category,tasks"}, page_token)
+                  show_result("Page-token identity/details check", ps, pd)
+                  if ps == 200:
+                      print("      Page-token resolved Page: {} ({})".format(pd.get("name", pname), pd.get("id", pid)))
+                  vs, vd = request("/" + pid + "/videos", {"limit":1, "fields":"id"}, page_token)
+                  show_result("Page video endpoint read check (not a publish test)", vs, vd)
+              elif not page_token:
+                  print("    Per-Page token tests skipped: Meta did not return a Page Access Token.")
+
+              ig = page.get("instagram_business_account") or {}
+              if ig.get("id"):
+                  iid = str(ig["id"])
+                  ig_by_id[iid] = {
+                      "id": iid,
+                      "username": ig.get("username") or ig.get("name") or "(username not returned)",
+                      "account_type": ig.get("account_type") or "(not returned)",
+                      "media_count": ig.get("media_count")
+                  }
+                  print("    LINKED INSTAGRAM: YES")
+                  print("      Instagram username/name: {}".format(ig_by_id[iid]["username"]))
+                  print("      Instagram ID: {}".format(iid))
+                  print("      Account type: {}".format(ig_by_id[iid]["account_type"]))
+                  if ig_by_id[iid]["media_count"] is not None:
+                      print("      Media count: {}".format(ig_by_id[iid]["media_count"]))
+                  if "instagram_basic" in granted_set:
+                      is_, idata = request("/" + iid, {"fields":"id,username,name,account_type,media_count"})
+                      show_result("Instagram profile detail check", is_, idata)
+                      if is_ == 200:
+                          ig_by_id[iid].update({
+                              "username": idata.get("username") or ig_by_id[iid]["username"],
+                              "account_type": idata.get("account_type") or ig_by_id[iid]["account_type"],
+                              "media_count": idata.get("media_count", ig_by_id[iid]["media_count"])
+                          })
+                  else:
+                      print("      Instagram profile detail check: SKIPPED (instagram_basic missing)")
+              else:
+                  print("    LINKED INSTAGRAM: NOT RETURNED")
+                  print("      Possible explanations: no linked professional IG, personal IG, missing scope, or Meta did not expose the field.")
+
+          print("\n[5] INSTAGRAM ACCOUNTS LINKED TO ACCESSIBLE FACEBOOK PAGES")
+          print("Unique linked professional Instagram accounts: {}".format(len(ig_by_id)))
+          if ig_by_id:
+              for n, ig in enumerate(ig_by_id.values(), 1):
+                  print("  {}. @{} | ID {} | Type {} | Media count {}".format(
+                      n, ig["username"], ig["id"], ig["account_type"],
+                      ig["media_count"] if ig["media_count"] is not None else "(not returned)"))
+          else:
+              print("  None returned through the Page-linked Instagram field.")
+
+          print("\n[6] BUSINESS PORTFOLIOS AND INSTAGRAM ASSETS")
+          business_count = 0
+          if "business_management" not in granted_set:
+              print("Skipped: business_management scope is missing.")
+          else:
+              businesses, bs, bd = paged("/me/businesses", {"fields":"id,name", "limit":100})
+              if bs != 200:
+                  print("Business Portfolio discovery FAILED: " + error_text(bd))
+              else:
+                  business_count = len(businesses)
+                  print("Accessible Business Portfolios: {}".format(business_count))
+                  for business in businesses:
+                      bid = str(business.get("id"))
+                      print("\n  BUSINESS: {} | ID {}".format(business.get("name","(unnamed)"), bid))
+                      assets, ast, ad = paged("/" + bid + "/owned_instagram_accounts",
+                          {"fields":"id,username,name,account_type,media_count", "limit":100})
+                      if ast != 200:
+                          print("    Owned Instagram assets: NOT ACCESSIBLE — " + error_text(ad))
+                      else:
+                          print("    Owned Instagram assets returned: {}".format(len(assets)))
+                          for asset in assets:
+                              aid = str(asset.get("id", ""))
+                              if aid:
+                                  ig_by_id.setdefault(aid, {
+                                      "id":aid,
+                                      "username":asset.get("username") or asset.get("name") or "(username not returned)",
+                                      "account_type":asset.get("account_type") or "(not returned)",
+                                      "media_count":asset.get("media_count")
+                                  })
+                              print("      IG {} | ID {} | Type {}".format(
+                                  asset.get("username") or asset.get("name") or "(unknown)",
+                                  aid or "(not returned)", asset.get("account_type") or "(not returned)"))
+
+          print("\n[7] PUBLISHING READINESS — WHAT THIS AUDIT CAN CONFIRM")
+          for scope in ["pages_show_list","pages_read_engagement","pages_manage_posts","instagram_basic","instagram_content_publish"]:
+              print("  {}: {}".format(scope, "GRANTED" if scope in granted_set else "MISSING"))
+          print("  Facebook Pages discovered: {}".format(len(page_ids_seen)))
+          print("  Unique professional Instagram accounts found (Page-linked + Business-owned): {}".format(len(ig_by_id)))
+          print("  Business Portfolios discovered: {}".format(business_count))
+          print("\nIMPORTANT INTERPRETATION")
+          print("- Granted scopes above belong to the USER token; they are not separate scopes granted independently to each Page.")
+          print("- Page tasks are listed separately for every Page. CREATE_CONTENT is a Page task and does NOT replace pages_manage_posts.")
+          print("- Page video endpoint read check only confirms read access. It does NOT prove publishing will succeed.")
+          print("- This workflow deliberately does not attempt a test post, upload, publish, schedule, edit, or delete.")
+          print("- Instagram count covers professional accounts discoverable through linked Pages and Business-owned assets, not ordinary personal Instagram profiles.")
+          print("- If an endpoint is denied, the report shows the Meta API error; that is not automatically proof the asset does not exist.")
+          print("\nSECURITY")
+          print("- FB_TOKEN and Page Access Tokens are never printed.")
+          print("- Tokens are used only in memory for this read-only run.")
+          print("=" * 76)
           PY
