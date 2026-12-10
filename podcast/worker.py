@@ -299,7 +299,9 @@ def graph_request(method, path, token, **params):
 
 
 def facebook_pages(title, description):
+    """Create exactly one Page Live object; never fan out to every manageable Page."""
     user_token = need("FB_TOKEN")
+    target_page_id = need("FACEBOOK_PAGE_ID")
     pages = []
     url = GRAPH + "/me/accounts"
     params = {"fields": "id,name,access_token,tasks", "limit": 100, "access_token": user_token}
@@ -311,31 +313,20 @@ def facebook_pages(title, description):
         pages.extend(data.get("data", []))
         url = data.get("paging", {}).get("next")
         params = None
-    if not pages:
-        raise RuntimeError("FB_TOKEN returned no manageable Facebook Pages; profile streaming is disabled.")
-    targets = []
-    failures = []
-    for page in pages:
-        pid, pname, token = page.get("id"), page.get("name", "Unnamed Page"), page.get("access_token")
-        if not pid or not token:
-            failures.append(pname + ": no Page access token")
-            continue
-        try:
-            live = graph_request("POST", f"/{pid}/live_videos", token,
-                                 title=title[:254], description=description[:5000],
-                                 status="LIVE_NOW", stream_type="REGULAR")
-            ingest = live.get("secure_stream_url") or live.get("stream_url")
-            if not ingest:
-                raise RuntimeError("Meta did not return an RTMP ingest URL")
-            targets.append({"name": pname, "id": pid, "live_id": live["id"], "url": ingest, "page_token": token})
-            print(f"FACEBOOK_PAGE_READY: {pname} ({pid})")
-        except Exception as exc:
-            failures.append(pname + ": " + str(exc))
-    if not targets:
-        raise RuntimeError("No Facebook Page accepted a Live Video. " + "; ".join(failures))
-    for failure in failures:
-        print("FACEBOOK_PAGE_SKIPPED: " + failure)
-    return targets
+    page = next((p for p in pages if str(p.get("id", "")) == target_page_id), None)
+    if not page:
+        raise RuntimeError("Configured FACEBOOK_PAGE_ID was not found in /me/accounts; no other Page will be used.")
+    pid, pname, token = page.get("id"), page.get("name", "Unnamed Page"), page.get("access_token")
+    if not token:
+        raise RuntimeError("The selected Facebook Page has no Page access token.")
+    live = graph_request("POST", f"/{pid}/live_videos", token,
+                         title=title[:254], description=description[:5000],
+                         status="LIVE_NOW", stream_type="REGULAR")
+    ingest = live.get("secure_stream_url") or live.get("stream_url")
+    if not ingest:
+        raise RuntimeError("Meta did not return an RTMP ingest URL for the selected Page.")
+    print(f"FACEBOOK_PAGE_READY: {pname} ({pid})")
+    return [{"name": pname, "id": pid, "live_id": live["id"], "url": ingest, "page_token": token}]
 
 
 def make_cover(path, topic):
@@ -362,18 +353,45 @@ def make_cover(path, topic):
     img.save(path)
 
 
-def start_ffmpeg(targets, cover_path):
-    outputs = "|".join("[f=flv:onfail=ignore]" + x for x in targets)
+def build_ffmpeg_command(targets, cover_path):
+    """Build independent FLV outputs; avoid tee-muxer parsing and auto-map ambiguity."""
+    if not targets:
+        raise RuntimeError("At least one live output is required.")
     command = [
         "ffmpeg", "-hide_banner", "-loglevel", "warning",
         "-re", "-loop", "1", "-framerate", "30", "-i", str(cover_path),
         "-thread_queue_size", "512", "-f", "s16le", "-ar", "48000", "-ac", "2", "-i", "pipe:0",
         "-vf", "scale=1280:720,fps=30,format=yuv420p",
-        "-c:v", "libx264", "-preset", "veryfast", "-tune", "zerolatency",
-        "-b:v", "2200k", "-maxrate", "2200k", "-bufsize", "4400k", "-g", "60",
-        "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-f", "tee", outputs,
     ]
-    return subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=None)
+    for target in targets:
+        command.extend([
+            "-map", "0:v:0", "-map", "1:a:0",
+            "-c:v", "libx264", "-preset", "veryfast", "-tune", "zerolatency",
+            "-b:v", "2200k", "-maxrate", "2200k", "-bufsize", "4400k", "-g", "60",
+            "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
+            "-f", "flv", target,
+        ])
+    return command
+
+
+def _drain_ffmpeg_stderr(pipe):
+    for raw_line in iter(pipe.readline, b""):
+        line = raw_line.decode("utf-8", errors="replace")
+        # FFmpeg includes the full RTMP URL (including its stream key) in some errors.
+        line = re.sub(r"(?i)rtmps?://[^\\s|]+", "[REDACTED_RTMP_URL]", line)
+        print("FFMPEG: " + line.rstrip(), flush=True)
+
+
+def start_ffmpeg(targets, cover_path):
+    command = build_ffmpeg_command(targets, cover_path)
+    process = subprocess.Popen(
+        command, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE, bufsize=0,
+    )
+    reader = threading.Thread(target=_drain_ffmpeg_stderr, args=(process.stderr,), daemon=True)
+    reader.start()
+    process._stderr_reader = reader
+    return process
 
 
 def run():
@@ -428,8 +446,11 @@ def run():
             cover = ROOT / "podcast" / "live_cover.png"
             make_cover(cover, args.topic)
             live_proc = start_ffmpeg(targets, cover)
+            time.sleep(2)
+            if live_proc.poll() is not None:
+                raise RuntimeError(f"FFmpeg exited during startup (exit code {live_proc.returncode}); no live stream is running.")
             audio_pipe = AudioPipe(live_proc)
-            print(f"LIVE_OUTPUTS_READY: {len(page_targets)} Facebook Page(s); YouTube={'enabled' if yt else 'skipped'}")
+            print(f"LIVE_OUTPUTS_READY: Facebook Page={page_targets[0]['name']}; YouTube={'enabled' if yt else 'skipped'}")
         else:
             print("DRY_RUN: No Facebook/YouTube broadcast will be created.")
         start_time = time.monotonic()
@@ -446,8 +467,12 @@ def run():
             print(f"\n{speaker}: {speech}", flush=True)
             history.append({"speaker": speaker, "text": speech})
             if args.go_live:
+                if live_proc.poll() is not None:
+                    raise RuntimeError(f"FFmpeg stopped unexpectedly (exit code {live_proc.returncode}); ending podcast.")
                 voice = os.getenv("GEMINI_HOST_VOICE", "Kore") if speaker == "GEMINI" else os.getenv("NVIDIA_GUEST_VOICE", "Puck")
                 audio_pipe.add(wav_to_pcm(tts_wav(speech, voice)))
+                if live_proc.poll() is not None:
+                    raise RuntimeError(f"FFmpeg stopped unexpectedly (exit code {live_proc.returncode}); ending podcast.")
             turn += 1
         print(f"PODCAST_TURNS_COMPLETED: {turn}")
         if not args.go_live:
