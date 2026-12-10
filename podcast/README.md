@@ -28,7 +28,9 @@ The worker discovers all Pages exposed by `GET /me/accounts` and uses each Page'
 
 ## Important limits
 - A successful Facebook video upload does not prove that Page Live Video permission is granted. The Meta Page Live Video endpoint and account/Page eligibility are checked when a live run starts.
-- The current Gemini TTS endpoint/model and the selected voices must be available to the configured Gemini API key. TTS is not included merely because text generation works.
+- The current Gemini TTS endpoint/model and the selected voices must be available to the configured Gemini API key. TTS is not included merely because text generation works. The live workflow performs a two-voice TTS preflight before creating broadcasts.
+- The YouTube OAuth refresh token must include the `https://www.googleapis.com/auth/youtube` scope. The existing upload-only token may need a new consent flow; see `YOUTUBE_OAUTH_SETUP.md`.
+- Meta's published Live eligibility rules require the account to be at least 60 days old and each Page to have at least 100 followers. The token must also expose the Pages and permit Page Live Video creation.
 - NVIDIA's Nemotron text API key is not the same as a hosted NVIDIA Speech NIM endpoint. This first version uses Gemini TTS for both voices, with different voice IDs.
 - GitHub Actions is a temporary runner. A single run is capped at 180 minutes here; it is not an always-on streaming host.
 - The live frame is a branded title card with live conversation audio. Animated talking avatars and speaker captions are a later visual enhancement.
