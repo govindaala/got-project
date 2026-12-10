@@ -5,6 +5,7 @@ import base64
 import json
 import os
 import queue
+import random
 import re
 import subprocess
 import sys
@@ -30,9 +31,33 @@ def need(name):
     return value
 
 
+def post_with_retry(url, *, headers=None, json=None, timeout=90, label="API", attempts=4):
+    """Retry only transient failures from read-only generation/search POST endpoints."""
+    for attempt in range(1, attempts + 1):
+        try:
+            response = requests.post(url, headers=headers, json=json, timeout=timeout)
+            retryable = response.status_code in (408, 429) or response.status_code >= 500
+            if not retryable or attempt == attempts:
+                return response
+            retry_after = response.headers.get("Retry-After", "")
+            try:
+                delay = min(float(retry_after), 30.0) if retry_after else min(2 ** attempt, 20) + random.random()
+            except ValueError:
+                delay = min(2 ** attempt, 20) + random.random()
+            print(f"{label}_RETRY: HTTP {response.status_code}; attempt {attempt}/{attempts}; waiting {delay:.1f}s", flush=True)
+            time.sleep(delay)
+        except requests.exceptions.RequestException as exc:
+            if attempt == attempts:
+                raise
+            delay = min(2 ** attempt, 20) + random.random()
+            print(f"{label}_RETRY: {type(exc).__name__}; attempt {attempt}/{attempts}; waiting {delay:.1f}s", flush=True)
+            time.sleep(delay)
+    raise RuntimeError(label + " request failed after retries.")
+
+
 def exa_search(query, count=5):
     key = need("EXA_API_KEY")
-    response = requests.post(
+    response = post_with_retry(
         "https://api.exa.ai/search",
         headers={"x-api-key": key, "Content-Type": "application/json"},
         json={"query": query, "type": "auto", "numResults": count,
@@ -47,13 +72,13 @@ def exa_search(query, count=5):
 
 def gemini_text(prompt, history):
     key = need("GEMINI_API_KEY")
-    model = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
+    model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
     contents = []
     for item in history[-12:]:
         contents.append({"role": "user" if item["speaker"] == "NVIDIA" else "model",
                          "parts": [{"text": item["text"]}]})
     contents.append({"role": "user", "parts": [{"text": prompt}]})
-    response = requests.post(
+    response = post_with_retry(
         GEMINI_URL.format(model=model) + "?key=" + key,
         json={"contents": contents,
               "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json"}},
@@ -76,7 +101,7 @@ def nvidia_text(prompt, history):
         messages.append({"role": "assistant" if item["speaker"] == "NVIDIA" else "user",
                          "content": item["text"]})
     messages.append({"role": "user", "content": prompt})
-    response = requests.post(
+    response = post_with_retry(
         NVIDIA_URL,
         headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
         json={"model": model, "messages": messages, "temperature": 0.8, "max_tokens": 420},
@@ -143,7 +168,7 @@ def tts_wav(text, voice):
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}
         }
     }
-    response = requests.post(url, json=payload, timeout=120)
+    response = post_with_retry(url, json=payload, timeout=120, label="GEMINI_TTS")
     response.raise_for_status()
     parts = response.json()["candidates"][0]["content"]["parts"]
     audio = next((p.get("inlineData", {}).get("data") for p in parts
