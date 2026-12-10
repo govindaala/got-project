@@ -168,7 +168,7 @@ jobs:
               print("    Page Access Token: {}".format("RETURNED (kept secret)" if page_token else "NOT RETURNED"))
 
               if pid and page_token:
-                  ps, pd = request("/" + pid, {"fields":"id,name,category,tasks"}, page_token)
+                  ps, pd = request("/" + pid, {"fields":"id,name,category"}, page_token)
                   show_result("Page-token identity/details check", ps, pd)
                   if ps == 200:
                       print("      Page-token resolved Page: {} ({})".format(pd.get("name", pname), pd.get("id", pid)))
