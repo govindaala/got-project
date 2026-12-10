@@ -1,0 +1,43 @@
+import io
+import unittest
+from contextlib import redirect_stdout
+
+from worker import build_ffmpeg_command, select_target_page, _drain_ffmpeg_stderr
+
+
+class LiveOutputTests(unittest.TestCase):
+    def test_selects_only_the_configured_facebook_page(self):
+        pages = [
+            {"id": "111", "name": "Other Page"},
+            {"id": "300322056968342", "name": "पूजा माटी की"},
+        ]
+        selected = select_target_page(pages, "300322056968342")
+        self.assertEqual(selected["name"], "पूजा माटी की")
+        self.assertIsNone(select_target_page(pages, "missing"))
+
+    def test_ffmpeg_uses_explicit_maps_and_independent_flv_outputs(self):
+        command = build_ffmpeg_command(
+            ["rtmps://facebook.invalid/live/secret", "rtmp://youtube.invalid/live/secret"],
+            "cover.png",
+        )
+        self.assertNotIn("tee", command)
+        self.assertEqual(command.count("-map"), 4)
+        self.assertEqual(command.count("flv"), 2)
+        self.assertEqual(command[-2], "flv")
+        self.assertIn("rtmps://facebook.invalid/live/secret", command)
+        self.assertEqual(command[-1], "rtmp://youtube.invalid/live/secret")
+
+    def test_ffmpeg_error_log_redacts_stream_key_url(self):
+        output = io.BytesIO(
+            b"Failed URL rtmps://live-api.facebook.invalid/live/stream-key?token=secret\n"
+        )
+        captured = io.StringIO()
+        with redirect_stdout(captured):
+            _drain_ffmpeg_stderr(output)
+        self.assertNotIn("stream-key", captured.getvalue())
+        self.assertNotIn("token=secret", captured.getvalue())
+        self.assertIn("[REDACTED_RTMP_URL]", captured.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()
