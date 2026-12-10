@@ -138,7 +138,7 @@ jobs:
               print("  {} [{}]: {}".format(label, scope, "GRANTED" if scope in granted_set else "MISSING"))
 
           # Request Page access tokens internally for per-Page checks. Never print or persist them.
-          page_fields = "id,name,category,tasks,access_token,instagram_business_account{id,username,name,account_type,media_count}"
+          page_fields = "id,name,category,tasks,access_token,instagram_business_account{id,username,name,media_count}"
           pages, status, pdata = paged("/me/accounts", {"fields":page_fields, "limit":100})
           print("\n[4] FACEBOOK PAGES")
           if status != 200:
@@ -193,7 +193,7 @@ jobs:
                   if ig_by_id[iid]["media_count"] is not None:
                       print("      Media count: {}".format(ig_by_id[iid]["media_count"]))
                   if "instagram_basic" in granted_set:
-                      is_, idata = request("/" + iid, {"fields":"id,username,name,account_type,media_count"})
+                      is_, idata = request("/" + iid, {"fields":"id,username,name,media_count"})
                       show_result("Instagram profile detail check", is_, idata)
                       if is_ == 200:
                           ig_by_id[iid].update({
@@ -232,7 +232,7 @@ jobs:
                       bid = str(business.get("id"))
                       print("\n  BUSINESS: {} | ID {}".format(business.get("name","(unnamed)"), bid))
                       assets, ast, ad = paged("/" + bid + "/owned_instagram_accounts",
-                          {"fields":"id,username,name,account_type,media_count", "limit":100})
+                          {"fields":"id,username,name,media_count", "limit":100})
                       if ast != 200:
                           print("    Owned Instagram assets: NOT ACCESSIBLE — " + error_text(ad))
                       else:
