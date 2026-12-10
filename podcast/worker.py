@@ -101,6 +101,8 @@ def parse_turn(raw):
 
 
 def make_turn(speaker, topic, history, research):
+    rules_path = Path(__file__).with_name("PODCAST_PROMPT.md")
+    editorial_rules = rules_path.read_text(encoding="utf-8") if rules_path.exists() else ""
     if speaker == "GEMINI":
         instruction = (
             "आप इस हिंदी AI पॉडकास्ट के होस्ट हैं। विषय: " + topic + ". "
