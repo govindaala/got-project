@@ -358,7 +358,7 @@ def make_cover(path, topic):
     draw.text((80, 260), "AI PODCAST", font=font, fill="white")
     draw.text((80, 350), "LIVE DEBATE", font=small, fill=(255, 205, 40))
     draw.text((80, 450), topic[:42], font=hindi, fill="white")
-    draw.text((80, 610), "FACEBOOK PAGES  +  YOUTUBE LIVE", font=small, fill=(210, 225, 255))
+    draw.text((80, 610), "FACEBOOK PAGES  •  LIVE PODCAST", font=small, fill=(210, 225, 255))
     img.save(path)
 
 
@@ -397,17 +397,39 @@ def run():
     test_audio_dir = ROOT / "podcast_test_output"
     try:
         if args.go_live:
-            # Preflight both TTS voices before creating any public broadcasts.
+            # Validate both voices before creating any public broadcasts.
             tts_wav("नमस्कार, आज की चर्चा में आपका स्वागत है।", os.getenv("GEMINI_HOST_VOICE", "Kore"))
             tts_wav("धन्यवाद, मैं इस विषय पर अलग दृष्टिकोण रखता हूँ।", os.getenv("NVIDIA_GUEST_VOICE", "Puck"))
-            yt, broadcast_id, youtube_target = start_youtube(title, "Gemini host and NVIDIA guest. रिसर्च-आधारित हिंदी चर्चा।")
+
+            # Facebook Pages are the required primary destination.
             page_targets = facebook_pages(title, "Gemini और NVIDIA के बीच AI के भविष्य पर हिंदी लाइव चर्चा।")
-            targets = [youtube_target] + [p["url"] for p in page_targets]
+            targets = [p["url"] for p in page_targets]
+
+            # YouTube is strictly optional: missing/expired credentials or API errors
+            # must never prevent the Facebook broadcast from proceeding.
+            yt_config_present = all(os.getenv(name, "").strip() for name in
+                                    ("YT_CLIENT_SECRETS_JSON",)) and (
+                bool(os.getenv("YT_TOKEN", "").strip()) or bool(os.getenv("YT_TOKEN_JSON", "").strip())
+            )
+            if yt_config_present:
+                try:
+                    yt, broadcast_id, youtube_target = start_youtube(
+                        title, "Gemini host and NVIDIA guest. रिसर्च-आधारित हिंदी चर्चा।"
+                    )
+                    targets.append(youtube_target)
+                    print("YOUTUBE_READY: Optional YouTube output enabled")
+                except Exception as exc:
+                    yt = None
+                    broadcast_id = None
+                    print("YOUTUBE_SKIPPED: " + type(exc).__name__ + ": " + str(exc))
+            else:
+                print("YOUTUBE_SKIPPED: Optional YouTube credentials are not configured")
+
             cover = ROOT / "podcast" / "live_cover.png"
             make_cover(cover, args.topic)
             live_proc = start_ffmpeg(targets, cover)
             audio_pipe = AudioPipe(live_proc)
-            print(f"LIVE_OUTPUTS_READY: YouTube + {len(page_targets)} Facebook Page(s)")
+            print(f"LIVE_OUTPUTS_READY: {len(page_targets)} Facebook Page(s); YouTube={'enabled' if yt else 'skipped'}")
         else:
             print("DRY_RUN: No Facebook/YouTube broadcast will be created.")
         start_time = time.monotonic()
