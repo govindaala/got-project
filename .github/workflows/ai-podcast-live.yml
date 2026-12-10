@@ -72,3 +72,12 @@ jobs:
           else
             python podcast/worker.py --topic "${{ inputs.topic }}" --turns 4
           fi
+
+      - name: Upload dry-run voice samples
+        if: success() && inputs.go_live != true
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-ai-podcast-voice-test
+          path: podcast_test_output/*.wav
+          if-no-files-found: error
+          retention-days: 7

@@ -11,7 +11,7 @@ An isolated podcast module. It does not change or import the existing Shorts pip
 
 ## Workflow
 Open **Actions → GOT AI Podcast Live → Run workflow**.
-- First run with `go_live=false`: API/text dry-run only; no broadcast is created.
+- First run with `go_live=false`: API/text dry-run plus two TTS voice tests; no broadcast is created. On success, GitHub uploads `got-ai-podcast-voice-test` with one WAV sample per speaker.
 - Set `go_live=true` only after the dry-run succeeds. The live run is limited to 1–180 minutes.
 - The default topic is: **आर्टिफिशियल इंटेलिजेंस भविष्य के लिए क्यों खतरनाक है?**
 
