@@ -194,7 +194,11 @@ class AudioPipe:
     def close(self):
         self.stop.set()
         # Drain queued speech before closing the encoder input.
-        self.items.put(None)
+        try:
+            self.items.put_nowait(None)
+        except queue.Full:
+            # The writer will drain the bounded queue, then exit on stop.
+            pass
         self.thread.join(timeout=30)
         try:
             self.process.stdin.close()
