@@ -298,6 +298,11 @@ def graph_request(method, path, token, **params):
     return data
 
 
+def select_target_page(pages, target_page_id):
+    """Return only the explicitly configured Page; never fall back to another Page."""
+    return next((p for p in pages if str(p.get("id", "")) == str(target_page_id)), None)
+
+
 def facebook_pages(title, description):
     """Create exactly one Page Live object; never fan out to every manageable Page."""
     user_token = need("FB_TOKEN")
@@ -313,7 +318,7 @@ def facebook_pages(title, description):
         pages.extend(data.get("data", []))
         url = data.get("paging", {}).get("next")
         params = None
-    page = next((p for p in pages if str(p.get("id", "")) == target_page_id), None)
+    page = select_target_page(pages, target_page_id)
     if not page:
         raise RuntimeError("Configured FACEBOOK_PAGE_ID was not found in /me/accounts; no other Page will be used.")
     pid, pname, token = page.get("id"), page.get("name", "Unnamed Page"), page.get("access_token")
