@@ -28,6 +28,7 @@ concurrency:
 
 jobs:
   podcast:
+    environment: YT_TOKEN_ID
     runs-on: ubuntu-latest
     timeout-minutes: 230
     steps:
