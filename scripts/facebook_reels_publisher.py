@@ -67,9 +67,15 @@ def publish_reel(path, caption, token):
     return vid,finished
 
 def main():
-    files=sorted(p for p in pathlib.Path('source_artifact').rglob('*') if p.is_file() and p.suffix.lower() in ('.mp4','.mov'))
-    print('VIDEO_FILES_FOUND:',len(files))
-    if len(files)!=10: raise RuntimeError('Expected exactly 10 videos; found %d. Nothing published.'%len(files))
+    # The source artifact also contains intermediate/rendered clips. The original
+    # workflow validates the 10 final deliverables in space_shorts_output/*.mp4.
+    final_dir=pathlib.Path('source_artifact')/'space_shorts_output'
+    if not final_dir.is_dir():
+        raise RuntimeError('Expected final-video folder missing: %s. Nothing published.'%final_dir)
+    files=sorted(p for p in final_dir.glob('*.mp4') if p.is_file())
+    print('FINAL_VIDEO_FOLDER:',str(final_dir))
+    print('FINAL_VIDEO_FILES_FOUND:',len(files))
+    if len(files)!=10: raise RuntimeError('Expected exactly 10 final MP4 videos in %s; found %d. Nothing published.'%(final_dir,len(files)))
     if not NVIDIA_KEY: raise RuntimeError('NVIDIA_API_KEY missing')
     token=page_token() if PUBLISH else None
     report=[]
