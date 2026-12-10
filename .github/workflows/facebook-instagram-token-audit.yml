@@ -1,0 +1,111 @@
+name: Facebook and Instagram Token Audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: YT_TOKEN_ID
+    steps:
+      - name: Read-only Meta Graph API audit
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os, sys, urllib.parse, urllib.request, urllib.error
+
+          token = os.getenv("FB_TOKEN", "").strip()
+          if not token:
+              print("FB_TOKEN: MISSING or EMPTY in environment YT_TOKEN_ID")
+              sys.exit(1)
+
+          # Use Meta's Graph API default version routing; never print any token.
+          BASE = "https://graph.facebook.com"
+          def get(path, params=None):
+              q = dict(params or {})
+              q["access_token"] = token
+              url = BASE + path + "?" + urllib.parse.urlencode(q)
+              req = urllib.request.Request(url, headers={"Accept": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=25) as r:
+                      return r.status, json.loads(r.read().decode("utf-8"))
+              except urllib.error.HTTPError as e:
+                  try: body = json.loads(e.read().decode("utf-8"))
+                  except Exception: body = {}
+                  err = body.get("error", {})
+                  return e.code, {"_error": {
+                      "message": err.get("message", "Graph API request failed"),
+                      "type": err.get("type", "Unknown"),
+                      "code": err.get("code"),
+                      "error_subcode": err.get("error_subcode")
+                  }}
+              except Exception as e:
+                  return 0, {"_error": {"message": type(e).__name__}}
+
+          def report_error(label, data):
+              e = data.get("_error", {})
+              print(f"{label}: ERROR — HTTP/API code {e.get('code')} / subcode {e.get('error_subcode')}; {e.get('message','Request failed')}")
+          
+          print("=== META TOKEN AUDIT (READ ONLY) ===")
+          status, me = get("/me", {"fields": "id,name"})
+          if status != 200 or "id" not in me:
+              report_error("TOKEN /me", me)
+              print("RESULT: Token could not read the Facebook profile. Check token type, expiry and app permissions.")
+              sys.exit(1)
+          print(f"FACEBOOK PROFILE: {me.get('name','(name unavailable)')} | ID: {me.get('id')}")
+
+          status, perms = get("/me/permissions")
+          if status == 200:
+              print("\nGRANTED PERMISSIONS:")
+              granted = []
+              for p in perms.get("data", []):
+                  if p.get("status") == "granted":
+                      granted.append(p.get("permission"))
+              for p in sorted(x for x in granted if x):
+                  print(" - " + p)
+              if not granted: print(" - No granted permissions returned")
+          else:
+              report_error("PERMISSIONS", perms)
+
+          status, pages = get("/me/accounts", {
+              "fields": "id,name,category,tasks,instagram_business_account{id,username,name,account_type}"
+          })
+          if status != 200:
+              report_error("FACEBOOK PAGES", pages)
+              print("\nNo page list could be read. This may be due to missing pages_show_list permission or token access.")
+              print("\nSECURITY: Token and page access tokens were not printed.")
+              sys.exit(0)
+
+          page_list = pages.get("data", [])
+          print(f"\nFACEBOOK PAGES ACCESSIBLE: {len(page_list)}")
+          for i, page in enumerate(page_list, 1):
+              print(f"\n{i}. PAGE: {page.get('name','(unnamed)')} | ID: {page.get('id')}")
+              print("   CATEGORY: " + str(page.get("category", "(not returned)")))
+              tasks = page.get("tasks", [])
+              print("   PAGE TASKS: " + (", ".join(tasks) if tasks else "(none returned)"))
+              ig = page.get("instagram_business_account")
+              if ig:
+                  print("   LINKED INSTAGRAM: " + str(ig.get("username") or ig.get("name") or "(username unavailable)"))
+                  print("   INSTAGRAM ID: " + str(ig.get("id", "(not returned)")))
+                  print("   ACCOUNT TYPE: " + str(ig.get("account_type", "(not returned)")))
+                  ig_id = ig.get("id")
+                  if ig_id:
+                      st, ig_detail = get("/" + str(ig_id), {"fields": "id,username,name,account_type,media_count"})
+                      if st == 200:
+                          print("   INSTAGRAM READ TEST: PASS — account details readable")
+                          if "media_count" in ig_detail:
+                              print("   MEDIA COUNT: " + str(ig_detail["media_count"]))
+                      else:
+                          report_error("   INSTAGRAM READ TEST", ig_detail)
+              else:
+                  print("   LINKED INSTAGRAM: none returned (not linked, unsupported account type, or permission missing)")
+
+          print("\nNOTE: This is a read-only audit. It does not publish, edit, delete, or schedule posts.")
+          print("SECURITY: FB_TOKEN and all Page access tokens were kept secret and were not printed.")
+          PY
