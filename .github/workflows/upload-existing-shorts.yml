@@ -39,7 +39,7 @@ jobs:
           name: got-daily-space-shorts-${{ inputs.source_run_id }}
           run-id: ${{ inputs.source_run_id }}
           repository: ${{ github.repository }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-token: ${{ github.token }}
 
       - name: Verify the original videos and metadata
         shell: bash
