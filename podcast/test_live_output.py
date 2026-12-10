@@ -22,7 +22,7 @@ class LiveOutputTests(unittest.TestCase):
         )
         self.assertNotIn("tee", command)
         self.assertEqual(command.count("-map"), 4)
-        self.assertEqual(command.count("-f"), 2)
+        self.assertEqual(command.count("flv"), 2)
         self.assertEqual(command[-2], "flv")
         self.assertIn("rtmps://facebook.invalid/live/secret", command)
         self.assertEqual(command[-1], "rtmp://youtube.invalid/live/secret")
