@@ -14,7 +14,7 @@ on:
         default: "120"
         type: string
       go_live:
-        description: "Start Facebook Page Live; YouTube is optional when credentials work"
+        description: "Start Live only on the पूजा माटी की Facebook Page; YouTube remains optional"
         required: true
         default: false
         type: boolean
@@ -30,8 +30,6 @@ jobs:
   podcast:
     runs-on: ubuntu-latest
     timeout-minutes: 230
-    environment:
-      name: YT_TOKEN_ID
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -60,6 +58,7 @@ jobs:
           NVIDIA_MODEL: nvidia/nemotron-3.5-bolt-e4b
           EXA_API_KEY: ${{ secrets.EXA_AI }}
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          FACEBOOK_PAGE_ID: "300322056968342"
           YT_CLIENT_SECRETS_JSON: ${{ secrets.JSON1 }}
           YT_TOKEN: ${{ secrets.YT_TOKEN }}
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
