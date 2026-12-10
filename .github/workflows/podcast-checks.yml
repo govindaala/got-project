@@ -1,0 +1,31 @@
+name: Podcast Worker Checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "podcast/**"
+      - ".github/workflows/podcast-checks.yml"
+  push:
+    branches: [main]
+    paths:
+      - "podcast/**"
+      - ".github/workflows/podcast-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  podcast-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install -r podcast/requirements.txt
+      - name: Compile worker and tests
+        run: python -m py_compile podcast/worker.py podcast/test_retry.py
+      - name: Test retry behavior
+        run: python -m unittest discover -s podcast -p "test_*.py" -v
