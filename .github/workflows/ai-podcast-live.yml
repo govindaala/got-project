@@ -14,7 +14,7 @@ on:
         default: "120"
         type: string
       go_live:
-        description: "Create actual YouTube and Facebook Page broadcasts"
+        description: "Start Facebook Page Live; YouTube is optional when credentials work"
         required: true
         default: false
         type: boolean
