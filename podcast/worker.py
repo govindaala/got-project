@@ -365,6 +365,7 @@ def run():
     yt = None
     broadcast_id = None
     page_targets = []
+    test_audio_dir = ROOT / "podcast_test_output"
     try:
         if args.go_live:
             # Preflight both TTS voices before creating any public broadcasts.
@@ -398,6 +399,21 @@ def run():
                 audio_pipe.add(wav_to_pcm(tts_wav(speech, voice)))
             turn += 1
         print(f"PODCAST_TURNS_COMPLETED: {turn}")
+        if not args.go_live:
+            # Generate short voice samples so the first dry-run validates actual TTS access too.
+            test_audio_dir.mkdir(parents=True, exist_ok=True)
+            for speaker, voice in (
+                ("GEMINI_HOST", os.getenv("GEMINI_HOST_VOICE", "Kore")),
+                ("NVIDIA_GUEST", os.getenv("NVIDIA_GUEST_VOICE", "Puck")),
+            ):
+                sample = next((x["text"] for x in history
+                               if x["speaker"] == ("GEMINI" if speaker == "GEMINI_HOST" else "NVIDIA")), "")
+                if not sample:
+                    raise RuntimeError("No sample text generated for " + speaker)
+                audio = tts_wav(sample[:700], voice)
+                output = test_audio_dir / (speaker.lower() + ".wav")
+                output.write_bytes(audio)
+                print(f"TTS_SAMPLE_READY: {output.name} ({len(audio)} bytes)")
     finally:
         if audio_pipe:
             audio_pipe.close()
