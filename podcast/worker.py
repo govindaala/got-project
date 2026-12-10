@@ -1,0 +1,413 @@
+#!/usr/bin/env python3
+"""GOT AI Podcast worker: Gemini host + NVIDIA guest + Exa research + dual-platform RTMP."""
+import argparse
+import base64
+import json
+import os
+import queue
+import re
+import subprocess
+import sys
+import threading
+import time
+from pathlib import Path
+
+import requests
+from google.auth.transport.requests import Request
+from google.oauth2.credentials import Credentials
+from googleapiclient.discovery import build
+
+ROOT = Path(__file__).resolve().parent.parent
+GRAPH = "https://graph.facebook.com/v27.0"
+NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+
+
+def need(name):
+    value = os.getenv(name, "").strip()
+    if not value:
+        raise RuntimeError(f"Required secret/configuration is missing: {name}")
+    return value
+
+
+def exa_search(query, count=5):
+    key = need("EXA_API_KEY")
+    response = requests.post(
+        "https://api.exa.ai/search",
+        headers={"x-api-key": key, "Content-Type": "application/json"},
+        json={"query": query, "type": "auto", "numResults": count,
+              "contents": {"text": {"maxCharacters": 1800}}},
+        timeout=35,
+    )
+    response.raise_for_status()
+    items = response.json().get("results", [])
+    return [{"title": x.get("title", ""), "url": x.get("url", ""),
+             "text": (x.get("text") or "")[:1800]} for x in items]
+
+
+def gemini_text(prompt, history):
+    key = need("GEMINI_API_KEY")
+    model = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
+    contents = []
+    for item in history[-12:]:
+        contents.append({"role": "user" if item["speaker"] == "NVIDIA" else "model",
+                         "parts": [{"text": item["text"]}]})
+    contents.append({"role": "user", "parts": [{"text": prompt}]})
+    response = requests.post(
+        GEMINI_URL.format(model=model) + "?key=" + key,
+        json={"contents": contents,
+              "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json"}},
+        timeout=90,
+    )
+    response.raise_for_status()
+    data = response.json()
+    return data["candidates"][0]["content"]["parts"][0]["text"]
+
+
+def nvidia_text(prompt, history):
+    key = need("NVIDIA_API_KEY")
+    model = os.getenv("NVIDIA_MODEL", "nvidia/nemotron-3.5-bolt-e4b")
+    messages = [{"role": "system", "content":
+        "आप हिंदी पॉडकास्ट में स्वतंत्र गेस्ट हैं। तथ्य और तर्क दें, होस्ट से असहमत हो सकते हैं। "
+        "हर बार 90-150 शब्द बोलें। केवल JSON लौटाएं: "
+        '{"speech":"बोले जाने वाले शब्द","search_query":""}। '
+        "यदि ताजा तथ्य चाहिए तो search_query में छोटा Exa खोज प्रश्न दें, अन्यथा खाली रखें।"}]
+    for item in history[-12:]:
+        messages.append({"role": "assistant" if item["speaker"] == "NVIDIA" else "user",
+                         "content": item["text"]})
+    messages.append({"role": "user", "content": prompt})
+    response = requests.post(
+        NVIDIA_URL,
+        headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
+        json={"model": model, "messages": messages, "temperature": 0.8, "max_tokens": 420},
+        timeout=90,
+    )
+    response.raise_for_status()
+    return response.json()["choices"][0]["message"]["content"]
+
+
+def parse_turn(raw):
+    text = (raw or "").strip()
+    text = re.sub(r"^\s*```(?:json)?|\s*```\s*$", "", text, flags=re.I)
+    try:
+        data = json.loads(text)
+        speech = str(data.get("speech", "")).strip()
+        search_query = str(data.get("search_query", "")).strip()
+        if speech:
+            return speech, search_query
+    except Exception:
+        pass
+    return text[:1800], ""
+
+
+def make_turn(speaker, topic, history, research):
+    if speaker == "GEMINI":
+        instruction = (
+            "आप इस हिंदी AI पॉडकास्ट के होस्ट हैं। विषय: " + topic + ". "
+            "अभी तक की चर्चा और रिसर्च का उपयोग करें। NVIDIA से सीधे बात करें, "
+            "एक स्पष्ट सवाल/प्रतितर्क उठाएं और चर्चा आगे बढ़ाएं। 90-150 शब्द बोलें। "
+            "केवल JSON: {\"speech\":\"...\",\"search_query\":\"\"}. "
+            "नए/बदलते तथ्य चाहिए तो search_query दें, वरना खाली रखें।\nरिसर्च:\n" + research
+        )
+        raw = gemini_text(instruction, history)
+    else:
+        instruction = (
+            "विषय: " + topic + ". होस्ट Gemini की पिछली बात का सीधा जवाब दें। "
+            "स्वतंत्र राय रखें, जरूरत पर असहमति जताएं और उदाहरण दें। 90-150 शब्द।\n"
+            "उपलब्ध रिसर्च:\n" + research
+        )
+        raw = nvidia_text(instruction, history)
+    speech, search_query = parse_turn(raw)
+    if search_query:
+        results = exa_search(search_query, 4)
+        fresh = json.dumps(results, ensure_ascii=False)
+        followup = ("इस नई रिसर्च को ध्यान में रखकर अपना अगला मौखिक उत्तर दें। "
+                    "केवल बोले जाने वाले हिंदी शब्द दें; JSON नहीं।\n" + fresh)
+        if speaker == "GEMINI":
+            speech = gemini_text(followup, history + [{"speaker": speaker, "text": speech}]).strip()
+        else:
+            speech = parse_turn(nvidia_text(followup, history + [{"speaker": speaker, "text": speech}]))[0]
+    return speech
+
+
+def tts_wav(text, voice):
+    key = need("GEMINI_API_KEY")
+    model = os.getenv("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts")
+    url = GEMINI_URL.format(model=model) + "?key=" + key
+    payload = {
+        "contents": [{"role": "user", "parts": [{"text": text}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}
+        }
+    }
+    response = requests.post(url, json=payload, timeout=120)
+    response.raise_for_status()
+    parts = response.json()["candidates"][0]["content"]["parts"]
+    audio = next((p.get("inlineData", {}).get("data") for p in parts
+                  if p.get("inlineData", {}).get("data")), None)
+    if not audio:
+        raise RuntimeError("Gemini TTS returned no audio bytes.")
+    return base64.b64decode(audio)
+
+
+def wav_to_pcm(wav_bytes):
+    proc = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", "pipe:0",
+         "-f", "s16le", "-ar", "48000", "-ac", "2", "pipe:1"],
+        input=wav_bytes, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True,
+    )
+    return proc.stdout
+
+
+class AudioPipe:
+    def __init__(self, process):
+        self.process = process
+        self.items = queue.Queue(maxsize=1200)
+        self.stop = threading.Event()
+        self.thread = threading.Thread(target=self._write, daemon=True)
+        self.thread.start()
+
+    def _write(self):
+        silence = b"\x00" * 3840  # 20 ms, 48 kHz, stereo, 16-bit
+        while not self.stop.is_set():
+            try:
+                chunk = self.items.get(timeout=0.02)
+            except queue.Empty:
+                chunk = silence
+            if chunk is None:
+                break
+            try:
+                self.process.stdin.write(chunk)
+                self.process.stdin.flush()
+            except (BrokenPipeError, OSError):
+                self.stop.set()
+                break
+
+    def add(self, pcm):
+        frame = 3840
+        for offset in range(0, len(pcm), frame):
+            self.items.put(pcm[offset:offset + frame].ljust(frame, b"\x00"))
+
+    def close(self):
+        self.stop.set()
+        try:
+            self.process.stdin.close()
+        except Exception:
+            pass
+        self.thread.join(timeout=3)
+
+
+def youtube_client():
+    client_raw = need("YT_CLIENT_SECRETS_JSON")
+    token_raw = os.getenv("YT_TOKEN_JSON", "").strip()
+    refresh = os.getenv("YT_TOKEN", "").strip()
+    token = {}
+    if token_raw:
+        try:
+            token = json.loads(token_raw)
+            refresh = token.get("refresh_token") or refresh
+        except json.JSONDecodeError:
+            pass
+    client_data = json.loads(client_raw)
+    client = client_data.get("installed") or client_data.get("web") or client_data
+    if not refresh:
+        raise RuntimeError("YT_TOKEN or YT_TOKEN_JSON refresh_token is required.")
+    creds = Credentials(
+        token=token.get("token"), refresh_token=refresh,
+        token_uri=token.get("token_uri") or client.get("token_uri") or "https://oauth2.googleapis.com/token",
+        client_id=token.get("client_id") or client.get("client_id"),
+        client_secret=token.get("client_secret") or client.get("client_secret"),
+        scopes=["https://www.googleapis.com/auth/youtube"],
+    )
+    creds.refresh(Request())
+    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+
+def start_youtube(title, description):
+    yt = youtube_client()
+    start = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() + 120))
+    broadcast = yt.liveBroadcasts().insert(
+        part="snippet,status,contentDetails",
+        body={"snippet": {"title": title[:100], "description": description[:5000],
+                          "scheduledStartTime": start, "categoryId": "28"},
+              "status": {"privacyStatus": os.getenv("YOUTUBE_PRIVACY", "public")},
+              "contentDetails": {"enableAutoStart": True, "enableAutoStop": True,
+                                 "latencyPreference": "low"}}).execute()
+    streams = yt.liveStreams().list(part="id,snippet,cdn,contentDetails", mine=True, maxResults=50).execute().get("items", [])
+    stream = next((s for s in streams if s.get("snippet", {}).get("title") == "GOT AI Podcast Reusable Stream"
+                   and s.get("contentDetails", {}).get("isReusable")), None)
+    if not stream:
+        stream = yt.liveStreams().insert(
+            part="snippet,cdn,contentDetails",
+            body={"snippet": {"title": "GOT AI Podcast Reusable Stream"},
+                  "cdn": {"ingestionType": "rtmp", "resolution": "variable", "frameRate": "variable"},
+                  "contentDetails": {"isReusable": True}}).execute()
+    ingestion = stream["cdn"]["ingestionInfo"]
+    target = ingestion["ingestionAddress"].rstrip("/") + "/" + ingestion["streamName"]
+    yt.liveBroadcasts().bind(part="id,contentDetails", id=broadcast["id"], streamId=stream["id"]).execute()
+    return yt, broadcast["id"], target
+
+
+def graph_request(method, path, token, **params):
+    response = requests.request(method, GRAPH + path, params={"access_token": token, **params},
+                                timeout=35)
+    data = response.json()
+    if not response.ok or "error" in data:
+        err = data.get("error", {})
+        raise RuntimeError(f"Meta API {response.status_code}: {err.get('message', 'request failed')} (code {err.get('code')})")
+    return data
+
+
+def facebook_pages(title, description):
+    user_token = need("FB_TOKEN")
+    pages = []
+    url = GRAPH + "/me/accounts"
+    params = {"fields": "id,name,access_token,tasks", "limit": 100, "access_token": user_token}
+    while url:
+        response = requests.get(url, params=params, timeout=35)
+        data = response.json()
+        if not response.ok or "error" in data:
+            raise RuntimeError("Could not discover Facebook Pages. Check FB_TOKEN and Page permissions.")
+        pages.extend(data.get("data", []))
+        url = data.get("paging", {}).get("next")
+        params = None
+    if not pages:
+        raise RuntimeError("FB_TOKEN returned no manageable Facebook Pages; profile streaming is disabled.")
+    targets = []
+    failures = []
+    for page in pages:
+        pid, pname, token = page.get("id"), page.get("name", "Unnamed Page"), page.get("access_token")
+        if not pid or not token:
+            failures.append(pname + ": no Page access token")
+            continue
+        try:
+            live = graph_request("POST", f"/{pid}/live_videos", token,
+                                 title=title[:254], description=description[:5000],
+                                 status="LIVE_NOW", stream_type="REGULAR")
+            ingest = live.get("secure_stream_url") or live.get("stream_url")
+            if not ingest:
+                raise RuntimeError("Meta did not return an RTMP ingest URL")
+            targets.append({"name": pname, "id": pid, "live_id": live["id"], "url": ingest})
+            print(f"FACEBOOK_PAGE_READY: {pname} ({pid})")
+        except Exception as exc:
+            failures.append(pname + ": " + str(exc))
+    if not targets:
+        raise RuntimeError("No Facebook Page accepted a Live Video. " + "; ".join(failures))
+    for failure in failures:
+        print("FACEBOOK_PAGE_SKIPPED: " + failure)
+    return targets
+
+
+def make_cover(path, topic):
+    from PIL import Image, ImageDraw, ImageFont
+    img = Image.new("RGB", (1280, 720))
+    px = img.load()
+    for y in range(720):
+        for x in range(1280):
+            px[x, y] = (5 + int(9*x/1280), 12 + int(12*y/720), 34 + int(24*x/1280))
+    draw = ImageDraw.Draw(img)
+    font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    font = ImageFont.truetype(font_path, 56)
+    small = ImageFont.truetype(font_path, 34)
+    draw.rounded_rectangle((35, 35, 1245, 685), radius=32, outline=(0, 185, 255), width=5)
+    draw.text((75, 90), "GEMINI  •  HOST", font=small, fill=(90, 190, 255))
+    draw.text((790, 90), "NVIDIA  •  GUEST", font=small, fill=(120, 235, 100))
+    draw.line((640, 150, 640, 560), fill=(70, 95, 140), width=3)
+    draw.text((80, 260), "AI PODCAST", font=font, fill="white")
+    draw.text((80, 350), "LIVE DEBATE", font=small, fill=(255, 205, 40))
+    draw.text((80, 450), topic[:42], font=small, fill="white")
+    draw.text((80, 610), "FACEBOOK PAGES  +  YOUTUBE LIVE", font=small, fill=(210, 225, 255))
+    img.save(path)
+
+
+def start_ffmpeg(targets, cover_path):
+    outputs = "|".join("[f=flv:onfail=ignore]" + x for x in targets)
+    command = [
+        "ffmpeg", "-hide_banner", "-loglevel", "warning",
+        "-re", "-loop", "1", "-framerate", "30", "-i", str(cover_path),
+        "-thread_queue_size", "512", "-f", "s16le", "-ar", "48000", "-ac", "2", "-i", "pipe:0",
+        "-vf", "scale=1280:720,fps=30,format=yuv420p",
+        "-c:v", "libx264", "-preset", "veryfast", "-tune", "zerolatency",
+        "-b:v", "2200k", "-maxrate", "2200k", "-bufsize", "4400k", "-g", "60",
+        "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-f", "tee", outputs,
+    ]
+    return subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=None)
+
+
+def run():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--topic", default="आर्टिफिशियल इंटेलिजेंस भविष्य के लिए क्यों खतरनाक है?")
+    parser.add_argument("--duration-minutes", type=int, default=15)
+    parser.add_argument("--turns", type=int, default=4, help="Dry-run turns")
+    parser.add_argument("--go-live", action="store_true", help="Actually create broadcasts and stream.")
+    args = parser.parse_args()
+    if not 1 <= args.duration_minutes <= 180:
+        raise ValueError("duration-minutes must be between 1 and 180.")
+    title = "AI Podcast: " + args.topic
+    print("PODCAST_TOPIC: " + args.topic)
+    research = json.dumps(exa_search(args.topic, 5), ensure_ascii=False)
+    history = []
+    live_proc = None
+    audio_pipe = None
+    yt = None
+    broadcast_id = None
+    page_targets = []
+    try:
+        if args.go_live:
+            yt, broadcast_id, youtube_target = start_youtube(title, "Gemini host and NVIDIA guest. रिसर्च-आधारित हिंदी चर्चा।")
+            page_targets = facebook_pages(title, "Gemini और NVIDIA के बीच AI के भविष्य पर हिंदी लाइव चर्चा।")
+            targets = [youtube_target] + [p["url"] for p in page_targets]
+            cover = ROOT / "podcast" / "live_cover.png"
+            make_cover(cover, args.topic)
+            live_proc = start_ffmpeg(targets, cover)
+            audio_pipe = AudioPipe(live_proc)
+            print(f"LIVE_OUTPUTS_READY: YouTube + {len(page_targets)} Facebook Page(s)")
+        else:
+            print("DRY_RUN: No Facebook/YouTube broadcast will be created.")
+        start_time = time.monotonic()
+        turn = 0
+        while True:
+            if args.go_live and time.monotonic() - start_time >= args.duration_minutes * 60:
+                break
+            if not args.go_live and turn >= args.turns:
+                break
+            speaker = "GEMINI" if turn % 2 == 0 else "NVIDIA"
+            speech = make_turn(speaker, args.topic, history, research)
+            if not speech:
+                raise RuntimeError(speaker + " returned an empty turn.")
+            print(f"\n{speaker}: {speech}", flush=True)
+            history.append({"speaker": speaker, "text": speech})
+            if args.go_live:
+                voice = os.getenv("GEMINI_HOST_VOICE", "Kore") if speaker == "GEMINI" else os.getenv("NVIDIA_GUEST_VOICE", "Puck")
+                audio_pipe.add(wav_to_pcm(tts_wav(speech, voice)))
+            turn += 1
+        print(f"PODCAST_TURNS_COMPLETED: {turn}")
+    finally:
+        if audio_pipe:
+            audio_pipe.close()
+        if live_proc:
+            try:
+                live_proc.terminate()
+                live_proc.wait(timeout=15)
+            except Exception:
+                live_proc.kill()
+        if yt and broadcast_id:
+            try:
+                yt.liveBroadcasts().transition(broadcastStatus="complete", id=broadcast_id, part="status").execute()
+            except Exception as exc:
+                print("YOUTUBE_COMPLETE_WARNING: " + type(exc).__name__)
+        for page in page_targets:
+            try:
+                graph_request("POST", "/" + page["live_id"], need("FB_TOKEN"), end_live_video="true")
+            except Exception as exc:
+                print("FACEBOOK_END_WARNING: " + page["name"] + ": " + str(exc))
+    print("PODCAST_WORKER_FINISHED")
+
+
+if __name__ == "__main__":
+    try:
+        run()
+    except Exception as exc:
+        print("PODCAST_WORKER_FAILED: " + type(exc).__name__ + ": " + str(exc), file=sys.stderr, flush=True)
+        sys.exit(1)
