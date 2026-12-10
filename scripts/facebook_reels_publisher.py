@@ -23,7 +23,12 @@ def graph(path, params=None, token=None):
 def page_token():
     if not USER_TOKEN: raise RuntimeError('FB_TOKEN secret missing')
     url=BASE+'/me/accounts?'+urllib.parse.urlencode({'fields':'id,name,access_token','limit':100,'access_token':USER_TOKEN})
-    with urllib.request.urlopen(url,timeout=60) as r: data=json.loads(r.read().decode())
+    try:
+        with urllib.request.urlopen(url,timeout=60) as r:
+            data=json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        detail=e.read().decode('utf-8','replace')[:2000]
+        raise RuntimeError('Meta Page-token lookup HTTP %s: %s'%(e.code,detail))
     for p in data.get('data',[]):
         if str(p.get('id'))==PAGE_ID and p.get('access_token'):
             print('TARGET_PAGE_CONFIRMED:',p.get('name'),PAGE_ID)
