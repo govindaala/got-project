@@ -1,0 +1,35 @@
+# GOT AI Podcast Live
+
+An isolated podcast module. It does not change or import the existing Shorts pipeline.
+
+## Roles
+- Gemini is the Hindi host and drives the conversation.
+- NVIDIA Nemotron is the independent guest and can request fresh research.
+- Exa Search supplies current web research when either speaker requests it.
+- Gemini TTS generates two distinct voices (host and guest).
+- FFmpeg sends one composed live feed to YouTube and every Facebook Page returned by the configured Facebook user token. Profile destinations are deliberately excluded.
+
+## Workflow
+Open **Actions → GOT AI Podcast Live → Run workflow**.
+- First run with `go_live=false`: API/text dry-run only; no broadcast is created.
+- Set `go_live=true` only after the dry-run succeeds. The live run is limited to 1–180 minutes.
+- The default topic is: **आर्टिफिशियल इंटेलिजेंस भविष्य के लिए क्यों खतरनाक है?**
+
+## Required GitHub secrets
+Configure these in the existing `YT_TOKEN_ID` Environment unless noted:
+- `GEMINI_API_KEY` (repository or environment secret)
+- `NVIDIA_API_KEY`
+- `EXA_AI` (workflow maps this to `EXA_API_KEY`)
+- `FB_TOKEN` (user token with Page discovery and Page Live Video permissions)
+- `JSON1` (Google OAuth client JSON)
+- `YT_TOKEN` or `YT_TOKEN_JSON` (refresh token)
+
+The worker discovers all Pages exposed by `GET /me/accounts` and uses each Page's own access token. It never creates a profile live video. A Page that rejects Live Video creation is reported and skipped; at least one Page and YouTube must be ready for a useful multi-destination stream.
+
+## Important limits
+- A successful Facebook video upload does not prove that Page Live Video permission is granted. The Meta Page Live Video endpoint and account/Page eligibility are checked when a live run starts.
+- The current Gemini TTS endpoint/model and the selected voices must be available to the configured Gemini API key. TTS is not included merely because text generation works.
+- NVIDIA's Nemotron text API key is not the same as a hosted NVIDIA Speech NIM endpoint. This first version uses Gemini TTS for both voices, with different voice IDs.
+- GitHub Actions is a temporary runner. A single run is capped at 180 minutes here; it is not an always-on streaming host.
+- The live frame is a branded title card with live conversation audio. Animated talking avatars and speaker captions are a later visual enhancement.
+- Do not add API keys to source files or print them in logs.
