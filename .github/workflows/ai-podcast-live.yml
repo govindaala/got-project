@@ -35,7 +35,7 @@ on:
         default: "Exa से हाल की खबरें, विपक्ष के आरोप, सरकारी जवाब, अदालतों के आदेश और विश्वसनीय रिपोर्ट खोजें। हर आरोप को प्रमाण से अलग रखें।"
         type: string
       go_live:
-        description: "Start a 10-minute Facebook Page + YouTube Live test (all audio is prepared first)"
+        description: "Actually start the Facebook Page + YouTube Live broadcast (all audio/media are prepared first)"
         required: true
         default: false
         type: boolean
@@ -96,7 +96,7 @@ jobs:
           if [ "${{ inputs.go_live }}" = "true" ]; then
             python podcast/worker.py --go-live --facebook-destination page --topic "${{ inputs.topic }}" --duration-minutes "${{ inputs.duration_minutes }}" --host-model "$HOST_MODEL" --host-instructions "$HOST_INSTRUCTIONS" --guest-instructions "$GUEST_INSTRUCTIONS" --research-instructions "$RESEARCH_INSTRUCTIONS" --prebuffer-percent 100
           else
-            python podcast/worker.py --topic "${{ inputs.topic }}" --turns 4 --host-model "${{ inputs.host_model }}" --host-instructions "${{ inputs.host_instructions }}" --guest-instructions "${{ inputs.guest_instructions }}" --research-instructions "${{ inputs.research_instructions }}"
+            python podcast/worker.py --topic "${{ inputs.topic }}" --turns 4 --host-model "$HOST_MODEL" --host-instructions "$HOST_INSTRUCTIONS" --guest-instructions "$GUEST_INSTRUCTIONS" --research-instructions "$RESEARCH_INSTRUCTIONS"
           fi
 
       - name: Upload dry-run voice samples
