@@ -808,7 +808,7 @@ def start_ffmpeg(targets, cover_path, duration_seconds):
 def run():
     parser = argparse.ArgumentParser()
     parser.add_argument("--topic", default="आर्टिफिशियल इंटेलिजेंस भविष्य के लिए क्यों खतरनाक है?")
-    parser.add_argument("--duration-minutes", type=int, default=15)
+    parser.add_argument("--duration-minutes", type=int, default=10)
     parser.add_argument("--turns", type=int, default=4, help="Dry-run turns")
     parser.add_argument("--prebuffer-percent", type=int, default=100, help="All audio must be prepared before Live starts.")
     parser.add_argument("--go-live", action="store_true", help="Actually create broadcasts and stream.")
@@ -853,13 +853,13 @@ def run():
             print(f"PODCAST_TURNS_COMPLETED: {args.turns}")
             return
 
-        # Phase 1: prepare 90-100% of the requested runtime before creating any public Live object.
+        # Phase 1: prepare 100% of the requested runtime before creating any public Live object.
         target_seconds = args.duration_minutes * 60
         prebuffer_seconds = target_seconds * (args.prebuffer_percent / 100.0)
         produced_seconds = 0.0
         turn = 0
         initial_files = []
-        print(f"PREBUFFER_START: target={prebuffer_seconds:.0f}s ({args.duration_minutes * args.prebuffer_percent / 100:.1f} minutes; {args.prebuffer_percent}% of runtime)", flush=True)
+        print(f"PREBUFFER_START: target={prebuffer_seconds:.0f}s ({args.duration_minutes * args.prebuffer_percent / 100:.1f} minutes; full episode required before Live)", flush=True)
         while produced_seconds < prebuffer_seconds:
             path, seconds = prepare_audio_turn(turn, args.topic, history, research, prepared_dir)
             initial_files.append(path)
@@ -867,7 +867,7 @@ def run():
             turn += 1
         print(f"PREBUFFER_READY: {produced_seconds / 60:.1f} audio minutes prepared before Live creation", flush=True)
 
-        # Phase 2: prepare optional YouTube; Facebook scheduled-Live creation is deprecated.
+        # Phase 2: YouTube is mandatory; do not create Facebook Live until its output is ready.
         description = "Gemini और NVIDIA के बीच रिसर्च-आधारित हिंदी AI चर्चा।"
         scheduled_start = time.time() + 30
 
@@ -934,7 +934,7 @@ def run():
         )
         promotion_thread.start()
 
-        # Phase 4: generate the remaining 0-10% while the prepared audio is playing.
+        # Phase 4: safety guard; with 100% prebuffer this loop should already be complete.
         while produced_seconds < target_seconds:
             if live_proc.poll() is not None:
                 raise RuntimeError(f"FFmpeg stopped unexpectedly (exit code {live_proc.returncode}); ending podcast.")
