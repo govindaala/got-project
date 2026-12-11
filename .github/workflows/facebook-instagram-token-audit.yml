@@ -1,7 +1,13 @@
-name: Facebook and Instagram Full Token Audit
+name: Facebook and Instagram Token Audit + Profile Live API Probe
 
 on:
   workflow_dispatch:
+    inputs:
+      profile_live_api_test:
+        description: "Create an UNPUBLISHED Profile Live API test object (no public broadcast or RTMP stream)"
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -13,9 +19,10 @@ jobs:
     environment:
       name: YT_TOKEN_ID
     steps:
-      - name: Full read-only Facebook Pages and Instagram audit
+      - name: Facebook Pages, Instagram and optional Profile Live API audit
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          PROFILE_LIVE_API_TEST: ${{ inputs.profile_live_api_test }}
         run: |
           python - <<'PY'
           import json, os, sys, urllib.parse, urllib.request, urllib.error
@@ -59,6 +66,34 @@ jobs:
               if e.get("fbtrace_id"): bits.append("fbtrace_id=" + str(e["fbtrace_id"]))
               return " | ".join(bits) or "Unknown API error"
 
+          def post_request(path, params=None, token=None):
+              # POST helper for the explicitly confirmed, UNPUBLISHED Profile Live API probe.
+              q = dict(params or {})
+              q["access_token"] = token or TOKEN
+              body = urllib.parse.urlencode(q).encode("utf-8")
+              req = urllib.request.Request(
+                  BASE + path, data=body,
+                  headers={"Accept": "application/json", "Content-Type": "application/x-www-form-urlencoded"},
+                  method="POST",
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=35) as response:
+                      return response.status, json.loads(response.read().decode("utf-8"))
+              except urllib.error.HTTPError as exc:
+                  try:
+                      body = json.loads(exc.read().decode("utf-8"))
+                  except Exception:
+                      body = {}
+                  e = body.get("error", {})
+                  return exc.code, {"_error": {
+                      "message": e.get("message", "Meta Graph API request failed"),
+                      "type": e.get("type"), "code": e.get("code"),
+                      "error_subcode": e.get("error_subcode"),
+                      "fbtrace_id": e.get("fbtrace_id")
+                  }}
+              except Exception as exc:
+                  return 0, {"_error": {"message": type(exc).__name__}}
+
           def paged(path, params=None, token=None):
               items, next_url = [], None
               status, data = request(path, params, token)
@@ -95,8 +130,8 @@ jobs:
                   print("      " + error_text(data))
 
           print("=" * 76)
-          print("META FACEBOOK + INSTAGRAM TOKEN AUDIT | READ ONLY")
-          print("No publishing, editing, deleting, scheduling, or asset changes are performed.")
+          print("META FACEBOOK + INSTAGRAM TOKEN AUDIT | OPTIONAL PROFILE LIVE API PROBE")
+          print("Default mode is read-only. The optional probe creates only an UNPUBLISHED Live Video object; it does not send RTMP or start a public broadcast.")
           print("=" * 76)
 
           status, me = request("/me", {"fields":"id,name"})
@@ -125,10 +160,35 @@ jobs:
               print("PERMISSION LIST FAILED: " + error_text(p))
           granted_set = set(granted)
 
+          print("\\n[3] PERSONAL PROFILE LIVE VIDEO API TEST")
+          if os.getenv("PROFILE_LIVE_API_TEST", "false").strip().lower() == "true":
+              print("Explicit confirmation received: attempting POST /me/live_videos with status=UNPUBLISHED.")
+              print("No RTMP stream will be connected; this test must not start a public broadcast.")
+              probe_status, probe_data = post_request(
+                  "/me/live_videos",
+                  {
+                      "title": "GOT Profile Live API Test (Unpublished)",
+                      "description": "Unpublished API capability check only. No public broadcast or RTMP stream is started.",
+                      "status": "UNPUBLISHED",
+                      "stream_type": "REGULAR",
+                  },
+              )
+              if probe_status == 200 and probe_data.get("id"):
+                  print("PROFILE LIVE API CREATE: PASS — Meta accepted the unpublished Profile Live creation request.")
+                  print("Returned Live Video ID: " + str(probe_data["id"]))
+                  print("RTMP ingest details: received/omitted by Meta; values are intentionally not displayed or used.")
+                  print("INTERPRETATION: Profile Live API creation is permitted for this token. This does not yet prove RTMP ingest or a public Live broadcast.")
+              else:
+                  print("PROFILE LIVE API CREATE: FAILED — " + error_text(probe_data))
+                  print("INTERPRETATION: Meta rejected the unpublished Profile Live creation request. Check publish_video permission, Live Video API access, token type, and profile eligibility.")
+          else:
+              print("PROFILE LIVE API CREATE: SKIPPED — set profile_live_api_test=true to run the explicitly confirmed unpublished API probe.")
+
           checks = [
               ("Facebook Page discovery", "pages_show_list"),
               ("Facebook Page engagement/read", "pages_read_engagement"),
               ("Facebook Page publishing", "pages_manage_posts"),
+              ("Facebook personal Profile Live Video publishing", "publish_video"),
               ("Instagram basic/profile access", "instagram_basic"),
               ("Instagram content publishing", "instagram_content_publish"),
               ("Business Portfolio asset discovery", "business_management"),
@@ -251,7 +311,7 @@ jobs:
                                   aid or "(not returned)", asset.get("account_type") or "(not returned)"))
 
           print("\n[7] PUBLISHING READINESS — WHAT THIS AUDIT CAN CONFIRM")
-          for scope in ["pages_show_list","pages_read_engagement","pages_manage_posts","instagram_basic","instagram_content_publish"]:
+          for scope in ["pages_show_list","pages_read_engagement","pages_manage_posts","publish_video","instagram_basic","instagram_content_publish"]:
               print("  {}: {}".format(scope, "GRANTED" if scope in granted_set else "MISSING"))
           print("  Facebook Pages discovered: {}".format(len(page_ids_seen)))
           print("  Unique professional Instagram accounts found (Page-linked + Business-owned): {}".format(len(ig_by_id)))
@@ -260,11 +320,13 @@ jobs:
           print("- Granted scopes above belong to the USER token; they are not separate scopes granted independently to each Page.")
           print("- Page tasks are listed separately for every Page. CREATE_CONTENT is a Page task and does NOT replace pages_manage_posts.")
           print("- Page video endpoint read check only confirms read access. It does NOT prove publishing will succeed.")
-          print("- This workflow deliberately does not attempt a test post, upload, publish, schedule, edit, or delete.")
+          print("- Profile Live API probe, when explicitly enabled, creates only an UNPUBLISHED Live Video object and does not send RTMP; it confirms API creation permission, not a completed public broadcast.")
+          print("- No test post, public Live broadcast, upload, schedule, edit, or delete is attempted.")
           print("- Instagram count covers professional accounts discoverable through linked Pages and Business-owned assets, not ordinary personal Instagram profiles.")
           print("- If an endpoint is denied, the report shows the Meta API error; that is not automatically proof the asset does not exist.")
           print("\nSECURITY")
           print("- FB_TOKEN and Page Access Tokens are never printed.")
-          print("- Tokens are used only in memory for this read-only run.")
+          print("- Tokens are used only in memory and are never printed.")
+          print("- The optional Profile Live probe is disabled by default and requires explicit workflow-dispatch confirmation.")
           print("=" * 76)
           PY
