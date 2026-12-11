@@ -160,7 +160,7 @@ jobs:
               print("PERMISSION LIST FAILED: " + error_text(p))
           granted_set = set(granted)
 
-          print("\\n[3] PERSONAL PROFILE LIVE VIDEO API TEST")
+          print("\n[3] PERSONAL PROFILE LIVE VIDEO API TEST")
           if os.getenv("PROFILE_LIVE_API_TEST", "false").strip().lower() == "true":
               print("Explicit confirmation received: attempting POST /me/live_videos with status=UNPUBLISHED.")
               print("No RTMP stream will be connected; this test must not start a public broadcast.")
@@ -193,14 +193,14 @@ jobs:
               ("Instagram content publishing", "instagram_content_publish"),
               ("Business Portfolio asset discovery", "business_management"),
           ]
-          print("\n[3] REQUIRED SCOPE CHECK")
+          print("\n[4] REQUIRED SCOPE CHECK")
           for label, scope in checks:
               print("  {} [{}]: {}".format(label, scope, "GRANTED" if scope in granted_set else "MISSING"))
 
           # Request Page access tokens internally for per-Page checks. Never print or persist them.
           page_fields = "id,name,category,tasks,access_token,instagram_business_account{id,username,name,media_count}"
           pages, status, pdata = paged("/me/accounts", {"fields":page_fields, "limit":100})
-          print("\n[4] FACEBOOK PAGES")
+          print("\n[5] FACEBOOK PAGES")
           if status != 200:
               print("Page discovery FAILED: " + error_text(pdata))
               print("No Page count can be confirmed from this run.")
@@ -267,7 +267,7 @@ jobs:
                   print("    LINKED INSTAGRAM: NOT RETURNED")
                   print("      Possible explanations: no linked professional IG, personal IG, missing scope, or Meta did not expose the field.")
 
-          print("\n[5] INSTAGRAM ACCOUNTS LINKED TO ACCESSIBLE FACEBOOK PAGES")
+          print("\n[6] INSTAGRAM ACCOUNTS LINKED TO ACCESSIBLE FACEBOOK PAGES")
           print("Unique linked professional Instagram accounts: {}".format(len(ig_by_id)))
           if ig_by_id:
               for n, ig in enumerate(ig_by_id.values(), 1):
@@ -277,7 +277,7 @@ jobs:
           else:
               print("  None returned through the Page-linked Instagram field.")
 
-          print("\n[6] BUSINESS PORTFOLIOS AND INSTAGRAM ASSETS")
+          print("\n[7] BUSINESS PORTFOLIOS AND INSTAGRAM ASSETS")
           business_count = 0
           if "business_management" not in granted_set:
               print("Skipped: business_management scope is missing.")
