@@ -831,6 +831,10 @@ def run():
     parser = argparse.ArgumentParser()
     parser.add_argument("--topic", default="आर्टिफिशियल इंटेलिजेंस भविष्य के लिए क्यों खतरनाक है?")
     parser.add_argument("--duration-minutes", type=int, default=10)
+    parser.add_argument("--host-model", choices=("GEMINI", "NVIDIA"), default="GEMINI")
+    parser.add_argument("--host-instructions", default="")
+    parser.add_argument("--guest-instructions", default="")
+    parser.add_argument("--research-instructions", default="")
     parser.add_argument("--turns", type=int, default=4, help="Dry-run turns")
     parser.add_argument("--prebuffer-percent", type=int, default=100, help="All audio must be prepared before Live starts.")
     parser.add_argument("--playback-speed", type=float, default=1.5, help="Speech playback speed (0.5-2.0); default 1.5x.")
@@ -862,12 +866,14 @@ def run():
         if not args.go_live:
             print("DRY_RUN: No Facebook/YouTube broadcast will be created.")
             for turn in range(args.turns):
-                speaker = "GEMINI" if turn % 2 == 0 else "NVIDIA"
-                speech = make_turn(speaker, args.topic, history, research)
+                guest_model = "NVIDIA" if args.host_model == "GEMINI" else "GEMINI"
+                speaker = args.host_model if turn % 2 == 0 else guest_model
+                speech = make_turn(speaker, args.topic, history, research, args.host_model,
+                                   args.host_instructions, args.guest_instructions, args.research_instructions)
                 if not speech:
                     raise RuntimeError(speaker + " returned an empty turn.")
                 history.append({"speaker": speaker, "text": speech})
-                voice = "HOST" if speaker == "GEMINI" else "GUEST"
+                voice = "HOST" if turn % 2 == 0 else "GUEST"
                 audio = edge_tts_mp3(speech[:1800], "hi-IN-SwaraNeural" if voice == "HOST" else "hi-IN-MadhurNeural")
                 output = test_audio_dir / (speaker.lower() + ".mp3")
                 test_audio_dir.mkdir(parents=True, exist_ok=True)
@@ -885,7 +891,8 @@ def run():
         initial_files = []
         print(f"PREBUFFER_START: source_audio_target={prebuffer_seconds:.0f}s ({prebuffer_seconds / 60:.1f} source minutes); playback_speed={args.playback_speed:g}x; live_target={args.duration_minutes}m", flush=True)
         while produced_seconds < prebuffer_seconds:
-            path, seconds = prepare_audio_turn(turn, args.topic, history, research, prepared_dir)
+            path, seconds = prepare_audio_turn(turn, args.topic, history, research, prepared_dir,
+                                               args.host_model, args.host_instructions, args.guest_instructions, args.research_instructions)
             initial_files.append(path)
             produced_seconds += seconds
             turn += 1
@@ -963,7 +970,8 @@ def run():
         while produced_seconds < target_seconds:
             if live_proc.poll() is not None:
                 raise RuntimeError(f"FFmpeg stopped unexpectedly (exit code {live_proc.returncode}); ending podcast.")
-            path, seconds = prepare_audio_turn(turn, args.topic, history, research, prepared_dir)
+            path, seconds = prepare_audio_turn(turn, args.topic, history, research, prepared_dir,
+                                               args.host_model, args.host_instructions, args.guest_instructions, args.research_instructions)
             audio_queue.put(path)
             produced_seconds += seconds
             turn += 1
