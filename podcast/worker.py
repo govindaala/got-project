@@ -212,11 +212,25 @@ def parse_turn(raw):
 def make_turn(speaker, topic, history, research):
     rules_path = Path(__file__).with_name("PODCAST_PROMPT.md")
     editorial_rules = rules_path.read_text(encoding="utf-8") if rules_path.exists() else ""
+    discussion_stages = [
+        "रोजगार, खेती, छोटे कारोबार और आम लोगों की आजीविका",
+        "निजता, निगरानी और तकनीकी कंपनियों के हाथ में शक्ति",
+        "फर्जी खबरें, डीपफेक, पक्षपात और जनमत पर असर",
+        "स्वायत्त AI, साइबर सुरक्षा और दुरुपयोग के खतरे",
+        "लाभ, जवाबदेही, सरकारी नियम और व्यावहारिक समाधान",
+    ]
+    stage = discussion_stages[min(len(history) // 2, len(discussion_stages) - 1)]
+    progression = (
+        "इस turn का नया चर्चा-बिंदु: " + stage + "। "
+        "पिछले turns के सवाल, उदाहरण और निष्कर्ष दोबारा मत दोहराइए। "
+        "पिछली बात का एक छोटा संदर्भ देकर नई जानकारी या नया तर्क जोड़िए। "
+        "एक turn में अधिकतम एक नया सवाल पूछिए और वही सवाल फिर से न पूछिए।"
+    )
     if speaker == "GEMINI":
         instruction = (
             "आप इस हिंदी AI पॉडकास्ट के होस्ट हैं। विषय: " + topic + ". "
-            "अभी तक की चर्चा और रिसर्च का उपयोग करें। NVIDIA से सीधे बात करें, "
-            "एक स्पष्ट सवाल/प्रतितर्क उठाएं और चर्चा आगे बढ़ाएं। 90-150 शब्द बोलें। "
+            "अभी तक की चर्चा और रिसर्च का उपयोग करें। NVIDIA के पिछले उत्तर का सीधा संदर्भ दें। "
+            + progression + " 90-150 शब्द बोलें। "
             "केवल JSON: {\"speech\":\"...\",\"search_query\":\"\"}. "
             "नए/बदलते तथ्य चाहिए तो search_query दें, वरना खाली रखें।\nसंपादकीय नियम:\n" + editorial_rules + "\nरिसर्च:\n" + research
         )
@@ -224,7 +238,7 @@ def make_turn(speaker, topic, history, research):
     else:
         instruction = (
             "विषय: " + topic + ". होस्ट Gemini की पिछली बात का सीधा जवाब दें। "
-            "स्वतंत्र राय रखें, जरूरत पर असहमति जताएं और उदाहरण दें। 90-150 शब्द।\n"
+            + progression + " स्वतंत्र राय रखें, जरूरत पर असहमति जताएं और उदाहरण दें। 90-150 शब्द।\n"
             "संपादकीय नियम:\n" + editorial_rules + "\nउपलब्ध रिसर्च:\n" + research
         )
         raw = nvidia_text(instruction, history)
@@ -321,6 +335,36 @@ def pcm_duration_seconds(pcm):
     return len(pcm) / (48000 * 2 * 2)
 
 
+def tts_pronunciation_text(text):
+    """Convert common Latin-script names and technical terms to natural Hindi speech forms."""
+    replacements = {
+        r"\bNVIDIA\b": "एनवीडिया",
+        r"\bGemini\b": "जेमिनी",
+        r"\bOpenAI\b": "ओपन एआई",
+        r"\bChatGPT\b": "चैटजीपीटी",
+        r"\bAI\b": "एआई",
+        r"\bGPU\b": "जीपीयू",
+        r"\bCPU\b": "सीपीयू",
+        r"\bLLM\b": "एलएलएम",
+        r"\bAPI\b": "एपीआई",
+        r"\bRTMP\b": "आरटीएमपी",
+        r"\bYouTube\b": "यूट्यूब",
+        r"\bFacebook\b": "फेसबुक",
+        r"\bGoogle\b": "गूगल",
+        r"\bMicrosoft\b": "माइक्रोसॉफ्ट",
+        r"\balgorithms?\b": "एल्गोरिदम",
+        r"\bdata\b": "डेटा",
+        r"\bprivacy\b": "प्राइवेसी",
+        r"\bdeepfake\b": "डीपफेक",
+        r"\bmachine learning\b": "मशीन लर्निंग",
+        r"\bcyber security\b": "साइबर सिक्योरिटी",
+    }
+    spoken = text or ""
+    for pattern, replacement in replacements.items():
+        spoken = re.sub(pattern, replacement, spoken, flags=re.IGNORECASE)
+    return spoken
+
+
 def prepare_audio_turn(turn, topic, history, research, output_dir):
     """Generate one AI turn and persist its synthesized PCM before it is needed."""
     speaker = "GEMINI" if turn % 2 == 0 else "NVIDIA"
@@ -328,7 +372,7 @@ def prepare_audio_turn(turn, topic, history, research, output_dir):
     if not speech:
         raise RuntimeError(speaker + " returned an empty turn.")
     voice = "HOST" if speaker == "GEMINI" else "GUEST"
-    pcm = tts_pcm(speech, voice)
+    pcm = tts_pcm(tts_pronunciation_text(speech), voice)
     seconds = pcm_duration_seconds(pcm)
     if seconds <= 0:
         raise RuntimeError("Edge TTS returned an empty audio segment.")
@@ -732,10 +776,12 @@ def make_cover(path, topic):
     img.save(path)
 
 
-def build_ffmpeg_command(targets, cover_path, duration_seconds=None):
+def build_ffmpeg_command(targets, cover_path, duration_seconds=None, playback_speed=1.5):
     """Build independent FLV outputs; avoid tee-muxer parsing and auto-map ambiguity."""
     if not targets:
         raise RuntimeError("At least one live output is required.")
+    if not 0.5 <= float(playback_speed) <= 2.0:
+        raise ValueError("playback_speed must be between 0.5 and 2.0 for FFmpeg atempo.")
     command = [
         "ffmpeg", "-hide_banner", "-loglevel", "warning",
         "-re", "-loop", "1", "-framerate", "30", "-i", str(cover_path),
@@ -748,6 +794,7 @@ def build_ffmpeg_command(targets, cover_path, duration_seconds=None):
             "-c:v", "libx264", "-preset", "veryfast", "-tune", "zerolatency",
             "-b:v", "2200k", "-maxrate", "2200k", "-bufsize", "4400k", "-g", "60",
             "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
+            "-af", f"atempo={float(playback_speed):g}",
             "-shortest",
         ])
         if duration_seconds:
@@ -764,8 +811,8 @@ def _drain_ffmpeg_stderr(pipe):
         print("FFMPEG: " + line.rstrip(), flush=True)
 
 
-def start_ffmpeg(targets, cover_path, duration_seconds):
-    command = build_ffmpeg_command(targets, cover_path, duration_seconds)
+def start_ffmpeg(targets, cover_path, duration_seconds, playback_speed=1.5):
+    command = build_ffmpeg_command(targets, cover_path, duration_seconds, playback_speed)
     process = subprocess.Popen(
         command, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
         stderr=subprocess.PIPE, bufsize=0,
@@ -782,6 +829,7 @@ def run():
     parser.add_argument("--duration-minutes", type=int, default=10)
     parser.add_argument("--turns", type=int, default=4, help="Dry-run turns")
     parser.add_argument("--prebuffer-percent", type=int, default=100, help="All audio must be prepared before Live starts.")
+    parser.add_argument("--playback-speed", type=float, default=1.5, help="Speech playback speed (0.5-2.0); default 1.5x.")
     parser.add_argument("--go-live", action="store_true", help="Actually create broadcasts and stream.")
     parser.add_argument("--facebook-destination", choices=("page",), default="page",
                         help="This release streams only to the configured Facebook Page.")
@@ -790,6 +838,8 @@ def run():
         raise ValueError("duration-minutes must be between 1 and 180.")
     if args.prebuffer_percent != 100:
         raise ValueError("prebuffer-percent must be 100: the complete episode is prepared before Live starts.")
+    if not 0.5 <= args.playback_speed <= 2.0:
+        raise ValueError("playback-speed must be between 0.5 and 2.0.")
     title = "AI Podcast: " + args.topic
     print("PODCAST_TOPIC: " + args.topic)
     research = json.dumps(exa_search(args.topic, 5), ensure_ascii=False)
@@ -824,11 +874,12 @@ def run():
 
         # Phase 1: prepare 100% of the requested runtime before creating any public Live object.
         target_seconds = args.duration_minutes * 60
-        prebuffer_seconds = target_seconds * (args.prebuffer_percent / 100.0)
+        # Generate extra source audio so atempo=1.5 still gives the requested Live runtime.
+        prebuffer_seconds = target_seconds * args.playback_speed * (args.prebuffer_percent / 100.0)
         produced_seconds = 0.0
         turn = 0
         initial_files = []
-        print(f"PREBUFFER_START: target={prebuffer_seconds:.0f}s ({args.duration_minutes * args.prebuffer_percent / 100:.1f} minutes; full episode required before Live)", flush=True)
+        print(f"PREBUFFER_START: source_audio_target={prebuffer_seconds:.0f}s ({prebuffer_seconds / 60:.1f} source minutes); playback_speed={args.playback_speed:g}x; live_target={args.duration_minutes}m", flush=True)
         while produced_seconds < prebuffer_seconds:
             path, seconds = prepare_audio_turn(turn, args.topic, history, research, prepared_dir)
             initial_files.append(path)
@@ -875,7 +926,7 @@ def run():
         cover = ROOT / "podcast" / "live_cover.png"
         make_cover(cover, args.topic)
         targets = [p["url"] for p in page_targets]
-        live_proc = start_ffmpeg(targets, cover, target_seconds)
+        live_proc = start_ffmpeg(targets, cover, target_seconds, args.playback_speed)
         time.sleep(2)
         if live_proc.poll() is not None:
             raise RuntimeError(f"FFmpeg exited during startup (exit code {live_proc.returncode}); no live stream is running.")
@@ -888,8 +939,9 @@ def run():
             audio_queue.put(path)
         print(
             f"LIVE_OUTPUTS_READY: Facebook Page={page_targets[0]['name']}; "
-            f"YouTube=enabled; prebuffer={produced_seconds / 60:.1f}m; "
-            f"all_audio_prepared_before_live={produced_seconds >= target_seconds}",
+            f"YouTube=enabled; source_audio={produced_seconds / 60:.1f}m; "
+            f"playback_speed={args.playback_speed:g}x; live_target={args.duration_minutes}m; "
+            f"all_audio_prepared_before_live={produced_seconds >= prebuffer_seconds}",
             flush=True,
         )
 
@@ -933,7 +985,7 @@ def run():
                 "PROMOTION_NOT_SENT: Stream ended before 30 minutes; no Page/profile/group promotion was sent.",
                 flush=True,
             )
-        print(f"PODCAST_TURNS_COMPLETED: {turn}; audio_prepared={produced_seconds / 60:.1f}m", flush=True)
+        print(f"PODCAST_TURNS_COMPLETED: {turn}; source_audio_prepared={produced_seconds / 60:.1f}m; playback_speed={args.playback_speed:g}x", flush=True)
     finally:
         if audio_pipe:
             audio_pipe.close()
