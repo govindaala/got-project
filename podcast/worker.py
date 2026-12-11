@@ -587,14 +587,75 @@ def youtube_client():
         raise RuntimeError("YT_TOKEN or YT_TOKEN_JSON refresh_token is required.")
     # JSON1 is the authoritative OAuth client. Do not mix a refresh token
     # with client_id/client_secret from a potentially stale token JSON.
+    token_uri = client.get("token_uri") or "https://oauth2.googleapis.com/token"
+    client_id = client.get("client_id")
+    client_secret = client.get("client_secret")
+    if not client_id or not client_secret:
+        raise RuntimeError("JSON1 is missing OAuth client_id/client_secret.")
+
+    # Stage 1: independently probe Google's token endpoint using the same
+    # credentials as the successful read-only audit. Never print token values
+    # or response bodies because OAuth errors can contain sensitive metadata.
+    try:
+        probe = requests.post(
+            token_uri,
+            data={
+                "client_id": client_id,
+                "client_secret": client_secret,
+                "refresh_token": refresh,
+                "grant_type": "refresh_token",
+            },
+            timeout=30,
+        )
+        try:
+            probe_data = probe.json()
+        except ValueError:
+            probe_data = {}
+        if not probe.ok or not probe_data.get("access_token"):
+            oauth_error = str(probe_data.get("error", "non_json_or_missing_access_token"))[:100]
+            print(
+                f"YOUTUBE_OAUTH_DIRECT_REFRESH_FAILED: HTTP {probe.status_code}; "
+                f"oauth_error={oauth_error}",
+                flush=True,
+            )
+            raise RuntimeError(
+                f"Direct OAuth refresh failed (HTTP {probe.status_code}; {oauth_error})."
+            )
+        print(
+            f"YOUTUBE_OAUTH_DIRECT_REFRESH_PASS: HTTP {probe.status_code}; "
+            "access_token_received=true",
+            flush=True,
+        )
+    except requests.exceptions.RequestException as exc:
+        print(
+            "YOUTUBE_OAUTH_DIRECT_REFRESH_ERROR: " + type(exc).__name__,
+            flush=True,
+        )
+        raise RuntimeError("Direct OAuth refresh request failed: " + type(exc).__name__) from exc
+
+    # Stage 2: exercise google-auth separately. If Stage 1 passes but this
+    # fails, the problem is in credential construction/library behavior rather
+    # than the refresh token being rejected by Google's token endpoint.
     creds = Credentials(
         token=None, refresh_token=refresh,
-        token_uri=client.get("token_uri") or "https://oauth2.googleapis.com/token",
-        client_id=client.get("client_id"),
-        client_secret=client.get("client_secret"),
+        token_uri=token_uri,
+        client_id=client_id,
+        client_secret=client_secret,
         scopes=["https://www.googleapis.com/auth/youtube"],
     )
-    creds.refresh(Request())
+    try:
+        creds.refresh(Request())
+    except Exception as exc:
+        print(
+            "YOUTUBE_OAUTH_GOOGLE_AUTH_REFRESH_FAILED: "
+            + type(exc).__name__ + "; " + redact_text(exc),
+            flush=True,
+        )
+        raise RuntimeError(
+            "Google OAuth direct refresh passed, but google-auth refresh failed: "
+            + type(exc).__name__
+        ) from exc
+    print("YOUTUBE_OAUTH_GOOGLE_AUTH_REFRESH_PASS", flush=True)
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
