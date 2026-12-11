@@ -42,9 +42,9 @@ class RetryTests(unittest.TestCase):
         self.assertEqual(delay, 37.0)
         self.assertEqual(source, "Retry-After")
 
-    @patch("worker.time.time", return_value=1000)
+    @patch("worker.time.time", return_value=1700000000)
     def test_uses_provider_reset_timestamp(self, _clock):
-        response = Mock(headers={"X-RateLimit-Reset": "1060"})
+        response = Mock(headers={"X-RateLimit-Reset": "1700000060"})
         delay, source = _retry_delay_info(response, 1)
         self.assertEqual(delay, 61.0)
         self.assertEqual(source, "X-RateLimit-Reset")
