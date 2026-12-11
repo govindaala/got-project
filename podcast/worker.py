@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """GOT AI Podcast worker: Gemini host + NVIDIA guest + Exa research + dual-platform RTMP."""
 import argparse
+import asyncio
 import base64
 import json
 import os
@@ -14,8 +15,7 @@ import time
 from pathlib import Path
 
 import requests
-from indic_transliteration import sanscript
-from indic_transliteration.sanscript import transliterate
+import edge_tts
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
@@ -241,20 +241,6 @@ def make_turn(speaker, topic, history, research):
     return speech
 
 
-def romanize_hindi_for_tts(text):
-    """Transliterate only Devanagari runs; preserve existing English/Roman words."""
-    source = (text or "").strip()
-    if not source:
-        return ""
-    def convert_match(match):
-        return transliterate(match.group(0), sanscript.DEVANAGARI, sanscript.ITRANS)
-    roman = re.sub(r"[\u0900-\u097F]+", convert_match, source)
-    # Remove invisible control/format characters that can confuse speech parsers.
-    roman = "".join(ch for ch in roman if ch in "\n\t" or ord(ch) >= 32 and ord(ch) != 127)
-    roman = re.sub(r"[ \t]+", " ", roman)
-    return roman.strip()
-
-
 def wav_to_pcm(wav_bytes):
     proc = subprocess.run(
         ["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", "pipe:0",
@@ -265,7 +251,7 @@ def wav_to_pcm(wav_bytes):
 
 
 def split_tts_text(text, max_chars=1500):
-    """Split Hindi text into conservative chunks for Google Cloud TTS."""
+    """Split Hindi text at sentence/word boundaries for reliable Edge TTS requests."""
     remaining = (text or "").strip()
     chunks = []
     while remaining:
@@ -279,74 +265,53 @@ def split_tts_text(text, max_chars=1500):
             boundary = max(remaining.rfind(mark, max_chars // 2, cut) for mark in ("।", ".", "!", "?", ";"))
             if boundary >= max_chars // 2:
                 cut = boundary + 1
-        chunk = remaining[:cut].strip()
-        if not chunk:
-            cut = max_chars
-            chunk = remaining[:cut].strip()
-        chunks.append(chunk)
+        chunks.append(remaining[:cut].strip())
         remaining = remaining[cut:].strip()
     return chunks
 
 
-def google_cloud_tts_wav(text, voice_name):
-    """Generate native Devanagari Hindi speech with Google Cloud Text-to-Speech."""
-    client_raw = need("YT_CLIENT_SECRETS_JSON")
-    token_raw = os.getenv("YT_TOKEN_JSON", "").strip()
-    refresh = os.getenv("YT_TOKEN", "").strip()
-    token = {}
-    if token_raw:
+def edge_tts_mp3(text, voice_name):
+    """Synthesize native Devanagari Hindi with Edge's online neural voices; no API key."""
+    import tempfile
+
+    async def synthesize(path):
+        communicate = edge_tts.Communicate(text, voice_name)
+        await communicate.save(path)
+
+    attempt = 0
+    while True:
+        attempt += 1
+        temp_path = None
         try:
-            token = json.loads(token_raw)
-        except json.JSONDecodeError:
-            print("YT_TOKEN_JSON_WARNING: invalid JSON; using YT_TOKEN secret only", flush=True)
-    if not refresh:
-        refresh = token.get("refresh_token", "").strip()
-    client_data = json.loads(client_raw)
-    client = client_data.get("installed") or client_data.get("web") or client_data
-    if not refresh:
-        raise RuntimeError("Google TTS requires the configured Google OAuth refresh token.")
-    creds = Credentials(
-        token=None, refresh_token=refresh,
-        token_uri=client.get("token_uri") or "https://oauth2.googleapis.com/token",
-        client_id=client.get("client_id"),
-        client_secret=client.get("client_secret"),
-        scopes=["https://www.googleapis.com/auth/cloud-platform"],
-    )
-    creds.refresh(Request())
-    response = post_with_retry(
-        "https://texttospeech.googleapis.com/v1/text:synthesize",
-        headers={"Authorization": "Bearer " + creds.token, "Content-Type": "application/json"},
-        json={
-            "input": {"text": text},
-            "voice": {"languageCode": "hi-IN", "name": voice_name},
-            "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 22050},
-        },
-        timeout=120, label="GOOGLE_CLOUD_TTS", retry_forever=True,
-    )
-    response.raise_for_status()
-    audio = base64.b64decode(response.json()["audioContent"])
-    if not audio.startswith(b"RIFF"):
-        raise RuntimeError("Google Cloud TTS returned audio without a WAV header.")
-    print(f"GOOGLE_CLOUD_TTS_SUCCESS: voice={voice_name}; bytes={len(audio)}", flush=True)
-    return audio
+            with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as handle:
+                temp_path = Path(handle.name)
+            asyncio.run(synthesize(str(temp_path)))
+            audio = temp_path.read_bytes()
+            if not audio:
+                raise RuntimeError("Edge TTS returned an empty MP3.")
+            print(f"EDGE_TTS_SUCCESS: voice={voice_name}; chars={len(text)}; bytes={len(audio)}; attempt={attempt}", flush=True)
+            return audio
+        except Exception as exc:
+            delay = min(120, 2 ** min(attempt, 7))
+            print(f"EDGE_TTS_RETRY: {type(exc).__name__}: {redact_text(exc)}; attempt={attempt}; waiting={delay}s", flush=True)
+            time.sleep(delay)
+        finally:
+            if temp_path and temp_path.exists():
+                temp_path.unlink()
 
 
 def tts_pcm(text, voice):
-    """Use Google Cloud TTS only; no NVIDIA TTS or provider fallback."""
+    """Convert Edge TTS MP3 audio into the 48 kHz stereo PCM used by the live pipeline."""
     chunks = split_tts_text(text)
     pcm_parts = []
-    is_host = voice == "HOST"
-    google_voice = os.getenv(
-        "GOOGLE_TTS_HOST_VOICE" if is_host else "GOOGLE_TTS_GUEST_VOICE",
-        "hi-IN-Neural2-A" if is_host else "hi-IN-Neural2-B",
-    ).strip()
+    voice_name = "hi-IN-SwaraNeural" if voice == "HOST" else "hi-IN-MadhurNeural"
     for index, chunk in enumerate(chunks, start=1):
         print(
-            f"GOOGLE_TTS_CHUNK: {index}/{len(chunks)}; chars={len(chunk)}; "
-            f"voice={google_voice}; language=hi-IN",
+            f"EDGE_TTS_CHUNK: {index}/{len(chunks)}; chars={len(chunk)}; "
+            f"voice={voice_name}; language=hi-IN",
             flush=True,
         )
-        audio = google_cloud_tts_wav(chunk, google_voice)
+        audio = edge_tts_mp3(chunk, voice_name)
         pcm_parts.append(wav_to_pcm(audio))
     return b"".join(pcm_parts)
 
@@ -366,7 +331,7 @@ def prepare_audio_turn(turn, topic, history, research, output_dir):
     pcm = tts_pcm(speech, voice)
     seconds = pcm_duration_seconds(pcm)
     if seconds <= 0:
-        raise RuntimeError("Google Cloud TTS returned an empty audio segment.")
+        raise RuntimeError("Edge TTS returned an empty audio segment.")
     output_dir.mkdir(parents=True, exist_ok=True)
     path = output_dir / f"turn_{turn + 1:04d}.pcm"
     temp_path = path.with_suffix(".pcm.tmp")
@@ -849,11 +814,11 @@ def run():
                     raise RuntimeError(speaker + " returned an empty turn.")
                 history.append({"speaker": speaker, "text": speech})
                 voice = "HOST" if speaker == "GEMINI" else "GUEST"
-                audio = tts_wav(speech[:1800], voice)
-                output = test_audio_dir / (speaker.lower() + ".wav")
+                audio = edge_tts_mp3(speech[:1800], "hi-IN-SwaraNeural" if voice == "HOST" else "hi-IN-MadhurNeural")
+                output = test_audio_dir / (speaker.lower() + ".mp3")
                 test_audio_dir.mkdir(parents=True, exist_ok=True)
                 output.write_bytes(audio)
-                print(f"TTS_SAMPLE_READY: {output.name} ({len(audio)} bytes)")
+                print(f"EDGE_TTS_SAMPLE_READY: {output.name} ({len(audio)} bytes)")
             print(f"PODCAST_TURNS_COMPLETED: {args.turns}")
             return
 
