@@ -16,6 +16,7 @@ from pathlib import Path
 
 import requests
 import edge_tts
+from media_assets import generate_thumbnail_background, build_thumbnail, write_hindi_srt
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
@@ -848,9 +849,29 @@ def run():
         raise ValueError("prebuffer-percent must be 100: the complete episode is prepared before Live starts.")
     if not 0.5 <= args.playback_speed <= 2.0:
         raise ValueError("playback-speed must be between 0.5 and 2.0.")
-    title = "AI Podcast: " + args.topic
     print("PODCAST_TOPIC: " + args.topic)
-    research = json.dumps(exa_search(args.topic, 5), ensure_ascii=False)
+    research = json.dumps(exa_search(args.topic, 8), ensure_ascii=False)
+    metadata_prompt = (
+        "इस हिंदी पॉडकास्ट के लिए तथ्यपरक और आकर्षक SEO JSON बनाएँ। विषय: " + args.topic +
+        "\\nरिसर्च: " + research[:10000] +
+        "\\nविपक्ष के आरोप प्रमुखता से रखें, आरोप को प्रमाणित तथ्य न बताएं। शीर्षक 100 अक्षर से कम, "
+        "विवरण 2-3 वाक्य, hashtags 8-15, tags 10-20। वायरल होने की गारंटी न दें। "
+        "केवल JSON: {title, description, hashtags, tags}."
+    )
+    try:
+        seo = json.loads(gemini_text(metadata_prompt, []))
+        title = str(seo.get("title") or ("GOT चर्चा: " + args.topic))[:100]
+        hashtags = [str(x).replace(" ", "") for x in seo.get("hashtags", [])][:15]
+        youtube_tags = [str(x) for x in seo.get("tags", [])][:30]
+        description = str(seo.get("description") or ("रिसर्च-आधारित हिंदी चर्चा: " + args.topic))
+        description += "\\n\\n" + " ".join(hashtags)
+    except Exception as exc:
+        print("SEO_METADATA_FALLBACK: " + type(exc).__name__, flush=True)
+        title = ("GOT चर्चा: " + args.topic)[:100]
+        description = "रिसर्च-आधारित हिंदी चर्चा: " + args.topic
+        youtube_tags, hashtags = [], []
+    print("SEO_TITLE: " + title, flush=True)
+    print("SEO_HASHTAGS: " + " ".join(hashtags), flush=True)
     history = []
     live_proc = None
     audio_pipe = None
@@ -889,17 +910,29 @@ def run():
         produced_seconds = 0.0
         turn = 0
         initial_files = []
+        turn_durations = []
         print(f"PREBUFFER_START: source_audio_target={prebuffer_seconds:.0f}s ({prebuffer_seconds / 60:.1f} source minutes); playback_speed={args.playback_speed:g}x; live_target={args.duration_minutes}m", flush=True)
         while produced_seconds < prebuffer_seconds:
             path, seconds = prepare_audio_turn(turn, args.topic, history, research, prepared_dir,
                                                args.host_model, args.host_instructions, args.guest_instructions, args.research_instructions)
             initial_files.append(path)
+            turn_durations.append(seconds)
             produced_seconds += seconds
             turn += 1
         print(f"PREBUFFER_READY: {produced_seconds / 60:.1f} audio minutes prepared before Live creation", flush=True)
 
         # Phase 2: YouTube is mandatory; do not create Facebook Live until its output is ready.
-        description = "Gemini और NVIDIA के बीच रिसर्च-आधारित हिंदी AI चर्चा।"
+        background = prepared_dir / "thumbnail_background.jpg"
+        thumbnail = prepared_dir / "episode_thumbnail.jpg"
+        try:
+            generate_thumbnail_background(args.topic, background, need("NVIDIA_API_KEY"))
+            print("NVIDIA_FLUX_THUMBNAIL_READY", flush=True)
+        except Exception as exc:
+            print("NVIDIA_FLUX_UNAVAILABLE_FALLBACK: " + type(exc).__name__, flush=True)
+            background = None
+        build_thumbnail(background, thumbnail, args.topic)
+        subtitle_path = prepared_dir / "episode_subtitles.srt"
+        write_hindi_srt(history, turn_durations, subtitle_path, args.playback_speed)
         scheduled_start = time.time() + 30
 
         yt_config_present = bool(os.getenv("YT_CLIENT_SECRETS_JSON", "").strip()) and (
@@ -909,7 +942,7 @@ def run():
             raise RuntimeError("YouTube OAuth credentials are required; refusing to start a Facebook-only Live.")
         try:
             yt, broadcast_id, youtube_target = start_youtube(
-                title, description, scheduled_start
+                title, description, scheduled_start, youtube_tags, thumbnail
             )
             page_targets.append({"name": "YouTube", "url": youtube_target})
             print("YOUTUBE_READY: broadcast and reusable RTMP stream are prepared", flush=True)
@@ -935,9 +968,10 @@ def run():
 
         # Phase 3: start the immediate Page Live and feed the prepared audio.
         cover = ROOT / "podcast" / "live_cover.png"
-        make_cover(cover, args.topic)
+        from PIL import Image
+        Image.open(thumbnail).convert("RGB").save(cover, "PNG")
         targets = [p["url"] for p in page_targets]
-        live_proc = start_ffmpeg(targets, cover, target_seconds, args.playback_speed)
+        live_proc = start_ffmpeg(targets, cover, target_seconds, args.playback_speed, subtitle_path)
         time.sleep(2)
         if live_proc.poll() is not None:
             raise RuntimeError(f"FFmpeg exited during startup (exit code {live_proc.returncode}); no live stream is running.")
@@ -973,6 +1007,7 @@ def run():
             path, seconds = prepare_audio_turn(turn, args.topic, history, research, prepared_dir,
                                                args.host_model, args.host_instructions, args.guest_instructions, args.research_instructions)
             audio_queue.put(path)
+            turn_durations.append(seconds)
             produced_seconds += seconds
             turn += 1
             if turn % 10 == 0:
