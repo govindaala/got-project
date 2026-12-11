@@ -209,15 +209,18 @@ def parse_turn(raw):
     return text[:1800], ""
 
 
-def make_turn(speaker, topic, history, research):
+def make_turn(speaker, topic, history, research, host_model="GEMINI", host_instructions="", guest_instructions="", research_instructions=""):
+    is_host = speaker == host_model
+    role = "होस्ट" if is_host else "गेस्ट"
+    personal_instructions = host_instructions if is_host else guest_instructions
     rules_path = Path(__file__).with_name("PODCAST_PROMPT.md")
     editorial_rules = rules_path.read_text(encoding="utf-8") if rules_path.exists() else ""
     discussion_stages = [
-        "रोजगार, खेती, छोटे कारोबार और आम लोगों की आजीविका",
-        "निजता, निगरानी और तकनीकी कंपनियों के हाथ में शक्ति",
-        "फर्जी खबरें, डीपफेक, पक्षपात और जनमत पर असर",
-        "स्वायत्त AI, साइबर सुरक्षा और दुरुपयोग के खतरे",
-        "लाभ, जवाबदेही, सरकारी नियम और व्यावहारिक समाधान",
+        "विषय की पृष्ठभूमि और प्रमुख सवाल",
+        "विपक्ष/आलोचकों के आरोप और उपलब्ध प्रमाण",
+        "सरकार/समर्थकों का पक्ष और उसके प्रमाण",
+        "कानून, अदालतों, रिपोर्टों और हाल की घटनाओं का विश्लेषण",
+        "आम नागरिकों पर असर, जवाबदेही और निष्कर्ष",
     ]
     stage = discussion_stages[min(len(history) // 2, len(discussion_stages) - 1)]
     progression = (
@@ -226,22 +229,15 @@ def make_turn(speaker, topic, history, research):
         "पिछली बात का एक छोटा संदर्भ देकर नई जानकारी या नया तर्क जोड़िए। "
         "एक turn में अधिकतम एक नया सवाल पूछिए और वही सवाल फिर से न पूछिए।"
     )
-    if speaker == "GEMINI":
-        instruction = (
-            "आप इस हिंदी AI पॉडकास्ट के होस्ट हैं। विषय: " + topic + ". "
-            "अभी तक की चर्चा और रिसर्च का उपयोग करें। NVIDIA के पिछले उत्तर का सीधा संदर्भ दें। "
-            + progression + " 90-150 शब्द बोलें। "
-            "केवल JSON: {\"speech\":\"...\",\"search_query\":\"\"}. "
-            "नए/बदलते तथ्य चाहिए तो search_query दें, वरना खाली रखें।\nसंपादकीय नियम:\n" + editorial_rules + "\nरिसर्च:\n" + research
-        )
-        raw = gemini_text(instruction, history)
-    else:
-        instruction = (
-            "विषय: " + topic + ". होस्ट Gemini की पिछली बात का सीधा जवाब दें। "
-            + progression + " स्वतंत्र राय रखें, जरूरत पर असहमति जताएं और उदाहरण दें। 90-150 शब्द।\n"
-            "संपादकीय नियम:\n" + editorial_rules + "\nउपलब्ध रिसर्च:\n" + research
-        )
-        raw = nvidia_text(instruction, history)
+    instruction = (
+        "आप हिंदी पॉडकास्ट के " + role + " हैं। विषय: " + topic + "। "
+        "पिछले वक्ता की वास्तविक बात का जवाब दें। " + progression + " 90-150 शब्द बोलें। "
+        "आपके निर्देश: " + (personal_instructions or "तथ्य-आधारित, स्पष्ट और रोचक चर्चा करें।") + "\\n"
+        "रिसर्च निर्देश: " + (research_instructions or "ताज़ा तथ्यों के लिए Exa से खोजें और स्रोत का नाम बताएँ।") + "\\n"
+        "केवल JSON: {\"speech\":\"...\",\"search_query\":\"\"}. "
+        "नए तथ्य चाहिए तो search_query दें, वरना खाली रखें।\\nसंपादकीय नियम:\\n" + editorial_rules + "\\nरिसर्च:\\n" + research
+    )
+    raw = gemini_text(instruction, history) if speaker == "GEMINI" else nvidia_text(instruction, history)
     speech, search_query = parse_turn(raw)
     if search_query:
         results = exa_search(search_query, 4)
@@ -365,13 +361,14 @@ def tts_pronunciation_text(text):
     return spoken
 
 
-def prepare_audio_turn(turn, topic, history, research, output_dir):
+def prepare_audio_turn(turn, topic, history, research, output_dir, host_model="GEMINI", host_instructions="", guest_instructions="", research_instructions=""):
     """Generate one AI turn and persist its synthesized PCM before it is needed."""
-    speaker = "GEMINI" if turn % 2 == 0 else "NVIDIA"
-    speech = make_turn(speaker, topic, history, research)
+    guest_model = "NVIDIA" if host_model == "GEMINI" else "GEMINI"
+    speaker = host_model if turn % 2 == 0 else guest_model
+    speech = make_turn(speaker, topic, history, research, host_model, host_instructions, guest_instructions, research_instructions)
     if not speech:
         raise RuntimeError(speaker + " returned an empty turn.")
-    voice = "HOST" if speaker == "GEMINI" else "GUEST"
+    voice = "HOST" if turn % 2 == 0 else "GUEST"
     pcm = tts_pcm(tts_pronunciation_text(speech), voice)
     seconds = pcm_duration_seconds(pcm)
     if seconds <= 0:
@@ -606,13 +603,13 @@ def youtube_client():
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
-def start_youtube(title, description, scheduled_start):
+def start_youtube(title, description, scheduled_start, tags=None, thumbnail_path=None):
     yt = youtube_client()
     start = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(scheduled_start))
     broadcast = yt.liveBroadcasts().insert(
         part="snippet,status,contentDetails",
         body={"snippet": {"title": title[:100], "description": description[:5000],
-                          "scheduledStartTime": start, "categoryId": "28"},
+                          "tags": (tags or [])[:30], "scheduledStartTime": start, "categoryId": "28"},
               "status": {"privacyStatus": os.getenv("YOUTUBE_PRIVACY", "public")},
               "contentDetails": {"enableAutoStart": True, "enableAutoStop": True,
                                  "latencyPreference": "low"}}).execute()
@@ -628,6 +625,13 @@ def start_youtube(title, description, scheduled_start):
     ingestion = stream["cdn"]["ingestionInfo"]
     target = ingestion["ingestionAddress"].rstrip("/") + "/" + ingestion["streamName"]
     yt.liveBroadcasts().bind(part="id,contentDetails", id=broadcast["id"], streamId=stream["id"]).execute()
+    if thumbnail_path and Path(thumbnail_path).exists():
+        try:
+            from googleapiclient.http import MediaFileUpload
+            yt.thumbnails().set(videoId=broadcast["id"], media_body=MediaFileUpload(str(thumbnail_path), mimetype="image/jpeg")).execute()
+            print("YOUTUBE_THUMBNAIL_SET", flush=True)
+        except Exception as exc:
+            print("YOUTUBE_THUMBNAIL_WARNING: " + type(exc).__name__, flush=True)
     return yt, broadcast["id"], target
 
 
@@ -776,7 +780,7 @@ def make_cover(path, topic):
     img.save(path)
 
 
-def build_ffmpeg_command(targets, cover_path, duration_seconds=None, playback_speed=1.5):
+def build_ffmpeg_command(targets, cover_path, duration_seconds=None, playback_speed=1.5, subtitle_path=None):
     """Build independent FLV outputs; avoid tee-muxer parsing and auto-map ambiguity."""
     if not targets:
         raise RuntimeError("At least one live output is required.")
@@ -786,7 +790,7 @@ def build_ffmpeg_command(targets, cover_path, duration_seconds=None, playback_sp
         "ffmpeg", "-hide_banner", "-loglevel", "warning",
         "-re", "-loop", "1", "-framerate", "30", "-i", str(cover_path),
         "-thread_queue_size", "512", "-f", "s16le", "-ar", "48000", "-ac", "2", "-i", "pipe:0",
-        "-vf", "scale=1280:720,fps=30,format=yuv420p",
+        "-vf", (("subtitles=" + str(subtitle_path).replace("\\", "/").replace(":", "\\:") + ":force_style='FontName=Noto Sans Devanagari,FontSize=25,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=3,Outline=2,Alignment=2,MarginV=35',") if subtitle_path else "") + "scale=1280:720,fps=30,format=yuv420p",
     ]
     for target in targets:
         command.extend([
@@ -811,8 +815,8 @@ def _drain_ffmpeg_stderr(pipe):
         print("FFMPEG: " + line.rstrip(), flush=True)
 
 
-def start_ffmpeg(targets, cover_path, duration_seconds, playback_speed=1.5):
-    command = build_ffmpeg_command(targets, cover_path, duration_seconds, playback_speed)
+def start_ffmpeg(targets, cover_path, duration_seconds, playback_speed=1.5, subtitle_path=None):
+    command = build_ffmpeg_command(targets, cover_path, duration_seconds, playback_speed, subtitle_path)
     process = subprocess.Popen(
         command, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
         stderr=subprocess.PIPE, bufsize=0,
