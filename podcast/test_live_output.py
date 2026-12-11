@@ -34,7 +34,7 @@ class LiveOutputTests(unittest.TestCase):
         self.assertEqual(command[t_index + 1], "7200")
 
     def test_pcm_duration_uses_48khz_stereo_s16(self):
-        self.assertEqual(pcm_duration_seconds(b"\\x00" * 192000), 1.0)
+        self.assertEqual(pcm_duration_seconds(b"\x00" * 192000), 1.0)
 
     def test_ffmpeg_error_log_redacts_stream_key_url(self):
         output = io.BytesIO(
