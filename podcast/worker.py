@@ -331,18 +331,19 @@ def google_cloud_tts_wav(text, voice_name):
     if token_raw:
         try:
             token = json.loads(token_raw)
-            refresh = token.get("refresh_token") or refresh
         except json.JSONDecodeError:
-            pass
+            print("YT_TOKEN_JSON_WARNING: invalid JSON; using YT_TOKEN secret only", flush=True)
+    if not refresh:
+        refresh = token.get("refresh_token", "").strip()
     client_data = json.loads(client_raw)
     client = client_data.get("installed") or client_data.get("web") or client_data
     if not refresh:
         raise RuntimeError("Google TTS fallback requires the configured OAuth refresh token.")
     creds = Credentials(
-        token=token.get("token"), refresh_token=refresh,
-        token_uri=token.get("token_uri") or client.get("token_uri") or "https://oauth2.googleapis.com/token",
-        client_id=token.get("client_id") or client.get("client_id"),
-        client_secret=token.get("client_secret") or client.get("client_secret"),
+        token=None, refresh_token=refresh,
+        token_uri=client.get("token_uri") or "https://oauth2.googleapis.com/token",
+        client_id=client.get("client_id"),
+        client_secret=client.get("client_secret"),
         scopes=["https://www.googleapis.com/auth/cloud-platform"],
     )
     creds.refresh(Request())
@@ -568,23 +569,29 @@ class AudioPipe:
 def youtube_client():
     client_raw = need("YT_CLIENT_SECRETS_JSON")
     token_raw = os.getenv("YT_TOKEN_JSON", "").strip()
+    # Prefer the separately audited YT_TOKEN secret. YT_TOKEN_JSON is a
+    # compatibility fallback only; a stale embedded refresh_token must not
+    # silently override the current refresh token.
     refresh = os.getenv("YT_TOKEN", "").strip()
     token = {}
     if token_raw:
         try:
             token = json.loads(token_raw)
-            refresh = token.get("refresh_token") or refresh
         except json.JSONDecodeError:
-            pass
+            print("YT_TOKEN_JSON_WARNING: invalid JSON; using YT_TOKEN secret only", flush=True)
+    if not refresh:
+        refresh = token.get("refresh_token", "").strip()
     client_data = json.loads(client_raw)
     client = client_data.get("installed") or client_data.get("web") or client_data
     if not refresh:
         raise RuntimeError("YT_TOKEN or YT_TOKEN_JSON refresh_token is required.")
+    # JSON1 is the authoritative OAuth client. Do not mix a refresh token
+    # with client_id/client_secret from a potentially stale token JSON.
     creds = Credentials(
-        token=token.get("token"), refresh_token=refresh,
-        token_uri=token.get("token_uri") or client.get("token_uri") or "https://oauth2.googleapis.com/token",
-        client_id=token.get("client_id") or client.get("client_id"),
-        client_secret=token.get("client_secret") or client.get("client_secret"),
+        token=None, refresh_token=refresh,
+        token_uri=client.get("token_uri") or "https://oauth2.googleapis.com/token",
+        client_id=client.get("client_id"),
+        client_secret=client.get("client_secret"),
         scopes=["https://www.googleapis.com/auth/youtube"],
     )
     creds.refresh(Request())
