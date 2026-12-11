@@ -33,6 +33,20 @@ def need(name):
     return value
 
 
+def redact_text(value):
+    """Remove known credentials and token-like URL parameters from diagnostic text."""
+    message = str(value or "")
+    for name in ("GEMINI_API_KEY", "NVIDIA_API_KEY", "FB_TOKEN", "YT_TOKEN",
+                 "YT_TOKEN_JSON", "YT_CLIENT_SECRETS_JSON"):
+        secret = os.getenv(name, "").strip()
+        if secret and len(secret) >= 6:
+            message = message.replace(secret, "[REDACTED]")
+    message = re.sub(r"(?i)([?&](?:key|access_token|token|client_secret)=)[^&\s]+",
+                     r"\1[REDACTED]", message)
+    message = re.sub(r"(?i)(Bearer\s+)\S+", r"\1[REDACTED]", message)
+    return message[:2000]
+
+
 def _retry_delay_info(response, attempt, *, max_backoff=900):
     """Return (seconds, source) using provider reset hints before local backoff."""
     now = time.time()
@@ -132,7 +146,7 @@ def exa_search(query, count=5):
         headers={"x-api-key": key, "Content-Type": "application/json"},
         json={"query": query, "type": "auto", "numResults": count,
               "contents": {"text": {"maxCharacters": 1800}}},
-        timeout=35,
+        timeout=35, label="EXA_SEARCH", retry_forever=True,
     )
     response.raise_for_status()
     items = response.json().get("results", [])
@@ -152,7 +166,7 @@ def gemini_text(prompt, history):
         GEMINI_URL.format(model=model) + "?key=" + key,
         json={"contents": contents,
               "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json"}},
-        timeout=90,
+        timeout=90, label="GEMINI_TEXT", retry_forever=True,
     )
     response.raise_for_status()
     data = response.json()
@@ -175,7 +189,7 @@ def nvidia_text(prompt, history):
         NVIDIA_URL,
         headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
         json={"model": model, "messages": messages, "temperature": 0.8, "max_tokens": 420},
-        timeout=90,
+        timeout=90, label="NVIDIA_TEXT", retry_forever=True,
     )
     response.raise_for_status()
     return response.json()["choices"][0]["message"]["content"]
@@ -308,13 +322,91 @@ def split_tts_text(text, max_chars=1500):
     return chunks
 
 
+def google_cloud_tts_wav(text, voice_name):
+    """Fallback Hindi TTS through Google Cloud using the existing OAuth credentials."""
+    client_raw = need("YT_CLIENT_SECRETS_JSON")
+    token_raw = os.getenv("YT_TOKEN_JSON", "").strip()
+    refresh = os.getenv("YT_TOKEN", "").strip()
+    token = {}
+    if token_raw:
+        try:
+            token = json.loads(token_raw)
+            refresh = token.get("refresh_token") or refresh
+        except json.JSONDecodeError:
+            pass
+    client_data = json.loads(client_raw)
+    client = client_data.get("installed") or client_data.get("web") or client_data
+    if not refresh:
+        raise RuntimeError("Google TTS fallback requires the configured OAuth refresh token.")
+    creds = Credentials(
+        token=token.get("token"), refresh_token=refresh,
+        token_uri=token.get("token_uri") or client.get("token_uri") or "https://oauth2.googleapis.com/token",
+        client_id=token.get("client_id") or client.get("client_id"),
+        client_secret=token.get("client_secret") or client.get("client_secret"),
+        scopes=["https://www.googleapis.com/auth/cloud-platform"],
+    )
+    creds.refresh(Request())
+    response = post_with_retry(
+        "https://texttospeech.googleapis.com/v1/text:synthesize",
+        headers={"Authorization": "Bearer " + creds.token, "Content-Type": "application/json"},
+        json={
+            "input": {"text": text},
+            "voice": {"languageCode": "hi-IN", "name": voice_name},
+            "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 22050},
+        },
+        timeout=120, label="GOOGLE_CLOUD_TTS", retry_forever=True,
+    )
+    response.raise_for_status()
+    audio = base64.b64decode(response.json()["audioContent"])
+    if not audio.startswith(b"RIFF"):
+        raise RuntimeError("Google Cloud TTS returned audio without a WAV header.")
+    print(f"GOOGLE_CLOUD_TTS_SUCCESS: voice={voice_name}; bytes={len(audio)}", flush=True)
+    return audio
+
+
 def tts_pcm(text, voice):
-    """Synthesize long speech in bounded WAV chunks and concatenate decoded PCM."""
+    """Synthesize each chunk; fail over to another NVIDIA voice, then Google Hindi TTS."""
     chunks = split_tts_text(text)
     pcm_parts = []
+    is_host = "Sofia" in voice or "HOST" in voice.upper()
+    alternate_nvidia = os.getenv(
+        "NVIDIA_TTS_FALLBACK_VOICE",
+        "Magpie-Multilingual.HI-IN.Jason" if is_host else "Magpie-Multilingual.HI-IN.Sofia",
+    ).strip()
+    google_voices = (
+        ["hi-IN-Neural2-A", "hi-IN-Wavenet-A", "hi-IN-Standard-A"]
+        if is_host else
+        ["hi-IN-Neural2-B", "hi-IN-Wavenet-B", "hi-IN-Standard-B"]
+    )
     for index, chunk in enumerate(chunks, start=1):
         print(f"NVIDIA_TTS_CHUNK: {index}/{len(chunks)}; chars={len(chunk)}; voice={voice}", flush=True)
-        pcm_parts.append(wav_to_pcm(tts_wav(chunk, voice)))
+        audio = None
+        try:
+            audio = tts_wav(chunk, voice)
+        except Exception as primary_error:
+            print(f"NVIDIA_TTS_VOICE_FAILED: voice={voice}; error={type(primary_error).__name__}; trying alternate voice/provider", flush=True)
+            if alternate_nvidia and alternate_nvidia != voice:
+                try:
+                    audio = tts_wav(chunk, alternate_nvidia)
+                    print(f"NVIDIA_TTS_FALLBACK_SUCCESS: voice={alternate_nvidia}", flush=True)
+                except Exception as alternate_error:
+                    print(f"NVIDIA_TTS_ALTERNATE_FAILED: voice={alternate_nvidia}; error={type(alternate_error).__name__}", flush=True)
+            if audio is None:
+                last_error = None
+                for google_voice in google_voices:
+                    try:
+                        audio = google_cloud_tts_wav(romanize_hindi_for_tts(chunk), google_voice)
+                        break
+                    except Exception as google_error:
+                        last_error = google_error
+                        print(f"GOOGLE_TTS_VOICE_FAILED: voice={google_voice}; error={type(google_error).__name__}", flush=True)
+                if audio is None:
+                    raise RuntimeError(
+                        "All configured TTS providers/voices failed; primary="
+                        + type(primary_error).__name__ + "; google="
+                        + (type(last_error).__name__ if last_error else "not-attempted")
+                    ) from primary_error
+        pcm_parts.append(wav_to_pcm(audio))
     return b"".join(pcm_parts)
 
 
@@ -342,6 +434,11 @@ def prepare_audio_turn(turn, topic, history, research, output_dir):
     temp_path.write_bytes(pcm)
     temp_path.replace(path)
     history.append({"speaker": speaker, "text": speech})
+    checkpoint = output_dir / "dialogue_history.json"
+    checkpoint_tmp = checkpoint.with_suffix(".json.tmp")
+    checkpoint_tmp.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    checkpoint_tmp.replace(checkpoint)
+    print(f"CHECKPOINT_SAVED: turn={turn + 1}; history_items={len(history)}", flush=True)
     print(f"PREPARED_TURN: {turn + 1}; speaker={speaker}; audio={seconds:.1f}s", flush=True)
     return path, seconds
 
@@ -713,15 +810,15 @@ def run():
     parser.add_argument("--topic", default="आर्टिफिशियल इंटेलिजेंस भविष्य के लिए क्यों खतरनाक है?")
     parser.add_argument("--duration-minutes", type=int, default=15)
     parser.add_argument("--turns", type=int, default=4, help="Dry-run turns")
-    parser.add_argument("--prebuffer-percent", type=int, default=90, help="Percent of runtime to prepare before Live (90-100)")
+    parser.add_argument("--prebuffer-percent", type=int, default=100, help="All audio must be prepared before Live starts.")
     parser.add_argument("--go-live", action="store_true", help="Actually create broadcasts and stream.")
-    parser.add_argument("--facebook-destination", choices=("page", "profile"), default="page",
-                        help="Facebook destination: configured Page or connected personal Profile.")
+    parser.add_argument("--facebook-destination", choices=("page",), default="page",
+                        help="This release streams only to the configured Facebook Page.")
     args = parser.parse_args()
     if not 1 <= args.duration_minutes <= 180:
         raise ValueError("duration-minutes must be between 1 and 180.")
-    if not 90 <= args.prebuffer_percent <= 100:
-        raise ValueError("prebuffer-percent must be between 90 and 100.")
+    if args.prebuffer_percent != 100:
+        raise ValueError("prebuffer-percent must be 100: the complete episode is prepared before Live starts.")
     title = "AI Podcast: " + args.topic
     print("PODCAST_TOPIC: " + args.topic)
     research = json.dumps(exa_search(args.topic, 5), ensure_ascii=False)
@@ -777,29 +874,24 @@ def run():
         yt_config_present = bool(os.getenv("YT_CLIENT_SECRETS_JSON", "").strip()) and (
             bool(os.getenv("YT_TOKEN", "").strip()) or bool(os.getenv("YT_TOKEN_JSON", "").strip())
         )
-        if yt_config_present:
-            try:
-                yt, broadcast_id, youtube_target = start_youtube(
-                    title, description, scheduled_start
-                )
-                page_targets.append({"name": "YouTube", "url": youtube_target})
-                print("YOUTUBE_READY: Optional YouTube output scheduled")
-            except Exception as exc:
-                yt = None
-                broadcast_id = None
-                print("YOUTUBE_SKIPPED: " + type(exc).__name__ + ": " + str(exc))
-        else:
-            print("YOUTUBE_SKIPPED: Optional YouTube credentials are not configured")
+        if not yt_config_present:
+            raise RuntimeError("YouTube OAuth credentials are required; refusing to start a Facebook-only Live.")
+        try:
+            yt, broadcast_id, youtube_target = start_youtube(
+                title, description, scheduled_start
+            )
+            page_targets.append({"name": "YouTube", "url": youtube_target})
+            print("YOUTUBE_READY: broadcast and reusable RTMP stream are prepared", flush=True)
+        except Exception as exc:
+            raise RuntimeError("YouTube setup failed before Facebook Live creation: " + redact_text(exc)) from exc
 
-        if yt:
-            while time.time() < scheduled_start:
-                time.sleep(min(5, max(1, scheduled_start - time.time())))
+        while time.time() < scheduled_start:
+            time.sleep(min(5, max(1, scheduled_start - time.time())))
 
         # Create the Facebook Page Live immediately before FFmpeg starts ingesting.
-        if args.facebook_destination == "profile":
-            page_targets.insert(0, facebook_profile(title, description)[0])
-        else:
-            page_targets.insert(0, facebook_pages(title, description)[0])
+        page_targets.insert(0, facebook_pages(title, description)[0])
+        if len(page_targets) != 2 or {item.get("name") for item in page_targets} == set():
+            raise RuntimeError("Both Facebook Page and YouTube outputs must be prepared before streaming.")
         share_url = page_targets[0].get("share_url", "")
         print(
             "PROMOTION_DELAY: No promotional posts will be published before the stream has been live for 30 minutes.",
@@ -822,8 +914,9 @@ def run():
         for path in initial_files:
             audio_queue.put(path)
         print(
-            f"LIVE_OUTPUTS_READY: Facebook {args.facebook_destination.title()}={page_targets[0]['name']}; "
-            f"YouTube={'enabled' if yt else 'skipped'}; prebuffer={produced_seconds / 60:.1f}m",
+            f"LIVE_OUTPUTS_READY: Facebook Page={page_targets[0]['name']}; "
+            f"YouTube=enabled; prebuffer={produced_seconds / 60:.1f}m; "
+            f"all_audio_prepared_before_live={produced_seconds >= target_seconds}",
             flush=True,
         )
 
@@ -895,5 +988,5 @@ if __name__ == "__main__":
     try:
         run()
     except Exception as exc:
-        print("PODCAST_WORKER_FAILED: " + type(exc).__name__ + ": " + str(exc), file=sys.stderr, flush=True)
+        print("PODCAST_WORKER_FAILED: " + type(exc).__name__ + ": " + redact_text(exc), file=sys.stderr, flush=True)
         sys.exit(1)
