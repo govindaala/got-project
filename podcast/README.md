@@ -12,7 +12,11 @@ An isolated podcast module. It does not change or import the existing Shorts pip
 ## Workflow
 Open **Actions → GOT AI Podcast Live → Run workflow**.
 - First run with `go_live=false`: API/text dry-run plus two TTS voice tests; no broadcast is created. On success, GitHub uploads `got-ai-podcast-voice-test` with one WAV sample per speaker.
-- Set `go_live=true` only after the dry-run succeeds. The live run is limited to 1–180 minutes.
+- Set `go_live=true` only after the dry-run succeeds. The default live duration is 10 minutes (configurable from 1–180 minutes).
+- A live run requires both the configured Facebook Page and YouTube OAuth setup. It does not start a Facebook-only stream.
+- The full episode audio is generated and saved before either platform's Live session is created. The personal Facebook Profile option is disabled.
+- Gemini, NVIDIA text, Exa, and TTS calls retry transient 408/429/5xx and network errors with provider reset headers/backoff. Permanent 4xx/configuration errors stop and are logged.
+- NVIDIA Magpie Hindi TTS is tried first; on a permanent voice/provider failure, the worker tries an alternate NVIDIA voice and then Google Cloud Hindi TTS using the existing `JSON1` + `YT_TOKEN` OAuth credentials. Google Cloud Text-to-Speech must be enabled in the OAuth client's Cloud project.
 - The default topic is: **आर्टिफिशियल इंटेलिजेंस भविष्य के लिए क्यों खतरनाक है?**
 
 ## Required GitHub secrets
