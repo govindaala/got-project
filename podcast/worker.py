@@ -31,16 +31,16 @@ def need(name):
     return value
 
 
-def post_with_retry(url, *, headers=None, json=None, timeout=90, label="API", attempts=4):
+def post_with_retry(url, *, headers=None, json=None, files=None, timeout=90, label="API", attempts=4):
     """Retry only transient failures from read-only generation/search POST endpoints."""
     for attempt in range(1, attempts + 1):
         try:
-            response = requests.post(url, headers=headers, json=json, timeout=timeout)
+            response = requests.post(url, headers=headers, json=json, files=files, timeout=timeout)
             retryable = response.status_code in (408, 429) or response.status_code >= 500
             if not retryable:
                 return response
             if attempt == attempts:
-                detail = (response.text or "")[:1200].replace("\\n", " ")
+                detail = (response.text or "")[:1200].replace("\n", " ")
                 print(f"{label}_FINAL_HTTP_ERROR: HTTP {response.status_code}; {detail}", flush=True)
                 return response
             retry_after = response.headers.get("Retry-After", "")
@@ -162,24 +162,25 @@ def make_turn(speaker, topic, history, research):
 
 
 def tts_wav(text, voice):
-    key = need("GEMINI_API_KEY")
-    model = os.getenv("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts")
-    url = GEMINI_URL.format(model=model) + "?key=" + key
-    payload = {
-        "contents": [{"role": "user", "parts": [{"text": text}]}],
-        "generationConfig": {
-            "responseModalities": ["AUDIO"],
-            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}
-        }
+    """Generate Hindi WAV audio with NVIDIA Magpie TTS Multilingual cloud endpoint."""
+    key = need("NVIDIA_API_KEY")
+    function_id = os.getenv("NVIDIA_TTS_FUNCTION_ID", "877104f7-e885-42b9-8de8-f6e4c6303969").strip()
+    url = f"https://{function_id}.invocation.api.nvcf.nvidia.com/v1/audio/synthesize"
+    form = {
+        "text": (None, text),
+        "language": (None, os.getenv("NVIDIA_TTS_LANGUAGE", "hi-IN")),
+        "voice": (None, voice),
+        "encoding": (None, "LINEAR_PCM"),
+        "sample_rate_hz": (None, "22050"),
     }
-    response = post_with_retry(url, json=payload, timeout=120, label="GEMINI_TTS")
+    response = post_with_retry(
+        url, headers={"Authorization": "Bearer " + key},
+        files=form, timeout=120, label="NVIDIA_TTS",
+    )
     response.raise_for_status()
-    parts = response.json()["candidates"][0]["content"]["parts"]
-    audio = next((p.get("inlineData", {}).get("data") for p in parts
-                  if p.get("inlineData", {}).get("data")), None)
-    if not audio:
-        raise RuntimeError("Gemini TTS returned no audio bytes.")
-    return base64.b64decode(audio)
+    if not response.content.startswith(b"RIFF"):
+        raise RuntimeError("NVIDIA TTS response was not a WAV file.")
+    return response.content
 
 
 def wav_to_pcm(wav_bytes):
@@ -189,6 +190,65 @@ def wav_to_pcm(wav_bytes):
         input=wav_bytes, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True,
     )
     return proc.stdout
+
+
+def pcm_duration_seconds(pcm):
+    # 48 kHz, stereo, signed 16-bit PCM.
+    return len(pcm) / (48000 * 2 * 2)
+
+
+def prepare_audio_turn(turn, topic, history, research, output_dir):
+    """Generate one AI turn and persist its synthesized PCM before it is needed."""
+    speaker = "GEMINI" if turn % 2 == 0 else "NVIDIA"
+    speech = make_turn(speaker, topic, history, research)
+    if not speech:
+        raise RuntimeError(speaker + " returned an empty turn.")
+    voice = os.getenv("GEMINI_HOST_VOICE", "Magpie-Multilingual.HI-IN.Sofia") if speaker == "GEMINI" else os.getenv(
+        "NVIDIA_GUEST_VOICE", "Magpie-Multilingual.HI-IN.Jason"
+    )
+    pcm = wav_to_pcm(tts_wav(speech, voice))
+    seconds = pcm_duration_seconds(pcm)
+    if seconds <= 0:
+        raise RuntimeError("NVIDIA TTS returned an empty audio segment.")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    path = output_dir / f"turn_{turn + 1:04d}.pcm"
+    path.write_bytes(pcm)
+    history.append({"speaker": speaker, "text": speech})
+    print(f"PREPARED_TURN: {turn + 1}; speaker={speaker}; audio={seconds:.1f}s", flush=True)
+    return path, seconds
+
+
+def playback_audio_files(file_queue, audio_pipe):
+    """Feed prepared PCM files to FFmpeg in order; silence is inserted during under-runs."""
+    while True:
+        path = file_queue.get()
+        try:
+            if path is None:
+                return
+            audio_pipe.add(Path(path).read_bytes())
+            try:
+                Path(path).unlink()
+            except OSError:
+                pass
+        finally:
+            file_queue.task_done()
+
+
+def write_github_summary(topic, share_url, scheduled_start):
+    """Expose the Page Live link and a copy-ready promotion message in the Actions summary."""
+    message = (
+        f"AI Podcast Live: {topic}\n\n"
+        f"Facebook Page: पूजा माटी की\n"
+        f"Scheduled start (UTC): {time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime(scheduled_start))}\n"
+        f"Live link: {share_url or 'Meta did not return a permalink; open the Page Live section.'}\n\n"
+        f"Share text: आज {topic} पर Gemini और NVIDIA की दो घंटे की हिंदी AI चर्चा लाइव देखने के लिए जुड़ें।\n"
+        f"Link: {share_url or 'लाइव शुरू होने पर Page से लिंक कॉपी करें।'}\n"
+    )
+    summary_path = os.getenv("GITHUB_STEP_SUMMARY", "")
+    if summary_path:
+        with open(summary_path, "a", encoding="utf-8") as summary:
+            summary.write("## GOT AI Podcast — Share details\n\n" + message)
+    print("FACEBOOK_SHARE_LINK: " + (share_url or "not-returned"), flush=True)
 
 
 class AudioPipe:
@@ -263,9 +323,9 @@ def youtube_client():
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
-def start_youtube(title, description):
+def start_youtube(title, description, scheduled_start):
     yt = youtube_client()
-    start = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() + 120))
+    start = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(scheduled_start))
     broadcast = yt.liveBroadcasts().insert(
         part="snippet,status,contentDetails",
         body={"snippet": {"title": title[:100], "description": description[:5000],
@@ -303,8 +363,8 @@ def select_target_page(pages, target_page_id):
     return next((p for p in pages if str(p.get("id", "")) == str(target_page_id)), None)
 
 
-def facebook_pages(title, description):
-    """Create exactly one Page Live object; never fan out to every manageable Page."""
+def facebook_pages(title, description, scheduled_start):
+    """Create one scheduled Live only on the configured Page and publish a Page announcement."""
     user_token = need("FB_TOKEN")
     target_page_id = need("FACEBOOK_PAGE_ID")
     pages = []
@@ -324,14 +384,38 @@ def facebook_pages(title, description):
     pid, pname, token = page.get("id"), page.get("name", "Unnamed Page"), page.get("access_token")
     if not token:
         raise RuntimeError("The selected Facebook Page has no Page access token.")
-    live = graph_request("POST", f"/{pid}/live_videos", token,
-                         title=title[:254], description=description[:5000],
-                         status="LIVE_NOW", stream_type="REGULAR")
+    event_params = json.dumps({"start_time": int(scheduled_start)})
+    live = graph_request(
+        "POST", f"/{pid}/live_videos", token,
+        title=title[:254], description=description[:5000],
+        status="SCHEDULED_LIVE", event_params=event_params, stream_type="REGULAR",
+        fields="id,permalink_url,secure_stream_url,stream_url,status",
+    )
     ingest = live.get("secure_stream_url") or live.get("stream_url")
     if not ingest:
-        raise RuntimeError("Meta did not return an RTMP ingest URL for the selected Page.")
-    print(f"FACEBOOK_PAGE_READY: {pname} ({pid})")
-    return [{"name": pname, "id": pid, "live_id": live["id"], "url": ingest, "page_token": token}]
+        raise RuntimeError("Meta did not return an RTMP ingest URL for the scheduled Page Live.")
+    share_url = live.get("permalink_url", "")
+    if not share_url:
+        try:
+            detail = graph_request("GET", f"/{live['id']}", token, fields="permalink_url")
+            share_url = detail.get("permalink_url", "")
+        except Exception:
+            share_url = ""
+    if share_url:
+        try:
+            graph_request(
+                "POST", f"/{pid}/feed", token,
+                message=f"आज {title} पर Gemini और NVIDIA की हिंदी AI चर्चा लाइव होगी।",
+                link=share_url,
+            )
+            print("FACEBOOK_PAGE_ANNOUNCEMENT_POSTED", flush=True)
+        except Exception as exc:
+            print("FACEBOOK_PAGE_ANNOUNCEMENT_SKIPPED: " + type(exc).__name__, flush=True)
+    print(f"FACEBOOK_PAGE_SCHEDULED: {pname} ({pid})", flush=True)
+    return [{
+        "name": pname, "id": pid, "live_id": live["id"], "url": ingest,
+        "page_token": token, "share_url": share_url,
+    }]
 
 
 def make_cover(path, topic):
@@ -358,7 +442,7 @@ def make_cover(path, topic):
     img.save(path)
 
 
-def build_ffmpeg_command(targets, cover_path):
+def build_ffmpeg_command(targets, cover_path, duration_seconds=None):
     """Build independent FLV outputs; avoid tee-muxer parsing and auto-map ambiguity."""
     if not targets:
         raise RuntimeError("At least one live output is required.")
@@ -374,8 +458,11 @@ def build_ffmpeg_command(targets, cover_path):
             "-c:v", "libx264", "-preset", "veryfast", "-tune", "zerolatency",
             "-b:v", "2200k", "-maxrate", "2200k", "-bufsize", "4400k", "-g", "60",
             "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
-            "-f", "flv", target,
+            "-shortest",
         ])
+        if duration_seconds:
+            command.extend(["-t", str(int(duration_seconds))])
+        command.extend(["-f", "flv", target])
     return command
 
 
@@ -387,8 +474,8 @@ def _drain_ffmpeg_stderr(pipe):
         print("FFMPEG: " + line.rstrip(), flush=True)
 
 
-def start_ffmpeg(targets, cover_path):
-    command = build_ffmpeg_command(targets, cover_path)
+def start_ffmpeg(targets, cover_path, duration_seconds):
+    command = build_ffmpeg_command(targets, cover_path, duration_seconds)
     process = subprocess.Popen(
         command, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
         stderr=subprocess.PIPE, bufsize=0,
@@ -404,101 +491,146 @@ def run():
     parser.add_argument("--topic", default="आर्टिफिशियल इंटेलिजेंस भविष्य के लिए क्यों खतरनाक है?")
     parser.add_argument("--duration-minutes", type=int, default=15)
     parser.add_argument("--turns", type=int, default=4, help="Dry-run turns")
+    parser.add_argument("--share-window-minutes", type=int, default=10)
     parser.add_argument("--go-live", action="store_true", help="Actually create broadcasts and stream.")
     args = parser.parse_args()
     if not 1 <= args.duration_minutes <= 180:
         raise ValueError("duration-minutes must be between 1 and 180.")
+    if not 1 <= args.share_window_minutes <= 30:
+        raise ValueError("share-window-minutes must be between 1 and 30.")
     title = "AI Podcast: " + args.topic
     print("PODCAST_TOPIC: " + args.topic)
     research = json.dumps(exa_search(args.topic, 5), ensure_ascii=False)
     history = []
     live_proc = None
     audio_pipe = None
+    playback_thread = None
+    audio_queue = queue.Queue(maxsize=12)
     yt = None
     broadcast_id = None
     page_targets = []
     test_audio_dir = ROOT / "podcast_test_output"
+    prepared_dir = ROOT / "podcast_prepared_audio"
+    prepared_dir.mkdir(parents=True, exist_ok=True)
     try:
-        if args.go_live:
-            # Validate both voices before creating any public broadcasts.
-            tts_wav("नमस्कार, आज की चर्चा में आपका स्वागत है।", os.getenv("GEMINI_HOST_VOICE", "Kore"))
-            tts_wav("धन्यवाद, मैं इस विषय पर अलग दृष्टिकोण रखता हूँ।", os.getenv("NVIDIA_GUEST_VOICE", "Puck"))
-
-            # Facebook Pages are the required primary destination.
-            page_targets = facebook_pages(title, "Gemini और NVIDIA के बीच AI के भविष्य पर हिंदी लाइव चर्चा।")
-            targets = [p["url"] for p in page_targets]
-
-            # YouTube is strictly optional: missing/expired credentials or API errors
-            # must never prevent the Facebook broadcast from proceeding.
-            yt_config_present = all(os.getenv(name, "").strip() for name in
-                                    ("YT_CLIENT_SECRETS_JSON",)) and (
-                bool(os.getenv("YT_TOKEN", "").strip()) or bool(os.getenv("YT_TOKEN_JSON", "").strip())
-            )
-            if yt_config_present:
-                try:
-                    yt, broadcast_id, youtube_target = start_youtube(
-                        title, "Gemini host and NVIDIA guest. रिसर्च-आधारित हिंदी चर्चा।"
-                    )
-                    targets.append(youtube_target)
-                    print("YOUTUBE_READY: Optional YouTube output enabled")
-                except Exception as exc:
-                    yt = None
-                    broadcast_id = None
-                    print("YOUTUBE_SKIPPED: " + type(exc).__name__ + ": " + str(exc))
-            else:
-                print("YOUTUBE_SKIPPED: Optional YouTube credentials are not configured")
-
-            cover = ROOT / "podcast" / "live_cover.png"
-            make_cover(cover, args.topic)
-            live_proc = start_ffmpeg(targets, cover)
-            time.sleep(2)
-            if live_proc.poll() is not None:
-                raise RuntimeError(f"FFmpeg exited during startup (exit code {live_proc.returncode}); no live stream is running.")
-            audio_pipe = AudioPipe(live_proc)
-            print(f"LIVE_OUTPUTS_READY: Facebook Page={page_targets[0]['name']}; YouTube={'enabled' if yt else 'skipped'}")
-        else:
-            print("DRY_RUN: No Facebook/YouTube broadcast will be created.")
-        start_time = time.monotonic()
-        turn = 0
-        while True:
-            if args.go_live and time.monotonic() - start_time >= args.duration_minutes * 60:
-                break
-            if not args.go_live and turn >= args.turns:
-                break
-            speaker = "GEMINI" if turn % 2 == 0 else "NVIDIA"
-            speech = make_turn(speaker, args.topic, history, research)
-            if not speech:
-                raise RuntimeError(speaker + " returned an empty turn.")
-            print(f"\n{speaker}: {speech}", flush=True)
-            history.append({"speaker": speaker, "text": speech})
-            if args.go_live:
-                if live_proc.poll() is not None:
-                    raise RuntimeError(f"FFmpeg stopped unexpectedly (exit code {live_proc.returncode}); ending podcast.")
-                voice = os.getenv("GEMINI_HOST_VOICE", "Kore") if speaker == "GEMINI" else os.getenv("NVIDIA_GUEST_VOICE", "Puck")
-                audio_pipe.add(wav_to_pcm(tts_wav(speech, voice)))
-                if live_proc.poll() is not None:
-                    raise RuntimeError(f"FFmpeg stopped unexpectedly (exit code {live_proc.returncode}); ending podcast.")
-            turn += 1
-        print(f"PODCAST_TURNS_COMPLETED: {turn}")
         if not args.go_live:
-            # Generate short voice samples so the first dry-run validates actual TTS access too.
-            test_audio_dir.mkdir(parents=True, exist_ok=True)
-            for speaker, voice in (
-                ("GEMINI_HOST", os.getenv("GEMINI_HOST_VOICE", "Kore")),
-                ("NVIDIA_GUEST", os.getenv("NVIDIA_GUEST_VOICE", "Puck")),
-            ):
-                sample = next((x["text"] for x in history
-                               if x["speaker"] == ("GEMINI" if speaker == "GEMINI_HOST" else "NVIDIA")), "")
-                if not sample:
-                    raise RuntimeError("No sample text generated for " + speaker)
-                audio = tts_wav(sample[:700], voice)
+            print("DRY_RUN: No Facebook/YouTube broadcast will be created.")
+            for turn in range(args.turns):
+                speaker = "GEMINI" if turn % 2 == 0 else "NVIDIA"
+                speech = make_turn(speaker, args.topic, history, research)
+                if not speech:
+                    raise RuntimeError(speaker + " returned an empty turn.")
+                history.append({"speaker": speaker, "text": speech})
+                voice = os.getenv("GEMINI_HOST_VOICE", "Magpie-Multilingual.HI-IN.Sofia") if speaker == "GEMINI" else os.getenv(
+                    "NVIDIA_GUEST_VOICE", "Magpie-Multilingual.HI-IN.Jason"
+                )
+                audio = tts_wav(speech[:1800], voice)
                 output = test_audio_dir / (speaker.lower() + ".wav")
+                test_audio_dir.mkdir(parents=True, exist_ok=True)
                 output.write_bytes(audio)
                 print(f"TTS_SAMPLE_READY: {output.name} ({len(audio)} bytes)")
+            print(f"PODCAST_TURNS_COMPLETED: {args.turns}")
+            return
+
+        # Phase 1: prepare half of the requested runtime before creating any public Live object.
+        target_seconds = args.duration_minutes * 60
+        prebuffer_seconds = target_seconds * 0.5
+        produced_seconds = 0.0
+        turn = 0
+        initial_files = []
+        print(f"PREBUFFER_START: target={prebuffer_seconds:.0f}s ({args.duration_minutes * 0.5:.1f} minutes)", flush=True)
+        while produced_seconds < prebuffer_seconds:
+            path, seconds = prepare_audio_turn(turn, args.topic, history, research, prepared_dir)
+            initial_files.append(path)
+            produced_seconds += seconds
+            turn += 1
+        print(f"PREBUFFER_READY: {produced_seconds / 60:.1f} audio minutes prepared before Live creation", flush=True)
+
+        # Phase 2: schedule the Page Live and give the owner a share window before streaming.
+        scheduled_start = time.time() + args.share_window_minutes * 60
+        description = "Gemini और NVIDIA के बीच रिसर्च-आधारित हिंदी AI चर्चा।"
+        page_targets = facebook_pages(title, description, scheduled_start)
+        share_url = page_targets[0].get("share_url", "")
+        write_github_summary(args.topic, share_url, scheduled_start)
+
+        # YouTube is optional and is scheduled for the same start time.
+        yt_config_present = bool(os.getenv("YT_CLIENT_SECRETS_JSON", "").strip()) and (
+            bool(os.getenv("YT_TOKEN", "").strip()) or bool(os.getenv("YT_TOKEN_JSON", "").strip())
+        )
+        if yt_config_present:
+            try:
+                yt, broadcast_id, youtube_target = start_youtube(
+                    title, description, scheduled_start
+                )
+                page_targets.append({"name": "YouTube", "url": youtube_target})
+                print("YOUTUBE_READY: Optional YouTube output scheduled")
+            except Exception as exc:
+                yt = None
+                broadcast_id = None
+                print("YOUTUBE_SKIPPED: " + type(exc).__name__ + ": " + str(exc))
+        else:
+            print("YOUTUBE_SKIPPED: Optional YouTube credentials are not configured")
+
+        print(
+            f"PROMOTION_WINDOW: {args.share_window_minutes} minutes. "
+            "Share the Page Live link from the GitHub Actions summary to your profile and groups.",
+            flush=True,
+        )
+        while time.time() < scheduled_start:
+            remaining = int(scheduled_start - time.time())
+            if remaining <= 0:
+                break
+            time.sleep(min(30, remaining))
+
+        # Phase 3: begin the scheduled stream and play the prepared first-half audio.
+        cover = ROOT / "podcast" / "live_cover.png"
+        make_cover(cover, args.topic)
+        targets = [p["url"] for p in page_targets]
+        live_proc = start_ffmpeg(targets, cover, target_seconds)
+        time.sleep(2)
+        if live_proc.poll() is not None:
+            raise RuntimeError(f"FFmpeg exited during startup (exit code {live_proc.returncode}); no live stream is running.")
+        audio_pipe = AudioPipe(live_proc)
+        playback_thread = threading.Thread(
+            target=playback_audio_files, args=(audio_queue, audio_pipe), daemon=True
+        )
+        playback_thread.start()
+        for path in initial_files:
+            audio_queue.put(path)
+        print(
+            f"LIVE_OUTPUTS_READY: Facebook Page={page_targets[0]['name']}; "
+            f"YouTube={'enabled' if yt else 'skipped'}; prebuffer={produced_seconds / 60:.1f}m",
+            flush=True,
+        )
+
+        # Phase 4: generate the remaining half while the first-half audio is playing.
+        while produced_seconds < target_seconds:
+            if live_proc.poll() is not None:
+                raise RuntimeError(f"FFmpeg stopped unexpectedly (exit code {live_proc.returncode}); ending podcast.")
+            path, seconds = prepare_audio_turn(turn, args.topic, history, research, prepared_dir)
+            audio_queue.put(path)
+            produced_seconds += seconds
+            turn += 1
+            if turn % 10 == 0:
+                print(
+                    f"BUFFER_PROGRESS: generated={produced_seconds / 60:.1f}m; "
+                    f"target={args.duration_minutes}m",
+                    flush=True,
+                )
+
+        # Finish the producer queue; playback continues until every prepared segment is sent.
+        audio_queue.put(None)
+        playback_thread.join()
+        audio_pipe.close()
+        audio_pipe = None
+        live_proc.wait(timeout=90)
+        if live_proc.returncode not in (0, None):
+            raise RuntimeError(f"FFmpeg exited with code {live_proc.returncode}.")
+        print(f"PODCAST_TURNS_COMPLETED: {turn}; audio_prepared={produced_seconds / 60:.1f}m", flush=True)
     finally:
         if audio_pipe:
             audio_pipe.close()
-        if live_proc:
+        if live_proc and live_proc.poll() is None:
             try:
                 live_proc.terminate()
                 live_proc.wait(timeout=15)
@@ -510,10 +642,11 @@ def run():
             except Exception as exc:
                 print("YOUTUBE_COMPLETE_WARNING: " + type(exc).__name__)
         for page in page_targets:
-            try:
-                graph_request("POST", "/" + page["live_id"], page["page_token"], end_live_video="true")
-            except Exception as exc:
-                print("FACEBOOK_END_WARNING: " + page["name"] + ": " + str(exc))
+            if page.get("live_id") and page.get("page_token"):
+                try:
+                    graph_request("POST", "/" + page["live_id"], page["page_token"], end_live_video="true")
+                except Exception as exc:
+                    print("FACEBOOK_END_WARNING: " + page["name"] + ": " + str(exc))
     print("PODCAST_WORKER_FINISHED")
 
 
