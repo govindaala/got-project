@@ -72,7 +72,7 @@ jobs:
 
       - name: Validate Python syntax
         run: |
-          python -m py_compile podcast/worker.py
+          python -m py_compile podcast/worker.py podcast/media_assets.py
           python -m unittest discover -s podcast -p 'test_*.py'
 
       - name: Run podcast dry-run or live broadcast
