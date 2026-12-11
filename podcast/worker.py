@@ -236,7 +236,7 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI", host_instr
         "आपके निर्देश: " + (personal_instructions or "तथ्य-आधारित, स्पष्ट और रोचक चर्चा करें।") + "\n"
         "रिसर्च निर्देश: " + (research_instructions or "ताज़ा तथ्यों के लिए Exa से खोजें और स्रोत का नाम बताएँ।") + "\n"
         "केवल JSON: {\"speech\":\"...\",\"search_query\":\"\"}. "
-        "नए तथ्य चाहिए तो search_query दें, वरना खाली रखें।\\nसंपादकीय नियम:\\n" + editorial_rules + "\\nरिसर्च:\\n" + research
+        "नए तथ्य चाहिए तो search_query दें, वरना खाली रखें।\nसंपादकीय नियम:\n" + editorial_rules + "\nरिसर्च:\n" + research
     )
     raw = gemini_text(instruction, history) if speaker == "GEMINI" else nvidia_text(instruction, history)
     speech, search_query = parse_turn(raw)
@@ -731,7 +731,7 @@ def facebook_pages(title, description):
         try:
             graph_request(
                 "POST", f"/{pid}/feed", token,
-                message=description + "\\n\\nअब लाइव: " + title,
+                message=description + "\n\nअब लाइव: " + title,
                 link=share_url,
             )
             print("FACEBOOK_PAGE_ANNOUNCEMENT_POSTED", flush=True)
@@ -853,8 +853,8 @@ def run():
     research = json.dumps(exa_search(args.topic, 8), ensure_ascii=False)
     metadata_prompt = (
         "इस हिंदी पॉडकास्ट के लिए तथ्यपरक और आकर्षक SEO JSON बनाएँ। विषय: " + args.topic +
-        "\\nरिसर्च: " + research[:10000] +
-        "\\nविपक्ष के आरोप प्रमुखता से रखें, आरोप को प्रमाणित तथ्य न बताएं। शीर्षक 100 अक्षर से कम, "
+        "\nरिसर्च: " + research[:10000] +
+        "\nविपक्ष के आरोप प्रमुखता से रखें, आरोप को प्रमाणित तथ्य न बताएं। शीर्षक 100 अक्षर से कम, "
         "विवरण 2-3 वाक्य, hashtags 8-15, tags 10-20। वायरल होने की गारंटी न दें। "
         "केवल JSON: {title, description, hashtags, tags}."
     )
