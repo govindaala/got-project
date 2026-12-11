@@ -534,8 +534,8 @@ def select_target_page(pages, target_page_id):
     return next((p for p in pages if str(p.get("id", "")) == str(target_page_id)), None)
 
 
-def facebook_pages(title, description, scheduled_start):
-    """Create one scheduled Live only on the configured Page and publish a Page announcement."""
+def facebook_pages(title, description):
+    """Create an immediate Page Live; Meta no longer supports scheduled Live creation."""
     user_token = need("FB_TOKEN")
     target_page_id = need("FACEBOOK_PAGE_ID")
     pages = []
@@ -555,16 +555,18 @@ def facebook_pages(title, description, scheduled_start):
     pid, pname, token = page.get("id"), page.get("name", "Unnamed Page"), page.get("access_token")
     if not token:
         raise RuntimeError("The selected Facebook Page has no Page access token.")
-    event_params = json.dumps({"start_time": int(scheduled_start)})
+
+    # Scheduled Live creation is no longer supported by Meta. Create the broadcast
+    # as LIVE_NOW immediately before FFmpeg connects; do not pass event_params.
     live = graph_request(
         "POST", f"/{pid}/live_videos", token,
         title=title[:254], description=description[:5000],
-        status="SCHEDULED_LIVE", event_params=event_params, stream_type="REGULAR",
+        status="LIVE_NOW", stream_type="REGULAR",
         fields="id,permalink_url,secure_stream_url,stream_url,status",
     )
     ingest = live.get("secure_stream_url") or live.get("stream_url")
     if not ingest:
-        raise RuntimeError("Meta did not return an RTMP ingest URL for the scheduled Page Live.")
+        raise RuntimeError("Meta did not return an RTMP ingest URL for the Page Live.")
     share_url = live.get("permalink_url", "")
     if not share_url:
         try:
@@ -576,7 +578,7 @@ def facebook_pages(title, description, scheduled_start):
         try:
             graph_request(
                 "POST", f"/{pid}/feed", token,
-                message=f"आज {title} पर Gemini और NVIDIA की हिंदी AI चर्चा लाइव होगी।",
+                message=f"अब लाइव: {title} पर Gemini और NVIDIA की हिंदी AI चर्चा देखिए।",
                 link=share_url,
             )
             print("FACEBOOK_PAGE_ANNOUNCEMENT_POSTED", flush=True)
@@ -594,7 +596,7 @@ def facebook_pages(title, description, scheduled_start):
         }
         for item in pages
     ]
-    print(f"FACEBOOK_PAGE_SCHEDULED: {pname} ({pid})", flush=True)
+    print(f"FACEBOOK_PAGE_LIVE_CREATED: {pname} ({pid})", flush=True)
     return [{
         "name": pname, "id": pid, "live_id": live["id"], "url": ingest,
         "page_token": token, "share_url": share_url,
@@ -675,14 +677,11 @@ def run():
     parser.add_argument("--topic", default="आर्टिफिशियल इंटेलिजेंस भविष्य के लिए क्यों खतरनाक है?")
     parser.add_argument("--duration-minutes", type=int, default=15)
     parser.add_argument("--turns", type=int, default=4, help="Dry-run turns")
-    parser.add_argument("--share-window-minutes", type=int, default=10)
     parser.add_argument("--prebuffer-percent", type=int, default=90, help="Percent of runtime to prepare before Live (90-100)")
     parser.add_argument("--go-live", action="store_true", help="Actually create broadcasts and stream.")
     args = parser.parse_args()
     if not 1 <= args.duration_minutes <= 180:
         raise ValueError("duration-minutes must be between 1 and 180.")
-    if not 1 <= args.share_window_minutes <= 30:
-        raise ValueError("share-window-minutes must be between 1 and 30.")
     if not 90 <= args.prebuffer_percent <= 100:
         raise ValueError("prebuffer-percent must be between 90 and 100.")
     title = "AI Podcast: " + args.topic
@@ -733,13 +732,10 @@ def run():
             turn += 1
         print(f"PREBUFFER_READY: {produced_seconds / 60:.1f} audio minutes prepared before Live creation", flush=True)
 
-        # Phase 2: schedule the Page Live and give the owner a share window before streaming.
-        scheduled_start = time.time() + args.share_window_minutes * 60
+        # Phase 2: prepare optional YouTube; Facebook scheduled-Live creation is deprecated.
         description = "Gemini और NVIDIA के बीच रिसर्च-आधारित हिंदी AI चर्चा।"
-        page_targets = facebook_pages(title, description, scheduled_start)
-        share_url = page_targets[0].get("share_url", "")
+        scheduled_start = time.time() + 30
 
-        # YouTube is optional and is scheduled for the same start time.
         yt_config_present = bool(os.getenv("YT_CLIENT_SECRETS_JSON", "").strip()) and (
             bool(os.getenv("YT_TOKEN", "").strip()) or bool(os.getenv("YT_TOKEN_JSON", "").strip())
         )
@@ -757,17 +753,19 @@ def run():
         else:
             print("YOUTUBE_SKIPPED: Optional YouTube credentials are not configured")
 
+        if yt:
+            while time.time() < scheduled_start:
+                time.sleep(min(5, max(1, scheduled_start - time.time())))
+
+        # Create the Facebook Page Live immediately before FFmpeg starts ingesting.
+        page_targets.insert(0, facebook_pages(title, description)[0])
+        share_url = page_targets[0].get("share_url", "")
         print(
             "PROMOTION_DELAY: No promotional posts will be published before the stream has been live for 30 minutes.",
             flush=True,
         )
-        while time.time() < scheduled_start:
-            remaining = int(scheduled_start - time.time())
-            if remaining <= 0:
-                break
-            time.sleep(min(30, remaining))
 
-        # Phase 3: begin the scheduled stream and play the prepared first-half audio.
+        # Phase 3: start the immediate Page Live and feed the prepared audio.
         cover = ROOT / "podcast" / "live_cover.png"
         make_cover(cover, args.topic)
         targets = [p["url"] for p in page_targets]
