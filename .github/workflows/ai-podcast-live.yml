@@ -13,6 +13,27 @@ on:
         required: true
         default: "10"
         type: string
+      host_model:
+        description: "Choose the host AI; the other model becomes guest"
+        required: true
+        default: "GEMINI"
+        type: choice
+        options: ["GEMINI", "NVIDIA"]
+      host_instructions:
+        description: "Separate instructions for the host AI"
+        required: false
+        default: "तीखे सवाल पूछें, विपक्ष के आरोपों को प्रमुखता दें और तथ्यों की जाँच करें।"
+        type: string
+      guest_instructions:
+        description: "Separate instructions for the guest AI"
+        required: false
+        default: "स्वतंत्र, स्पष्ट और तर्कपूर्ण जवाब दें; जरूरत पर होस्ट से असहमत हों।"
+        type: string
+      research_instructions:
+        description: "Research and fact-checking instructions"
+        required: false
+        default: "Exa से हाल की खबरें, विपक्ष के आरोप, सरकारी जवाब, अदालतों के आदेश और विश्वसनीय रिपोर्ट खोजें। हर आरोप को प्रमाण से अलग रखें।"
+        type: string
       go_live:
         description: "Start a 10-minute Facebook Page + YouTube Live test (all audio is prepared first)"
         required: true
@@ -69,9 +90,9 @@ jobs:
           YOUTUBE_PRIVACY: public
         run: |
           if [ "${{ inputs.go_live }}" = "true" ]; then
-            python podcast/worker.py --go-live --facebook-destination page --topic "${{ inputs.topic }}" --duration-minutes "${{ inputs.duration_minutes }}" --prebuffer-percent 100
+            python podcast/worker.py --go-live --facebook-destination page --topic "${{ inputs.topic }}" --duration-minutes "${{ inputs.duration_minutes }}" --host-model "${{ inputs.host_model }}" --host-instructions "${{ inputs.host_instructions }}" --guest-instructions "${{ inputs.guest_instructions }}" --research-instructions "${{ inputs.research_instructions }}" --prebuffer-percent 100
           else
-            python podcast/worker.py --topic "${{ inputs.topic }}" --turns 4
+            python podcast/worker.py --topic "${{ inputs.topic }}" --turns 4 --host-model "${{ inputs.host_model }}" --host-instructions "${{ inputs.host_instructions }}" --guest-instructions "${{ inputs.guest_instructions }}" --research-instructions "${{ inputs.research_instructions }}"
           fi
 
       - name: Upload dry-run voice samples
