@@ -234,7 +234,7 @@ def romanize_hindi_for_tts(text):
         return ""
     def convert_match(match):
         return transliterate(match.group(0), sanscript.DEVANAGARI, sanscript.ITRANS)
-    roman = re.sub(r"[\\u0900-\\u097F]+", convert_match, source)
+    roman = re.sub(r"[\u0900-\u097F]+", convert_match, source)
     # Remove invisible control/format characters that can confuse speech parsers.
     roman = "".join(ch for ch in roman if ch in "\n\t" or ord(ch) >= 32 and ord(ch) != 127)
     roman = re.sub(r"[ \t]+", " ", roman)
