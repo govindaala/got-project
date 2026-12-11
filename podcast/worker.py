@@ -31,33 +31,59 @@ def need(name):
     return value
 
 
-def _retry_delay(response, attempt, *, max_backoff=900):
-    """Use provider retry/reset hints when available; otherwise exponential backoff."""
+def _retry_delay_info(response, attempt, *, max_backoff=900):
+    """Return (seconds, source) using provider reset hints before local backoff."""
     now = time.time()
     headers = response.headers if response is not None else {}
     value = headers.get("Retry-After")
     if value:
         try:
-            return max(1.0, float(value))
+            return max(1.0, float(value)), "Retry-After"
         except (TypeError, ValueError):
             try:
                 from email.utils import parsedate_to_datetime
-                return max(1.0, parsedate_to_datetime(value).timestamp() - now)
+                return max(1.0, parsedate_to_datetime(value).timestamp() - now), "Retry-After HTTP-date"
             except Exception:
                 pass
-    # Standard/provider reset headers: normally Unix epoch, sometimes seconds.
-    for name in ("RateLimit-Reset", "Rate-Limit-Reset", "X-RateLimit-Reset",
-                 "X-Rate-Limit-Reset", "NVCF-RateLimit-Reset"):
+    reset_headers = (
+        "RateLimit-Reset", "Rate-Limit-Reset", "X-RateLimit-Reset",
+        "X-Rate-Limit-Reset", "NVCF-RateLimit-Reset",
+        "X-RateLimit-Reset-Requests", "X-RateLimit-Reset-Tokens",
+        "RateLimit-Reset-Requests", "RateLimit-Reset-Tokens",
+    )
+    for name in reset_headers:
         value = headers.get(name)
         if value:
             try:
                 reset = float(value)
                 delay = reset - now if reset > now else reset
                 if delay > 0:
-                    return max(1.0, delay + 1.0)
+                    return max(1.0, delay + 1.0), name
             except (TypeError, ValueError):
-                pass
-    return min(2 ** min(attempt, 10), max_backoff) + random.uniform(0.5, 3.0)
+                try:
+                    from email.utils import parsedate_to_datetime
+                    delay = parsedate_to_datetime(value).timestamp() - now
+                    if delay > 0:
+                        return max(1.0, delay + 1.0), name + " HTTP-date"
+                except Exception:
+                    pass
+    delay = min(2 ** min(attempt, 10), max_backoff) + random.uniform(0.5, 3.0)
+    return delay, "exponential-backoff (provider reset header absent)"
+
+
+def _retry_delay(response, attempt, *, max_backoff=900):
+    return _retry_delay_info(response, attempt, max_backoff=max_backoff)[0]
+
+
+def _rate_limit_debug_headers(response):
+    if response is None:
+        return ""
+    selected = {}
+    for key, value in response.headers.items():
+        lowered = key.lower()
+        if any(part in lowered for part in ("retry-after", "ratelimit", "rate-limit", "reset", "nvcf-reqid")):
+            selected[key] = str(value)[:160]
+    return json.dumps(selected, ensure_ascii=True, sort_keys=True)[:700]
 
 
 def post_with_retry(url, *, headers=None, json=None, files=None, timeout=90,
@@ -76,10 +102,11 @@ def post_with_retry(url, *, headers=None, json=None, files=None, timeout=90,
                 detail = (response.text or "")[:1200].replace("\n", " ")
                 print(f"{label}_FINAL_HTTP_ERROR: HTTP {response.status_code}; {detail}", flush=True)
                 return response
-            delay = _retry_delay(response, attempt)
+            delay, delay_source = _retry_delay_info(response, attempt)
             next_try = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(time.time() + delay))
             mode = "unlimited retry" if retry_forever else f"attempt {attempt}/{attempts}"
-            print(f"{label}_RETRY: HTTP {response.status_code}; {mode}; waiting {delay:.1f}s; next try at {next_try}", flush=True)
+            reset_headers = _rate_limit_debug_headers(response)
+            print(f"{label}_RETRY: HTTP {response.status_code}; {mode}; waiting {delay:.1f}s; source={delay_source}; next try at {next_try}; provider_headers={reset_headers or 'none'}", flush=True)
             time.sleep(delay)
         except requests.exceptions.RequestException as exc:
             if not retry_forever and attempt >= attempts:
@@ -209,6 +236,15 @@ def tts_wav(text, voice):
         url, headers={"Authorization": "Bearer " + key},
         files=form, timeout=120, label="NVIDIA_TTS", retry_forever=True,
     )
+    if response.status_code >= 400:
+        detail = (response.text or "")[:1800].replace("\\n", " ")
+        request_id = response.headers.get("nvcf-reqid") or response.headers.get("x-request-id") or "not-returned"
+        print(
+            f"NVIDIA_TTS_FINAL_HTTP_ERROR: HTTP {response.status_code}; "
+            f"voice={voice}; language={os.getenv('NVIDIA_TTS_LANGUAGE', 'hi-IN')}; "
+            f"text_chars={len(text)}; request_id={request_id}; detail={detail}",
+            flush=True,
+        )
     response.raise_for_status()
     if not response.content.startswith(b"RIFF"):
         raise RuntimeError("NVIDIA TTS response was not a WAV file.")
@@ -222,6 +258,40 @@ def wav_to_pcm(wav_bytes):
         input=wav_bytes, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True,
     )
     return proc.stdout
+
+
+def split_tts_text(text, max_chars=1500):
+    """Split speech into conservative chunks below NVIDIA's 2,000-char input cap."""
+    remaining = (text or "").strip()
+    chunks = []
+    while remaining:
+        if len(remaining) <= max_chars:
+            chunks.append(remaining)
+            break
+        cut = remaining.rfind(" ", 0, max_chars + 1)
+        if cut < max_chars // 2:
+            cut = max_chars
+        else:
+            boundary = max(remaining.rfind(mark, max_chars // 2, cut) for mark in ("।", ".", "!", "?", ";"))
+            if boundary >= max_chars // 2:
+                cut = boundary + 1
+        chunk = remaining[:cut].strip()
+        if not chunk:
+            cut = max_chars
+            chunk = remaining[:cut].strip()
+        chunks.append(chunk)
+        remaining = remaining[cut:].strip()
+    return chunks
+
+
+def tts_pcm(text, voice):
+    """Synthesize long speech in bounded WAV chunks and concatenate decoded PCM."""
+    chunks = split_tts_text(text)
+    pcm_parts = []
+    for index, chunk in enumerate(chunks, start=1):
+        print(f"NVIDIA_TTS_CHUNK: {index}/{len(chunks)}; chars={len(chunk)}; voice={voice}", flush=True)
+        pcm_parts.append(wav_to_pcm(tts_wav(chunk, voice)))
+    return b"".join(pcm_parts)
 
 
 def pcm_duration_seconds(pcm):
@@ -238,7 +308,7 @@ def prepare_audio_turn(turn, topic, history, research, output_dir):
     voice = os.getenv("GEMINI_HOST_VOICE", "Magpie-Multilingual.HI-IN.Sofia") if speaker == "GEMINI" else os.getenv(
         "NVIDIA_GUEST_VOICE", "Magpie-Multilingual.HI-IN.Jason"
     )
-    pcm = wav_to_pcm(tts_wav(speech, voice))
+    pcm = tts_pcm(speech, voice)
     seconds = pcm_duration_seconds(pcm)
     if seconds <= 0:
         raise RuntimeError("NVIDIA TTS returned an empty audio segment.")
