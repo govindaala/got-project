@@ -228,16 +228,16 @@ def make_turn(speaker, topic, history, research):
 
 
 def romanize_hindi_for_tts(text):
-    """Convert Devanagari Hindi to Roman/ITRANS for TTS; keep source text untouched."""
+    """Transliterate only Devanagari runs; preserve existing English/Roman words."""
     source = (text or "").strip()
     if not source:
         return ""
-    # ITRANS is an ASCII transliteration that retains Hindi phonetic distinctions.
-    roman = transliterate(source, sanscript.DEVANAGARI, sanscript.ITRANS)
-    # Drop invisible control/format characters that can confuse speech parsers.
-    roman = "".join(ch for ch in roman if ch in "\\n\\t" or ord(ch) >= 32 and ord(ch) != 127)
-    roman = re.sub(r"<\\|[^|]*\\|>", " ", roman)
-    roman = re.sub(r"[ \\t]+", " ", roman)
+    def convert_match(match):
+        return transliterate(match.group(0), sanscript.DEVANAGARI, sanscript.ITRANS)
+    roman = re.sub(r"[\\u0900-\\u097F]+", convert_match, source)
+    # Remove invisible control/format characters that can confuse speech parsers.
+    roman = "".join(ch for ch in roman if ch in "\n\t" or ord(ch) >= 32 and ord(ch) != 127)
+    roman = re.sub(r"[ \t]+", " ", roman)
     return roman.strip()
 
 
