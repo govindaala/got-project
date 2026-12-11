@@ -56,7 +56,12 @@ def _retry_delay_info(response, attempt, *, max_backoff=900):
         if value:
             try:
                 reset = float(value)
-                delay = reset - now if reset > now else reset
+                # Unix epoch values are ~1e9; expired timestamps are stale hints,
+                # not enormous relative delays. Smaller values are relative seconds.
+                if reset >= 1_000_000_000:
+                    delay = reset - now
+                else:
+                    delay = reset
                 if delay > 0:
                     return max(1.0, delay + 1.0), name
             except (TypeError, ValueError):
