@@ -57,6 +57,7 @@ jobs:
       - name: Run podcast dry-run or live broadcast
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           NVIDIA_MODEL: nvidia/nemotron-3.5-bolt-e4b
           EXA_API_KEY: ${{ secrets.EXA_AI }}
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
