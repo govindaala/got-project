@@ -610,7 +610,7 @@ def start_youtube(title, description, scheduled_start, tags=None, thumbnail_path
     broadcast = yt.liveBroadcasts().insert(
         part="snippet,status,contentDetails",
         body={"snippet": {"title": title[:100], "description": description[:5000],
-                          "tags": (tags or [])[:30], "scheduledStartTime": start, "categoryId": "28"},
+                          "scheduledStartTime": start, "categoryId": "28"},
               "status": {"privacyStatus": os.getenv("YOUTUBE_PRIVACY", "public")},
               "contentDetails": {"enableAutoStart": True, "enableAutoStop": True,
                                  "latencyPreference": "low"}}).execute()
@@ -1047,6 +1047,18 @@ def run():
                 yt.liveBroadcasts().transition(broadcastStatus="complete", id=broadcast_id, part="status").execute()
             except Exception as exc:
                 print("YOUTUBE_COMPLETE_WARNING: " + type(exc).__name__)
+            try:
+                if youtube_tags:
+                    yt.videos().update(
+                        part="snippet",
+                        body={"id": broadcast_id, "snippet": {
+                            "title": title[:100], "description": description[:5000],
+                            "tags": youtube_tags[:30], "categoryId": "28"
+                        }},
+                    ).execute()
+                    print("YOUTUBE_SEO_TAGS_SET", flush=True)
+            except Exception as exc:
+                print("YOUTUBE_SEO_TAGS_WARNING: " + type(exc).__name__, flush=True)
         for page in page_targets:
             if page.get("live_id") and page.get("page_token"):
                 try:
