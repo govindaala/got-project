@@ -120,7 +120,7 @@ def post_with_retry(url, *, headers=None, json=None, files=None, timeout=90,
             if not retryable:
                 return response
             if not retry_forever and attempt >= attempts:
-                detail = (response.text or "")[:1200].replace("\n", " ")
+                detail = redact_text((response.text or "")[:1200].replace("\n", " "))
                 print(f"{label}_FINAL_HTTP_ERROR: HTTP {response.status_code}; {detail}", flush=True)
                 return response
             delay, delay_source = _retry_delay_info(response, attempt)
@@ -275,7 +275,7 @@ def tts_wav(text, voice):
         files=form, timeout=120, label="NVIDIA_TTS", retry_forever=True,
     )
     if response.status_code >= 400:
-        detail = (response.text or "")[:1800].replace("\\n", " ")
+        detail = redact_text((response.text or "")[:1800].replace("\\n", " "))
         request_id = response.headers.get("nvcf-reqid") or response.headers.get("x-request-id") or "not-returned"
         print(
             f"NVIDIA_TTS_FINAL_HTTP_ERROR: HTTP {response.status_code}; "
@@ -384,13 +384,13 @@ def tts_pcm(text, voice):
         try:
             audio = tts_wav(chunk, voice)
         except Exception as primary_error:
-            print(f"NVIDIA_TTS_VOICE_FAILED: voice={voice}; error={type(primary_error).__name__}; trying alternate voice/provider", flush=True)
+            print(f"NVIDIA_TTS_VOICE_FAILED: voice={voice}; error={redact_text(primary_error)}; trying alternate voice/provider", flush=True)
             if alternate_nvidia and alternate_nvidia != voice:
                 try:
                     audio = tts_wav(chunk, alternate_nvidia)
                     print(f"NVIDIA_TTS_FALLBACK_SUCCESS: voice={alternate_nvidia}", flush=True)
                 except Exception as alternate_error:
-                    print(f"NVIDIA_TTS_ALTERNATE_FAILED: voice={alternate_nvidia}; error={type(alternate_error).__name__}", flush=True)
+                    print(f"NVIDIA_TTS_ALTERNATE_FAILED: voice={alternate_nvidia}; error={redact_text(alternate_error)}", flush=True)
             if audio is None:
                 last_error = None
                 for google_voice in google_voices:
@@ -399,7 +399,7 @@ def tts_pcm(text, voice):
                         break
                     except Exception as google_error:
                         last_error = google_error
-                        print(f"GOOGLE_TTS_VOICE_FAILED: voice={google_voice}; error={type(google_error).__name__}", flush=True)
+                        print(f"GOOGLE_TTS_VOICE_FAILED: voice={google_voice}; error={redact_text(google_error)}", flush=True)
                 if audio is None:
                     raise RuntimeError(
                         "All configured TTS providers/voices failed; primary="
@@ -890,7 +890,11 @@ def run():
 
         # Create the Facebook Page Live immediately before FFmpeg starts ingesting.
         page_targets.insert(0, facebook_pages(title, description)[0])
-        if len(page_targets) != 2 or {item.get("name") for item in page_targets} == set():
+        if (
+            len(page_targets) != 2
+            or not any(item.get("destination") == "page" for item in page_targets)
+            or not any(item.get("name") == "YouTube" for item in page_targets)
+        ):
             raise RuntimeError("Both Facebook Page and YouTube outputs must be prepared before streaming.")
         share_url = page_targets[0].get("share_url", "")
         print(
