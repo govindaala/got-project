@@ -23,6 +23,8 @@ jobs:
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
           PROFILE_LIVE_API_TEST: ${{ inputs.profile_live_api_test }}
+          YT_CLIENT_SECRETS_JSON: ${{ secrets.JSON1 }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_TOKEN }}
         run: |
           python - <<'PY'
           import json, os, sys, urllib.parse, urllib.request, urllib.error
@@ -327,6 +329,170 @@ jobs:
           print("\nSECURITY")
           print("- FB_TOKEN and Page Access Tokens are never printed.")
           print("- Tokens are used only in memory and are never printed.")
+          print("\n[9] GOOGLE / YOUTUBE OAUTH AUDIT")
+          print("Mode: read-only. Uses JSON1 OAuth client + YT_TOKEN refresh token.")
+          raw_client = os.getenv("YT_CLIENT_SECRETS_JSON", "").strip()
+          raw_refresh = os.getenv("YT_REFRESH_TOKEN", "").strip()
+          try:
+              client_json = json.loads(raw_client) if raw_client else {}
+          except Exception:
+              client_json = {}
+          oauth_client = client_json.get("installed") or client_json.get("web") or {}
+          client_id = oauth_client.get("client_id")
+          client_secret = oauth_client.get("client_secret")
+          token_uri = oauth_client.get("token_uri") or "https://oauth2.googleapis.com/token"
+          print("JSON1 OAuth client JSON: " + ("PRESENT + VALID STRUCTURE" if client_id and client_secret else "MISSING / INVALID"))
+          print("YT_TOKEN refresh token: " + ("PRESENT" if raw_refresh else "MISSING"))
+          google_access_token = None
+          google_scopes = set()
+          if client_id and client_secret and raw_refresh:
+              token_payload = urllib.parse.urlencode({
+                  "client_id": client_id,
+                  "client_secret": client_secret,
+                  "refresh_token": raw_refresh,
+                  "grant_type": "refresh_token",
+              }).encode("utf-8")
+              token_req = urllib.request.Request(
+                  token_uri, data=token_payload,
+                  headers={"Content-Type":"application/x-www-form-urlencoded"},
+                  method="POST",
+              )
+              try:
+                  with urllib.request.urlopen(token_req, timeout=30) as response:
+                      token_result = json.loads(response.read().decode("utf-8"))
+                  google_access_token = token_result.get("access_token")
+                  print("JSON1 + YT_TOKEN refresh: " + ("PASS" if google_access_token else "FAIL — no access token returned"))
+              except urllib.error.HTTPError as exc:
+                  try:
+                      err = json.loads(exc.read().decode("utf-8"))
+                  except Exception:
+                      err = {}
+                  print("JSON1 + YT_TOKEN refresh: FAIL — HTTP {} ({})".format(exc.code, err.get("error", "OAuth error")))
+                  print("Interpretation: refresh token may belong to another OAuth client, be expired/revoked, or have invalid credentials.")
+              except Exception as exc:
+                  print("JSON1 + YT_TOKEN refresh: ERROR — " + type(exc).__name__)
+          else:
+              print("Google OAuth refresh: SKIPPED — both valid JSON1 and YT_TOKEN are required.")
+
+          def google_get(url, access_token):
+              req = urllib.request.Request(url, headers={
+                  "Authorization": "Bearer " + access_token,
+                  "Accept": "application/json",
+              })
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as response:
+                      body = response.read().decode("utf-8")
+                      return response.status, json.loads(body) if body else {}
+              except urllib.error.HTTPError as exc:
+                  try:
+                      body = json.loads(exc.read().decode("utf-8"))
+                  except Exception:
+                      body = {}
+                  err = body.get("error", {})
+                  return exc.code, {"_message": err.get("message", "Google API request failed"),
+                                    "_reason": ",".join(x.get("reason","") for x in err.get("errors",[]) if isinstance(x,dict))}
+              except Exception as exc:
+                  return 0, {"_message": type(exc).__name__}
+
+          def google_probe(label, url, token, success_note):
+              st, data = google_get(url, token)
+              if st == 200:
+                  print("  {}: PASS — {}".format(label, success_note(data)))
+              else:
+                  print("  {}: FAIL — HTTP {} — {}".format(label, st, data.get("_message", "API error")))
+                  if data.get("_reason"):
+                      print("    API reason: " + data["_reason"])
+              return st, data
+
+          if google_access_token:
+              # Ask Google's tokeninfo endpoint for the scopes actually attached to this access token.
+              info_status, info = google_get(
+                  "https://oauth2.googleapis.com/tokeninfo?" +
+                  urllib.parse.urlencode({"access_token": google_access_token}),
+                  google_access_token,
+              )
+              # tokeninfo is a public diagnostic endpoint; some deployments reject Bearer auth,
+              # so retry without Authorization if needed.
+              if info_status != 200:
+                  try:
+                      info_url = "https://oauth2.googleapis.com/tokeninfo?" + urllib.parse.urlencode({"access_token": google_access_token})
+                      with urllib.request.urlopen(info_url, timeout=25) as response:
+                          info = json.loads(response.read().decode("utf-8"))
+                          info_status = response.status
+                  except Exception:
+                      info_status = 0
+              if info_status == 200:
+                  google_scopes = set(str(info.get("scope", "")).split())
+                  print("Google tokeninfo: PASS — actual granted scopes returned.")
+                  print("Google granted scopes:")
+                  for scope in sorted(google_scopes):
+                      print("  - " + scope)
+              else:
+                  print("Google tokeninfo: FAILED — granted scopes could not be retrieved.")
+
+              print("\n[10] YOUTUBE API READ TESTS")
+              yt_base = "https://www.googleapis.com/youtube/v3"
+              channel_status, channel_data = google_probe(
+                  "YouTube channel identity/read",
+                  yt_base + "/channels?part=id%2Csnippet%2CcontentDetails&mine=true",
+                  google_access_token,
+                  lambda d: "authenticated channel records returned: {}".format(len(d.get("items", []))),
+              )
+              google_probe(
+                  "YouTube Live broadcasts list (read-only)",
+                  yt_base + "/liveBroadcasts?part=id%2Cstatus&mine=true&maxResults=5",
+                  google_access_token,
+                  lambda d: "broadcast records visible: {}".format(len(d.get("items", []))),
+              )
+
+              print("\n[11] YOUTUBE ANALYTICS READ TEST")
+              from datetime import date, timedelta
+              end_day = date.today() - timedelta(days=2)
+              start_day = end_day - timedelta(days=27)
+              analytics_url = "https://youtubeanalytics.googleapis.com/v2/reports?" + urllib.parse.urlencode({
+                  "ids":"channel==MINE",
+                  "startDate":start_day.isoformat(),
+                  "endDate":end_day.isoformat(),
+                  "metrics":"views",
+              })
+              google_probe(
+                  "YouTube Analytics reports.query",
+                  analytics_url,
+                  google_access_token,
+                  lambda d: "analytics response received; rows: {}".format(len(d.get("rows", []))),
+              )
+
+              print("\n[12] GOOGLE CLOUD SCOPE / PROJECT VISIBILITY")
+              cloud_scope = "https://www.googleapis.com/auth/cloud-platform"
+              print("  cloud-platform scope: " + ("GRANTED" if cloud_scope in google_scopes else "MISSING"))
+              if cloud_scope in google_scopes:
+                  google_probe(
+                      "Cloud Resource Manager project list (read-only)",
+                      "https://cloudresourcemanager.googleapis.com/v1/projects?pageSize=1",
+                      google_access_token,
+                      lambda d: "projects visible to this identity: {}".format(len(d.get("projects", []))),
+                  )
+              else:
+                  print("  Project-list test: SKIPPED — cloud-platform scope not granted.")
+          else:
+              print("YouTube, Analytics and Cloud API probes: SKIPPED — OAuth refresh did not succeed.")
+
+          print("\n[13] GOOGLE / YOUTUBE SCOPE INTERPRETATION")
+          for scope in [
+              "https://www.googleapis.com/auth/youtube",
+              "https://www.googleapis.com/auth/youtube.force-ssl",
+              "https://www.googleapis.com/auth/youtube.upload",
+              "https://www.googleapis.com/auth/youtube.readonly",
+              "https://www.googleapis.com/auth/yt-analytics.readonly",
+              "https://www.googleapis.com/auth/yt-analytics-monetary.readonly",
+              "https://www.googleapis.com/auth/cloud-platform",
+          ]:
+              print("  {}: {}".format(scope, "GRANTED" if scope in google_scopes else "MISSING"))
+          print("IMPORTANT: OAuth scope presence is not proof that every API operation is enabled or allowed.")
+          print("YouTube upload/write permission is inferred from granted scopes only; no upload or write operation is attempted.")
+          print("Analytics and Cloud endpoint failures may mean API not enabled, account lacks access, or project/IAM configuration is missing.")
+          print("SECURITY: Google access token, refresh token, client secret and Page tokens are never printed or saved.")
+          print("No YouTube video, playlist, live broadcast, comment, or channel setting is created, edited, or deleted.")
           print("- The optional Profile Live probe is disabled by default and requires explicit workflow-dispatch confirmation.")
           print("=" * 76)
           PY
