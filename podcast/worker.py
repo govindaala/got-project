@@ -251,6 +251,52 @@ def write_github_summary(topic, share_url, scheduled_start):
     print("FACEBOOK_SHARE_LINK: " + (share_url or "not-returned"), flush=True)
 
 
+def publish_promotion_after_delay(topic, share_url, pages, live_process, result, delay_seconds=1800):
+    """Wait 30 minutes after stream start, then publish to Pages that grant content access."""
+    deadline = time.time() + delay_seconds
+    while time.time() < deadline:
+        if live_process.poll() is not None:
+            print("PROMOTION_NOT_SENT: Live stream ended before the 30-minute mark.", flush=True)
+            result["done"] = True
+            return
+        time.sleep(min(10, max(1, deadline - time.time())))
+
+    message = (
+        f"अब लाइव: {topic} पर Gemini और NVIDIA की हिंदी AI चर्चा देखिए।\n"
+        f"लाइव लिंक: {share_url or 'पूजा माटी की Facebook Page खोलें और Live वीडियो चुनें।'}"
+    )
+    seen = set()
+    for page in pages:
+        pid = page.get("id")
+        name = page.get("name", "Unnamed Page")
+        token = page.get("page_token")
+        if not pid or pid in seen or not token or not page.get("can_publish"):
+            continue
+        seen.add(pid)
+        try:
+            graph_request("POST", f"/{pid}/feed", token, message=message, link=share_url or None)
+            result["pages_posted"].append(name)
+            print("PROMOTION_PAGE_POSTED: " + name, flush=True)
+        except Exception as exc:
+            result["pages_failed"].append(name)
+            print("PROMOTION_PAGE_POST_FAILED: " + name + ": " + type(exc).__name__, flush=True)
+
+    result["done"] = True
+    summary = (
+        "## GOT Podcast promotion (30 minutes after Live start)\n\n"
+        f"Facebook Pages posted: {', '.join(result['pages_posted']) or 'None'}\n\n"
+        f"Pages not posted: {', '.join(result['pages_failed']) or 'None'}\n\n"
+        "Personal profile and Facebook Groups: share manually using the live link below. "
+        "The official Groups publishing API is no longer available.\n\n"
+        f"**Share message**\n\n{message}\n"
+    )
+    summary_path = os.getenv("GITHUB_STEP_SUMMARY", "")
+    if summary_path:
+        with open(summary_path, "a", encoding="utf-8") as output:
+            output.write(summary)
+    print("PROMOTION_30M_COMPLETE", flush=True)
+
+
 class AudioPipe:
     def __init__(self, process):
         self.process = process
@@ -411,10 +457,23 @@ def facebook_pages(title, description, scheduled_start):
             print("FACEBOOK_PAGE_ANNOUNCEMENT_POSTED", flush=True)
         except Exception as exc:
             print("FACEBOOK_PAGE_ANNOUNCEMENT_SKIPPED: " + type(exc).__name__, flush=True)
+    promotion_pages = [
+        {
+            "id": item.get("id"),
+            "name": item.get("name", "Unnamed Page"),
+            "page_token": item.get("access_token"),
+            "can_publish": bool(
+                item.get("access_token")
+                and any(task in item.get("tasks", []) for task in ("CREATE_CONTENT", "MANAGE"))
+            ),
+        }
+        for item in pages
+    ]
     print(f"FACEBOOK_PAGE_SCHEDULED: {pname} ({pid})", flush=True)
     return [{
         "name": pname, "id": pid, "live_id": live["id"], "url": ingest,
         "page_token": token, "share_url": share_url,
+        "promotion_pages": promotion_pages,
     }]
 
 
@@ -551,7 +610,6 @@ def run():
         description = "Gemini और NVIDIA के बीच रिसर्च-आधारित हिंदी AI चर्चा।"
         page_targets = facebook_pages(title, description, scheduled_start)
         share_url = page_targets[0].get("share_url", "")
-        write_github_summary(args.topic, share_url, scheduled_start)
 
         # YouTube is optional and is scheduled for the same start time.
         yt_config_present = bool(os.getenv("YT_CLIENT_SECRETS_JSON", "").strip()) and (
@@ -572,8 +630,7 @@ def run():
             print("YOUTUBE_SKIPPED: Optional YouTube credentials are not configured")
 
         print(
-            f"PROMOTION_WINDOW: {args.share_window_minutes} minutes. "
-            "Share the Page Live link from the GitHub Actions summary to your profile and groups.",
+            "PROMOTION_DELAY: No promotional posts will be published before the stream has been live for 30 minutes.",
             flush=True,
         )
         while time.time() < scheduled_start:
@@ -603,6 +660,16 @@ def run():
             flush=True,
         )
 
+        live_started_at = time.time()
+        promotion_result = {"done": False, "pages_posted": [], "pages_failed": [], "groups": "manual_share_required"}
+        promotion_thread = threading.Thread(
+            target=publish_promotion_after_delay,
+            args=(args.topic, share_url, page_targets[0].get("promotion_pages", []),
+                  live_proc, promotion_result, 1800),
+            daemon=True,
+        )
+        promotion_thread.start()
+
         # Phase 4: generate the remaining half while the first-half audio is playing.
         while produced_seconds < target_seconds:
             if live_proc.poll() is not None:
@@ -626,6 +693,13 @@ def run():
         live_proc.wait(timeout=90)
         if live_proc.returncode not in (0, None):
             raise RuntimeError(f"FFmpeg exited with code {live_proc.returncode}.")
+        if time.time() - live_started_at >= 1800:
+            promotion_thread.join(timeout=120)
+        else:
+            print(
+                "PROMOTION_NOT_SENT: Stream ended before 30 minutes; no Page/profile/group promotion was sent.",
+                flush=True,
+            )
         print(f"PODCAST_TURNS_COMPLETED: {turn}; audio_prepared={produced_seconds / 60:.1f}m", flush=True)
     finally:
         if audio_pipe:
