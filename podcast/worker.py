@@ -14,6 +14,8 @@ import time
 from pathlib import Path
 
 import requests
+from indic_transliteration import sanscript
+from indic_transliteration.sanscript import transliterate
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
@@ -225,8 +227,25 @@ def make_turn(speaker, topic, history, research):
     return speech
 
 
+def romanize_hindi_for_tts(text):
+    """Convert Devanagari Hindi to Roman/ITRANS for TTS; keep source text untouched."""
+    source = (text or "").strip()
+    if not source:
+        return ""
+    # ITRANS is an ASCII transliteration that retains Hindi phonetic distinctions.
+    roman = transliterate(source, sanscript.DEVANAGARI, sanscript.ITRANS)
+    # Drop invisible control/format characters that can confuse speech parsers.
+    roman = "".join(ch for ch in roman if ch in "\\n\\t" or ord(ch) >= 32 and ord(ch) != 127)
+    roman = re.sub(r"<\\|[^|]*\\|>", " ", roman)
+    roman = re.sub(r"[ \\t]+", " ", roman)
+    return roman.strip()
+
+
 def tts_wav(text, voice):
-    """Generate Hindi WAV audio with NVIDIA Magpie TTS Multilingual cloud endpoint."""
+    """Generate Hindi speech from Romanized Hindi using NVIDIA Magpie Hindi voices."""
+    text = romanize_hindi_for_tts(text)
+    if not text:
+        raise ValueError("TTS input is empty after Roman Hindi conversion.")
     key = need("NVIDIA_API_KEY")
     function_id = os.getenv("NVIDIA_TTS_FUNCTION_ID", "877104f7-e885-42b9-8de8-f6e4c6303969").strip()
     url = f"https://{function_id}.invocation.api.nvcf.nvidia.com/v1/audio/synthesize"
