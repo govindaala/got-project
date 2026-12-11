@@ -14,7 +14,7 @@ on:
         default: "10"
         type: string
       go_live:
-        description: "Start a simultaneous Facebook Page + YouTube Live (all audio is prepared first)"
+        description: "Start a 10-minute Facebook Page + YouTube Live test (all audio is prepared first)"
         required: true
         default: false
         type: boolean
@@ -65,8 +65,6 @@ jobs:
           YT_TOKEN: ${{ secrets.YT_TOKEN }}
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
           GEMINI_MODEL: gemini-3.5-flash-lite
-          GOOGLE_TTS_HOST_VOICE: hi-IN-Neural2-A
-          GOOGLE_TTS_GUEST_VOICE: hi-IN-Neural2-B
           YOUTUBE_PRIVACY: public
         run: |
           if [ "${{ inputs.go_live }}" = "true" ]; then
@@ -80,7 +78,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: got-ai-podcast-voice-test
-          path: podcast_test_output/*.wav
+          path: podcast_test_output/*.mp3
           if-no-files-found: error
           retention-days: 7
 
