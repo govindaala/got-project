@@ -3,6 +3,9 @@ import unittest
 from contextlib import redirect_stdout
 
 from worker import build_ffmpeg_command, select_target_page, facebook_live_endpoint, _drain_ffmpeg_stderr, pcm_duration_seconds, tts_pronunciation_text
+from media_assets import write_hindi_srt
+from pathlib import Path
+import tempfile
 
 
 class LiveOutputTests(unittest.TestCase):
@@ -62,6 +65,26 @@ class LiveOutputTests(unittest.TestCase):
     def test_ffmpeg_rejects_unsupported_playback_speed(self):
         with self.assertRaises(ValueError):
             build_ffmpeg_command(["rtmp://example.invalid/live/key"], "cover.png", 600, 2.5)
+
+    def test_ffmpeg_burns_subtitles_when_srt_is_supplied(self):
+        command = build_ffmpeg_command(["rtmp://example.invalid/live/key"], "cover.png", 600, 1.5, "captions.srt")
+        vf = command[command.index("-vf") + 1]
+        self.assertIn("subtitles=captions.srt", vf)
+        self.assertIn("Noto Sans Devanagari", vf)
+
+    def test_hindi_srt_uses_playback_speed_for_timing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "episode.srt"
+            history = [
+                {"speaker": "GEMINI", "text": "पहला वाक्य।"},
+                {"speaker": "NVIDIA", "text": "दूसरा वाक्य।"},
+            ]
+            write_hindi_srt(history, [15.0, 15.0], output, 1.5)
+            content = output.read_text(encoding="utf-8")
+            self.assertIn("00:00:00,000 --> 00:00:10,000", content)
+            self.assertIn("00:00:10,000 --> 00:00:20,000", content)
+            self.assertIn("होस्ट: पहला वाक्य", content)
+            self.assertIn("गेस्ट: दूसरा वाक्य", content)
 
     def test_pcm_duration_uses_48khz_stereo_s16(self):
         self.assertEqual(pcm_duration_seconds(bytes(192000)), 1.0)

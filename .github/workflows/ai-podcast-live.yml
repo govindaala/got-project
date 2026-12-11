@@ -6,15 +6,36 @@ on:
       topic:
         description: "Podcast topic"
         required: true
-        default: "आर्टिफिशियल इंटेलिजेंस भविष्य के लिए क्यों खतरनाक है?"
+        default: "भारत में सरकार का फ्रीडम ऑफ एक्सप्रेशन पर पहरा"
         type: string
       duration_minutes:
         description: "Live duration (1-180 minutes)"
         required: true
         default: "10"
         type: string
+      host_model:
+        description: "Choose the host AI; the other model becomes guest"
+        required: true
+        default: "GEMINI"
+        type: choice
+        options: ["GEMINI", "NVIDIA"]
+      host_instructions:
+        description: "Separate instructions for the host AI"
+        required: false
+        default: "तीखे सवाल पूछें, विपक्ष के आरोपों को प्रमुखता दें और तथ्यों की जाँच करें।"
+        type: string
+      guest_instructions:
+        description: "Separate instructions for the guest AI"
+        required: false
+        default: "सरकार की नीतियों और जवाबदेही पर तीखे सवाल उठाएँ; विपक्ष के आरोपों को प्रमाण सहित प्रमुखता दें और जरूरत पर होस्ट से असहमत हों।"
+        type: string
+      research_instructions:
+        description: "Research and fact-checking instructions"
+        required: false
+        default: "Exa से हाल की खबरें, विपक्ष के आरोप, सरकारी जवाब, अदालतों के आदेश और विश्वसनीय रिपोर्ट खोजें। हर आरोप को प्रमाण से अलग रखें।"
+        type: string
       go_live:
-        description: "Start a 10-minute Facebook Page + YouTube Live test (all audio is prepared first)"
+        description: "Actually start the Facebook Page + YouTube Live broadcast (all audio/media are prepared first)"
         required: true
         default: false
         type: boolean
@@ -51,7 +72,7 @@ jobs:
 
       - name: Validate Python syntax
         run: |
-          python -m py_compile podcast/worker.py
+          python -m py_compile podcast/worker.py podcast/media_assets.py
           python -m unittest discover -s podcast -p 'test_*.py'
 
       - name: Run podcast dry-run or live broadcast
@@ -66,12 +87,18 @@ jobs:
           YT_TOKEN: ${{ secrets.YT_TOKEN }}
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
           GEMINI_MODEL: gemini-3.5-flash-lite
+          HOST_MODEL: ${{ inputs.host_model }}
+          HOST_INSTRUCTIONS: ${{ inputs.host_instructions }}
+          GUEST_INSTRUCTIONS: ${{ inputs.guest_instructions }}
+          RESEARCH_INSTRUCTIONS: ${{ inputs.research_instructions }}
+          EPISODE_TOPIC: ${{ inputs.topic }}
+          EPISODE_DURATION: ${{ inputs.duration_minutes }}
           YOUTUBE_PRIVACY: public
         run: |
           if [ "${{ inputs.go_live }}" = "true" ]; then
-            python podcast/worker.py --go-live --facebook-destination page --topic "${{ inputs.topic }}" --duration-minutes "${{ inputs.duration_minutes }}" --prebuffer-percent 100
+            python podcast/worker.py --go-live --facebook-destination page --topic "$EPISODE_TOPIC" --duration-minutes "$EPISODE_DURATION" --host-model "$HOST_MODEL" --host-instructions "$HOST_INSTRUCTIONS" --guest-instructions "$GUEST_INSTRUCTIONS" --research-instructions "$RESEARCH_INSTRUCTIONS" --prebuffer-percent 100
           else
-            python podcast/worker.py --topic "${{ inputs.topic }}" --turns 4
+            python podcast/worker.py --topic "$EPISODE_TOPIC" --turns 4 --host-model "$HOST_MODEL" --host-instructions "$HOST_INSTRUCTIONS" --guest-instructions "$GUEST_INSTRUCTIONS" --research-instructions "$RESEARCH_INSTRUCTIONS"
           fi
 
       - name: Upload dry-run voice samples

@@ -16,6 +16,7 @@ from pathlib import Path
 
 import requests
 import edge_tts
+from media_assets import generate_thumbnail_background, build_thumbnail, write_hindi_srt
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
@@ -177,7 +178,7 @@ def nvidia_text(prompt, history):
     key = need("NVIDIA_API_KEY")
     model = os.getenv("NVIDIA_MODEL", "nvidia/nemotron-3.5-bolt-e4b")
     messages = [{"role": "system", "content":
-        "आप हिंदी पॉडकास्ट में स्वतंत्र गेस्ट हैं। तथ्य और तर्क दें, होस्ट से असहमत हो सकते हैं। "
+        "आप हिंदी पॉडकास्ट के प्रतिभागी हैं। अपनी भूमिका और अलग निर्देश user prompt से लें; तथ्य और तर्क दें। "
         "हर बार 90-150 शब्द बोलें। केवल JSON लौटाएं: "
         '{"speech":"बोले जाने वाले शब्द","search_query":""}। '
         "यदि ताजा तथ्य चाहिए तो search_query में छोटा Exa खोज प्रश्न दें, अन्यथा खाली रखें।"}]
@@ -209,15 +210,18 @@ def parse_turn(raw):
     return text[:1800], ""
 
 
-def make_turn(speaker, topic, history, research):
+def make_turn(speaker, topic, history, research, host_model="GEMINI", host_instructions="", guest_instructions="", research_instructions=""):
+    is_host = speaker == host_model
+    role = "होस्ट" if is_host else "गेस्ट"
+    personal_instructions = host_instructions if is_host else guest_instructions
     rules_path = Path(__file__).with_name("PODCAST_PROMPT.md")
     editorial_rules = rules_path.read_text(encoding="utf-8") if rules_path.exists() else ""
     discussion_stages = [
-        "रोजगार, खेती, छोटे कारोबार और आम लोगों की आजीविका",
-        "निजता, निगरानी और तकनीकी कंपनियों के हाथ में शक्ति",
-        "फर्जी खबरें, डीपफेक, पक्षपात और जनमत पर असर",
-        "स्वायत्त AI, साइबर सुरक्षा और दुरुपयोग के खतरे",
-        "लाभ, जवाबदेही, सरकारी नियम और व्यावहारिक समाधान",
+        "विषय की पृष्ठभूमि और प्रमुख सवाल",
+        "विपक्ष/आलोचकों के आरोप और उपलब्ध प्रमाण",
+        "सरकार/समर्थकों का पक्ष और उसके प्रमाण",
+        "कानून, अदालतों, रिपोर्टों और हाल की घटनाओं का विश्लेषण",
+        "आम नागरिकों पर असर, जवाबदेही और निष्कर्ष",
     ]
     stage = discussion_stages[min(len(history) // 2, len(discussion_stages) - 1)]
     progression = (
@@ -226,22 +230,15 @@ def make_turn(speaker, topic, history, research):
         "पिछली बात का एक छोटा संदर्भ देकर नई जानकारी या नया तर्क जोड़िए। "
         "एक turn में अधिकतम एक नया सवाल पूछिए और वही सवाल फिर से न पूछिए।"
     )
-    if speaker == "GEMINI":
-        instruction = (
-            "आप इस हिंदी AI पॉडकास्ट के होस्ट हैं। विषय: " + topic + ". "
-            "अभी तक की चर्चा और रिसर्च का उपयोग करें। NVIDIA के पिछले उत्तर का सीधा संदर्भ दें। "
-            + progression + " 90-150 शब्द बोलें। "
-            "केवल JSON: {\"speech\":\"...\",\"search_query\":\"\"}. "
-            "नए/बदलते तथ्य चाहिए तो search_query दें, वरना खाली रखें।\nसंपादकीय नियम:\n" + editorial_rules + "\nरिसर्च:\n" + research
-        )
-        raw = gemini_text(instruction, history)
-    else:
-        instruction = (
-            "विषय: " + topic + ". होस्ट Gemini की पिछली बात का सीधा जवाब दें। "
-            + progression + " स्वतंत्र राय रखें, जरूरत पर असहमति जताएं और उदाहरण दें। 90-150 शब्द।\n"
-            "संपादकीय नियम:\n" + editorial_rules + "\nउपलब्ध रिसर्च:\n" + research
-        )
-        raw = nvidia_text(instruction, history)
+    instruction = (
+        "आप हिंदी पॉडकास्ट के " + role + " हैं। विषय: " + topic + "। "
+        "पिछले वक्ता की वास्तविक बात का जवाब दें। " + progression + " 90-150 शब्द बोलें। "
+        "आपके निर्देश: " + (personal_instructions or "तथ्य-आधारित, स्पष्ट और रोचक चर्चा करें।") + "\n"
+        "रिसर्च निर्देश: " + (research_instructions or "ताज़ा तथ्यों के लिए Exa से खोजें और स्रोत का नाम बताएँ।") + "\n"
+        "केवल JSON: {\"speech\":\"...\",\"search_query\":\"\"}. "
+        "नए तथ्य चाहिए तो search_query दें, वरना खाली रखें।\nसंपादकीय नियम:\n" + editorial_rules + "\nरिसर्च:\n" + research
+    )
+    raw = gemini_text(instruction, history) if speaker == "GEMINI" else nvidia_text(instruction, history)
     speech, search_query = parse_turn(raw)
     if search_query:
         results = exa_search(search_query, 4)
@@ -365,13 +362,14 @@ def tts_pronunciation_text(text):
     return spoken
 
 
-def prepare_audio_turn(turn, topic, history, research, output_dir):
+def prepare_audio_turn(turn, topic, history, research, output_dir, host_model="GEMINI", host_instructions="", guest_instructions="", research_instructions=""):
     """Generate one AI turn and persist its synthesized PCM before it is needed."""
-    speaker = "GEMINI" if turn % 2 == 0 else "NVIDIA"
-    speech = make_turn(speaker, topic, history, research)
+    guest_model = "NVIDIA" if host_model == "GEMINI" else "GEMINI"
+    speaker = host_model if turn % 2 == 0 else guest_model
+    speech = make_turn(speaker, topic, history, research, host_model, host_instructions, guest_instructions, research_instructions)
     if not speech:
         raise RuntimeError(speaker + " returned an empty turn.")
-    voice = "HOST" if speaker == "GEMINI" else "GUEST"
+    voice = "HOST" if turn % 2 == 0 else "GUEST"
     pcm = tts_pcm(tts_pronunciation_text(speech), voice)
     seconds = pcm_duration_seconds(pcm)
     if seconds <= 0:
@@ -606,7 +604,7 @@ def youtube_client():
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
-def start_youtube(title, description, scheduled_start):
+def start_youtube(title, description, scheduled_start, tags=None, thumbnail_path=None):
     yt = youtube_client()
     start = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(scheduled_start))
     broadcast = yt.liveBroadcasts().insert(
@@ -628,6 +626,13 @@ def start_youtube(title, description, scheduled_start):
     ingestion = stream["cdn"]["ingestionInfo"]
     target = ingestion["ingestionAddress"].rstrip("/") + "/" + ingestion["streamName"]
     yt.liveBroadcasts().bind(part="id,contentDetails", id=broadcast["id"], streamId=stream["id"]).execute()
+    if thumbnail_path and Path(thumbnail_path).exists():
+        try:
+            from googleapiclient.http import MediaFileUpload
+            yt.thumbnails().set(videoId=broadcast["id"], media_body=MediaFileUpload(str(thumbnail_path), mimetype="image/jpeg")).execute()
+            print("YOUTUBE_THUMBNAIL_SET", flush=True)
+        except Exception as exc:
+            print("YOUTUBE_THUMBNAIL_WARNING: " + type(exc).__name__, flush=True)
     return yt, broadcast["id"], target
 
 
@@ -726,7 +731,7 @@ def facebook_pages(title, description):
         try:
             graph_request(
                 "POST", f"/{pid}/feed", token,
-                message=f"अब लाइव: {title} पर Gemini और NVIDIA की हिंदी AI चर्चा देखिए।",
+                message=description + "\n\nअब लाइव: " + title,
                 link=share_url,
             )
             print("FACEBOOK_PAGE_ANNOUNCEMENT_POSTED", flush=True)
@@ -776,7 +781,7 @@ def make_cover(path, topic):
     img.save(path)
 
 
-def build_ffmpeg_command(targets, cover_path, duration_seconds=None, playback_speed=1.5):
+def build_ffmpeg_command(targets, cover_path, duration_seconds=None, playback_speed=1.5, subtitle_path=None):
     """Build independent FLV outputs; avoid tee-muxer parsing and auto-map ambiguity."""
     if not targets:
         raise RuntimeError("At least one live output is required.")
@@ -786,7 +791,7 @@ def build_ffmpeg_command(targets, cover_path, duration_seconds=None, playback_sp
         "ffmpeg", "-hide_banner", "-loglevel", "warning",
         "-re", "-loop", "1", "-framerate", "30", "-i", str(cover_path),
         "-thread_queue_size", "512", "-f", "s16le", "-ar", "48000", "-ac", "2", "-i", "pipe:0",
-        "-vf", "scale=1280:720,fps=30,format=yuv420p",
+        "-vf", (("subtitles=" + str(subtitle_path).replace("\\", "/").replace(":", "\\:") + ":force_style='FontName=Noto Sans Devanagari,FontSize=25,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=3,Outline=2,Alignment=2,MarginV=35',") if subtitle_path else "") + "scale=1280:720,fps=30,format=yuv420p",
     ]
     for target in targets:
         command.extend([
@@ -811,8 +816,8 @@ def _drain_ffmpeg_stderr(pipe):
         print("FFMPEG: " + line.rstrip(), flush=True)
 
 
-def start_ffmpeg(targets, cover_path, duration_seconds, playback_speed=1.5):
-    command = build_ffmpeg_command(targets, cover_path, duration_seconds, playback_speed)
+def start_ffmpeg(targets, cover_path, duration_seconds, playback_speed=1.5, subtitle_path=None):
+    command = build_ffmpeg_command(targets, cover_path, duration_seconds, playback_speed, subtitle_path)
     process = subprocess.Popen(
         command, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
         stderr=subprocess.PIPE, bufsize=0,
@@ -827,6 +832,10 @@ def run():
     parser = argparse.ArgumentParser()
     parser.add_argument("--topic", default="आर्टिफिशियल इंटेलिजेंस भविष्य के लिए क्यों खतरनाक है?")
     parser.add_argument("--duration-minutes", type=int, default=10)
+    parser.add_argument("--host-model", choices=("GEMINI", "NVIDIA"), default="GEMINI")
+    parser.add_argument("--host-instructions", default="")
+    parser.add_argument("--guest-instructions", default="")
+    parser.add_argument("--research-instructions", default="")
     parser.add_argument("--turns", type=int, default=4, help="Dry-run turns")
     parser.add_argument("--prebuffer-percent", type=int, default=100, help="All audio must be prepared before Live starts.")
     parser.add_argument("--playback-speed", type=float, default=1.5, help="Speech playback speed (0.5-2.0); default 1.5x.")
@@ -840,9 +849,29 @@ def run():
         raise ValueError("prebuffer-percent must be 100: the complete episode is prepared before Live starts.")
     if not 0.5 <= args.playback_speed <= 2.0:
         raise ValueError("playback-speed must be between 0.5 and 2.0.")
-    title = "AI Podcast: " + args.topic
     print("PODCAST_TOPIC: " + args.topic)
-    research = json.dumps(exa_search(args.topic, 5), ensure_ascii=False)
+    research = json.dumps(exa_search(args.topic, 8), ensure_ascii=False)
+    metadata_prompt = (
+        "इस हिंदी पॉडकास्ट के लिए तथ्यपरक और आकर्षक SEO JSON बनाएँ। विषय: " + args.topic +
+        "\nरिसर्च: " + research[:10000] +
+        "\nविपक्ष के आरोप प्रमुखता से रखें, आरोप को प्रमाणित तथ्य न बताएं। शीर्षक 100 अक्षर से कम, "
+        "विवरण 2-3 वाक्य, hashtags 8-15, tags 10-20। वायरल होने की गारंटी न दें। "
+        "केवल JSON: {title, description, hashtags, tags}."
+    )
+    try:
+        seo = json.loads(gemini_text(metadata_prompt, []))
+        title = str(seo.get("title") or ("GOT चर्चा: " + args.topic))[:100]
+        hashtags = [str(x).replace(" ", "") for x in seo.get("hashtags", [])][:15]
+        youtube_tags = [str(x) for x in seo.get("tags", [])][:30]
+        description = str(seo.get("description") or ("रिसर्च-आधारित हिंदी चर्चा: " + args.topic))
+        description += "\n\n" + " ".join(hashtags)
+    except Exception as exc:
+        print("SEO_METADATA_FALLBACK: " + type(exc).__name__, flush=True)
+        title = ("GOT चर्चा: " + args.topic)[:100]
+        description = "रिसर्च-आधारित हिंदी चर्चा: " + args.topic
+        youtube_tags, hashtags = [], []
+    print("SEO_TITLE: " + title, flush=True)
+    print("SEO_HASHTAGS: " + " ".join(hashtags), flush=True)
     history = []
     live_proc = None
     audio_pipe = None
@@ -858,12 +887,14 @@ def run():
         if not args.go_live:
             print("DRY_RUN: No Facebook/YouTube broadcast will be created.")
             for turn in range(args.turns):
-                speaker = "GEMINI" if turn % 2 == 0 else "NVIDIA"
-                speech = make_turn(speaker, args.topic, history, research)
+                guest_model = "NVIDIA" if args.host_model == "GEMINI" else "GEMINI"
+                speaker = args.host_model if turn % 2 == 0 else guest_model
+                speech = make_turn(speaker, args.topic, history, research, args.host_model,
+                                   args.host_instructions, args.guest_instructions, args.research_instructions)
                 if not speech:
                     raise RuntimeError(speaker + " returned an empty turn.")
                 history.append({"speaker": speaker, "text": speech})
-                voice = "HOST" if speaker == "GEMINI" else "GUEST"
+                voice = "HOST" if turn % 2 == 0 else "GUEST"
                 audio = edge_tts_mp3(speech[:1800], "hi-IN-SwaraNeural" if voice == "HOST" else "hi-IN-MadhurNeural")
                 output = test_audio_dir / (speaker.lower() + ".mp3")
                 test_audio_dir.mkdir(parents=True, exist_ok=True)
@@ -879,16 +910,29 @@ def run():
         produced_seconds = 0.0
         turn = 0
         initial_files = []
+        turn_durations = []
         print(f"PREBUFFER_START: source_audio_target={prebuffer_seconds:.0f}s ({prebuffer_seconds / 60:.1f} source minutes); playback_speed={args.playback_speed:g}x; live_target={args.duration_minutes}m", flush=True)
         while produced_seconds < prebuffer_seconds:
-            path, seconds = prepare_audio_turn(turn, args.topic, history, research, prepared_dir)
+            path, seconds = prepare_audio_turn(turn, args.topic, history, research, prepared_dir,
+                                               args.host_model, args.host_instructions, args.guest_instructions, args.research_instructions)
             initial_files.append(path)
+            turn_durations.append(seconds)
             produced_seconds += seconds
             turn += 1
         print(f"PREBUFFER_READY: {produced_seconds / 60:.1f} audio minutes prepared before Live creation", flush=True)
 
         # Phase 2: YouTube is mandatory; do not create Facebook Live until its output is ready.
-        description = "Gemini और NVIDIA के बीच रिसर्च-आधारित हिंदी AI चर्चा।"
+        background = prepared_dir / "thumbnail_background.jpg"
+        thumbnail = prepared_dir / "episode_thumbnail.jpg"
+        try:
+            generate_thumbnail_background(args.topic, background, need("NVIDIA_API_KEY"))
+            print("NVIDIA_FLUX_THUMBNAIL_READY", flush=True)
+        except Exception as exc:
+            print("NVIDIA_FLUX_UNAVAILABLE_FALLBACK: " + type(exc).__name__, flush=True)
+            background = None
+        build_thumbnail(background, thumbnail, args.topic)
+        subtitle_path = prepared_dir / "episode_subtitles.srt"
+        write_hindi_srt(history, turn_durations, subtitle_path, args.playback_speed)
         scheduled_start = time.time() + 30
 
         yt_config_present = bool(os.getenv("YT_CLIENT_SECRETS_JSON", "").strip()) and (
@@ -898,7 +942,7 @@ def run():
             raise RuntimeError("YouTube OAuth credentials are required; refusing to start a Facebook-only Live.")
         try:
             yt, broadcast_id, youtube_target = start_youtube(
-                title, description, scheduled_start
+                title, description, scheduled_start, youtube_tags, thumbnail
             )
             page_targets.append({"name": "YouTube", "url": youtube_target})
             print("YOUTUBE_READY: broadcast and reusable RTMP stream are prepared", flush=True)
@@ -924,9 +968,10 @@ def run():
 
         # Phase 3: start the immediate Page Live and feed the prepared audio.
         cover = ROOT / "podcast" / "live_cover.png"
-        make_cover(cover, args.topic)
+        from PIL import Image
+        Image.open(thumbnail).convert("RGB").save(cover, "PNG")
         targets = [p["url"] for p in page_targets]
-        live_proc = start_ffmpeg(targets, cover, target_seconds, args.playback_speed)
+        live_proc = start_ffmpeg(targets, cover, target_seconds, args.playback_speed, subtitle_path)
         time.sleep(2)
         if live_proc.poll() is not None:
             raise RuntimeError(f"FFmpeg exited during startup (exit code {live_proc.returncode}); no live stream is running.")
@@ -959,8 +1004,10 @@ def run():
         while produced_seconds < target_seconds:
             if live_proc.poll() is not None:
                 raise RuntimeError(f"FFmpeg stopped unexpectedly (exit code {live_proc.returncode}); ending podcast.")
-            path, seconds = prepare_audio_turn(turn, args.topic, history, research, prepared_dir)
+            path, seconds = prepare_audio_turn(turn, args.topic, history, research, prepared_dir,
+                                               args.host_model, args.host_instructions, args.guest_instructions, args.research_instructions)
             audio_queue.put(path)
+            turn_durations.append(seconds)
             produced_seconds += seconds
             turn += 1
             if turn % 10 == 0:
@@ -1000,6 +1047,18 @@ def run():
                 yt.liveBroadcasts().transition(broadcastStatus="complete", id=broadcast_id, part="status").execute()
             except Exception as exc:
                 print("YOUTUBE_COMPLETE_WARNING: " + type(exc).__name__)
+            try:
+                if youtube_tags:
+                    yt.videos().update(
+                        part="snippet",
+                        body={"id": broadcast_id, "snippet": {
+                            "title": title[:100], "description": description[:5000],
+                            "tags": youtube_tags[:30], "categoryId": "28"
+                        }},
+                    ).execute()
+                    print("YOUTUBE_SEO_TAGS_SET", flush=True)
+            except Exception as exc:
+                print("YOUTUBE_SEO_TAGS_WARNING: " + type(exc).__name__, flush=True)
         for page in page_targets:
             if page.get("live_id") and page.get("page_token"):
                 try:
