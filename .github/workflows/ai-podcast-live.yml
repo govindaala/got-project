@@ -11,30 +11,13 @@ on:
       duration_minutes:
         description: "Live duration (1-180 minutes)"
         required: true
-        default: "120"
+        default: "10"
         type: string
       go_live:
-        description: "Start Facebook Live on the selected Page or connected Profile; YouTube remains optional"
+        description: "Start a simultaneous Facebook Page + YouTube Live (all audio is prepared first)"
         required: true
         default: false
         type: boolean
-      facebook_destination:
-        description: "Where to start Facebook Live"
-        required: true
-        default: page
-        type: choice
-        options:
-          - page
-          - profile
-      prebuffer_percent:
-        description: "Prepare this percentage of the full episode before Live starts (90-100)"
-        required: true
-        default: "90"
-        type: choice
-        options:
-          - "90"
-          - "95"
-          - "100"
 
 permissions:
   contents: read
@@ -90,7 +73,7 @@ jobs:
           YOUTUBE_PRIVACY: public
         run: |
           if [ "${{ inputs.go_live }}" = "true" ]; then
-            python podcast/worker.py --go-live --facebook-destination "${{ inputs.facebook_destination }}" --topic "${{ inputs.topic }}" --duration-minutes "${{ inputs.duration_minutes }}" --prebuffer-percent "${{ inputs.prebuffer_percent }}"
+            python podcast/worker.py --go-live --facebook-destination page --topic "${{ inputs.topic }}" --duration-minutes "${{ inputs.duration_minutes }}" --prebuffer-percent 100
           else
             python podcast/worker.py --topic "${{ inputs.topic }}" --turns 4
           fi
@@ -112,5 +95,7 @@ jobs:
           path: |
             podcast_prepared_audio/**/*.pcm
             podcast_prepared_audio/*.pcm
+            podcast_prepared_audio/**/*.json
+            podcast_prepared_audio/*.json
           if-no-files-found: ignore
           retention-days: 7
