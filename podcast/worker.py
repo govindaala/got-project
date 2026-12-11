@@ -233,8 +233,8 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI", host_instr
     instruction = (
         "आप हिंदी पॉडकास्ट के " + role + " हैं। विषय: " + topic + "। "
         "पिछले वक्ता की वास्तविक बात का जवाब दें। " + progression + " 90-150 शब्द बोलें। "
-        "आपके निर्देश: " + (personal_instructions or "तथ्य-आधारित, स्पष्ट और रोचक चर्चा करें।") + "\\n"
-        "रिसर्च निर्देश: " + (research_instructions or "ताज़ा तथ्यों के लिए Exa से खोजें और स्रोत का नाम बताएँ।") + "\\n"
+        "आपके निर्देश: " + (personal_instructions or "तथ्य-आधारित, स्पष्ट और रोचक चर्चा करें।") + "\n"
+        "रिसर्च निर्देश: " + (research_instructions or "ताज़ा तथ्यों के लिए Exa से खोजें और स्रोत का नाम बताएँ।") + "\n"
         "केवल JSON: {\"speech\":\"...\",\"search_query\":\"\"}. "
         "नए तथ्य चाहिए तो search_query दें, वरना खाली रखें।\\nसंपादकीय नियम:\\n" + editorial_rules + "\\nरिसर्च:\\n" + research
     )
@@ -864,7 +864,7 @@ def run():
         hashtags = [str(x).replace(" ", "") for x in seo.get("hashtags", [])][:15]
         youtube_tags = [str(x) for x in seo.get("tags", [])][:30]
         description = str(seo.get("description") or ("रिसर्च-आधारित हिंदी चर्चा: " + args.topic))
-        description += "\\n\\n" + " ".join(hashtags)
+        description += "\n\n" + " ".join(hashtags)
     except Exception as exc:
         print("SEO_METADATA_FALLBACK: " + type(exc).__name__, flush=True)
         title = ("GOT चर्चा: " + args.topic)[:100]
