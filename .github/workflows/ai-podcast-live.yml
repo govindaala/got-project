@@ -6,7 +6,7 @@ on:
       topic:
         description: "Podcast topic"
         required: true
-        default: "आर्टिफिशियल इंटेलिजेंस भविष्य के लिए क्यों खतरनाक है?"
+        default: "भारत में सरकार का फ्रीडम ऑफ एक्सप्रेशन पर पहरा"
         type: string
       duration_minutes:
         description: "Live duration (1-180 minutes)"
@@ -27,7 +27,7 @@ on:
       guest_instructions:
         description: "Separate instructions for the guest AI"
         required: false
-        default: "स्वतंत्र, स्पष्ट और तर्कपूर्ण जवाब दें; जरूरत पर होस्ट से असहमत हों।"
+        default: "सरकार की नीतियों और जवाबदेही पर तीखे सवाल उठाएँ; विपक्ष के आरोपों को प्रमाण सहित प्रमुखता दें और जरूरत पर होस्ट से असहमत हों।"
         type: string
       research_instructions:
         description: "Research and fact-checking instructions"
@@ -87,10 +87,14 @@ jobs:
           YT_TOKEN: ${{ secrets.YT_TOKEN }}
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
           GEMINI_MODEL: gemini-3.5-flash-lite
+          HOST_MODEL: ${{ inputs.host_model }}
+          HOST_INSTRUCTIONS: ${{ inputs.host_instructions }}
+          GUEST_INSTRUCTIONS: ${{ inputs.guest_instructions }}
+          RESEARCH_INSTRUCTIONS: ${{ inputs.research_instructions }}
           YOUTUBE_PRIVACY: public
         run: |
           if [ "${{ inputs.go_live }}" = "true" ]; then
-            python podcast/worker.py --go-live --facebook-destination page --topic "${{ inputs.topic }}" --duration-minutes "${{ inputs.duration_minutes }}" --host-model "${{ inputs.host_model }}" --host-instructions "${{ inputs.host_instructions }}" --guest-instructions "${{ inputs.guest_instructions }}" --research-instructions "${{ inputs.research_instructions }}" --prebuffer-percent 100
+            python podcast/worker.py --go-live --facebook-destination page --topic "${{ inputs.topic }}" --duration-minutes "${{ inputs.duration_minutes }}" --host-model "$HOST_MODEL" --host-instructions "$HOST_INSTRUCTIONS" --guest-instructions "$GUEST_INSTRUCTIONS" --research-instructions "$RESEARCH_INSTRUCTIONS" --prebuffer-percent 100
           else
             python podcast/worker.py --topic "${{ inputs.topic }}" --turns 4 --host-model "${{ inputs.host_model }}" --host-instructions "${{ inputs.host_instructions }}" --guest-instructions "${{ inputs.guest_instructions }}" --research-instructions "${{ inputs.research_instructions }}"
           fi
