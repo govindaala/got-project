@@ -91,12 +91,14 @@ jobs:
           HOST_INSTRUCTIONS: ${{ inputs.host_instructions }}
           GUEST_INSTRUCTIONS: ${{ inputs.guest_instructions }}
           RESEARCH_INSTRUCTIONS: ${{ inputs.research_instructions }}
+          EPISODE_TOPIC: ${{ inputs.topic }}
+          EPISODE_DURATION: ${{ inputs.duration_minutes }}
           YOUTUBE_PRIVACY: public
         run: |
           if [ "${{ inputs.go_live }}" = "true" ]; then
-            python podcast/worker.py --go-live --facebook-destination page --topic "${{ inputs.topic }}" --duration-minutes "${{ inputs.duration_minutes }}" --host-model "$HOST_MODEL" --host-instructions "$HOST_INSTRUCTIONS" --guest-instructions "$GUEST_INSTRUCTIONS" --research-instructions "$RESEARCH_INSTRUCTIONS" --prebuffer-percent 100
+            python podcast/worker.py --go-live --facebook-destination page --topic "$EPISODE_TOPIC" --duration-minutes "$EPISODE_DURATION" --host-model "$HOST_MODEL" --host-instructions "$HOST_INSTRUCTIONS" --guest-instructions "$GUEST_INSTRUCTIONS" --research-instructions "$RESEARCH_INSTRUCTIONS" --prebuffer-percent 100
           else
-            python podcast/worker.py --topic "${{ inputs.topic }}" --turns 4 --host-model "$HOST_MODEL" --host-instructions "$HOST_INSTRUCTIONS" --guest-instructions "$GUEST_INSTRUCTIONS" --research-instructions "$RESEARCH_INSTRUCTIONS"
+            python podcast/worker.py --topic "$EPISODE_TOPIC" --turns 4 --host-model "$HOST_MODEL" --host-instructions "$HOST_INSTRUCTIONS" --guest-instructions "$GUEST_INSTRUCTIONS" --research-instructions "$RESEARCH_INSTRUCTIONS"
           fi
 
       - name: Upload dry-run voice samples
