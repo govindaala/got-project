@@ -40,7 +40,7 @@ def post_with_retry(url, *, headers=None, json=None, files=None, timeout=90, lab
             if not retryable:
                 return response
             if attempt == attempts:
-                detail = (response.text or "")[:1200].replace("\\n", " ")
+                detail = (response.text or "")[:1200].replace("\n", " ")
                 print(f"{label}_FINAL_HTTP_ERROR: HTTP {response.status_code}; {detail}", flush=True)
                 return response
             retry_after = response.headers.get("Retry-After", "")
@@ -237,17 +237,17 @@ def playback_audio_files(file_queue, audio_pipe):
 def write_github_summary(topic, share_url, scheduled_start):
     """Expose the Page Live link and a copy-ready promotion message in the Actions summary."""
     message = (
-        f"AI Podcast Live: {topic}\\n\\n"
-        f"Facebook Page: पूजा माटी की\\n"
-        f"Scheduled start (UTC): {time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime(scheduled_start))}\\n"
-        f"Live link: {share_url or 'Meta did not return a permalink; open the Page Live section.'}\\n\\n"
-        f"Share text: आज {topic} पर Gemini और NVIDIA की दो घंटे की हिंदी AI चर्चा लाइव देखने के लिए जुड़ें।\\n"
-        f"Link: {share_url or 'लाइव शुरू होने पर Page से लिंक कॉपी करें।'}\\n"
+        f"AI Podcast Live: {topic}\n\n"
+        f"Facebook Page: पूजा माटी की\n"
+        f"Scheduled start (UTC): {time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime(scheduled_start))}\n"
+        f"Live link: {share_url or 'Meta did not return a permalink; open the Page Live section.'}\n\n"
+        f"Share text: आज {topic} पर Gemini और NVIDIA की दो घंटे की हिंदी AI चर्चा लाइव देखने के लिए जुड़ें।\n"
+        f"Link: {share_url or 'लाइव शुरू होने पर Page से लिंक कॉपी करें।'}\n"
     )
     summary_path = os.getenv("GITHUB_STEP_SUMMARY", "")
     if summary_path:
         with open(summary_path, "a", encoding="utf-8") as summary:
-            summary.write("## GOT AI Podcast — Share details\\n\\n" + message)
+            summary.write("## GOT AI Podcast — Share details\n\n" + message)
     print("FACEBOOK_SHARE_LINK: " + (share_url or "not-returned"), flush=True)
 
 
