@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import Mock, patch
 
-from worker import post_with_retry
+from worker import post_with_retry, _retry_delay_info, split_tts_text
 
 
 class RetryTests(unittest.TestCase):
@@ -34,6 +34,34 @@ class RetryTests(unittest.TestCase):
         self.assertEqual(post.call_count, 2)
         sleep.assert_called_once()
 
+
+    @patch("worker.time.time", return_value=1000)
+    def test_uses_retry_after_header(self, _clock):
+        response = Mock(headers={"Retry-After": "37"})
+        delay, source = _retry_delay_info(response, 1)
+        self.assertEqual(delay, 37.0)
+        self.assertEqual(source, "Retry-After")
+
+    @patch("worker.time.time", return_value=1700000000)
+    def test_uses_provider_reset_timestamp(self, _clock):
+        response = Mock(headers={"X-RateLimit-Reset": "1700000060"})
+        delay, source = _retry_delay_info(response, 1)
+        self.assertEqual(delay, 61.0)
+        self.assertEqual(source, "X-RateLimit-Reset")
+
+    def test_splits_long_hindi_text_below_provider_limit(self):
+        text = ("यह हिंदी पॉडकास्ट का एक वाक्य है। " * 100)
+        chunks = split_tts_text(text, max_chars=1500)
+        self.assertGreater(len(chunks), 1)
+        self.assertTrue(all(0 < len(chunk) <= 1500 for chunk in chunks))
+
+    @patch("worker.random.uniform", return_value=1.0)
+    @patch("worker.time.time", return_value=1700000000)
+    def test_ignores_expired_unix_reset_timestamp(self, _clock, _jitter):
+        response = Mock(headers={"X-RateLimit-Reset": "1699999900"})
+        delay, source = _retry_delay_info(response, 1)
+        self.assertEqual(delay, 3.0)
+        self.assertIn("exponential-backoff", source)
 
 if __name__ == "__main__":
     unittest.main()
