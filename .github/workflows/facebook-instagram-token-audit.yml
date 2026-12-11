@@ -310,7 +310,7 @@ jobs:
                                   asset.get("username") or asset.get("name") or "(unknown)",
                                   aid or "(not returned)", asset.get("account_type") or "(not returned)"))
 
-          print("\n[7] PUBLISHING READINESS — WHAT THIS AUDIT CAN CONFIRM")
+          print("\n[8] PUBLISHING READINESS — WHAT THIS AUDIT CAN CONFIRM")
           for scope in ["pages_show_list","pages_read_engagement","pages_manage_posts","publish_video","instagram_basic","instagram_content_publish"]:
               print("  {}: {}".format(scope, "GRANTED" if scope in granted_set else "MISSING"))
           print("  Facebook Pages discovered: {}".format(len(page_ids_seen)))
