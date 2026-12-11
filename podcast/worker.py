@@ -463,7 +463,6 @@ def build_ffmpeg_command(targets, cover_path, duration_seconds=None):
         if duration_seconds:
             command.extend(["-t", str(int(duration_seconds))])
         command.extend(["-f", "flv", target])
-        ])
     return command
 
 
@@ -592,12 +591,12 @@ def run():
         if live_proc.poll() is not None:
             raise RuntimeError(f"FFmpeg exited during startup (exit code {live_proc.returncode}); no live stream is running.")
         audio_pipe = AudioPipe(live_proc)
-        for path in initial_files:
-            audio_queue.put(path)
         playback_thread = threading.Thread(
             target=playback_audio_files, args=(audio_queue, audio_pipe), daemon=True
         )
         playback_thread.start()
+        for path in initial_files:
+            audio_queue.put(path)
         print(
             f"LIVE_OUTPUTS_READY: Facebook Page={page_targets[0]['name']}; "
             f"YouTube={'enabled' if yt else 'skipped'}; prebuffer={produced_seconds / 60:.1f}m",
