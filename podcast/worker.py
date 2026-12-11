@@ -436,7 +436,7 @@ def prepare_audio_turn(turn, topic, history, research, output_dir):
     history.append({"speaker": speaker, "text": speech})
     checkpoint = output_dir / "dialogue_history.json"
     checkpoint_tmp = checkpoint.with_suffix(".json.tmp")
-    checkpoint_tmp.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    checkpoint_tmp.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     checkpoint_tmp.replace(checkpoint)
     print(f"CHECKPOINT_SAVED: turn={turn + 1}; history_items={len(history)}", flush=True)
     print(f"PREPARED_TURN: {turn + 1}; speaker={speaker}; audio={seconds:.1f}s", flush=True)
