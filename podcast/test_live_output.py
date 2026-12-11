@@ -14,7 +14,10 @@ class LiveOutputTests(unittest.TestCase):
         self.assertTrue(converted)
 
     def test_romanization_keeps_english_only_text_readable(self):
-        self.assertEqual(romanize_hindi_for_tts("Artificial Intelligence"), "Artificial Intelligence")\n        mixed = romanize_hindi_for_tts("AI के भविष्य पर चर्चा")\n        self.assertTrue(mixed.startswith("AI "))\n        self.assertNotIn("के", mixed)
+        self.assertEqual(romanize_hindi_for_tts("Artificial Intelligence"), "Artificial Intelligence")
+        mixed = romanize_hindi_for_tts("AI के भविष्य पर चर्चा")
+        self.assertTrue(mixed.startswith("AI "))
+        self.assertNotIn("के", mixed)
 
     def test_selects_only_the_configured_facebook_page(self):
         pages = [
