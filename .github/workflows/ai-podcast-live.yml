@@ -14,10 +14,18 @@ on:
         default: "120"
         type: string
       go_live:
-        description: "Start Live only on the पूजा माटी की Facebook Page; YouTube remains optional"
+        description: "Start Facebook Live on the selected Page or connected Profile; YouTube remains optional"
         required: true
         default: false
         type: boolean
+      facebook_destination:
+        description: "Where to start Facebook Live"
+        required: true
+        default: page
+        type: choice
+        options:
+          - page
+          - profile
       prebuffer_percent:
         description: "Prepare this percentage of the full episode before Live starts (90-100)"
         required: true
@@ -82,7 +90,7 @@ jobs:
           YOUTUBE_PRIVACY: public
         run: |
           if [ "${{ inputs.go_live }}" = "true" ]; then
-            python podcast/worker.py --go-live --topic "${{ inputs.topic }}" --duration-minutes "${{ inputs.duration_minutes }}" --prebuffer-percent "${{ inputs.prebuffer_percent }}"
+            python podcast/worker.py --go-live --facebook-destination "${{ inputs.facebook_destination }}" --topic "${{ inputs.topic }}" --duration-minutes "${{ inputs.duration_minutes }}" --prebuffer-percent "${{ inputs.prebuffer_percent }}"
           else
             python podcast/worker.py --topic "${{ inputs.topic }}" --turns 4
           fi

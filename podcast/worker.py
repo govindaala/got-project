@@ -534,6 +534,42 @@ def select_target_page(pages, target_page_id):
     return next((p for p in pages if str(p.get("id", "")) == str(target_page_id)), None)
 
 
+def facebook_live_endpoint(destination, page_id=None):
+    """Choose the correct Meta Live Video edge for a Page or the connected profile."""
+    if destination == "profile":
+        return "/me/live_videos"
+    if destination == "page" and page_id:
+        return f"/{page_id}/live_videos"
+    raise ValueError("Facebook destination must be 'page' or 'profile'.")
+
+
+def facebook_profile(title, description):
+    """Create a Live Video on the connected user's own Facebook profile."""
+    user_token = need("FB_TOKEN")
+    live = graph_request(
+        "POST", facebook_live_endpoint("profile"), user_token,
+        title=title[:254], description=description[:5000],
+        status="LIVE_NOW", stream_type="REGULAR",
+        fields="id,permalink_url,secure_stream_url,stream_url,status",
+    )
+    ingest = live.get("secure_stream_url") or live.get("stream_url")
+    if not ingest:
+        raise RuntimeError("Meta did not return an RTMP ingest URL for the Profile Live.")
+    share_url = live.get("permalink_url", "")
+    if not share_url:
+        try:
+            detail = graph_request("GET", f"/{live['id']}", user_token, fields="permalink_url")
+            share_url = detail.get("permalink_url", "")
+        except Exception:
+            share_url = ""
+    print("FACEBOOK_PROFILE_LIVE_CREATED", flush=True)
+    return [{
+        "name": "Connected Facebook Profile", "id": "me", "live_id": live["id"],
+        "url": ingest, "page_token": user_token, "share_url": share_url,
+        "promotion_pages": [], "destination": "profile",
+    }]
+
+
 def facebook_pages(title, description):
     """Create an immediate Page Live; Meta no longer supports scheduled Live creation."""
     user_token = need("FB_TOKEN")
@@ -600,7 +636,7 @@ def facebook_pages(title, description):
     return [{
         "name": pname, "id": pid, "live_id": live["id"], "url": ingest,
         "page_token": token, "share_url": share_url,
-        "promotion_pages": promotion_pages,
+        "promotion_pages": promotion_pages, "destination": "page",
     }]
 
 
@@ -624,7 +660,7 @@ def make_cover(path, topic):
     draw.text((80, 260), "AI PODCAST", font=font, fill="white")
     draw.text((80, 350), "LIVE DEBATE", font=small, fill=(255, 205, 40))
     draw.text((80, 450), topic[:42], font=hindi, fill="white")
-    draw.text((80, 610), "FACEBOOK PAGES  •  LIVE PODCAST", font=small, fill=(210, 225, 255))
+    draw.text((80, 610), "FACEBOOK LIVE  •  AI PODCAST", font=small, fill=(210, 225, 255))
     img.save(path)
 
 
@@ -679,6 +715,8 @@ def run():
     parser.add_argument("--turns", type=int, default=4, help="Dry-run turns")
     parser.add_argument("--prebuffer-percent", type=int, default=90, help="Percent of runtime to prepare before Live (90-100)")
     parser.add_argument("--go-live", action="store_true", help="Actually create broadcasts and stream.")
+    parser.add_argument("--facebook-destination", choices=("page", "profile"), default="page",
+                        help="Facebook destination: configured Page or connected personal Profile.")
     args = parser.parse_args()
     if not 1 <= args.duration_minutes <= 180:
         raise ValueError("duration-minutes must be between 1 and 180.")
@@ -758,7 +796,10 @@ def run():
                 time.sleep(min(5, max(1, scheduled_start - time.time())))
 
         # Create the Facebook Page Live immediately before FFmpeg starts ingesting.
-        page_targets.insert(0, facebook_pages(title, description)[0])
+        if args.facebook_destination == "profile":
+            page_targets.insert(0, facebook_profile(title, description)[0])
+        else:
+            page_targets.insert(0, facebook_pages(title, description)[0])
         share_url = page_targets[0].get("share_url", "")
         print(
             "PROMOTION_DELAY: No promotional posts will be published before the stream has been live for 30 minutes.",
@@ -781,7 +822,7 @@ def run():
         for path in initial_files:
             audio_queue.put(path)
         print(
-            f"LIVE_OUTPUTS_READY: Facebook Page={page_targets[0]['name']}; "
+            f"LIVE_OUTPUTS_READY: Facebook {args.facebook_destination.title()}={page_targets[0]['name']}; "
             f"YouTube={'enabled' if yt else 'skipped'}; prebuffer={produced_seconds / 60:.1f}m",
             flush=True,
         )

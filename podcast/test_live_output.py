@@ -2,7 +2,7 @@ import io
 import unittest
 from contextlib import redirect_stdout
 
-from worker import build_ffmpeg_command, select_target_page, _drain_ffmpeg_stderr, pcm_duration_seconds, romanize_hindi_for_tts
+from worker import build_ffmpeg_command, select_target_page, facebook_live_endpoint, _drain_ffmpeg_stderr, pcm_duration_seconds, romanize_hindi_for_tts
 
 
 class LiveOutputTests(unittest.TestCase):
@@ -27,6 +27,15 @@ class LiveOutputTests(unittest.TestCase):
         selected = select_target_page(pages, "300322056968342")
         self.assertEqual(selected["name"], "पूजा माटी की")
         self.assertIsNone(select_target_page(pages, "missing"))
+
+    def test_facebook_live_endpoint_selects_page_or_connected_profile(self):
+        self.assertEqual(facebook_live_endpoint("profile"), "/me/live_videos")
+        self.assertEqual(
+            facebook_live_endpoint("page", "300322056968342"),
+            "/300322056968342/live_videos",
+        )
+        with self.assertRaises(ValueError):
+            facebook_live_endpoint("page")
 
     def test_ffmpeg_uses_explicit_maps_and_independent_flv_outputs(self):
         command = build_ffmpeg_command(
