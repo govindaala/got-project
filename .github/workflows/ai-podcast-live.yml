@@ -14,7 +14,7 @@ on:
         default: "120"
         type: string
       go_live:
-        description: "Start Live only on the पूजा माटी की Facebook Page; YouTube remains optional"
+        description: "Start Facebook Live on the selected Page or connected Profile; YouTube remains optional"
         required: true
         default: false
         type: boolean
