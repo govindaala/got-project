@@ -2,7 +2,7 @@ import io
 import unittest
 from contextlib import redirect_stdout
 
-from worker import build_ffmpeg_command, select_target_page, facebook_live_endpoint, _drain_ffmpeg_stderr, pcm_duration_seconds
+from worker import build_ffmpeg_command, select_target_page, facebook_live_endpoint, _drain_ffmpeg_stderr, pcm_duration_seconds, tts_pronunciation_text
 
 
 class LiveOutputTests(unittest.TestCase):
@@ -40,6 +40,7 @@ class LiveOutputTests(unittest.TestCase):
         self.assertNotIn("tee", command)
         self.assertEqual(command.count("-map"), 4)
         self.assertEqual(command.count("flv"), 2)
+        self.assertEqual(command.count("atempo=1.5"), 2)
         self.assertEqual(command[-2], "flv")
         self.assertIn("rtmps://facebook.invalid/live/secret", command)
         self.assertEqual(command[-1], "rtmp://youtube.invalid/live/secret")
@@ -49,6 +50,18 @@ class LiveOutputTests(unittest.TestCase):
         self.assertIn("-shortest", command)
         t_index = command.index("-t")
         self.assertEqual(command[t_index + 1], "7200")
+
+    def test_hindi_pronunciation_expands_common_brand_names_and_acronyms(self):
+        spoken = tts_pronunciation_text("NVIDIA और AI में GPU तथा API का उपयोग होता है।")
+        self.assertIn("एनवीडिया", spoken)
+        self.assertIn("एआई", spoken)
+        self.assertIn("जीपीयू", spoken)
+        self.assertIn("एपीआई", spoken)
+        self.assertNotIn("NVIDIA", spoken)
+
+    def test_ffmpeg_rejects_unsupported_playback_speed(self):
+        with self.assertRaises(ValueError):
+            build_ffmpeg_command(["rtmp://example.invalid/live/key"], "cover.png", 600, 2.5)
 
     def test_pcm_duration_uses_48khz_stereo_s16(self):
         self.assertEqual(pcm_duration_seconds(bytes(192000)), 1.0)
