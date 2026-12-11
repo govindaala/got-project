@@ -45,19 +45,43 @@ def build_thumbnail(background_path, output_path, topic):
     return output_path
 
 def write_hindi_srt(history, durations, output_path, playback_speed=1.5):
+    import re
+
     def stamp(value):
         ms = max(0, int(value * 1000))
         hh, rem = divmod(ms, 3600000)
         mm, rem = divmod(rem, 60000)
         ss, milli = divmod(rem, 1000)
         return f"{hh:02}:{mm:02}:{ss:02},{milli:03}"
-    cursor, rows = 0.0, []
+
+    cursor, rows, cue = 0.0, [], 1
     for index, item in enumerate(history):
         duration = (durations[index] if index < len(durations) else 0) / playback_speed
         speaker = "होस्ट" if index % 2 == 0 else "गेस्ट"
         spoken = str(item.get("text", "")).strip()
         if spoken:
-            rows.extend([str(index + 1), stamp(cursor) + " --> " + stamp(cursor + duration), speaker + ": " + spoken, ""])
+            sentences = [part.strip() for part in re.split(r"(?<=[।!?])\\s+", spoken) if part.strip()]
+            chunks = []
+            for sentence in sentences:
+                words, current = sentence.split(), ""
+                for word in words:
+                    candidate = (current + " " + word).strip()
+                    if len(candidate) > 88 and current:
+                        chunks.append(current)
+                        current = word
+                    else:
+                        current = candidate
+                if current:
+                    chunks.append(current)
+            weights = [max(1, len(part)) for part in chunks]
+            total = sum(weights) or 1
+            offset = 0.0
+            for part, weight in zip(chunks, weights):
+                part_duration = duration * weight / total
+                rows.extend([str(cue), stamp(cursor + offset) + " --> " + stamp(cursor + offset + part_duration),
+                             speaker + ": " + part, ""])
+                cue += 1
+                offset += part_duration
         cursor += duration
     Path(output_path).write_text("\n".join(rows), encoding="utf-8")
     return output_path
