@@ -255,40 +255,6 @@ def romanize_hindi_for_tts(text):
     return roman.strip()
 
 
-def tts_wav(text, voice):
-    """Generate Hindi speech from Romanized Hindi using NVIDIA Magpie Hindi voices."""
-    text = romanize_hindi_for_tts(text)
-    if not text:
-        raise ValueError("TTS input is empty after Roman Hindi conversion.")
-    key = need("NVIDIA_API_KEY")
-    function_id = os.getenv("NVIDIA_TTS_FUNCTION_ID", "877104f7-e885-42b9-8de8-f6e4c6303969").strip()
-    url = f"https://{function_id}.invocation.api.nvcf.nvidia.com/v1/audio/synthesize"
-    form = {
-        "text": (None, text),
-        "language": (None, os.getenv("NVIDIA_TTS_LANGUAGE", "hi-IN")),
-        "voice": (None, voice),
-        "encoding": (None, "LINEAR_PCM"),
-        "sample_rate_hz": (None, "22050"),
-    }
-    response = post_with_retry(
-        url, headers={"Authorization": "Bearer " + key},
-        files=form, timeout=120, label="NVIDIA_TTS", retry_forever=True,
-    )
-    if response.status_code >= 400:
-        detail = redact_text((response.text or "")[:1800].replace("\\n", " "))
-        request_id = response.headers.get("nvcf-reqid") or response.headers.get("x-request-id") or "not-returned"
-        print(
-            f"NVIDIA_TTS_FINAL_HTTP_ERROR: HTTP {response.status_code}; "
-            f"voice={voice}; language={os.getenv('NVIDIA_TTS_LANGUAGE', 'hi-IN')}; "
-            f"text_chars={len(text)}; request_id={request_id}; detail={detail}",
-            flush=True,
-        )
-    response.raise_for_status()
-    if not response.content.startswith(b"RIFF"):
-        raise RuntimeError("NVIDIA TTS response was not a WAV file.")
-    return response.content
-
-
 def wav_to_pcm(wav_bytes):
     proc = subprocess.run(
         ["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", "pipe:0",
@@ -299,7 +265,7 @@ def wav_to_pcm(wav_bytes):
 
 
 def split_tts_text(text, max_chars=1500):
-    """Split speech into conservative chunks below NVIDIA's 2,000-char input cap."""
+    """Split Hindi text into conservative chunks for Google Cloud TTS."""
     remaining = (text or "").strip()
     chunks = []
     while remaining:
@@ -323,7 +289,7 @@ def split_tts_text(text, max_chars=1500):
 
 
 def google_cloud_tts_wav(text, voice_name):
-    """Fallback Hindi TTS through Google Cloud using the existing OAuth credentials."""
+    """Generate native Devanagari Hindi speech with Google Cloud Text-to-Speech."""
     client_raw = need("YT_CLIENT_SECRETS_JSON")
     token_raw = os.getenv("YT_TOKEN_JSON", "").strip()
     refresh = os.getenv("YT_TOKEN", "").strip()
@@ -338,7 +304,7 @@ def google_cloud_tts_wav(text, voice_name):
     client_data = json.loads(client_raw)
     client = client_data.get("installed") or client_data.get("web") or client_data
     if not refresh:
-        raise RuntimeError("Google TTS fallback requires the configured OAuth refresh token.")
+        raise RuntimeError("Google TTS requires the configured Google OAuth refresh token.")
     creds = Credentials(
         token=None, refresh_token=refresh,
         token_uri=client.get("token_uri") or "https://oauth2.googleapis.com/token",
@@ -366,47 +332,21 @@ def google_cloud_tts_wav(text, voice_name):
 
 
 def tts_pcm(text, voice):
-    """Synthesize each chunk; fail over to another NVIDIA voice, then Google Hindi TTS."""
+    """Use Google Cloud TTS only; no NVIDIA TTS or provider fallback."""
     chunks = split_tts_text(text)
     pcm_parts = []
-    is_host = "Sofia" in voice or "HOST" in voice.upper()
-    alternate_nvidia = os.getenv(
-        "NVIDIA_TTS_FALLBACK_VOICE",
-        "Magpie-Multilingual.HI-IN.Jason" if is_host else "Magpie-Multilingual.HI-IN.Sofia",
+    is_host = voice == "HOST"
+    google_voice = os.getenv(
+        "GOOGLE_TTS_HOST_VOICE" if is_host else "GOOGLE_TTS_GUEST_VOICE",
+        "hi-IN-Neural2-A" if is_host else "hi-IN-Neural2-B",
     ).strip()
-    google_voices = (
-        ["hi-IN-Neural2-A", "hi-IN-Wavenet-A", "hi-IN-Standard-A"]
-        if is_host else
-        ["hi-IN-Neural2-B", "hi-IN-Wavenet-B", "hi-IN-Standard-B"]
-    )
     for index, chunk in enumerate(chunks, start=1):
-        print(f"NVIDIA_TTS_CHUNK: {index}/{len(chunks)}; chars={len(chunk)}; voice={voice}", flush=True)
-        audio = None
-        try:
-            audio = tts_wav(chunk, voice)
-        except Exception as primary_error:
-            print(f"NVIDIA_TTS_VOICE_FAILED: voice={voice}; error={redact_text(primary_error)}; trying alternate voice/provider", flush=True)
-            if alternate_nvidia and alternate_nvidia != voice:
-                try:
-                    audio = tts_wav(chunk, alternate_nvidia)
-                    print(f"NVIDIA_TTS_FALLBACK_SUCCESS: voice={alternate_nvidia}", flush=True)
-                except Exception as alternate_error:
-                    print(f"NVIDIA_TTS_ALTERNATE_FAILED: voice={alternate_nvidia}; error={redact_text(alternate_error)}", flush=True)
-            if audio is None:
-                last_error = None
-                for google_voice in google_voices:
-                    try:
-                        audio = google_cloud_tts_wav(romanize_hindi_for_tts(chunk), google_voice)
-                        break
-                    except Exception as google_error:
-                        last_error = google_error
-                        print(f"GOOGLE_TTS_VOICE_FAILED: voice={google_voice}; error={redact_text(google_error)}", flush=True)
-                if audio is None:
-                    raise RuntimeError(
-                        "All configured TTS providers/voices failed; primary="
-                        + type(primary_error).__name__ + "; google="
-                        + (type(last_error).__name__ if last_error else "not-attempted")
-                    ) from primary_error
+        print(
+            f"GOOGLE_TTS_CHUNK: {index}/{len(chunks)}; chars={len(chunk)}; "
+            f"voice={google_voice}; language=hi-IN",
+            flush=True,
+        )
+        audio = google_cloud_tts_wav(chunk, google_voice)
         pcm_parts.append(wav_to_pcm(audio))
     return b"".join(pcm_parts)
 
@@ -422,13 +362,11 @@ def prepare_audio_turn(turn, topic, history, research, output_dir):
     speech = make_turn(speaker, topic, history, research)
     if not speech:
         raise RuntimeError(speaker + " returned an empty turn.")
-    voice = os.getenv("GEMINI_HOST_VOICE", "Magpie-Multilingual.HI-IN.Sofia") if speaker == "GEMINI" else os.getenv(
-        "NVIDIA_GUEST_VOICE", "Magpie-Multilingual.HI-IN.Jason"
-    )
+    voice = "HOST" if speaker == "GEMINI" else "GUEST"
     pcm = tts_pcm(speech, voice)
     seconds = pcm_duration_seconds(pcm)
     if seconds <= 0:
-        raise RuntimeError("NVIDIA TTS returned an empty audio segment.")
+        raise RuntimeError("Google Cloud TTS returned an empty audio segment.")
     output_dir.mkdir(parents=True, exist_ok=True)
     path = output_dir / f"turn_{turn + 1:04d}.pcm"
     temp_path = path.with_suffix(".pcm.tmp")
@@ -910,9 +848,7 @@ def run():
                 if not speech:
                     raise RuntimeError(speaker + " returned an empty turn.")
                 history.append({"speaker": speaker, "text": speech})
-                voice = os.getenv("GEMINI_HOST_VOICE", "Magpie-Multilingual.HI-IN.Sofia") if speaker == "GEMINI" else os.getenv(
-                    "NVIDIA_GUEST_VOICE", "Magpie-Multilingual.HI-IN.Jason"
-                )
+                voice = "HOST" if speaker == "GEMINI" else "GUEST"
                 audio = tts_wav(speech[:1800], voice)
                 output = test_audio_dir / (speaker.lower() + ".wav")
                 test_audio_dir.mkdir(parents=True, exist_ok=True)
