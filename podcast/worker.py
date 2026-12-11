@@ -178,7 +178,7 @@ def nvidia_text(prompt, history):
     key = need("NVIDIA_API_KEY")
     model = os.getenv("NVIDIA_MODEL", "nvidia/nemotron-3.5-bolt-e4b")
     messages = [{"role": "system", "content":
-        "आप हिंदी पॉडकास्ट में स्वतंत्र गेस्ट हैं। तथ्य और तर्क दें, होस्ट से असहमत हो सकते हैं। "
+        "आप हिंदी पॉडकास्ट के प्रतिभागी हैं। अपनी भूमिका और अलग निर्देश user prompt से लें; तथ्य और तर्क दें। "
         "हर बार 90-150 शब्द बोलें। केवल JSON लौटाएं: "
         '{"speech":"बोले जाने वाले शब्द","search_query":""}। '
         "यदि ताजा तथ्य चाहिए तो search_query में छोटा Exa खोज प्रश्न दें, अन्यथा खाली रखें।"}]
@@ -731,7 +731,7 @@ def facebook_pages(title, description):
         try:
             graph_request(
                 "POST", f"/{pid}/feed", token,
-                message=f"अब लाइव: {title} पर Gemini और NVIDIA की हिंदी AI चर्चा देखिए।",
+                message=description + "\\n\\nअब लाइव: " + title,
                 link=share_url,
             )
             print("FACEBOOK_PAGE_ANNOUNCEMENT_POSTED", flush=True)
