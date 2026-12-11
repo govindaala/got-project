@@ -36,9 +36,10 @@ def build_thumbnail(background_path, output_path, topic):
     headline = ImageFont.truetype(hindi if Path(hindi).exists() else latin, 48)
     draw.rounded_rectangle((35, 35, 1245, 685), radius=30, outline=(0, 190, 255), width=5)
     draw.text((75, 80), "GOT HINDI PODCAST  |  LIVE DEBATE", font=small, fill=(90, 210, 255))
-    draw.text((75, 250), "अभिव्यक्ति की आज़ादी?", font=headline, fill="white", stroke_width=2, stroke_fill=(0, 0, 0))
-    words = topic[:48]
-    draw.text((75, 345), words, font=headline, fill=(255, 220, 70), stroke_width=2, stroke_fill=(0, 0, 0))
+    draw.text((75, 250), topic[:25], font=headline, fill="white", stroke_width=2, stroke_fill=(0, 0, 0))
+    words = topic[25:50]
+    if words:
+        draw.text((75, 345), words, font=headline, fill=(255, 220, 70), stroke_width=2, stroke_fill=(0, 0, 0))
     draw.text((75, 610), "आरोप • जवाब • तथ्य", font=small, fill="white")
     image.save(output_path, "JPEG", quality=92)
     return output_path
