@@ -31,30 +31,62 @@ def need(name):
     return value
 
 
-def post_with_retry(url, *, headers=None, json=None, files=None, timeout=90, label="API", attempts=4):
-    """Retry only transient failures from read-only generation/search POST endpoints."""
-    for attempt in range(1, attempts + 1):
+def _retry_delay(response, attempt, *, max_backoff=900):
+    """Use provider retry/reset hints when available; otherwise exponential backoff."""
+    now = time.time()
+    headers = response.headers if response is not None else {}
+    value = headers.get("Retry-After")
+    if value:
+        try:
+            return max(1.0, float(value))
+        except (TypeError, ValueError):
+            try:
+                from email.utils import parsedate_to_datetime
+                return max(1.0, parsedate_to_datetime(value).timestamp() - now)
+            except Exception:
+                pass
+    # Standard/provider reset headers: normally Unix epoch, sometimes seconds.
+    for name in ("RateLimit-Reset", "Rate-Limit-Reset", "X-RateLimit-Reset",
+                 "X-Rate-Limit-Reset", "NVCF-RateLimit-Reset"):
+        value = headers.get(name)
+        if value:
+            try:
+                reset = float(value)
+                delay = reset - now if reset > now else reset
+                if delay > 0:
+                    return max(1.0, delay + 1.0)
+            except (TypeError, ValueError):
+                pass
+    return min(2 ** min(attempt, 10), max_backoff) + random.uniform(0.5, 3.0)
+
+
+def post_with_retry(url, *, headers=None, json=None, files=None, timeout=90,
+                    label="API", attempts=4, retry_forever=False):
+    """Retry transient failures; in unlimited mode keep trying until the provider succeeds."""
+    attempt = 0
+    while retry_forever or attempt < attempts:
+        attempt += 1
+        response = None
         try:
             response = requests.post(url, headers=headers, json=json, files=files, timeout=timeout)
             retryable = response.status_code in (408, 429) or response.status_code >= 500
             if not retryable:
                 return response
-            if attempt == attempts:
+            if not retry_forever and attempt >= attempts:
                 detail = (response.text or "")[:1200].replace("\n", " ")
                 print(f"{label}_FINAL_HTTP_ERROR: HTTP {response.status_code}; {detail}", flush=True)
                 return response
-            retry_after = response.headers.get("Retry-After", "")
-            try:
-                delay = min(float(retry_after), 30.0) if retry_after else min(2 ** attempt, 20) + random.random()
-            except ValueError:
-                delay = min(2 ** attempt, 20) + random.random()
-            print(f"{label}_RETRY: HTTP {response.status_code}; attempt {attempt}/{attempts}; waiting {delay:.1f}s", flush=True)
+            delay = _retry_delay(response, attempt)
+            next_try = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(time.time() + delay))
+            mode = "unlimited retry" if retry_forever else f"attempt {attempt}/{attempts}"
+            print(f"{label}_RETRY: HTTP {response.status_code}; {mode}; waiting {delay:.1f}s; next try at {next_try}", flush=True)
             time.sleep(delay)
         except requests.exceptions.RequestException as exc:
-            if attempt == attempts:
+            if not retry_forever and attempt >= attempts:
                 raise
-            delay = min(2 ** attempt, 20) + random.random()
-            print(f"{label}_RETRY: {type(exc).__name__}; attempt {attempt}/{attempts}; waiting {delay:.1f}s", flush=True)
+            delay = _retry_delay(None, attempt)
+            mode = "unlimited retry" if retry_forever else f"attempt {attempt}/{attempts}"
+            print(f"{label}_RETRY: {type(exc).__name__}; {mode}; waiting {delay:.1f}s", flush=True)
             time.sleep(delay)
     raise RuntimeError(label + " request failed after retries.")
 
@@ -175,7 +207,7 @@ def tts_wav(text, voice):
     }
     response = post_with_retry(
         url, headers={"Authorization": "Bearer " + key},
-        files=form, timeout=120, label="NVIDIA_TTS",
+        files=form, timeout=120, label="NVIDIA_TTS", retry_forever=True,
     )
     response.raise_for_status()
     if not response.content.startswith(b"RIFF"):
@@ -212,7 +244,9 @@ def prepare_audio_turn(turn, topic, history, research, output_dir):
         raise RuntimeError("NVIDIA TTS returned an empty audio segment.")
     output_dir.mkdir(parents=True, exist_ok=True)
     path = output_dir / f"turn_{turn + 1:04d}.pcm"
-    path.write_bytes(pcm)
+    temp_path = path.with_suffix(".pcm.tmp")
+    temp_path.write_bytes(pcm)
+    temp_path.replace(path)
     history.append({"speaker": speaker, "text": speech})
     print(f"PREPARED_TURN: {turn + 1}; speaker={speaker}; audio={seconds:.1f}s", flush=True)
     return path, seconds
@@ -226,10 +260,7 @@ def playback_audio_files(file_queue, audio_pipe):
             if path is None:
                 return
             audio_pipe.add(Path(path).read_bytes())
-            try:
-                Path(path).unlink()
-            except OSError:
-                pass
+            # Keep prepared PCM on disk as a recoverable run artifact.
         finally:
             file_queue.task_done()
 
@@ -551,12 +582,15 @@ def run():
     parser.add_argument("--duration-minutes", type=int, default=15)
     parser.add_argument("--turns", type=int, default=4, help="Dry-run turns")
     parser.add_argument("--share-window-minutes", type=int, default=10)
+    parser.add_argument("--prebuffer-percent", type=int, default=90, help="Percent of runtime to prepare before Live (90-100)")
     parser.add_argument("--go-live", action="store_true", help="Actually create broadcasts and stream.")
     args = parser.parse_args()
     if not 1 <= args.duration_minutes <= 180:
         raise ValueError("duration-minutes must be between 1 and 180.")
     if not 1 <= args.share_window_minutes <= 30:
         raise ValueError("share-window-minutes must be between 1 and 30.")
+    if not 90 <= args.prebuffer_percent <= 100:
+        raise ValueError("prebuffer-percent must be between 90 and 100.")
     title = "AI Podcast: " + args.topic
     print("PODCAST_TOPIC: " + args.topic)
     research = json.dumps(exa_search(args.topic, 5), ensure_ascii=False)
@@ -591,13 +625,13 @@ def run():
             print(f"PODCAST_TURNS_COMPLETED: {args.turns}")
             return
 
-        # Phase 1: prepare half of the requested runtime before creating any public Live object.
+        # Phase 1: prepare 90-100% of the requested runtime before creating any public Live object.
         target_seconds = args.duration_minutes * 60
-        prebuffer_seconds = target_seconds * 0.5
+        prebuffer_seconds = target_seconds * (args.prebuffer_percent / 100.0)
         produced_seconds = 0.0
         turn = 0
         initial_files = []
-        print(f"PREBUFFER_START: target={prebuffer_seconds:.0f}s ({args.duration_minutes * 0.5:.1f} minutes)", flush=True)
+        print(f"PREBUFFER_START: target={prebuffer_seconds:.0f}s ({args.duration_minutes * args.prebuffer_percent / 100:.1f} minutes; {args.prebuffer_percent}% of runtime)", flush=True)
         while produced_seconds < prebuffer_seconds:
             path, seconds = prepare_audio_turn(turn, args.topic, history, research, prepared_dir)
             initial_files.append(path)
@@ -670,7 +704,7 @@ def run():
         )
         promotion_thread.start()
 
-        # Phase 4: generate the remaining half while the first-half audio is playing.
+        # Phase 4: generate the remaining 0-10% while the prepared audio is playing.
         while produced_seconds < target_seconds:
             if live_proc.poll() is not None:
                 raise RuntimeError(f"FFmpeg stopped unexpectedly (exit code {live_proc.returncode}); ending podcast.")

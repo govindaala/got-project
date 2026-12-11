@@ -23,6 +23,15 @@ on:
         required: true
         default: "10"
         type: string
+      prebuffer_percent:
+        description: "Prepare this percentage of the full episode before Live starts (90-100)"
+        required: true
+        default: "90"
+        type: choice
+        options:
+          - "90"
+          - "95"
+          - "100"
 
 permissions:
   contents: read
@@ -78,7 +87,7 @@ jobs:
           YOUTUBE_PRIVACY: public
         run: |
           if [ "${{ inputs.go_live }}" = "true" ]; then
-            python podcast/worker.py --go-live --topic "${{ inputs.topic }}" --duration-minutes "${{ inputs.duration_minutes }}" --share-window-minutes "${{ inputs.share_window_minutes }}"
+            python podcast/worker.py --go-live --topic "${{ inputs.topic }}" --duration-minutes "${{ inputs.duration_minutes }}" --share-window-minutes "${{ inputs.share_window_minutes }}" --prebuffer-percent "${{ inputs.prebuffer_percent }}"
           else
             python podcast/worker.py --topic "${{ inputs.topic }}" --turns 4
           fi
@@ -90,4 +99,15 @@ jobs:
           name: got-ai-podcast-voice-test
           path: podcast_test_output/*.wav
           if-no-files-found: error
+          retention-days: 7
+
+      - name: Preserve prepared podcast audio for recovery
+        if: always() && inputs.go_live == true
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-ai-podcast-prepared-audio-${{ github.run_id }}
+          path: |
+            podcast_prepared_audio/**/*.pcm
+            podcast_prepared_audio/*.pcm
+          if-no-files-found: ignore
           retention-days: 7
