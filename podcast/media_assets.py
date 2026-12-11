@@ -6,7 +6,7 @@ import requests
 def generate_thumbnail_background(topic, output_path, api_key):
     endpoint = "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.2-klein-4b"
     prompt = ("Premium 16:9 editorial podcast thumbnail background, no text, no letters, no logos. "
-              "Topic: " + topic + ". Indian democracy, press cameras, microphone, subtle parliament silhouette, "
+              "Topic: " + topic + ". Create a visual metaphor clearly related to this exact topic, "
               "cinematic newsroom lighting, dramatic but credible documentary journalism, empty space for Hindi headline.")
     response = requests.post(endpoint, headers={"Authorization": "Bearer " + api_key,
         "Accept": "application/json", "Content-Type": "application/json"},
@@ -40,7 +40,7 @@ def build_thumbnail(background_path, output_path, topic):
     words = topic[25:50]
     if words:
         draw.text((75, 345), words, font=headline, fill=(255, 220, 70), stroke_width=2, stroke_fill=(0, 0, 0))
-    draw.text((75, 610), "आरोप • जवाब • तथ्य", font=small, fill="white")
+    draw.text((75, 610), "तथ्य • सवाल • विश्लेषण", font=small, fill="white")
     image.save(output_path, "JPEG", quality=92)
     return output_path
 
