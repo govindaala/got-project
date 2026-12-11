@@ -2,7 +2,7 @@ import io
 import unittest
 from contextlib import redirect_stdout
 
-from worker import build_ffmpeg_command, select_target_page, _drain_ffmpeg_stderr
+from worker import build_ffmpeg_command, select_target_page, _drain_ffmpeg_stderr, pcm_duration_seconds
 
 
 class LiveOutputTests(unittest.TestCase):
@@ -26,6 +26,15 @@ class LiveOutputTests(unittest.TestCase):
         self.assertEqual(command[-2], "flv")
         self.assertIn("rtmps://facebook.invalid/live/secret", command)
         self.assertEqual(command[-1], "rtmp://youtube.invalid/live/secret")
+
+    def test_ffmpeg_applies_requested_runtime_limit(self):
+        command = build_ffmpeg_command(["rtmps://facebook.invalid/live/key"], "cover.png", 7200)
+        self.assertIn("-shortest", command)
+        t_index = command.index("-t")
+        self.assertEqual(command[t_index + 1], "7200")
+
+    def test_pcm_duration_uses_48khz_stereo_s16(self):
+        self.assertEqual(pcm_duration_seconds(b"\\x00" * 192000), 1.0)
 
     def test_ffmpeg_error_log_redacts_stream_key_url(self):
         output = io.BytesIO(
