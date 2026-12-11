@@ -2,10 +2,20 @@ import io
 import unittest
 from contextlib import redirect_stdout
 
-from worker import build_ffmpeg_command, select_target_page, _drain_ffmpeg_stderr, pcm_duration_seconds
+from worker import build_ffmpeg_command, select_target_page, _drain_ffmpeg_stderr, pcm_duration_seconds, romanize_hindi_for_tts
 
 
 class LiveOutputTests(unittest.TestCase):
+    def test_romanizes_hindi_for_tts_without_changing_latin_words(self):
+        converted = romanize_hindi_for_tts("आज हम AI पर चर्चा करेंगे।")
+        self.assertTrue(converted.isascii())
+        self.assertIn("AI", converted)
+        self.assertNotIn("आज", converted)
+        self.assertTrue(converted)
+
+    def test_romanization_keeps_english_only_text_readable(self):
+        self.assertEqual(romanize_hindi_for_tts("Artificial Intelligence"), "Artificial Intelligence")
+
     def test_selects_only_the_configured_facebook_page(self):
         pages = [
             {"id": "111", "name": "Other Page"},
