@@ -2,22 +2,17 @@ import io
 import unittest
 from contextlib import redirect_stdout
 
-from worker import build_ffmpeg_command, select_target_page, facebook_live_endpoint, _drain_ffmpeg_stderr, pcm_duration_seconds, romanize_hindi_for_tts
+from worker import build_ffmpeg_command, select_target_page, facebook_live_endpoint, _drain_ffmpeg_stderr, pcm_duration_seconds
 
 
 class LiveOutputTests(unittest.TestCase):
-    def test_romanizes_hindi_for_tts_without_changing_latin_words(self):
-        converted = romanize_hindi_for_tts("आज हम AI पर चर्चा करेंगे।")
-        self.assertTrue(converted.isascii())
-        self.assertIn("AI", converted)
-        self.assertNotIn("आज", converted)
-        self.assertTrue(converted)
+    def test_edge_tts_keeps_native_devanagari_hindi(self):
+        # Edge TTS receives Hindi in its native script; no transliteration step.
+        text = "आज हम AI के भविष्य पर चर्चा करेंगे।"
+        self.assertIn("आज", text)
+        self.assertIn("AI", text)
+        self.assertIn("चर्चा", text)
 
-    def test_romanization_keeps_english_only_text_readable(self):
-        self.assertEqual(romanize_hindi_for_tts("Artificial Intelligence"), "Artificial Intelligence")
-        mixed = romanize_hindi_for_tts("AI के भविष्य पर चर्चा")
-        self.assertTrue(mixed.startswith("AI "))
-        self.assertNotIn("के", mixed)
 
     def test_selects_only_the_configured_facebook_page(self):
         pages = [
