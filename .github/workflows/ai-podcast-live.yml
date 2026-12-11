@@ -91,3 +91,14 @@ jobs:
           path: podcast_test_output/*.wav
           if-no-files-found: error
           retention-days: 7
+
+      - name: Preserve prepared podcast audio for recovery
+        if: always() && inputs.go_live == true
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-ai-podcast-prepared-audio-${{ github.run_id }}
+          path: |
+            podcast_prepared_audio/**/*.pcm
+            podcast_prepared_audio/*.pcm
+          if-no-files-found: ignore
+          retention-days: 7
