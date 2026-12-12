@@ -261,7 +261,7 @@ def generate_question_plan(topic, research, count=10, language="hi-IN"):
     for attempt in range(1, 4):
         raw = gemini_text(prompt, [])
         try:
-            cleaned = re.sub(r"^\\s*```(?:json)?|```\\s*$", "", raw.strip(), flags=re.I).strip()
+            cleaned = re.sub(r"^\s*```(?:json)?|```\s*$", "", raw.strip(), flags=re.I).strip()
             data = json.loads(cleaned)
             questions = [str(q).strip() for q in data.get("questions", []) if str(q).strip()]
             if len(questions) >= count:
