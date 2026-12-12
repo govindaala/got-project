@@ -1771,7 +1771,8 @@ def run():
         if audio_pipe:
             audio_pipe.close()
         if live_proc and live_proc.poll() is None:
-            try:                live_proc.terminate()
+            try:
+                live_proc.terminate()
                 live_proc.wait(timeout=15)
             except Exception:
                 live_proc.kill()
