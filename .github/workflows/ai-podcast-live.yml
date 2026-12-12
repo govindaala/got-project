@@ -1,8 +1,8 @@
 name: GOT AI Podcast Live
 
 on:
-  push:
-    branches: [fix/hindi-dialogue-tts-truncation]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       topic:
