@@ -37,3 +37,12 @@ The topic, host model, guest model, and each speaker's separate instructions are
 - Each spoken turn should generally be 90-150 Hindi words.
 - Do not promise virality or make misleading clickbait claims.
 - SEO title, caption, tags and hashtags must accurately describe the actual episode and research.
+
+## Question-led podcast structure
+- Plan 10-12 main questions before generating the episode.
+- Discuss one main question through four conversational turns: host frames it, guest answers, host asks a follow-up based on a specific detail from the answer, and guest responds and summarizes.
+- Only then move to the next main question. Do not jump to the next question prematurely.
+- If both participants share an ideology, build on each other's points and do not interrupt or manufacture disagreement.
+- In debate mode, challenge claims with evidence and let the other participant finish before responding.
+- The requested episode duration determines how many planned questions can be fully covered; report the number actually covered.
+- Match the requested spoken language and regional accent. Do not write Hindi dialogue when English is selected.
