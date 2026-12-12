@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GOT AI Podcast worker: Gemini host + NVIDIA guest + Exa research + dual-platform RTMP."""
+"""GOT AI Podcast worker: Gemini + NVIDIA English dialogue, Profile Live only."""
 import argparse
 import asyncio
 import base64
@@ -17,6 +17,7 @@ from pathlib import Path
 import requests
 import edge_tts
 from media_assets import generate_thumbnail_background, build_thumbnail, write_hindi_srt
+from translation import translate_english_to_hindi
 from discussion import language_profile
 from prosody import analyze_delivery, edge_voice_settings, gemini_delivery_style, pause_after_chunk, silence_pcm
 from google.auth.transport.requests import Request
@@ -142,27 +143,34 @@ def post_with_retry(url, *, headers=None, json=None, files=None, timeout=90,
 
 
 def exa_search(query, count=5, freshness_days=7):
-    """Search current reporting and retain publication dates for fact-aware dialogue."""
+    """Search Exa with indefinite retry so transient research outages do not end a run."""
     key = need("EXA_API_KEY")
     days = max(1, min(int(freshness_days), 30))
     published_after = time.strftime(
         "%Y-%m-%dT%H:%M:%S.000Z", time.gmtime(time.time() - days * 86400)
     )
-    response = post_with_retry(
-        "https://api.exa.ai/search",
-        headers={"x-api-key": key, "Content-Type": "application/json"},
-        json={"query": query + " latest developments current news",
-              "type": "auto", "numResults": count,
-              "startPublishedDate": published_after,
-              "contents": {"text": {"maxCharacters": 2200}}},
-        timeout=35, label="EXA_SEARCH", retry_forever=True,
-    )
-    response.raise_for_status()
-    items = response.json().get("results", [])
-    return [{"title": x.get("title", ""), "url": x.get("url", ""),
-             "published_date": x.get("publishedDate", ""),
-             "text": (x.get("text") or "")[:2200]} for x in items]
-
+    payload = {"query": query + " latest developments current news",
+               "type": "auto", "numResults": count,
+               "startPublishedDate": published_after,
+               "contents": {"text": {"maxCharacters": 2200}}}
+    attempt = 0
+    while True:
+        attempt += 1
+        try:
+            response = post_with_retry(
+                "https://api.exa.ai/search",
+                headers={"x-api-key": key, "Content-Type": "application/json"},
+                json=payload, timeout=35, label="EXA_SEARCH", retry_forever=True,
+            )
+            response.raise_for_status()
+            items = response.json().get("results", [])
+            return [{"title": x.get("title", ""), "url": x.get("url", ""),
+                     "published_date": x.get("publishedDate", ""),
+                     "text": (x.get("text") or "")[:2200]} for x in items]
+        except Exception as exc:
+            delay = min(180, 10 * (2 ** min(attempt - 1, 4)))
+            print(f"EXA_SEARCH_RETRY: attempt={attempt}; error={type(exc).__name__}; waiting={delay}s; detail={redact_text(exc)}", flush=True)
+            time.sleep(delay)
 
 def gemini_text(prompt, history):
     key = need("GEMINI_API_KEY")
@@ -237,26 +245,32 @@ def spoken_turn_is_complete(speech):
 
 
 def generate_complete_speech(speaker, prompt, history):
-    last_reason = "empty response"
-    for attempt in range(1, 4):
-        raw = gemini_text(prompt, history) if speaker == "GEMINI" else nvidia_text(prompt, history)
-        speech, search_query = parse_turn(raw)
-        if spoken_turn_is_complete(speech):
-            words = len(re.findall(r"\S+", speech))
-            print(f"AI_SPEECH_VALIDATED: speaker={speaker}; chars={len(speech)}; words={words}; attempt={attempt}", flush=True)
-            return speech, search_query
-        last_reason = "invalid JSON, short response, or missing final sentence punctuation"
-        print(f"AI_SPEECH_RETRY: speaker={speaker}; attempt={attempt}/3; reason={last_reason}", flush=True)
-        prompt += (
-            "\nThe previous output was incomplete. Start again and provide a complete 90-150 word response in English only. "
-            "Finish the final sentence. Return valid JSON only: "
-            '{"speech":"complete spoken English response","search_query":""}.'
-        )
-    raise RuntimeError(f"{speaker} could not produce a complete speech turn after 3 attempts: {last_reason}")
-
+    """Keep retrying the selected dialogue model until it returns a complete turn."""
+    attempt = 0
+    while True:
+        attempt += 1
+        try:
+            raw = gemini_text(prompt, history) if speaker == "GEMINI" else nvidia_text(prompt, history)
+            speech, search_query = parse_turn(raw)
+            if spoken_turn_is_complete(speech):
+                words = len(re.findall(r"\S+", speech))
+                print(f"AI_SPEECH_VALIDATED: speaker={speaker}; chars={len(speech)}; words={words}; attempt={attempt}", flush=True)
+                return speech, search_query
+            print(f"AI_SPEECH_RETRY: speaker={speaker}; attempt={attempt}; reason=incomplete response", flush=True)
+            prompt += (
+                "\nThe previous output was incomplete. Start again and provide a complete 90-150 word response in English only. "
+                "Finish the final sentence. Return valid JSON only: "
+                '{"speech":"complete spoken English response","search_query":""}.'
+            )
+        except Exception as exc:
+            delay = min(180, 10 * (2 ** min(attempt - 1, 4)))
+            print(f"AI_PROVIDER_RETRY: speaker={speaker}; attempt={attempt}; error={type(exc).__name__}; waiting={delay}s; detail={redact_text(exc)}", flush=True)
+            time.sleep(delay)
+            continue
+        time.sleep(min(30, 2 * min(attempt, 15)))
 
 def generate_question_plan(topic, research, count=10, language="hi-IN"):
-    """Create 10-12 editorial discussion beats, not an interview question list."""
+    """Retry until Gemini returns the requested editorial discussion plan."""
     profile = language_profile(language)
     prompt = (
         "Create an editorial discussion-beat plan for a two-host current-affairs podcast in " + profile["name"] + ". "
@@ -266,21 +280,25 @@ def generate_question_plan(topic, research, count=10, language="hi-IN"):
         "Each beat must be a short editorial statement/angle that can sustain free-flow discussion. Avoid duplicate beats, loaded assumptions and unverified allegations. "
         'Return only JSON: {"questions":["short editorial discussion beat, not a question", "..."]}.'
     )
-    for attempt in range(1, 4):
-        raw = gemini_text(prompt, [])
+    attempt = 0
+    while True:
+        attempt += 1
         try:
-            cleaned = re.sub(r"^\s*```(?:json)?|```\s*$", "", raw.strip(), flags=re.I).strip()
+            raw = gemini_text(prompt, [])
+            fence = chr(96) * 3
+            cleaned = re.sub(r"^\s*" + re.escape(fence) + r"(?:json)?|\s*" + re.escape(fence) + r"\s*$", "", raw.strip(), flags=re.I).strip()
             data = json.loads(cleaned)
             questions = [str(q).strip() for q in data.get("questions", []) if str(q).strip()]
             if len(questions) >= count:
                 questions = questions[:count]
                 print(f"QUESTION_PLAN_READY: count={len(questions)}; attempt={attempt}", flush=True)
                 return questions
-        except (json.JSONDecodeError, TypeError, ValueError):
-            pass
-        prompt += "\nPrevious output was invalid. Return valid JSON with exactly " + str(count) + " complete editorial beats, not questions."
-    raise RuntimeError("AI could not produce a valid 10-12 question podcast plan.")
-
+            raise ValueError(f"Expected {count} beats; received {len(questions)}.")
+        except Exception as exc:
+            delay = min(180, 10 * (2 ** min(attempt - 1, 4)))
+            print(f"QUESTION_PLAN_RETRY: attempt={attempt}; error={type(exc).__name__}; waiting={delay}s", flush=True)
+            time.sleep(delay)
+            prompt += "\nPrevious output was invalid. Return valid JSON with exactly " + str(count) + " complete editorial beats, not questions."
 
 def make_turn(speaker, topic, history, research, host_model="GEMINI",
               host_instructions="", guest_instructions="", research_instructions="",
@@ -433,9 +451,17 @@ def edge_tts_mp3(text, voice_name, tone="conversational", speaker="HOST", attemp
             # edge-tts 7.x raises NoAudioReceived when the request completed normally
             # but returned no audio. Retrying that same text indefinitely cannot help.
             if error_name == "NoAudioReceived":
+                if attempt < attempts:
+                    print(
+                        f"EDGE_TTS_NO_AUDIO_RETRY: voice={voice_name}; "
+                        f"attempt={attempt}/{attempts}; waiting=5s",
+                        flush=True,
+                    )
+                    time.sleep(5)
+                    continue
                 print(
                     f"EDGE_TTS_NO_AUDIO: voice={voice_name}; chars={len(text)}; "
-                    f"error={redact_text(exc)}; moving_to_NVIDIA",
+                    f"attempt={attempt}/{attempts}; error={redact_text(exc)}; moving_to_fallback",
                     flush=True,
                 )
                 raise
@@ -609,74 +635,42 @@ def gemini_tts_wav(text, voice, tone="conversational", language="hi-IN"):
 
 
 def tts_chunk_pcm(text, voice, language="hi-IN", tone="conversational"):
-    """Try Edge, then NVIDIA, then Gemini for this chunk only."""
+    """Cycle Edge -> eligible NVIDIA -> Gemini until one provider returns valid audio."""
     profile = language_profile(language)
     edge_voice = profile["voices"][0 if voice == "HOST" else 1]
-    try:
-        audio = edge_tts_mp3(text, edge_voice, tone=tone, speaker=voice)
-        pcm = wav_to_pcm(audio)
-        if not pcm:
-            raise RuntimeError("Edge TTS audio decoded to empty PCM.")
-        print(f"TTS_PROVIDER_SELECTED: provider=Edge; speaker={voice}", flush=True)
-        return pcm
-    except Exception as edge_error:
-        edge_error_name = type(edge_error).__name__
-        print(
-            f"TTS_PROVIDER_FAILED: provider=Edge; error={edge_error_name}; "
-            f"detail={redact_text(edge_error)}",
-            flush=True,
-        )
-
     nvidia_language = os.getenv("NVIDIA_TTS_LANGUAGE", "hi-IN").strip() or "hi-IN"
-    if language == "hi-IN" and nvidia_language == "hi-IN":
-        nvidia_voice = os.getenv(
-            "NVIDIA_TTS_HOST_VOICE" if voice == "HOST" else "NVIDIA_TTS_GUEST_VOICE",
-            "Magpie-Multilingual.HI-IN.Sofia" if voice == "HOST"
-            else "Magpie-Multilingual.HI-IN.Jason",
-        ).strip()
-        try:
-            audio = nvidia_tts_wav(text, nvidia_voice, language=nvidia_language)
-            pcm = wav_to_pcm(audio)
-            if not pcm:
-                raise RuntimeError("NVIDIA TTS audio decoded to empty PCM.")
-            print(f"TTS_PROVIDER_SELECTED: provider=NVIDIA; speaker={voice}", flush=True)
-            return pcm
-        except Exception as nvidia_error:
-            print(
-                f"TTS_PROVIDER_FAILED: provider=NVIDIA; error={type(nvidia_error).__name__}; "
-                f"detail={redact_text(nvidia_error)}",
-                flush=True,
-            )
-    else:
-        print(
-            f"NVIDIA_TTS_SKIPPED: language={language}; configured Magpie voices are Hindi",
-            flush=True,
-        )
-
+    nvidia_enabled = language == "hi-IN" and nvidia_language == "hi-IN"
+    nvidia_voice = os.getenv(
+        "NVIDIA_TTS_HOST_VOICE" if voice == "HOST" else "NVIDIA_TTS_GUEST_VOICE",
+        "Magpie-Multilingual.HI-IN.Sofia" if voice == "HOST"
+        else "Magpie-Multilingual.HI-IN.Jason",
+    ).strip()
     gemini_voice = os.getenv(
         "GEMINI_TTS_HOST_VOICE" if voice == "HOST" else "GEMINI_TTS_GUEST_VOICE",
         "Kore" if voice == "HOST" else "Puck",
     ).strip()
-    try:
-        audio = gemini_tts_wav(text, gemini_voice, tone=tone, language=language)
-        pcm = wav_to_pcm(audio)
-        if not pcm:
-            raise RuntimeError("Gemini TTS audio decoded to empty PCM.")
-        print(f"TTS_PROVIDER_SELECTED: provider=Gemini; speaker={voice}", flush=True)
-        return pcm
-    except Exception as gemini_error:
-        print(
-            f"TTS_PROVIDER_FAILED: provider=Gemini; error={type(gemini_error).__name__}; "
-            f"detail={redact_text(gemini_error)}",
-            flush=True,
-        )
-        raise RuntimeError(
-            "All TTS providers failed for this audio chunk "
-            f"(Edge={edge_error_name}, "
-            f"NVIDIA={'failed' if language == 'hi-IN' and nvidia_language == 'hi-IN' else 'skipped'}, "
-            f"Gemini={type(gemini_error).__name__})."
-        ) from gemini_error
-
+    cycle = 0
+    while True:
+        cycle += 1
+        providers = [("Edge", lambda: edge_tts_mp3(text, edge_voice, tone=tone, speaker=voice))]
+        if nvidia_enabled:
+            providers.append(("NVIDIA", lambda: nvidia_tts_wav(text, nvidia_voice, language=nvidia_language)))
+        elif cycle == 1:
+            print(f"NVIDIA_TTS_SKIPPED: language={language}; configured Magpie voices are Hindi", flush=True)
+        providers.append(("Gemini", lambda: gemini_tts_wav(text, gemini_voice, tone=tone, language=language)))
+        for provider, synthesize in providers:
+            try:
+                audio = synthesize()
+                pcm = wav_to_pcm(audio)
+                if not pcm:
+                    raise RuntimeError(provider + " TTS audio decoded to empty PCM.")
+                print(f"TTS_PROVIDER_SELECTED: provider={provider}; speaker={voice}; cycle={cycle}", flush=True)
+                return pcm
+            except Exception as exc:
+                print(f"TTS_PROVIDER_FAILED: provider={provider}; cycle={cycle}; error={type(exc).__name__}; detail={redact_text(exc)}", flush=True)
+        delay = min(180, 10 * (2 ** min(cycle - 1, 4)))
+        print(f"TTS_PROVIDER_CYCLE_RETRY: speaker={voice}; cycle={cycle}; waiting={delay}s", flush=True)
+        time.sleep(delay)
 
 def tts_pcm(text, voice, language="hi-IN", tone="conversational"):
     """Convert each text chunk through Edge -> NVIDIA -> Gemini into 48 kHz stereo PCM."""
@@ -742,40 +736,8 @@ def tts_pronunciation_text(text):
 
 
 def translate_turn_to_hindi(text):
-    """Bounded, best-effort English-to-Hindi translation; failure never stops speech."""
-    model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
-    prompt = (
-        "Translate this English podcast speech into accurate, natural Hindi in Devanagari. "
-        "Preserve names, numbers, meaning and tone. Do not summarize. "
-        'Return JSON only: {"translation":"पूरा हिंदी अनुवाद"}\nText: ' + text
-    )
-    for attempt in range(1, 3):
-        try:
-            key = need("GEMINI_API_KEY")
-            response = requests.post(
-                GEMINI_URL.format(model=model) + "?key=" + key,
-                json={
-                    "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                    "generationConfig": {
-                        "temperature": 0.2,
-                        "responseMimeType": "application/json",
-                        "maxOutputTokens": 1200,
-                    },
-                },
-                timeout=20,
-            )
-            response.raise_for_status()
-            raw = response.json()["candidates"][0]["content"]["parts"][0]["text"]
-            cleaned = re.sub(r"^\s*\x60\x60\x60(?:json)?|\s*\x60\x60\x60\s*$", "", raw.strip(), flags=re.I).strip()
-            translated = str(json.loads(cleaned).get("translation", "")).strip()
-            if translated and re.search(r"[\u0900-\u097F]", translated):
-                return translated
-            raise ValueError("empty or non-Devanagari translation")
-        except Exception as exc:
-            print(f"LIVE_HINDI_TRANSLATION_RETRY: attempt={attempt}/2; reason={type(exc).__name__}", flush=True)
-    print("LIVE_HINDI_TRANSLATION_UNAVAILABLE: using Hindi placeholder; audio continues", flush=True)
-    return "इस वक्ता का हिंदी अनुवाद अस्थायी रूप से उपलब्ध नहीं है."
-
+    """Translate locally with Argos; no Gemini or other translation API is called."""
+    return translate_english_to_hindi(text)
 
 def _wrap_caption(text, width=39):
     words = str(text or "").split()
@@ -832,7 +794,7 @@ def prepare_audio_turn(turn, topic, history, research, output_dir, host_model="G
     translation_thread.start()
     pcm = tts_pcm(spoken_text, voice, language=language, tone=tone)
     seconds = pcm_duration_seconds(pcm)
-    translation_thread.join(timeout=45)
+    translation_thread.join()
     hindi_text = translation_result.get("text", "हिंदी अनुवाद तैयार हो रहा है।")
     if seconds <= 0:
         raise RuntimeError("Edge TTS returned an empty audio segment.")
@@ -934,7 +896,7 @@ def publish_promotion_after_delay(topic, share_url, pages, live_process, result,
 
 
 class ProfileLiveCommentPoller:
-    """Best-effort read-only comments poller for one personal Profile Live video."""
+    """Continuously retry read-only comments from this personal Profile Live only."""
     def __init__(self, live_video_id, token, destination_queue, interval=8):
         self.live_video_id = str(live_video_id)
         self.token = token
@@ -942,49 +904,56 @@ class ProfileLiveCommentPoller:
         self.interval = interval
         self.stop_event = threading.Event()
         self.seen = set()
-        self.disabled = False
         self.thread = threading.Thread(target=self._run, daemon=True)
         self.thread.start()
 
-    def _run(self):
-        while not self.stop_event.is_set() and not self.disabled:
-            try:
-                response = requests.get(
-                    GRAPH + "/" + self.live_video_id + "/comments",
-                    params={"access_token": self.token, "fields": "id,message,created_time,from", "limit": 100},
-                    timeout=12,
-                )
-                data = response.json() if response.content else {}
-                if not response.ok or data.get("error"):
-                    error = data.get("error", {})
-                    print("PROFILE_LIVE_COMMENTS_DISABLED: HTTP {}; Meta code {}; {}".format(
-                        response.status_code, error.get("code"), str(error.get("message", "comments unavailable"))[:240]
-                    ), flush=True)
-                    self.disabled = True
-                    break
-                comments = data.get("data", [])
-                for item in reversed(comments):
-                    cid = str(item.get("id", ""))
-                    message = str(item.get("message", "")).strip()[:1000]
-                    if not cid or cid in self.seen or not message:
-                        continue
+    def _poll_once(self):
+        url = GRAPH + "/" + self.live_video_id + "/comments"
+        params = {"access_token": self.token, "fields": "id,message,created_time,from", "limit": 100}
+        checked = 0
+        while url:
+            response = requests.get(url, params=params, timeout=20)
+            data = response.json() if response.content else {}
+            if not response.ok or data.get("error"):
+                error = data.get("error", {})
+                raise RuntimeError("Meta comments HTTP {}; code {}; {}".format(
+                    response.status_code, error.get("code"),
+                    str(error.get("message", "comments unavailable"))[:240]))
+            comments = data.get("data", [])
+            checked += len(comments)
+            for item in reversed(comments):
+                cid = str(item.get("id", ""))
+                message = str(item.get("message", "")).strip()[:1000]
+                if not cid or cid in self.seen or not message:
+                    continue
+                try:
+                    self.destination_queue.put_nowait({
+                        "id": cid, "text": message,
+                        "created_time": item.get("created_time", ""),
+                    })
                     self.seen.add(cid)
-                    try:
-                        self.destination_queue.put_nowait({
-                            "id": cid, "text": message,
-                            "created_time": item.get("created_time", ""),
-                        })
-                    except queue.Full:
-                        print("PROFILE_LIVE_COMMENT_QUEUE_FULL: dropping incoming comment", flush=True)
-                print("PROFILE_LIVE_COMMENTS_POLL_OK: new_comments_checked", flush=True)
+                except queue.Full:
+                    print("PROFILE_LIVE_COMMENT_QUEUE_FULL: will retry undelivered comment", flush=True)
+            url = data.get("paging", {}).get("next")
+            params = None
+        print(f"PROFILE_LIVE_COMMENTS_POLL_OK: checked={checked}; queued={len(self.seen)}", flush=True)
+
+    def _run(self):
+        failures = 0
+        while not self.stop_event.is_set():
+            try:
+                self._poll_once()
+                failures = 0
+                delay = self.interval
             except Exception as exc:
-                print("PROFILE_LIVE_COMMENTS_RETRY: " + type(exc).__name__, flush=True)
-            self.stop_event.wait(self.interval)
+                failures += 1
+                delay = min(300, max(self.interval, 8 * (2 ** min(failures - 1, 5))))
+                print(f"PROFILE_LIVE_COMMENTS_RETRY: attempt={failures}; error={type(exc).__name__}; waiting={delay}s; detail={redact_text(exc)}", flush=True)
+            self.stop_event.wait(delay)
 
     def close(self):
         self.stop_event.set()
         self.thread.join(timeout=3)
-
 
 class AudioPipe:
     def __init__(self, process):
@@ -1589,39 +1558,17 @@ def stream_mp4_to_live(video_path, target):
 
 
 def translate_transcript(history, target_language):
-    """Translate completed dialogue turns for subtitle display without changing spoken audio."""
-    target = language_profile(target_language)["name"]
+    """Build subtitle history using local Argos translation; never call a translation API."""
+    if target_language != "hi-IN":
+        return history
     translated = []
-    for offset in range(0, len(history), 4):
-        batch = history[offset:offset + 4]
-        payload = [{"speaker": item.get("speaker", ""), "text": item.get("text", "")} for item in batch]
-        prompt = (
-            "Translate each podcast dialogue turn into " + target + ". "
-            "Keep meaning, names, facts and tone faithful; do not summarize or add content. "
-            "Return exactly one translated string for each input item, in the same order. "
-            "Return only JSON: " + json.dumps({"translations": ["..."]}, ensure_ascii=False) +
-            "\\nInput: " + json.dumps(payload, ensure_ascii=False)
-        )
-        translated_batch = None
-        for attempt in range(1, 3):
-            try:
-                raw = gemini_text(prompt, [])
-                cleaned = re.sub(r"^\\s*```(?:json)?|```\\s*$", "", raw.strip(), flags=re.I).strip()
-                data = json.loads(cleaned)
-                values = data.get("translations", [])
-                if len(values) == len(batch) and all(str(x).strip() for x in values):
-                    translated_batch = [dict(item, text=str(value).strip())
-                                        for item, value in zip(batch, values)]
-                    break
-            except (json.JSONDecodeError, TypeError, ValueError):
-                pass
-            prompt += "\\nReturn valid JSON only, preserving the exact number of translations."
-        if translated_batch is None:
-            print("SUBTITLE_TRANSLATION_FALLBACK: source language retained for batch " + str(offset // 4 + 1), flush=True)
-            translated_batch = batch
-        translated.extend(translated_batch)
+    for item in history:
+        source = str(item.get("text", "")).strip()
+        if not source:
+            continue
+        hindi = item.get("hindi_text") or translate_english_to_hindi(source)
+        translated.append(dict(item, text=hindi))
     return translated
-
 
 def run():
     parser = argparse.ArgumentParser()
@@ -1644,7 +1591,7 @@ def run():
     parser.add_argument("--guest-ideology", default="")
     parser.add_argument("--question-count", type=int, choices=(10, 11, 12), default=10)
     parser.add_argument("--go-live", action="store_true", help="Actually create broadcasts and stream.")
-    parser.add_argument("--facebook-destination", choices=("page", "profile"), default="page",
+    parser.add_argument("--facebook-destination", choices=("page", "profile"), default="profile",
                         help="Facebook destination; workflow toggles can enable Page and Profile independently.")
     parser.add_argument("--youtube-enabled", type=lambda value: value.lower() == "true", default=False)
     parser.add_argument("--facebook-page-enabled", type=lambda value: value.lower() == "true", default=False)
