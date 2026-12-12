@@ -119,4 +119,4 @@ def pause_after_chunk(text, is_last=False):
 def silence_pcm(milliseconds):
     """48 kHz, stereo, signed 16-bit PCM silence."""
     frames = max(0, int(48000 * milliseconds / 1000))
-    return b"\\x00" * (frames * 2 * 2)
+    return b"\x00" * (frames * 2 * 2)
