@@ -244,7 +244,7 @@ def generate_complete_speech(speaker, prompt, history):
             "90-150 पूरे शब्द लिखें और चुनी गई भाषा में आखिरी वाक्य पूरा करें। "
             '{"speech":"पूरा बोला जाने वाला उत्तर","search_query":""}। केवल वैध JSON दें।'
         )
-    raise RuntimeError(f"{speaker} could not produce a complete Hindi speech turn after 3 attempts: {last_reason}")
+    raise RuntimeError(f"{speaker} could not produce a complete speech turn after 3 attempts: {last_reason}")
 
 
 def generate_question_plan(topic, research, count=10, language="hi-IN"):
@@ -304,6 +304,7 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
         stance = ("निष्पक्ष विश्लेषण करें। होस्ट: " + (host_ideology or "निष्पक्ष") +
             "। गेस्ट: " + (guest_ideology or "निष्पक्ष") +
             "। प्रमाण के आधार पर निष्कर्ष दें।")
+    stance += " यदि किसी व्यक्तिगत भूमिका-निर्देश और चर्चा मोड में टकराव हो, तो चर्चा मोड के नियम प्राथमिक होंगे।"
     rules_path = Path(__file__).with_name("PODCAST_PROMPT.md")
     editorial_rules = rules_path.read_text(encoding="utf-8") if rules_path.exists() else ""
     if language != "hi-IN":
@@ -1114,10 +1115,10 @@ def run():
     )
     try:
         seo = json.loads(gemini_text(metadata_prompt, []))
-        title = str(seo.get("title") or ("GOT चर्चा: " + args.topic))[:100]
+        title = str(seo.get("title") or (("GOT Podcast: " if args.language != "hi-IN" else "GOT चर्चा: ") + args.topic))[:100]
         hashtags = [str(x).replace(" ", "") for x in seo.get("hashtags", [])][:15]
         youtube_tags = [str(x) for x in seo.get("tags", [])][:30]
-        description = str(seo.get("description") or ("रिसर्च-आधारित हिंदी चर्चा: " + args.topic))
+        description = str(seo.get("description") or (("Research-based podcast discussion: " if args.language != "hi-IN" else "रिसर्च-आधारित हिंदी चर्चा: ") + args.topic))
         description += "\n\n" + " ".join(hashtags)
     except Exception as exc:
         print("SEO_METADATA_FALLBACK: " + type(exc).__name__, flush=True)
