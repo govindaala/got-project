@@ -468,7 +468,7 @@ def _tts_http_post(url, *, headers, json_body=None, files=None, label="TTS", att
             )
             if response.ok:
                 return response
-            detail = redact_text((response.text or "").replace("\\n", " ")[:1200])
+            detail = redact_text((response.text or "").replace("\n", " ")[:1200])
             transient = response.status_code in (408, 409, 425, 429, 500, 502, 503, 504)
             if transient and attempt < attempts:
                 print(
@@ -552,18 +552,23 @@ def nvidia_tts_wav(text, voice, language="hi-IN"):
     return response.content
 
 
-def gemini_tts_wav(text, voice, tone="conversational"):
+def gemini_tts_wav(text, voice, tone="conversational", language="hi-IN"):
     """Generate one WAV chunk through Gemini TTS using GEMINI_API_KEY (no OAuth)."""
     key = need("GEMINI_API_KEY")
     model = os.getenv("GEMINI_TTS_MODEL", "gemini-3.8-flash-lite-tts").strip()
+    language_style = {
+        "hi-IN": "natural Indian Hindi",
+        "en-IN": "natural Indian English",
+        "en-US": "natural American English",
+    }.get(language, "natural speech in the selected language")
     styles = {
-        "conversational": "Natural, warm, conversational Indian Hindi podcast delivery.",
-        "serious": "Serious, measured Indian Hindi delivery with clear diction.",
-        "humorous": "Light, witty, expressive Indian Hindi delivery; do not exaggerate.",
-        "energetic": "Energetic, lively Indian Hindi podcast delivery with clear diction.",
-        "calm": "Calm, unhurried Indian Hindi delivery.",
-        "news": "Clear, composed Indian Hindi newsreader delivery.",
-        "debate": "Confident, emphatic Indian Hindi debate delivery without shouting.",
+        "conversational": f"Warm, conversational {language_style} podcast delivery.",
+        "serious": f"Serious, measured {language_style} delivery with clear diction.",
+        "humorous": f"Light, witty, expressive {language_style} delivery; do not exaggerate.",
+        "energetic": f"Energetic, lively {language_style} podcast delivery with clear diction.",
+        "calm": f"Calm, unhurried {language_style} delivery.",
+        "news": f"Clear, composed {language_style} newsreader delivery.",
+        "debate": f"Confident, emphatic {language_style} debate delivery without shouting.",
     }
     body = {
         "model": model,
@@ -629,14 +634,15 @@ def tts_chunk_pcm(text, voice, language="hi-IN", tone="conversational"):
             flush=True,
         )
 
-    if language == "hi-IN":
+    nvidia_language = os.getenv("NVIDIA_TTS_LANGUAGE", "hi-IN").strip() or "hi-IN"
+    if language == "hi-IN" and nvidia_language == "hi-IN":
         nvidia_voice = os.getenv(
             "NVIDIA_TTS_HOST_VOICE" if voice == "HOST" else "NVIDIA_TTS_GUEST_VOICE",
             "Magpie-Multilingual.HI-IN.Sofia" if voice == "HOST"
             else "Magpie-Multilingual.HI-IN.Jason",
         ).strip()
         try:
-            audio = nvidia_tts_wav(text, nvidia_voice, language="hi-IN")
+            audio = nvidia_tts_wav(text, nvidia_voice, language=nvidia_language)
             pcm = wav_to_pcm(audio)
             if not pcm:
                 raise RuntimeError("NVIDIA TTS audio decoded to empty PCM.")
@@ -659,7 +665,7 @@ def tts_chunk_pcm(text, voice, language="hi-IN", tone="conversational"):
         "Kore" if voice == "HOST" else "Puck",
     ).strip()
     try:
-        audio = gemini_tts_wav(text, gemini_voice, tone=tone)
+        audio = gemini_tts_wav(text, gemini_voice, tone=tone, language=language)
         pcm = wav_to_pcm(audio)
         if not pcm:
             raise RuntimeError("Gemini TTS audio decoded to empty PCM.")
@@ -674,7 +680,7 @@ def tts_chunk_pcm(text, voice, language="hi-IN", tone="conversational"):
         raise RuntimeError(
             "All TTS providers failed for this audio chunk "
             f"(Edge={edge_error_name}, "
-            f"NVIDIA={'failed' if language == 'hi-IN' else 'skipped'}, "
+            f"NVIDIA={'failed' if language == 'hi-IN' and nvidia_language == 'hi-IN' else 'skipped'}, "
             f"Gemini={type(gemini_error).__name__})."
         ) from gemini_error
 
@@ -1531,8 +1537,6 @@ def run():
                     raise RuntimeError(speaker + " returned an empty turn.")
                 history.append({"speaker": speaker, "text": speech})
                 voice = "HOST" if turn % 2 == 0 else "GUEST"
-                profile = language_profile(args.language)
-                voice_name = profile["voices"][0 if voice == "HOST" else 1]
                 spoken_text = tts_pronunciation_text(speech) if args.language == "hi-IN" else speech
                 pcm = tts_pcm(spoken_text, voice, language=args.language, tone=args.tone)
                 audio = pcm_to_mp3(pcm)
