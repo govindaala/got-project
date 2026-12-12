@@ -261,10 +261,10 @@ def generate_question_plan(topic, research, count=10, language="hi-IN"):
     prompt = (
         "Create an editorial discussion-beat plan for a two-host current-affairs podcast in " + profile["name"] + ". "
         "Topic: " + topic + "\nResearch: " + research[:9000] +
-        "\nReturn exactly " + str(count) + " distinct, open-ended main questions. "
-        "Order them from context to evidence, competing explanations, impact, accountability and conclusion. "
-        "Avoid duplicate questions, loaded assumptions and unverified allegations. "
-        'Return only JSON: {"questions":["..."]}.'
+        "\nReturn exactly " + str(count) + " distinct editorial discussion beats, NOT questions. "
+        "Order them from the latest development and context to evidence, competing explanations, public impact, accountability and implications. "
+        "Each beat must be a short editorial statement/angle that can sustain free-flow discussion. Avoid duplicate beats, loaded assumptions and unverified allegations. "
+        'Return only JSON: {"questions":["short editorial discussion beat, not a question", "..."]}.'
     )
     for attempt in range(1, 4):
         raw = gemini_text(prompt, [])
@@ -278,7 +278,7 @@ def generate_question_plan(topic, research, count=10, language="hi-IN"):
                 return questions
         except (json.JSONDecodeError, TypeError, ValueError):
             pass
-        prompt += "\nPrevious output was invalid. Return valid JSON with exactly " + str(count) + " complete questions."
+        prompt += "\nPrevious output was invalid. Return valid JSON with exactly " + str(count) + " complete editorial beats, not questions."
     raise RuntimeError("AI could not produce a valid 10-12 question podcast plan.")
 
 
