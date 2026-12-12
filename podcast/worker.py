@@ -248,10 +248,10 @@ def generate_complete_speech(speaker, prompt, history):
 
 
 def generate_question_plan(topic, research, count=10, language="hi-IN"):
-    """Create a structured 10-12 question plan before the conversation begins."""
+    """Create 10-12 editorial discussion beats, not an interview question list."""
     profile = language_profile(language)
     prompt = (
-        "Create a structured podcast question plan in " + profile["name"] + ". "
+        "Create an editorial discussion-beat plan for a two-host current-affairs podcast in " + profile["name"] + ". "
         "Topic: " + topic + "\nResearch: " + research[:9000] +
         "\nReturn exactly " + str(count) + " distinct, open-ended main questions. "
         "Order them from context to evidence, competing explanations, impact, accountability and conclusion. "
@@ -1325,7 +1325,7 @@ def run():
         if not successful:
             raise RuntimeError("All selected publishing destinations failed. See per-platform errors above.")
         print("PUBLISHING_SUCCEEDED: " + ", ".join(successful), flush=True)
-        covered_questions = min(len(questions), (turn + 3) // 4)
+        covered_questions = min(len(questions), (turn + 1) // 2)
         print(f"DISCUSSION_QUESTION_COVERAGE: {covered_questions}/{len(questions)} planned main questions", flush=True)
         print(f"PODCAST_TURNS_COMPLETED: {turn}; source_audio_prepared={produced_seconds / 60:.1f}m; playback_speed={args.playback_speed:g}x", flush=True)
     finally:
