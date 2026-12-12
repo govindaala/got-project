@@ -6,7 +6,7 @@ An isolated podcast module. It does not change or import the existing Shorts pip
 - Gemini is the Hindi host and drives the conversation.
 - NVIDIA Nemotron is the independent guest and can request fresh research.
 - Exa Search supplies current web research when either speaker requests it.
-- Gemini TTS generates two distinct voices (host and guest).
+- Microsoft Edge TTS is the primary speech provider for every new audio chunk.\n- If Edge fails on a chunk, NVIDIA Magpie Hindi TTS is tried for that same chunk; if NVIDIA also fails, Gemini TTS is tried. The next chunk always starts again with Edge.
 - FFmpeg sends one composed live feed to YouTube and every Facebook Page returned by the configured Facebook user token. Profile destinations are deliberately excluded.
 
 ## Workflow
@@ -32,10 +32,10 @@ The worker discovers all Pages exposed by `GET /me/accounts` and uses each Page'
 
 ## Important limits
 - A successful Facebook video upload does not prove that Page Live Video permission is granted. The Meta Page Live Video endpoint and account/Page eligibility are checked when a live run starts.
-- The current Gemini TTS endpoint/model and the selected voices must be available to the configured Gemini API key. TTS is not included merely because text generation works. The live workflow performs a two-voice TTS preflight before creating broadcasts.
-- The YouTube OAuth refresh token must include the `https://www.googleapis.com/auth/youtube` scope. The existing upload-only token may need a new consent flow; see `YOUTUBE_OAUTH_SETUP.md`.
+- The Gemini TTS model and selected prebuilt voices must be available to the configured `GEMINI_API_KEY`; text-generation access alone does not guarantee TTS access. TTS fallback is exercised in the normal dry-run before you enable a public broadcast.
+- The YouTube OAuth refresh token must include the `https://www.googleapis.com/auth/youtube` scope. Google OAuth is still required for YouTube Live, but not for Gemini TTS. See `YOUTUBE_OAUTH_SETUP.md`.
 - Meta's published Live eligibility rules require the account to be at least 60 days old and each Page to have at least 100 followers. The token must also expose the Pages and permit Page Live Video creation.
-- NVIDIA's Nemotron text API key is not the same as a hosted NVIDIA Speech NIM endpoint. This first version uses Gemini TTS for both voices, with different voice IDs.
+- The existing `NVIDIA_API_KEY` is reused for the hosted Magpie Speech NIM endpoint; no separate NVIDIA TTS key is configured. The function ID defaults to NVIDIA's published Magpie Multilingual endpoint and can be overridden with `NVIDIA_TTS_FUNCTION_ID`.
 - GitHub Actions is a temporary runner. A single run is capped at 180 minutes here; it is not an always-on streaming host.
 - The live frame is a branded title card with live conversation audio. Animated talking avatars and speaker captions are a later visual enhancement.
 - Do not add API keys to source files or print them in logs.
