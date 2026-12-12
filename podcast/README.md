@@ -6,36 +6,45 @@ An isolated podcast module. It does not change or import the existing Shorts pip
 - Gemini is the Hindi host and drives the conversation.
 - NVIDIA Nemotron is the independent guest and can request fresh research.
 - Exa Search supplies current web research when either speaker requests it.
-- Gemini TTS generates two distinct voices (host and guest).
-- FFmpeg sends one composed live feed to YouTube and every Facebook Page returned by the configured Facebook user token. Profile destinations are deliberately excluded.
+- Microsoft Edge TTS is the primary speech provider for every new audio chunk.
+- If Edge fails on a chunk, NVIDIA Magpie Hindi TTS is tried for that same chunk. If NVIDIA also fails, Gemini TTS is tried for that same chunk. The next chunk always starts again with Edge.
+- FFmpeg converts every provider's audio to the same 48 kHz stereo PCM format before it enters the live pipeline.
 
 ## Workflow
 Open **Actions → GOT AI Podcast Live → Run workflow**.
-- First run with `go_live=false`: API/text dry-run plus two TTS voice tests; no broadcast is created. On success, GitHub uploads `got-ai-podcast-voice-test` with one WAV sample per speaker.
+- First run with `go_live=false`: API/text dry-run plus two TTS voice samples; no broadcast is created. The samples use the same Edge → NVIDIA → Gemini fallback path as a live run. GitHub uploads `got-ai-podcast-voice-test` with one MP3 sample per speaker.
 - Set `go_live=true` only after the dry-run succeeds. The default live duration is 10 minutes (configurable from 1–180 minutes).
-- A live run requires both the configured Facebook Page and YouTube OAuth setup. It does not start a Facebook-only stream.
-- The full episode audio is generated and saved before either platform's Live session is created. The personal Facebook Profile option is disabled.
-- Gemini, NVIDIA text, Exa, and TTS calls retry transient 408/429/5xx and network errors with provider reset headers/backoff. Permanent 4xx/configuration errors stop and are logged.
-- NVIDIA Magpie Hindi TTS is tried first; on a permanent voice/provider failure, the worker tries an alternate NVIDIA voice and then Google Cloud Hindi TTS using the existing `JSON1` + `YT_TOKEN` OAuth credentials. Google Cloud Text-to-Speech must be enabled in the OAuth client's Cloud project.
-- The default topic is: **आर्टिफिशियल इंटेलिजेंस भविष्य के लिए क्यों खतरनाक है?**
+- A live run requires the configured Facebook Page and YouTube OAuth setup. It does not start a Facebook-only stream.
+- The full episode audio is generated and saved before either platform's Live session is created.
+- Each audio chunk is handled independently. The provider order resets to Edge for the next chunk; a successful fallback does not switch the rest of the episode to NVIDIA or Gemini.
+
+## TTS fallback and retry policy
+1. **Edge TTS:** primary provider. Transient connection errors get at most three total attempts, five seconds apart. `NoAudioReceived` is not retried; that chunk immediately falls through.
+2. **NVIDIA Magpie:** tried only after Edge fails. The existing `NVIDIA_API_KEY` is reused; no separate NVIDIA TTS key is required. The default hosted function ID is NVIDIA's published Magpie Multilingual endpoint. The Hindi host/guest voices are `Magpie-Multilingual.HI-IN.Sofia` and `Magpie-Multilingual.HI-IN.Jason`. Devanagari is transliterated only for this provider request; dialogue history and subtitles remain unchanged.
+3. **Gemini TTS:** tried only after NVIDIA fails. It uses the existing `GEMINI_API_KEY` with the Gemini Developer API Interactions endpoint and model `gemini-3.8-flash-lite-tts`; no Google OAuth refresh token is used for TTS.
+4. NVIDIA and Gemini retry transient HTTP/network errors once after five seconds. Permanent 4xx errors move to the next provider. No TTS provider retries forever.
+5. The configured Magpie voices are Hindi voices. For `en-IN` or `en-US`, NVIDIA is skipped and Gemini is the fallback after Edge.
 
 ## Required GitHub secrets
 Configure these in the existing `YT_TOKEN_ID` Environment unless noted:
-- `GEMINI_API_KEY` (repository or environment secret)
-- `NVIDIA_API_KEY`
+- `GEMINI_API_KEY` (repository or environment secret; used for text and Gemini TTS)
+- `NVIDIA_API_KEY` (used for NVIDIA text, image generation, and Magpie TTS)
 - `EXA_AI` (workflow maps this to `EXA_API_KEY`)
 - `FB_TOKEN` (user token with Page discovery and Page Live Video permissions)
-- `JSON1` (Google OAuth client JSON)
-- `YT_TOKEN` or `YT_TOKEN_JSON` (refresh token)
+- `JSON1` (Google OAuth client JSON, for YouTube only)
+- `YT_TOKEN` or `YT_TOKEN_JSON` (YouTube refresh token)
 
-The worker discovers all Pages exposed by `GET /me/accounts` and uses each Page's own access token. It never creates a profile live video. A Page that rejects Live Video creation is reported and skipped; at least one Page and YouTube must be ready for a useful multi-destination stream.
+Optional workflow environment overrides:
+- `GEMINI_TTS_MODEL`, `GEMINI_TTS_HOST_VOICE`, `GEMINI_TTS_GUEST_VOICE`
+- `NVIDIA_TTS_FUNCTION_ID`, `NVIDIA_TTS_LANGUAGE`, `NVIDIA_TTS_HOST_VOICE`, `NVIDIA_TTS_GUEST_VOICE`
+
+The worker discovers Pages exposed by `GET /me/accounts` and uses each Page's own access token. It never creates a profile live video. A Page that rejects Live Video creation is reported and skipped; at least one Page and YouTube must be ready for a useful multi-destination stream.
 
 ## Important limits
 - A successful Facebook video upload does not prove that Page Live Video permission is granted. The Meta Page Live Video endpoint and account/Page eligibility are checked when a live run starts.
-- The current Gemini TTS endpoint/model and the selected voices must be available to the configured Gemini API key. TTS is not included merely because text generation works. The live workflow performs a two-voice TTS preflight before creating broadcasts.
-- The YouTube OAuth refresh token must include the `https://www.googleapis.com/auth/youtube` scope. The existing upload-only token may need a new consent flow; see `YOUTUBE_OAUTH_SETUP.md`.
-- Meta's published Live eligibility rules require the account to be at least 60 days old and each Page to have at least 100 followers. The token must also expose the Pages and permit Page Live Video creation.
-- NVIDIA's Nemotron text API key is not the same as a hosted NVIDIA Speech NIM endpoint. This first version uses Gemini TTS for both voices, with different voice IDs.
-- GitHub Actions is a temporary runner. A single run is capped at 180 minutes here; it is not an always-on streaming host.
+- Gemini TTS availability, voice support, quotas and billing are controlled by Google for the configured API key. Text-generation access alone does not guarantee TTS access.
+- Google OAuth is still required for YouTube Live. The refresh token must include the `https://www.googleapis.com/auth/youtube` scope; see `YOUTUBE_OAUTH_SETUP.md`. Google OAuth is not used by Gemini TTS.
+- NVIDIA's hosted Magpie Speech NIM is a separate endpoint from NVIDIA Nemotron text generation, but the existing `NVIDIA_API_KEY` is used for both.
+- GitHub Actions is a temporary runner. A single run is capped at 360 minutes here; it is not an always-on streaming host.
 - The live frame is a branded title card with live conversation audio. Animated talking avatars and speaker captions are a later visual enhancement.
 - Do not add API keys to source files or print them in logs.

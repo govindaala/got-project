@@ -364,6 +364,19 @@ def wav_to_pcm(wav_bytes):
     return proc.stdout
 
 
+def pcm_to_mp3(pcm):
+    """Encode normalized 48 kHz stereo PCM for the dry-run sample artifact."""
+    proc = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "s16le",
+         "-ar", "48000", "-ac", "2", "-i", "pipe:0", "-codec:a", "libmp3lame",
+         "-q:a", "3", "-f", "mp3", "pipe:1"],
+        input=pcm, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True,
+    )
+    if not proc.stdout:
+        raise RuntimeError("FFmpeg returned an empty MP3 sample.")
+    return proc.stdout
+
+
 def split_tts_text(text, max_chars=1500):
     """Split Hindi text at sentence/word boundaries for reliable Edge TTS requests."""
     remaining = (text or "").strip()
@@ -384,18 +397,18 @@ def split_tts_text(text, max_chars=1500):
     return chunks
 
 
-def edge_tts_mp3(text, voice_name, tone="conversational", speaker="HOST"):
-    """Synthesize selected language/accent with configurable speaking prosody."""
+def edge_tts_mp3(text, voice_name, tone="conversational", speaker="HOST", attempts=3):
+    """Use Edge first; retry only transient connection failures, never no-audio responses."""
     import tempfile
     voice_settings = voice_profile(tone, speaker)
 
     async def synthesize(path):
-        communicate = edge_tts.Communicate(text, voice_name, rate=voice_settings["rate"], pitch=voice_settings["pitch"])
+        communicate = edge_tts.Communicate(
+            text, voice_name, rate=voice_settings["rate"], pitch=voice_settings["pitch"]
+        )
         await communicate.save(path)
 
-    attempt = 0
-    while True:
-        attempt += 1
+    for attempt in range(1, attempts + 1):
         temp_path = None
         try:
             with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as handle:
@@ -404,31 +417,285 @@ def edge_tts_mp3(text, voice_name, tone="conversational", speaker="HOST"):
             audio = temp_path.read_bytes()
             if not audio:
                 raise RuntimeError("Edge TTS returned an empty MP3.")
-            print(f"EDGE_TTS_SUCCESS: voice={voice_name}; chars={len(text)}; bytes={len(audio)}; attempt={attempt}", flush=True)
+            print(
+                f"EDGE_TTS_SUCCESS: voice={voice_name}; chars={len(text)}; "
+                f"bytes={len(audio)}; attempt={attempt}/{attempts}",
+                flush=True,
+            )
             return audio
         except Exception as exc:
+            error_name = type(exc).__name__
+            # edge-tts 7.x raises NoAudioReceived when the request completed normally
+            # but returned no audio. Retrying that same text indefinitely cannot help.
+            if error_name == "NoAudioReceived":
+                print(
+                    f"EDGE_TTS_NO_AUDIO: voice={voice_name}; chars={len(text)}; "
+                    f"error={redact_text(exc)}; moving_to_NVIDIA",
+                    flush=True,
+                )
+                raise
+            transient = error_name in {
+                "ConnectionClosedBeforeAudio", "TimeoutError", "ConnectionError",
+                "WebSocketException", "ClientConnectionError", "ServerDisconnectedError",
+                "HTTPStatusError", "OSError",
+            }
+            if not transient or attempt >= attempts:
+                print(
+                    f"EDGE_TTS_FAILED: {error_name}; attempt={attempt}/{attempts}; "
+                    f"error={redact_text(exc)}; moving_to_NVIDIA",
+                    flush=True,
+                )
+                raise
             delay = 5.0
-            print(f"EDGE_TTS_RETRY: {type(exc).__name__}: {redact_text(exc)}; attempt={attempt}; waiting={delay}s", flush=True)
+            print(
+                f"EDGE_TTS_RETRY: {error_name}; attempt={attempt}/{attempts}; "
+                f"waiting={delay}s; error={redact_text(exc)}",
+                flush=True,
+            )
             time.sleep(delay)
         finally:
             if temp_path and temp_path.exists():
                 temp_path.unlink()
+    raise RuntimeError("Edge TTS failed without returning audio.")
+
+
+def _tts_http_post(url, *, headers, json_body=None, files=None, label="TTS", attempts=2):
+    """Make a bounded TTS request; retry only transient HTTP/network failures."""
+    for attempt in range(1, attempts + 1):
+        try:
+            response = requests.post(
+                url, headers=headers, json=json_body, files=files, timeout=120
+            )
+            if response.ok:
+                return response
+            detail = redact_text((response.text or "").replace("\n", " ")[:1200])
+            transient = response.status_code in (408, 409, 425, 429, 500, 502, 503, 504)
+            if transient and attempt < attempts:
+                print(
+                    f"{label}_RETRY: HTTP {response.status_code}; "
+                    f"attempt={attempt}/{attempts}; waiting=5s",
+                    flush=True,
+                )
+                time.sleep(5)
+                continue
+            request_id = (
+                response.headers.get("nvcf-reqid")
+                or response.headers.get("x-request-id")
+                or "not-returned"
+            )
+            raise RuntimeError(
+                f"{label} failed: HTTP {response.status_code}; "
+                f"request_id={request_id}; detail={detail}"
+            )
+        except requests.exceptions.RequestException as exc:
+            if attempt >= attempts:
+                raise RuntimeError(f"{label} network failure: {type(exc).__name__}") from exc
+            print(
+                f"{label}_RETRY: {type(exc).__name__}; "
+                f"attempt={attempt}/{attempts}; waiting=5s",
+                flush=True,
+            )
+            time.sleep(5)
+    raise RuntimeError(label + " failed after bounded retries.")
+
+
+def romanize_hindi_for_tts(text):
+    """Transliterate Devanagari for NVIDIA Magpie while preserving Latin words."""
+    from indic_transliteration import sanscript
+    from indic_transliteration.sanscript import transliterate
+
+    source = (text or "").strip()
+    if not source:
+        return ""
+
+    def convert_match(match):
+        return transliterate(match.group(0), sanscript.DEVANAGARI, sanscript.ITRANS)
+
+    roman = re.sub(r"[\u0900-\u097F]+", convert_match, source)
+    roman = "".join(
+        ch for ch in roman
+        if ch in "\n\t" or (ord(ch) >= 32 and ord(ch) != 127)
+    )
+    return re.sub(r"[ \t]+", " ", roman).strip()
+
+
+def nvidia_tts_wav(text, voice, language="hi-IN"):
+    """Generate one Hindi WAV chunk with the existing NVIDIA Magpie NIM key."""
+    key = need("NVIDIA_API_KEY")
+    function_id = os.getenv(
+        "NVIDIA_TTS_FUNCTION_ID", "877104f7-e885-42b9-8de8-f6e4c6303969"
+    ).strip()
+    if not function_id:
+        raise RuntimeError("NVIDIA_TTS_FUNCTION_ID is empty.")
+    spoken = romanize_hindi_for_tts(text)
+    if not spoken:
+        raise ValueError("NVIDIA TTS input is empty after Hindi transliteration.")
+    url = f"https://{function_id}.invocation.api.nvcf.nvidia.com/v1/audio/synthesize"
+    form = {
+        "text": (None, spoken),
+        "language": (None, language),
+        "voice": (None, voice),
+        "encoding": (None, "LINEAR_PCM"),
+        "sample_rate_hz": (None, "22050"),
+    }
+    response = _tts_http_post(
+        url, headers={"Authorization": "Bearer " + key}, files=form,
+        label="NVIDIA_TTS", attempts=2,
+    )
+    if not response.content.startswith(b"RIFF"):
+        raise RuntimeError("NVIDIA TTS response was not a WAV file.")
+    print(
+        f"NVIDIA_TTS_SUCCESS: voice={voice}; language={language}; "
+        f"chars={len(spoken)}; bytes={len(response.content)}",
+        flush=True,
+    )
+    return response.content
+
+
+def gemini_tts_wav(text, voice, tone="conversational", language="hi-IN"):
+    """Generate one WAV chunk through Gemini TTS using GEMINI_API_KEY (no OAuth)."""
+    key = need("GEMINI_API_KEY")
+    model = os.getenv("GEMINI_TTS_MODEL", "gemini-3.8-flash-lite-tts").strip()
+    language_style = {
+        "hi-IN": "natural Indian Hindi",
+        "en-IN": "natural Indian English",
+        "en-US": "natural American English",
+    }.get(language, "natural speech in the selected language")
+    styles = {
+        "conversational": f"Warm, conversational {language_style} podcast delivery.",
+        "serious": f"Serious, measured {language_style} delivery with clear diction.",
+        "humorous": f"Light, witty, expressive {language_style} delivery; do not exaggerate.",
+        "energetic": f"Energetic, lively {language_style} podcast delivery with clear diction.",
+        "calm": f"Calm, unhurried {language_style} delivery.",
+        "news": f"Clear, composed {language_style} newsreader delivery.",
+        "debate": f"Confident, emphatic {language_style} debate delivery without shouting.",
+    }
+    body = {
+        "model": model,
+        "input": [{
+            "type": "user_input",
+            "content": [{
+                "type": "text",
+                "text": text,
+                "annotations": [{
+                    "type": "speech_metadata",
+                    "style": styles.get(tone, styles["conversational"]),
+                }],
+            }],
+        }],
+        "response_format": {"type": "audio"},
+        "generation_config": {"speech_config": [{"voice": voice}]},
+    }
+    response = _tts_http_post(
+        "https://generativelanguage.googleapis.com/v1beta/interactions",
+        headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+        json_body=body, label="GEMINI_TTS", attempts=2,
+    )
+    data = response.json()
+    audio_data = (data.get("output_audio") or {}).get("data")
+    if not audio_data:
+        for step in data.get("steps") or []:
+            if step.get("type") != "model_output":
+                continue
+            for part in step.get("content") or []:
+                if part.get("type") == "audio" and part.get("data"):
+                    audio_data = part["data"]
+    if not audio_data:
+        raise RuntimeError("Gemini TTS response contained no audio data.")
+    try:
+        audio = base64.b64decode(audio_data, validate=True)
+    except Exception as exc:
+        raise RuntimeError("Gemini TTS returned invalid base64 audio.") from exc
+    if not audio.startswith(b"RIFF"):
+        raise RuntimeError("Gemini TTS response was not a WAV file.")
+    print(
+        f"GEMINI_TTS_SUCCESS: model={model}; voice={voice}; bytes={len(audio)}",
+        flush=True,
+    )
+    return audio
+
+
+def tts_chunk_pcm(text, voice, language="hi-IN", tone="conversational"):
+    """Try Edge, then NVIDIA, then Gemini for this chunk only."""
+    profile = language_profile(language)
+    edge_voice = profile["voices"][0 if voice == "HOST" else 1]
+    try:
+        audio = edge_tts_mp3(text, edge_voice, tone=tone, speaker=voice)
+        pcm = wav_to_pcm(audio)
+        if not pcm:
+            raise RuntimeError("Edge TTS audio decoded to empty PCM.")
+        print(f"TTS_PROVIDER_SELECTED: provider=Edge; speaker={voice}", flush=True)
+        return pcm
+    except Exception as edge_error:
+        edge_error_name = type(edge_error).__name__
+        print(
+            f"TTS_PROVIDER_FAILED: provider=Edge; error={edge_error_name}; "
+            f"detail={redact_text(edge_error)}",
+            flush=True,
+        )
+
+    nvidia_language = os.getenv("NVIDIA_TTS_LANGUAGE", "hi-IN").strip() or "hi-IN"
+    if language == "hi-IN" and nvidia_language == "hi-IN":
+        nvidia_voice = os.getenv(
+            "NVIDIA_TTS_HOST_VOICE" if voice == "HOST" else "NVIDIA_TTS_GUEST_VOICE",
+            "Magpie-Multilingual.HI-IN.Sofia" if voice == "HOST"
+            else "Magpie-Multilingual.HI-IN.Jason",
+        ).strip()
+        try:
+            audio = nvidia_tts_wav(text, nvidia_voice, language=nvidia_language)
+            pcm = wav_to_pcm(audio)
+            if not pcm:
+                raise RuntimeError("NVIDIA TTS audio decoded to empty PCM.")
+            print(f"TTS_PROVIDER_SELECTED: provider=NVIDIA; speaker={voice}", flush=True)
+            return pcm
+        except Exception as nvidia_error:
+            print(
+                f"TTS_PROVIDER_FAILED: provider=NVIDIA; error={type(nvidia_error).__name__}; "
+                f"detail={redact_text(nvidia_error)}",
+                flush=True,
+            )
+    else:
+        print(
+            f"NVIDIA_TTS_SKIPPED: language={language}; configured Magpie voices are Hindi",
+            flush=True,
+        )
+
+    gemini_voice = os.getenv(
+        "GEMINI_TTS_HOST_VOICE" if voice == "HOST" else "GEMINI_TTS_GUEST_VOICE",
+        "Kore" if voice == "HOST" else "Puck",
+    ).strip()
+    try:
+        audio = gemini_tts_wav(text, gemini_voice, tone=tone, language=language)
+        pcm = wav_to_pcm(audio)
+        if not pcm:
+            raise RuntimeError("Gemini TTS audio decoded to empty PCM.")
+        print(f"TTS_PROVIDER_SELECTED: provider=Gemini; speaker={voice}", flush=True)
+        return pcm
+    except Exception as gemini_error:
+        print(
+            f"TTS_PROVIDER_FAILED: provider=Gemini; error={type(gemini_error).__name__}; "
+            f"detail={redact_text(gemini_error)}",
+            flush=True,
+        )
+        raise RuntimeError(
+            "All TTS providers failed for this audio chunk "
+            f"(Edge={edge_error_name}, "
+            f"NVIDIA={'failed' if language == 'hi-IN' and nvidia_language == 'hi-IN' else 'skipped'}, "
+            f"Gemini={type(gemini_error).__name__})."
+        ) from gemini_error
 
 
 def tts_pcm(text, voice, language="hi-IN", tone="conversational"):
-    """Convert selected Edge neural voice audio into 48 kHz stereo PCM."""
+    """Convert each text chunk through Edge -> NVIDIA -> Gemini into 48 kHz stereo PCM."""
     chunks = split_tts_text(text)
     pcm_parts = []
-    profile = language_profile(language)
-    voice_name = profile["voices"][0 if voice == "HOST" else 1]
     for index, chunk in enumerate(chunks, start=1):
         print(
-            f"EDGE_TTS_CHUNK: {index}/{len(chunks)}; chars={len(chunk)}; "
-            f"voice={voice_name}; language=hi-IN",
+            f"TTS_CHUNK: {index}/{len(chunks)}; chars={len(chunk)}; "
+            f"speaker={voice}; language={language}",
             flush=True,
         )
-        audio = edge_tts_mp3(chunk, voice_name, tone=tone, speaker=voice)
-        pcm_parts.append(wav_to_pcm(audio))
+        pcm_parts.append(tts_chunk_pcm(chunk, voice, language=language, tone=tone))
     return b"".join(pcm_parts)
 
 
@@ -1270,13 +1537,13 @@ def run():
                     raise RuntimeError(speaker + " returned an empty turn.")
                 history.append({"speaker": speaker, "text": speech})
                 voice = "HOST" if turn % 2 == 0 else "GUEST"
-                profile = language_profile(args.language)
-                voice_name = profile["voices"][0 if voice == "HOST" else 1]
-                audio = edge_tts_mp3(speech[:1800], voice_name, tone=args.tone, speaker=voice)
+                spoken_text = tts_pronunciation_text(speech) if args.language == "hi-IN" else speech
+                pcm = tts_pcm(spoken_text, voice, language=args.language, tone=args.tone)
+                audio = pcm_to_mp3(pcm)
                 output = test_audio_dir / (speaker.lower() + ".mp3")
                 test_audio_dir.mkdir(parents=True, exist_ok=True)
                 output.write_bytes(audio)
-                print(f"EDGE_TTS_SAMPLE_READY: {output.name} ({len(audio)} bytes)")
+                print(f"TTS_SAMPLE_READY: {output.name} ({len(audio)} bytes)")
             print(f"PODCAST_TURNS_COMPLETED: {args.turns}")
             return
 
