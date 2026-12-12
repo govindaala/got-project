@@ -1314,7 +1314,9 @@ def run():
         if not successful:
             raise RuntimeError("All selected publishing destinations failed. See per-platform errors above.")
         print("PUBLISHING_SUCCEEDED: " + ", ".join(successful), flush=True)
-        covered_questions = min(len(questions), (turn + 3) // 4)\n        print(f"DISCUSSION_QUESTION_COVERAGE: {covered_questions}/{len(questions)} planned main questions", flush=True)\n        print(f"PODCAST_TURNS_COMPLETED: {turn}; source_audio_prepared={produced_seconds / 60:.1f}m; playback_speed={args.playback_speed:g}x", flush=True)
+        covered_questions = min(len(questions), (turn + 3) // 4)
+        print(f"DISCUSSION_QUESTION_COVERAGE: {covered_questions}/{len(questions)} planned main questions", flush=True)
+        print(f"PODCAST_TURNS_COMPLETED: {turn}; source_audio_prepared={produced_seconds / 60:.1f}m; playback_speed={args.playback_speed:g}x", flush=True)
     finally:
         if audio_pipe:
             audio_pipe.close()
