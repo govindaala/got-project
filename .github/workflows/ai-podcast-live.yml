@@ -133,12 +133,20 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Cache offline Argos English-Hindi model
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.local/share/argos-translate
+            ~/.cache/argos-translate
+          key: argos-en-hi-${{ runner.os }}-python311-v1
+
       - name: Install podcast dependencies
         run: python -m pip install -r podcast/requirements.txt
 
       - name: Validate Python syntax
         run: |
-          python -m py_compile podcast/worker.py podcast/media_assets.py podcast/discussion.py
+          python -m py_compile podcast/worker.py podcast/media_assets.py podcast/discussion.py podcast/translation.py
           python -m unittest discover -s podcast -p 'test_*.py'
 
       - name: Run podcast dry-run or live broadcast

@@ -17,10 +17,11 @@ def raise_no_audio(coroutine):
 class TTSFallbackTests(unittest.TestCase):
     @patch("worker.time.sleep")
     @patch("worker.asyncio.run", side_effect=raise_no_audio)
-    def test_edge_no_audio_is_not_retried(self, _run, sleep):
+    def test_edge_no_audio_is_retried_before_fallback(self, run, sleep):
         with self.assertRaises(NoAudioReceived):
             edge_tts_mp3("यह वाक्य है।", "hi-IN-SwaraNeural")
-        sleep.assert_not_called()
+        self.assertEqual(run.call_count, 3)
+        self.assertEqual(sleep.call_count, 2)
 
     @patch("worker.gemini_tts_wav")
     @patch("worker.wav_to_pcm", return_value=b"nvidia-pcm")
@@ -96,3 +97,4 @@ class TTSFallbackTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
