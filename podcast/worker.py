@@ -241,7 +241,7 @@ def generate_complete_speech(speaker, prompt, history):
         print(f"AI_SPEECH_RETRY: speaker={speaker}; attempt={attempt}/3; reason={last_reason}", flush=True)
         prompt += (
             "\nपिछला आउटपुट अधूरा या कट गया था। नया उत्तर शुरू से पूरा लिखें। "
-            "90-150 पूरे हिंदी शब्द लिखें और आखिरी वाक्य पूरा करें। "
+            "90-150 पूरे शब्द लिखें और चुनी गई भाषा में आखिरी वाक्य पूरा करें। "
             '{"speech":"पूरा बोला जाने वाला उत्तर","search_query":""}। केवल वैध JSON दें।'
         )
     raise RuntimeError(f"{speaker} could not produce a complete Hindi speech turn after 3 attempts: {last_reason}")
@@ -1147,7 +1147,7 @@ def run():
             background = None
         build_thumbnail(background, thumbnail, args.topic)
         subtitle_path = prepared_dir / "episode_subtitles.srt"
-        write_hindi_srt(history, turn_durations, subtitle_path, args.playback_speed)
+        write_hindi_srt(history, turn_durations, subtitle_path, args.playback_speed, args.language)
         cover = prepared_dir / "live_cover.png"
         from PIL import Image
         Image.open(thumbnail).convert("RGB").save(cover, "PNG")
@@ -1267,7 +1267,7 @@ def run():
         if not successful:
             raise RuntimeError("All selected publishing destinations failed. See per-platform errors above.")
         print("PUBLISHING_SUCCEEDED: " + ", ".join(successful), flush=True)
-        print(f"PODCAST_TURNS_COMPLETED: {turn}; source_audio_prepared={produced_seconds / 60:.1f}m; playback_speed={args.playback_speed:g}x", flush=True)
+        covered_questions = min(len(questions), (turn + 3) // 4)\n        print(f"DISCUSSION_QUESTION_COVERAGE: {covered_questions}/{len(questions)} planned main questions", flush=True)\n        print(f"PODCAST_TURNS_COMPLETED: {turn}; source_audio_prepared={produced_seconds / 60:.1f}m; playback_speed={args.playback_speed:g}x", flush=True)
     finally:
         if audio_pipe:
             audio_pipe.close()
