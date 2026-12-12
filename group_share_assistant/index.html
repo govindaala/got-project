@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facebook Group Share Assistant</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui,sans-serif}body{margin:0;background:#101827;color:#eef3fb}
+main{max-width:760px;margin:24px auto;padding:18px}h1{font-size:1.45rem}p,.muted{color:#b8c5d8;line-height:1.5}
+.card{background:#1b2940;border:1px solid #34445d;border-radius:14px;padding:16px;margin:14px 0}
+label{display:block;font-weight:650;margin:12px 0 6px}textarea,input{box-sizing:border-box;width:100%;background:#0d1727;color:#fff;border:1px solid #52647e;border-radius:9px;padding:12px;font:inherit}
+textarea{min-height:110px}button{border:0;border-radius:9px;padding:12px 16px;margin:6px 6px 6px 0;font-weight:700;background:#3478e5;color:white}
+button.secondary{background:#42536b}button:disabled{opacity:.45}
+#status{font-weight:650}.warning{border-left:4px solid #e2a23b;padding-left:12px}
+.item{padding:12px 0;border-bottom:1px solid #34445d}.item a{color:#9bc4ff}
+small{color:#aebbd0}
+</style></head>
+<body><main>
+<h1>Facebook Group Share Assistant</h1>
+<p>यह सहायक आपके मौजूदा Facebook Live को बंद या बदलता नहीं है। यह समूहों को एक-एक करके खोलता है और पोस्ट का संदेश कॉपी करता है। अंतिम Post आपको Facebook में स्वयं दबाना होगा।</p>
+<div class="card warning"><strong>API सीमा:</strong> Meta का आधिकारिक <code>/me/groups</code> endpoint समूहों में publish नहीं कर सकता। इसलिए यह ऐप आपके सभी समूह अपने-आप नहीं निकाल सकता और न ही API से पोस्ट कर सकता है। <a href="https://developers.facebook.com/docs/graph-api/reference/user/groups/" target="_blank" rel="noopener">Meta दस्तावेज़</a> देखें।</div>
+<div class="card">
+<label for="live">आपके चल रहे Facebook Live का लिंक</label><input id="live" type="url" placeholder="https://www.facebook.com/....">
+<label for="caption">पोस्ट संदेश</label><textarea id="caption">हमारा लाइव AI Podcast अभी चल रहा है। समय मिले तो जुड़ें, देखें और अपनी राय कमेंट में बताएं।</textarea>
+<label for="groups">अपने Facebook Groups के लिंक (हर लाइन में एक)</label><textarea id="groups" placeholder="https://www.facebook.com/groups/...."></textarea>
+<p class="muted">ग्रुप लिंक Facebook ऐप/ब्राउज़र से कॉपी करके यहाँ पेस्ट करें। निजी ग्रुप भी तभी खुलेंगे जब आपका अकाउंट सदस्य हो।</p>
+<button id="load">लिंक जाँचें</button>
+</div>
+<div class="card" id="queueCard" hidden>
+<div id="status">0 समूह</div><div id="current" class="item"></div>
+<button id="open" disabled>पहला / अगला ग्रुप खोलें</button>
+<button id="copy" class="secondary">संदेश कॉपी करें</button>
+<button id="done" class="secondary" disabled>इस ग्रुप में पोस्ट कर दिया / आगे बढ़ें</button>
+<div id="list"></div>
+</div>
+<p><small>सुरक्षा: यह पेज Facebook पासवर्ड, Cookie या Access Token नहीं माँगता और किसी पोस्ट को अपने-आप प्रकाशित नहीं करता।</small></p>
+</main>
+<script>
+(() => {
+ const $=id=>document.getElementById(id); let groups=[],index=0;
+ const cleanUrl=value=>{try{const u=new URL(value.trim());return /^https?:$/.test(u.protocol)&&/(^|\\.)facebook\\.com$/.test(u.hostname)?u.href:null}catch{return null}};
+ function render(){
+  $('queueCard').hidden=!groups.length;
+  $('status').textContent=groups.length?('कुल '+groups.length+' समूह · '+Math.min(index+1,groups.length)+' / '+groups.length):'कोई वैध ग्रुप लिंक नहीं';
+  $('current').textContent=groups[index]||'सभी समूहों की सूची पूरी हुई।';
+  $('open').disabled=index>=groups.length;$('done').disabled=index>=groups.length;
+  $('open').textContent=index===0?'पहला ग्रुप खोलें':'अगला ग्रुप खोलें';
+  $('list').innerHTML=groups.map((g,i)=>'<div class="item">'+(i<index?'✓ ':'')+(i+1)+'. '+g.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</div>').join('');
+ }
+ $('load').onclick=()=>{
+  const live=cleanUrl($('live').value); if(!live){alert('पहले वैध Facebook Live लिंक डालें।');return}
+  const raw=$('groups').value.split(/\\r?\\n/).map(cleanUrl).filter(Boolean);
+  groups=[...new Set(raw)]; index=0;
+  if(!groups.length){alert('कम-से-कम एक वैध Facebook Group URL डालें।');return}
+  $('caption').value=$('caption').value.trim()+'\\n\\nLive देखें: '+live;render();
+ };
+ $('open').onclick=()=>{if(index<groups.length)window.open(groups[index],'_blank','noopener');};
+ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('caption').value);$('status').textContent='पोस्ट संदेश कॉपी हो गया।'}catch{$('status').textContent='कॉपी नहीं हुआ—संदेश को हाथ से कॉपी करें।'}};
+ $('done').onclick=()=>{index++;render();};
+})();
+</script></body></html>
