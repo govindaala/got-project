@@ -33,7 +33,7 @@ class TTSFallbackTests(unittest.TestCase):
     @patch("worker.nvidia_tts_wav", side_effect=RuntimeError("NVIDIA HTTP 400"))
     @patch("worker.edge_tts_mp3", side_effect=RuntimeError("Edge no audio"))
     def test_gemini_is_used_only_after_edge_and_nvidia_fail(
-        self, _edge, nvidia, _decode, gemini
+        self, _edge, nvidia, gemini, _decode
     ):
         pcm = tts_chunk_pcm("यह हिंदी वाक्य है।", "GUEST", language="hi-IN")
         self.assertEqual(pcm, b"gemini-pcm")
@@ -46,7 +46,7 @@ class TTSFallbackTests(unittest.TestCase):
     @patch("worker.edge_tts_mp3", side_effect=[RuntimeError("Edge no audio"), b"edge-mp3"])
     @patch("worker.gemini_tts_wav")
     def test_next_chunk_starts_again_with_edge(
-        self, _split, _decode, _nvidia, edge, gemini
+        self, gemini, edge, _nvidia, _decode, _split
     ):
         pcm = tts_pcm("दो हिस्सों का टेक्स्ट", "HOST", language="hi-IN")
         self.assertEqual(pcm, b"nvidia-pcmedge-pcm")
