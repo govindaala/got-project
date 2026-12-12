@@ -407,7 +407,7 @@ def edge_tts_mp3(text, voice_name, tone="conversational", speaker="HOST"):
             print(f"EDGE_TTS_SUCCESS: voice={voice_name}; chars={len(text)}; bytes={len(audio)}; attempt={attempt}", flush=True)
             return audio
         except Exception as exc:
-            delay = min(120, 2 ** min(attempt, 7))
+            delay = 5.0
             print(f"EDGE_TTS_RETRY: {type(exc).__name__}: {redact_text(exc)}; attempt={attempt}; waiting={delay}s", flush=True)
             time.sleep(delay)
         finally:
