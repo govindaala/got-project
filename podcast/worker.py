@@ -141,19 +141,27 @@ def post_with_retry(url, *, headers=None, json=None, files=None, timeout=90,
     raise RuntimeError(label + " request failed after retries.")
 
 
-def exa_search(query, count=5):
+def exa_search(query, count=5, freshness_days=7):
+    """Search current reporting and retain publication dates for fact-aware dialogue."""
     key = need("EXA_API_KEY")
+    days = max(1, min(int(freshness_days), 30))
+    published_after = time.strftime(
+        "%Y-%m-%dT%H:%M:%S.000Z", time.gmtime(time.time() - days * 86400)
+    )
     response = post_with_retry(
         "https://api.exa.ai/search",
         headers={"x-api-key": key, "Content-Type": "application/json"},
-        json={"query": query, "type": "auto", "numResults": count,
-              "contents": {"text": {"maxCharacters": 1800}}},
+        json={"query": query + " latest developments current news",
+              "type": "auto", "numResults": count,
+              "startPublishedDate": published_after,
+              "contents": {"text": {"maxCharacters": 2200}}},
         timeout=35, label="EXA_SEARCH", retry_forever=True,
     )
     response.raise_for_status()
     items = response.json().get("results", [])
     return [{"title": x.get("title", ""), "url": x.get("url", ""),
-             "text": (x.get("text") or "")[:1800]} for x in items]
+             "published_date": x.get("publishedDate", ""),
+             "text": (x.get("text") or "")[:2200]} for x in items]
 
 
 def gemini_text(prompt, history):
