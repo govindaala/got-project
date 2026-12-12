@@ -739,7 +739,8 @@ def translate_turn_to_hindi(text):
     """Translate locally with Argos; no Gemini or other translation API is called."""
     return translate_english_to_hindi(text)
 
-def _wrap_caption(text, width=39):
+def _wrap_caption(text, width=31):
+    """Wrap Devanagari captions conservatively for the 535px text column."""
     words = str(text or "").split()
     lines, current = [], ""
     for word in words:
@@ -755,7 +756,7 @@ def _wrap_caption(text, width=39):
 
 
 def write_live_speaker_panels(history, overlay_dir):
-    """Atomically refresh two independent Hindi transcript files read by FFmpeg drawtext."""
+    """Refresh compact per-speaker captions; new turns push older lines upward."""
     overlay_dir = Path(overlay_dir)
     overlay_dir.mkdir(parents=True, exist_ok=True)
     for speaker, filename in (("GEMINI", "gemini_hindi.txt"), ("NVIDIA", "nvidia_hindi.txt")):
@@ -763,9 +764,11 @@ def write_live_speaker_panels(history, overlay_dir):
                    if item.get("speaker") == speaker and item.get("hindi_text")]
         lines = []
         for entry in entries[-3:]:
-            lines.extend(_wrap_caption(entry, 39))
+            lines.extend(_wrap_caption(entry, 31))
             lines.append("")
-        content = "\n".join(lines[-16:]) or "बातचीत शुरू होने की प्रतीक्षा है..."
+        # Ten lines at 29px with 10px spacing stay inside the 482px caption area.
+        # Keeping the newest lines makes each new turn visibly scroll older text upward.
+        content = "\n".join(lines[-10:]) or "बातचीत शुरू होने की प्रतीक्षा है..."
         target = overlay_dir / filename
         temp = target.with_suffix(".tmp")
         temp.write_text(content, encoding="utf-8")
@@ -1399,13 +1402,16 @@ def build_ffmpeg_command(targets, cover_path, duration_seconds=None, playback_sp
         left = str(overlay_dir / "gemini_hindi.txt").replace("\\", "/").replace(":", "\\:")
         right = str(overlay_dir / "nvidia_hindi.txt").replace("\\", "/").replace(":", "\\:")
         font = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf"
+        heading_font = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
         vf = (
-            "drawbox=x=35:y=135:w=590:h=545:color=black@0.58:t=fill,"
-            "drawbox=x=655:y=135:w=590:h=545:color=black@0.58:t=fill,"
-            "drawtext=fontfile=" + font + ":text='GEMINI':fontcolor=0x65C8FF:fontsize=27:x=55:y=150,"
-            "drawtext=fontfile=" + font + ":text='NVIDIA':fontcolor=0x8FEA75:fontsize=27:x=675:y=150,"
-            "drawtext=fontfile=" + font + ":textfile=" + left + ":reload=1:expansion=none:fontcolor=white:fontsize=23:line_spacing=9:x=55:y=198,"
-            "drawtext=fontfile=" + font + ":textfile=" + right + ":reload=1:expansion=none:fontcolor=white:fontsize=23:line_spacing=9:x=675:y=198,"
+            "drawbox=x=35:y=135:w=590:h=545:color=black@0.90:t=fill,"
+            "drawbox=x=655:y=135:w=590:h=545:color=black@0.90:t=fill,"
+            "drawbox=x=35:y=135:w=590:h=545:color=0x39BDEB@0.95:t=3,"
+            "drawbox=x=655:y=135:w=590:h=545:color=0x8FEA75@0.95:t=3,"
+            "drawtext=fontfile=" + heading_font + ":text='GEMINI':fontcolor=0x65C8FF:fontsize=29:x=55:y=150,"
+            "drawtext=fontfile=" + heading_font + ":text='NVIDIA':fontcolor=0x8FEA75:fontsize=29:x=675:y=150,"
+            "drawtext=fontfile=" + font + ":textfile=" + left + ":reload=1:expansion=none:text_shaping=1:fontcolor=white:fontsize=29:line_spacing=10:x=55:y=198,"
+            "drawtext=fontfile=" + font + ":textfile=" + right + ":reload=1:expansion=none:text_shaping=1:fontcolor=white:fontsize=29:line_spacing=10:x=675:y=198,"
         )
         command[command.index("-vf") + 1] = vf + command[command.index("-vf") + 1]
     for target in targets:
