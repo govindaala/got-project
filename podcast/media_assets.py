@@ -86,7 +86,7 @@ def write_hindi_srt(history, durations, output_path, playback_speed=1.5):
         speaker = "होस्ट" if index % 2 == 0 else "गेस्ट"
         spoken = str(item.get("text", "")).strip()
         if spoken:
-            sentences = [part.strip() for part in re.split(r"(?<=[।!?])\\s+", spoken) if part.strip()]
+            sentences = [part.strip() for part in re.split(r"(?<=[।!?])\s+", spoken) if part.strip()]
             chunks = []
             for sentence in sentences:
                 words, current = sentence.split(), ""
@@ -109,5 +109,5 @@ def write_hindi_srt(history, durations, output_path, playback_speed=1.5):
                 cue += 1
                 offset += part_duration
         cursor += duration
-    Path(output_path).write_text("\\n".join(rows), encoding="utf-8")
+    Path(output_path).write_text("\n".join(rows), encoding="utf-8")
     return output_path
