@@ -1271,7 +1271,8 @@ def make_cover(path, topic):
     small = ImageFont.truetype(font_path, 34)
     hindi = ImageFont.truetype(hindi_path, 34) if Path(hindi_path).exists() else small
     draw.rounded_rectangle((35, 35, 1245, 685), radius=32, outline=(0, 185, 255), width=5)
-    draw.text((75, 90), "GEMINI  •  HOST", font=small, fill=(90, 190, 255))    draw.text((790, 90), "NVIDIA  •  GUEST", font=small, fill=(120, 235, 100))
+    draw.text((75, 90), "GEMINI  •  HOST", font=small, fill=(90, 190, 255))
+    draw.text((790, 90), "NVIDIA  •  GUEST", font=small, fill=(120, 235, 100))
     draw.line((640, 150, 640, 560), fill=(70, 95, 140), width=3)
     draw.text((80, 260), "AI PODCAST", font=font, fill="white")
     draw.text((80, 350), "LIVE DEBATE", font=small, fill=(255, 205, 40))
