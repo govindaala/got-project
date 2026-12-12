@@ -130,5 +130,6 @@ jobs:
             podcast_prepared_audio/*.pcm
             podcast_prepared_audio/**/*.json
             podcast_prepared_audio/*.json
+            podcast_prepared_audio/got_ai_podcast_episode.mp4
           if-no-files-found: ignore
           retention-days: 7
