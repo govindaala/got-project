@@ -636,6 +636,8 @@ class RetryingLiveAudio:
         self.finished = threading.Event()
         self.thread = threading.Thread(target=self._run, daemon=True)
         self.process = None
+        self.connected_once = False
+        self.completed = False
         self.thread.start()
 
     def add_file(self, path):
@@ -657,6 +659,7 @@ class RetryingLiveAudio:
                 try:
                     self.process = start_ffmpeg([self.target], self.cover_path,
                                                  None, self.playback_speed, None)
+                    self.connected_once = True
                     print(f"{self.label}_LIVE_FFMPEG_CONNECTED: attempt={attempt}", flush=True)
                 except Exception as exc:
                     print(f"{self.label}_LIVE_START_RETRY: {redact_text(exc)}", flush=True)
@@ -705,6 +708,7 @@ class RetryingLiveAudio:
             try:
                 self.process.stdin.close()
                 code = self.process.wait(timeout=60)
+                self.completed = (code == 0 and self.connected_once)
                 if code:
                     print(f"{self.label}_FFMPEG_FINAL_EXIT: code={code}", flush=True)
             except Exception as exc:
@@ -1395,7 +1399,6 @@ def run():
 
         # Send the prepared buffer, then keep generating turns while Live consumes them.
         for audio_path in initial_files:
-            pcm = Path(audio_path).read_bytes()
             for pipe in live_audio_pipes:
                 pipe.add_file(audio_path)
         while produced_seconds < source_target_seconds:
@@ -1405,7 +1408,6 @@ def run():
                                                args.language, args.tone, questions)
             initial_files.append(path)
             turn_durations.append(seconds)
-            pcm = Path(path).read_bytes()
             for pipe in live_audio_pipes:
                 pipe.add_file(path)
             produced_seconds += seconds
@@ -1416,8 +1418,13 @@ def run():
             pipe.close()
         live_audio_pipes.clear()
         for platform, pipe, share_url in live_jobs:
-            outcomes[platform] = {"status": "Live stream completed", "url": share_url}
-            print(f"LIVE_STREAM_COMPLETED: {platform}", flush=True)
+            if pipe.completed:
+                outcomes[platform] = {"status": "Live stream completed", "url": share_url}
+                print(f"LIVE_STREAM_COMPLETED: {platform}", flush=True)
+            else:
+                outcomes[platform] = {"status": "Live stream failed; trying normal video upload",
+                                      "error": "FFmpeg did not report a successful stream shutdown."}
+                print(f"LIVE_STREAM_NOT_CONFIRMED: {platform}", flush=True)
 
         # The archive is rendered after the live audio has been generated; it retains subtitles.
         subtitle_path = prepared_dir / "episode_subtitles.srt"
