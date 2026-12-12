@@ -1,9 +1,10 @@
 import io
+import base64
 import unittest
 from contextlib import redirect_stdout
 
 from worker import build_ffmpeg_command, select_target_page, facebook_live_endpoint, _drain_ffmpeg_stderr, pcm_duration_seconds, tts_pronunciation_text
-from media_assets import write_hindi_srt
+from media_assets import decode_nvidia_image_response, write_hindi_srt
 from pathlib import Path
 import tempfile
 
@@ -71,6 +72,21 @@ class LiveOutputTests(unittest.TestCase):
         vf = command[command.index("-vf") + 1]
         self.assertIn("subtitles=captions.srt", vf)
         self.assertIn("Noto Sans Devanagari", vf)
+
+    def test_nvidia_thumbnail_rejects_non_success_finish_reason(self):
+        payload = {"artifacts": [{"finishReason": "CONTENT_FILTERED", "base64": "bm90LWEtanBlZw=="}]}
+        with self.assertRaisesRegex(RuntimeError, "CONTENT_FILTERED"):
+            decode_nvidia_image_response(payload)
+
+    def test_nvidia_thumbnail_validates_decoded_image_bytes(self):
+        from PIL import Image
+        image_buffer = io.BytesIO()
+        Image.new("RGB", (8, 8), (10, 20, 30)).save(image_buffer, format="JPEG")
+        payload = {"artifacts": [{
+            "finishReason": "SUCCESS",
+            "base64": base64.b64encode(image_buffer.getvalue()).decode("ascii"),
+        }]}
+        self.assertTrue(decode_nvidia_image_response(payload).startswith(b"\\xff\\xd8"))
 
     def test_hindi_srt_uses_playback_speed_for_timing(self):
         with tempfile.TemporaryDirectory() as directory:
