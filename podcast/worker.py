@@ -623,6 +623,104 @@ class AudioPipe:
             pass
 
 
+
+class RetryingLiveAudio:
+    """Queue prepared PCM files for one RTMP destination; reconnect FFmpeg on stream loss."""
+    def __init__(self, target, cover_path, duration_seconds, playback_speed, label):
+        self.target = target
+        self.cover_path = cover_path
+        self.duration_seconds = duration_seconds
+        self.playback_speed = playback_speed
+        self.label = label
+        self.items = queue.Queue(maxsize=1800)  # File paths, not PCM bytes: bounded memory use.
+        self.finished = threading.Event()
+        self.thread = threading.Thread(target=self._run, daemon=True)
+        self.process = None
+        self.connected_once = False
+        self.completed = False
+        self.thread.start()
+
+    def add_file(self, path):
+        self.items.put(Path(path))
+
+    def _run(self):
+        attempt = 0
+        source = None
+        pending = None
+        while True:
+            if self.process is None or self.process.poll() is not None:
+                if self.process is not None:
+                    print(f"{self.label}_FFMPEG_EXIT: code={self.process.returncode}; reconnecting", flush=True)
+                attempt += 1
+                delay = min(300, 2 ** min(attempt, 8)) + random.uniform(0.2, 2.0)
+                if attempt > 1:
+                    print(f"{self.label}_LIVE_RETRY: attempt={attempt}; waiting={delay:.1f}s", flush=True)
+                    time.sleep(delay)
+                try:
+                    self.process = start_ffmpeg([self.target], self.cover_path,
+                                                 None, self.playback_speed, None)
+                    self.connected_once = True
+                    print(f"{self.label}_LIVE_FFMPEG_CONNECTED: attempt={attempt}", flush=True)
+                except Exception as exc:
+                    print(f"{self.label}_LIVE_START_RETRY: {redact_text(exc)}", flush=True)
+                    continue
+            if source is None and pending is None:
+                try:
+                    item = self.items.get(timeout=0.5)
+                except queue.Empty:
+                    if self.finished.is_set():
+                        break
+                    continue
+                if item is None:
+                    break
+                try:
+                    source = Path(item).open("rb")
+                except OSError as exc:
+                    print(f"{self.label}_AUDIO_FILE_RETRY: {type(exc).__name__}; file={Path(item).name}", flush=True)
+                    self.items.put(item)
+                    time.sleep(2)
+                    continue
+            if pending is None and source is not None:
+                pending = source.read(3840)
+                if not pending:
+                    source.close()
+                    source = None
+                    continue
+            try:
+                self.process.stdin.write(pending)
+                self.process.stdin.flush()
+                pending = None
+                attempt = 0
+            except (BrokenPipeError, OSError, ValueError) as exc:
+                print(f"{self.label}_LIVE_WRITE_RETRY: {type(exc).__name__}; retaining current audio chunk", flush=True)
+                try:
+                    self.process.terminate()
+                    self.process.wait(timeout=10)
+                except Exception:
+                    try:
+                        self.process.kill()
+                    except Exception:
+                        pass
+                self.process = None
+        if source is not None:
+            source.close()
+        if self.process is not None:
+            try:
+                self.process.stdin.close()
+                code = self.process.wait(timeout=60)
+                self.completed = (code == 0 and self.connected_once)
+                if code:
+                    print(f"{self.label}_FFMPEG_FINAL_EXIT: code={code}", flush=True)
+            except Exception as exc:
+                print(f"{self.label}_FFMPEG_CLOSE_WARNING: {type(exc).__name__}", flush=True)
+
+    def close(self):
+        self.finished.set()
+        self.items.put(None)
+        self.thread.join()
+
+
+
 def youtube_client():
     client_raw = need("YT_CLIENT_SECRETS_JSON")
     token_raw = os.getenv("YT_TOKEN_JSON", "").strip()
@@ -1098,7 +1196,9 @@ def run():
     parser.add_argument("--guest-instructions", default="")
     parser.add_argument("--research-instructions", default="")
     parser.add_argument("--turns", type=int, default=4, help="Dry-run turns")
-    parser.add_argument("--prebuffer-percent", type=int, default=100, help="All audio must be prepared before Live starts.")
+    parser.add_argument("--prebuffer-mode", choices=("percent", "minutes"), default="percent", help="Prepare a percentage of the episode or a fixed number of minutes before Live.")
+    parser.add_argument("--prebuffer-percent", type=int, choices=(25, 50, 75, 100), default=25)
+    parser.add_argument("--prebuffer-minutes", type=int, choices=(15, 30, 45, 60), default=15)
     parser.add_argument("--playback-speed", type=float, default=1.0, help="Speech playback speed (0.5-2.0); default natural 1.0x.")
     parser.add_argument("--language", choices=("hi-IN", "en-IN", "en-US"), default="hi-IN")
     parser.add_argument("--subtitle-language", choices=("same", "hi-IN", "en-IN", "en-US"), default="same")
@@ -1116,8 +1216,6 @@ def run():
     args = parser.parse_args()
     if not 1 <= args.duration_minutes <= 180:
         raise ValueError("duration-minutes must be between 1 and 180.")
-    if args.prebuffer_percent != 100:
-        raise ValueError("prebuffer-percent must be 100: the complete episode is prepared before Live starts.")
     if not 0.5 <= args.playback_speed <= 2.0:
         raise ValueError("playback-speed must be between 0.5 and 2.0.")
     print("PODCAST_TOPIC: " + args.topic)
@@ -1149,6 +1247,7 @@ def run():
     history = []
     live_proc = None
     audio_pipe = None
+    live_audio_pipes = []
     playback_thread = None
     audio_queue = queue.Queue(maxsize=12)
     yt = None
@@ -1182,15 +1281,19 @@ def run():
             print(f"PODCAST_TURNS_COMPLETED: {args.turns}")
             return
 
-        # Phase 1: prepare 100% of the requested runtime before creating any public Live object.
+
+        # Phase 1: prepare only the selected buffer before creating public Live objects.
         target_seconds = args.duration_minutes * 60
-        # Generate extra source audio so atempo=1.5 still gives the requested Live runtime.
-        prebuffer_seconds = target_seconds * args.playback_speed * (args.prebuffer_percent / 100.0)
+        source_target_seconds = target_seconds * args.playback_speed
+        requested_buffer = (source_target_seconds * args.prebuffer_percent / 100.0
+                            if args.prebuffer_mode == "percent"
+                            else args.prebuffer_minutes * 60 * args.playback_speed)
+        prebuffer_seconds = min(source_target_seconds, requested_buffer)
         produced_seconds = 0.0
         turn = 0
         initial_files = []
         turn_durations = []
-        print(f"PREBUFFER_START: source_audio_target={prebuffer_seconds:.0f}s ({prebuffer_seconds / 60:.1f} source minutes); playback_speed={args.playback_speed:g}x; live_target={args.duration_minutes}m", flush=True)
+        print(f"PREBUFFER_START: mode={args.prebuffer_mode}; source_audio_target={prebuffer_seconds:.0f}s ({prebuffer_seconds / 60:.1f}m); playback_speed={args.playback_speed:g}x; live_target={args.duration_minutes}m", flush=True)
         while produced_seconds < prebuffer_seconds:
             path, seconds = prepare_audio_turn(turn, args.topic, history, research, prepared_dir,
                                                args.host_model, args.host_instructions, args.guest_instructions, args.research_instructions,
@@ -1200,9 +1303,8 @@ def run():
             turn_durations.append(seconds)
             produced_seconds += seconds
             turn += 1
-        print(f"PREBUFFER_READY: {produced_seconds / 60:.1f} audio minutes prepared before Live creation", flush=True)
+        print(f"PREBUFFER_READY: {produced_seconds / 60:.1f} audio minutes prepared; creating Live now", flush=True)
 
-        # Phase 2: render a complete MP4 before creating any public broadcast.
         background = prepared_dir / "thumbnail_background.jpg"
         thumbnail = prepared_dir / "episode_thumbnail.jpg"
         try:
@@ -1212,16 +1314,9 @@ def run():
             print("NVIDIA_FLUX_UNAVAILABLE_FALLBACK: " + type(exc).__name__, flush=True)
             background = None
         build_thumbnail(background, thumbnail, args.topic)
-        subtitle_path = prepared_dir / "episode_subtitles.srt"
-        subtitle_language = args.language if args.subtitle_language == "same" else args.subtitle_language
-        subtitle_history = history if subtitle_language == args.language else translate_transcript(history, subtitle_language)
-        write_hindi_srt(subtitle_history, turn_durations, subtitle_path, args.playback_speed, subtitle_language)
         cover = prepared_dir / "live_cover.png"
         from PIL import Image
         Image.open(thumbnail).convert("RGB").save(cover, "PNG")
-        episode_mp4 = prepared_dir / "got_ai_podcast_episode.mp4"
-        render_episode_mp4(initial_files, cover, subtitle_path, episode_mp4,
-                           target_seconds, args.playback_speed)
 
         selected = []
         if args.youtube_enabled:
@@ -1237,6 +1332,7 @@ def run():
         yt_config_present = bool(os.getenv("YT_CLIENT_SECRETS_JSON", "").strip()) and (
             bool(os.getenv("YT_TOKEN", "").strip()) or bool(os.getenv("YT_TOKEN_JSON", "").strip())
         )
+        scheduled_start = None
         if args.youtube_enabled:
             try:
                 if not yt_config_present:
@@ -1275,48 +1371,70 @@ def run():
                                                 "error": redact_text(exc)}
                 print("FACEBOOK_PROFILE_LIVE_SETUP_FAILED: " + redact_text(exc), flush=True)
 
-        # Wait for YouTube's scheduled start, then stream each Live independently.
         if broadcast_id:
             while time.time() < scheduled_start:
                 time.sleep(min(5, max(1, scheduled_start - time.time())))
 
+        # Start each destination independently. Audio is queued and retained while a
+        # destination reconnects; a failed platform does not stop the other streams.
         live_jobs = []
+        destinations = []
         if broadcast_id:
-            try:
-                live_jobs.append(("YouTube", stream_mp4_to_live(episode_mp4, youtube_target), "https://www.youtube.com/watch?v=" + broadcast_id))
-            except Exception as exc:
-                outcomes["YouTube"] = {"status": "Live startup failed; trying normal video upload",
-                                       "error": redact_text(exc)}
+            destinations.append(("YouTube", youtube_target, "https://www.youtube.com/watch?v=" + broadcast_id))
         if page_targets and page_targets[0].get("destination") == "page":
-            try:
-                live_jobs.append(("Facebook Page", stream_mp4_to_live(episode_mp4, page_targets[0]["url"]), page_targets[0].get("share_url", "")))
-            except Exception as exc:
-                outcomes["Facebook Page"] = {"status": "Live startup failed; trying normal video upload",
-                                             "error": redact_text(exc)}
-
+            destinations.append(("Facebook Page", page_targets[0]["url"], page_targets[0].get("share_url", "")))
         if profile_targets:
+            destinations.append(("Facebook Profile", profile_targets[0]["url"], profile_targets[0].get("share_url", "")))
+        for platform, target, share_url in destinations:
             try:
-                live_jobs.append(("Facebook Profile", stream_mp4_to_live(episode_mp4, profile_targets[0]["url"]), profile_targets[0].get("share_url", "")))
+                pipe = RetryingLiveAudio(target, cover, target_seconds, args.playback_speed,
+                                         platform.upper().replace(" ", "_"))
+                live_audio_pipes.append(pipe)
+                live_jobs.append((platform, pipe, share_url))
             except Exception as exc:
-                outcomes["Facebook Profile"] = {"status": "Live startup failed",
-                                                "error": redact_text(exc)}
-
-        for platform, process, share_url in live_jobs:
-            try:
-                code = process.wait()
-                if code != 0:
-                    raise RuntimeError("FFmpeg live stream exited with code " + str(code))
-                outcomes[platform] = {"status": "Live stream completed", "url": share_url}
-            except Exception as exc:
-                outcomes[platform] = {"status": "Live failed; trying normal video upload",
+                outcomes[platform] = {"status": "Live startup failed; trying normal video upload",
                                       "error": redact_text(exc)}
-                print(platform.upper().replace(" ", "_") + "_LIVE_FAILED_FALLBACK_TO_VIDEO: " +
-                      redact_text(exc), flush=True)
-                if process.poll() is None:
-                    process.terminate()
-                    process.wait(timeout=20)
+        if not live_jobs:
+            print("NO_LIVE_DESTINATION_AVAILABLE: generating full MP4 for normal upload fallback", flush=True)
 
-        # Any destination that did not complete a Live gets its own normal MP4 upload.
+        # Send the prepared buffer, then keep generating turns while Live consumes them.
+        for audio_path in initial_files:
+            for pipe in live_audio_pipes:
+                pipe.add_file(audio_path)
+        while produced_seconds < source_target_seconds:
+            path, seconds = prepare_audio_turn(turn, args.topic, history, research, prepared_dir,
+                                               args.host_model, args.host_instructions, args.guest_instructions, args.research_instructions,
+                                               args.discussion_mode, args.host_ideology, args.guest_ideology,
+                                               args.language, args.tone, questions)
+            initial_files.append(path)
+            turn_durations.append(seconds)
+            for pipe in live_audio_pipes:
+                pipe.add_file(path)
+            produced_seconds += seconds
+            turn += 1
+            print(f"LIVE_GENERATION_PROGRESS: prepared={produced_seconds / 60:.1f}/{source_target_seconds / 60:.1f} source minutes", flush=True)
+
+        for pipe in live_audio_pipes:
+            pipe.close()
+        live_audio_pipes.clear()
+        for platform, pipe, share_url in live_jobs:
+            if pipe.completed:
+                outcomes[platform] = {"status": "Live stream completed", "url": share_url}
+                print(f"LIVE_STREAM_COMPLETED: {platform}", flush=True)
+            else:
+                outcomes[platform] = {"status": "Live stream failed; trying normal video upload",
+                                      "error": "FFmpeg did not report a successful stream shutdown."}
+                print(f"LIVE_STREAM_NOT_CONFIRMED: {platform}", flush=True)
+
+        # The archive is rendered after the live audio has been generated; it retains subtitles.
+        subtitle_path = prepared_dir / "episode_subtitles.srt"
+        subtitle_language = args.language if args.subtitle_language == "same" else args.subtitle_language
+        subtitle_history = history if subtitle_language == args.language else translate_transcript(history, subtitle_language)
+        write_hindi_srt(subtitle_history, turn_durations, subtitle_path, args.playback_speed, subtitle_language)
+        episode_mp4 = prepared_dir / "got_ai_podcast_episode.mp4"
+        render_episode_mp4(initial_files, cover, subtitle_path, episode_mp4,
+                           target_seconds, args.playback_speed)
+
         if args.youtube_enabled and outcomes.get("YouTube", {}).get("status") != "Live stream completed":
             try:
                 if yt is None:
@@ -1345,7 +1463,7 @@ def run():
         summary_path = os.getenv("GITHUB_STEP_SUMMARY")
         if summary_path:
             with open(summary_path, "a", encoding="utf-8") as summary:
-                summary.write("\n".join(summary_lines) + "\n")
+                summary.write("\\n".join(summary_lines) + "\\n")
         successful = [name for name, result in outcomes.items()
                       if result.get("status") in ("Live stream completed", "Normal video uploaded")]
         if not successful:
@@ -1355,6 +1473,11 @@ def run():
         print(f"DISCUSSION_QUESTION_COVERAGE: {covered_questions}/{len(questions)} planned main questions", flush=True)
         print(f"PODCAST_TURNS_COMPLETED: {turn}; source_audio_prepared={produced_seconds / 60:.1f}m; playback_speed={args.playback_speed:g}x", flush=True)
     finally:
+        for pipe in live_audio_pipes:
+            try:
+                pipe.close()
+            except Exception as exc:
+                print("LIVE_AUDIO_CLEANUP_WARNING: " + type(exc).__name__, flush=True)
         if audio_pipe:
             audio_pipe.close()
         if live_proc and live_proc.poll() is None:
