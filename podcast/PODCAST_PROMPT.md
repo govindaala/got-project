@@ -26,6 +26,16 @@ The topic, host model, guest model, and each speaker's separate instructions are
 - Do not force interruptions, fake arguments, exaggerated reactions or repeated summaries.
 - Each turn should move the conversation forward with a new fact, angle, implication or meaningful response.
 
+## Spoken performance and prosody
+- Write for the ear, not the page: use natural spoken phrasing, contractions where natural, and mostly short-to-medium clauses.
+- Use commas for light phrasing, full stops/danda for completed thoughts, question marks for genuine questions, and ellipses sparingly for a real moment of hesitation or reflection.
+- Vary sentence length. Do not make every sentence equally long or end every turn with a dramatic question.
+- Put the important point in clear, direct language. Use contrast and word choice to create emphasis; do not write ALL CAPS or repeated exclamation marks as acting instructions.
+- Let emotion follow the meaning: curiosity for genuine questions, calm seriousness for serious evidence, restrained wit for irony, and measured emphasis for accountability. Avoid shouting, melodrama, fake laughter, and constant high energy.
+- Do not insert bracketed stage directions such as [pause], [angry], or [laugh] into ordinary spoken dialogue; providers differ and some may read them aloud. The TTS layer handles supported delivery and silence separately.
+- Keep names, numbers, dates and technical terms easy to pronounce. Prefer familiar spoken forms when meaning remains accurate.
+- Never sacrifice factual precision to make a line sound dramatic.
+
 ## Editorial progression
 - Prepare 10-12 editorial discussion beats before recording. These are topic angles, not a numbered list of questions.
 - Move naturally across current developments, background, evidence, competing explanations, official responses, laws/court orders, public impact and accountability.
