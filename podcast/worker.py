@@ -18,6 +18,7 @@ import requests
 import edge_tts
 from media_assets import generate_thumbnail_background, build_thumbnail, write_hindi_srt
 from discussion import language_profile, voice_profile
+from prosody import analyze_delivery, edge_voice_settings, gemini_delivery_style, pause_after_chunk, silence_pcm
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
@@ -400,7 +401,8 @@ def split_tts_text(text, max_chars=1500):
 def edge_tts_mp3(text, voice_name, tone="conversational", speaker="HOST", attempts=3):
     """Use Edge first; retry only transient connection failures, never no-audio responses."""
     import tempfile
-    voice_settings = voice_profile(tone, speaker)
+    delivery = analyze_delivery(text, tone)
+    voice_settings = edge_voice_settings(tone, delivery)
 
     async def synthesize(path):
         communicate = edge_tts.Communicate(
@@ -556,20 +558,8 @@ def gemini_tts_wav(text, voice, tone="conversational", language="hi-IN"):
     """Generate one WAV chunk through Gemini TTS using GEMINI_API_KEY (no OAuth)."""
     key = need("GEMINI_API_KEY")
     model = os.getenv("GEMINI_TTS_MODEL", "gemini-3.8-flash-lite-tts").strip()
-    language_style = {
-        "hi-IN": "natural Indian Hindi",
-        "en-IN": "natural Indian English",
-        "en-US": "natural American English",
-    }.get(language, "natural speech in the selected language")
-    styles = {
-        "conversational": f"Warm, conversational {language_style} podcast delivery.",
-        "serious": f"Serious, measured {language_style} delivery with clear diction.",
-        "humorous": f"Light, witty, expressive {language_style} delivery; do not exaggerate.",
-        "energetic": f"Energetic, lively {language_style} podcast delivery with clear diction.",
-        "calm": f"Calm, unhurried {language_style} delivery.",
-        "news": f"Clear, composed {language_style} newsreader delivery.",
-        "debate": f"Confident, emphatic {language_style} debate delivery without shouting.",
-    }
+    delivery = analyze_delivery(text, tone)
+    style = gemini_delivery_style(tone, language, delivery)
     body = {
         "model": model,
         "input": [{
@@ -579,7 +569,7 @@ def gemini_tts_wav(text, voice, tone="conversational", language="hi-IN"):
                 "text": text,
                 "annotations": [{
                     "type": "speech_metadata",
-                    "style": styles.get(tone, styles["conversational"]),
+                    "style": style,
                 }],
             }],
         }],
@@ -695,7 +685,21 @@ def tts_pcm(text, voice, language="hi-IN", tone="conversational"):
             f"speaker={voice}; language={language}",
             flush=True,
         )
+        delivery = analyze_delivery(chunk, tone)
+        print(
+            f"TTS_PROSODY_PLAN: delivery={delivery['label']}; "
+            f"base_tone={tone}; speaker={voice}",
+            flush=True,
+        )
         pcm_parts.append(tts_chunk_pcm(chunk, voice, language=language, tone=tone))
+        pause_ms = pause_after_chunk(chunk, is_last=(index == len(chunks)))
+        if pause_ms:
+            pcm_parts.append(silence_pcm(pause_ms))
+            print(
+                f"TTS_PAUSE_INSERTED: milliseconds={pause_ms}; "
+                f"after_chunk={index}/{len(chunks)}",
+                flush=True,
+            )
     return b"".join(pcm_parts)
 
 
