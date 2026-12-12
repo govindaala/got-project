@@ -1104,9 +1104,17 @@ def run():
 
         live_jobs = []
         if broadcast_id and any(p.get("name") == "YouTube" for p in page_targets):
-            live_jobs.append(("YouTube", stream_mp4_to_live(episode_mp4, youtube_target)))
+            try:
+                live_jobs.append(("YouTube", stream_mp4_to_live(episode_mp4, youtube_target)))
+            except Exception as exc:
+                outcomes["YouTube"] = {"status": "Live startup failed; trying normal video upload",
+                                       "error": redact_text(exc)}
         if page_targets and page_targets[0].get("destination") == "page":
-            live_jobs.append(("Facebook Page", stream_mp4_to_live(episode_mp4, page_targets[0]["url"])))
+            try:
+                live_jobs.append(("Facebook Page", stream_mp4_to_live(episode_mp4, page_targets[0]["url"])))
+            except Exception as exc:
+                outcomes["Facebook Page"] = {"status": "Live startup failed; trying normal video upload",
+                                             "error": redact_text(exc)}
 
         for platform, process in live_jobs:
             try:
