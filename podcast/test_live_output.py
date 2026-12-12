@@ -86,7 +86,7 @@ class LiveOutputTests(unittest.TestCase):
             "finishReason": "SUCCESS",
             "base64": base64.b64encode(image_buffer.getvalue()).decode("ascii"),
         }]}
-        self.assertTrue(decode_nvidia_image_response(payload).startswith(b"\\xff\\xd8"))
+        self.assertTrue(decode_nvidia_image_response(payload).startswith(b"\xff\xd8"))
 
     def test_hindi_srt_uses_playback_speed_for_timing(self):
         with tempfile.TemporaryDirectory() as directory:
