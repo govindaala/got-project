@@ -34,8 +34,18 @@ on:
         required: false
         default: "Exa से हाल की खबरें, विपक्ष के आरोप, सरकारी जवाब, अदालतों के आदेश और विश्वसनीय रिपोर्ट खोजें। हर आरोप को प्रमाण से अलग रखें।"
         type: string
+      youtube_enabled:
+        description: "Publish to the connected YouTube channel"
+        required: true
+        default: true
+        type: boolean
+      facebook_page_enabled:
+        description: "Publish to the configured Facebook Page"
+        required: true
+        default: true
+        type: boolean
       go_live:
-        description: "Actually start the Facebook Page + YouTube Live broadcast (all audio/media are prepared first)"
+        description: "Publish now: use Live where available, otherwise upload the MP4 video"
         required: true
         default: false
         type: boolean
@@ -76,6 +86,7 @@ jobs:
           python -m unittest discover -s podcast -p 'test_*.py'
 
       - name: Run podcast dry-run or live broadcast
+        if: github.event_name == 'workflow_dispatch'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
@@ -96,13 +107,13 @@ jobs:
           YOUTUBE_PRIVACY: public
         run: |
           if [ "${{ inputs.go_live }}" = "true" ]; then
-            python podcast/worker.py --go-live --facebook-destination page --topic "$EPISODE_TOPIC" --duration-minutes "$EPISODE_DURATION" --host-model "$HOST_MODEL" --host-instructions "$HOST_INSTRUCTIONS" --guest-instructions "$GUEST_INSTRUCTIONS" --research-instructions "$RESEARCH_INSTRUCTIONS" --prebuffer-percent 100
+            python podcast/worker.py --go-live --youtube-enabled="${{ inputs.youtube_enabled }}" --facebook-page-enabled="${{ inputs.facebook_page_enabled }}" --facebook-destination page --topic "$EPISODE_TOPIC" --duration-minutes "$EPISODE_DURATION" --host-model "$HOST_MODEL" --host-instructions "$HOST_INSTRUCTIONS" --guest-instructions "$GUEST_INSTRUCTIONS" --research-instructions "$RESEARCH_INSTRUCTIONS" --prebuffer-percent 100
           else
             python podcast/worker.py --topic "$EPISODE_TOPIC" --turns 4 --host-model "$HOST_MODEL" --host-instructions "$HOST_INSTRUCTIONS" --guest-instructions "$GUEST_INSTRUCTIONS" --research-instructions "$RESEARCH_INSTRUCTIONS"
           fi
 
       - name: Upload dry-run voice samples
-        if: success() && inputs.go_live != true
+        if: github.event_name == 'workflow_dispatch' && success() && inputs.go_live != true
         uses: actions/upload-artifact@v4
         with:
           name: got-ai-podcast-voice-test
@@ -111,7 +122,7 @@ jobs:
           retention-days: 7
 
       - name: Preserve prepared podcast audio for recovery
-        if: always() && inputs.go_live == true
+        if: github.event_name == 'workflow_dispatch' && always() && inputs.go_live == true
         uses: actions/upload-artifact@v4
         with:
           name: got-ai-podcast-prepared-audio-${{ github.run_id }}
@@ -120,5 +131,6 @@ jobs:
             podcast_prepared_audio/*.pcm
             podcast_prepared_audio/**/*.json
             podcast_prepared_audio/*.json
+            podcast_prepared_audio/got_ai_podcast_episode.mp4
           if-no-files-found: ignore
           retention-days: 7

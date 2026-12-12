@@ -604,8 +604,8 @@ def youtube_client():
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
-def start_youtube(title, description, scheduled_start, tags=None, thumbnail_path=None):
-    yt = youtube_client()
+def start_youtube(title, description, scheduled_start, tags=None, thumbnail_path=None, yt=None):
+    yt = yt or youtube_client()
     start = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(scheduled_start))
     broadcast = yt.liveBroadcasts().insert(
         part="snippet,status,contentDetails",
@@ -828,6 +828,119 @@ def start_ffmpeg(targets, cover_path, duration_seconds, playback_speed=1.5, subt
     return process
 
 
+
+def render_episode_mp4(audio_files, cover_path, subtitle_path, output_path, duration_seconds, playback_speed):
+    """Render the fully prepared PCM turns into one reusable MP4 for Live or upload fallback."""
+    pcm_path = output_path.with_suffix(".pcm")
+    with pcm_path.open("wb") as combined:
+        for audio_path in audio_files:
+            with Path(audio_path).open("rb") as source:
+                while True:
+                    chunk = source.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    combined.write(chunk)
+    subtitle_filter = ""
+    if subtitle_path and Path(subtitle_path).exists():
+        escaped = str(subtitle_path).replace("\\", "/").replace(":", "\\:")
+        subtitle_filter = "subtitles=" + escaped + ":force_style='FontName=Noto Sans Devanagari,FontSize=25,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=3,Outline=2,Alignment=2,MarginV=35',"
+    command = [
+        "ffmpeg", "-y", "-hide_banner", "-loglevel", "warning",
+        "-f", "s16le", "-ar", "48000", "-ac", "2", "-i", str(pcm_path),
+        "-loop", "1", "-framerate", "30", "-i", str(cover_path),
+        "-vf", subtitle_filter + "scale=1280:720,fps=30,format=yuv420p",
+        "-map", "1:v:0", "-map", "0:a:0",
+        "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage",
+        "-b:v", "1800k", "-maxrate", "2200k", "-bufsize", "3600k", "-g", "60",
+        "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
+        "-af", f"atempo={float(playback_speed):g}",
+        "-t", str(int(duration_seconds)), "-shortest", "-movflags", "+faststart",
+        str(output_path),
+    ]
+    proc = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    try:
+        pcm_path.unlink()
+    except OSError:
+        pass
+    if proc.returncode != 0 or not output_path.exists() or output_path.stat().st_size == 0:
+        raise RuntimeError("MP4 rendering failed: " + redact_text(proc.stderr[-1200:]))
+    print(f"EPISODE_MP4_READY: {output_path.stat().st_size} bytes", flush=True)
+    return output_path
+
+
+def upload_youtube_video(yt, video_path, title, description, tags, thumbnail_path=None):
+    from googleapiclient.http import MediaFileUpload
+    body = {
+        "snippet": {"title": title[:100], "description": description[:5000],
+                    "tags": (tags or [])[:30], "categoryId": "28"},
+        "status": {"privacyStatus": os.getenv("YOUTUBE_PRIVACY", "public")},
+    }
+    media = MediaFileUpload(str(video_path), mimetype="video/mp4",
+                            chunksize=8 * 1024 * 1024, resumable=True)
+    result = yt.videos().insert(part="snippet,status", body=body, media_body=media).execute()
+    video_id = result.get("id")
+    if not video_id:
+        raise RuntimeError("YouTube video upload returned no video ID.")
+    if thumbnail_path and Path(thumbnail_path).exists():
+        try:
+            yt.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(
+                str(thumbnail_path), mimetype="image/jpeg")).execute()
+        except Exception as exc:
+            print("YOUTUBE_UPLOAD_THUMBNAIL_WARNING: " + type(exc).__name__, flush=True)
+    url = "https://www.youtube.com/watch?v=" + video_id
+    print("YOUTUBE_VIDEO_UPLOAD_SUCCESS: " + url, flush=True)
+    return url
+
+
+def facebook_page_credentials():
+    user_token = need("FB_TOKEN")
+    target_page_id = need("FACEBOOK_PAGE_ID")
+    pages, url = [], GRAPH + "/me/accounts"
+    params = {"fields": "id,name,access_token,tasks", "limit": 100, "access_token": user_token}
+    while url:
+        response = requests.get(url, params=params, timeout=35)
+        data = response.json()
+        if not response.ok or "error" in data:
+            raise RuntimeError("Could not discover Facebook Pages or Page permissions.")
+        pages.extend(data.get("data", []))
+        url = data.get("paging", {}).get("next")
+        params = None
+    page = select_target_page(pages, target_page_id)
+    if not page or not page.get("access_token"):
+        raise RuntimeError("Configured Facebook Page was not found or has no Page access token.")
+    return page
+
+
+def upload_facebook_page_video(video_path, title, description):
+    page = facebook_page_credentials()
+    endpoint = GRAPH + "/" + str(page["id"]) + "/videos"
+    with Path(video_path).open("rb") as handle:
+        response = requests.post(
+            endpoint,
+            data={"access_token": page["access_token"], "title": title[:255],
+                  "description": description[:5000]},
+            files={"source": ("got-ai-podcast.mp4", handle, "video/mp4")},
+            timeout=(60, 1800),
+        )
+    try:
+        data = response.json()
+    except ValueError:
+        data = {}
+    if not response.ok or data.get("error") or not data.get("id"):
+        err = data.get("error", {}).get("message", "video upload failed")
+        raise RuntimeError("Facebook Page video upload failed: " + str(err)[:500])
+    url = "https://www.facebook.com/" + str(data["id"])
+    print("FACEBOOK_PAGE_VIDEO_UPLOAD_SUCCESS: " + url, flush=True)
+    return url
+
+
+def stream_mp4_to_live(video_path, target):
+    command = ["ffmpeg", "-hide_banner", "-loglevel", "warning", "-re",
+               "-i", str(video_path), "-c", "copy", "-f", "flv", target]
+    process = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    threading.Thread(target=_drain_ffmpeg_stderr, args=(process.stderr,), daemon=True).start()
+    return process
+
 def run():
     parser = argparse.ArgumentParser()
     parser.add_argument("--topic", default="आर्टिफिशियल इंटेलिजेंस भविष्य के लिए क्यों खतरनाक है?")
@@ -841,7 +954,9 @@ def run():
     parser.add_argument("--playback-speed", type=float, default=1.5, help="Speech playback speed (0.5-2.0); default 1.5x.")
     parser.add_argument("--go-live", action="store_true", help="Actually create broadcasts and stream.")
     parser.add_argument("--facebook-destination", choices=("page",), default="page",
-                        help="This release streams only to the configured Facebook Page.")
+                        help="Facebook Page destination.")
+    parser.add_argument("--youtube-enabled", type=lambda value: value.lower() == "true", default=True)
+    parser.add_argument("--facebook-page-enabled", type=lambda value: value.lower() == "true", default=True)
     args = parser.parse_args()
     if not 1 <= args.duration_minutes <= 180:
         raise ValueError("duration-minutes must be between 1 and 180.")
@@ -921,7 +1036,7 @@ def run():
             turn += 1
         print(f"PREBUFFER_READY: {produced_seconds / 60:.1f} audio minutes prepared before Live creation", flush=True)
 
-        # Phase 2: YouTube is mandatory; do not create Facebook Live until its output is ready.
+        # Phase 2: render a complete MP4 before creating any public broadcast.
         background = prepared_dir / "thumbnail_background.jpg"
         thumbnail = prepared_dir / "episode_thumbnail.jpg"
         try:
@@ -933,105 +1048,125 @@ def run():
         build_thumbnail(background, thumbnail, args.topic)
         subtitle_path = prepared_dir / "episode_subtitles.srt"
         write_hindi_srt(history, turn_durations, subtitle_path, args.playback_speed)
-        scheduled_start = time.time() + 30
+        cover = prepared_dir / "live_cover.png"
+        from PIL import Image
+        Image.open(thumbnail).convert("RGB").save(cover, "PNG")
+        episode_mp4 = prepared_dir / "got_ai_podcast_episode.mp4"
+        render_episode_mp4(initial_files, cover, subtitle_path, episode_mp4,
+                           target_seconds, args.playback_speed)
 
+        selected = []
+        if args.youtube_enabled:
+            selected.append("YouTube")
+        if args.facebook_page_enabled:
+            selected.append("Facebook Page")
+        if not selected:
+            raise RuntimeError("Run workflow में कम-से-कम एक publishing destination चुनें.")
+
+        outcomes = {}
         yt_config_present = bool(os.getenv("YT_CLIENT_SECRETS_JSON", "").strip()) and (
             bool(os.getenv("YT_TOKEN", "").strip()) or bool(os.getenv("YT_TOKEN_JSON", "").strip())
         )
-        if not yt_config_present:
-            raise RuntimeError("YouTube OAuth credentials are required; refusing to start a Facebook-only Live.")
-        try:
-            yt, broadcast_id, youtube_target = start_youtube(
-                title, description, scheduled_start, youtube_tags, thumbnail
-            )
-            page_targets.append({"name": "YouTube", "url": youtube_target})
-            print("YOUTUBE_READY: broadcast and reusable RTMP stream are prepared", flush=True)
-        except Exception as exc:
-            raise RuntimeError("YouTube setup failed before Facebook Live creation: " + redact_text(exc)) from exc
-
-        while time.time() < scheduled_start:
-            time.sleep(min(5, max(1, scheduled_start - time.time())))
-
-        # Create the Facebook Page Live immediately before FFmpeg starts ingesting.
-        page_targets.insert(0, facebook_pages(title, description)[0])
-        if (
-            len(page_targets) != 2
-            or not any(item.get("destination") == "page" for item in page_targets)
-            or not any(item.get("name") == "YouTube" for item in page_targets)
-        ):
-            raise RuntimeError("Both Facebook Page and YouTube outputs must be prepared before streaming.")
-        share_url = page_targets[0].get("share_url", "")
-        print(
-            "PROMOTION_DELAY: No promotional posts will be published before the stream has been live for 30 minutes.",
-            flush=True,
-        )
-
-        # Phase 3: start the immediate Page Live and feed the prepared audio.
-        cover = ROOT / "podcast" / "live_cover.png"
-        from PIL import Image
-        Image.open(thumbnail).convert("RGB").save(cover, "PNG")
-        targets = [p["url"] for p in page_targets]
-        live_proc = start_ffmpeg(targets, cover, target_seconds, args.playback_speed, subtitle_path)
-        time.sleep(2)
-        if live_proc.poll() is not None:
-            raise RuntimeError(f"FFmpeg exited during startup (exit code {live_proc.returncode}); no live stream is running.")
-        audio_pipe = AudioPipe(live_proc)
-        playback_thread = threading.Thread(
-            target=playback_audio_files, args=(audio_queue, audio_pipe), daemon=True
-        )
-        playback_thread.start()
-        for path in initial_files:
-            audio_queue.put(path)
-        print(
-            f"LIVE_OUTPUTS_READY: Facebook Page={page_targets[0]['name']}; "
-            f"YouTube=enabled; source_audio={produced_seconds / 60:.1f}m; "
-            f"playback_speed={args.playback_speed:g}x; live_target={args.duration_minutes}m; "
-            f"all_audio_prepared_before_live={produced_seconds >= prebuffer_seconds}",
-            flush=True,
-        )
-
-        live_started_at = time.time()
-        promotion_result = {"done": False, "pages_posted": [], "pages_failed": [], "groups": "manual_share_required"}
-        promotion_thread = threading.Thread(
-            target=publish_promotion_after_delay,
-            args=(args.topic, share_url, page_targets[0].get("promotion_pages", []),
-                  live_proc, promotion_result, 1800),
-            daemon=True,
-        )
-        promotion_thread.start()
-
-        # Phase 4: safety guard; with 100% prebuffer this loop should already be complete.
-        while produced_seconds < target_seconds:
-            if live_proc.poll() is not None:
-                raise RuntimeError(f"FFmpeg stopped unexpectedly (exit code {live_proc.returncode}); ending podcast.")
-            path, seconds = prepare_audio_turn(turn, args.topic, history, research, prepared_dir,
-                                               args.host_model, args.host_instructions, args.guest_instructions, args.research_instructions)
-            audio_queue.put(path)
-            turn_durations.append(seconds)
-            produced_seconds += seconds
-            turn += 1
-            if turn % 10 == 0:
-                print(
-                    f"BUFFER_PROGRESS: generated={produced_seconds / 60:.1f}m; "
-                    f"target={args.duration_minutes}m",
-                    flush=True,
+        if args.youtube_enabled:
+            try:
+                if not yt_config_present:
+                    raise RuntimeError("YouTube OAuth credentials are missing.")
+                yt = youtube_client()
+                scheduled_start = time.time() + 30
+                yt, broadcast_id, youtube_target = start_youtube(
+                    title, description, scheduled_start, youtube_tags, thumbnail, yt=yt
                 )
+                print("YOUTUBE_LIVE_READY", flush=True)
+            except Exception as exc:
+                outcomes["YouTube"] = {"status": "Live setup failed; trying normal video upload",
+                                       "error": redact_text(exc)}
+                print("YOUTUBE_LIVE_SETUP_FAILED_FALLBACK_TO_VIDEO: " + redact_text(exc), flush=True)
+                if yt is None and yt_config_present:
+                    try:
+                        yt = youtube_client()
+                    except Exception as auth_exc:
+                        outcomes["YouTube"]["error"] += "; OAuth: " + redact_text(auth_exc)
 
-        # Finish the producer queue; playback continues until every prepared segment is sent.
-        audio_queue.put(None)
-        playback_thread.join()
-        audio_pipe.close()
-        audio_pipe = None
-        live_proc.wait(timeout=90)
-        if live_proc.returncode not in (0, None):
-            raise RuntimeError(f"FFmpeg exited with code {live_proc.returncode}.")
-        if time.time() - live_started_at >= 1800:
-            promotion_thread.join(timeout=120)
-        else:
-            print(
-                "PROMOTION_NOT_SENT: Stream ended before 30 minutes; no Page/profile/group promotion was sent.",
-                flush=True,
-            )
+        if args.facebook_page_enabled:
+            try:
+                page_targets = facebook_pages(title, description)
+                print("FACEBOOK_PAGE_LIVE_READY", flush=True)
+            except Exception as exc:
+                outcomes["Facebook Page"] = {"status": "Live setup failed; trying normal video upload",
+                                             "error": redact_text(exc)}
+                print("FACEBOOK_LIVE_SETUP_FAILED_FALLBACK_TO_VIDEO: " + redact_text(exc), flush=True)
+
+        # Wait for YouTube's scheduled start, then stream each Live independently.
+        if broadcast_id:
+            while time.time() < scheduled_start:
+                time.sleep(min(5, max(1, scheduled_start - time.time())))
+
+        live_jobs = []
+        if broadcast_id:
+            try:
+                live_jobs.append(("YouTube", stream_mp4_to_live(episode_mp4, youtube_target)))
+            except Exception as exc:
+                outcomes["YouTube"] = {"status": "Live startup failed; trying normal video upload",
+                                       "error": redact_text(exc)}
+        if page_targets and page_targets[0].get("destination") == "page":
+            try:
+                live_jobs.append(("Facebook Page", stream_mp4_to_live(episode_mp4, page_targets[0]["url"])))
+            except Exception as exc:
+                outcomes["Facebook Page"] = {"status": "Live startup failed; trying normal video upload",
+                                             "error": redact_text(exc)}
+
+        for platform, process in live_jobs:
+            try:
+                code = process.wait()
+                if code != 0:
+                    raise RuntimeError("FFmpeg live stream exited with code " + str(code))
+                outcomes[platform] = {"status": "Live stream completed", "url":
+                    ("https://www.youtube.com/watch?v=" + broadcast_id) if platform == "YouTube"
+                    else page_targets[0].get("share_url", "")}
+            except Exception as exc:
+                outcomes[platform] = {"status": "Live failed; trying normal video upload",
+                                      "error": redact_text(exc)}
+                print(platform.upper().replace(" ", "_") + "_LIVE_FAILED_FALLBACK_TO_VIDEO: " +
+                      redact_text(exc), flush=True)
+                if process.poll() is None:
+                    process.terminate()
+                    process.wait(timeout=20)
+
+        # Any destination that did not complete a Live gets its own normal MP4 upload.
+        if args.youtube_enabled and outcomes.get("YouTube", {}).get("status") != "Live stream completed":
+            try:
+                if yt is None:
+                    yt = youtube_client()
+                url = upload_youtube_video(yt, episode_mp4, title, description, youtube_tags, thumbnail)
+                outcomes["YouTube"] = {"status": "Normal video uploaded", "url": url}
+            except Exception as exc:
+                outcomes["YouTube"] = {"status": "Failed", "error": redact_text(exc)}
+                print("YOUTUBE_VIDEO_FALLBACK_FAILED: " + redact_text(exc), flush=True)
+
+        if args.facebook_page_enabled and outcomes.get("Facebook Page", {}).get("status") != "Live stream completed":
+            try:
+                url = upload_facebook_page_video(episode_mp4, title, description)
+                outcomes["Facebook Page"] = {"status": "Normal video uploaded", "url": url}
+            except Exception as exc:
+                outcomes["Facebook Page"] = {"status": "Failed", "error": redact_text(exc)}
+                print("FACEBOOK_VIDEO_FALLBACK_FAILED: " + redact_text(exc), flush=True)
+
+        for platform, result in outcomes.items():
+            print(f"PUBLISH_RESULT: {platform}: {json.dumps(result, ensure_ascii=False)}", flush=True)
+        summary_lines = ["## Podcast publishing results"]
+        for platform, result in outcomes.items():
+            summary_lines.append(f"- **{platform}:** {result.get('status', 'Unknown')}" +
+                                 (f" — {result.get('url')}" if result.get("url") else "") +
+                                 (f" — {result.get('error')}" if result.get("error") else ""))
+        summary_path = os.getenv("GITHUB_STEP_SUMMARY")
+        if summary_path:
+            with open(summary_path, "a", encoding="utf-8") as summary:
+                summary.write("\n".join(summary_lines) + "\n")
+        successful = [name for name, result in outcomes.items()
+                      if result.get("status") in ("Live stream completed", "Normal video uploaded")]
+        if not successful:
+            raise RuntimeError("All selected publishing destinations failed. See per-platform errors above.")
+        print("PUBLISHING_SUCCEEDED: " + ", ".join(successful), flush=True)
         print(f"PODCAST_TURNS_COMPLETED: {turn}; source_audio_prepared={produced_seconds / 60:.1f}m; playback_speed={args.playback_speed:g}x", flush=True)
     finally:
         if audio_pipe:
