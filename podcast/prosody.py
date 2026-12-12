@@ -58,4 +58,4 @@ def build_prosody_plan(text, tone="conversational"):
 def silence_pcm(duration_ms):
     """Signed 16-bit stereo silence at 48 kHz."""
     frames = round(SAMPLE_RATE * max(0, int(duration_ms)) / 1000)
-    return b"\\x00" * (frames * CHANNELS * SAMPLE_WIDTH)
+    return bytes(frames * CHANNELS * SAMPLE_WIDTH)
