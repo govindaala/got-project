@@ -192,7 +192,7 @@ jobs:
           else:
               print("PROFILE LIVE API CREATE: SKIPPED — set profile_live_api_test=true to run the explicitly confirmed unpublished API probe.")
 
-          print("\\n[3B] PERSONAL PROFILE LIVE COMMENTS READ-ONLY API PROBE")
+          print("\n[3B] PERSONAL PROFILE LIVE COMMENTS READ-ONLY API PROBE")
           live_video_id = os.getenv("PROFILE_LIVE_VIDEO_ID", "").strip()
           if not live_video_id:
               print("PROFILE LIVE COMMENTS API: SKIPPED — provide an existing personal Profile Live Video ID in the workflow input.")
