@@ -45,13 +45,13 @@ class TTSFallbackTests(unittest.TestCase):
         nvidia.assert_called_once()
         gemini.assert_called_once()
 
-    @patch("worker.split_tts_text", return_value=["पहला हिस्सा।", "दूसरा हिस्सा।"])
+    @patch("worker.build_prosody_plan", return_value=[{"text":"पहला हिस्सा।","emotion":"neutral","tone":"conversational","pause_ms":300,"pause_reason":"sentence"},{"text":"दूसरा हिस्सा।","emotion":"neutral","tone":"conversational","pause_ms":300,"pause_reason":"sentence"}])
     @patch("worker.wav_to_pcm", side_effect=[b"nvidia-pcm", b"edge-pcm"])
     @patch("worker.nvidia_tts_wav", return_value=b"RIFF-nvidia-wav")
     @patch("worker.edge_tts_mp3", side_effect=[RuntimeError("Edge no audio"), b"edge-mp3"])
     @patch("worker.gemini_tts_wav")
     def test_next_chunk_starts_again_with_edge(
-        self, gemini, edge, _nvidia, _decode, _split
+        self, gemini, edge, _nvidia, _decode, _plan
     ):
         pcm = tts_pcm("दो हिस्सों का टेक्स्ट", "HOST", language="hi-IN")
         self.assertEqual(pcm, b"nvidia-pcmedge-pcm")
