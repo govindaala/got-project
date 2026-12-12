@@ -14,8 +14,8 @@ An isolated podcast module. It does not change or import the existing Shorts pip
 Open **Actions → GOT AI Podcast Live → Run workflow**.
 - First run with `go_live=false`: API/text dry-run plus two TTS voice samples; no broadcast is created. The samples use the same Edge → NVIDIA → Gemini fallback path as a live run. GitHub uploads `got-ai-podcast-voice-test` with one MP3 sample per speaker.
 - Set `go_live=true` only after the dry-run succeeds. The default live duration is 10 minutes (configurable from 1–180 minutes).
-- A live run requires the configured Facebook Page and YouTube OAuth setup. It does not start a Facebook-only stream.
-- The full episode audio is generated and saved before either platform's Live session is created.
+- Each enabled destination is initialized independently. YouTube requires valid OAuth credentials; Facebook Page Live requires the configured Page and Meta Live permissions. Either destination can run alone, or both can run together.
+- Before creating Live sessions, the worker prepares the configured audio buffer. It then generates the remaining dialogue/audio while the live stream consumes prepared turns. PCM turns and dialogue checkpoints are retained for recovery.
 - Each audio chunk is handled independently. The provider order resets to Edge for the next chunk; a successful fallback does not switch the rest of the episode to NVIDIA or Gemini.
 
 ## TTS fallback and retry policy
