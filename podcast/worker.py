@@ -1153,7 +1153,8 @@ def run():
     audio_queue = queue.Queue(maxsize=12)
     yt = None
     broadcast_id = None
-    page_targets = []\n    profile_targets = []
+    page_targets = []
+    profile_targets = []
     test_audio_dir = ROOT / "podcast_test_output"
     prepared_dir = ROOT / "podcast_prepared_audio"
     prepared_dir.mkdir(parents=True, exist_ok=True)
