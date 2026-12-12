@@ -625,32 +625,30 @@ class AudioPipe:
 
 
 class RetryingLiveAudio:
-    """Queue PCM for one RTMP destination; reconnect FFmpeg indefinitely on transient stream loss."""
+    """Queue prepared PCM files for one RTMP destination; reconnect FFmpeg on stream loss."""
     def __init__(self, target, cover_path, duration_seconds, playback_speed, label):
         self.target = target
         self.cover_path = cover_path
         self.duration_seconds = duration_seconds
         self.playback_speed = playback_speed
         self.label = label
-        self.items = queue.Queue(maxsize=1800)  # 36 seconds of 20ms PCM
+        self.items = queue.Queue(maxsize=1800)  # File paths, not PCM bytes: bounded memory use.
         self.finished = threading.Event()
         self.thread = threading.Thread(target=self._run, daemon=True)
         self.process = None
         self.thread.start()
 
-    def add(self, pcm):
-        frame = 3840
-        for offset in range(0, len(pcm), frame):
-            self.items.put(pcm[offset:offset + frame].ljust(frame, b"\\x00"))
+    def add_file(self, path):
+        self.items.put(Path(path))
 
     def _run(self):
         attempt = 0
+        source = None
         pending = None
         while True:
             if self.process is None or self.process.poll() is not None:
                 if self.process is not None:
-                    code = self.process.returncode
-                    print(f"{self.label}_FFMPEG_EXIT: code={code}; reconnecting", flush=True)
+                    print(f"{self.label}_FFMPEG_EXIT: code={self.process.returncode}; reconnecting", flush=True)
                 attempt += 1
                 delay = min(300, 2 ** min(attempt, 8)) + random.uniform(0.2, 2.0)
                 if attempt > 1:
@@ -663,22 +661,35 @@ class RetryingLiveAudio:
                 except Exception as exc:
                     print(f"{self.label}_LIVE_START_RETRY: {redact_text(exc)}", flush=True)
                     continue
-            if pending is None:
+            if source is None and pending is None:
                 try:
-                    pending = self.items.get(timeout=0.5)
+                    item = self.items.get(timeout=0.5)
                 except queue.Empty:
                     if self.finished.is_set():
                         break
                     continue
-            if pending is None:
-                break
+                if item is None:
+                    break
+                try:
+                    source = Path(item).open("rb")
+                except OSError as exc:
+                    print(f"{self.label}_AUDIO_FILE_RETRY: {type(exc).__name__}; file={Path(item).name}", flush=True)
+                    self.items.put(item)
+                    time.sleep(2)
+                    continue
+            if pending is None and source is not None:
+                pending = source.read(3840)
+                if not pending:
+                    source.close()
+                    source = None
+                    continue
             try:
                 self.process.stdin.write(pending)
                 self.process.stdin.flush()
                 pending = None
                 attempt = 0
             except (BrokenPipeError, OSError, ValueError) as exc:
-                print(f"{self.label}_LIVE_WRITE_RETRY: {type(exc).__name__}; retaining queued audio", flush=True)
+                print(f"{self.label}_LIVE_WRITE_RETRY: {type(exc).__name__}; retaining current audio chunk", flush=True)
                 try:
                     self.process.terminate()
                     self.process.wait(timeout=10)
@@ -688,6 +699,8 @@ class RetryingLiveAudio:
                     except Exception:
                         pass
                 self.process = None
+        if source is not None:
+            source.close()
         if self.process is not None:
             try:
                 self.process.stdin.close()
@@ -701,6 +714,7 @@ class RetryingLiveAudio:
         self.finished.set()
         self.items.put(None)
         self.thread.join()
+
 
 
 def youtube_client():
@@ -1383,7 +1397,7 @@ def run():
         for audio_path in initial_files:
             pcm = Path(audio_path).read_bytes()
             for pipe in live_audio_pipes:
-                pipe.add(pcm)
+                pipe.add_file(audio_path)
         while produced_seconds < source_target_seconds:
             path, seconds = prepare_audio_turn(turn, args.topic, history, research, prepared_dir,
                                                args.host_model, args.host_instructions, args.guest_instructions, args.research_instructions,
@@ -1393,7 +1407,7 @@ def run():
             turn_durations.append(seconds)
             pcm = Path(path).read_bytes()
             for pipe in live_audio_pipes:
-                pipe.add(pcm)
+                pipe.add_file(path)
             produced_seconds += seconds
             turn += 1
             print(f"LIVE_GENERATION_PROGRESS: prepared={produced_seconds / 60:.1f}/{source_target_seconds / 60:.1f} source minutes", flush=True)
