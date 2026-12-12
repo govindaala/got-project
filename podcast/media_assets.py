@@ -1,7 +1,31 @@
 """Episode-specific visual assets: NVIDIA FLUX thumbnail and Hindi subtitles."""
 import base64
+from io import BytesIO
 from pathlib import Path
 import requests
+
+
+def decode_nvidia_image_response(payload):
+    """Decode and validate the JPEG returned by NVIDIA FLUX before saving it."""
+    artifacts = payload.get("artifacts") or []
+    if not artifacts:
+        raise RuntimeError("NVIDIA FLUX returned no image artifacts.")
+    artifact = artifacts[0]
+    finish_reason = str(artifact.get("finishReason", "UNKNOWN")).upper()
+    if finish_reason != "SUCCESS":
+        raise RuntimeError("NVIDIA FLUX did not complete image generation: " + finish_reason)
+    encoded = artifact.get("base64")
+    if not isinstance(encoded, str) or not encoded.strip():
+        raise RuntimeError("NVIDIA FLUX returned an empty image payload.")
+    try:
+        image_bytes = base64.b64decode(encoded, validate=True)
+        from PIL import Image
+        with Image.open(BytesIO(image_bytes)) as image:
+            image.verify()
+    except Exception as exc:
+        raise RuntimeError("NVIDIA FLUX returned invalid image bytes.") from exc
+    return image_bytes
+
 
 def generate_thumbnail_background(topic, output_path, api_key):
     endpoint = "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.2-klein-4b"
@@ -12,9 +36,10 @@ def generate_thumbnail_background(topic, output_path, api_key):
         "Accept": "application/json", "Content-Type": "application/json"},
         json={"prompt": prompt, "width": 1024, "height": 1024, "steps": 4}, timeout=180)
     response.raise_for_status()
-    image = base64.b64decode(response.json()["artifacts"][0]["base64"])
-    Path(output_path).write_bytes(image)
+    image_bytes = decode_nvidia_image_response(response.json())
+    Path(output_path).write_bytes(image_bytes)
     return output_path
+
 
 def build_thumbnail(background_path, output_path, topic):
     from PIL import Image, ImageDraw, ImageFont
@@ -43,6 +68,7 @@ def build_thumbnail(background_path, output_path, topic):
     draw.text((75, 610), "तथ्य • सवाल • विश्लेषण", font=small, fill="white")
     image.save(output_path, "JPEG", quality=92)
     return output_path
+
 
 def write_hindi_srt(history, durations, output_path, playback_speed=1.5):
     import re
