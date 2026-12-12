@@ -55,13 +55,19 @@ class RetryTests(unittest.TestCase):
         self.assertGreater(len(chunks), 1)
         self.assertTrue(all(0 < len(chunk) <= 1500 for chunk in chunks))
 
-    @patch("worker.random.uniform", return_value=1.0)
     @patch("worker.time.time", return_value=1700000000)
-    def test_ignores_expired_unix_reset_timestamp(self, _clock, _jitter):
+    def test_uses_fixed_10_second_interval_without_provider_hint(self, _clock):
+        response = Mock(headers={})
+        delay, source = _retry_delay_info(response, 7)
+        self.assertEqual(delay, 10.0)
+        self.assertIn("fixed-interval", source)
+
+    @patch("worker.time.time", return_value=1700000000)
+    def test_uses_fixed_interval_when_reset_hint_is_expired(self, _clock):
         response = Mock(headers={"X-RateLimit-Reset": "1699999900"})
-        delay, source = _retry_delay_info(response, 1)
-        self.assertEqual(delay, 3.0)
-        self.assertIn("exponential-backoff", source)
+        delay, source = _retry_delay_info(response, 7)
+        self.assertEqual(delay, 10.0)
+        self.assertIn("fixed-interval", source)
 
 if __name__ == "__main__":
     unittest.main()

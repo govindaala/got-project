@@ -50,7 +50,7 @@ def redact_text(value):
 
 
 def _retry_delay_info(response, attempt, *, max_backoff=900):
-    """Return (seconds, source) using provider reset hints before local backoff."""
+    """Use provider reset hints; otherwise retry at a steady 10-second interval."""
     now = time.time()
     headers = response.headers if response is not None else {}
     value = headers.get("Retry-After")
@@ -90,8 +90,7 @@ def _retry_delay_info(response, attempt, *, max_backoff=900):
                         return max(1.0, delay + 1.0), name + " HTTP-date"
                 except Exception:
                     pass
-    delay = min(2 ** min(attempt, 10), max_backoff) + random.uniform(0.5, 3.0)
-    return delay, "exponential-backoff (provider reset header absent)"
+    return 10.0, "fixed-interval (provider reset header absent)"
 
 
 def _retry_delay(response, attempt, *, max_backoff=900):
