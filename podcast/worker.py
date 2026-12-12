@@ -1227,6 +1227,8 @@ def run():
             selected.append("YouTube")
         if args.facebook_page_enabled:
             selected.append("Facebook Page")
+        if args.facebook_profile_enabled:
+            selected.append("Facebook Profile")
         if not selected:
             raise RuntimeError("Run workflow में कम-से-कम एक publishing destination चुनें.")
 
@@ -1298,14 +1300,12 @@ def run():
                 outcomes["Facebook Profile"] = {"status": "Live startup failed",
                                                 "error": redact_text(exc)}
 
-        for platform, process in live_jobs:
+        for platform, process, share_url in live_jobs:
             try:
                 code = process.wait()
                 if code != 0:
                     raise RuntimeError("FFmpeg live stream exited with code " + str(code))
-                outcomes[platform] = {"status": "Live stream completed", "url":
-                    ("https://www.youtube.com/watch?v=" + broadcast_id) if platform == "YouTube"
-                    else page_targets[0].get("share_url", "")}
+                outcomes[platform] = {"status": "Live stream completed", "url": share_url}
             except Exception as exc:
                 outcomes[platform] = {"status": "Live failed; trying normal video upload",
                                       "error": redact_text(exc)}
