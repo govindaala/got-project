@@ -2,6 +2,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from worker import edge_tts_mp3, tts_chunk_pcm, tts_pcm, _tts_http_post
+from prosody import silence_pcm
 
 
 class NoAudioReceived(Exception):
@@ -54,7 +55,7 @@ class TTSFallbackTests(unittest.TestCase):
         self, gemini, edge, _nvidia, _decode, _plan
     ):
         pcm = tts_pcm("दो हिस्सों का टेक्स्ट", "HOST", language="hi-IN")
-        self.assertEqual(pcm, b"nvidia-pcmedge-pcm")
+        self.assertEqual(pcm, b"nvidia-pcm" + silence_pcm(300) + b"edge-pcm")
         self.assertEqual(edge.call_count, 2)
         gemini.assert_not_called()
 
