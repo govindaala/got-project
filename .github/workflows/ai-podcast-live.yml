@@ -81,7 +81,7 @@ on:
         required: true
         default: "1.0"
         type: choice
-        options: ["0.9", "1.0", "1.1"]
+        options: ["0.9", "1.0", "1.1", "1.2", "1.25", "1.3", "1.35", "1.4", "1.45", "1.5"]
       youtube_enabled:
         description: "Publish to the connected YouTube channel"
         required: true
@@ -91,6 +91,11 @@ on:
         description: "Publish to the configured Facebook Page"
         required: true
         default: true
+        type: boolean
+      facebook_profile_enabled:
+        description: "Also publish Live to the connected personal Facebook profile"
+        required: true
+        default: false
         type: boolean
       go_live:
         description: "Publish now: use Live where available, otherwise upload the MP4 video"
@@ -155,7 +160,7 @@ jobs:
           YOUTUBE_PRIVACY: public
         run: |
           if [ "${{ inputs.go_live }}" = "true" ]; then
-            python podcast/worker.py --go-live --youtube-enabled="${{ inputs.youtube_enabled }}" --facebook-page-enabled="${{ inputs.facebook_page_enabled }}" --facebook-destination page --topic "$EPISODE_TOPIC" --duration-minutes "$EPISODE_DURATION" --host-model "$HOST_MODEL" --host-instructions "$HOST_INSTRUCTIONS" --guest-instructions "$GUEST_INSTRUCTIONS" --research-instructions "$RESEARCH_INSTRUCTIONS" --prebuffer-percent 100 --question-count "${{ inputs.question_count }}" --discussion-mode "${{ inputs.discussion_mode }}" --host-ideology "${{ inputs.host_ideology }}" --guest-ideology "${{ inputs.guest_ideology }}" --language "${{ inputs.language }}" --tone "${{ inputs.speaking_tone }}" --subtitle-language "${{ inputs.subtitle_language }}" --playback-speed "${{ inputs.playback_speed }}"
+            python podcast/worker.py --go-live --youtube-enabled="${{ inputs.youtube_enabled }}" --facebook-page-enabled="${{ inputs.facebook_page_enabled }}" --facebook-profile-enabled="${{ inputs.facebook_profile_enabled }}" --topic "$EPISODE_TOPIC" --duration-minutes "$EPISODE_DURATION" --host-model "$HOST_MODEL" --host-instructions "$HOST_INSTRUCTIONS" --guest-instructions "$GUEST_INSTRUCTIONS" --research-instructions "$RESEARCH_INSTRUCTIONS" --prebuffer-percent 100 --question-count "${{ inputs.question_count }}" --discussion-mode "${{ inputs.discussion_mode }}" --host-ideology "${{ inputs.host_ideology }}" --guest-ideology "${{ inputs.guest_ideology }}" --language "${{ inputs.language }}" --tone "${{ inputs.speaking_tone }}" --subtitle-language "${{ inputs.subtitle_language }}" --playback-speed "${{ inputs.playback_speed }}"
           else
             python podcast/worker.py --topic "$EPISODE_TOPIC" --turns 4 --host-model "$HOST_MODEL" --host-instructions "$HOST_INSTRUCTIONS" --guest-instructions "$GUEST_INSTRUCTIONS" --research-instructions "$RESEARCH_INSTRUCTIONS" --question-count "${{ inputs.question_count }}" --discussion-mode "${{ inputs.discussion_mode }}" --host-ideology "${{ inputs.host_ideology }}" --guest-ideology "${{ inputs.guest_ideology }}" --language "${{ inputs.language }}" --tone "${{ inputs.speaking_tone }}"
           fi

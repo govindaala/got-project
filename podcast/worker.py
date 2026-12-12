@@ -1108,10 +1108,11 @@ def run():
     parser.add_argument("--guest-ideology", default="")
     parser.add_argument("--question-count", type=int, choices=(10, 11, 12), default=10)
     parser.add_argument("--go-live", action="store_true", help="Actually create broadcasts and stream.")
-    parser.add_argument("--facebook-destination", choices=("page",), default="page",
-                        help="Facebook Page destination.")
+    parser.add_argument("--facebook-destination", choices=("page", "profile"), default="page",
+                        help="Facebook destination; workflow toggles can enable Page and Profile independently.")
     parser.add_argument("--youtube-enabled", type=lambda value: value.lower() == "true", default=True)
     parser.add_argument("--facebook-page-enabled", type=lambda value: value.lower() == "true", default=True)
+    parser.add_argument("--facebook-profile-enabled", type=lambda value: value.lower() == "true", default=False)
     args = parser.parse_args()
     if not 1 <= args.duration_minutes <= 180:
         raise ValueError("duration-minutes must be between 1 and 180.")
@@ -1153,6 +1154,7 @@ def run():
     yt = None
     broadcast_id = None
     page_targets = []
+    profile_targets = []
     test_audio_dir = ROOT / "podcast_test_output"
     prepared_dir = ROOT / "podcast_prepared_audio"
     prepared_dir.mkdir(parents=True, exist_ok=True)
@@ -1226,6 +1228,8 @@ def run():
             selected.append("YouTube")
         if args.facebook_page_enabled:
             selected.append("Facebook Page")
+        if args.facebook_profile_enabled:
+            selected.append("Facebook Profile")
         if not selected:
             raise RuntimeError("Run workflow में कम-से-कम एक publishing destination चुनें.")
 
@@ -1262,6 +1266,15 @@ def run():
                                              "error": redact_text(exc)}
                 print("FACEBOOK_LIVE_SETUP_FAILED_FALLBACK_TO_VIDEO: " + redact_text(exc), flush=True)
 
+        if args.facebook_profile_enabled:
+            try:
+                profile_targets = facebook_profile(title, description)
+                print("FACEBOOK_PROFILE_LIVE_READY", flush=True)
+            except Exception as exc:
+                outcomes["Facebook Profile"] = {"status": "Profile Live setup failed",
+                                                "error": redact_text(exc)}
+                print("FACEBOOK_PROFILE_LIVE_SETUP_FAILED: " + redact_text(exc), flush=True)
+
         # Wait for YouTube's scheduled start, then stream each Live independently.
         if broadcast_id:
             while time.time() < scheduled_start:
@@ -1270,25 +1283,30 @@ def run():
         live_jobs = []
         if broadcast_id:
             try:
-                live_jobs.append(("YouTube", stream_mp4_to_live(episode_mp4, youtube_target)))
+                live_jobs.append(("YouTube", stream_mp4_to_live(episode_mp4, youtube_target), "https://www.youtube.com/watch?v=" + broadcast_id))
             except Exception as exc:
                 outcomes["YouTube"] = {"status": "Live startup failed; trying normal video upload",
                                        "error": redact_text(exc)}
         if page_targets and page_targets[0].get("destination") == "page":
             try:
-                live_jobs.append(("Facebook Page", stream_mp4_to_live(episode_mp4, page_targets[0]["url"])))
+                live_jobs.append(("Facebook Page", stream_mp4_to_live(episode_mp4, page_targets[0]["url"]), page_targets[0].get("share_url", "")))
             except Exception as exc:
                 outcomes["Facebook Page"] = {"status": "Live startup failed; trying normal video upload",
                                              "error": redact_text(exc)}
 
-        for platform, process in live_jobs:
+        if profile_targets:
+            try:
+                live_jobs.append(("Facebook Profile", stream_mp4_to_live(episode_mp4, profile_targets[0]["url"]), profile_targets[0].get("share_url", "")))
+            except Exception as exc:
+                outcomes["Facebook Profile"] = {"status": "Live startup failed",
+                                                "error": redact_text(exc)}
+
+        for platform, process, share_url in live_jobs:
             try:
                 code = process.wait()
                 if code != 0:
                     raise RuntimeError("FFmpeg live stream exited with code " + str(code))
-                outcomes[platform] = {"status": "Live stream completed", "url":
-                    ("https://www.youtube.com/watch?v=" + broadcast_id) if platform == "YouTube"
-                    else page_targets[0].get("share_url", "")}
+                outcomes[platform] = {"status": "Live stream completed", "url": share_url}
             except Exception as exc:
                 outcomes[platform] = {"status": "Live failed; trying normal video upload",
                                       "error": redact_text(exc)}
@@ -1368,6 +1386,12 @@ def run():
                     graph_request("POST", "/" + page["live_id"], page["page_token"], end_live_video="true")
                 except Exception as exc:
                     print("FACEBOOK_END_WARNING: " + page["name"] + ": " + str(exc))
+        for profile in profile_targets:
+            if profile.get("live_id") and profile.get("page_token"):
+                try:
+                    graph_request("POST", "/" + profile["live_id"], profile["page_token"], end_live_video="true")
+                except Exception as exc:
+                    print("FACEBOOK_PROFILE_END_WARNING: " + str(exc))
     print("PODCAST_WORKER_FINISHED")
 
 
