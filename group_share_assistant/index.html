@@ -37,7 +37,7 @@ small{color:#aebbd0}
 <script>
 (() => {
  const $=id=>document.getElementById(id); let groups=[],index=0;
- const cleanUrl=value=>{try{const u=new URL(value.trim());return /^https?:$/.test(u.protocol)&&/(^|\\.)facebook\\.com$/.test(u.hostname)?u.href:null}catch{return null}};
+ const cleanUrl=value=>{try{const u=new URL(value.trim());return /^https?:$/.test(u.protocol)&&/(^|\.)facebook\.com$/.test(u.hostname)?u.href:null}catch{return null}};
  function render(){
   $('queueCard').hidden=!groups.length;
   $('status').textContent=groups.length?('कुल '+groups.length+' समूह · '+Math.min(index+1,groups.length)+' / '+groups.length):'कोई वैध ग्रुप लिंक नहीं';
@@ -48,10 +48,10 @@ small{color:#aebbd0}
  }
  $('load').onclick=()=>{
   const live=cleanUrl($('live').value); if(!live){alert('पहले वैध Facebook Live लिंक डालें।');return}
-  const raw=$('groups').value.split(/\\r?\\n/).map(cleanUrl).filter(Boolean);
+  const raw=$('groups').value.split(/\r?\n/).map(cleanUrl).filter(Boolean);
   groups=[...new Set(raw)]; index=0;
   if(!groups.length){alert('कम-से-कम एक वैध Facebook Group URL डालें।');return}
-  $('caption').value=$('caption').value.trim()+'\\n\\nLive देखें: '+live;render();
+  $('caption').value=$('caption').value.trim()+'\n\nLive देखें: '+live;render();
  };
  $('open').onclick=()=>{if(index<groups.length)window.open(groups[index],'_blank','noopener');};
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('caption').value);$('status').textContent='पोस्ट संदेश कॉपी हो गया।'}catch{$('status').textContent='कॉपी नहीं हुआ—संदेश को हाथ से कॉपी करें।'}};
