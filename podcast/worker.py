@@ -278,33 +278,28 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
               host_instructions="", guest_instructions="", research_instructions="",
               discussion_mode="neutral", host_ideology="", guest_ideology="",
               language="hi-IN", tone="conversational", main_questions=None):
+    """Generate natural co-host dialogue rather than a rigid interviewer/guest Q&A."""
     is_host = speaker == host_model
-    role = "होस्ट" if is_host else "गेस्ट"
-    personal_instructions = host_instructions if is_host else guest_instructions
+    role = "मुख्य होस्ट" if is_host else "सह-होस्ट"
+    personal = host_instructions if is_host else guest_instructions
     profile = language_profile(language)
-    questions = main_questions or [topic]
-    question_index = min(len(history) // 4, len(questions) - 1)
-    active_question = questions[question_index]
-    phase = len(history) % 4
-    phase_instructions = [
-        "यह मुख्य सवाल शुरू करें, संदर्भ दें और स्पष्ट जवाब आमंत्रित करें।",
-        "पिछले होस्ट के मुख्य सवाल का सीधा और पूरा जवाब दें।",
-        "पिछले जवाब के किसी खास दावे, शब्द, आंकड़े या छूटे पहलू पर सटीक फॉलो-अप करें। नया मुख्य सवाल शुरू न करें।",
-        "फॉलो-अप का जवाब दें और इस मुख्य सवाल पर क्या स्पष्ट हुआ, समेटें। अगला मुख्य सवाल न उठाएं।",
-    ]
+    beats = main_questions or [topic]
+    beat_index = min(len(history) // 2, len(beats) - 1)
+    active_beat = beats[beat_index]
+
     if discussion_mode == "same":
-        stance = ("दोनों की विचारधारा समान है। साझा दृष्टिकोण: " +
-            (host_ideology or guest_ideology or "साझा, तथ्य-आधारित दृष्टिकोण") +
-            "। एक-दूसरे की बात काटने या बनावटी विरोध से बचें। बात को आगे बढ़ाएं; तथ्यात्मक गलती हो तो विनम्रता से सुधारें।")
+        stance = ("दोनों होस्ट का साझा दृष्टिकोण: " +
+                  (host_ideology or guest_ideology or "साझा तथ्य-आधारित दृष्टिकोण") +
+                  "। बनावटी विरोध न करें; एक-दूसरे की बात आगे बढ़ाएँ और तथ्यात्मक गलती विनम्रता से सुधारें।")
     elif discussion_mode == "debate":
-        stance = ("दोनों के दृष्टिकोण अलग हैं। होस्ट: " + (host_ideology or "आलोचनात्मक") +
-            "। गेस्ट: " + (guest_ideology or "वैकल्पिक") +
-            "। तर्कों को चुनौती दें, लेकिन व्यक्तिगत हमला या झूठा विरोध न करें।")
+        stance = ("होस्ट का दृष्टिकोण: " + (host_ideology or "आलोचनात्मक") +
+                  "। सह-होस्ट का दृष्टिकोण: " + (guest_ideology or "वैकल्पिक") +
+                  "। वास्तविक तर्कों पर असहमति करें, प्रमाण दें, निजी हमला न करें।")
     else:
-        stance = ("निष्पक्ष विश्लेषण करें। होस्ट: " + (host_ideology or "निष्पक्ष") +
-            "। गेस्ट: " + (guest_ideology or "निष्पक्ष") +
-            "। प्रमाण के आधार पर निष्कर्ष दें।")
-    stance += " यदि किसी व्यक्तिगत भूमिका-निर्देश और चर्चा मोड में टकराव हो, तो चर्चा मोड के नियम प्राथमिक होंगे।"
+        stance = ("दोनों स्वतंत्र निष्पक्ष विश्लेषक हैं। होस्ट: " +
+                  (host_ideology or "निष्पक्ष") + "। सह-होस्ट: " +
+                  (guest_ideology or "निष्पक्ष") + "। प्रमाण के आधार पर निष्कर्ष दें।")
+
     rules_path = Path(__file__).with_name("PODCAST_PROMPT.md")
     editorial_rules = rules_path.read_text(encoding="utf-8") if rules_path.exists() else ""
     if language != "hi-IN":
@@ -315,28 +310,43 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
             "Use Devanagari for spoken dialogue and phonetic Hindi spellings for brand names where practical.",
             "Use natural spelling and pronunciation conventions for the selected language."
         )
+
     instruction = (
-        "आप प्रोफेशनल पॉडकास्ट के " + role + " हैं। विषय: " + topic + "। "
-        "बोलने की भाषा: " + profile["name"] + "। " + profile["prompt"] +
-        " बोलने का अंदाज: " + tone + "।\n"
-        "मुख्य सवाल " + str(question_index + 1) + "/" + str(len(questions)) + ": " + active_question + "\n"
-        "इस सवाल पर चरण: " + phase_instructions[phase] + "\nचर्चा मोड: " + stance + "\n"
-        "पिछले वक्ता की वास्तविक बात का जवाब दें। 90-150 शब्द बोलें। दोहराव और कृत्रिम नाटकीयता से बचें। "
-        "आपके निर्देश: " + (personal_instructions or "तथ्य-आधारित, स्पष्ट और रोचक चर्चा करें।") + "\n"
+        "आप दो AI सह-होस्ट वाले समसामयिक पॉडकास्ट में " + role + " हैं। विषय: " + topic + "। "
+        "भाषा: " + profile["name"] + "। " + profile["prompt"] + " टोन: " + tone + "।\n"
+        "चर्चा का मौजूदा संपादकीय पहलू: " + active_beat + "।\n"
+        "यह इंटरव्यू या सवाल-जवाब कार्यक्रम नहीं है। हर बार प्रश्न पूछकर उत्तर की प्रतीक्षा न करें। "
+        "पिछले वक्ता की बात सुनकर स्वाभाविक प्रतिक्रिया दें। कभी कोई नया पुष्ट तथ्य, आंकड़ा, पुराना संदर्भ, "
+        "उदाहरण, आम नागरिक पर असर, विरोधाभास या हल्का व्यंग्य जोड़ें। कभी सहमति, कभी तर्कपूर्ण असहमति, "
+        "कभी छोटी टिप्पणी और कभी विस्तार दें। प्रश्न केवल तभी पूछें जब बातचीत में सचमुच जरूरत हो। "
+        "हर बार सारांश या निष्कर्ष देना जरूरी नहीं।\n"
+        "तथ्य, तारीख, आंकड़े, आरोप या उद्धरण गढ़ें नहीं। स्रोतों में मतभेद हो तो बताएं; अपुष्ट दावे को अपुष्ट कहें। "
+        "व्यंग्य सार्वजनिक दावों, नीतियों और व्यवस्था पर हो; निजी हमला न हो। "
+        "दोनों होस्ट की आवाज अलग हो लेकिन बनावटी नाटक न करें।\n"
+        "चर्चा शैली: " + stance + "\n"
+        "आपके निर्देश: " + (personal or "तथ्य-आधारित, सहज और रोचक बातचीत करें।") + "\n"
         "रिसर्च निर्देश: " + (research_instructions or "ताजा तथ्यों के लिए विश्वसनीय स्रोत खोजें।") + "\n"
-        'केवल JSON दें: {"speech":"पूरा बोला जाने वाला उत्तर","search_query":""}। '
-        "नए तथ्य चाहिए तो search_query दें, वरना खाली रखें।\nसंपादकीय नियम:\n" + editorial_rules + "\nरिसर्च:\n" + research
+        "पिछली बातचीत: " + json.dumps(history[-8:], ensure_ascii=False) + "\n"
+        "संपादकीय नियम: " + editorial_rules + "\n"
+        "उपलब्ध रिसर्च और स्रोत: " + research + "\n"
+        "90-150 शब्द बोलें। केवल JSON दें: "
+        '{"speech":"पूरा बोला जाने वाला संवाद","search_query":""}। '
+        "यदि चर्चा के लिए किसी नए तथ्य की पुष्टि जरूरी हो तो search_query दें, अन्यथा खाली रखें।"
     )
     speech, search_query = generate_complete_speech(speaker, instruction, history)
     if search_query:
         results = exa_search(search_query, 4)
         fresh = json.dumps(results, ensure_ascii=False)
-        followup = ("नई रिसर्च को ध्यान में रखकर वर्तमान सवाल पर पूरा उत्तर दें। भाषा: " +
-            profile["name"] + "। 90-150 शब्द लिखें। केवल वैध JSON दें: " +
-            '{"speech":"पूरा बोला जाने वाला उत्तर","search_query":""}।\nरिसर्च:\n' + fresh)
-        speech, _ = generate_complete_speech(speaker, followup, history + [{"speaker": speaker, "text": speech}])
+        followup = (
+            "नई खोज के स्रोतों को पढ़कर इसी स्वाभाविक सह-होस्ट चर्चा को आगे बढ़ाएँ। "
+            "इसे सवाल-जवाब न बनाएँ। केवल पुष्ट जानकारी जोड़ें; स्रोत न मिले तो दावा न करें। "
+            "भाषा: " + profile["name"] + "। 90-150 शब्द। केवल वैध JSON दें: "
+            '{"speech":"पूरा संवाद","search_query":""}।\nनई रिसर्च:\n' + fresh
+        )
+        speech, _ = generate_complete_speech(
+            speaker, followup, history + [{"speaker": speaker, "text": speech}]
+        )
     return speech
-
 
 def wav_to_pcm(wav_bytes):
     proc = subprocess.run(
