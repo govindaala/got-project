@@ -1266,12 +1266,36 @@ def facebook_live_endpoint(destination, page_id=None):
 def facebook_profile(title, description):
     """Create a Live Video on the connected user's own Facebook profile."""
     user_token = need("FB_TOKEN")
+    # Meta's User Live Videos endpoint accepts a Privacy Parameter. Always
+    # request the public audience explicitly; never inherit an app-side default.
+    requested_privacy = {"value": "EVERYONE"}
+    print("FACEBOOK_PROFILE_AUDIENCE_REQUESTED: EVERYONE", flush=True)
     live = graph_request(
         "POST", facebook_live_endpoint("profile"), user_token,
         title=title[:254], description=description[:5000],
-        privacy=json.dumps({"value": "EVERYONE"}),
+        privacy=json.dumps(requested_privacy, separators=(",", ":")),
         status="LIVE_NOW", stream_type="REGULAR",
         fields="id,permalink_url,secure_stream_url,stream_url,status",
+    )
+    # Meta's documented User Live Videos create response does not include
+    # effective privacy. Log only safe metadata; never log ingest URLs/tokens.
+    returned_privacy = live.get("privacy")
+    if isinstance(returned_privacy, dict):
+        returned_audience = returned_privacy.get("value", "UNKNOWN")
+    elif returned_privacy:
+        returned_audience = str(returned_privacy)
+    else:
+        returned_audience = "NOT_RETURNED_BY_META"
+    print(
+        "FACEBOOK_PROFILE_LIVE_CREATE_RESULT: "
+        + json.dumps({
+            "live_id": live.get("id"),
+            "status": live.get("status", "NOT_RETURNED"),
+            "requested_audience": "EVERYONE",
+            "returned_audience": returned_audience,
+            "permalink_present": bool(live.get("permalink_url")),
+        }, ensure_ascii=False),
+        flush=True,
     )
     ingest = live.get("secure_stream_url") or live.get("stream_url")
     if not ingest:
