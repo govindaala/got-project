@@ -772,7 +772,8 @@ def prepare_audio_turn(turn, topic, history, research, output_dir, host_model="G
     if not speech:
         raise RuntimeError(speaker + " returned an empty turn.")
     voice = "HOST" if turn % 2 == 0 else "GUEST"
-    spoken_text = tts_pronunciation_text(speech) if language == "hi-IN" else speech    pcm = tts_pcm(spoken_text, voice, language=language, tone=tone)
+    spoken_text = tts_pronunciation_text(speech) if language == "hi-IN" else speech
+    pcm = tts_pcm(spoken_text, voice, language=language, tone=tone)
     seconds = pcm_duration_seconds(pcm)
     if seconds <= 0:
         raise RuntimeError("Edge TTS returned an empty audio segment.")
@@ -1000,7 +1001,8 @@ class RetryingLiveAudio:
                 code = self.process.wait(timeout=60)
                 self.completed = (code == 0 and self.connected_once)
                 if code:
-                    print(f"{self.label}_FFMPEG_FINAL_EXIT: code={code}", flush=True)            except Exception as exc:
+                    print(f"{self.label}_FFMPEG_FINAL_EXIT: code={code}", flush=True)
+            except Exception as exc:
                 print(f"{self.label}_FFMPEG_CLOSE_WARNING: {type(exc).__name__}", flush=True)
 
     def close(self):
@@ -1020,7 +1022,8 @@ def youtube_client():
     token = {}
     if token_raw:
         try:
-            token = json.loads(token_raw)        except json.JSONDecodeError:
+            token = json.loads(token_raw)
+        except json.JSONDecodeError:
             print("YT_TOKEN_JSON_WARNING: invalid JSON; using YT_TOKEN secret only", flush=True)
     if not refresh:
         refresh = token.get("refresh_token", "").strip()
@@ -1498,7 +1501,8 @@ def run():
                         help="Facebook destination; workflow toggles can enable Page and Profile independently.")
     parser.add_argument("--youtube-enabled", type=lambda value: value.lower() == "true", default=True)
     parser.add_argument("--facebook-page-enabled", type=lambda value: value.lower() == "true", default=True)
-    parser.add_argument("--facebook-profile-enabled", type=lambda value: value.lower() == "true", default=False)    args = parser.parse_args()
+    parser.add_argument("--facebook-profile-enabled", type=lambda value: value.lower() == "true", default=False)
+    args = parser.parse_args()
     if not 1 <= args.duration_minutes <= 180:
         raise ValueError("duration-minutes must be between 1 and 180.")
     if not 0.5 <= args.playback_speed <= 2.0:
@@ -1516,7 +1520,8 @@ def run():
         "केवल JSON: {title, description, hashtags, tags}."
     )
     try:
-        seo = json.loads(gemini_text(metadata_prompt, []))        title = str(seo.get("title") or (("GOT Podcast: " if args.language != "hi-IN" else "GOT चर्चा: ") + args.topic))[:100]
+        seo = json.loads(gemini_text(metadata_prompt, []))
+        title = str(seo.get("title") or (("GOT Podcast: " if args.language != "hi-IN" else "GOT चर्चा: ") + args.topic))[:100]
         hashtags = [str(x).replace(" ", "") for x in seo.get("hashtags", [])][:15]
         youtube_tags = [str(x) for x in seo.get("tags", [])][:30]
         description = str(seo.get("description") or (("Research-based podcast discussion: " if args.language != "hi-IN" else "रिसर्च-आधारित हिंदी चर्चा: ") + args.topic))
@@ -1747,7 +1752,8 @@ def run():
         summary_path = os.getenv("GITHUB_STEP_SUMMARY")
         if summary_path:
             with open(summary_path, "a", encoding="utf-8") as summary:
-                summary.write("\\n".join(summary_lines) + "\\n")        successful = [name for name, result in outcomes.items()
+                summary.write("\\n".join(summary_lines) + "\\n")
+        successful = [name for name, result in outcomes.items()
                       if result.get("status") in ("Live stream completed", "Normal video uploaded")]
         if not successful:
             raise RuntimeError("All selected publishing destinations failed. See per-platform errors above.")
