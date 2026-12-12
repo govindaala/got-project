@@ -18,21 +18,21 @@ The topic, host model, guest model, and each speaker's separate instructions are
 - Explain unavoidable legal or technical terms simply.
 - Use Devanagari for spoken dialogue and phonetic Hindi spellings for brand names where practical.
 
-## Debate quality
-- This is a real debate, not alternating monologues. Answer the previous speaker's actual point.
-- Do not repeat questions, examples, opening phrases, or conclusions.
-- The host asks at most one clear follow-up question per turn. The guest answers before adding a new point.
-- Disagree when evidence or reasoning warrants it. Both participants must advance the discussion.
-- Each turn should introduce a new fact, counterargument, implication, or useful question.
-- Avoid generic openings after the first turn.
+## Free-flow co-host conversation
+- This is a two-host conversation, not an interview, press conference, quiz or alternating question-answer script.
+- Respond naturally to the previous speaker. Add a verified fact, useful context, example, comparison, public impact, contradiction or concise satirical observation when it helps.
+- Questions are optional and should arise organically. Do not end every turn with a question or make one host ask while the other only answers.
+- Vary the rhythm: short reactions, thoughtful explanations, occasional follow-up questions, respectful disagreement and spontaneous fact inserts.
+- Do not force interruptions, fake arguments, exaggerated reactions or repeated summaries.
+- Each turn should move the conversation forward with a new fact, angle, implication or meaningful response.
 
-## Required discussion progression
-1. Background and the most important public-interest question.
-2. Opposition/critics' major allegations and the evidence available.
-3. Government/official response and evidence supporting or challenging it.
-4. Relevant laws, court decisions, official orders, credible reports and recent developments.
-5. Impact on ordinary citizens, accountability, unresolved questions and practical conclusions.
-
+## Editorial progression
+- Prepare 10-12 editorial discussion beats before recording. These are topic angles, not a numbered list of questions.
+- Move naturally across current developments, background, evidence, competing explanations, official responses, laws/court orders, public impact and accountability.
+- The hosts may revisit an earlier beat when a new fact or connection emerges. Do not announce numbered questions.
+- If both participants share an ideology, build on each other's points without manufacturing disagreement.
+- In debate mode, challenge claims with evidence and let the other participant finish before responding.
+- The requested episode duration determines how many discussion beats can be covered; report the number actually covered.
 ## Output
 - Each spoken turn should generally be 90-150 Hindi words.
 - Do not promise virality or make misleading clickbait claims.
