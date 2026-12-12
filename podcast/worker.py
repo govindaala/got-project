@@ -955,8 +955,8 @@ def run():
     parser.add_argument("--go-live", action="store_true", help="Actually create broadcasts and stream.")
     parser.add_argument("--facebook-destination", choices=("page",), default="page",
                         help="Facebook Page destination.")
-    parser.add_argument("--youtube-enabled", action=argparse.BooleanOptionalAction, default=True)
-    parser.add_argument("--facebook-page-enabled", action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument("--youtube-enabled", type=lambda value: value.lower() == "true", default=True)
+    parser.add_argument("--facebook-page-enabled", type=lambda value: value.lower() == "true", default=True)
     args = parser.parse_args()
     if not 1 <= args.duration_minutes <= 180:
         raise ValueError("duration-minutes must be between 1 and 180.")
@@ -1076,7 +1076,6 @@ def run():
                 yt, broadcast_id, youtube_target = start_youtube(
                     title, description, scheduled_start, youtube_tags, thumbnail, yt=yt
                 )
-                page_targets.append({"name": "YouTube", "url": youtube_target})
                 print("YOUTUBE_LIVE_READY", flush=True)
             except Exception as exc:
                 outcomes["YouTube"] = {"status": "Live setup failed; trying normal video upload",
@@ -1103,7 +1102,7 @@ def run():
                 time.sleep(min(5, max(1, scheduled_start - time.time())))
 
         live_jobs = []
-        if broadcast_id and any(p.get("name") == "YouTube" for p in page_targets):
+        if broadcast_id:
             try:
                 live_jobs.append(("YouTube", stream_mp4_to_live(episode_mp4, youtube_target)))
             except Exception as exc:
