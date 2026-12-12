@@ -97,6 +97,24 @@ on:
         required: true
         default: false
         type: boolean
+      prebuffer_mode:
+        description: "Prepare a percentage of the episode or a fixed number of minutes before Live"
+        required: true
+        default: "percent"
+        type: choice
+        options: ["percent", "minutes"]
+      prebuffer_percent:
+        description: "Initial buffer percentage (used when mode is percent)"
+        required: true
+        default: "25"
+        type: choice
+        options: ["25", "50", "75", "100"]
+      prebuffer_minutes:
+        description: "Initial buffer minutes (used when mode is minutes)"
+        required: true
+        default: "15"
+        type: choice
+        options: ["15", "30", "45", "60"]
       go_live:
         description: "Publish now: use Live where available, otherwise upload the MP4 video"
         required: true
