@@ -55,7 +55,6 @@ class RetryTests(unittest.TestCase):
         self.assertGreater(len(chunks), 1)
         self.assertTrue(all(0 < len(chunk) <= 1500 for chunk in chunks))
 
-    @patch("worker.random.uniform", return_value=1.0)
     @patch("worker.time.time", return_value=1700000000)
     def test_uses_fixed_10_second_interval_without_provider_hint(self, _clock):
         response = Mock(headers={})
