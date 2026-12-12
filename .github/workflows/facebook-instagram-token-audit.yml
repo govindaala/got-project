@@ -8,6 +8,11 @@ on:
         required: true
         default: false
         type: boolean
+      profile_live_video_id:
+        description: "Existing personal Profile Live Video ID to test read-only comments access (leave blank to skip)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -23,6 +28,7 @@ jobs:
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
           PROFILE_LIVE_API_TEST: ${{ inputs.profile_live_api_test }}
+          PROFILE_LIVE_VIDEO_ID: ${{ inputs.profile_live_video_id }}
           YT_CLIENT_SECRETS_JSON: ${{ secrets.JSON1 }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_TOKEN }}
         run: |
@@ -186,6 +192,29 @@ jobs:
           else:
               print("PROFILE LIVE API CREATE: SKIPPED — set profile_live_api_test=true to run the explicitly confirmed unpublished API probe.")
 
+          print("\n[3B] PERSONAL PROFILE LIVE COMMENTS READ-ONLY API PROBE")
+          live_video_id = os.getenv("PROFILE_LIVE_VIDEO_ID", "").strip()
+          if not live_video_id:
+              print("PROFILE LIVE COMMENTS API: SKIPPED — provide an existing personal Profile Live Video ID in the workflow input.")
+              print("This probe is read-only: GET /{live-video-id}/comments; it does not create, edit, or publish anything.")
+          elif not live_video_id.isdigit():
+              print("PROFILE LIVE COMMENTS API: SKIPPED — the supplied Live Video ID must contain digits only.")
+          else:
+              comments_status, comments_data = request(
+                  "/" + live_video_id + "/comments",
+                  {"fields":"id", "limit":1, "summary":"true"},
+              )
+              if comments_status == 200:
+                  summary = comments_data.get("summary") or {}
+                  total = summary.get("total_count")
+                  returned = len(comments_data.get("data", []))
+                  print("PROFILE LIVE COMMENTS API: PASS — Meta accepted the read-only comments request.")
+                  print("Comments returned in sample: {}".format(returned))
+                  print("Total count reported by Meta: {}".format(total if total is not None else "(not supplied)"))
+                  print("INTERPRETATION: This confirms this token can read the comments edge for this exact Live Video ID; it does not guarantee access to every Profile Live or future Live.")
+              else:
+                  print("PROFILE LIVE COMMENTS API: FAILED — " + error_text(comments_data))
+                  print("INTERPRETATION: Meta rejected this comments request for this Live Video ID/token. Do not assume Profile Live comment ingestion is supported.")
           checks = [
               ("Facebook Page discovery", "pages_show_list"),
               ("Facebook Page engagement/read", "pages_read_engagement"),
