@@ -364,6 +364,19 @@ def wav_to_pcm(wav_bytes):
     return proc.stdout
 
 
+def pcm_to_mp3(pcm):
+    """Encode normalized 48 kHz stereo PCM for the dry-run sample artifact."""
+    proc = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "s16le",
+         "-ar", "48000", "-ac", "2", "-i", "pipe:0", "-codec:a", "libmp3lame",
+         "-q:a", "3", "-f", "mp3", "pipe:1"],
+        input=pcm, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True,
+    )
+    if not proc.stdout:
+        raise RuntimeError("FFmpeg returned an empty MP3 sample.")
+    return proc.stdout
+
+
 def split_tts_text(text, max_chars=1500):
     """Split Hindi text at sentence/word boundaries for reliable Edge TTS requests."""
     remaining = (text or "").strip()
@@ -498,12 +511,12 @@ def romanize_hindi_for_tts(text):
     def convert_match(match):
         return transliterate(match.group(0), sanscript.DEVANAGARI, sanscript.ITRANS)
 
-    roman = re.sub(r"[\\u0900-\\u097F]+", convert_match, source)
+    roman = re.sub(r"[\u0900-\u097F]+", convert_match, source)
     roman = "".join(
         ch for ch in roman
-        if ch in "\\n\\t" or (ord(ch) >= 32 and ord(ch) != 127)
+        if ch in "\n\t" or (ord(ch) >= 32 and ord(ch) != 127)
     )
-    return re.sub(r"[ \\t]+", " ", roman).strip()
+    return re.sub(r"[ \t]+", " ", roman).strip()
 
 
 def nvidia_tts_wav(text, voice, language="hi-IN"):
@@ -609,8 +622,9 @@ def tts_chunk_pcm(text, voice, language="hi-IN", tone="conversational"):
         print(f"TTS_PROVIDER_SELECTED: provider=Edge; speaker={voice}", flush=True)
         return pcm
     except Exception as edge_error:
+        edge_error_name = type(edge_error).__name__
         print(
-            f"TTS_PROVIDER_FAILED: provider=Edge; error={type(edge_error).__name__}; "
+            f"TTS_PROVIDER_FAILED: provider=Edge; error={edge_error_name}; "
             f"detail={redact_text(edge_error)}",
             flush=True,
         )
@@ -659,7 +673,7 @@ def tts_chunk_pcm(text, voice, language="hi-IN", tone="conversational"):
         )
         raise RuntimeError(
             "All TTS providers failed for this audio chunk "
-            f"(Edge={type(edge_error).__name__}, "
+            f"(Edge={edge_error_name}, "
             f"NVIDIA={'failed' if language == 'hi-IN' else 'skipped'}, "
             f"Gemini={type(gemini_error).__name__})."
         ) from gemini_error
@@ -1519,11 +1533,13 @@ def run():
                 voice = "HOST" if turn % 2 == 0 else "GUEST"
                 profile = language_profile(args.language)
                 voice_name = profile["voices"][0 if voice == "HOST" else 1]
-                audio = edge_tts_mp3(speech[:1800], voice_name, tone=args.tone, speaker=voice)
+                spoken_text = tts_pronunciation_text(speech) if args.language == "hi-IN" else speech
+                pcm = tts_pcm(spoken_text, voice, language=args.language, tone=args.tone)
+                audio = pcm_to_mp3(pcm)
                 output = test_audio_dir / (speaker.lower() + ".mp3")
                 test_audio_dir.mkdir(parents=True, exist_ok=True)
                 output.write_bytes(audio)
-                print(f"EDGE_TTS_SAMPLE_READY: {output.name} ({len(audio)} bytes)")
+                print(f"TTS_SAMPLE_READY: {output.name} ({len(audio)} bytes)")
             print(f"PODCAST_TURNS_COMPLETED: {args.turns}")
             return
 
