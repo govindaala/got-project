@@ -88,6 +88,7 @@ jobs:
           python -m unittest discover -s podcast -p 'test_*.py'
 
       - name: Run podcast dry-run or live broadcast
+        if: github.event_name == 'workflow_dispatch'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
@@ -114,7 +115,7 @@ jobs:
           fi
 
       - name: Upload dry-run voice samples
-        if: success() && inputs.go_live != true
+        if: github.event_name == 'workflow_dispatch' && success() && inputs.go_live != true
         uses: actions/upload-artifact@v4
         with:
           name: got-ai-podcast-voice-test
@@ -123,7 +124,7 @@ jobs:
           retention-days: 7
 
       - name: Preserve prepared podcast audio for recovery
-        if: always() && inputs.go_live == true
+        if: github.event_name == 'workflow_dispatch' && always() && inputs.go_live == true
         uses: actions/upload-artifact@v4
         with:
           name: got-ai-podcast-prepared-audio-${{ github.run_id }}
