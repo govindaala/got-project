@@ -87,6 +87,12 @@ on:
         required: true
         default: true
         type: boolean
+      youtube_privacy:
+        description: "YouTube Live visibility; keep unlisted for the first public-system test"
+        required: true
+        default: "unlisted"
+        type: choice
+        options: ["private", "unlisted", "public"]
       facebook_page_enabled:
         description: "Publish to the configured Facebook Page"
         required: true
@@ -182,7 +188,7 @@ jobs:
           RESEARCH_INSTRUCTIONS: ${{ inputs.research_instructions }}
           EPISODE_TOPIC: ${{ inputs.topic }}
           EPISODE_DURATION: ${{ inputs.duration_minutes }}
-          YOUTUBE_PRIVACY: public
+          YOUTUBE_PRIVACY: ${{ inputs.youtube_privacy }}
         run: |
           if [ "${{ inputs.go_live }}" = "true" ]; then
             python podcast/worker.py --go-live --youtube-enabled="${{ inputs.youtube_enabled }}" --facebook-page-enabled="${{ inputs.facebook_page_enabled }}" --facebook-profile-enabled="${{ inputs.facebook_profile_enabled }}" --topic "$EPISODE_TOPIC" --duration-minutes "$EPISODE_DURATION" --host-model "$HOST_MODEL" --host-instructions "$HOST_INSTRUCTIONS" --guest-instructions "$GUEST_INSTRUCTIONS" --research-instructions "$RESEARCH_INSTRUCTIONS" --prebuffer-mode "${{ inputs.prebuffer_mode }}" --prebuffer-percent "${{ inputs.prebuffer_percent }}" --prebuffer-minutes "${{ inputs.prebuffer_minutes }}" --question-count "${{ inputs.question_count }}" --discussion-mode "${{ inputs.discussion_mode }}" --host-ideology "${{ inputs.host_ideology }}" --guest-ideology "${{ inputs.guest_ideology }}" --language "${{ inputs.language }}" --tone "${{ inputs.speaking_tone }}" --subtitle-language "${{ inputs.subtitle_language }}" --playback-speed "${{ inputs.playback_speed }}"
