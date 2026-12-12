@@ -306,6 +306,14 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
             "। प्रमाण के आधार पर निष्कर्ष दें।")
     rules_path = Path(__file__).with_name("PODCAST_PROMPT.md")
     editorial_rules = rules_path.read_text(encoding="utf-8") if rules_path.exists() else ""
+    if language != "hi-IN":
+        editorial_rules = editorial_rules.replace(
+            "Speak conversational Hindi for ordinary listeners in Madhya Pradesh.",
+            "Speak in the selected language and regional accent specified above."
+        ).replace(
+            "Use Devanagari for spoken dialogue and phonetic Hindi spellings for brand names where practical.",
+            "Use natural spelling and pronunciation conventions for the selected language."
+        )
     instruction = (
         "आप प्रोफेशनल पॉडकास्ट के " + role + " हैं। विषय: " + topic + "। "
         "बोलने की भाषा: " + profile["name"] + "। " + profile["prompt"] +
@@ -1026,6 +1034,42 @@ def stream_mp4_to_live(video_path, target):
     threading.Thread(target=_drain_ffmpeg_stderr, args=(process.stderr,), daemon=True).start()
     return process
 
+
+def translate_transcript(history, target_language):
+    """Translate completed dialogue turns for subtitle display without changing spoken audio."""
+    target = language_profile(target_language)["name"]
+    translated = []
+    for offset in range(0, len(history), 4):
+        batch = history[offset:offset + 4]
+        payload = [{"speaker": item.get("speaker", ""), "text": item.get("text", "")} for item in batch]
+        prompt = (
+            "Translate each podcast dialogue turn into " + target + ". "
+            "Keep meaning, names, facts and tone faithful; do not summarize or add content. "
+            "Return exactly one translated string for each input item, in the same order. "
+            "Return only JSON: " + json.dumps({"translations": ["..."]}, ensure_ascii=False) +
+            "\\nInput: " + json.dumps(payload, ensure_ascii=False)
+        )
+        translated_batch = None
+        for attempt in range(1, 3):
+            try:
+                raw = gemini_text(prompt, [])
+                cleaned = re.sub(r"^\\s*```(?:json)?|```\\s*$", "", raw.strip(), flags=re.I).strip()
+                data = json.loads(cleaned)
+                values = data.get("translations", [])
+                if len(values) == len(batch) and all(str(x).strip() for x in values):
+                    translated_batch = [dict(item, text=str(value).strip())
+                                        for item, value in zip(batch, values)]
+                    break
+            except (json.JSONDecodeError, TypeError, ValueError):
+                pass
+            prompt += "\\nReturn valid JSON only, preserving the exact number of translations."
+        if translated_batch is None:
+            print("SUBTITLE_TRANSLATION_FALLBACK: source language retained for batch " + str(offset // 4 + 1), flush=True)
+            translated_batch = batch
+        translated.extend(translated_batch)
+    return translated
+
+
 def run():
     parser = argparse.ArgumentParser()
     parser.add_argument("--topic", default="आर्टिफिशियल इंटेलिजेंस भविष्य के लिए क्यों खतरनाक है?")
@@ -1038,6 +1082,7 @@ def run():
     parser.add_argument("--prebuffer-percent", type=int, default=100, help="All audio must be prepared before Live starts.")
     parser.add_argument("--playback-speed", type=float, default=1.0, help="Speech playback speed (0.5-2.0); default natural 1.0x.")
     parser.add_argument("--language", choices=("hi-IN", "en-IN", "en-US"), default="hi-IN")
+    parser.add_argument("--subtitle-language", choices=("same", "hi-IN", "en-IN", "en-US"), default="same")
     parser.add_argument("--tone", choices=("conversational", "serious", "humorous", "energetic", "calm", "news", "debate"), default="conversational")
     parser.add_argument("--discussion-mode", choices=("same", "debate", "neutral"), default="neutral")
     parser.add_argument("--host-ideology", default="")
@@ -1147,7 +1192,9 @@ def run():
             background = None
         build_thumbnail(background, thumbnail, args.topic)
         subtitle_path = prepared_dir / "episode_subtitles.srt"
-        write_hindi_srt(history, turn_durations, subtitle_path, args.playback_speed, args.language)
+        subtitle_language = args.language if args.subtitle_language == "same" else args.subtitle_language
+        subtitle_history = history if subtitle_language == args.language else translate_transcript(history, subtitle_language)
+        write_hindi_srt(subtitle_history, turn_durations, subtitle_path, args.playback_speed, subtitle_language)
         cover = prepared_dir / "live_cover.png"
         from PIL import Image
         Image.open(thumbnail).convert("RGB").save(cover, "PNG")
