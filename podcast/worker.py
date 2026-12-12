@@ -17,7 +17,7 @@ from pathlib import Path
 import requests
 import edge_tts
 from media_assets import generate_thumbnail_background, build_thumbnail, write_hindi_srt
-from discussion import language_profile, voice_profile
+from discussion import language_profile
 from prosody import analyze_delivery, edge_voice_settings, gemini_delivery_style, pause_after_chunk, silence_pcm
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
