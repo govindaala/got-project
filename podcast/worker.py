@@ -658,7 +658,7 @@ class RetryingLiveAudio:
                     time.sleep(delay)
                 try:
                     self.process = start_ffmpeg([self.target], self.cover_path,
-                                                 self.duration_seconds, self.playback_speed, None)
+                                                 None, self.playback_speed, None)
                     print(f"{self.label}_LIVE_FFMPEG_CONNECTED: attempt={attempt}", flush=True)
                 except Exception as exc:
                     print(f"{self.label}_LIVE_START_RETRY: {redact_text(exc)}", flush=True)
@@ -1198,8 +1198,6 @@ def run():
     args = parser.parse_args()
     if not 1 <= args.duration_minutes <= 180:
         raise ValueError("duration-minutes must be between 1 and 180.")
-    if args.prebuffer_percent != 100:
-        raise ValueError("prebuffer-percent must be 100: the complete episode is prepared before Live starts.")
     if not 0.5 <= args.playback_speed <= 2.0:
         raise ValueError("playback-speed must be between 0.5 and 2.0.")
     print("PODCAST_TOPIC: " + args.topic)
@@ -1231,6 +1229,7 @@ def run():
     history = []
     live_proc = None
     audio_pipe = None
+    live_audio_pipes = []
     playback_thread = None
     audio_queue = queue.Queue(maxsize=12)
     yt = None
@@ -1452,26 +1451,12 @@ def run():
         covered_questions = min(len(questions), (turn + 1) // 2)
         print(f"DISCUSSION_QUESTION_COVERAGE: {covered_questions}/{len(questions)} planned main questions", flush=True)
         print(f"PODCAST_TURNS_COMPLETED: {turn}; source_audio_prepared={produced_seconds / 60:.1f}m; playback_speed={args.playback_speed:g}x", flush=True)
-        for platform, result in outcomes.items():
-            print(f"PUBLISH_RESULT: {platform}: {json.dumps(result, ensure_ascii=False)}", flush=True)
-        summary_lines = ["## Podcast publishing results"]
-        for platform, result in outcomes.items():
-            summary_lines.append(f"- **{platform}:** {result.get('status', 'Unknown')}" +
-                                 (f" — {result.get('url')}" if result.get("url") else "") +
-                                 (f" — {result.get('error')}" if result.get("error") else ""))
-        summary_path = os.getenv("GITHUB_STEP_SUMMARY")
-        if summary_path:
-            with open(summary_path, "a", encoding="utf-8") as summary:
-                summary.write("\n".join(summary_lines) + "\n")
-        successful = [name for name, result in outcomes.items()
-                      if result.get("status") in ("Live stream completed", "Normal video uploaded")]
-        if not successful:
-            raise RuntimeError("All selected publishing destinations failed. See per-platform errors above.")
-        print("PUBLISHING_SUCCEEDED: " + ", ".join(successful), flush=True)
-        covered_questions = min(len(questions), (turn + 1) // 2)
-        print(f"DISCUSSION_QUESTION_COVERAGE: {covered_questions}/{len(questions)} planned main questions", flush=True)
-        print(f"PODCAST_TURNS_COMPLETED: {turn}; source_audio_prepared={produced_seconds / 60:.1f}m; playback_speed={args.playback_speed:g}x", flush=True)
     finally:
+        for pipe in live_audio_pipes:
+            try:
+                pipe.close()
+            except Exception as exc:
+                print("LIVE_AUDIO_CLEANUP_WARNING: " + type(exc).__name__, flush=True)
         if audio_pipe:
             audio_pipe.close()
         if live_proc and live_proc.poll() is None:
