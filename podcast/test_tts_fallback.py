@@ -8,9 +8,14 @@ class NoAudioReceived(Exception):
     pass
 
 
+def raise_no_audio(coroutine):
+    coroutine.close()
+    raise NoAudioReceived("no audio returned")
+
+
 class TTSFallbackTests(unittest.TestCase):
     @patch("worker.time.sleep")
-    @patch("worker.asyncio.run", side_effect=NoAudioReceived("no audio returned"))
+    @patch("worker.asyncio.run", side_effect=raise_no_audio)
     def test_edge_no_audio_is_not_retried(self, _run, sleep):
         with self.assertRaises(NoAudioReceived):
             edge_tts_mp3("यह वाक्य है।", "hi-IN-SwaraNeural")
