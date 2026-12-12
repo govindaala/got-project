@@ -36,6 +36,52 @@ on:
         required: false
         default: "Exa से हाल की खबरें, विपक्ष के आरोप, सरकारी जवाब, अदालतों के आदेश और विश्वसनीय रिपोर्ट खोजें। हर आरोप को प्रमाण से अलग रखें।"
         type: string
+      question_count:
+        description: "Number of planned main podcast questions"
+        required: true
+        default: "10"
+        type: choice
+        options: ["10", "11", "12"]
+      discussion_mode:
+        description: "How the two hosts should interact"
+        required: true
+        default: "neutral"
+        type: choice
+        options: ["same", "debate", "neutral"]
+      host_ideology:
+        description: "Host viewpoint or editorial stance"
+        required: false
+        default: "तथ्य-आधारित आलोचनात्मक दृष्टिकोण"
+        type: string
+      guest_ideology:
+        description: "Guest viewpoint or editorial stance"
+        required: false
+        default: "वैकल्पिक और संतुलित दृष्टिकोण"
+        type: string
+      language:
+        description: "Spoken language and accent"
+        required: true
+        default: "hi-IN"
+        type: choice
+        options: ["hi-IN", "en-IN", "en-US"]
+      speaking_tone:
+        description: "Overall speaking tone"
+        required: true
+        default: "conversational"
+        type: choice
+        options: ["conversational", "serious", "humorous", "energetic", "calm", "news", "debate"]
+      subtitle_language:
+        description: "Subtitle/transcript language; same keeps the spoken language"
+        required: true
+        default: "same"
+        type: choice
+        options: ["same", "hi-IN", "en-IN", "en-US"]
+      playback_speed:
+        description: "Final episode playback speed"
+        required: true
+        default: "1.0"
+        type: choice
+        options: ["0.9", "1.0", "1.1"]
       youtube_enabled:
         description: "Publish to the connected YouTube channel"
         required: true
@@ -84,7 +130,7 @@ jobs:
 
       - name: Validate Python syntax
         run: |
-          python -m py_compile podcast/worker.py podcast/media_assets.py
+          python -m py_compile podcast/worker.py podcast/media_assets.py podcast/discussion.py
           python -m unittest discover -s podcast -p 'test_*.py'
 
       - name: Run podcast dry-run or live broadcast
@@ -109,9 +155,9 @@ jobs:
           YOUTUBE_PRIVACY: public
         run: |
           if [ "${{ inputs.go_live }}" = "true" ]; then
-            python podcast/worker.py --go-live --youtube-enabled="${{ inputs.youtube_enabled }}" --facebook-page-enabled="${{ inputs.facebook_page_enabled }}" --facebook-destination page --topic "$EPISODE_TOPIC" --duration-minutes "$EPISODE_DURATION" --host-model "$HOST_MODEL" --host-instructions "$HOST_INSTRUCTIONS" --guest-instructions "$GUEST_INSTRUCTIONS" --research-instructions "$RESEARCH_INSTRUCTIONS" --prebuffer-percent 100
+            python podcast/worker.py --go-live --youtube-enabled="${{ inputs.youtube_enabled }}" --facebook-page-enabled="${{ inputs.facebook_page_enabled }}" --facebook-destination page --topic "$EPISODE_TOPIC" --duration-minutes "$EPISODE_DURATION" --host-model "$HOST_MODEL" --host-instructions "$HOST_INSTRUCTIONS" --guest-instructions "$GUEST_INSTRUCTIONS" --research-instructions "$RESEARCH_INSTRUCTIONS" --prebuffer-percent 100 --question-count "${{ inputs.question_count }}" --discussion-mode "${{ inputs.discussion_mode }}" --host-ideology "${{ inputs.host_ideology }}" --guest-ideology "${{ inputs.guest_ideology }}" --language "${{ inputs.language }}" --tone "${{ inputs.speaking_tone }}" --subtitle-language "${{ inputs.subtitle_language }}" --playback-speed "${{ inputs.playback_speed }}"
           else
-            python podcast/worker.py --topic "$EPISODE_TOPIC" --turns 4 --host-model "$HOST_MODEL" --host-instructions "$HOST_INSTRUCTIONS" --guest-instructions "$GUEST_INSTRUCTIONS" --research-instructions "$RESEARCH_INSTRUCTIONS"
+            python podcast/worker.py --topic "$EPISODE_TOPIC" --turns 4 --host-model "$HOST_MODEL" --host-instructions "$HOST_INSTRUCTIONS" --guest-instructions "$GUEST_INSTRUCTIONS" --research-instructions "$RESEARCH_INSTRUCTIONS" --question-count "${{ inputs.question_count }}" --discussion-mode "${{ inputs.discussion_mode }}" --host-ideology "${{ inputs.host_ideology }}" --guest-ideology "${{ inputs.guest_ideology }}" --language "${{ inputs.language }}" --tone "${{ inputs.speaking_tone }}"
           fi
 
       - name: Upload dry-run voice samples

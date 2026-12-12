@@ -70,7 +70,7 @@ def build_thumbnail(background_path, output_path, topic):
     return output_path
 
 
-def write_hindi_srt(history, durations, output_path, playback_speed=1.5):
+def write_hindi_srt(history, durations, output_path, playback_speed=1.0, language="hi-IN"):
     import re
 
     def stamp(value):
@@ -83,7 +83,10 @@ def write_hindi_srt(history, durations, output_path, playback_speed=1.5):
     cursor, rows, cue = 0.0, [], 1
     for index, item in enumerate(history):
         duration = (durations[index] if index < len(durations) else 0) / playback_speed
-        speaker = "होस्ट" if index % 2 == 0 else "गेस्ट"
+        if language == "hi-IN":
+            speaker = "होस्ट" if index % 2 == 0 else "गेस्ट"
+        else:
+            speaker = "HOST" if index % 2 == 0 else "GUEST"
         spoken = str(item.get("text", "")).strip()
         if spoken:
             sentences = [part.strip() for part in re.split(r"(?<=[।!?])\s+", spoken) if part.strip()]

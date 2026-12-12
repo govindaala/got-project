@@ -17,6 +17,7 @@ from pathlib import Path
 import requests
 import edge_tts
 from media_assets import generate_thumbnail_background, build_thumbnail, write_hindi_srt
+from discussion import language_profile, voice_profile
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
@@ -140,19 +141,27 @@ def post_with_retry(url, *, headers=None, json=None, files=None, timeout=90,
     raise RuntimeError(label + " request failed after retries.")
 
 
-def exa_search(query, count=5):
+def exa_search(query, count=5, freshness_days=7):
+    """Search current reporting and retain publication dates for fact-aware dialogue."""
     key = need("EXA_API_KEY")
+    days = max(1, min(int(freshness_days), 30))
+    published_after = time.strftime(
+        "%Y-%m-%dT%H:%M:%S.000Z", time.gmtime(time.time() - days * 86400)
+    )
     response = post_with_retry(
         "https://api.exa.ai/search",
         headers={"x-api-key": key, "Content-Type": "application/json"},
-        json={"query": query, "type": "auto", "numResults": count,
-              "contents": {"text": {"maxCharacters": 1800}}},
+        json={"query": query + " latest developments current news",
+              "type": "auto", "numResults": count,
+              "startPublishedDate": published_after,
+              "contents": {"text": {"maxCharacters": 2200}}},
         timeout=35, label="EXA_SEARCH", retry_forever=True,
     )
     response.raise_for_status()
     items = response.json().get("results", [])
     return [{"title": x.get("title", ""), "url": x.get("url", ""),
-             "text": (x.get("text") or "")[:1800]} for x in items]
+             "published_date": x.get("publishedDate", ""),
+             "text": (x.get("text") or "")[:2200]} for x in items]
 
 
 def gemini_text(prompt, history):
@@ -240,54 +249,112 @@ def generate_complete_speech(speaker, prompt, history):
         print(f"AI_SPEECH_RETRY: speaker={speaker}; attempt={attempt}/3; reason={last_reason}", flush=True)
         prompt += (
             "\nपिछला आउटपुट अधूरा या कट गया था। नया उत्तर शुरू से पूरा लिखें। "
-            "90-150 पूरे हिंदी शब्द लिखें और आखिरी वाक्य पूरा करें। "
+            "90-150 पूरे शब्द लिखें और चुनी गई भाषा में आखिरी वाक्य पूरा करें। "
             '{"speech":"पूरा बोला जाने वाला उत्तर","search_query":""}। केवल वैध JSON दें।'
         )
-    raise RuntimeError(f"{speaker} could not produce a complete Hindi speech turn after 3 attempts: {last_reason}")
+    raise RuntimeError(f"{speaker} could not produce a complete speech turn after 3 attempts: {last_reason}")
 
 
-def make_turn(speaker, topic, history, research, host_model="GEMINI", host_instructions="", guest_instructions="", research_instructions=""):
+def generate_question_plan(topic, research, count=10, language="hi-IN"):
+    """Create 10-12 editorial discussion beats, not an interview question list."""
+    profile = language_profile(language)
+    prompt = (
+        "Create an editorial discussion-beat plan for a two-host current-affairs podcast in " + profile["name"] + ". "
+        "Topic: " + topic + "\nResearch: " + research[:9000] +
+        "\nReturn exactly " + str(count) + " distinct editorial discussion beats, NOT questions. "
+        "Order them from the latest development and context to evidence, competing explanations, public impact, accountability and implications. "
+        "Each beat must be a short editorial statement/angle that can sustain free-flow discussion. Avoid duplicate beats, loaded assumptions and unverified allegations. "
+        'Return only JSON: {"questions":["short editorial discussion beat, not a question", "..."]}.'
+    )
+    for attempt in range(1, 4):
+        raw = gemini_text(prompt, [])
+        try:
+            cleaned = re.sub(r"^\s*```(?:json)?|```\s*$", "", raw.strip(), flags=re.I).strip()
+            data = json.loads(cleaned)
+            questions = [str(q).strip() for q in data.get("questions", []) if str(q).strip()]
+            if len(questions) >= count:
+                questions = questions[:count]
+                print(f"QUESTION_PLAN_READY: count={len(questions)}; attempt={attempt}", flush=True)
+                return questions
+        except (json.JSONDecodeError, TypeError, ValueError):
+            pass
+        prompt += "\nPrevious output was invalid. Return valid JSON with exactly " + str(count) + " complete editorial beats, not questions."
+    raise RuntimeError("AI could not produce a valid 10-12 question podcast plan.")
+
+
+def make_turn(speaker, topic, history, research, host_model="GEMINI",
+              host_instructions="", guest_instructions="", research_instructions="",
+              discussion_mode="neutral", host_ideology="", guest_ideology="",
+              language="hi-IN", tone="conversational", main_questions=None):
+    """Generate natural co-host dialogue rather than a rigid interviewer/guest Q&A."""
     is_host = speaker == host_model
-    role = "होस्ट" if is_host else "गेस्ट"
-    personal_instructions = host_instructions if is_host else guest_instructions
+    role = "मुख्य होस्ट" if is_host else "सह-होस्ट"
+    personal = host_instructions if is_host else guest_instructions
+    profile = language_profile(language)
+    beats = main_questions or [topic]
+    beat_index = min(len(history) // 2, len(beats) - 1)
+    active_beat = beats[beat_index]
+
+    if discussion_mode == "same":
+        stance = ("दोनों होस्ट का साझा दृष्टिकोण: " +
+                  (host_ideology or guest_ideology or "साझा तथ्य-आधारित दृष्टिकोण") +
+                  "। बनावटी विरोध न करें; एक-दूसरे की बात आगे बढ़ाएँ और तथ्यात्मक गलती विनम्रता से सुधारें।")
+    elif discussion_mode == "debate":
+        stance = ("होस्ट का दृष्टिकोण: " + (host_ideology or "आलोचनात्मक") +
+                  "। सह-होस्ट का दृष्टिकोण: " + (guest_ideology or "वैकल्पिक") +
+                  "। वास्तविक तर्कों पर असहमति करें, प्रमाण दें, निजी हमला न करें।")
+    else:
+        stance = ("दोनों स्वतंत्र निष्पक्ष विश्लेषक हैं। होस्ट: " +
+                  (host_ideology or "निष्पक्ष") + "। सह-होस्ट: " +
+                  (guest_ideology or "निष्पक्ष") + "। प्रमाण के आधार पर निष्कर्ष दें।")
+
     rules_path = Path(__file__).with_name("PODCAST_PROMPT.md")
     editorial_rules = rules_path.read_text(encoding="utf-8") if rules_path.exists() else ""
-    discussion_stages = [
-        "विषय की पृष्ठभूमि और प्रमुख सवाल",
-        "विपक्ष/आलोचकों के आरोप और उपलब्ध प्रमाण",
-        "सरकार/समर्थकों का पक्ष और उसके प्रमाण",
-        "कानून, अदालतों, रिपोर्टों और हाल की घटनाओं का विश्लेषण",
-        "आम नागरिकों पर असर, जवाबदेही और निष्कर्ष",
-    ]
-    stage = discussion_stages[min(len(history) // 2, len(discussion_stages) - 1)]
-    progression = (
-        "इस turn का नया चर्चा-बिंदु: " + stage + "। "
-        "पिछले turns के सवाल, उदाहरण और निष्कर्ष दोबारा मत दोहराइए। "
-        "पिछली बात का एक छोटा संदर्भ देकर नई जानकारी या नया तर्क जोड़िए। "
-        "एक turn में अधिकतम एक नया सवाल पूछिए और वही सवाल फिर से न पूछिए।"
-    )
+    if language != "hi-IN":
+        editorial_rules = editorial_rules.replace(
+            "Speak conversational Hindi for ordinary listeners in Madhya Pradesh.",
+            "Speak in the selected language and regional accent specified above."
+        ).replace(
+            "Use Devanagari for spoken dialogue and phonetic Hindi spellings for brand names where practical.",
+            "Use natural spelling and pronunciation conventions for the selected language."
+        )
+
     instruction = (
-        "आप हिंदी पॉडकास्ट के " + role + " हैं। विषय: " + topic + "। "
-        "पिछले वक्ता की वास्तविक बात का जवाब दें। " + progression + " 90-150 शब्द बोलें। "
-        "आपके निर्देश: " + (personal_instructions or "तथ्य-आधारित, स्पष्ट और रोचक चर्चा करें।") + "\n"
-        "रिसर्च निर्देश: " + (research_instructions or "ताज़ा तथ्यों के लिए Exa से खोजें और स्रोत का नाम बताएँ।") + "\n"
-        "केवल JSON: {\"speech\":\"...\",\"search_query\":\"\"}. "
-        "नए तथ्य चाहिए तो search_query दें, वरना खाली रखें।\nसंपादकीय नियम:\n" + editorial_rules + "\nरिसर्च:\n" + research
+        "आप दो AI सह-होस्ट वाले समसामयिक पॉडकास्ट में " + role + " हैं। विषय: " + topic + "। "
+        "भाषा: " + profile["name"] + "। " + profile["prompt"] + " टोन: " + tone + "।\n"
+        "चर्चा का मौजूदा संपादकीय पहलू: " + active_beat + "।\n"
+        "यह इंटरव्यू या सवाल-जवाब कार्यक्रम नहीं है। हर बार प्रश्न पूछकर उत्तर की प्रतीक्षा न करें। "
+        "पिछले वक्ता की बात सुनकर स्वाभाविक प्रतिक्रिया दें। कभी कोई नया पुष्ट तथ्य, आंकड़ा, पुराना संदर्भ, "
+        "उदाहरण, आम नागरिक पर असर, विरोधाभास या हल्का व्यंग्य जोड़ें। कभी सहमति, कभी तर्कपूर्ण असहमति, "
+        "कभी छोटी टिप्पणी और कभी विस्तार दें। प्रश्न केवल तभी पूछें जब बातचीत में सचमुच जरूरत हो। "
+        "हर बार सारांश या निष्कर्ष देना जरूरी नहीं।\n"
+        "तथ्य, तारीख, आंकड़े, आरोप या उद्धरण गढ़ें नहीं। स्रोतों में मतभेद हो तो बताएं; अपुष्ट दावे को अपुष्ट कहें। "
+        "व्यंग्य सार्वजनिक दावों, नीतियों और व्यवस्था पर हो; निजी हमला न हो। "
+        "दोनों होस्ट की आवाज अलग हो लेकिन बनावटी नाटक न करें।\n"
+        "चर्चा शैली: " + stance + "\n"
+        "आपके निर्देश: " + (personal or "तथ्य-आधारित, सहज और रोचक बातचीत करें।") + "\n"
+        "रिसर्च निर्देश: " + (research_instructions or "ताजा तथ्यों के लिए विश्वसनीय स्रोत खोजें।") + "\n"
+        "पिछली बातचीत: " + json.dumps(history[-8:], ensure_ascii=False) + "\n"
+        "संपादकीय नियम: " + editorial_rules + "\n"
+        "उपलब्ध रिसर्च और स्रोत: " + research + "\n"
+        "90-150 शब्द बोलें। केवल JSON दें: "
+        '{"speech":"पूरा बोला जाने वाला संवाद","search_query":""}। '
+        "यदि चर्चा के लिए किसी नए तथ्य की पुष्टि जरूरी हो तो search_query दें, अन्यथा खाली रखें।"
     )
     speech, search_query = generate_complete_speech(speaker, instruction, history)
     if search_query:
         results = exa_search(search_query, 4)
         fresh = json.dumps(results, ensure_ascii=False)
         followup = (
-            "नई रिसर्च को ध्यान में रखकर उसी चर्चा-बिंदु पर पूरा मौखिक उत्तर दें। "
-            "90-150 पूरे हिंदी शब्द लिखें और आखिरी वाक्य पूरा करें। केवल वैध JSON दें: "
-            '{"speech":"पूरा बोला जाने वाला उत्तर","search_query":""}।\nरिसर्च:\n' + fresh
+            "नई खोज के स्रोतों को पढ़कर इसी स्वाभाविक सह-होस्ट चर्चा को आगे बढ़ाएँ। "
+            "इसे सवाल-जवाब न बनाएँ। केवल पुष्ट जानकारी जोड़ें; स्रोत न मिले तो दावा न करें। "
+            "भाषा: " + profile["name"] + "। 90-150 शब्द। केवल वैध JSON दें: "
+            '{"speech":"पूरा संवाद","search_query":""}।\nनई रिसर्च:\n' + fresh
         )
         speech, _ = generate_complete_speech(
             speaker, followup, history + [{"speaker": speaker, "text": speech}]
         )
     return speech
-
 
 def wav_to_pcm(wav_bytes):
     proc = subprocess.run(
@@ -318,12 +385,13 @@ def split_tts_text(text, max_chars=1500):
     return chunks
 
 
-def edge_tts_mp3(text, voice_name):
-    """Synthesize native Devanagari Hindi with Edge's online neural voices; no API key."""
+def edge_tts_mp3(text, voice_name, tone="conversational", speaker="HOST"):
+    """Synthesize selected language/accent with configurable speaking prosody."""
     import tempfile
+    voice_settings = voice_profile(tone, speaker)
 
     async def synthesize(path):
-        communicate = edge_tts.Communicate(text, voice_name)
+        communicate = edge_tts.Communicate(text, voice_name, rate=voice_settings["rate"], pitch=voice_settings["pitch"])
         await communicate.save(path)
 
     attempt = 0
@@ -348,18 +416,19 @@ def edge_tts_mp3(text, voice_name):
                 temp_path.unlink()
 
 
-def tts_pcm(text, voice):
-    """Convert Edge TTS MP3 audio into the 48 kHz stereo PCM used by the live pipeline."""
+def tts_pcm(text, voice, language="hi-IN", tone="conversational"):
+    """Convert selected Edge neural voice audio into 48 kHz stereo PCM."""
     chunks = split_tts_text(text)
     pcm_parts = []
-    voice_name = "hi-IN-SwaraNeural" if voice == "HOST" else "hi-IN-MadhurNeural"
+    profile = language_profile(language)
+    voice_name = profile["voices"][0 if voice == "HOST" else 1]
     for index, chunk in enumerate(chunks, start=1):
         print(
             f"EDGE_TTS_CHUNK: {index}/{len(chunks)}; chars={len(chunk)}; "
             f"voice={voice_name}; language=hi-IN",
             flush=True,
         )
-        audio = edge_tts_mp3(chunk, voice_name)
+        audio = edge_tts_mp3(chunk, voice_name, tone=tone, speaker=voice)
         pcm_parts.append(wav_to_pcm(audio))
     return b"".join(pcm_parts)
 
@@ -399,15 +468,21 @@ def tts_pronunciation_text(text):
     return spoken
 
 
-def prepare_audio_turn(turn, topic, history, research, output_dir, host_model="GEMINI", host_instructions="", guest_instructions="", research_instructions=""):
+def prepare_audio_turn(turn, topic, history, research, output_dir, host_model="GEMINI",
+                       host_instructions="", guest_instructions="", research_instructions="",
+                       discussion_mode="neutral", host_ideology="", guest_ideology="",
+                       language="hi-IN", tone="conversational", main_questions=None):
     """Generate one AI turn and persist its synthesized PCM before it is needed."""
     guest_model = "NVIDIA" if host_model == "GEMINI" else "GEMINI"
     speaker = host_model if turn % 2 == 0 else guest_model
-    speech = make_turn(speaker, topic, history, research, host_model, host_instructions, guest_instructions, research_instructions)
+    speech = make_turn(speaker, topic, history, research, host_model, host_instructions,
+                       guest_instructions, research_instructions, discussion_mode,
+                       host_ideology, guest_ideology, language, tone, main_questions)
     if not speech:
         raise RuntimeError(speaker + " returned an empty turn.")
     voice = "HOST" if turn % 2 == 0 else "GUEST"
-    pcm = tts_pcm(tts_pronunciation_text(speech), voice)
+    spoken_text = tts_pronunciation_text(speech) if language == "hi-IN" else speech
+    pcm = tts_pcm(spoken_text, voice, language=language, tone=tone)
     seconds = pcm_duration_seconds(pcm)
     if seconds <= 0:
         raise RuntimeError("Edge TTS returned an empty audio segment.")
@@ -978,6 +1053,42 @@ def stream_mp4_to_live(video_path, target):
     threading.Thread(target=_drain_ffmpeg_stderr, args=(process.stderr,), daemon=True).start()
     return process
 
+
+def translate_transcript(history, target_language):
+    """Translate completed dialogue turns for subtitle display without changing spoken audio."""
+    target = language_profile(target_language)["name"]
+    translated = []
+    for offset in range(0, len(history), 4):
+        batch = history[offset:offset + 4]
+        payload = [{"speaker": item.get("speaker", ""), "text": item.get("text", "")} for item in batch]
+        prompt = (
+            "Translate each podcast dialogue turn into " + target + ". "
+            "Keep meaning, names, facts and tone faithful; do not summarize or add content. "
+            "Return exactly one translated string for each input item, in the same order. "
+            "Return only JSON: " + json.dumps({"translations": ["..."]}, ensure_ascii=False) +
+            "\\nInput: " + json.dumps(payload, ensure_ascii=False)
+        )
+        translated_batch = None
+        for attempt in range(1, 3):
+            try:
+                raw = gemini_text(prompt, [])
+                cleaned = re.sub(r"^\\s*```(?:json)?|```\\s*$", "", raw.strip(), flags=re.I).strip()
+                data = json.loads(cleaned)
+                values = data.get("translations", [])
+                if len(values) == len(batch) and all(str(x).strip() for x in values):
+                    translated_batch = [dict(item, text=str(value).strip())
+                                        for item, value in zip(batch, values)]
+                    break
+            except (json.JSONDecodeError, TypeError, ValueError):
+                pass
+            prompt += "\\nReturn valid JSON only, preserving the exact number of translations."
+        if translated_batch is None:
+            print("SUBTITLE_TRANSLATION_FALLBACK: source language retained for batch " + str(offset // 4 + 1), flush=True)
+            translated_batch = batch
+        translated.extend(translated_batch)
+    return translated
+
+
 def run():
     parser = argparse.ArgumentParser()
     parser.add_argument("--topic", default="आर्टिफिशियल इंटेलिजेंस भविष्य के लिए क्यों खतरनाक है?")
@@ -988,7 +1099,14 @@ def run():
     parser.add_argument("--research-instructions", default="")
     parser.add_argument("--turns", type=int, default=4, help="Dry-run turns")
     parser.add_argument("--prebuffer-percent", type=int, default=100, help="All audio must be prepared before Live starts.")
-    parser.add_argument("--playback-speed", type=float, default=1.5, help="Speech playback speed (0.5-2.0); default 1.5x.")
+    parser.add_argument("--playback-speed", type=float, default=1.0, help="Speech playback speed (0.5-2.0); default natural 1.0x.")
+    parser.add_argument("--language", choices=("hi-IN", "en-IN", "en-US"), default="hi-IN")
+    parser.add_argument("--subtitle-language", choices=("same", "hi-IN", "en-IN", "en-US"), default="same")
+    parser.add_argument("--tone", choices=("conversational", "serious", "humorous", "energetic", "calm", "news", "debate"), default="conversational")
+    parser.add_argument("--discussion-mode", choices=("same", "debate", "neutral"), default="neutral")
+    parser.add_argument("--host-ideology", default="")
+    parser.add_argument("--guest-ideology", default="")
+    parser.add_argument("--question-count", type=int, choices=(10, 11, 12), default=10)
     parser.add_argument("--go-live", action="store_true", help="Actually create broadcasts and stream.")
     parser.add_argument("--facebook-destination", choices=("page",), default="page",
                         help="Facebook Page destination.")
@@ -1003,8 +1121,11 @@ def run():
         raise ValueError("playback-speed must be between 0.5 and 2.0.")
     print("PODCAST_TOPIC: " + args.topic)
     research = json.dumps(exa_search(args.topic, 8), ensure_ascii=False)
+    questions = generate_question_plan(args.topic, research, args.question_count, args.language)
+    print("DISCUSSION_SETTINGS: mode=" + args.discussion_mode + "; language=" + args.language +
+          "; tone=" + args.tone + "; planned_questions=" + str(len(questions)), flush=True)
     metadata_prompt = (
-        "इस हिंदी पॉडकास्ट के लिए तथ्यपरक और आकर्षक SEO JSON बनाएँ। विषय: " + args.topic +
+        "इस पॉडकास्ट के लिए तथ्यपरक और आकर्षक SEO JSON बनाएँ। भाषा: " + language_profile(args.language)["name"] + "। विषय: " + args.topic +
         "\nरिसर्च: " + research[:10000] +
         "\nविपक्ष के आरोप प्रमुखता से रखें, आरोप को प्रमाणित तथ्य न बताएं। शीर्षक 100 अक्षर से कम, "
         "विवरण 2-3 वाक्य, hashtags 8-15, tags 10-20। वायरल होने की गारंटी न दें। "
@@ -1012,10 +1133,10 @@ def run():
     )
     try:
         seo = json.loads(gemini_text(metadata_prompt, []))
-        title = str(seo.get("title") or ("GOT चर्चा: " + args.topic))[:100]
+        title = str(seo.get("title") or (("GOT Podcast: " if args.language != "hi-IN" else "GOT चर्चा: ") + args.topic))[:100]
         hashtags = [str(x).replace(" ", "") for x in seo.get("hashtags", [])][:15]
         youtube_tags = [str(x) for x in seo.get("tags", [])][:30]
-        description = str(seo.get("description") or ("रिसर्च-आधारित हिंदी चर्चा: " + args.topic))
+        description = str(seo.get("description") or (("Research-based podcast discussion: " if args.language != "hi-IN" else "रिसर्च-आधारित हिंदी चर्चा: ") + args.topic))
         description += "\n\n" + " ".join(hashtags)
     except Exception as exc:
         print("SEO_METADATA_FALLBACK: " + type(exc).__name__, flush=True)
@@ -1042,12 +1163,16 @@ def run():
                 guest_model = "NVIDIA" if args.host_model == "GEMINI" else "GEMINI"
                 speaker = args.host_model if turn % 2 == 0 else guest_model
                 speech = make_turn(speaker, args.topic, history, research, args.host_model,
-                                   args.host_instructions, args.guest_instructions, args.research_instructions)
+                                   args.host_instructions, args.guest_instructions, args.research_instructions,
+                                   args.discussion_mode, args.host_ideology, args.guest_ideology,
+                                   args.language, args.tone, questions)
                 if not speech:
                     raise RuntimeError(speaker + " returned an empty turn.")
                 history.append({"speaker": speaker, "text": speech})
                 voice = "HOST" if turn % 2 == 0 else "GUEST"
-                audio = edge_tts_mp3(speech[:1800], "hi-IN-SwaraNeural" if voice == "HOST" else "hi-IN-MadhurNeural")
+                profile = language_profile(args.language)
+                voice_name = profile["voices"][0 if voice == "HOST" else 1]
+                audio = edge_tts_mp3(speech[:1800], voice_name, tone=args.tone, speaker=voice)
                 output = test_audio_dir / (speaker.lower() + ".mp3")
                 test_audio_dir.mkdir(parents=True, exist_ok=True)
                 output.write_bytes(audio)
@@ -1066,7 +1191,9 @@ def run():
         print(f"PREBUFFER_START: source_audio_target={prebuffer_seconds:.0f}s ({prebuffer_seconds / 60:.1f} source minutes); playback_speed={args.playback_speed:g}x; live_target={args.duration_minutes}m", flush=True)
         while produced_seconds < prebuffer_seconds:
             path, seconds = prepare_audio_turn(turn, args.topic, history, research, prepared_dir,
-                                               args.host_model, args.host_instructions, args.guest_instructions, args.research_instructions)
+                                               args.host_model, args.host_instructions, args.guest_instructions, args.research_instructions,
+                                               args.discussion_mode, args.host_ideology, args.guest_ideology,
+                                               args.language, args.tone, questions)
             initial_files.append(path)
             turn_durations.append(seconds)
             produced_seconds += seconds
@@ -1084,7 +1211,9 @@ def run():
             background = None
         build_thumbnail(background, thumbnail, args.topic)
         subtitle_path = prepared_dir / "episode_subtitles.srt"
-        write_hindi_srt(history, turn_durations, subtitle_path, args.playback_speed)
+        subtitle_language = args.language if args.subtitle_language == "same" else args.subtitle_language
+        subtitle_history = history if subtitle_language == args.language else translate_transcript(history, subtitle_language)
+        write_hindi_srt(subtitle_history, turn_durations, subtitle_path, args.playback_speed, subtitle_language)
         cover = prepared_dir / "live_cover.png"
         from PIL import Image
         Image.open(thumbnail).convert("RGB").save(cover, "PNG")
@@ -1204,6 +1333,8 @@ def run():
         if not successful:
             raise RuntimeError("All selected publishing destinations failed. See per-platform errors above.")
         print("PUBLISHING_SUCCEEDED: " + ", ".join(successful), flush=True)
+        covered_questions = min(len(questions), (turn + 1) // 2)
+        print(f"DISCUSSION_QUESTION_COVERAGE: {covered_questions}/{len(questions)} planned main questions", flush=True)
         print(f"PODCAST_TURNS_COMPLETED: {turn}; source_audio_prepared={produced_seconds / 60:.1f}m; playback_speed={args.playback_speed:g}x", flush=True)
     finally:
         if audio_pipe:
