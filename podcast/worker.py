@@ -18,6 +18,7 @@ import requests
 import edge_tts
 from media_assets import generate_thumbnail_background, build_thumbnail, write_hindi_srt
 from discussion import language_profile, voice_profile
+from prosody import build_prosody_plan, silence_pcm
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
@@ -247,8 +248,7 @@ def generate_complete_speech(speaker, prompt, history):
         last_reason = "invalid JSON, short response, or missing final sentence punctuation"
         print(f"AI_SPEECH_RETRY: speaker={speaker}; attempt={attempt}/3; reason={last_reason}", flush=True)
         prompt += (
-            "\nपिछला आउटपुट अधूरा या कट गया था। नया उत्तर शुरू से पूरा लिखें। "
-            "90-150 पूरे शब्द लिखें और चुनी गई भाषा में आखिरी वाक्य पूरा करें। "
+            "\nपिछला आउटपुट अधूरा या कट गया था। नया उत्तर शुरू से पूरा लिखें। "            "90-150 पूरे शब्द लिखें और चुनी गई भाषा में आखिरी वाक्य पूरा करें। "
             '{"speech":"पूरा बोला जाने वाला उत्तर","search_query":""}। केवल वैध JSON दें।'
         )
     raise RuntimeError(f"{speaker} could not produce a complete speech turn after 3 attempts: {last_reason}")
@@ -498,7 +498,6 @@ def _tts_http_post(url, *, headers, json_body=None, files=None, label="TTS", att
             time.sleep(5)
     raise RuntimeError(label + " failed after bounded retries.")
 
-
 def romanize_hindi_for_tts(text):
     """Transliterate Devanagari for NVIDIA Magpie while preserving Latin words."""
     from indic_transliteration import sanscript
@@ -686,18 +685,41 @@ def tts_chunk_pcm(text, voice, language="hi-IN", tone="conversational"):
 
 
 def tts_pcm(text, voice, language="hi-IN", tone="conversational"):
-    """Convert each text chunk through Edge -> NVIDIA -> Gemini into 48 kHz stereo PCM."""
-    chunks = split_tts_text(text)
+    """Synthesize sentence-sized prosody units and insert deterministic audible pauses."""
+    plan = build_prosody_plan(text, tone=tone)
+    counts = {}
+    for item in plan:
+        counts[item["emotion"]] = counts.get(item["emotion"], 0) + 1
+    print(
+        f"PROSODY_PLAN: segments={len(plan)}; emotions={json.dumps(counts, ensure_ascii=False)}; "
+        f"pause_policy=sentence-aware-v1",
+        flush=True,
+    )
     pcm_parts = []
-    for index, chunk in enumerate(chunks, start=1):
+    for index, item in enumerate(plan, start=1):
+        chunk = item["text"]
+        segment_tone = item["tone"]
         print(
-            f"TTS_CHUNK: {index}/{len(chunks)}; chars={len(chunk)}; "
-            f"speaker={voice}; language={language}",
+            f"PROSODY_SEGMENT: {index}/{len(plan)}; emotion={item['emotion']}; "
+            f"tone={segment_tone}; chars={len(chunk)}; pause_after_ms={item['pause_ms']}",
             flush=True,
         )
-        pcm_parts.append(tts_chunk_pcm(chunk, voice, language=language, tone=tone))
-    return b"".join(pcm_parts)
-
+        pcm_parts.append(tts_chunk_pcm(chunk, voice, language=language, tone=segment_tone))
+        if item["pause_ms"]:
+            pcm_parts.append(silence_pcm(item["pause_ms"]))
+            print(
+                f"PAUSE_INSERTED: segment={index}; duration_ms={item['pause_ms']}; "
+                f"reason={item['pause_reason']}",
+                flush=True,
+            )
+    result = b"".join(pcm_parts)
+    if not result:
+        raise RuntimeError("Prosody synthesis returned empty PCM.")
+    print(
+        f"PROSODY_AUDIO_READY: segments={len(plan)}; duration_seconds={pcm_duration_seconds(result):.2f}",
+        flush=True,
+    )
+    return result
 
 def pcm_duration_seconds(pcm):
     # 48 kHz, stereo, signed 16-bit PCM.
@@ -747,8 +769,7 @@ def prepare_audio_turn(turn, topic, history, research, output_dir, host_model="G
     if not speech:
         raise RuntimeError(speaker + " returned an empty turn.")
     voice = "HOST" if turn % 2 == 0 else "GUEST"
-    spoken_text = tts_pronunciation_text(speech) if language == "hi-IN" else speech
-    pcm = tts_pcm(spoken_text, voice, language=language, tone=tone)
+    spoken_text = tts_pronunciation_text(speech) if language == "hi-IN" else speech    pcm = tts_pcm(spoken_text, voice, language=language, tone=tone)
     seconds = pcm_duration_seconds(pcm)
     if seconds <= 0:
         raise RuntimeError("Edge TTS returned an empty audio segment.")
@@ -997,8 +1018,7 @@ def youtube_client():
     token = {}
     if token_raw:
         try:
-            token = json.loads(token_raw)
-        except json.JSONDecodeError:
+            token = json.loads(token_raw)        except json.JSONDecodeError:
             print("YT_TOKEN_JSON_WARNING: invalid JSON; using YT_TOKEN secret only", flush=True)
     if not refresh:
         refresh = token.get("refresh_token", "").strip()
@@ -1247,8 +1267,7 @@ def make_cover(path, topic):
     small = ImageFont.truetype(font_path, 34)
     hindi = ImageFont.truetype(hindi_path, 34) if Path(hindi_path).exists() else small
     draw.rounded_rectangle((35, 35, 1245, 685), radius=32, outline=(0, 185, 255), width=5)
-    draw.text((75, 90), "GEMINI  •  HOST", font=small, fill=(90, 190, 255))
-    draw.text((790, 90), "NVIDIA  •  GUEST", font=small, fill=(120, 235, 100))
+    draw.text((75, 90), "GEMINI  •  HOST", font=small, fill=(90, 190, 255))    draw.text((790, 90), "NVIDIA  •  GUEST", font=small, fill=(120, 235, 100))
     draw.line((640, 150, 640, 560), fill=(70, 95, 140), width=3)
     draw.text((80, 260), "AI PODCAST", font=font, fill="white")
     draw.text((80, 350), "LIVE DEBATE", font=small, fill=(255, 205, 40))
@@ -1497,8 +1516,7 @@ def run():
         "केवल JSON: {title, description, hashtags, tags}."
     )
     try:
-        seo = json.loads(gemini_text(metadata_prompt, []))
-        title = str(seo.get("title") or (("GOT Podcast: " if args.language != "hi-IN" else "GOT चर्चा: ") + args.topic))[:100]
+        seo = json.loads(gemini_text(metadata_prompt, []))        title = str(seo.get("title") or (("GOT Podcast: " if args.language != "hi-IN" else "GOT चर्चा: ") + args.topic))[:100]
         hashtags = [str(x).replace(" ", "") for x in seo.get("hashtags", [])][:15]
         youtube_tags = [str(x) for x in seo.get("tags", [])][:30]
         description = str(seo.get("description") or (("Research-based podcast discussion: " if args.language != "hi-IN" else "रिसर्च-आधारित हिंदी चर्चा: ") + args.topic))
@@ -1747,8 +1765,7 @@ def run():
         if audio_pipe:
             audio_pipe.close()
         if live_proc and live_proc.poll() is None:
-            try:
-                live_proc.terminate()
+            try:                live_proc.terminate()
                 live_proc.wait(timeout=15)
             except Exception:
                 live_proc.kill()
