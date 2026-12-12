@@ -8,7 +8,7 @@ class HindiDialogueTextTests(unittest.TestCase):
     def test_valid_json_turn_is_extracted(self):
         speech = "यह पूरा हिंदी संवाद है जिसमें दोनों वक्ताओं की बात का संदर्भ है और हर वाक्य स्वाभाविक रूप से आगे बढ़ता है। " * 3
         parsed, query = parse_turn(json.dumps({"speech": speech, "search_query": ""}, ensure_ascii=False))
-        self.assertEqual(parsed, speech)
+        self.assertEqual(parsed, speech.strip())
         self.assertEqual(query, "")
 
     def test_half_open_json_speech_is_rejected(self):
