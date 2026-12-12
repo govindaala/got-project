@@ -247,8 +247,7 @@ def generate_complete_speech(speaker, prompt, history):
             return speech, search_query
         last_reason = "invalid JSON, short response, or missing final sentence punctuation"
         print(f"AI_SPEECH_RETRY: speaker={speaker}; attempt={attempt}/3; reason={last_reason}", flush=True)
-        prompt += (
-            "\nपिछला आउटपुट अधूरा या कट गया था। नया उत्तर शुरू से पूरा लिखें। "            "90-150 पूरे शब्द लिखें और चुनी गई भाषा में आखिरी वाक्य पूरा करें। "
+        prompt += (            "\nपिछला आउटपुट अधूरा या कट गया था। नया उत्तर शुरू से पूरा लिखें। "            "90-150 पूरे शब्द लिखें और चुनी गई भाषा में आखिरी वाक्य पूरा करें। "
             '{"speech":"पूरा बोला जाने वाला उत्तर","search_query":""}। केवल वैध JSON दें।'
         )
     raise RuntimeError(f"{speaker} could not produce a complete speech turn after 3 attempts: {last_reason}")
@@ -330,6 +329,12 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
         "तथ्य, तारीख, आंकड़े, आरोप या उद्धरण गढ़ें नहीं। स्रोतों में मतभेद हो तो बताएं; अपुष्ट दावे को अपुष्ट कहें। "
         "व्यंग्य सार्वजनिक दावों, नीतियों और व्यवस्था पर हो; निजी हमला न हो। "
         "दोनों होस्ट की आवाज अलग हो लेकिन बनावटी नाटक न करें।\n"
+        "स्क्रिप्ट में बोलने की स्वाभाविक लय रखें: छोटे और लंबे वाक्यों का संतुलन, "
+        "अल्पविराम पर हल्का ठहराव और पूर्ण विराम/दण्ड पर पूरा ठहराव दें। "
+        "प्रश्न को जिज्ञासा से, गंभीर तथ्य को संयम से, प्रमाणित व्यंग्य को हल्की विडंबना से "
+        "और असहमति को दृढ़ लेकिन शांत स्वर में व्यक्त करें। "
+        "हर वाक्य में नाटकीयता, जोर या ऊँची आवाज न डालें; भाव अर्थ के अनुरूप रखें। "
+        "कोई [हँसते हुए] या [गुस्से में] जैसे मंच-निर्देश न लिखें; केवल बोले जाने वाले शब्द लिखें।\n"
         "चर्चा शैली: " + stance + "\n"
         "आपके निर्देश: " + (personal or "तथ्य-आधारित, सहज और रोचक बातचीत करें।") + "\n"
         "रिसर्च निर्देश: " + (research_instructions or "ताजा तथ्यों के लिए विश्वसनीय स्रोत खोजें।") + "\n"
@@ -497,7 +502,6 @@ def _tts_http_post(url, *, headers, json_body=None, files=None, label="TTS", att
             )
             time.sleep(5)
     raise RuntimeError(label + " failed after bounded retries.")
-
 def romanize_hindi_for_tts(text):
     """Transliterate Devanagari for NVIDIA Magpie while preserving Latin words."""
     from indic_transliteration import sanscript
@@ -747,8 +751,7 @@ def tts_pronunciation_text(text):
         r"\bdata\b": "डेटा",
         r"\bprivacy\b": "प्राइवेसी",
         r"\bdeepfake\b": "डीपफेक",
-        r"\bmachine learning\b": "मशीन लर्निंग",
-        r"\bcyber security\b": "साइबर सिक्योरिटी",
+        r"\bmachine learning\b": "मशीन लर्निंग",        r"\bcyber security\b": "साइबर सिक्योरिटी",
     }
     spoken = text or ""
     for pattern, replacement in replacements.items():
@@ -997,8 +1000,7 @@ class RetryingLiveAudio:
                 code = self.process.wait(timeout=60)
                 self.completed = (code == 0 and self.connected_once)
                 if code:
-                    print(f"{self.label}_FFMPEG_FINAL_EXIT: code={code}", flush=True)
-            except Exception as exc:
+                    print(f"{self.label}_FFMPEG_FINAL_EXIT: code={code}", flush=True)            except Exception as exc:
                 print(f"{self.label}_FFMPEG_CLOSE_WARNING: {type(exc).__name__}", flush=True)
 
     def close(self):
@@ -1247,8 +1249,7 @@ def facebook_pages(title, description):
     ]
     print(f"FACEBOOK_PAGE_LIVE_CREATED: {pname} ({pid})", flush=True)
     return [{
-        "name": pname, "id": pid, "live_id": live["id"], "url": ingest,
-        "page_token": token, "share_url": share_url,
+        "name": pname, "id": pid, "live_id": live["id"], "url": ingest,        "page_token": token, "share_url": share_url,
         "promotion_pages": promotion_pages, "destination": "page",
     }]
 
@@ -1497,8 +1498,7 @@ def run():
                         help="Facebook destination; workflow toggles can enable Page and Profile independently.")
     parser.add_argument("--youtube-enabled", type=lambda value: value.lower() == "true", default=True)
     parser.add_argument("--facebook-page-enabled", type=lambda value: value.lower() == "true", default=True)
-    parser.add_argument("--facebook-profile-enabled", type=lambda value: value.lower() == "true", default=False)
-    args = parser.parse_args()
+    parser.add_argument("--facebook-profile-enabled", type=lambda value: value.lower() == "true", default=False)    args = parser.parse_args()
     if not 1 <= args.duration_minutes <= 180:
         raise ValueError("duration-minutes must be between 1 and 180.")
     if not 0.5 <= args.playback_speed <= 2.0:
@@ -1747,8 +1747,7 @@ def run():
         summary_path = os.getenv("GITHUB_STEP_SUMMARY")
         if summary_path:
             with open(summary_path, "a", encoding="utf-8") as summary:
-                summary.write("\\n".join(summary_lines) + "\\n")
-        successful = [name for name, result in outcomes.items()
+                summary.write("\\n".join(summary_lines) + "\\n")        successful = [name for name, result in outcomes.items()
                       if result.get("status") in ("Live stream completed", "Normal video uploaded")]
         if not successful:
             raise RuntimeError("All selected publishing destinations failed. See per-platform errors above.")
