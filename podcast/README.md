@@ -48,3 +48,18 @@ The worker discovers Pages exposed by `GET /me/accounts` and uses each Page's ow
 - GitHub Actions is a temporary runner. A single run is capped at 360 minutes here; it is not an always-on streaming host.
 - The live frame is a branded title card with live conversation audio. Animated talking avatars and speaker captions are a later visual enhancement.
 - Do not add API keys to source files or print them in logs.
+
+
+## Prosody and natural delivery
+
+The shared prosody layer is intentionally conservative and provider-aware:
+
+- Speech text keeps natural punctuation; punctuation remains the primary cue for all providers.
+- The worker classifies the final utterance as neutral, curious (question), emphatic (exclamation), or reflective (ellipsis).
+- Edge receives bounded rate/pitch adjustments layered over the selected tone. Custom SSML is not supported by the edge-tts service, so the worker does not send unsupported SSML tags.
+- Gemini receives a concise turn-level style instruction for language, tone, and inferred delivery. Its documented speech metadata supports style, pace, pitch/inflection, and inline pause/vocal tags.
+- NVIDIA Magpie currently receives plain text with punctuation and its configured voice. The current endpoint integration does not send unsupported emotion/SSML fields.
+- The worker inserts real PCM silence after each generated chunk/turn: about 300 ms for ordinary sentence boundaries, 380 ms after questions, 360 ms after emphatic lines, 520 ms after trailing ellipses, and 420 ms at the end of a turn. These are tunable starting values, not universal linguistic standards.
+- Logs include `TTS_PROSODY_PLAN` and `TTS_PAUSE_INSERTED`.
+
+This is not a claim that every provider can render identical emotion. Provider-specific controls differ, and the final voice quality must still be judged by listening to sample audio. Run the dry-run voice sample workflow and listen to both speakers before a long public broadcast.
