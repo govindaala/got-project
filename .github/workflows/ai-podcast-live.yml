@@ -169,6 +169,13 @@ jobs:
           YT_TOKEN: ${{ secrets.YT_TOKEN }}
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
           GEMINI_MODEL: gemini-3.5-flash-lite
+          GEMINI_TTS_MODEL: gemini-3.8-flash-lite-tts
+          GEMINI_TTS_HOST_VOICE: Kore
+          GEMINI_TTS_GUEST_VOICE: Puck
+          NVIDIA_TTS_FUNCTION_ID: 877104f7-e885-42b9-8de8-f6e4c6303969
+          NVIDIA_TTS_LANGUAGE: hi-IN
+          NVIDIA_TTS_HOST_VOICE: Magpie-Multilingual.HI-IN.Sofia
+          NVIDIA_TTS_GUEST_VOICE: Magpie-Multilingual.HI-IN.Jason
           HOST_MODEL: ${{ inputs.host_model }}
           HOST_INSTRUCTIONS: ${{ inputs.host_instructions }}
           GUEST_INSTRUCTIONS: ${{ inputs.guest_instructions }}
