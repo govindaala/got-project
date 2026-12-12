@@ -27,6 +27,30 @@ class LiveOutputTests(unittest.TestCase):
         self.assertEqual(selected["name"], "पूजा माटी की")
         self.assertIsNone(select_target_page(pages, "missing"))
 
+    def test_facebook_profile_requests_public_audience_and_logs_response_without_ingest_url(self):
+        from unittest.mock import patch
+        from worker import facebook_profile
+        fake_live = {
+            "id": "123456",
+            "secure_stream_url": "rtmps://example.invalid/live/secret-key",
+            "status": "LIVE_NOW",
+            "permalink_url": "https://facebook.com/live/123456",
+        }
+        captured = {}
+        def fake_graph(method, path, token, **params):
+            captured.update({"method": method, "path": path, "token": token, **params})
+            return fake_live
+        with patch.dict("os.environ", {"FB_TOKEN": "test-token"}):
+            with patch("worker.graph_request", side_effect=fake_graph):
+                with redirect_stdout(io.StringIO()) as output:
+                    targets = facebook_profile("Test", "Description")
+        self.assertEqual(captured["path"], "/me/live_videos")
+        self.assertEqual(json.loads(captured["privacy"]), {"value": "EVERYONE"})
+        self.assertEqual(targets[0]["live_id"], "123456")
+        self.assertIn("requested_audience", output.getvalue())
+        self.assertIn("NOT_RETURNED_BY_META", output.getvalue())
+        self.assertNotIn("secret-key", output.getvalue())
+
     def test_facebook_live_endpoint_selects_page_or_connected_profile(self):
         self.assertEqual(facebook_live_endpoint("profile"), "/me/live_videos")
         self.assertEqual(
