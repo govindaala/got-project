@@ -1,6 +1,8 @@
 name: GOT AI Podcast Live
 
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       topic:

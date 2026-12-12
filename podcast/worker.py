@@ -166,7 +166,7 @@ def gemini_text(prompt, history):
     response = post_with_retry(
         GEMINI_URL.format(model=model) + "?key=" + key,
         json={"contents": contents,
-              "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json"}},
+              "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json", "maxOutputTokens": 1200}},
         timeout=90, label="GEMINI_TEXT", retry_forever=True,
     )
     response.raise_for_status()
@@ -189,7 +189,7 @@ def nvidia_text(prompt, history):
     response = post_with_retry(
         NVIDIA_URL,
         headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
-        json={"model": model, "messages": messages, "temperature": 0.8, "max_tokens": 420},
+        json={"model": model, "messages": messages, "temperature": 0.8, "max_tokens": 1000},
         timeout=90, label="NVIDIA_TEXT", retry_forever=True,
     )
     response.raise_for_status()
@@ -197,17 +197,53 @@ def nvidia_text(prompt, history):
 
 
 def parse_turn(raw):
+    """Parse model output without silently truncating malformed JSON into spoken text."""
     text = (raw or "").strip()
-    text = re.sub(r"^\s*```(?:json)?|\s*```\s*$", "", text, flags=re.I)
+    fence = chr(96) * 3
+    text = re.sub(r"^\s*" + re.escape(fence) + r"(?:json)?|\s*" + re.escape(fence) + r"\s*$", "", text, flags=re.I).strip()
     try:
         data = json.loads(text)
         speech = str(data.get("speech", "")).strip()
         search_query = str(data.get("search_query", "")).strip()
-        if speech:
-            return speech, search_query
-    except Exception:
+        return (speech, search_query) if speech else ("", "")
+    except (json.JSONDecodeError, TypeError, ValueError):
         pass
-    return text[:1800], ""
+    match = re.search(r'"speech"\s*:\s*"((?:\\.|[^"\\])*)"', text, flags=re.S)
+    if match:
+        try:
+            return json.loads('"' + match.group(1) + '"').strip(), ""
+        except (json.JSONDecodeError, ValueError):
+            return "", ""
+    if text.startswith("{") or '"speech"' in text[:100]:
+        return "", ""
+    return text, ""
+
+
+def spoken_turn_is_complete(speech):
+    value = (speech or "").strip()
+    if len(re.findall(r"\S+", value)) < 35:
+        return False
+    tail = value.rstrip(" \t\r\n\"'”’)]}")
+    return bool(tail) and tail[-1] in "।.!?…"
+
+
+def generate_complete_speech(speaker, prompt, history):
+    last_reason = "empty response"
+    for attempt in range(1, 4):
+        raw = gemini_text(prompt, history) if speaker == "GEMINI" else nvidia_text(prompt, history)
+        speech, search_query = parse_turn(raw)
+        if spoken_turn_is_complete(speech):
+            words = len(re.findall(r"\S+", speech))
+            print(f"AI_SPEECH_VALIDATED: speaker={speaker}; chars={len(speech)}; words={words}; attempt={attempt}", flush=True)
+            return speech, search_query
+        last_reason = "invalid JSON, short response, or missing final sentence punctuation"
+        print(f"AI_SPEECH_RETRY: speaker={speaker}; attempt={attempt}/3; reason={last_reason}", flush=True)
+        prompt += (
+            "\nपिछला आउटपुट अधूरा या कट गया था। नया उत्तर शुरू से पूरा लिखें। "
+            "90-150 पूरे हिंदी शब्द लिखें और आखिरी वाक्य पूरा करें। "
+            '{"speech":"पूरा बोला जाने वाला उत्तर","search_query":""}। केवल वैध JSON दें।'
+        )
+    raise RuntimeError(f"{speaker} could not produce a complete Hindi speech turn after 3 attempts: {last_reason}")
 
 
 def make_turn(speaker, topic, history, research, host_model="GEMINI", host_instructions="", guest_instructions="", research_instructions=""):
@@ -238,17 +274,18 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI", host_instr
         "केवल JSON: {\"speech\":\"...\",\"search_query\":\"\"}. "
         "नए तथ्य चाहिए तो search_query दें, वरना खाली रखें।\nसंपादकीय नियम:\n" + editorial_rules + "\nरिसर्च:\n" + research
     )
-    raw = gemini_text(instruction, history) if speaker == "GEMINI" else nvidia_text(instruction, history)
-    speech, search_query = parse_turn(raw)
+    speech, search_query = generate_complete_speech(speaker, instruction, history)
     if search_query:
         results = exa_search(search_query, 4)
         fresh = json.dumps(results, ensure_ascii=False)
-        followup = ("इस नई रिसर्च को ध्यान में रखकर अपना अगला मौखिक उत्तर दें। "
-                    "केवल बोले जाने वाले हिंदी शब्द दें; JSON नहीं।\n" + fresh)
-        if speaker == "GEMINI":
-            speech = parse_turn(gemini_text(followup, history + [{"speaker": speaker, "text": speech}]))[0]
-        else:
-            speech = parse_turn(nvidia_text(followup, history + [{"speaker": speaker, "text": speech}]))[0]
+        followup = (
+            "नई रिसर्च को ध्यान में रखकर उसी चर्चा-बिंदु पर पूरा मौखिक उत्तर दें। "
+            "90-150 पूरे हिंदी शब्द लिखें और आखिरी वाक्य पूरा करें। केवल वैध JSON दें: "
+            '{"speech":"पूरा बोला जाने वाला उत्तर","search_query":""}।\nरिसर्च:\n' + fresh
+        )
+        speech, _ = generate_complete_speech(
+            speaker, followup, history + [{"speaker": speaker, "text": speech}]
+        )
     return speech
 
 
