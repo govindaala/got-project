@@ -193,6 +193,8 @@ SOURCE CODE:
         instructions=str(review.get("fix_instructions","")).strip()
         if not instructions:
             raise RuntimeError(f"Gemini rejected scene {s['scene']} but returned no actionable corrections")
+        if round_no == 3:
+            raise RuntimeError(f"Scene {s['scene']} is still not approved after 3 Gemini reviews; refusing to publish it")
         fixer=OpenAI(api_key=nvidia_key,base_url="https://integrate.api.nvidia.com/v1",timeout=180)
         fix_prompt=f"""You are fixing an existing offline animated HTML5 scene. Return ONLY the complete corrected HTML document.
 Keep all visuals generated using HTML/CSS/JavaScript Canvas or SVG. Do not use external images, image APIs, URLs, fonts, libraries, or network requests.
