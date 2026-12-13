@@ -88,5 +88,7 @@ jobs:
             english_silent_video.mp4
             build/story_english.json
             build/story_final_hindi.json
+            build/character_bible.json
+            build/images/*.png
           if-no-files-found: warn
           retention-days: 14
