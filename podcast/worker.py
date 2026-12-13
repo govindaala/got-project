@@ -37,23 +37,6 @@ def need(name):
     return value
 
 
-def parse_duration_seconds(value):
-    """Parse a duration such as '30 sec', '1 min', or '1 min 30 sec'."""
-    raw = str(value or "").strip().lower()
-    matches = list(re.finditer(r"(\d+)\s*(minutes?|mins?|m|seconds?|secs?|s)", raw))
-    compact = re.sub(r"\s+", "", raw)
-    if not matches or "".join(match.group(0).replace(" ", "") for match in matches) != compact:
-        raise ValueError("Duration must use seconds/minutes, e.g. '30 sec' or '1 min 30 sec'.")
-    total = 0
-    for match in matches:
-        amount = int(match.group(1))
-        unit = match.group(2)
-        total += amount * (60 if unit.startswith("m") else 1)
-    if total < 30 or total > 600 or total % 30 != 0:
-        raise ValueError("Duration must be from 30 seconds to 10 minutes in 30-second steps.")
-    return total
-
-
 def redact_text(value):
     """Remove known credentials and token-like URL parameters from diagnostic text."""
     message = str(value or "")
@@ -1620,10 +1603,7 @@ def translate_transcript(history, target_language):
 def run():
     parser = argparse.ArgumentParser()
     parser.add_argument("--topic", default="आर्टिफिशियल इंटेलिजेंस भविष्य के लिए क्यों खतरनाक है?")
-    parser.add_argument("--duration", default=None,
-                        help="Live duration: 30 sec to 10 min in 30-second steps.")
-    parser.add_argument("--duration-minutes", type=int, default=None,
-                        help="Legacy whole-minute duration option.")
+    parser.add_argument("--duration-minutes", type=int, default=10)
     parser.add_argument("--host-model", choices=("GEMINI", "NVIDIA"), default="GEMINI")
     parser.add_argument("--host-instructions", default="")
     parser.add_argument("--guest-instructions", default="")
@@ -1649,10 +1629,8 @@ def run():
     args = parser.parse_args()
     if args.youtube_enabled or args.facebook_page_enabled or not args.facebook_profile_enabled:
         raise ValueError("This worker is locked to Facebook Personal Profile Live only. Enable Profile and disable YouTube/Page.")
-    duration_input = args.duration if args.duration is not None else (
-        f"{args.duration_minutes or 10} min"
-    )
-    args.duration_seconds = parse_duration_seconds(duration_input)
+    if not 1 <= args.duration_minutes <= 180:
+        raise ValueError("duration-minutes must be between 1 and 180.")
     if not 0.5 <= args.playback_speed <= 2.0:
         raise ValueError("playback-speed must be between 0.5 and 2.0.")
     print("PODCAST_TOPIC: " + args.topic)
@@ -1724,7 +1702,7 @@ def run():
 
 
         # Phase 1: prepare only the selected buffer before creating public Live objects.
-        target_seconds = args.duration_seconds
+        target_seconds = args.duration_minutes * 60
         source_target_seconds = target_seconds * args.playback_speed
         requested_buffer = (source_target_seconds * args.prebuffer_percent / 100.0
                             if args.prebuffer_mode == "percent"
@@ -1734,7 +1712,7 @@ def run():
         turn = 0
         initial_files = []
         turn_durations = []
-        print(f"PREBUFFER_START: mode={args.prebuffer_mode}; source_audio_target={prebuffer_seconds:.0f}s ({prebuffer_seconds / 60:.1f}m); playback_speed={args.playback_speed:g}x; live_target={target_seconds}s ({target_seconds / 60:.2f}m)", flush=True)
+        print(f"PREBUFFER_START: mode={args.prebuffer_mode}; source_audio_target={prebuffer_seconds:.0f}s ({prebuffer_seconds / 60:.1f}m); playback_speed={args.playback_speed:g}x; live_target={args.duration_minutes}m", flush=True)
         while produced_seconds < prebuffer_seconds:
             path, seconds = prepare_audio_turn(turn, args.topic, history, research, prepared_dir,
                                                args.host_model, args.host_instructions, args.guest_instructions, args.research_instructions,
