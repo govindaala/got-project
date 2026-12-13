@@ -64,9 +64,15 @@ jobs:
         run: playwright install chromium --with-deps
       - name: Validate API keys
         run: |
-          test -n "$GEMINI_API_KEY" || { echo "::error::GEMINI_API_KEY secret is missing"; exit 1; }
-          if [ -z "$NVIDIA_API_KEY" ]; then
-            echo "::warning::NVIDIA_API_KEY is missing; local canvas fallback will be used."
+          if [ -z "${GEMINI_API_KEY:-}" ]; then
+            echo "::error title=Gemini API key missing::Add GEMINI_API_KEY under Settings > Secrets and variables > Actions > Repository secrets. Use this exact name, without quotes or a backslash. If it is an organization secret, grant this repository access. Then rerun the workflow."
+            exit 1
+          fi
+          echo "Gemini API key is available to this workflow."
+          if [ -z "${NVIDIA_API_KEY:-}" ]; then
+            echo "::warning title=NVIDIA API key missing::NVIDIA_API_KEY is optional; local canvas fallback will be used for visuals."
+          else
+            echo "NVIDIA API key is available to this workflow."
           fi
       - name: Generate video
         run: python pipeline.py
