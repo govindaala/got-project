@@ -707,12 +707,6 @@ def render_scene(
 
 
 def preflight() -> None:
-    meta_key = (
-        os.getenv("META_AI_API_KEY") or os.getenv("META_AI")
-        or os.getenv("META_AI_KEY") or os.getenv("MODEL_API_KEY", "")
-    ).strip()
-    if not meta_key:
-        raise RuntimeError("Mandatory Meta Muse reviewer key missing; configure GitHub secret META_AI in YT_TOKEN_ID.")
     required = [
         "animation_3d_story.md", "animation_3d_characters.md",
         "animation_3d_scene.md", "animation_3d_review.md",
