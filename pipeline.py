@@ -304,104 +304,174 @@ def preview_screenshot(html:Path, scene_no:int)->bytes:
         raise RuntimeError(f"Scene {scene_no} preview render failed: {e}") from e
 
 
-def nvidia_review_scene(s:dict[str,Any], code:str, screenshot:bytes)->dict[str,Any]:
-    """NVIDIA independently reviews the rendered screenshot and source before Gemini adjudicates."""
-    client=OpenAI(api_key=os.environ["NVIDIA_API_KEY"],
-                  base_url="https://integrate.api.nvidia.com/v1",timeout=180)
-    image_url="data:image/png;base64,"+base64.b64encode(screenshot).decode("ascii")
-    prompt=f"""You are an independent visual and engineering reviewer, not the scene generator.
-Review this actual Chromium screenshot and the source code.
-Story visual brief: {s['visual']}
-Exact Hindi narration/subtitle: {s['narration']}
-Viewport: {W}x{H}
-Check story accuracy, detailed recognizable characters/props (not primitive circles/rectangles), composition, readable subtitle, animation code, likely JS errors, and offline-only HTML/CSS/JS Canvas/SVG.
-Do not blindly approve. Flag ambiguities and technical risks, and propose practical fixes.
-Return ONLY JSON with keys approved (boolean), issues (array), risks (array), suggested_fixes (array)."""
-    response=api_call_with_retry("NVIDIA visual review",client.chat.completions.create,
-        model=NVIDIA_MODEL,
-        messages=[{"role":"user","content":[
-            {"type":"text","text":prompt+"\\nSOURCE CODE:\\n"+code[:10000]},
-            {"type":"image_url","image_url":{"url":image_url}}
-        ]}],
-        temperature=.1,max_tokens=3000,extra_body={"chat_template_kwargs":{"enable_thinking":False}})
-    raw=(response.choices[0].message.content or "").strip()
-    ticks=chr(96)*3
-    raw=re.sub("^"+re.escape(ticks)+r"(?:json)?\s*","",raw,flags=re.I)
-    raw=re.sub(r"\s*"+re.escape(ticks)+"$","",raw)
-    match=re.search(r"\{.*\}",raw,re.S)
-    if not match: raise ValueError("NVIDIA visual reviewer did not return valid JSON")
+def parse_review_json(raw:str, reviewer:str)->dict[str,Any]:
+    """Parse a strict JSON decision from either independent code reviewer."""
+    text=(raw or "").strip()
+    fence=chr(96)*3
+    text=re.sub("^"+re.escape(fence)+r"(?:json)?\s*","",text,flags=re.I)
+    text=re.sub(r"\s*"+re.escape(fence)+"$","",text)
+    match=re.search(r"\{.*\}",text,re.S)
+    if not match:
+        raise ValueError(f"{reviewer} code reviewer did not return valid JSON")
     review=json.loads(match.group(0))
-    if not isinstance(review,dict): raise ValueError("NVIDIA review is not a JSON object")
+    if not isinstance(review,dict) or not isinstance(review.get("approved"),bool):
+        raise ValueError(f"{reviewer} code review must contain a boolean approved field")
+    issues=review.get("issues",[])
+    if not isinstance(issues,list):
+        raise ValueError(f"{reviewer} code review issues must be an array")
+    review["issues"]=[str(x) for x in issues]
+    review["fix_instructions"]=str(review.get("fix_instructions","")).strip()
     return review
 
-def review_scene_html(s:dict[str,Any], html:Path)->Path:
-    """Gemini inspects both source code and an actual Chromium screenshot.
-    NVIDIA then applies the review notes. A scene is rejected if it remains unapproved.
-    """
+
+def nvidia_review_code(s:dict[str,Any], code:str)->dict[str,Any]:
+    """NVIDIA independently reviews source code only; no screenshot or rendered scene."""
+    client=OpenAI(api_key=os.environ["NVIDIA_API_KEY"],
+                  base_url="https://integrate.api.nvidia.com/v1",timeout=180)
+    prompt=f"""You are an independent senior software engineer performing a SOURCE-CODE-ONLY review.
+Do not request, infer, or judge screenshots, rendered frames, visual previews, or actual scene appearance.
+Review the complete HTML/CSS/JavaScript source below.
+Story visual specification: {s['visual']}
+Exact Hindi narration/subtitle: {s['narration']}
+Viewport: {W}x{H}; intended duration: {s['duration']} seconds.
+
+Inspect:
+1. HTML structure, valid element nesting, canvas setup and safe DOM usage.
+2. JavaScript syntax, undefined variables/functions, incomplete functions, missing braces/parentheses, unreachable code and runtime exceptions.
+3. Animation loop correctness, requestAnimationFrame scheduling, time progression, resize and devicePixelRatio handling.
+4. Whether the source code logically implements the supplied story brief with meaningful characters, objects, backgrounds and motion; judge the implementation logic, NOT its rendered appearance.
+5. CSS correctness, responsiveness, layout sizing and subtitle styling.
+6. Performance: expensive work in every animation frame, repeated random geometry, unbounded arrays, memory leaks and excessive draw calls.
+7. Offline/security requirements: no remote images, fonts, libraries, imports, fetch, XHR, sockets or other network access.
+8. Whether the code is complete and self-contained for the supplied HTML shell.
+
+Be strict and independent. Do not approve merely because the code is long or looks plausible. If any important issue exists, approved=false and provide actionable corrections.
+Return JSON only with: approved (boolean), issues (array of strings), fix_instructions (string).
+SOURCE CODE:
+{code}"""
+    response=api_call_with_retry("NVIDIA source-code review",client.chat.completions.create,
+        model=NVIDIA_MODEL,messages=[{"role":"user","content":prompt}],
+        temperature=.1,max_tokens=3500,
+        extra_body={"chat_template_kwargs":{"enable_thinking":False}})
+    raw=nvidia_response_text(response,"NVIDIA code review scene "+str(s["scene"]))
+    return parse_review_json(raw,"NVIDIA")
+
+
+def gemini_review_code(s:dict[str,Any], code:str)->dict[str,Any]:
+    """Gemini independently reviews the same source code only; no image input."""
     key=os.getenv("GEMINI_API_KEY")
-    nvidia_key=os.getenv("NVIDIA_API_KEY")
-    if not key: raise RuntimeError("GEMINI_API_KEY is required for scene code review")
-    if not nvidia_key: raise RuntimeError("NVIDIA_API_KEY is required to apply Gemini's scene-code corrections")
+    if not key:
+        raise RuntimeError("GEMINI_API_KEY is required for independent scene-code review")
     client=genai.Client(api_key=key)
+    schema=types.Schema(type=types.Type.OBJECT,properties={
+        "approved":types.Schema(type=types.Type.BOOLEAN),
+        "issues":types.Schema(type=types.Type.ARRAY,items=types.Schema(type=types.Type.STRING)),
+        "fix_instructions":types.Schema(type=types.Type.STRING)
+    },required=["approved","issues","fix_instructions"])
+    prompt=f"""आप स्वतंत्र वरिष्ठ HTML/CSS/JavaScript software code reviewer हैं।
+यह SOURCE-CODE-ONLY समीक्षा है। कोई screenshot, rendered frame या दृश्य देखकर निर्णय नहीं लेना है।
+नीचे दिए गए पूरे HTML/CSS/JavaScript source code को स्वयं स्वतंत्र रूप से जाँचें। NVIDIA की राय उपलब्ध नहीं कराई गई है—उससे प्रभावित हुए बिना अपना निर्णय दें।
+
+कहानी का visual specification: {s['visual']}
+हिंदी narration/subtitle: {s['narration']}
+Viewport: {W}x{H}; अवधि: {s['duration']} seconds.
+
+इन बिंदुओं की जाँच करें:
+1. HTML structure, tags की nesting, canvas initialization और DOM selectors।
+2. JavaScript syntax, undefined variables/functions, अधूरे functions, missing braces/parentheses और संभावित runtime errors।
+3. requestAnimationFrame loop, animation timing, resize और devicePixelRatio logic।
+4. क्या source code कहानी के दिए गए क्षण को implement करने के लिए पर्याप्त पात्र, वस्तुएँ, background और motion logic बनाता है? केवल code logic देखें, rendered output नहीं।
+5. CSS rules, responsive layout, canvas sizing और subtitle styling।
+6. Performance: हर frame में अनावश्यक calculations, बार-बार random geometry, memory leak, unbounded arrays और बहुत अधिक draw calls।
+7. Offline/security: remote images/fonts/libraries, import, fetch, XHR, WebSocket या किसी network dependency का उपयोग न हो।
+8. क्या source complete, self-contained और production render के लिए पर्याप्त है?
+
+सिर्फ इसलिए approve न करें कि code लंबा है या पहली नजर में सही लगता है। किसी भी महत्वपूर्ण समस्या पर approved=false दें और स्पष्ट सुधार निर्देश दें।
+केवल JSON schema के अनुसार उत्तर दें।
+SOURCE CODE:
+{code}"""
+    result=api_call_with_retry("Gemini source-code review",client.models.generate_content,
+        model=GEMINI_MODEL,contents=prompt,
+        config=types.GenerateContentConfig(response_mime_type="application/json",
+            response_schema=schema,temperature=.1,max_output_tokens=3500))
+    return parse_review_json(result.text or "","Gemini")
+
+
+def review_scene_html(s:dict[str,Any], html:Path)->Path:
+    """Require unanimous independent NVIDIA + Gemini source-code approval.
+    Reviewers receive HTML source only; screenshots and visual inspection are not used.
+    """
+    nvidia_key=os.getenv("NVIDIA_API_KEY")
+    gemini_key=os.getenv("GEMINI_API_KEY")
+    if not nvidia_key:
+        raise RuntimeError("NVIDIA_API_KEY is required for independent scene-code review")
+    if not gemini_key:
+        raise RuntimeError("GEMINI_API_KEY is required for independent scene-code review")
+
     for round_no in range(1,4):
         code=html.read_text(encoding="utf-8")
-        screenshot=preview_screenshot(html,int(s["scene"]))
-        nim_review=nvidia_review_scene(s,code,screenshot)
-        log.info("NVIDIA independent review scene %s round %s: %s",s["scene"],round_no,nim_review)
-        review_schema=types.Schema(type=types.Type.OBJECT,properties={
-            "approved":types.Schema(type=types.Type.BOOLEAN),
-            "issues":types.Schema(type=types.Type.ARRAY,items=types.Schema(type=types.Type.STRING)),
-            "fix_instructions":types.Schema(type=types.Type.STRING)
-        },required=["approved","issues","fix_instructions"])
-        review_prompt=f"""आप इस वीडियो प्रोजेक्ट के स्वतंत्र वरिष्ठ HTML/CSS/JavaScript दृश्य-गुणवत्ता समीक्षक हैं।
-नीचे वास्तविक Chromium screenshot और उसी दृश्य का पूरा source code दिया गया है।\nNVIDIA की स्वतंत्र समीक्षा (इसे बिना जाँचे सही न मानें):\n{json.dumps(nim_review,ensure_ascii=False)}
-कहानी का visual brief: {s['visual']}
-हिंदी narration: {s['narration']}
-वीडियो आकार: {W}x{H}
-जाँचें:
-1. क्या दृश्य brief और narration से मेल खाता है?
-2. क्या दृश्य में केवल साधारण गोला/आयत जैसे placeholder पात्र तो नहीं हैं? पात्रों के चेहरे, शरीर, हाथ-पैर, कपड़े और वस्तुओं में पर्याप्त पहचानने योग्य विवरण हों।
-3. क्या composition साफ है, पात्र कटे नहीं हैं, subtitle पढ़ने योग्य है?
-4. क्या animation requestAnimationFrame से चलता है और कोई JavaScript त्रुटि/खाली दृश्य होने की आशंका है?
-5. क्या code offline है और कोई बाहरी URL/network dependency नहीं है?
-6. क्या यह दृश्य कहानी के इस खास क्षण को दिखाता है, generic background नहीं?
-यदि कोई गंभीर कमी हो तो approved=false करें और fix_instructions में NVIDIA code generator को स्पष्ट, ठोस सुधार निर्देश दें। यदि दृश्य अच्छा और उपयोग योग्य है तभी approved=true करें।
-केवल दिए गए JSON schema के अनुसार उत्तर दें।
-SOURCE CODE:
-{code[:12000]}"""
-        result=api_call_with_retry("Gemini scene review",client.models.generate_content,
-            model=GEMINI_MODEL,
-            contents=[review_prompt,types.Part.from_bytes(data=screenshot,mime_type="image/png")],
-            config=types.GenerateContentConfig(response_mime_type="application/json",response_schema=review_schema,temperature=.2,max_output_tokens=1600))
-        review=json.loads(result.text or "{}")
-        issues=review.get("issues",[])
-        log.info("Gemini review scene %s round %s: approved=%s issues=%s",
-                 s["scene"],round_no,review.get("approved"),issues)
-        if review.get("approved") is True:
+        if not code.strip():
+            raise RuntimeError(f"Scene {s['scene']} generated an empty HTML source file")
+
+        # Both reviewers independently receive exactly the same source, without screenshots.
+        nvidia_review=nvidia_review_code(s,code)
+        gemini_review=gemini_review_code(s,code)
+        nvidia_ok=nvidia_review["approved"] is True
+        gemini_ok=gemini_review["approved"] is True
+        log.info("Scene %s code-review round %s: NVIDIA approved=%s issues=%s",
+                 s["scene"],round_no,nvidia_ok,nvidia_review["issues"])
+        log.info("Scene %s code-review round %s: Gemini approved=%s issues=%s",
+                 s["scene"],round_no,gemini_ok,gemini_review["issues"])
+
+        # Unanimous approval is mandatory. One approval cannot overrule the other.
+        if nvidia_ok and gemini_ok:
+            log.info("Scene %s unanimously approved by NVIDIA and Gemini source-code review",
+                     s["scene"])
             return html
-        instructions=str(review.get("fix_instructions","")).strip()
-        if not instructions:
-            raise RuntimeError(f"Gemini rejected scene {s['scene']} but returned no actionable corrections")
-        if round_no == 3:
-            raise RuntimeError(f"Scene {s['scene']} is still not approved after 3 Gemini reviews; refusing to publish it")
+
+        combined_issues={
+            "NVIDIA":nvidia_review["issues"],
+            "Gemini":gemini_review["issues"]
+        }
+        combined_instructions={
+            "NVIDIA":nvidia_review["fix_instructions"],
+            "Gemini":gemini_review["fix_instructions"]
+        }
+        log.warning("Scene %s not approved unanimously in round %s: %s",
+                    s["scene"],round_no,json.dumps(combined_issues,ensure_ascii=False))
+
+        if round_no==3:
+            raise RuntimeError(
+                f"Scene {s['scene']} did not receive unanimous NVIDIA + Gemini code approval "
+                f"after 3 rounds; refusing to render/publish. Reviews: "
+                f"{json.dumps(combined_issues,ensure_ascii=False)}"
+            )
+
         fixer=OpenAI(api_key=nvidia_key,base_url="https://integrate.api.nvidia.com/v1",timeout=180)
-        fix_prompt=f"""You are NVIDIA, the implementation partner. Apply Gemini's adjudicated corrections and address valid risks from your independent review. Return ONLY the complete corrected HTML document.\nNVIDIA independent review:\n{json.dumps(nim_review,ensure_ascii=False)}
-Keep all visuals generated using HTML/CSS/JavaScript Canvas or SVG. Do not use external images, image APIs, URLs, fonts, libraries, or network requests.
-Preserve the exact Hindi subtitle and scene meaning. Improve character anatomy, environment, props, composition and animation as instructed.
-Gemini reviewer feedback:
-{json.dumps(issues,ensure_ascii=False)}
-Required corrections:
-{instructions}
-Original HTML (trimmed to limit input tokens):
-{code[:16000]}"""
-        response=api_call_with_retry("NVIDIA scene correction",fixer.chat.completions.create,
-            model=NVIDIA_MODEL,
-            messages=[{"role":"user","content":fix_prompt}],
-            temperature=.2,max_tokens=10000,extra_body={"chat_template_kwargs":{"enable_thinking":False}}
-        )
-        corrected=extract_html(response.choices[0].message.content or "")
+        fix_prompt=f"""You are the implementation engineer. Correct the complete HTML/CSS/JavaScript source code.
+Both independent reviewers examined the SAME SOURCE CODE. A scene passes only when BOTH approve it.
+NVIDIA review:
+{json.dumps(nvidia_review,ensure_ascii=False)}
+Gemini review:
+{json.dumps(gemini_review,ensure_ascii=False)}
+
+Resolve every valid issue raised by either reviewer. If reviewers disagree, inspect the source and make the technically correct change; do not ignore a valid finding.
+Keep the exact Hindi subtitle and story meaning unchanged.
+Keep all content offline: no external images, URLs, fonts, libraries, imports, fetch, XHR, sockets or network requests.
+Return ONLY one complete corrected HTML document beginning with <!DOCTYPE html>. Do not return Markdown fences or explanations.
+
+Current complete HTML source:
+{code}"""
+        response=api_call_with_retry("NVIDIA code correction",fixer.chat.completions.create,
+            model=NVIDIA_MODEL,messages=[{"role":"user","content":fix_prompt}],
+            temperature=.15,max_tokens=16000,
+            extra_body={"chat_template_kwargs":{"enable_thinking":False}})
+        corrected=extract_html(nvidia_response_text(response,"NVIDIA corrected scene "+str(s["scene"])))
         html.write_text(corrected,encoding="utf-8")
-    raise RuntimeError(f"Scene {s['scene']} failed Gemini visual/code review after 3 rounds; refusing to publish a poor scene")
+        log.info("Scene %s source code updated from combined NVIDIA/Gemini feedback; re-reviewing both",
+                 s["scene"])
+
+    raise RuntimeError(f"Scene {s['scene']} failed unanimous source-code review")
 
 def render(s:dict[str,Any])->Path:
     idx=s["scene"];html=make_html(s);html=review_scene_html(s,html);tmp=BUILD/"recordings"/f"scene_{idx}";tmp.mkdir(parents=True,exist_ok=True)
