@@ -155,7 +155,7 @@ def extract_html(raw:str)->str:
     if doc.startswith(fence): doc=re.sub("^"+re.escape(fence)+r"(?:html)?\s*","",doc,flags=re.I)
     if doc.endswith(fence): doc=doc[:-3].rstrip()
     m=re.search(r"<!doctype\s+html",doc,re.I)
-    if not m: raise ValueError("Gemini did not return a complete HTML document")
+    if not m: raise ValueError("AI fallback did not return a complete HTML document")
     doc=doc[m.start():]
     if re.search(r"""(?:src|href)\s*=\s*["']https?://|@import\s+url|https?://""",doc,re.I): raise ValueError("External URL is forbidden")
     if "<canvas" not in doc.lower() and "<svg" not in doc.lower(): raise ValueError("No Canvas or SVG visual layer")
