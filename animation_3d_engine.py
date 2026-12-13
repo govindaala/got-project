@@ -51,7 +51,7 @@ def clean_module(raw: str, export_name: str) -> str:
         r"\brequire\s*\(", r"\bprocess\.", r"\bwindow\.", r"\bdocument\.",
         r"\blocalStorage\b",
     )
-    if any(re.search(pattern, code, re.I) for pattern in forbidden) or re.search(r"^\s*import\s", code, re.M) or re.search(r"\bfrom\s+", code):
+    if any(re.search(pattern, code, re.I) for pattern in forbidden) or re.search(r"^\s*import\s", code, re.M) or re.search(r"^\s*export\s+.*\sfrom\s+", code, re.M):
         raise ValueError("Generated module contains a forbidden browser/network/runtime API or external import")
     return code
 
@@ -421,6 +421,11 @@ async def record_browser(
                 if not webgl2_ok:
                     raise RuntimeError("Three.js did not report a working WebGL 2.0 renderer")
                 await page.wait_for_timeout(700)
+                if page_errors:
+                    raise RuntimeError(f"JavaScript animation frame error: {page_errors}")
+                late_scene_error = await page.evaluate("window.__SCENE_ERROR__ || ''")
+                if late_scene_error:
+                    raise RuntimeError(f"Scene runtime error after first frame: {late_scene_error}")
                 validation = scene_dir / f"validation_attempt_{attempt}.png"
                 await page.screenshot(path=str(validation))
                 pixels = np.asarray(Image.open(validation).convert("RGB"))
