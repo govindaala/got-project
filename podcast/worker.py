@@ -40,8 +40,8 @@ def need(name):
 def parse_duration_seconds(value):
     """Parse a duration such as '30 sec', '1 min', or '1 min 30 sec'."""
     raw = str(value or "").strip().lower()
-    matches = list(re.finditer(r"(\\d+)\\s*(minutes?|mins?|m|seconds?|secs?|s)", raw))
-    compact = re.sub(r"\\s+", "", raw)
+    matches = list(re.finditer(r"(\d+)\s*(minutes?|mins?|m|seconds?|secs?|s)", raw))
+    compact = re.sub(r"\s+", "", raw)
     if not matches or "".join(match.group(0).replace(" ", "") for match in matches) != compact:
         raise ValueError("Duration must use seconds/minutes, e.g. '30 sec' or '1 min 30 sec'.")
     total = 0
