@@ -154,6 +154,7 @@ def nvidia_review(s:dict[str,Any],code:str)->str:
 def make_html(s:dict[str,Any])->Path:
     client=gemini()
     p=prompt("scene_code.md").format(scene=s["scene"],visual=s["visual"],narration=s["narration_en"],
+      character_bible=s.get("character_bible","{}"),mood=s.get("mood","bright_day"),
       duration=s["duration_seconds"],width=W,height=H)
     cfg=types.GenerateContentConfig(temperature=.3,max_output_tokens=14000)
     raw=generate_text("Scene HTML",lambda:client.models.generate_content(model=GEMINI_MODEL,contents=p,config=cfg),p)
