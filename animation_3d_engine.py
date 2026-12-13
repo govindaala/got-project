@@ -328,25 +328,25 @@ canvas{{display:block;width:100%;height:100%}}
 <canvas id="stage"></canvas>
 <!-- This classic watchdog runs before module imports, so import failures are observable. -->
 <script>
-(() => {
-  const report = (kind, detail) => {
+(() => {{
+  const report = (kind, detail) => {{
     const message = kind + ": " + String(detail || "unknown error");
     window.__BOOT_ERROR__ = window.__BOOT_ERROR__ || message;
     console.error("[GOT 3D boot]", message);
-  };
-  window.addEventListener("error", (event) => {
+  }};
+  window.addEventListener("error", (event) => {{
     report("window error", event.message || (event.target && event.target.src) || "script/resource load failed");
-  }, true);
-  window.addEventListener("unhandledrejection", (event) => {
+  }}, true);
+  window.addEventListener("unhandledrejection", (event) => {{
     const reason = event.reason && (event.reason.stack || event.reason.message) || event.reason;
     report("unhandled rejection", reason);
-  });
-  window.__BOOT_WATCHDOG__ = setTimeout(() => {
-    if (window.__SCENE_READY__ !== true && !window.__SCENE_ERROR__ && !window.__BOOT_ERROR__) {
+  }});
+  window.__BOOT_WATCHDOG__ = setTimeout(() => {{
+    if (window.__SCENE_READY__ !== true && !window.__SCENE_ERROR__ && !window.__BOOT_ERROR__) {{
       window.__BOOT_TIMEOUT__ = "Scene module did not initialize within 60 seconds";
-    }
-  }, 60000);
-})();
+    }}
+  }}, 60000);
+}})();
 </script>
 <script type="module">
 import * as THREE from "../vendor/three.module.mjs";
