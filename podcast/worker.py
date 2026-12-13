@@ -765,14 +765,21 @@ def write_live_speaker_panels(history, overlay_dir):
         lines = []
         for entry in entries[-3:]:
             lines.extend(_wrap_caption(entry, 31))
-            lines.append("")
-        # Ten lines at 29px with 10px spacing stay inside the 482px caption area.
-        # Keeping the newest lines makes each new turn visibly scroll older text upward.
-        content = "\n".join(lines[-10:]) or "बातचीत शुरू होने की प्रतीक्षा है..."
+        # Keep ten actual text lines (not blank separator rows) in chronological
+        # order: each new turn pushes the oldest visible line(s) upward and the
+        # newest line remains at the bottom of the panel.
+        visible_lines = lines[-10:]
+        content = "\n".join(visible_lines) or "बातचीत शुरू होने की प्रतीक्षा है..."
         target = overlay_dir / filename
         temp = target.with_suffix(".tmp")
         temp.write_text(content, encoding="utf-8")
         temp.replace(target)
+        print(
+            "LIVE_CAPTION_PANEL_REFRESH: speaker={}; visible_lines={}; newest_at_bottom=true".format(
+                speaker, len(visible_lines)
+            ),
+            flush=True,
+        )
 
 
 def prepare_audio_turn(turn, topic, history, research, output_dir, host_model="GEMINI",
