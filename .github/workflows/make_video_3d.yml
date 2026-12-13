@@ -1,0 +1,118 @@
+name: GOT Three.js WebGL2 3D Cartoon Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "कहानी का विषय और अवधि (पहले टेस्ट में 1 minute ही रखें)"
+        required: true
+        default: "1 minute: एक किसान और जादुई पेड़ की कहानी"
+        type: string
+      orientation:
+        description: "वीडियो फ्रेम"
+        required: true
+        default: "vertical"
+        type: choice
+        options: [vertical, horizontal]
+      voice:
+        description: "अंतिम हिंदी आवाज़"
+        required: true
+        default: "hi-IN-MadhurNeural"
+        type: choice
+        options: [hi-IN-MadhurNeural, hi-IN-SwaraNeural]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: got-3d-webgl2-test-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  animate-3d:
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 120
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      GEMINI_MODEL: "gemini-3.5-flash-lite"
+      NVIDIA_CODING_MODEL: "nvidia/nemotron-3.5-bolt-e4b"
+      STORY_TOPIC: ${{ inputs.topic }}
+      VIDEO_ORIENTATION: ${{ inputs.orientation }}
+      TTS_VOICE: ${{ inputs.voice }}
+      TARGET_MINUTES: "1"
+      PYTHONUNBUFFERED: "1"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Set up Node.js for generated JavaScript validation
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install FFmpeg and Devanagari fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+
+      - name: Install pinned Three.js runtime
+        run: |
+          npm install --no-audit --no-fund
+          node -e "const fs=require('fs'); const p=JSON.parse(fs.readFileSync('./node_modules/three/package.json','utf8')); if(p.version!=='0.180.0') process.exit(1); console.log('Three.js '+p.version+' installed')"
+
+      - name: Install Python packages
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install Chromium
+        run: playwright install chromium --with-deps
+
+      - name: Validate Python, 3D prompts and built-in JavaScript fallbacks before API calls
+        run: |
+          python -m py_compile pipeline_3d.py animation_3d_engine.py animation_agents.py animation_engine.py
+          python - <<'PY'
+          from animation_3d_engine import preflight
+          preflight()
+          print("3D source and fallback preflight passed")
+          PY
+
+      - name: Check existing free-tier AI provider keys
+        run: |
+          if [ -z "${GEMINI_API_KEY:-}" ] && [ -z "${NVIDIA_API_KEY:-}" ]; then
+            echo "::error title=No AI provider key::Add GEMINI_API_KEY or NVIDIA_API_KEY to the YT_TOKEN_ID environment."
+            exit 1
+          fi
+          echo "Only the already selected Gemini and NVIDIA model IDs are configured."
+          [ -n "${GEMINI_API_KEY:-}" ] && echo "Gemini configured" || echo "Gemini key absent"
+          [ -n "${NVIDIA_API_KEY:-}" ] && echo "NVIDIA configured" || echo "NVIDIA key absent"
+
+      - name: Generate 3D story, render WebGL2 scenes, then add Hindi voice
+        run: python pipeline_3d.py
+
+      - name: Upload 3D video, JavaScript modules and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-threejs-webgl2-3d-${{ github.run_id }}
+          path: |
+            final_video.mp4
+            english_silent_video.mp4
+            build/story_english.json
+            build/story_final_hindi.json
+            build/character_bible.json
+            build/html/threejs/**/*.html
+            build/html/threejs/**/*.mjs
+            build/clips/*.mp4
+            build/audio/*
+            build/browser_recordings/**/*.webm
+          if-no-files-found: warn
+          retention-days: 14
