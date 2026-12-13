@@ -36,6 +36,9 @@ jobs:
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      FB_TOKEN: ${{ secrets.FB_TOKEN }}
+      FB_PAGE_NAME: "पूजा माटी की"
+      FB_GRAPH_API_VERSION: "v27.0"
       GEMINI_MODEL: "gemini-3.5-flash-lite"
       NVIDIA_CODING_MODEL: "nvidia/nemotron-3.5-bolt-e4b"
       STORY_TOPIC: ${{ inputs.topic }}
@@ -78,7 +81,7 @@ jobs:
 
       - name: Validate Python, 3D prompts and built-in JavaScript fallbacks before API calls
         run: |
-          python -m py_compile pipeline_3d.py animation_3d_engine.py animation_agents.py animation_engine.py
+          python -m py_compile pipeline_3d.py animation_3d_engine.py animation_agents.py animation_engine.py facebook_publisher.py
           python - <<'PY'
           from animation_3d_engine import preflight
           preflight()
@@ -94,6 +97,7 @@ jobs:
           echo "Only the already selected Gemini and NVIDIA model IDs are configured."
           [ -n "${GEMINI_API_KEY:-}" ] && echo "Gemini configured" || echo "Gemini key absent"
           [ -n "${NVIDIA_API_KEY:-}" ] && echo "NVIDIA configured" || echo "NVIDIA key absent"
+          [ -n "${FB_TOKEN:-}" ] && echo "Facebook publishing token configured" || echo "::warning::FB_TOKEN is absent; video generation will finish without Facebook publishing."
 
       - name: Generate 3D story, render WebGL2 scenes, then add Hindi voice
         run: python pipeline_3d.py

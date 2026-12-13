@@ -37,3 +37,16 @@ The workflow does not add Meta, a paid model, or a new API provider. Provider fr
 ## Compact AI-to-AI communication
 
 Scene coding, peer review and code revision prompts require concise technical English. The reviewer returns up to six actionable bullets or exactly `NO_CHANGES`; review output is capped at 1,200 tokens. Code-generation output remains sized for complete executable modules. Story narration is not compressed, so token savings do not degrade the spoken story.
+
+## Facebook Page auto-publishing
+
+After the final Hindi MP4 is assembled, the 3D workflow publishes it as a native Page video to the exact Page name `पूजा माटी की`.
+
+Required GitHub Environment secret:
+- `FB_TOKEN` — either a User access token that can list/manage the target Page, or a Page access token belonging to the exact target Page. The token is never printed in logs.
+
+The publisher first checks `/me`. If the token identifies the target Page, it uses that Page token directly. Otherwise it looks up the exact Page name in `/me/accounts` and uses the returned Page access token. It refuses to publish if the exact Page is not uniquely found. Page ID is discovered automatically; no hard-coded Page ID is needed.
+
+Meta's Page video publishing endpoint requires a Page access token with the Page's `CREATE_CONTENT` task and the `pages_manage_posts`, `pages_read_engagement`, and `pages_show_list` permissions. A successful upload is logged with the returned video ID. If `FB_TOKEN` is absent, video generation still completes and Facebook publishing is explicitly skipped; if Meta rejects a configured token or permission, the workflow reports the error after saving the generated video artifact.
+
+The workflow does not publish to a personal profile. It publishes only to the Page named above.

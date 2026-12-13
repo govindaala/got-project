@@ -19,6 +19,7 @@ from playwright.async_api import async_playwright
 
 import animation_engine as legacy
 from animation_agents import ProviderPool, parse_json
+from facebook_publisher import publish_video
 
 ROOT = Path(__file__).resolve().parent
 BUILD = ROOT / "build"
@@ -592,6 +593,9 @@ def main() -> None:
     legacy.translate_story(agents, scenes)
     legacy.make_final_video(scenes)
     LOG.info("FINAL 3D VIDEO READY: %s", ROOT / "final_video.mp4")
+    fb_video_id = publish_video(ROOT / "final_video.mp4", legacy.TOPIC)
+    if fb_video_id:
+        LOG.info("Facebook publishing complete for Page '%s'.", os.getenv("FB_PAGE_NAME", "पूजा माटी की"))
 
 
 if __name__ == "__main__":
