@@ -31,7 +31,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: got-story-video-\${{ github.ref }}
+  group: got-story-video-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -39,12 +39,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
-      NVIDIA_API_KEY: \${{ secrets.NVIDIA_API_KEY }}
-      STORY_TOPIC: \${{ inputs.topic }}
-      TARGET_MINUTES: \${{ inputs.duration_minutes }}
-      VIDEO_ORIENTATION: \${{ inputs.orientation }}
-      TTS_VOICE: \${{ inputs.voice }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      STORY_TOPIC: ${{ inputs.topic }}
+      TARGET_MINUTES: ${{ inputs.duration_minutes }}
+      VIDEO_ORIENTATION: ${{ inputs.orientation }}
+      TTS_VOICE: ${{ inputs.voice }}
       PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v4
@@ -74,7 +74,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: got-hindi-story-video-\${{ github.run_id }}
+          name: got-hindi-story-video-${{ github.run_id }}
           path: |
             final_video.mp4
             build/story.json
