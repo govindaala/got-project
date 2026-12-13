@@ -15,19 +15,17 @@ log = logging.getLogger("got.animation.agents")
 
 
 class ProviderPool:
-    """Long-lived clients; each task can fall back across Gemini, NVIDIA and Meta."""
+    """Free-tier Gemini and NVIDIA clients with provider fallback."""
 
     def __init__(self) -> None:
         self.keys = {
             "gemini": os.getenv("GEMINI_API_KEY", "").strip(),
             "nvidia": os.getenv("NVIDIA_API_KEY", "").strip(),
-            "meta": (os.getenv("META_AI_API_KEY") or os.getenv("META_AI") or "").strip(),
         }
-        self.gemini_model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-        # One coding model per attempt; provider fallback handles outages instead of
-        # waiting through a long queue on several NVIDIA models.
-        self.nvidia_models = [os.getenv("NVIDIA_CODING_MODEL", "moonshotai/kimi-k3.1-pro")]
-        self.meta_model = os.getenv("META_AI_MODEL", "muse-spark-1.3")
+        self.gemini_model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+        self.nvidia_models = [
+            os.getenv("NVIDIA_CODING_MODEL", "nvidia/nemotron-3.5-bolt-e4b")
+        ]
         self.gemini = genai.Client(api_key=self.keys["gemini"]) if self.keys["gemini"] else None
         self.nvidia = OpenAI(
             api_key=self.keys["nvidia"],
@@ -35,13 +33,7 @@ class ProviderPool:
             timeout=45,
             max_retries=0,
         ) if self.keys["nvidia"] else None
-        self.meta = OpenAI(
-            api_key=self.keys["meta"],
-            base_url="https://api.meta.ai/v1",
-            timeout=100,
-            max_retries=0,
-        ) if self.keys["meta"] else None
-        self.order = ("gemini", "nvidia", "meta")
+        self.order = ("gemini", "nvidia")
         log.info("AI providers available: %s", ", ".join(k for k, v in self.keys.items() if v) or "none")
 
     @staticmethod
@@ -71,32 +63,29 @@ class ProviderPool:
             raise RuntimeError("Gemini returned an empty response")
         return result
 
-    def _openai_compatible_call(self, provider: str, prompt: str, temperature: float, max_tokens: int) -> str:
-        client = self.nvidia if provider == "nvidia" else self.meta
-        if not client:
-            raise RuntimeError(f"{provider} API key missing")
-        models = self.nvidia_models if provider == "nvidia" else [self.meta_model]
+    def _nvidia_call(self, prompt: str, temperature: float, max_tokens: int) -> str:
+        if not self.nvidia:
+            raise RuntimeError("NVIDIA_API_KEY missing")
         last: Exception | None = None
-        for model in models:
+        for model in self.nvidia_models:
             try:
-                response = client.chat.completions.create(
+                response = self.nvidia.chat.completions.create(
                     model=model,
                     messages=[{"role": "user", "content": prompt}],
                     temperature=temperature,
                     max_tokens=max_tokens,
-                    **({"extra_body": {"chat_template_kwargs": {"enable_thinking": False}}}
-                       if provider == "nvidia" else {}),
+                    extra_body={"chat_template_kwargs": {"enable_thinking": False}},
                 )
                 result = (response.choices[0].message.content or "").strip()
                 if not result:
-                    raise RuntimeError(f"{provider} {model} returned empty content")
+                    raise RuntimeError(f"NVIDIA {model} returned empty content")
                 return result
             except Exception as exc:
                 last = exc
-                log.warning("%s model %s failed: %s", provider, model, exc)
+                log.warning("NVIDIA model %s failed: %s", model, exc)
                 if self._is_quota_error(exc):
                     break
-        raise RuntimeError(f"{provider} models unavailable: {last}") from last
+        raise RuntimeError(f"NVIDIA models unavailable: {last}") from last
 
     def _call_one(self, provider: str, prompt: str, temperature: float, max_tokens: int) -> str:
         attempts = 2
@@ -104,9 +93,10 @@ class ProviderPool:
             try:
                 if provider == "gemini":
                     return self._gemini_call(prompt, temperature, max_tokens)
-                return self._openai_compatible_call(provider, prompt, temperature, max_tokens)
+                if provider == "nvidia":
+                    return self._nvidia_call(prompt, temperature, max_tokens)
+                raise ValueError(f"Unknown provider: {provider}")
             except Exception as exc:
-                # Quota limits are not fixed by waiting; switch providers immediately.
                 if self._is_quota_error(exc) or not self._is_transient(exc) or attempt == attempts:
                     raise
                 log.warning("%s transient failure (%s/%s); one fixed 10-second retry: %s",
@@ -130,7 +120,8 @@ class ProviderPool:
                 failures.append(f"{provider}: key missing")
                 continue
             try:
-                log.info("%s: requesting %s", task, provider)
+                log.info("%s: requesting %s (%s)", task, provider,
+                         self.gemini_model if provider == "gemini" else self.nvidia_models[0])
                 answer = self._call_one(provider, prompt, temperature, max_tokens)
                 log.info("%s: generated by %s", task, provider)
                 return answer, provider
