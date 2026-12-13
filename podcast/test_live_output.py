@@ -110,17 +110,20 @@ class LiveOutputTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "gemini_hindi.txt"
             history = [
-                {"speaker": "GEMINI", "hindi_text": "पुरानी पंक्ति जिसे हटना चाहिए।"},
-                {"speaker": "GEMINI", "hindi_text": "बीच की पंक्ति स्क्रीन पर रहेगी।"},
+                {"speaker": "GEMINI", "hindi_text": "पुरानी पंक्ति " * 45},
+                {"speaker": "GEMINI", "hindi_text": "बीच की पंक्ति " * 45},
             ]
             write_live_speaker_panels(history, directory)
             before = path.read_text(encoding="utf-8")
-            history.append({"speaker": "GEMINI", "hindi_text": "सबसे नई पंक्ति नीचे दिखाई देनी चाहिए।"})
+            history.append({"speaker": "GEMINI", "hindi_text": "नवीनतम पंक्ति " * 45})
             write_live_speaker_panels(history, directory)
             after = path.read_text(encoding="utf-8")
             self.assertIn("बीच की पंक्ति", before)
-            self.assertIn("सबसे नई पंक्ति", after)
-            self.assertLess(after.index("बीच की पंक्ति"), after.index("सबसे नई पंक्ति"))
+            self.assertNotIn("पुरानी पंक्ति", after)
+            self.assertIn("नवीनतम पंक्ति", after)
+            self.assertLess(after.index("बीच की पंक्ति"), after.index("नवीनतम पंक्ति"))
+            self.assertEqual(len(after.splitlines()), 10)
+            self.assertTrue(all(line.strip() for line in after.splitlines()))
             self.assertNotEqual(before, after)
 
     @unittest.skipUnless(shutil.which("ffmpeg"), "FFmpeg is not installed")
