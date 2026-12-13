@@ -133,12 +133,12 @@ def generate_scene_code(agents: ProviderPool, scene: dict[str, Any], bible: list
     prompt = read_prompt("animation_scene.md").format(
         width=WIDTH, height=HEIGHT, fps=FPS, character_bible=bible_json, scene=scene_json
     )
-    preferred = ("gemini", "nvidia", "meta")[(scene["scene"] - 1) % 3]
+    preferred = ("gemini", "nvidia")[(scene["scene"] - 1) % 2]
     raw, author = agents.ask(f"Scene {scene['scene']} HTML CSS JavaScript", prompt,
                              preferred=preferred, temperature=0.35, max_tokens=15000)
     code = validate_html(raw)
 
-    reviewer = ("nvidia", "meta", "gemini")[("gemini", "nvidia", "meta").index(author)]
+    reviewer = "nvidia" if author == "gemini" else "gemini"
     review_prompt = read_prompt("animation_review.md").format(
         character_bible=bible_json, scene=scene_json, html=code
     )
