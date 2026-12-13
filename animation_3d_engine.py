@@ -326,6 +326,28 @@ canvas{{display:block;width:100%;height:100%}}
 </head>
 <body>
 <canvas id="stage"></canvas>
+<!-- This classic watchdog runs before module imports, so import failures are observable. -->
+<script>
+(() => {{
+  const report = (kind, detail) => {{
+    const message = kind + ": " + String(detail || "unknown error");
+    window.__BOOT_ERROR__ = window.__BOOT_ERROR__ || message;
+    console.error("[GOT 3D boot]", message);
+  }};
+  window.addEventListener("error", (event) => {{
+    report("window error", event.message || (event.target && event.target.src) || "script/resource load failed");
+  }}, true);
+  window.addEventListener("unhandledrejection", (event) => {{
+    const reason = event.reason && (event.reason.stack || event.reason.message) || event.reason;
+    report("unhandled rejection", reason);
+  }});
+  window.__BOOT_WATCHDOG__ = setTimeout(() => {{
+    if (window.__SCENE_READY__ !== true && !window.__SCENE_ERROR__ && !window.__BOOT_ERROR__) {{
+      window.__BOOT_TIMEOUT__ = "Scene module did not initialize within 60 seconds";
+    }}
+  }}, 60000);
+}})();
+</script>
 <script type="module">
 import * as THREE from "../vendor/three.module.mjs";
 import {{ createScene }} from "./scene.mjs";
@@ -367,6 +389,7 @@ try {{
   window.__WEBGL2__ = renderer.capabilities.isWebGL2;
   if (!window.__WEBGL2__) throw new Error("Three.js renderer did not initialize WebGL2");
   window.__SCENE_READY__ = true;
+  clearTimeout(window.__BOOT_WATCHDOG__);
   let start = 0;
   let previous = 0;
   function frame(now) {{
@@ -382,7 +405,8 @@ try {{
   requestAnimationFrame(frame);
 }} catch (error) {{
   window.__SCENE_ERROR__ = String(error && error.stack || error);
-  console.error(error);
+  clearTimeout(window.__BOOT_WATCHDOG__);
+  console.error("[GOT 3D scene]", window.__SCENE_ERROR__);
 }}
 </script>
 </body>
@@ -431,20 +455,56 @@ async def record_browser(
             recording_started = time.monotonic()
             page = await context.new_page()
             page_errors: list[str] = []
+            console_errors: list[str] = []
+            failed_requests: list[str] = []
+            bad_responses: list[str] = []
             page.on("pageerror", lambda exc: page_errors.append(str(exc)))
+            page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
+            page.on("requestfailed", lambda request: failed_requests.append(
+                f"{request.method} {request.url}: {request.failure}"
+            ))
+            page.on("response", lambda response: bad_responses.append(
+                f"{response.status} {response.url}"
+            ) if response.status >= 400 and not response.url.endswith("/favicon.ico") else None)
             try:
-                await page.goto(url, wait_until="load", timeout=60000)
+                # Do not wait for the module load event: a broken import can prevent it.
+                await page.goto(url, wait_until="domcontentloaded", timeout=30000)
                 await page.wait_for_function(
-                    "() => window.__SCENE_READY__ === true || Boolean(window.__SCENE_ERROR__)",
-                    timeout=45000,
+                    "() => window.__SCENE_READY__ === true || Boolean(window.__SCENE_ERROR__) "
+                    "|| Boolean(window.__BOOT_ERROR__) || Boolean(window.__BOOT_TIMEOUT__)",
+                    timeout=65000,
                 )
                 scene_start_offset = __import__("time").monotonic() - recording_started
-                scene_error = await page.evaluate("window.__SCENE_ERROR__ || ''")
-                if scene_error or page_errors:
-                    raise RuntimeError(f"Scene runtime error: {scene_error} {page_errors}")
-                webgl2_ok = await page.evaluate("window.__WEBGL2__ === true")
+                boot_state = await page.evaluate("""() => ({
+                    sceneError: window.__SCENE_ERROR__ || "",
+                    bootError: window.__BOOT_ERROR__ || "",
+                    bootTimeout: window.__BOOT_TIMEOUT__ || "",
+                    webgl2: window.__WEBGL2__ === true,
+                    ready: window.__SCENE_READY__ === true
+                })""")
+                if (boot_state["sceneError"] or boot_state["bootError"]
+                        or boot_state["bootTimeout"] or page_errors or failed_requests or bad_responses):
+                    raise RuntimeError(
+                        "Browser initialization diagnostics: "
+                        + json.dumps({
+                            **boot_state,
+                            "pageErrors": page_errors[-10:],
+                            "consoleErrors": console_errors[-10:],
+                            "failedRequests": failed_requests[-10:],
+                            "badResponses": bad_responses[-10:],
+                        }, ensure_ascii=False)
+                    )
+                webgl2_ok = boot_state["webgl2"]
                 if not webgl2_ok:
-                    raise RuntimeError("Three.js did not report a working WebGL 2.0 renderer")
+                    raise RuntimeError(
+                        "Three.js did not report a working WebGL 2.0 renderer; "
+                        + json.dumps({
+                            "pageErrors": page_errors[-10:],
+                            "consoleErrors": console_errors[-10:],
+                            "failedRequests": failed_requests[-10:],
+                            "badResponses": bad_responses[-10:],
+                        }, ensure_ascii=False)
+                    )
                 await page.wait_for_timeout(700)
                 if page_errors:
                     raise RuntimeError(f"JavaScript animation frame error: {page_errors}")
@@ -474,7 +534,12 @@ async def record_browser(
                 LOG.info("Scene %s WebGL2 browser recording ready (trim offset %.2fs)", scene_data["scene"], scene_start_offset)
                 return scene_start_offset
             except Exception as exc:
-                LOG.warning("Scene %s render attempt %s failed: %s", scene_data["scene"], attempt + 1, exc)
+                LOG.warning(
+                    "Scene %s render attempt %s failed: %s | pageErrors=%s | consoleErrors=%s | "
+                    "failedRequests=%s | badResponses=%s",
+                    scene_data["scene"], attempt + 1, exc,
+                    page_errors[-10:], console_errors[-10:], failed_requests[-10:], bad_responses[-10:],
+                )
                 await context.close()
                 await browser.close()
                 if attempt == 1:
