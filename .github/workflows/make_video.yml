@@ -71,10 +71,10 @@ jobs:
           fi
           echo "Gemini API key is available to this workflow."
           if [ -z "${NVIDIA_API_KEY:-}" ]; then
-            echo "::warning title=NVIDIA API key missing::NVIDIA_API_KEY is optional; local canvas fallback will be used for visuals."
-          else
-            echo "NVIDIA API key is available to this workflow."
+            echo "::error title=NVIDIA API key missing::NVIDIA_API_KEY is required for HTML scene generation and applying Gemini review corrections. Add it to the YT_TOKEN_ID environment secrets."
+            exit 1
           fi
+          echo "NVIDIA_API_KEY is available; Gemini will review each rendered scene and request fixes when needed."
       - name: Generate video
         run: python pipeline.py
       - name: Upload final video and story JSON
