@@ -7,3 +7,6 @@ output/*
 __pycache__/
 output_videos/*
 !output_videos/.gitkeep
+/build/
+/final_video.mp4
+/english_silent_video.mp4
