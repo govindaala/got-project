@@ -137,6 +137,46 @@ def extract_component(text:str, kind:str)->str:
             raise ValueError("NVIDIA JavaScript response does not look like animation code")
     return code
 
+def nvidia_response_text(response:Any, label:str)->str:
+    """Log safe response diagnostics; never treat hidden reasoning as executable code."""
+    try:
+        choice=response.choices[0]
+        message=choice.message
+    except Exception as exc:
+        log.error("%s malformed response object: %s",label,exc)
+        raise RuntimeError(f"{label}: NVIDIA response has no first choice/message") from exc
+
+    content=getattr(message,"content",None)
+    reasoning=getattr(message,"reasoning_content",None)
+    finish_reason=getattr(choice,"finish_reason",None)
+    usage=getattr(response,"usage",None)
+    prompt_tokens=getattr(usage,"prompt_tokens",None) if usage else None
+    completion_tokens=getattr(usage,"completion_tokens",None) if usage else None
+    total_tokens=getattr(usage,"total_tokens",None) if usage else None
+    if isinstance(content,str):
+        content_len=len(content)
+        excerpt=repr(content[:350])
+    elif content is None:
+        content_len=0
+        excerpt="None"
+    else:
+        content_len=-1
+        excerpt=repr(content)[:350]
+    reasoning_len=len(reasoning) if isinstance(reasoning,str) else (0 if reasoning is None else -1)
+    log.info(
+        "%s diagnostics: finish_reason=%r content_type=%s content_length=%s content_excerpt=%s "
+        "reasoning_content_type=%s reasoning_content_length=%s usage(prompt=%s, completion=%s, total=%s)",
+        label,finish_reason,type(content).__name__,content_len,excerpt,
+        type(reasoning).__name__ if reasoning is not None else "None",
+        reasoning_len,prompt_tokens,completion_tokens,total_tokens
+    )
+    if not isinstance(content,str) or not content.strip():
+        raise RuntimeError(
+            f"{label}: empty/non-text message.content (finish_reason={finish_reason!r}, "
+            f"reasoning_content_length={reasoning_len}, completion_tokens={completion_tokens})"
+        )
+    return content
+
 def make_html(s:dict[str,Any])->Path:
     """Generate CSS and JS separately, then assemble them into a Python-owned HTML shell."""
     out=HTML/f"scene_{s['scene']}.html"
@@ -180,11 +220,11 @@ Requirements:
             css_response=api_call_with_retry("NVIDIA CSS generation",client.chat.completions.create,
                 model=NVIDIA_MODEL,messages=[{"role":"user","content":css_prompt}],
                 temperature=.45,max_tokens=2400,extra_body={"reasoning_effort":"low"})
-            css=extract_component(css_response.choices[0].message.content or "","CSS")
+            css=extract_component(nvidia_response_text(css_response,"NVIDIA CSS scene "+str(s["scene"])),"CSS")
             js_response=api_call_with_retry("NVIDIA JavaScript generation",client.chat.completions.create,
                 model=NVIDIA_MODEL,messages=[{"role":"user","content":js_prompt}],
                 temperature=.45,max_tokens=4200,extra_body={"reasoning_effort":"low"})
-            js=extract_component(js_response.choices[0].message.content or "","JavaScript")
+            js=extract_component(nvidia_response_text(js_response,"NVIDIA JavaScript scene "+str(s["scene"])),"JavaScript")
             (HTML/f"scene_{s['scene']}.css").write_text(css,encoding="utf-8")
             (HTML/f"scene_{s['scene']}.js").write_text(js,encoding="utf-8")
             import html as html_module
