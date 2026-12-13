@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import base64
 import json
 import logging
 import os
 import re
 import time
+from pathlib import Path
 from typing import Any
 
 from google import genai
@@ -21,8 +23,13 @@ class ProviderPool:
         self.keys = {
             "gemini": os.getenv("GEMINI_API_KEY", "").strip(),
             "nvidia": os.getenv("NVIDIA_API_KEY", "").strip(),
+            "meta": (
+                os.getenv("META_AI_API_KEY") or os.getenv("META_AI")
+                or os.getenv("META_AI_KEY") or os.getenv("MODEL_API_KEY", "")
+            ).strip(),
         }
         self.gemini_model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+        self.meta_model = os.getenv("META_AI_MODEL", "muse-ember-1.1")
         self.nvidia_models = [
             os.getenv("NVIDIA_CODING_MODEL", "nvidia/nemotron-3.5-bolt-e4b")
         ]
@@ -33,8 +40,16 @@ class ProviderPool:
             timeout=45,
             max_retries=0,
         ) if self.keys["nvidia"] else None
+        self.meta = OpenAI(
+            api_key=self.keys["meta"],
+            base_url="https://api.meta.ai/v1",
+            timeout=120,
+            max_retries=1,
+        ) if self.keys["meta"] else None
         self.order = ("gemini", "nvidia")
         log.info("AI providers available: %s", ", ".join(k for k, v in self.keys.items() if v) or "none")
+        if self.meta:
+            log.info("Mandatory visual reviewer configured: Meta %s", self.meta_model)
 
     @staticmethod
     def _is_quota_error(exc: Exception) -> bool:
@@ -86,6 +101,30 @@ class ProviderPool:
                 if self._is_quota_error(exc):
                     break
         raise RuntimeError(f"NVIDIA models unavailable: {last}") from last
+
+    def review_scene(self, prompt: str, image_paths: list[Path]) -> str:
+        """Review rendered scene frames with Meta Muse Ember 1.1 vision."""
+        if not self.meta:
+            raise RuntimeError("Meta visual reviewer key missing; configure GitHub secret META_AI.")
+        content: list[dict[str, Any]] = [{"type": "input_text", "text": prompt}]
+        for image_path in image_paths:
+            encoded = base64.b64encode(image_path.read_bytes()).decode("ascii")
+            content.append({
+                "type": "input_image",
+                "image_url": f"data:image/jpeg;base64,{encoded}",
+                "detail": "high",
+            })
+        response = self.meta.responses.create(
+            model=self.meta_model,
+            reasoning={"effort": "high"},
+            max_output_tokens=3500,
+            store=False,
+            input=[{"role": "user", "content": content}],
+        )
+        result = (response.output_text or "").strip()
+        if not result:
+            raise RuntimeError("Meta Muse reviewer returned an empty response")
+        return result
 
     def _call_one(self, provider: str, prompt: str, temperature: float, max_tokens: int) -> str:
         attempts = 2
