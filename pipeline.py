@@ -37,7 +37,7 @@ def parse_json_response(raw:str)->Any:
     text=(raw or "").strip()
     fence=chr(96)*3
     if text.startswith(fence):
-        text=re.sub(r"^"+re.escape(fence)+r"(?:json)?\\s*","",text,flags=re.I)
+        text=re.sub(r"^"+re.escape(fence)+r"(?:json)?\s*","",text,flags=re.I)
     if text.endswith(fence): text=text[:-3].strip()
     starts=[i for i in (text.find("{"),text.find("[")) if i>=0]
     if not starts: raise ValueError("AI response did not contain JSON")
