@@ -27,10 +27,10 @@ log=logging.getLogger("got-story")
 def run(cmd:list[str],timeout:int=900)->None: subprocess.run(cmd,check=True,timeout=timeout)
 def prompt(name:str)->str: return (PROMPTS/name).read_text(encoding="utf-8")
 def retry(label:str,fn,*args,**kwargs):
-    """Retry transient AI/API failures: 10s, 20s, 40s, then every 10s.
+    """Retry transient AI/API failures at a fixed 10-second interval.
 
-    MAX_API_ATTEMPTS can be raised in GitHub Actions. A finite cap avoids
-    burning the entire Actions time budget forever when a provider is down.
+    There is deliberately no exponential backoff: every retry waits exactly
+    10 seconds. MAX_API_ATTEMPTS bounds the wait when a provider is offline.
     """
     max_attempts=max(1,int(os.getenv("MAX_API_ATTEMPTS","12")))
     for attempt in range(1,max_attempts+1):
@@ -54,6 +54,42 @@ def gemini():
     key=os.getenv("GEMINI_API_KEY")
     if not key: raise RuntimeError("GEMINI_API_KEY secret is missing")
     return genai.Client(api_key=key)
+
+def nvidia_text(prompt_text:str,label:str)->str:
+    key=os.getenv("NVIDIA_API_KEY")
+    if not key: raise RuntimeError("NVIDIA_API_KEY is not configured")
+    client=OpenAI(api_key=key,base_url="https://integrate.api.nvidia.com/v1",timeout=180)
+    r=retry(label+" (NVIDIA fallback)",client.chat.completions.create,
+      model=NVIDIA_MODEL,messages=[{"role":"user","content":prompt_text}],
+      temperature=.25,max_tokens=14000,
+      extra_body={"chat_template_kwargs":{"enable_thinking":False}})
+    return r.choices[0].message.content or ""
+
+def meta_text(prompt_text:str,label:str)->str:
+    # META_AI is mapped from the YT_TOKEN_ID GitHub Environment secret.
+    key=os.getenv("META_AI_API_KEY") or os.getenv("MODEL_API_KEY")
+    if not key: raise RuntimeError("Meta AI secret META_AI is not configured")
+    client=OpenAI(api_key=key,base_url="https://api.meta.ai/v1",timeout=180)
+    r=retry(label+" (Meta AI fallback)",client.chat.completions.create,
+      model=os.getenv("META_AI_MODEL","muse-spark-1.3"),
+      messages=[{"role":"user","content":prompt_text}],
+      temperature=.25,max_tokens=14000)
+    return r.choices[0].message.content or ""
+
+def generate_text(label:str,gemini_call,prompt_text:str)->str:
+    """Gemini stays primary; NVIDIA then Meta are fallback text/code agents."""
+    try:
+        return retry(label+" (Gemini)",gemini_call).text or ""
+    except Exception as gemini_error:
+        log.warning("%s: Gemini unavailable after retries; trying NVIDIA: %s",label,gemini_error)
+    try:
+        return nvidia_text(prompt_text,label)
+    except Exception as nvidia_error:
+        log.warning("%s: NVIDIA fallback unavailable; trying Meta AI: %s",label,nvidia_error)
+    try:
+        return meta_text(prompt_text,label)
+    except Exception as meta_error:
+        raise RuntimeError(f"{label}: Gemini, NVIDIA and Meta AI all failed. Last error: {meta_error}") from meta_error
 def setup():
     for p in (BUILD,AUDIO,HTML,CLIPS,REC): p.mkdir(parents=True,exist_ok=True)
 
@@ -64,9 +100,9 @@ def make_story()->list[dict[str,Any]]:
       "visual":types.Schema(type=types.Type.STRING),"duration_seconds":types.Schema(type=types.Type.NUMBER)},
       required=["scene","narration","visual","duration_seconds"]))
     p=prompt("story.md").format(topic=TOPIC,minutes=MINUTES,scene_count=COUNT)
-    r=retry("Gemini story",client.models.generate_content,model=GEMINI_MODEL,contents=p,
-      config=types.GenerateContentConfig(response_mime_type="application/json",response_schema=schema,temperature=.7,max_output_tokens=10000))
-    data=json.loads(r.text or "[]")
+    cfg=types.GenerateContentConfig(response_mime_type="application/json",response_schema=schema,temperature=.7,max_output_tokens=10000)
+    raw=generate_text("Story + character plan",lambda:client.models.generate_content(model=GEMINI_MODEL,contents=p,config=cfg),p)
+    data=json.loads(raw or "[]")
     if not isinstance(data,list) or len(data)!=COUNT: raise ValueError(f"Expected {COUNT} scenes")
     scenes=[{"scene":i,"narration_en":str(x["narration"]).strip(),"visual":str(x["visual"]).strip(),
       "duration_seconds":max(4,min(20,float(x["duration_seconds"])))} for i,x in enumerate(data,1)]
@@ -99,9 +135,9 @@ def make_html(s:dict[str,Any])->Path:
     client=gemini()
     p=prompt("scene_code.md").format(scene=s["scene"],visual=s["visual"],narration=s["narration_en"],
       duration=s["duration_seconds"],width=W,height=H)
-    r=retry("Gemini scene HTML",client.models.generate_content,model=GEMINI_MODEL,contents=p,
-      config=types.GenerateContentConfig(temperature=.3,max_output_tokens=14000))
-    original=extract_html(r.text or ""); final=original
+    cfg=types.GenerateContentConfig(temperature=.3,max_output_tokens=14000)
+    raw=generate_text("Scene HTML",lambda:client.models.generate_content(model=GEMINI_MODEL,contents=p,config=cfg),p)
+    original=extract_html(raw); final=original
     try:
         advice=nvidia_review(s,original)
         if advice.strip():
@@ -148,9 +184,9 @@ def translate(scenes:list[dict[str,Any]]):
       required=["scene","narration_hi"]))
     source=[{"scene":s["scene"],"narration_en":s["narration_en"]} for s in scenes]
     p=prompt("translate_hi.md").format(story_json=json.dumps(source,ensure_ascii=False))
-    r=retry("Final Hindi translation",client.models.generate_content,model=GEMINI_MODEL,contents=p,
-      config=types.GenerateContentConfig(response_mime_type="application/json",response_schema=schema,temperature=.2,max_output_tokens=10000))
-    data=json.loads(r.text or "[]"); mapping={int(x["scene"]):str(x["narration_hi"]).strip() for x in data}
+    cfg=types.GenerateContentConfig(response_mime_type="application/json",response_schema=schema,temperature=.2,max_output_tokens=10000)
+    raw=generate_text("Final Hindi translation",lambda:client.models.generate_content(model=GEMINI_MODEL,contents=p,config=cfg),p)
+    data=json.loads(raw or "[]"); mapping={int(x["scene"]):str(x["narration_hi"]).strip() for x in data}
     if set(mapping)!={s["scene"] for s in scenes}: raise ValueError("Hindi translation scene mapping incomplete")
     for s in scenes: s["narration_hi"]=mapping[s["scene"]]
     (BUILD/"story_final_hindi.json").write_text(json.dumps(scenes,ensure_ascii=False,indent=2),encoding="utf-8")
