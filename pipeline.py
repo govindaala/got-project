@@ -32,6 +32,19 @@ log=logging.getLogger("got-story")
 
 def run(cmd:list[str],timeout:int=900)->None: subprocess.run(cmd,check=True,timeout=timeout)
 def prompt(name:str)->str: return (PROMPTS/name).read_text(encoding="utf-8")
+
+def parse_json_response(raw:str)->Any:
+    text=(raw or "").strip()
+    fence=chr(96)*3
+    if text.startswith(fence):
+        text=re.sub(r"^"+re.escape(fence)+r"(?:json)?\\s*","",text,flags=re.I)
+    if text.endswith(fence): text=text[:-3].strip()
+    starts=[i for i in (text.find("{"),text.find("[")) if i>=0]
+    if not starts: raise ValueError("AI response did not contain JSON")
+    start=min(starts)
+    end=max(text.rfind("}"),text.rfind("]"))
+    if end<start: raise ValueError("AI response contained incomplete JSON")
+    return json.loads(text[start:end+1])
 def retry(label:str,fn,*args,**kwargs):
     """Retry transient AI/API failures at a fixed 10-second interval.
 
@@ -123,7 +136,7 @@ def make_story()->list[dict[str,Any]]:
     p=prompt("story.md").format(topic=TOPIC,minutes=MINUTES,scene_count=COUNT)
     cfg=types.GenerateContentConfig(response_mime_type="application/json",response_schema=root_schema,temperature=.7,max_output_tokens=14000)
     raw=generate_text("Story + locked character bible",lambda:gemini().models.generate_content(model=GEMINI_MODEL,contents=p,config=cfg),p)
-    data=json.loads(raw or "{}")
+    data=parse_json_response(raw)
     CHARACTER_BIBLE=data.get("character_bible") or {"characters":[]}
     bible_text=json.dumps(CHARACTER_BIBLE,ensure_ascii=False,separators=(",",":"))
     rows=data.get("scenes",[])
@@ -169,7 +182,7 @@ def make_html(s:dict[str,Any])->Path:
     try:
         advice=nvidia_review(s,original)
         if advice.strip():
-            discussion=f"""You are Gemini, lead author. Discuss NVIDIA's advisory review in ENGLISH. Assess each suggestion independently: accept technically valid/useful suggestions, reject incorrect or unnecessary ones with reasons. Then return ONLY the complete revised HTML document starting <!DOCTYPE html>. Preserve the story, exact English subtitle, and offline-only constraints. NVIDIA suggestions:\n{advice}\nYour original code:\n{original}"""
+            discussion=f"""You are Gemini, lead author. Discuss NVIDIA's advisory review in ENGLISH. Assess each suggestion independently: accept technically valid/useful suggestions, reject incorrect or unnecessary ones with reasons. Then return ONLY the complete revised HTML document starting <!DOCTYPE html>. Preserve the story and offline-only constraints; do not render any text or subtitles inside the scene. NVIDIA suggestions:\n{advice}\nYour original code:\n{original}"""
             revised=retry("Gemini evaluates NVIDIA suggestions",gemini().models.generate_content,model=GEMINI_MODEL,
               contents=discussion,config=types.GenerateContentConfig(temperature=.2,max_output_tokens=16000))
             final=extract_html(revised.text or "")
@@ -341,7 +354,7 @@ def translate(scenes:list[dict[str,Any]]):
     p=prompt("translate_hi.md").format(story_json=json.dumps(source,ensure_ascii=False))
     cfg=types.GenerateContentConfig(response_mime_type="application/json",response_schema=schema,temperature=.2,max_output_tokens=10000)
     raw=generate_text("Final Hindi translation",lambda:gemini().models.generate_content(model=GEMINI_MODEL,contents=p,config=cfg),p)
-    data=json.loads(raw or "[]"); mapping={int(x["scene"]):str(x["narration_hi"]).strip() for x in data}
+    data=parse_json_response(raw); mapping={int(x["scene"]):str(x["narration_hi"]).strip() for x in data}
     if set(mapping)!={s["scene"] for s in scenes}: raise ValueError("Hindi translation scene mapping incomplete")
     for s in scenes: s["narration_hi"]=mapping[s["scene"]]
     (BUILD/"story_final_hindi.json").write_text(json.dumps(scenes,ensure_ascii=False,indent=2),encoding="utf-8")
