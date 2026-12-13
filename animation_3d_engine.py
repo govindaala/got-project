@@ -610,9 +610,11 @@ def preflight() -> None:
     node_check(fallback_characters_module(), "preflight/fallback_characters.mjs")
     node_check(fallback_scene_module(), "preflight/fallback_scene.mjs")
     three_package = ROOT / "node_modules" / "three" / "package.json"
-    three_module = ROOT / "node_modules" / "three" / "build" / "three.module.js"
-    if not three_package.is_file() or not three_module.is_file():
-        raise FileNotFoundError("Pinned Three.js package is not installed")
+    three_build = ROOT / "node_modules" / "three" / "build"
+    three_module = three_build / "three.module.js"
+    three_core = three_build / "three.core.js"
+    if not three_package.is_file() or not three_module.is_file() or not three_core.is_file():
+        raise FileNotFoundError("Pinned Three.js package or required build modules are missing")
     package_data = json.loads(three_package.read_text(encoding="utf-8"))
     if package_data.get("version") != THREE_VERSION:
         raise ValueError(f"Expected Three.js {THREE_VERSION}, found {package_data.get('version')}")
@@ -638,7 +640,12 @@ def main() -> None:
     three_source = ROOT / "node_modules" / "three" / "build" / "three.module.js"
     if not three_source.is_file():
         raise FileNotFoundError("Three.js package is missing. Install three@0.180.0 before running.")
+    three_core_source = ROOT / "node_modules" / "three" / "build" / "three.core.js"
+    if not three_core_source.is_file():
+        raise FileNotFoundError("Three.js core module is missing: three.core.js")
     shutil.copy2(three_source, vendor / "three.module.mjs")
+    shutil.copy2(three_core_source, vendor / "three.core.js")
+    LOG.info("Three.js runtime files staged: three.module.mjs + three.core.js")
     agents = ProviderPool()
     scenes, bible = make_story(agents)
     characters_module = make_character_module(agents, bible)
