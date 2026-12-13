@@ -109,12 +109,14 @@ def publish_video(video_path: Path, topic: str) -> str | None:
 
     page_name = os.getenv("FB_PAGE_NAME", DEFAULT_PAGE_NAME).strip() or DEFAULT_PAGE_NAME
     version = os.getenv("FB_GRAPH_API_VERSION", DEFAULT_GRAPH_VERSION).strip() or DEFAULT_GRAPH_VERSION
-    if not re.fullmatch(r"v\\d+\\.\\d+", version):
+    if not re.fullmatch(r"v\d+\.\d+", version):
         raise ValueError("FB_GRAPH_API_VERSION must look like v27.0")
 
-    title_topic = re.sub(r"^\\s*\\d+\\s*(?:minutes?|mins?)\\s*[:：-]\\s*", "", topic, flags=re.I).strip()
+    title_topic = re.sub(r"^\s*\d+\s*(?:minutes?|mins?)\s*[:：-]\s*", "", topic, flags=re.I).strip()
     title = f"{page_name} | {title_topic or 'नई कहानी'}"[:90]
-    description = f"{title_topic or 'नई 3D कहानी'}\\n\\nवीडियो: GOT 3D Animation"
+    description = f"{title_topic or 'नई 3D कहानी'}
+
+वीडियो: GOT 3D Animation"
 
     session = requests.Session()
     session.headers.update({"User-Agent": "GOT-Video-Publisher/1.0"})
