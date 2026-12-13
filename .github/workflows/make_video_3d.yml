@@ -123,6 +123,9 @@ jobs:
             build/character_bible.json
             build/html/threejs/**/*.html
             build/html/threejs/**/*.mjs
+            build/html/threejs/**/*.jpg
+            build/html/threejs/**/*.png
+            build/html/threejs/**/meta_review_attempt_*.json
             build/clips/*.mp4
             build/audio/*
             build/browser_recordings/**/*.webm
