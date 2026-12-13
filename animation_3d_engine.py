@@ -611,7 +611,11 @@ def render_scene(
             scene_data["duration_seconds"], scene_data, bible,
         ))
         rendered_scene_module = (scene_dir / "scene.mjs").read_text(encoding="utf-8")
-        used_fallback_scene = module_validation_failed or rendered_scene_module != scene_module
+        used_fallback_scene = (
+            module_validation_failed
+            or rendered_scene_module != scene_module
+            or rendered_scene_module.strip() == fallback_scene_module().strip()
+        )
         frame_paths = [scene_dir / f"review_frame_{n:02d}.jpg" for n in (1, 2, 3)]
         if not all(path.is_file() and path.stat().st_size > 1000 for path in frame_paths):
             raise RuntimeError(f"Scene {index} did not produce all three visual-review frames")
