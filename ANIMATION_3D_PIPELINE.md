@@ -33,3 +33,7 @@ The workflow does not add Meta, a paid model, or a new API provider. Provider fr
 - Chromium checks WebGL2 availability, module/runtime errors and first-frame image variance.
 - If generated character or scene code fails, a built-in procedural 3D fallback is used. If the runner cannot create a WebGL2 context at all, the workflow fails with a clear error rather than silently outputting 2D.
 - The workflow is not considered verified until the user runs it and shares the GitHub Actions result/artifact.
+
+## Compact AI-to-AI communication
+
+Scene coding, peer review and code revision prompts require concise technical English. The reviewer returns up to six actionable bullets or exactly `NO_CHANGES`; review output is capped at 1,200 tokens. Code-generation output remains sized for complete executable modules. Story narration is not compressed, so token savings do not degrade the spoken story.

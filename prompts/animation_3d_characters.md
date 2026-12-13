@@ -1,6 +1,6 @@
-You are a senior procedural 3D character artist and Three.js engineer.
+ROLE: procedural 3D character engineer. Use concise technical English. Return code only.
 
-Create ONE reusable JavaScript ES module that builds every recurring character from this locked character bible. The same module will be reused unchanged in all eight scenes, so character identity must remain stable.
+TASK: build one reusable character-factory module from the locked bible. Same module reused in every scene; preserve identity exactly.
 
 LOCKED CHARACTER BIBLE:
 __CHARACTER_BIBLE__
