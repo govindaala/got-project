@@ -119,7 +119,7 @@ def validate_html(source: str) -> str:
         raise ValueError("Scene must use SVG or Canvas for its 2D artwork")
     forbidden = (
         r"<script[^>]+src\s*=", r"<link[^>]+href\s*=\s*['\"]https?://",
-        r"@import\s+url", r"\bfetch\s*\(", r"XMLHttpRequest",
+        r"@import\s+url", r"https?://", r"\bfetch\s*\(", r"XMLHttpRequest", r"\bimport\s*\(",
         r"\bWebSocket\s*\(", r"\beval\s*\(", r"new\s+Function\s*\(",
     )
     if any(re.search(pattern, code, re.I) for pattern in forbidden):
