@@ -2,3 +2,7 @@ google-api-python-client>=2.150.0
 google-auth>=2.35.0
 google-auth-oauthlib>=1.2.0
 playwright>=1.40.0
+google-genai>=1.30.0
+edge-tts>=7.2.0
+mutagen>=1.47.0
+openai>=1.100.0
