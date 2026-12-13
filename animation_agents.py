@@ -17,7 +17,7 @@ log = logging.getLogger("got.animation.agents")
 
 
 class ProviderPool:
-    """Free-tier Gemini and NVIDIA clients with provider fallback."""
+    """Gemini/NVIDIA scene generation plus mandatory Meta Muse visual review."""
 
     def __init__(self) -> None:
         self.keys = {
