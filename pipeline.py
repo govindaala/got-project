@@ -185,7 +185,7 @@ Return ONLY JSON with keys approved (boolean), issues (array), risks (array), su
     response=api_call_with_retry("NVIDIA visual review",client.chat.completions.create,
         model=NVIDIA_MODEL,
         messages=[{"role":"user","content":[
-            {"type":"text","text":prompt+"\\nSOURCE CODE:\\n"+code[:24000]},
+            {"type":"text","text":prompt+"\\nSOURCE CODE:\\n"+code[:10000]},
             {"type":"image_url","image_url":{"url":image_url}}
         ]}],
         temperature=.15,max_tokens=1600,extra_body={"reasoning_effort":"low"})
@@ -233,12 +233,11 @@ def review_scene_html(s:dict[str,Any], html:Path)->Path:
 यदि कोई गंभीर कमी हो तो approved=false करें और fix_instructions में NVIDIA code generator को स्पष्ट, ठोस सुधार निर्देश दें। यदि दृश्य अच्छा और उपयोग योग्य है तभी approved=true करें।
 केवल दिए गए JSON schema के अनुसार उत्तर दें।
 SOURCE CODE:
-{code[:28000]}"""
+{code[:12000]}"""
         result=api_call_with_retry("Gemini scene review",client.models.generate_content,
             model=GEMINI_MODEL,
             contents=[review_prompt,types.Part.from_bytes(data=screenshot,mime_type="image/png")],
             config=types.GenerateContentConfig(response_mime_type="application/json",response_schema=review_schema,temperature=.2,max_output_tokens=900))
-        )
         review=json.loads(result.text or "{}")
         issues=review.get("issues",[])
         log.info("Gemini review scene %s round %s: approved=%s issues=%s",
@@ -258,12 +257,12 @@ Gemini reviewer feedback:
 {json.dumps(issues,ensure_ascii=False)}
 Required corrections:
 {instructions}
-Original complete HTML:
-{code}"""
+Original HTML (trimmed to limit input tokens):
+{code[:16000]}"""
         response=api_call_with_retry("NVIDIA scene correction",fixer.chat.completions.create,
             model=NVIDIA_MODEL,
             messages=[{"role":"user","content":fix_prompt}],
-            temperature=.35,max_tokens=10000,extra_body={"reasoning_effort":"low"}
+            temperature=.3,max_tokens=5500,extra_body={"reasoning_effort":"low"}
         )
         corrected=extract_html(response.choices[0].message.content or "")
         html.write_text(corrected,encoding="utf-8")
