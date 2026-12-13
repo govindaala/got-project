@@ -70,16 +70,16 @@ This is not a claim that every provider can render identical emotion. Provider-s
 - Profile Live comments are polled read-only from that exact personal Profile Live video ID, including pagination. New comment IDs are deduplicated and queued for the next AI turn. The poller retries errors indefinitely with backoff; it never blocks audio generation or RTMP writing.
 - No YouTube or Facebook Page endpoint, upload, or fallback is used. The workflow enables only Facebook Profile Live.
 - Prebuffer remains 25% by default.
-- Hindi captions use the local open-source Argos Translate English-to-Hindi model. The model is downloaded once to the GitHub runner/cache and runs on the runner CPU; after installation, translation itself is offline and does not call Gemini or another translation API. Translation runs alongside TTS, and the turn is not queued until its Hindi caption is ready. Model download/load/inference errors retry with backoff.
+- Hindi captions use Gemini as the primary English-to-Hindi translator, with a strict full-meaning, natural Indian Hindi / Devanagari prompt. The existing `GEMINI_API_KEY` is reused; no additional credential is required. If Gemini translation is unavailable or returns invalid Hindi, the local Argos Translate model is used as an offline fallback. Translation runs alongside TTS, and each turn is queued only after its caption is ready. Set `GEMINI_TRANSLATION_MODEL` to override the translation model; otherwise the configured `GEMINI_MODEL` is reused.
 
 
-## Offline Hindi translation
+## Hindi translation quality and fallback
 
-- `podcast/translation.py` uses the open-source Argos Translate package and its English-to-Hindi language model.
-- The first run downloads the model package from the Argos package index; GitHub Actions caches the model directory for later runs.
-- Translation inference runs locally on the GitHub Actions CPU. It does not use a translation API or the Gemini key.
-- This model is smaller and less fluent than large hosted language models; review important captions for meaning and names.
-- If the model index/download/inference is temporarily unavailable, the translator retries with increasing delays. A permanently invalid environment or unavailable model can therefore hold turn preparation instead of silently displaying a false translation.
+- `podcast/translation.py` uses Gemini first for fluent, context-aware Hindi captions in Devanagari.
+- The existing `GEMINI_API_KEY` is reused. `GEMINI_TRANSLATION_MODEL` optionally overrides the translation model; otherwise `GEMINI_MODEL` is used.
+- Gemini translation has bounded retries. If the provider is unavailable, or its response is not valid Hindi, the worker falls back to the local Argos English-to-Hindi model.
+- Argos is cached by GitHub Actions and is a resilience fallback, not the preferred quality path. Its translations may be less fluent and should be reviewed for important names and terminology.
+- The workflow preflights the Noto Sans Devanagari font and FFmpeg `drawtext` shaping support before starting the podcast.
 
 ## Retry and failure isolation
 
