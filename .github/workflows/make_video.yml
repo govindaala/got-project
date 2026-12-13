@@ -36,11 +36,8 @@ jobs:
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-      META_AI_API_KEY: ${{ secrets.META_AI || secrets.META_AI_API_KEY || secrets.META_AI_KEY }}
-      META_AI_MODEL: "muse-spark-1.3"
-      GEMINI_MODEL: "gemini-2.5-flash"
-      NVIDIA_CODING_MODEL: "moonshotai/kimi-k3.1-pro"
-      NVIDIA_MODEL: "nvidia/nemotron-3.5-super-vl-120b-a12b"
+      GEMINI_MODEL: "gemini-3.5-flash-lite"
+      NVIDIA_CODING_MODEL: "nvidia/nemotron-3.5-bolt-e4b"
       STORY_TOPIC: ${{ inputs.topic }}
       VIDEO_ORIENTATION: ${{ inputs.orientation }}
       TTS_VOICE: ${{ inputs.voice }}
@@ -73,7 +70,6 @@ jobs:
         run: |
           python -m py_compile pipeline.py animation_agents.py animation_engine.py
           python - <<'PY'
-          from animation_agents import ProviderPool
           from animation_engine import read_prompt, fallback_html, validate_html
           read_prompt("animation_story.md").format(topic="test story", minutes=1, count=8)
           read_prompt("animation_scene.md").format(width=1080, height=1920, fps=30, character_bible="[]", scene="{}")
@@ -83,16 +79,15 @@ jobs:
           print("Python modules and all prompt templates validated successfully")
           PY
 
-      - name: Check AI provider keys
+      - name: Check free-tier AI provider keys
         run: |
-          if [ -z "${GEMINI_API_KEY:-}" ] && [ -z "${NVIDIA_API_KEY:-}" ] && [ -z "${META_AI_API_KEY:-}" ]; then
-            echo "::error title=No AI provider key::Add GEMINI_API_KEY, NVIDIA_API_KEY or META_AI to the YT_TOKEN_ID environment."
+          if [ -z "${GEMINI_API_KEY:-}" ] && [ -z "${NVIDIA_API_KEY:-}" ]; then
+            echo "::error title=No AI provider key::Add GEMINI_API_KEY or NVIDIA_API_KEY to the YT_TOKEN_ID environment."
             exit 1
           fi
-          echo "Configured providers will be tried in fallback order."
+          echo "Only the selected Gemini and NVIDIA free-endpoint models are configured."
           [ -n "${GEMINI_API_KEY:-}" ] && echo "Gemini configured" || echo "Gemini key absent"
           [ -n "${NVIDIA_API_KEY:-}" ] && echo "NVIDIA configured" || echo "NVIDIA key absent"
-          [ -n "${META_AI_API_KEY:-}" ] && echo "Meta AI configured" || echo "Meta AI key absent"
 
       - name: Generate story, animate in Chromium, then add Hindi voice
         run: python pipeline.py
