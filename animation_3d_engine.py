@@ -51,8 +51,8 @@ def clean_module(raw: str, export_name: str) -> str:
         r"\brequire\s*\(", r"\bprocess\.", r"\bwindow\.", r"\bdocument\.",
         r"\blocalStorage\b",
     )
-    if any(re.search(pattern, code, re.I) for pattern in forbidden):
-        raise ValueError("Generated module contains a forbidden browser/network/runtime API")
+    if any(re.search(pattern, code, re.I) for pattern in forbidden) or re.search(r"^\\s*import\\s", code, re.M) or re.search(r"\\bfrom\\s*['\\\"]", code):
+        raise ValueError("Generated module contains a forbidden browser/network/runtime API or external import")
     return code
 
 
@@ -332,6 +332,12 @@ try {{
   camera.position.set(0, 3.2, 8.5);
   camera.lookAt(0, 1.1, 0);
   const characters = createCharacters(THREE, characterBible);
+  for (const characterSpec of characterBible) {
+    const character = characters && characters[characterSpec.name];
+    if (!character || !character.isObject3D) {
+      throw new Error("Character factory did not return a THREE.Object3D for: " + characterSpec.name);
+    }
+  }
   const controller = createScene({THREE, scene, camera, renderer, sceneData,
     characterBible, characters, width, height, duration}) || {{}};
   if (typeof controller.update !== "function") throw new Error("createScene(ctx) must return an object with update(time, delta)");
