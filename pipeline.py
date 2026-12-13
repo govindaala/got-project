@@ -170,6 +170,11 @@ def nvidia_response_text(response:Any, label:str)->str:
         type(reasoning).__name__ if reasoning is not None else "None",
         reasoning_len,prompt_tokens,completion_tokens,total_tokens
     )
+    if finish_reason=="length":
+        raise RuntimeError(
+            f"{label}: output hit max_tokens (finish_reason='length', "
+            f"content_length={content_len}, completion_tokens={completion_tokens}); retry with a larger output budget"
+        )
     if not isinstance(content,str) or not content.strip():
         raise RuntimeError(
             f"{label}: empty/non-text message.content (finish_reason={finish_reason!r}, "
@@ -225,12 +230,12 @@ Requirements:
             if css is None:
                 css_response=api_call_with_retry("NVIDIA CSS generation",client.chat.completions.create,
                     model=NVIDIA_MODEL,messages=[{"role":"user","content":css_prompt}],
-                    temperature=.25,max_tokens=6000,extra_body=code_generation_options)
+                    temperature=.25,max_tokens=6000*(attempt+1),extra_body=code_generation_options)
                 css=extract_component(nvidia_response_text(css_response,"NVIDIA CSS scene "+str(s["scene"])),"CSS")
             if js is None:
                 js_response=api_call_with_retry("NVIDIA JavaScript generation",client.chat.completions.create,
                     model=NVIDIA_MODEL,messages=[{"role":"user","content":js_prompt}],
-                    temperature=.25,max_tokens=12000,extra_body=code_generation_options)
+                    temperature=.25,max_tokens=12000*(attempt+1),extra_body=code_generation_options)
                 js=extract_component(nvidia_response_text(js_response,"NVIDIA JavaScript scene "+str(s["scene"])),"JavaScript")
             (HTML/f"scene_{s['scene']}.css").write_text(css,encoding="utf-8")
             (HTML/f"scene_{s['scene']}.js").write_text(js,encoding="utf-8")
