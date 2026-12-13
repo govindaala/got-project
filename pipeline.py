@@ -27,6 +27,28 @@ log=logging.getLogger("got-story")
 def run(cmd:list[str],timeout:int=900)->None:
     subprocess.run(cmd,check=True,timeout=timeout)
 
+def api_call_with_retry(label:str, call, *args, **kwargs):
+    """Conservative retry for transient rate limits and provider overload."""
+    last_error=None
+    for attempt in range(5):
+        try:
+            if attempt:
+                log.info("%s retry attempt %s/5",label,attempt+1)
+            return call(*args,**kwargs)
+        except Exception as exc:
+            last_error=exc
+            message=str(exc).lower()
+            if any(term in message for term in ("requests per day","per day quota","daily quota","quota exceeded for today")):
+                raise RuntimeError(f"{label}: provider daily free-tier quota is exhausted; stop and retry after quota reset. Original error: {exc}") from exc
+            transient=any(term in message for term in ("429","rate limit","resource_exhausted","503","502","504","overloaded","temporarily unavailable"))
+            if not transient or attempt==4:
+                raise
+            delay=min(120,15*(2**attempt))
+            log.warning("%s temporarily rate-limited/unavailable; waiting %ss (attempt %s/5): %s",label,delay,attempt+1,exc)
+            time.sleep(delay)
+    raise RuntimeError(f"{label} failed after retries: {last_error}") from last_error
+
+
 def setup()->None:
     for p in (BUILD,AUDIO,HTML,CLIPS): p.mkdir(parents=True,exist_ok=True)
 
@@ -42,7 +64,7 @@ def make_story()->list[dict[str,Any]]:
 हर narration में 2-3 छोटे वाक्य हों, बोलने में लगभग 7-8 सेकंड लगें। शुरुआत, समस्या, संघर्ष, चरमबिंदु और संतोषजनक अंत हो।
 हर visual में मुख्य पात्रों का चेहरा, उम्र, कपड़े, रंग और बनावट दोहराएं ताकि निरंतरता रहे। स्थान, प्रकाश, रंग, मुद्रा, वस्तुएं और कैमरा मूवमेंट विस्तार से लिखें।
 केवल JSON array लौटाएं।"""
-    response=client.models.generate_content(model=GEMINI_MODEL,contents=prompt,config=types.GenerateContentConfig(response_mime_type="application/json",response_schema=schema,temperature=.8))
+    response=api_call_with_retry("Gemini story generation",client.models.generate_content,model=GEMINI_MODEL,contents=prompt,config=types.GenerateContentConfig(response_mime_type="application/json",response_schema=schema,temperature=.7,max_output_tokens=2600))
     raw=json.loads(response.text or "[]")
     if not isinstance(raw,list) or len(raw)!=COUNT: raise ValueError(f"Expected {COUNT} scenes; received {len(raw) if isinstance(raw,list) else 'non-array'}")
     scenes=[{"scene":i,"narration":str(x["narration"]).strip(),"visual":str(x["visual"]).strip()} for i,x in enumerate(raw,1)]
@@ -101,7 +123,7 @@ Use only inline HTML/CSS/JavaScript and canvas 2D. No external URL, image, font 
     error=None
     for attempt in range(3):
         try:
-            r=client.chat.completions.create(model=NVIDIA_MODEL,messages=[{"role":"user","content":prompt}],temperature=.65,max_tokens=6000,extra_body={"reasoning_effort":"low"})
+            r=api_call_with_retry("NVIDIA scene generation",client.chat.completions.create,model=NVIDIA_MODEL,messages=[{"role":"user","content":prompt}],temperature=.55,max_tokens=3600,extra_body={"reasoning_effort":"low"})
             doc=(r.choices[0].message.content or "").strip()
             fence=chr(96)*3
             if doc.startswith(fence): doc=re.sub("^"+re.escape(fence)+r"(?:html)?\s*","",doc,flags=re.I)
@@ -160,7 +182,7 @@ Viewport: {W}x{H}
 Check story accuracy, detailed recognizable characters/props (not primitive circles/rectangles), composition, readable subtitle, animation code, likely JS errors, and offline-only HTML/CSS/JS Canvas/SVG.
 Do not blindly approve. Flag ambiguities and technical risks, and propose practical fixes.
 Return ONLY JSON with keys approved (boolean), issues (array), risks (array), suggested_fixes (array)."""
-    response=client.chat.completions.create(
+    response=api_call_with_retry("NVIDIA visual review",client.chat.completions.create,
         model=NVIDIA_MODEL,
         messages=[{"role":"user","content":[
             {"type":"text","text":prompt+"\\nSOURCE CODE:\\n"+code[:24000]},
@@ -212,10 +234,10 @@ def review_scene_html(s:dict[str,Any], html:Path)->Path:
 केवल दिए गए JSON schema के अनुसार उत्तर दें।
 SOURCE CODE:
 {code[:28000]}"""
-        result=client.models.generate_content(
+        result=api_call_with_retry("Gemini scene review",client.models.generate_content,
             model=GEMINI_MODEL,
             contents=[review_prompt,types.Part.from_bytes(data=screenshot,mime_type="image/png")],
-            config=types.GenerateContentConfig(response_mime_type="application/json",response_schema=review_schema,temperature=.2)
+            config=types.GenerateContentConfig(response_mime_type="application/json",response_schema=review_schema,temperature=.2,max_output_tokens=900))
         )
         review=json.loads(result.text or "{}")
         issues=review.get("issues",[])
@@ -238,7 +260,7 @@ Required corrections:
 {instructions}
 Original complete HTML:
 {code}"""
-        response=fixer.chat.completions.create(
+        response=api_call_with_retry("NVIDIA scene correction",fixer.chat.completions.create,
             model=NVIDIA_MODEL,
             messages=[{"role":"user","content":fix_prompt}],
             temperature=.35,max_tokens=10000,extra_body={"reasoning_effort":"low"}
@@ -271,7 +293,8 @@ def main()->None:
     setup()
     if not shutil.which("ffmpeg"): raise RuntimeError("ffmpeg is not installed")
     scenes=make_story();make_audio(scenes)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+    # Free-tier safety: serialize scene generation/review instead of bursting parallel API calls.
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
         jobs={pool.submit(render,s):s["scene"] for s in scenes}
         for f in concurrent.futures.as_completed(jobs): log.info("Rendered scene %s: %s",jobs[f],f.result())
     concat=BUILD/"concat.txt"
