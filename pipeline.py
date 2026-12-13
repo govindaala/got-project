@@ -45,7 +45,7 @@ def retry(label:str,fn,*args,**kwargs):
             ))
             if not transient or attempt>=max_attempts:
                 raise
-            delay=(10,20,40)[attempt-1] if attempt<=3 else 10
+            delay=10
             log.warning("%s failed (attempt %s/%s); retrying in %ss: %s",
                         label,attempt,max_attempts,delay,e)
             time.sleep(delay)
