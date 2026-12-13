@@ -319,8 +319,8 @@ def render_silent(s:dict[str,Any])->Path:
             if recorded.resolve()!=webm.resolve(): shutil.move(str(recorded),str(webm))
     asyncio.run(capture())
     out=CLIPS/f"silent_{idx}.mp4"
-    run(["ffmpeg","-y","-i",str(webm),"-vf",f"scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p",
-      "-an","-r","30","-c:v","libx264","-preset","fast","-pix_fmt","yuv420p",str(out)],300)
+    run(["ffmpeg","-y","-i",str(webm),"-vf",f"scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,fps=30,minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir,format=yuv420p",
+      "-an","-r","60","-c:v","libx264","-preset","fast","-pix_fmt","yuv420p",str(out)],300)
     return out
 
 def media_duration(path:Path)->float:
@@ -488,7 +488,7 @@ def final_hindi_video(scenes:list[dict[str,Any]]):
         run(["ffmpeg","-y","-i",str(webm),"-i",str(audio),"-stream_loop","-1","-i",str(bgm),
           "-filter_complex","[2:a]volume=0.07943[bg];[1:a][bg]amix=inputs=2:duration=first:dropout_transition=2[a]",
           "-map","0:v","-map","[a]","-vf",
-          f"tpad=stop_mode=clone:stop_duration={max(0,duration-rendered_len):.3f},fps=30,format=yuv420p",
+          f"tpad=stop_mode=clone:stop_duration={max(0,duration-rendered_len):.3f},fps=30,minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir,format=yuv420p",
           "-t",f"{duration:.3f}","-c:v","libx264","-preset","fast","-pix_fmt","yuv420p",
           "-c:a","aac","-b:a","192k",str(out)],600)
         log.info("Scene %s Hindi voice %.2fs, word highlights %s, final duration %.2fs",
