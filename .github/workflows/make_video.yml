@@ -59,6 +59,8 @@ jobs:
           pip install -r requirements.txt
       - name: Install headless Chromium
         run: playwright install chromium --with-deps
+      - name: Validate Python syntax
+        run: python -m py_compile pipeline.py
       - name: Validate available AI providers
         run: |
           if [ -z "${GEMINI_API_KEY:-}" ] && [ -z "${NVIDIA_API_KEY:-}" ] && [ -z "${META_AI_API_KEY:-}" ]; then
