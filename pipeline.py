@@ -7,6 +7,7 @@ from io import BytesIO
 import numpy as np
 from PIL import Image
 import edge_tts
+from concurrent.futures import ThreadPoolExecutor
 import requests
 from google import genai
 from google.genai import types
@@ -64,11 +65,18 @@ def nvidia_text(prompt_text:str,label:str)->str:
     key=os.getenv("NVIDIA_API_KEY")
     if not key: raise RuntimeError("NVIDIA_API_KEY is not configured")
     client=OpenAI(api_key=key,base_url="https://integrate.api.nvidia.com/v1",timeout=180)
-    r=retry(label+" (NVIDIA fallback)",client.chat.completions.create,
-      model=NVIDIA_MODEL,messages=[{"role":"user","content":prompt_text}],
-      temperature=.25,max_tokens=14000,
-      extra_body={"chat_template_kwargs":{"enable_thinking":False}})
-    return r.choices[0].message.content or ""
+    models=list(dict.fromkeys([os.getenv("NVIDIA_CODING_MODEL","moonshotai/kimi-k3.1-pro"),NVIDIA_MODEL]))
+    last=None
+    for model in models:
+        try:
+            r=retry(label+f" (NVIDIA {model})",client.chat.completions.create,
+              model=model,messages=[{"role":"user","content":prompt_text}],
+              temperature=.25,max_tokens=14000,
+              extra_body={"chat_template_kwargs":{"enable_thinking":False}})
+            return r.choices[0].message.content or ""
+        except Exception as e:
+            last=e; log.warning("NVIDIA model %s failed; trying next model: %s",model,e)
+    raise RuntimeError(f"All NVIDIA text models failed: {last}")
 
 def meta_text(prompt_text:str,label:str)->str:
     # META_AI is mapped from the YT_TOKEN_ID GitHub Environment secret.
@@ -473,8 +481,9 @@ def main():
     setup()
     if not shutil.which("ffmpeg") or not shutil.which("ffprobe"): raise RuntimeError("ffmpeg and ffprobe are required")
     scenes=make_story()
-    for s in scenes:
-        render_silent(s); log.info("Silent English scene %s/%s rendered",s["scene"],len(scenes))
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        for done, _ in enumerate(pool.map(render_silent,scenes),1):
+            log.info("Silent English scene %s/%s rendered",done,len(scenes))
     concat_video(scenes,"silent",ROOT/"english_silent_video.mp4")
     log.info("Complete silent English video assembled. Starting final Hindi translation and voice stage.")
     translate(scenes)
