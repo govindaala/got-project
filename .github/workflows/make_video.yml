@@ -69,10 +69,19 @@ jobs:
       - name: Install Chromium
         run: playwright install chromium --with-deps
 
-      - name: Validate source code
+      - name: Validate source code and prompt templates before API calls
         run: |
           python -m py_compile pipeline.py animation_agents.py animation_engine.py
-          python -c "from animation_agents import ProviderPool; from animation_engine import main; print('Python modules imported successfully')"
+          python - <<'PY'
+          from animation_agents import ProviderPool
+          from animation_engine import read_prompt, fallback_html, validate_html
+          read_prompt("animation_story.md").format(topic="test story", minutes=1, count=8)
+          read_prompt("animation_scene.md").format(width=1080, height=1920, fps=30, character_bible="[]", scene="{}")
+          read_prompt("animation_review.md").format(character_bible="[]", scene="{}", html="<!doctype html>")
+          read_prompt("animation_translate_hi.md").format(story="[]")
+          validate_html(fallback_html({"scene": 1, "title": "Test"}))
+          print("Python modules and all prompt templates validated successfully")
+          PY
 
       - name: Check AI provider keys
         run: |
