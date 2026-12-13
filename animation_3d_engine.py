@@ -7,6 +7,7 @@ import re
 import shutil
 import subprocess
 import threading
+import time
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -383,7 +384,7 @@ def start_static_server() -> tuple[ThreadingHTTPServer, str]:
 async def record_browser(
     url: str, scene_dir: Path, output_webm: Path, seconds: float,
     scene_data: dict[str, Any], bible: list[dict[str, Any]],
-) -> None:
+) -> float:
     output_webm.parent.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as playwright:
         for attempt in range(2):
@@ -405,7 +406,7 @@ async def record_browser(
                 record_video_dir=str(output_webm.parent),
                 record_video_size={"width": RENDER_WIDTH, "height": RENDER_HEIGHT},
             )
-            recording_started = __import__("time").monotonic()
+            recording_started = time.monotonic()
             page = await context.new_page()
             page_errors: list[str] = []
             page.on("pageerror", lambda exc: page_errors.append(str(exc)))
@@ -516,7 +517,24 @@ def preflight() -> None:
             raise ValueError(f"Prompt placeholders are incomplete: {name}")
     node_check(fallback_characters_module(), "preflight/fallback_characters.mjs")
     node_check(fallback_scene_module(), "preflight/fallback_scene.mjs")
-    LOG.info("3D prompts and built-in JavaScript fallback modules passed preflight")
+    three_package = ROOT / "node_modules" / "three" / "package.json"
+    three_module = ROOT / "node_modules" / "three" / "build" / "three.module.js"
+    if not three_package.is_file() or not three_module.is_file():
+        raise FileNotFoundError("Pinned Three.js package is not installed")
+    package_data = json.loads(three_package.read_text(encoding="utf-8"))
+    if package_data.get("version") != THREE_VERSION:
+        raise ValueError(f"Expected Three.js {THREE_VERSION}, found {package_data.get('version')}")
+    sample_scene = {
+        "scene": 1, "title": "Preflight", "duration_seconds": 7.5,
+        "narration_en": "A test line.", "visual": "A simple test scene.",
+        "character_action": "The character waves.", "camera": "medium shot", "mood": "warm",
+    }
+    runtime_html = make_runtime_html(sample_scene, [{"name": "Preflight Character"}])
+    script_match = re.search(r'<script type="module">(.*?)</script>', runtime_html, re.S)
+    if not script_match:
+        raise ValueError("Generated Three.js runtime HTML has no module script")
+    node_check(script_match.group(1), "preflight/runtime.mjs")
+    LOG.info("3D prompts, pinned Three.js, runtime HTML and built-in JavaScript fallbacks passed preflight")
 
 
 def main() -> None:
