@@ -40,6 +40,7 @@ jobs:
       VIDEO_ORIENTATION: ${{ inputs.orientation }}
       TTS_VOICE: ${{ inputs.voice }}
       PYTHONUNBUFFERED: "1"
+      MAX_API_ATTEMPTS: "12"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
