@@ -108,7 +108,6 @@ def setup():
 
 def make_story()->list[dict[str,Any]]:
     global CHARACTER_BIBLE
-    client=gemini()
     character_schema=types.Schema(type=types.Type.OBJECT,properties={
       "characters":types.Schema(type=types.Type.ARRAY,items=types.Schema(type=types.Type.OBJECT,properties={
         "name":types.Schema(type=types.Type.STRING),
@@ -123,7 +122,7 @@ def make_story()->list[dict[str,Any]]:
       "character_bible":character_schema,"scenes":scene_schema},required=["character_bible","scenes"])
     p=prompt("story.md").format(topic=TOPIC,minutes=MINUTES,scene_count=COUNT)
     cfg=types.GenerateContentConfig(response_mime_type="application/json",response_schema=root_schema,temperature=.7,max_output_tokens=14000)
-    raw=generate_text("Story + locked character bible",lambda:client.models.generate_content(model=GEMINI_MODEL,contents=p,config=cfg),p)
+    raw=generate_text("Story + locked character bible",lambda:gemini().models.generate_content(model=GEMINI_MODEL,contents=p,config=cfg),p)
     data=json.loads(raw or "{}")
     CHARACTER_BIBLE=data.get("character_bible") or {"characters":[]}
     bible_text=json.dumps(CHARACTER_BIBLE,ensure_ascii=False,separators=(",",":"))
@@ -161,7 +160,6 @@ def nvidia_review(s:dict[str,Any],code:str)->str:
     return r.choices[0].message.content or ""
 
 def make_html(s:dict[str,Any])->Path:
-    client=gemini()
     p=prompt("scene_code.md").format(scene=s["scene"],visual=s["visual"],narration=s["narration_en"],
       character_bible=s.get("character_bible","{}"),mood=s.get("mood","bright_day"),
       duration=s["duration_seconds"],width=W,height=H)
@@ -172,7 +170,7 @@ def make_html(s:dict[str,Any])->Path:
         advice=nvidia_review(s,original)
         if advice.strip():
             discussion=f"""You are Gemini, lead author. Discuss NVIDIA's advisory review in ENGLISH. Assess each suggestion independently: accept technically valid/useful suggestions, reject incorrect or unnecessary ones with reasons. Then return ONLY the complete revised HTML document starting <!DOCTYPE html>. Preserve the story, exact English subtitle, and offline-only constraints. NVIDIA suggestions:\n{advice}\nYour original code:\n{original}"""
-            revised=retry("Gemini evaluates NVIDIA suggestions",client.models.generate_content,model=GEMINI_MODEL,
+            revised=retry("Gemini evaluates NVIDIA suggestions",gemini().models.generate_content,model=GEMINI_MODEL,
               contents=discussion,config=types.GenerateContentConfig(temperature=.2,max_output_tokens=16000))
             final=extract_html(revised.text or "")
     except Exception as e:
@@ -336,7 +334,6 @@ def concat_video(scenes:list[dict[str,Any]],prefix:str,out:Path):
     run(cmd,timeout=1800)
 
 def translate(scenes:list[dict[str,Any]]):
-    client=gemini()
     schema=types.Schema(type=types.Type.ARRAY,items=types.Schema(type=types.Type.OBJECT,
       properties={"scene":types.Schema(type=types.Type.INTEGER),"narration_hi":types.Schema(type=types.Type.STRING)},
       required=["scene","narration_hi"]))
