@@ -1,3 +1,4 @@
+# Meta Model API fallback uses the existing OpenAI-compatible SDK; no extra SDK required.
 google-api-python-client>=2.150.0
 google-auth>=2.35.0
 google-auth-oauthlib>=1.2.0
