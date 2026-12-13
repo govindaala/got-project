@@ -8,6 +8,8 @@ from worker import build_ffmpeg_command, select_target_page, facebook_live_endpo
 from media_assets import decode_nvidia_image_response, write_hindi_srt
 from pathlib import Path
 import tempfile
+import shutil
+import subprocess
 
 
 class LiveOutputTests(unittest.TestCase):
@@ -85,6 +87,8 @@ class LiveOutputTests(unittest.TestCase):
             self.assertIn("fontsize=29", vf)
             self.assertIn("black@0.90", vf)
             self.assertIn("NotoSansDevanagari-Regular.ttf", vf)
+            self.assertIn("reload=1", vf)
+            self.assertIn("expansion=none", vf)
 
     def test_live_caption_files_keep_recent_lines_and_use_devanagari_text(self):
         from worker import write_live_speaker_panels
@@ -100,6 +104,49 @@ class LiveOutputTests(unittest.TestCase):
             self.assertIn("लोकतंत्र", right)
             self.assertLessEqual(len(left.splitlines()), 10)
             self.assertLessEqual(len(right.splitlines()), 10)
+
+    def test_live_caption_window_moves_old_lines_up_as_new_turns_arrive(self):
+        from worker import write_live_speaker_panels
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "gemini_hindi.txt"
+            history = [
+                {"speaker": "GEMINI", "hindi_text": "पुरानी पंक्ति जिसे हटना चाहिए।"},
+                {"speaker": "GEMINI", "hindi_text": "बीच की पंक्ति स्क्रीन पर रहेगी।"},
+            ]
+            write_live_speaker_panels(history, directory)
+            before = path.read_text(encoding="utf-8")
+            history.append({"speaker": "GEMINI", "hindi_text": "सबसे नई पंक्ति नीचे दिखाई देनी चाहिए।"})
+            write_live_speaker_panels(history, directory)
+            after = path.read_text(encoding="utf-8")
+            self.assertIn("बीच की पंक्ति", before)
+            self.assertIn("सबसे नई पंक्ति", after)
+            self.assertLess(after.index("बीच की पंक्ति"), after.index("सबसे नई पंक्ति"))
+            self.assertNotEqual(before, after)
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "FFmpeg is not installed")
+    def test_ffmpeg_can_render_real_devanagari_glyphs_with_shaping(self):
+        font = Path("/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf")
+        if not font.exists():
+            self.skipTest("Noto Sans Devanagari font is not installed")
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "hindi-caption.png"
+            vf = (
+                "drawtext=fontfile=" + str(font) +
+                ":text='भारत में जवाबदेही और पारदर्शिता':text_shaping=1:"
+                "expansion=none:fontcolor=white:fontsize=34:x=20:y=20"
+            )
+            result = subprocess.run(
+                ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                 "-f", "lavfi", "-i", "color=c=black:s=640x180:d=0.1",
+                 "-vf", vf, "-frames:v", "1", str(output)],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue(output.exists())
+            pixels = Image.open(output).convert("RGB")
+            non_black = sum(1 for pixel in pixels.getdata() if pixel != (0, 0, 0))
+            self.assertGreater(non_black, 100, "Hindi glyphs were not visibly rendered")
 
     def test_ffmpeg_applies_requested_runtime_limit(self):
         command = build_ffmpeg_command(["rtmps://facebook.invalid/live/key"], "cover.png", 7200)
