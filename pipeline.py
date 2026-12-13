@@ -50,12 +50,30 @@ def make_story()->list[dict[str,Any]]:
     return scenes
 
 async def tts(text:str,path:Path)->float:
-    await edge_tts.Communicate(text,VOICE).save(str(path))
-    return round(MP3(str(path)).info.length+.4,2)
+    # Retry transient Edge TTS disconnects, then try the other supported Hindi voice.
+    voices=list(dict.fromkeys([VOICE,"hi-IN-SwaraNeural" if VOICE!="hi-IN-SwaraNeural" else "hi-IN-MadhurNeural"]))
+    last_error=None
+    for voice in voices:
+        for attempt in range(4):
+            try:
+                if path.exists(): path.unlink()
+                await edge_tts.Communicate(text,voice).save(str(path))
+                if not path.exists() or path.stat().st_size < 1024:
+                    raise RuntimeError(f"Edge TTS produced an empty/invalid audio file for {voice}")
+                return round(MP3(str(path)).info.length+.4,2)
+            except Exception as e:
+                last_error=e
+                if path.exists(): path.unlink()
+                wait=min(20,3*(2**attempt))
+                log.warning("TTS voice %s attempt %s/4 failed: %s; retrying in %ss",voice,attempt+1,e,wait)
+                if attempt<3: await asyncio.sleep(wait)
+        log.warning("TTS voice %s exhausted retries; trying alternate Hindi voice",voice)
+    raise RuntimeError(f"All Hindi TTS attempts failed. Last error: {last_error}") from last_error
 
 def make_audio(scenes:list[dict[str,Any]])->None:
     for s in scenes:
-        s["duration"]=asyncio.run(tts(s["narration"],AUDIO/f"scene_{s['scene']}.mp3"))
+        audio_path=AUDIO/f"scene_{s['scene']}.mp3"
+        s["duration"]=asyncio.run(tts(s["narration"],audio_path))
         log.info("Scene %s audio %.2fs",s["scene"],s["duration"])
     (BUILD/"story.json").write_text(json.dumps(scenes,ensure_ascii=False,indent=2),encoding="utf-8")
 
