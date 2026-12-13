@@ -1,12 +1,12 @@
-name: GOT Multi-Agent English Story Video with Final Hindi Voice
+name: GOT Advanced 2D Cartoon Animation
 
 on:
   workflow_dispatch:
     inputs:
       topic:
-        description: "कहानी का विषय किसी भी भाषा में; अवधि भी लिखें, जैसे 3 minute story (न लिखें तो 5 मिनट)"
+        description: "कहानी का विषय और अवधि लिखें, जैसे 1 minute: किसान और जादुई पेड़"
         required: true
-        default: "एक ईमानदार किसान और जादुई कुएं की कहानी"
+        default: "1 minute: एक किसान और जादुई पेड़ की कहानी"
         type: string
       orientation:
         description: "वीडियो फ्रेम"
@@ -25,11 +25,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: got-story-video-${{ github.ref }}
+  group: got-2d-animation-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  generate:
+  animate:
     runs-on: ubuntu-latest
     environment: YT_TOKEN_ID
     timeout-minutes: 120
@@ -38,60 +38,70 @@ jobs:
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
       META_AI_API_KEY: ${{ secrets.META_AI || secrets.META_AI_API_KEY || secrets.META_AI_KEY }}
       META_AI_MODEL: "muse-spark-1.3"
+      GEMINI_MODEL: "gemini-2.5-flash"
+      NVIDIA_CODING_MODEL: "moonshotai/kimi-k3.1-pro"
+      NVIDIA_MODEL: "nvidia/nemotron-3.5-super-vl-120b-a12b"
       STORY_TOPIC: ${{ inputs.topic }}
       VIDEO_ORIENTATION: ${{ inputs.orientation }}
       TTS_VOICE: ${{ inputs.voice }}
+      TARGET_MINUTES: "1"
       PYTHONUNBUFFERED: "1"
-      MAX_API_ATTEMPTS: "12"
+
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
-      - name: Install FFmpeg and fonts
+
+      - name: Install FFmpeg and Devanagari fonts
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
-      - name: Install Python dependencies
+
+      - name: Install Python packages
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-      - name: Install headless Chromium
+
+      - name: Install Chromium
         run: playwright install chromium --with-deps
-      - name: Validate Python syntax
-        run: python -m py_compile pipeline.py
-      - name: Validate available AI providers
+
+      - name: Validate source code
+        run: |
+          python -m py_compile pipeline.py animation_agents.py animation_engine.py
+          python -c "from animation_agents import ProviderPool; from animation_engine import main; print('Python modules imported successfully')"
+
+      - name: Check AI provider keys
         run: |
           if [ -z "${GEMINI_API_KEY:-}" ] && [ -z "${NVIDIA_API_KEY:-}" ] && [ -z "${META_AI_API_KEY:-}" ]; then
-            echo "::error title=No AI provider key::Add at least one of GEMINI_API_KEY, NVIDIA_API_KEY, or META_AI to the YT_TOKEN_ID environment."
+            echo "::error title=No AI provider key::Add GEMINI_API_KEY, NVIDIA_API_KEY or META_AI to the YT_TOKEN_ID environment."
             exit 1
           fi
-          echo "At least one AI provider key is available. Gemini is primary when configured."
-          if [ -z "${NVIDIA_API_KEY:-}" ]; then
-            echo "NVIDIA_API_KEY absent; NVIDIA fallback/review will be skipped."
-          else
-            echo "NVIDIA fallback/review enabled."
-          fi
-          if [ -z "${META_AI_API_KEY:-}" ]; then
-            echo "META_AI secret absent; Meta fallback will be skipped."
-          else
-            echo "Meta AI fallback enabled (muse-spark-1.3)."
-          fi
-      - name: Generate English visuals, then final Hindi voice
+          echo "Configured providers will be tried in fallback order."
+          [ -n "${GEMINI_API_KEY:-}" ] && echo "Gemini configured" || echo "Gemini key absent"
+          [ -n "${NVIDIA_API_KEY:-}" ] && echo "NVIDIA configured" || echo "NVIDIA key absent"
+          [ -n "${META_AI_API_KEY:-}" ] && echo "Meta AI configured" || echo "Meta AI key absent"
+
+      - name: Generate story, animate in Chromium, then add Hindi voice
         run: python pipeline.py
-      - name: Upload final video and story files
+
+      - name: Upload videos, HTML source and story assets
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: got-story-video-${{ github.run_id }}
+          name: got-2d-cartoon-${{ github.run_id }}
           path: |
             final_video.mp4
             english_silent_video.mp4
             build/story_english.json
             build/story_final_hindi.json
             build/character_bible.json
-            build/images/*.png
-            build/audio/bgm.wav
+            build/html/*.html
+            build/clips/*.mp4
+            build/audio/*
+            build/browser_recordings/**/*.webm
           if-no-files-found: warn
           retention-days: 14
