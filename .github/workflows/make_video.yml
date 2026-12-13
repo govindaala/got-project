@@ -59,13 +59,13 @@ jobs:
           pip install -r requirements.txt
       - name: Install headless Chromium
         run: playwright install chromium --with-deps
-      - name: Validate Gemini API key
+      - name: Validate available AI providers
         run: |
-          if [ -z "${GEMINI_API_KEY:-}" ]; then
-            echo "::error title=Gemini API key missing::Add GEMINI_API_KEY under repository or YT_TOKEN_ID environment secrets."
+          if [ -z "${GEMINI_API_KEY:-}" ] && [ -z "${NVIDIA_API_KEY:-}" ] && [ -z "${META_AI_API_KEY:-}" ]; then
+            echo "::error title=No AI provider key::Add at least one of GEMINI_API_KEY, NVIDIA_API_KEY, or META_AI to the YT_TOKEN_ID environment."
             exit 1
           fi
-          echo "Gemini API key is available."
+          echo "At least one AI provider key is available. Gemini is primary when configured."
           if [ -z "${NVIDIA_API_KEY:-}" ]; then
             echo "NVIDIA_API_KEY absent; NVIDIA fallback/review will be skipped."
           else
