@@ -3,7 +3,7 @@
 This is an isolated 3D test path. The existing 2D pipeline and its files remain available and are not overwritten.
 
 ## Test scope
-- Default duration: 1 minute, planned as 8 scenes.
+- Default duration: 1 minute, planned as 8 scenes. Scene durations are normalized to the requested silent-video runtime.
 - Three.js r180 with WebGL 2.0.
 - Gemini and NVIDIA use the existing configured free-tier model IDs and existing environment secrets only.
 - The story and character bible are generated first.
@@ -11,7 +11,7 @@ This is an isolated 3D test path. The existing 2D pipeline and its files remain 
 - Each scene is a JavaScript ES module that adds 3D geometry, lighting and animation to a shared runtime.
 - Node checks generated module syntax before Chromium rendering.
 - Chromium uses headless WebGL2 / SwiftShader where available; FFmpeg assembles the silent video.
-- Existing Hindi translation, Edge TTS voice, karaoke subtitles and final assembly are reused.
+- Existing Hindi translation, Edge TTS voice, karaoke subtitles and final assembly are reused. If Hindi speech for a scene is longer than its silent visual, the final cut extends that scene's last frame rather than cutting off speech.
 
 ## 3D model strategy for this first test
 The first test creates characters and props from Three.js geometries/materials. It does not call a paid image or 3D model generation API and does not download external GLB assets. This keeps the test offline at render time and avoids hidden asset costs. Procedural models are a first-pass visual test, not a promise of studio-grade rigged character quality.
