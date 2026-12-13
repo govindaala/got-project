@@ -405,6 +405,7 @@ async def record_browser(
                 record_video_dir=str(output_webm.parent),
                 record_video_size={"width": RENDER_WIDTH, "height": RENDER_HEIGHT},
             )
+            recording_started = __import__("time").monotonic()
             page = await context.new_page()
             page_errors: list[str] = []
             page.on("pageerror", lambda exc: page_errors.append(str(exc)))
@@ -414,6 +415,7 @@ async def record_browser(
                     "() => window.__SCENE_READY__ === true || Boolean(window.__SCENE_ERROR__)",
                     timeout=45000,
                 )
+                scene_start_offset = __import__("time").monotonic() - recording_started
                 scene_error = await page.evaluate("window.__SCENE_ERROR__ || ''")
                 if scene_error or page_errors:
                     raise RuntimeError(f"Scene runtime error: {scene_error} {page_errors}")
@@ -441,8 +443,8 @@ async def record_browser(
                 if output_webm.exists():
                     output_webm.unlink()
                 shutil.move(str(recorded), str(output_webm))
-                LOG.info("Scene %s WebGL2 browser recording ready", scene_data["scene"])
-                return
+                LOG.info("Scene %s WebGL2 browser recording ready (trim offset %.2fs)", scene_data["scene"], scene_start_offset)
+                return scene_start_offset
             except Exception as exc:
                 LOG.warning("Scene %s render attempt %s failed: %s", scene_data["scene"], attempt + 1, exc)
                 await context.close()
@@ -477,11 +479,12 @@ def render_scene(
     relative = f"/scene_{index:03d}/index.html"
     webm = legacy.RAW_DIR / f"scene_{index:03d}.webm"
     import asyncio
-    asyncio.run(record_browser(base_url + relative, scene_dir, webm,
-                               scene_data["duration_seconds"], scene_data, bible))
+    start_offset = asyncio.run(record_browser(base_url + relative, scene_dir, webm,
+                                               scene_data["duration_seconds"], scene_data, bible))
     mp4 = legacy.CLIP_DIR / f"silent_{index:03d}.mp4"
     legacy.command([
-        "ffmpeg", "-y", "-i", str(webm), "-an", "-vf",
+        "ffmpeg", "-y", "-i", str(webm), "-ss", f"{start_offset:.3f}",
+        "-t", f"{scene_data['duration_seconds']:.3f}", "-an", "-vf",
         f"scale={legacy.WIDTH}:{legacy.HEIGHT}:force_original_aspect_ratio=decrease,"
         f"pad={legacy.WIDTH}:{legacy.HEIGHT}:(ow-iw)/2:(oh-ih)/2,fps={FPS},format=yuv420p",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
