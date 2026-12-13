@@ -37,6 +37,7 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
     timeout-minutes: 90
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
