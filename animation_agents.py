@@ -24,16 +24,15 @@ class ProviderPool:
             "meta": (os.getenv("META_AI_API_KEY") or os.getenv("META_AI") or "").strip(),
         }
         self.gemini_model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-        self.nvidia_models = list(dict.fromkeys([
-            os.getenv("NVIDIA_CODING_MODEL", "moonshotai/kimi-k3.1-pro"),
-            os.getenv("NVIDIA_MODEL", "nvidia/nemotron-3.5-super-vl-120b-a12b"),
-        ]))
+        # One coding model per attempt; provider fallback handles outages instead of
+        # waiting through a long queue on several NVIDIA models.
+        self.nvidia_models = [os.getenv("NVIDIA_CODING_MODEL", "moonshotai/kimi-k3.1-pro")]
         self.meta_model = os.getenv("META_AI_MODEL", "muse-spark-1.3")
         self.gemini = genai.Client(api_key=self.keys["gemini"]) if self.keys["gemini"] else None
         self.nvidia = OpenAI(
             api_key=self.keys["nvidia"],
             base_url="https://integrate.api.nvidia.com/v1",
-            timeout=100,
+            timeout=45,
             max_retries=0,
         ) if self.keys["nvidia"] else None
         self.meta = OpenAI(
