@@ -27,12 +27,29 @@ log=logging.getLogger("got-story")
 def run(cmd:list[str],timeout:int=900)->None: subprocess.run(cmd,check=True,timeout=timeout)
 def prompt(name:str)->str: return (PROMPTS/name).read_text(encoding="utf-8")
 def retry(label:str,fn,*args,**kwargs):
-    for n in range(5):
-        try: return fn(*args,**kwargs)
+    """Retry transient AI/API failures: 10s, 20s, 40s, then every 10s.
+
+    MAX_API_ATTEMPTS can be raised in GitHub Actions. A finite cap avoids
+    burning the entire Actions time budget forever when a provider is down.
+    """
+    max_attempts=max(1,int(os.getenv("MAX_API_ATTEMPTS","12")))
+    for attempt in range(1,max_attempts+1):
+        try:
+            return fn(*args,**kwargs)
         except Exception as e:
             msg=str(e).lower()
-            if not any(x in msg for x in ("429","rate limit","resource_exhausted","503","502","504","overloaded","temporarily unavailable")) or n==4: raise
-            delay=min(90,10*2**n); log.warning("%s retry in %ss: %s",label,delay,e); time.sleep(delay)
+            transient=any(x in msg for x in (
+                "429","rate limit","resource_exhausted","503","502","504",
+                "overloaded","temporarily unavailable","deadline exceeded",
+                "connection reset","timed out","timeout"
+            ))
+            if not transient or attempt>=max_attempts:
+                raise
+            delay=(10,20,40)[attempt-1] if attempt<=3 else 10
+            log.warning("%s failed (attempt %s/%s); retrying in %ss: %s",
+                        label,attempt,max_attempts,delay,e)
+            time.sleep(delay)
+    raise RuntimeError(f"{label}: retry loop ended unexpectedly")
 def gemini():
     key=os.getenv("GEMINI_API_KEY")
     if not key: raise RuntimeError("GEMINI_API_KEY secret is missing")
