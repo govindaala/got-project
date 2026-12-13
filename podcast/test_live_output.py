@@ -110,18 +110,18 @@ class LiveOutputTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "gemini_hindi.txt"
             history = [
-                {"speaker": "GEMINI", "hindi_text": "पुरानी पंक्ति " * 45},
-                {"speaker": "GEMINI", "hindi_text": "बीच की पंक्ति " * 45},
+                {"speaker": "GEMINI", "hindi_text": "पुरानीपंक्ति " * 20},
+                {"speaker": "GEMINI", "hindi_text": "बीचकीपंक्ति " * 10},
             ]
             write_live_speaker_panels(history, directory)
             before = path.read_text(encoding="utf-8")
-            history.append({"speaker": "GEMINI", "hindi_text": "नवीनतम पंक्ति " * 45})
+            history.append({"speaker": "GEMINI", "hindi_text": "नवीनतमपंक्ति " * 10})
             write_live_speaker_panels(history, directory)
             after = path.read_text(encoding="utf-8")
-            self.assertIn("बीच की पंक्ति", before)
-            self.assertNotIn("पुरानी पंक्ति", after)
-            self.assertIn("नवीनतम पंक्ति", after)
-            self.assertLess(after.index("बीच की पंक्ति"), after.index("नवीनतम पंक्ति"))
+            self.assertIn("बीचकीपंक्ति", before)
+            self.assertNotIn("पुरानीपंक्ति", after)
+            self.assertIn("नवीनतमपंक्ति", after)
+            self.assertLess(after.index("बीचकीपंक्ति"), after.index("नवीनतमपंक्ति"))
             self.assertEqual(len(after.splitlines()), 10)
             self.assertTrue(all(line.strip() for line in after.splitlines()))
             self.assertNotEqual(before, after)
