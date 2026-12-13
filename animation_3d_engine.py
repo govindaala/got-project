@@ -1,0 +1,540 @@
+from __future__ import annotations
+
+import json
+import logging
+import os
+import re
+import shutil
+import subprocess
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+from PIL import Image
+from playwright.async_api import async_playwright
+
+import animation_engine as legacy
+from animation_agents import ProviderPool, parse_json
+
+ROOT = Path(__file__).resolve().parent
+BUILD = ROOT / "build"
+HTML_ROOT = BUILD / "html" / "threejs"
+LOG = logging.getLogger("got.animation3d")
+FPS = 30
+RENDER_WIDTH, RENDER_HEIGHT = (720, 1280) if legacy.ORIENTATION == "vertical" else (1280, 720)
+THREE_VERSION = "0.180.0"
+
+
+def read_prompt(name: str) -> str:
+    return (ROOT / "prompts" / name).read_text(encoding="utf-8")
+
+
+def write_json(path: Path, value: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def clean_module(raw: str, export_name: str) -> str:
+    code = (raw or "").strip()
+    code = re.sub(r"^\s*```(?:javascript|js|mjs)?\s*", "", code, flags=re.I)
+    code = re.sub(r"\s*```\s*$", "", code)
+    if not code.startswith("export "):
+        raise ValueError("AI response is not a JavaScript ES module")
+    if f"export function {export_name}(" not in code:
+        raise ValueError(f"Module must export function {export_name}()")
+    forbidden = (
+        r"https?://", r"\bfetch\s*\(", r"XMLHttpRequest", r"\bWebSocket\s*\(",
+        r"\beval\s*\(", r"new\s+Function\s*\(", r"\bimport\s*\(",
+        r"\brequire\s*\(", r"\bprocess\.", r"\bwindow\.", r"\bdocument\.",
+        r"\blocalStorage\b",
+    )
+    if any(re.search(pattern, code, re.I) for pattern in forbidden):
+        raise ValueError("Generated module contains a forbidden browser/network/runtime API")
+    return code
+
+
+def node_check(source: str, filename: str) -> None:
+    path = BUILD / filename
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(source, encoding="utf-8")
+    result = subprocess.run(
+        ["node", "--check", str(path)],
+        check=False, capture_output=True, text=True, timeout=30,
+    )
+    if result.returncode:
+        raise ValueError(f"JavaScript syntax check failed for {filename}: {result.stderr[-3000:]}")
+
+
+def make_story(agents: ProviderPool) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    minutes = legacy.duration_minutes()
+    count = minutes * 8
+    prompt = read_prompt("animation_3d_story.md")
+    prompt = (prompt.replace("__TOPIC__", legacy.TOPIC)
+                    .replace("__MINUTES__", str(minutes))
+                    .replace("__COUNT__", str(count)))
+    raw, author = agents.ask("3D story and character bible", prompt, preferred="gemini", max_tokens=12000)
+    data = parse_json(raw)
+    characters_raw = data.get("characters", [])
+    scenes_raw = data.get("scenes", [])
+    if not isinstance(characters_raw, list) or not 1 <= len(characters_raw) <= 5:
+        raise ValueError("Story must contain between one and five recurring characters")
+    if not isinstance(scenes_raw, list) or len(scenes_raw) != count:
+        raise ValueError(f"Expected exactly {count} scenes; received {len(scenes_raw) if isinstance(scenes_raw, list) else 'invalid'}")
+
+    characters = []
+    for item in characters_raw:
+        if not isinstance(item, dict):
+            raise ValueError("Invalid character bible entry")
+        name = str(item.get("name", "")).strip()
+        if not name:
+            raise ValueError("Every character must have a stable non-empty name")
+        characters.append({
+            "name": name,
+            "face": str(item.get("face", "")).strip(),
+            "hair": str(item.get("hair", "")).strip(),
+            "body": str(item.get("body", "")).strip(),
+            "clothing": str(item.get("clothing", "")).strip(),
+            "palette": str(item.get("palette", "")).strip(),
+            "signature_details": str(item.get("signature_details", "")).strip(),
+        })
+
+    scenes = []
+    for index, row in enumerate(scenes_raw, 1):
+        if not isinstance(row, dict):
+            raise ValueError(f"Invalid scene entry {index}")
+        narration = str(row.get("narration_en", "")).strip()
+        visual = str(row.get("visual", "")).strip()
+        action = str(row.get("character_action", "")).strip()
+        if not narration or not visual or not action:
+            raise ValueError(f"Scene {index} is missing narration, visual or character action")
+        scenes.append({
+            "scene": index,
+            "title": str(row.get("title", f"Scene {index}")).strip(),
+            "narration_en": narration,
+            "visual": visual,
+            "character_action": action,
+            "camera": str(row.get("camera", "gentle cinematic push-in")).strip(),
+            "mood": str(row.get("mood", "warm")).strip(),
+            "duration_seconds": max(5.0, min(10.0, float(row.get("duration_seconds", 7.5)))),
+        })
+
+    write_json(BUILD / "character_bible.json", {"characters": characters, "created_by": author})
+    write_json(BUILD / "story_english.json", {
+        "topic": legacy.TOPIC, "minutes": minutes, "characters": characters, "scenes": scenes,
+    })
+    LOG.info("3D story locked: %s scenes, %s recurring characters", len(scenes), len(characters))
+    return scenes, characters
+
+
+def fallback_characters_module() -> str:
+    return r"""export function createCharacters(THREE, bible) {
+  const result = Object.create(null);
+  const makeMat = (color, roughness = 0.82) => new THREE.MeshStandardMaterial({ color, roughness });
+  const addMesh = (parent, geometry, material, x, y, z) => {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(x, y, z);
+    parent.add(mesh);
+    return mesh;
+  };
+  for (const spec of bible) {
+    const root = new THREE.Group();
+    root.name = spec.name;
+    root.userData.characterName = spec.name;
+    const rig = new THREE.Group();
+    rig.name = "rig";
+    root.add(rig);
+    const palette = String(spec.palette || "");
+    const hex = palette.match(/#[0-9a-f]{6}/i);
+    const shirt = makeMat(hex ? hex[0] : "#c77a32");
+    const skin = makeMat("#a96f4e");
+    const trousers = makeMat("#46536d");
+    const dark = makeMat("#30241e");
+    const eyes = makeMat("#171513", 0.35);
+    const torso = addMesh(rig, new THREE.CapsuleGeometry(0.31, 0.48, 4, 10), shirt, 0, 1.03, 0);
+    torso.scale.set(1.12, 1, 0.72);
+    const head = addMesh(rig, new THREE.SphereGeometry(0.31, 18, 14), skin, 0, 1.72, -0.015);
+    const hair = addMesh(rig, new THREE.SphereGeometry(0.315, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.48), dark, 0, 1.84, 0.015);
+    hair.scale.set(1.02, 0.9, 1.02);
+    addMesh(rig, new THREE.SphereGeometry(0.045, 8, 8), eyes, -0.105, 1.75, -0.275);
+    addMesh(rig, new THREE.SphereGeometry(0.045, 8, 8), eyes, 0.105, 1.75, -0.275);
+    addMesh(rig, new THREE.SphereGeometry(0.045, 8, 8), skin, 0, 1.66, -0.30);
+    const leftArm = addMesh(rig, new THREE.CapsuleGeometry(0.085, 0.43, 3, 8), skin, -0.40, 1.10, 0);
+    leftArm.rotation.z = -0.18;
+    const rightArm = addMesh(rig, new THREE.CapsuleGeometry(0.085, 0.43, 3, 8), skin, 0.40, 1.10, 0);
+    rightArm.rotation.z = 0.18;
+    const leftLeg = addMesh(rig, new THREE.CapsuleGeometry(0.105, 0.42, 3, 8), trousers, -0.16, 0.40, 0);
+    const rightLeg = addMesh(rig, new THREE.CapsuleGeometry(0.105, 0.42, 3, 8), trousers, 0.16, 0.40, 0);
+    addMesh(rig, new THREE.BoxGeometry(0.23, 0.10, 0.38), dark, -0.16, 0.08, -0.04);
+    addMesh(rig, new THREE.BoxGeometry(0.23, 0.10, 0.38), dark, 0.16, 0.08, -0.04);
+    root.userData.rig = { head, torso, leftArm, rightArm, leftLeg, rightLeg };
+    result[spec.name] = root;
+  }
+  return result;
+}"""
+
+
+def fallback_scene_module() -> str:
+    return r"""export function createScene(ctx) {
+  const T = ctx.THREE;
+  const { scene, camera, characters } = ctx;
+  scene.background = new T.Color("#9bc9e8");
+  scene.fog = new T.Fog("#9bc9e8", 13, 38);
+  scene.add(new T.HemisphereLight("#eaf5ff", "#71804b", 2.0));
+  const sun = new T.DirectionalLight("#fff0cf", 2.3);
+  sun.position.set(-4, 9, 6);
+  scene.add(sun);
+  const ground = new T.Mesh(new T.PlaneGeometry(50, 50), new T.MeshStandardMaterial({color:"#6c9850", roughness:1}));
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -0.03;
+  scene.add(ground);
+  const trunk = new T.Mesh(new T.CylinderGeometry(0.20, 0.32, 2.0, 10), new T.MeshStandardMaterial({color:"#765039"}));
+  trunk.position.set(1.7, 1, -2);
+  scene.add(trunk);
+  const crown = new T.Mesh(new T.SphereGeometry(1.0, 16, 12), new T.MeshStandardMaterial({color:"#4e8a4b", roughness:0.9}));
+  crown.position.set(1.7, 2.45, -2);
+  crown.scale.set(1.25, 1.1, 1.0);
+  scene.add(crown);
+  const character = Object.values(characters)[0];
+  if (character) {
+    character.position.set(-0.8, 0, 0);
+    character.scale.setScalar(1.1);
+    scene.add(character);
+  }
+  camera.position.set(0, 3.2, 8.5);
+  camera.lookAt(0.2, 1.25, -0.3);
+  const rig = character?.userData?.rig || {};
+  return {
+    update(time) {
+      if (character) character.position.y = Math.abs(Math.sin(time * 2.2)) * 0.035;
+      if (rig.leftArm) rig.leftArm.rotation.z = -0.18 + Math.sin(time * 2.4) * 0.32;
+      if (rig.rightArm) rig.rightArm.rotation.z = 0.18 - Math.sin(time * 2.4) * 0.32;
+      crown.rotation.y = Math.sin(time * 0.25) * 0.08;
+    },
+    dispose() {}
+  };
+}"""
+
+
+def make_character_module(agents: ProviderPool, bible: list[dict[str, Any]]) -> str:
+    bible_json = json.dumps(bible, ensure_ascii=False, indent=2)
+    prompt = read_prompt("animation_3d_characters.md").replace("__CHARACTER_BIBLE__", bible_json)
+    preferred = "gemini"
+    try:
+        raw, author = agents.ask("Shared 3D character factory", prompt, preferred=preferred, max_tokens=12000)
+        code = clean_module(raw, "createCharacters")
+        node_check(code, "preflight/characters_ai.mjs")
+        LOG.info("Shared character factory generated by %s", author)
+        return code
+    except Exception as exc:
+        LOG.warning("AI character factory failed validation; using built-in 3D character factory: %s", exc)
+        code = fallback_characters_module()
+        node_check(code, "preflight/characters_fallback.mjs")
+        return code
+
+
+def generate_scene_module(
+    agents: ProviderPool, scene_data: dict[str, Any], bible: list[dict[str, Any]], scene_dir: Path
+) -> str:
+    bible_json = json.dumps(bible, ensure_ascii=False, indent=2)
+    scene_json = json.dumps(scene_data, ensure_ascii=False, indent=2)
+    prompt = read_prompt("animation_3d_scene.md")
+    prompt = (prompt.replace("__WIDTH__", str(RENDER_WIDTH))
+                   .replace("__HEIGHT__", str(RENDER_HEIGHT))
+                   .replace("__FPS__", str(FPS))
+                   .replace("__CHARACTER_BIBLE__", bible_json)
+                   .replace("__SCENE_JSON__", scene_json))
+    preferred = ("gemini", "nvidia")[(scene_data["scene"] - 1) % 2]
+    raw, author = agents.ask(
+        f"3D scene {scene_data['scene']} JavaScript module", prompt,
+        preferred=preferred, temperature=0.25, max_tokens=14000,
+    )
+    code = clean_module(raw, "createScene")
+    node_check(code, f"preflight/scene_{scene_data['scene']:03d}.mjs")
+
+    review_prompt = read_prompt("animation_3d_review.md")
+    review_prompt = (review_prompt.replace("__CHARACTER_BIBLE__", bible_json)
+                                  .replace("__SCENE_JSON__", scene_json)
+                                  .replace("__MODULE_SOURCE__", code))
+    reviewer = "nvidia" if author == "gemini" else "gemini"
+    try:
+        review, reviewer_name = agents.ask(
+            f"3D scene {scene_data['scene']} independent code review",
+            review_prompt, preferred=reviewer, max_tokens=3000,
+        )
+        if review.strip() and "NO_CHANGES" not in review.upper():
+            revision_prompt = (
+                "You are the original Three.js scene-module author. Apply only technically correct "
+                "review suggestions. Preserve the exact export API, shared characters, offline-only "
+                "operation, story action and WebGL2 runtime contract. Return ONLY the complete JavaScript "
+                "ES module with export function createScene(ctx).\n\n"
+                f"REVIEW ({reviewer_name}):\n{review}\n\nORIGINAL MODULE:\n{code}"
+            )
+            revised, _ = agents.ask(
+                f"3D scene {scene_data['scene']} reviewed revision",
+                revision_prompt, preferred=author, temperature=0.15, max_tokens=15000,
+            )
+            revised_code = clean_module(revised, "createScene")
+            node_check(revised_code, f"preflight/scene_{scene_data['scene']:03d}_revised.mjs")
+            code = revised_code
+    except Exception as exc:
+        LOG.warning("Optional 3D peer review/revision failed for scene %s; keeping syntax-checked original: %s",
+                    scene_data["scene"], exc)
+
+    LOG.info("3D scene %s module ready (author=%s)", scene_data["scene"], author)
+    return code
+
+
+def make_runtime_html(scene_data: dict[str, Any], bible: list[dict[str, Any]]) -> str:
+    scene_json = json.dumps(scene_data, ensure_ascii=False).replace("</", "<\\/")
+    bible_json = json.dumps(bible, ensure_ascii=False).replace("</", "<\\/")
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>GOT Three.js Scene {scene_data['scene']}</title>
+<style>
+html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:#101820}}
+canvas{{display:block;width:100%;height:100%}}
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<script type="module">
+import * as THREE from "../vendor/three.module.mjs";
+import {{ createScene }} from "./scene.mjs";
+import {{ createCharacters }} from "./characters.mjs";
+
+const sceneData = {scene_json};
+const characterBible = {bible_json};
+const width = {RENDER_WIDTH};
+const height = {RENDER_HEIGHT};
+const duration = {float(scene_data['duration_seconds'])};
+const canvas = document.getElementById("stage");
+
+try {{
+  const webgl2 = canvas.getContext("webgl2", {{antialias:true, alpha:false, powerPreference:"low-power"}});
+  if (!webgl2) throw new Error("WebGL 2.0 context is unavailable in this Chromium runner");
+  const renderer = new THREE.WebGLRenderer({{canvas, context:webgl2, antialias:true, powerPreference:"low-power"}});
+  renderer.setPixelRatio(1);
+  renderer.setSize(width, height, false);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 150);
+  camera.position.set(0, 3.2, 8.5);
+  camera.lookAt(0, 1.1, 0);
+  const characters = createCharacters(THREE, characterBible);
+  const controller = createScene({THREE, scene, camera, renderer, sceneData,
+    characterBible, characters, width, height, duration}) || {{}};
+  if (typeof controller.update !== "function") throw new Error("createScene(ctx) must return an object with update(time, delta)");
+  window.__WEBGL2__ = renderer.capabilities.isWebGL2;
+  if (!window.__WEBGL2__) throw new Error("Three.js renderer did not initialize WebGL2");
+  window.__SCENE_READY__ = true;
+  let start = 0;
+  let previous = 0;
+  function frame(now) {{
+    if (!start) start = now;
+    const time = (now - start) / 1000;
+    const delta = previous ? Math.min(0.05, (now - previous) / 1000) : 0;
+    previous = now;
+    controller.update(time, delta);
+    renderer.render(scene, camera);
+    if (time < duration + 0.25) requestAnimationFrame(frame);
+    else window.__SCENE_DONE__ = true;
+  }}
+  requestAnimationFrame(frame);
+}} catch (error) {{
+  window.__SCENE_ERROR__ = String(error && error.stack || error);
+  console.error(error);
+}}
+</script>
+</body>
+</html>
+"""
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, format: str, *args: Any) -> None:
+        return
+
+
+def start_static_server() -> tuple[ThreadingHTTPServer, str]:
+    handler = partial(QuietHandler, directory=str(HTML_ROOT))
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    return server, f"http://127.0.0.1:{server.server_port}"
+
+
+async def record_browser(
+    url: str, scene_dir: Path, output_webm: Path, seconds: float,
+    scene_data: dict[str, Any], bible: list[dict[str, Any]],
+) -> None:
+    output_webm.parent.mkdir(parents=True, exist_ok=True)
+    async with async_playwright() as playwright:
+        for attempt in range(2):
+            if attempt == 1:
+                (scene_dir / "scene.mjs").write_text(fallback_scene_module(), encoding="utf-8")
+                (scene_dir / "characters.mjs").write_text(fallback_characters_module(), encoding="utf-8")
+                LOG.warning("Retrying scene %s with built-in procedural 3D fallback", scene_data["scene"])
+            browser = await playwright.chromium.launch(
+                headless=True,
+                args=[
+                    "--no-sandbox", "--disable-dev-shm-usage",
+                    "--use-gl=angle", "--use-angle=swiftshader",
+                    "--enable-webgl", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader",
+                ],
+            )
+            context = await browser.new_context(
+                viewport={"width": RENDER_WIDTH, "height": RENDER_HEIGHT},
+                device_scale_factor=1,
+                record_video_dir=str(output_webm.parent),
+                record_video_size={"width": RENDER_WIDTH, "height": RENDER_HEIGHT},
+            )
+            page = await context.new_page()
+            page_errors: list[str] = []
+            page.on("pageerror", lambda exc: page_errors.append(str(exc)))
+            try:
+                await page.goto(url, wait_until="load", timeout=60000)
+                await page.wait_for_function(
+                    "() => window.__SCENE_READY__ === true || Boolean(window.__SCENE_ERROR__)",
+                    timeout=45000,
+                )
+                scene_error = await page.evaluate("window.__SCENE_ERROR__ || ''")
+                if scene_error or page_errors:
+                    raise RuntimeError(f"Scene runtime error: {scene_error} {page_errors}")
+                webgl2_ok = await page.evaluate("window.__WEBGL2__ === true")
+                if not webgl2_ok:
+                    raise RuntimeError("Three.js did not report a working WebGL 2.0 renderer")
+                await page.wait_for_timeout(700)
+                validation = scene_dir / f"validation_attempt_{attempt}.png"
+                await page.screenshot(path=str(validation))
+                pixels = np.asarray(Image.open(validation).convert("RGB"))
+                if float(pixels.std()) < 4.0:
+                    raise RuntimeError("Rendered first frame appears blank or nearly uniform")
+                await page.wait_for_timeout(max(1000, int(seconds * 1000) - 700))
+                video = page.video
+                await context.close()
+                await browser.close()
+                if video is None:
+                    raise RuntimeError("Playwright did not create a browser video")
+                recorded = Path(await video.path())
+                if output_webm.exists():
+                    output_webm.unlink()
+                shutil.move(str(recorded), str(output_webm))
+                LOG.info("Scene %s WebGL2 browser recording ready", scene_data["scene"])
+                return
+            except Exception as exc:
+                LOG.warning("Scene %s render attempt %s failed: %s", scene_data["scene"], attempt + 1, exc)
+                await context.close()
+                await browser.close()
+                if attempt == 1:
+                    raise RuntimeError(
+                        f"Scene {scene_data['scene']} could not render even with the built-in 3D fallback: {exc}"
+                    ) from exc
+
+
+def render_scene(
+    agents: ProviderPool, scene_data: dict[str, Any], bible: list[dict[str, Any]],
+    characters_module: str, base_url: str,
+) -> Path:
+    index = scene_data["scene"]
+    scene_dir = HTML_ROOT / f"scene_{index:03d}"
+    scene_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        scene_module = generate_scene_module(agents, scene_data, bible, scene_dir)
+    except Exception as exc:
+        LOG.error("AI scene module failed validation for scene %s; using 3D fallback: %s", index, exc)
+        scene_module = fallback_scene_module()
+    try:
+        node_check(characters_module, f"preflight/characters_scene_{index:03d}.mjs")
+    except Exception as exc:
+        LOG.warning("Shared character module failed final syntax check; using built-in 3D factory: %s", exc)
+        characters_module = fallback_characters_module()
+    (scene_dir / "scene.mjs").write_text(scene_module, encoding="utf-8")
+    (scene_dir / "characters.mjs").write_text(characters_module, encoding="utf-8")
+    (scene_dir / "index.html").write_text(make_runtime_html(scene_data, bible), encoding="utf-8")
+
+    relative = f"/scene_{index:03d}/index.html"
+    webm = legacy.RAW_DIR / f"scene_{index:03d}.webm"
+    import asyncio
+    asyncio.run(record_browser(base_url + relative, scene_dir, webm,
+                               scene_data["duration_seconds"], scene_data, bible))
+    mp4 = legacy.CLIP_DIR / f"silent_{index:03d}.mp4"
+    legacy.command([
+        "ffmpeg", "-y", "-i", str(webm), "-an", "-vf",
+        f"scale={legacy.WIDTH}:{legacy.HEIGHT}:force_original_aspect_ratio=decrease,"
+        f"pad={legacy.WIDTH}:{legacy.HEIGHT}:(ow-iw)/2:(oh-ih)/2,fps={FPS},format=yuv420p",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+        "-movflags", "+faststart", str(mp4),
+    ], 900)
+    LOG.info("Scene %s converted to silent MP4", index)
+    return mp4
+
+
+def preflight() -> None:
+    required = [
+        "animation_3d_story.md", "animation_3d_characters.md",
+        "animation_3d_scene.md", "animation_3d_review.md",
+    ]
+    for name in required:
+        if not (ROOT / "prompts" / name).is_file():
+            raise FileNotFoundError(f"Missing prompt: {name}")
+    story = read_prompt("animation_3d_story.md")
+    for token in ("__TOPIC__", "__MINUTES__", "__COUNT__"):
+        if token not in story:
+            raise ValueError(f"3D story prompt is missing {token}")
+    for name, tokens in (
+        ("animation_3d_characters.md", ["__CHARACTER_BIBLE__"]),
+        ("animation_3d_scene.md", ["__WIDTH__", "__HEIGHT__", "__FPS__", "__CHARACTER_BIBLE__", "__SCENE_JSON__"]),
+        ("animation_3d_review.md", ["__CHARACTER_BIBLE__", "__SCENE_JSON__", "__MODULE_SOURCE__"]),
+    ):
+        prompt = read_prompt(name)
+        if any(token not in prompt for token in tokens):
+            raise ValueError(f"Prompt placeholders are incomplete: {name}")
+    node_check(fallback_characters_module(), "preflight/fallback_characters.mjs")
+    node_check(fallback_scene_module(), "preflight/fallback_scene.mjs")
+    LOG.info("3D prompts and built-in JavaScript fallback modules passed preflight")
+
+
+def main() -> None:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    preflight()
+    legacy.prepare()
+    vendor = HTML_ROOT / "vendor"
+    vendor.mkdir(parents=True, exist_ok=True)
+    three_source = ROOT / "node_modules" / "three" / "build" / "three.module.js"
+    if not three_source.is_file():
+        raise FileNotFoundError("Three.js package is missing. Install three@0.180.0 before running.")
+    shutil.copy2(three_source, vendor / "three.module.mjs")
+    agents = ProviderPool()
+    scenes, bible = make_story(agents)
+    characters_module = make_character_module(agents, bible)
+    write_json(BUILD / "character_bible.json", {"characters": bible})
+    server, base_url = start_static_server()
+    try:
+        silent_clips = [
+            render_scene(agents, scene, bible, characters_module, base_url)
+            for scene in scenes
+        ]
+    finally:
+        server.shutdown()
+        server.server_close()
+
+    legacy.concat_clips(silent_clips, ROOT / "english_silent_video.mp4")
+    LOG.info("Silent English 3D film assembled. Starting Hindi translation, voice and karaoke subtitles.")
+    legacy.translate_story(agents, scenes)
+    legacy.make_final_video(scenes)
+    LOG.info("FINAL 3D VIDEO READY: %s", ROOT / "final_video.mp4")
+
+
+if __name__ == "__main__":
+    main()
