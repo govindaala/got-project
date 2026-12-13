@@ -465,7 +465,7 @@ async def record_browser(
             ))
             page.on("response", lambda response: bad_responses.append(
                 f"{response.status} {response.url}"
-            ) if response.status >= 400 else None)
+            ) if response.status >= 400 and not response.url.endswith("/favicon.ico") else None)
             try:
                 # Do not wait for the module load event: a broken import can prevent it.
                 await page.goto(url, wait_until="domcontentloaded", timeout=30000)
