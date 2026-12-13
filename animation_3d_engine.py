@@ -54,8 +54,23 @@ def clean_module(raw: str, export_name: str) -> str:
         r"\brequire\s*\(", r"\bprocess\.", r"\bwindow\.", r"\bdocument\.",
         r"\blocalStorage\b", r"\bMath\.random\s*\(",
     )
-    if any(re.search(pattern, code, re.I) for pattern in forbidden) or re.search(r"^\s*import\s", code, re.M) or re.search(r"^\s*export\s+.*\sfrom\s+", code, re.M):
-        raise ValueError("Generated module contains a forbidden browser/network/runtime API or external import")
+    for pattern in forbidden:
+        match = re.search(pattern, code, re.I)
+        if match:
+            raise ValueError(
+                f"Generated module uses forbidden construct {match.group(0)!r} "
+                f"(security rule: {pattern})"
+            )
+    import_match = re.search(r"^\s*import\s.*$", code, re.M)
+    if import_match:
+        raise ValueError(
+            f"Generated module contains a forbidden import statement: {import_match.group(0).strip()[:240]}"
+        )
+    reexport_match = re.search(r"^\s*export\s+.*\sfrom\s+.*$", code, re.M)
+    if reexport_match:
+        raise ValueError(
+            f"Generated module contains a forbidden re-export: {reexport_match.group(0).strip()[:240]}"
+        )
     return code
 
 
@@ -260,7 +275,7 @@ def make_character_module(agents: ProviderPool, bible: list[dict[str, Any]]) -> 
 
 def generate_scene_module(
     agents: ProviderPool, scene_data: dict[str, Any], bible: list[dict[str, Any]],
-    scene_dir: Path, feedback: str = "",
+    scene_dir: Path, feedback: str = "", attempt: int = 1,
 ) -> str:
     bible_json = json.dumps(bible, ensure_ascii=False, indent=2)
     scene_json = json.dumps(scene_data, ensure_ascii=False, indent=2)
@@ -282,6 +297,7 @@ def generate_scene_module(
         f"3D scene {scene_data['scene']} JavaScript module", prompt,
         preferred=preferred, temperature=0.25, max_tokens=14000,
     )
+    (scene_dir / f"scene_generated_attempt_{attempt}.txt").write_text(raw, encoding="utf-8")
     code = clean_module(raw, "createScene")
     node_check(code, f"preflight/scene_{scene_data['scene']:03d}.mjs")
 
@@ -567,15 +583,22 @@ def render_scene(
                  index, review_attempt, MAX_SCENE_REVIEW_ATTEMPTS)
         try:
             scene_module = generate_scene_module(
-                agents, scene_data, bible, scene_dir, feedback=feedback,
+                agents, scene_data, bible, scene_dir,
+                feedback=feedback, attempt=review_attempt,
             )
         except Exception as exc:
             LOG.error("AI scene module failed validation for scene %s: %s", index, exc)
             scene_module = fallback_scene_module()
             feedback = (
+                feedback.strip() + "\n\n" if feedback.strip() else ""
+            ) + (
                 "The previous generated module failed static validation: "
-                f"{exc}. Produce a complete valid createScene(ctx) module."
+                f"{exc}. Fix the exact reported construct and produce a complete valid "
+                "createScene(ctx) module. Do not use imports, browser globals or external resources."
             )
+            write_json(scene_dir / f"module_validation_failure_{review_attempt}.json", {
+                "attempt": review_attempt, "error": str(exc),
+            })
 
         (scene_dir / "scene.mjs").write_text(scene_module, encoding="utf-8")
         (scene_dir / "characters.mjs").write_text(characters_module, encoding="utf-8")
