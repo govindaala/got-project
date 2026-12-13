@@ -90,5 +90,6 @@ jobs:
             build/story_final_hindi.json
             build/character_bible.json
             build/images/*.png
+            build/audio/bgm.wav
           if-no-files-found: warn
           retention-days: 14
