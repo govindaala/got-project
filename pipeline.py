@@ -447,10 +447,13 @@ def review_scene_html(s:dict[str,Any], html:Path)->Path:
                 f"{json.dumps(combined_issues,ensure_ascii=False)}"
             )
 
-        def client_for_dialogue():
-            return OpenAI(api_key=nvidia_key,base_url="https://integrate.api.nvidia.com/v1",timeout=180)
-        def gemini_client_for_dialogue():
-            return genai.Client(api_key=gemini_key)
+        # Keep SDK clients in named variables for the full request lifetime.
+        # Do not create a temporary client inline in the bound-method expression:
+        # the Google GenAI transport can otherwise be finalized/closed mid-request.
+        nvidia_dialogue_client=OpenAI(
+            api_key=nvidia_key,base_url="https://integrate.api.nvidia.com/v1",timeout=180
+        )
+        gemini_dialogue_client=genai.Client(api_key=gemini_key)
 
         # Structured peer-to-peer technical discussion before any code correction.
         # NVIDIA first responds to Gemini's findings; Gemini then sees that response
@@ -477,7 +480,7 @@ Gemini's original review:
 {json.dumps(gemini_review,ensure_ascii=False)}
 SOURCE CODE:
 {code}"""
-        nvidia_dialogue_response=api_call_with_retry("NVIDIA peer-review discussion",client_for_dialogue().chat.completions.create,
+        nvidia_dialogue_response=api_call_with_retry("NVIDIA peer-review discussion",nvidia_dialogue_client.chat.completions.create,
             model=NVIDIA_MODEL,messages=[{"role":"user","content":nvidia_dialogue_prompt}],
             temperature=.15,max_tokens=3500,
             extra_body={"chat_template_kwargs":{"enable_thinking":False}})
@@ -505,7 +508,7 @@ NVIDIA का आपके निष्कर्षों पर जवाब:
 {json.dumps(nvidia_dialogue,ensure_ascii=False)}
 SOURCE CODE:
 {code}"""
-        gemini_dialogue_result=api_call_with_retry("Gemini peer-review discussion",gemini_client_for_dialogue().models.generate_content,
+        gemini_dialogue_result=api_call_with_retry("Gemini peer-review discussion",gemini_dialogue_client.models.generate_content,
             model=GEMINI_MODEL,contents=gemini_dialogue_prompt,
             config=types.GenerateContentConfig(response_mime_type="application/json",
                 response_schema=debate_schema,temperature=.15,max_output_tokens=3500))
