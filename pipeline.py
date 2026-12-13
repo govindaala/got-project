@@ -164,7 +164,7 @@ def make_html(s:dict[str,Any])->Path:
       character_bible=s.get("character_bible","{}"),mood=s.get("mood","bright_day"),
       duration=s["duration_seconds"],width=W,height=H)
     cfg=types.GenerateContentConfig(temperature=.3,max_output_tokens=14000)
-    raw=generate_text("Scene HTML",lambda:client.models.generate_content(model=GEMINI_MODEL,contents=p,config=cfg),p)
+    raw=generate_text("Scene HTML",lambda:gemini().models.generate_content(model=GEMINI_MODEL,contents=p,config=cfg),p)
     original=extract_html(raw); final=original
     try:
         advice=nvidia_review(s,original)
@@ -340,7 +340,7 @@ def translate(scenes:list[dict[str,Any]]):
     source=[{"scene":s["scene"],"narration_en":s["narration_en"]} for s in scenes]
     p=prompt("translate_hi.md").format(story_json=json.dumps(source,ensure_ascii=False))
     cfg=types.GenerateContentConfig(response_mime_type="application/json",response_schema=schema,temperature=.2,max_output_tokens=10000)
-    raw=generate_text("Final Hindi translation",lambda:client.models.generate_content(model=GEMINI_MODEL,contents=p,config=cfg),p)
+    raw=generate_text("Final Hindi translation",lambda:gemini().models.generate_content(model=GEMINI_MODEL,contents=p,config=cfg),p)
     data=json.loads(raw or "[]"); mapping={int(x["scene"]):str(x["narration_hi"]).strip() for x in data}
     if set(mapping)!={s["scene"] for s in scenes}: raise ValueError("Hindi translation scene mapping incomplete")
     for s in scenes: s["narration_hi"]=mapping[s["scene"]]
