@@ -455,6 +455,11 @@ async def record_browser(
                 if float(pixels.std()) < 4.0:
                     raise RuntimeError("Rendered first frame appears blank or nearly uniform")
                 await page.wait_for_timeout(max(1000, int(seconds * 1000) - 700))
+                if page_errors:
+                    raise RuntimeError(f"JavaScript animation failed during playback: {page_errors}")
+                final_scene_error = await page.evaluate("window.__SCENE_ERROR__ || ''")
+                if final_scene_error:
+                    raise RuntimeError(f"Scene runtime error during playback: {final_scene_error}")
                 video = page.video
                 await context.close()
                 await browser.close()
