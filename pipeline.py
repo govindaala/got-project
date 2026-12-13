@@ -447,22 +447,92 @@ def review_scene_html(s:dict[str,Any], html:Path)->Path:
                 f"{json.dumps(combined_issues,ensure_ascii=False)}"
             )
 
-        fixer=OpenAI(api_key=nvidia_key,base_url="https://integrate.api.nvidia.com/v1",timeout=180)
-        fix_prompt=f"""You are the implementation engineer. Correct the complete HTML/CSS/JavaScript source code.
-Both independent reviewers examined the SAME SOURCE CODE. A scene passes only when BOTH approve it.
-NVIDIA review:
-{json.dumps(nvidia_review,ensure_ascii=False)}
-Gemini review:
-{json.dumps(gemini_review,ensure_ascii=False)}
+        def client_for_dialogue():
+            return OpenAI(api_key=nvidia_key,base_url="https://integrate.api.nvidia.com/v1",timeout=180)
+        def gemini_client_for_dialogue():
+            return genai.Client(api_key=gemini_key)
 
-Resolve every valid issue raised by either reviewer. If reviewers disagree, inspect the source and make the technically correct change; do not ignore a valid finding.
+        # Structured peer-to-peer technical discussion before any code correction.
+        # NVIDIA first responds to Gemini's findings; Gemini then sees that response
+        # and can accept, rebut, or refine the technical arguments.
+        debate_schema=types.Schema(type=types.Type.OBJECT,properties={
+            "assessment":types.Schema(type=types.Type.STRING),
+            "accepted_findings":types.Schema(type=types.Type.ARRAY,items=types.Schema(type=types.Type.STRING)),
+            "disputed_findings":types.Schema(type=types.Type.ARRAY,items=types.Schema(type=types.Type.STRING)),
+            "final_fix_instructions":types.Schema(type=types.Type.STRING)
+        },required=["assessment","accepted_findings","disputed_findings","final_fix_instructions"])
+
+        nvidia_dialogue_prompt=f"""You are NVIDIA, acting as a senior software engineer in a peer code-review discussion with Gemini.
+You have both independent review reports for the EXACT SAME HTML/CSS/JavaScript source.
+Do not inspect screenshots or rendered images. Respond to Gemini's findings one by one:
+- identify which findings are technically correct and why;
+- identify any incorrect, duplicate, or unsupported findings and explain why;
+- add any issues Gemini missed;
+- propose concrete, technically justified fixes.
+Do not simply agree to be polite. Do not dismiss valid findings.
+Return JSON only with assessment, accepted_findings (array), disputed_findings (array), final_fix_instructions (string).
+NVIDIA's original review:
+{json.dumps(nvidia_review,ensure_ascii=False)}
+Gemini's original review:
+{json.dumps(gemini_review,ensure_ascii=False)}
+SOURCE CODE:
+{code}"""
+        nvidia_dialogue_response=api_call_with_retry("NVIDIA peer-review discussion",client_for_dialogue().chat.completions.create,
+            model=NVIDIA_MODEL,messages=[{"role":"user","content":nvidia_dialogue_prompt}],
+            temperature=.15,max_tokens=3500,
+            extra_body={"chat_template_kwargs":{"enable_thinking":False}})
+        nvidia_dialogue=parse_review_json(
+            nvidia_response_text(nvidia_dialogue_response,"NVIDIA peer discussion scene "+str(s["scene"])),
+            "NVIDIA peer discussion")
+        log.info("Scene %s NVIDIA discussion response: %s",s["scene"],
+                 json.dumps(nvidia_dialogue,ensure_ascii=False))
+
+        gemini_dialogue_prompt=f"""आप NVIDIA के साथ एक तकनीकी code-review चर्चा में स्वतंत्र वरिष्ठ इंजीनियर हैं।
+आपको दोनों की मूल समीक्षा और NVIDIA का आपके निष्कर्षों पर दिया गया तर्क दिया जा रहा है।
+उसी HTML/CSS/JavaScript source code को ध्यान में रखकर NVIDIA के हर तर्क का तकनीकी मूल्यांकन करें:
+- सही तर्क स्वीकार करें और कारण बताएं;
+- गलत/अधूरे तर्कों का तथ्य व कोड के आधार पर खंडन करें;
+- यदि NVIDIA ने कोई महत्वपूर्ण समस्या सही पकड़ी है तो उसे स्वीकार करें;
+- यदि कोई मतभेद बाकी है तो उसका स्पष्ट तकनीकी समाधान सुझाएँ।
+सिर्फ सहमति बनाने के लिए सहमत न हों। किसी वैध समस्या को न छोड़ें।
+JSON में assessment, accepted_findings (array), disputed_findings (array), final_fix_instructions (string) लौटाएँ।
+NVIDIA की मूल समीक्षा:
+{json.dumps(nvidia_review,ensure_ascii=False)}
+Gemini की मूल समीक्षा:
+{json.dumps(gemini_review,ensure_ascii=False)}
+NVIDIA का आपके निष्कर्षों पर जवाब:
+{json.dumps(nvidia_dialogue,ensure_ascii=False)}
+SOURCE CODE:
+{code}"""
+        gemini_dialogue_result=api_call_with_retry("Gemini peer-review discussion",gemini_client_for_dialogue().models.generate_content,
+            model=GEMINI_MODEL,contents=gemini_dialogue_prompt,
+            config=types.GenerateContentConfig(response_mime_type="application/json",
+                response_schema=debate_schema,temperature=.15,max_output_tokens=3500))
+        gemini_dialogue=parse_review_json(
+            gemini_dialogue_result.text or "","Gemini peer discussion")
+        log.info("Scene %s Gemini discussion response: %s",s["scene"],
+                 json.dumps(gemini_dialogue,ensure_ascii=False))
+
+        # NVIDIA implements the jointly discussed findings. The next loop iteration
+        # makes BOTH models independently verify the complete revised source again.
+        fixer=OpenAI(api_key=nvidia_key,base_url="https://integrate.api.nvidia.com/v1",timeout=180)
+        fix_prompt=f"""You are the implementation engineer. Apply the conclusions of a peer-to-peer review discussion to the complete HTML/CSS/JavaScript source.
+Both reviewers must independently approve the corrected source in the next verification round.
+Resolve every technically valid issue. Use the discussion to resolve disagreements; do not blindly accept or reject either model's claim. If a dispute remains, choose the solution supported by the actual code and browser JavaScript/CSS/HTML rules, and document the choice in code comments only if useful.
+NVIDIA original review:
+{json.dumps(nvidia_review,ensure_ascii=False)}
+Gemini original review:
+{json.dumps(gemini_review,ensure_ascii=False)}
+NVIDIA's response to Gemini:
+{json.dumps(nvidia_dialogue,ensure_ascii=False)}
+Gemini's reply to NVIDIA:
+{json.dumps(gemini_dialogue,ensure_ascii=False)}
 Keep the exact Hindi subtitle and story meaning unchanged.
 Keep all content offline: no external images, URLs, fonts, libraries, imports, fetch, XHR, sockets or network requests.
 Return ONLY one complete corrected HTML document beginning with <!DOCTYPE html>. Do not return Markdown fences or explanations.
-
 Current complete HTML source:
 {code}"""
-        response=api_call_with_retry("NVIDIA code correction",fixer.chat.completions.create,
+        response=api_call_with_retry("NVIDIA discussion-based code correction",fixer.chat.completions.create,
             model=NVIDIA_MODEL,messages=[{"role":"user","content":fix_prompt}],
             temperature=.15,max_tokens=16000,
             extra_body={"chat_template_kwargs":{"enable_thinking":False}})
