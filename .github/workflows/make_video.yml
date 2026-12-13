@@ -8,12 +8,6 @@ on:
         required: true
         default: "एक ईमानदार किसान और जादुई कुएं की कहानी"
         type: string
-      duration_minutes:
-        description: "वीडियो अवधि (मिनट)"
-        required: true
-        default: "5"
-        type: choice
-        options: ["5", "1"]
       orientation:
         description: "वीडियो फ्रेम"
         required: true
@@ -43,7 +37,6 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
       STORY_TOPIC: ${{ inputs.topic }}
-      TARGET_MINUTES: ${{ inputs.duration_minutes }}
       VIDEO_ORIENTATION: ${{ inputs.orientation }}
       TTS_VOICE: ${{ inputs.voice }}
       PYTHONUNBUFFERED: "1"
