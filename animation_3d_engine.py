@@ -51,7 +51,7 @@ def clean_module(raw: str, export_name: str) -> str:
         r"\brequire\s*\(", r"\bprocess\.", r"\bwindow\.", r"\bdocument\.",
         r"\blocalStorage\b",
     )
-    if any(re.search(pattern, code, re.I) for pattern in forbidden) or re.search(r"^\\s*import\\s", code, re.M) or re.search(r"\\bfrom\\s*['\\\"]", code):
+    if any(re.search(pattern, code, re.I) for pattern in forbidden) or re.search(r"^\s*import\s", code, re.M) or re.search(r"\bfrom\s+", code):
         raise ValueError("Generated module contains a forbidden browser/network/runtime API or external import")
     return code
 
