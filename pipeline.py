@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import asyncio, concurrent.futures, json, logging, os, random, re, shutil, subprocess, time
+import asyncio, base64, concurrent.futures, json, logging, os, random, re, shutil, subprocess, time
 from pathlib import Path
 from typing import Any
 import edge_tts
@@ -91,7 +91,7 @@ x.fillStyle='#293b35';x.beginPath();x.ellipse(0,h*.2,w*.35,h*.1,0,0,6.28);x.fill
 def make_html(s:dict[str,Any])->Path:
     out=HTML/f"scene_{s['scene']}.html"; key=os.getenv("NVIDIA_API_KEY")
     if not key:
-        log.warning("No NVIDIA_API_KEY; fallback scene %s",s["scene"]);out.write_text(fallback(s),encoding="utf-8");return out
+        raise RuntimeError("NVIDIA_API_KEY is required; refusing to create a generic fallback scene")
     client=OpenAI(api_key=key,base_url="https://integrate.api.nvidia.com/v1",timeout=150)
     prompt=f"""Return ONLY a complete offline HTML5 document starting <!DOCTYPE html>.
 Create a polished animated story scene. Visual: {s['visual']}
@@ -114,7 +114,7 @@ Use only inline HTML/CSS/JavaScript and canvas 2D. No external URL, image, font 
         except Exception as e:
             error=e;wait=min(20,2**attempt+random.random());log.warning("NIM scene %s attempt %s failed: %s",s["scene"],attempt+1,e)
             if attempt<2: time.sleep(wait)
-    log.error("NIM failed; fallback scene %s: %s",s["scene"],error);out.write_text(fallback(s),encoding="utf-8");return out
+    raise RuntimeError(f"NVIDIA could not generate scene {s['scene']} after 3 attempts: {error}") from error
 
 
 def extract_html(text:str)->str:
@@ -146,6 +146,37 @@ def preview_screenshot(html:Path, scene_no:int)->bytes:
     except Exception as e:
         raise RuntimeError(f"Scene {scene_no} preview render failed: {e}") from e
 
+
+def nvidia_review_scene(s:dict[str,Any], code:str, screenshot:bytes)->dict[str,Any]:
+    """NVIDIA independently reviews the rendered screenshot and source before Gemini adjudicates."""
+    client=OpenAI(api_key=os.environ["NVIDIA_API_KEY"],
+                  base_url="https://integrate.api.nvidia.com/v1",timeout=180)
+    image_url="data:image/png;base64,"+base64.b64encode(screenshot).decode("ascii")
+    prompt=f"""You are an independent visual and engineering reviewer, not the scene generator.
+Review this actual Chromium screenshot and the source code.
+Story visual brief: {s['visual']}
+Exact Hindi narration/subtitle: {s['narration']}
+Viewport: {W}x{H}
+Check story accuracy, detailed recognizable characters/props (not primitive circles/rectangles), composition, readable subtitle, animation code, likely JS errors, and offline-only HTML/CSS/JS Canvas/SVG.
+Do not blindly approve. Flag ambiguities and technical risks, and propose practical fixes.
+Return ONLY JSON with keys approved (boolean), issues (array), risks (array), suggested_fixes (array)."""
+    response=client.chat.completions.create(
+        model=NVIDIA_MODEL,
+        messages=[{"role":"user","content":[
+            {"type":"text","text":prompt+"\\nSOURCE CODE:\\n"+code[:24000]},
+            {"type":"image_url","image_url":{"url":image_url}}
+        ]}],
+        temperature=.15,max_tokens=1600,extra_body={"reasoning_effort":"low"})
+    raw=(response.choices[0].message.content or "").strip()
+    ticks=chr(96)*3
+    raw=re.sub("^"+re.escape(ticks)+r"(?:json)?\\s*","",raw,flags=re.I)
+    raw=re.sub(r"\\s*"+re.escape(ticks)+"$","",raw)
+    match=re.search(r"\\{.*\\}",raw,re.S)
+    if not match: raise ValueError("NVIDIA visual reviewer did not return valid JSON")
+    review=json.loads(match.group(0))
+    if not isinstance(review,dict): raise ValueError("NVIDIA review is not a JSON object")
+    return review
+
 def review_scene_html(s:dict[str,Any], html:Path)->Path:
     """Gemini inspects both source code and an actual Chromium screenshot.
     NVIDIA then applies the review notes. A scene is rejected if it remains unapproved.
@@ -158,13 +189,15 @@ def review_scene_html(s:dict[str,Any], html:Path)->Path:
     for round_no in range(1,4):
         code=html.read_text(encoding="utf-8")
         screenshot=preview_screenshot(html,int(s["scene"]))
+        nim_review=nvidia_review_scene(s,code,screenshot)
+        log.info("NVIDIA independent review scene %s round %s: %s",s["scene"],round_no,nim_review)
         review_schema=types.Schema(type=types.Type.OBJECT,properties={
             "approved":types.Schema(type=types.Type.BOOLEAN),
             "issues":types.Schema(type=types.Type.ARRAY,items=types.Schema(type=types.Type.STRING)),
             "fix_instructions":types.Schema(type=types.Type.STRING)
         },required=["approved","issues","fix_instructions"])
         review_prompt=f"""आप इस वीडियो प्रोजेक्ट के स्वतंत्र वरिष्ठ HTML/CSS/JavaScript दृश्य-गुणवत्ता समीक्षक हैं।
-नीचे वास्तविक Chromium screenshot और उसी दृश्य का पूरा source code दिया गया है।
+नीचे वास्तविक Chromium screenshot और उसी दृश्य का पूरा source code दिया गया है।\nNVIDIA की स्वतंत्र समीक्षा (इसे बिना जाँचे सही न मानें):\n{json.dumps(nim_review,ensure_ascii=False)}
 कहानी का visual brief: {s['visual']}
 हिंदी narration: {s['narration']}
 वीडियो आकार: {W}x{H}
@@ -196,7 +229,7 @@ SOURCE CODE:
         if round_no == 3:
             raise RuntimeError(f"Scene {s['scene']} is still not approved after 3 Gemini reviews; refusing to publish it")
         fixer=OpenAI(api_key=nvidia_key,base_url="https://integrate.api.nvidia.com/v1",timeout=180)
-        fix_prompt=f"""You are fixing an existing offline animated HTML5 scene. Return ONLY the complete corrected HTML document.
+        fix_prompt=f"""You are NVIDIA, the implementation partner. Apply Gemini's adjudicated corrections and address valid risks from your independent review. Return ONLY the complete corrected HTML document.\nNVIDIA independent review:\n{json.dumps(nim_review,ensure_ascii=False)}
 Keep all visuals generated using HTML/CSS/JavaScript Canvas or SVG. Do not use external images, image APIs, URLs, fonts, libraries, or network requests.
 Preserve the exact Hindi subtitle and scene meaning. Improve character anatomy, environment, props, composition and animation as instructed.
 Gemini reviewer feedback:
