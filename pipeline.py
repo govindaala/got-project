@@ -258,6 +258,15 @@ def cinematic_html(s:dict[str,Any],image_path:Path)->str:
       x.clearRect(0,0,c.width,c.height);const z=1+.12*t,sw=c.width/z,sh=c.height/z;
       const ox=(c.width-sw)*(.5+.12*Math.sin(t*2)),oy=(c.height-sh)*(.5+.08*Math.cos(t*1.5));
       x.drawImage(im,ox,oy,sw,sh);
+      // Soft animated golden sunbeams, layered over the generated artwork.
+      x.save();x.globalCompositeOperation='screen';
+      for(let i=0;i<6;i++){{
+        const bx=c.width*(.18+i*.13), drift=Math.sin(t*2+i)*c.width*.025;
+        const beam=x.createLinearGradient(bx+drift,0,bx+drift+c.width*.10,c.height*.78);
+        beam.addColorStop(0,'rgba(255,236,174,.12)');beam.addColorStop(1,'rgba(255,236,174,0)');
+        x.fillStyle=beam;x.beginPath();x.moveTo(bx+drift,0);x.lineTo(bx+drift+c.width*.10,0);
+        x.lineTo(bx+drift+c.width*.42,c.height*.78);x.lineTo(bx+drift+c.width*.30,c.height*.78);x.closePath();x.fill();
+      }}x.restore();
       const g=x.createRadialGradient(c.width*.5,c.height*.42,c.width*.12,c.width*.5,c.height*.5,c.width*.8);
       g.addColorStop(0,'rgba(255,226,150,0)');g.addColorStop(1,'rgba(8,15,28,.24)');x.fillStyle=g;x.fillRect(0,0,c.width,c.height);
       dust.forEach(p=>{{p.y-=p.v;if(p.y<0)p.y=c.height;x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fillStyle='rgba(255,215,0,'+p.a+')';x.fill();}});
