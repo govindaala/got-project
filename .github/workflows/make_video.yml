@@ -1,0 +1,82 @@
+name: GOT Multi-Agent Hindi Story Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "कहानी का विषय"
+        required: true
+        default: "एक ईमानदार किसान और जादुई कुएं की कहानी"
+        type: string
+      duration_minutes:
+        description: "वीडियो अवधि (मिनट)"
+        required: true
+        default: "5"
+        type: choice
+        options: ["5", "1"]
+      orientation:
+        description: "वीडियो फ्रेम"
+        required: true
+        default: "vertical"
+        type: choice
+        options: [vertical, horizontal]
+      voice:
+        description: "हिंदी आवाज़"
+        required: true
+        default: "hi-IN-MadhurNeural"
+        type: choice
+        options: [hi-IN-MadhurNeural, hi-IN-SwaraNeural]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: got-story-video-\${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+      NVIDIA_API_KEY: \${{ secrets.NVIDIA_API_KEY }}
+      STORY_TOPIC: \${{ inputs.topic }}
+      TARGET_MINUTES: \${{ inputs.duration_minutes }}
+      VIDEO_ORIENTATION: \${{ inputs.orientation }}
+      TTS_VOICE: \${{ inputs.voice }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install FFmpeg and Hindi fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Install headless Chromium
+        run: playwright install chromium --with-deps
+      - name: Validate API keys
+        run: |
+          test -n "$GEMINI_API_KEY" || { echo "::error::GEMINI_API_KEY secret is missing"; exit 1; }
+          if [ -z "$NVIDIA_API_KEY" ]; then
+            echo "::warning::NVIDIA_API_KEY is missing; local canvas fallback will be used."
+          fi
+      - name: Generate video
+        run: python pipeline.py
+      - name: Upload final video and story JSON
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-hindi-story-video-\${{ github.run_id }}
+          path: |
+            final_video.mp4
+            build/story.json
+          if-no-files-found: warn
+          retention-days: 14
