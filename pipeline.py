@@ -7,6 +7,7 @@ from io import BytesIO
 import numpy as np
 from PIL import Image
 import edge_tts
+import requests
 from google import genai
 from google.genai import types
 from mutagen.mp3 import MP3
@@ -223,6 +224,7 @@ def cinematic_html(s:dict[str,Any],image_path:Path)->str:
     encoded=base64.b64encode(image_path.read_bytes()).decode("ascii")
     mood=s.get("mood","bright_day")
     particles=70 if mood in ("magical_glow","happy_ending") else 42
+    duration_ms=int(float(s["duration_seconds"])*1000)
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
     *{{box-sizing:border-box}}html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:#172b3a}}
     canvas{{width:100vw;height:100vh;display:block}}
@@ -233,7 +235,7 @@ def cinematic_html(s:dict[str,Any],image_path:Path)->str:
     window.addEventListener('resize',resize);resize();
     for(let i=0;i<{particles};i++)dust.push({{x:Math.random()*c.width,y:Math.random()*c.height,r:1+Math.random()*3,v:.15+Math.random()*.55,a:.15+Math.random()*.5}});
     im.onload=()=>requestAnimationFrame(draw);im.src=src;
-    function draw(now){{const t=Math.min(1,(now-start)/{max(1,float(s["duration_seconds"])) * 1000:.0f});
+    function draw(now){{const t=Math.min(1,(now-start)/{max(1,duration_ms)});
       x.clearRect(0,0,c.width,c.height);const z=1+.12*t,sw=c.width/z,sh=c.height/z;
       const ox=(c.width-sw)*(.5+.12*Math.sin(t*2)),oy=(c.height-sh)*(.5+.08*Math.cos(t*1.5));
       x.drawImage(im,ox,oy,sw,sh);
