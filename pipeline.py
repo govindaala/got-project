@@ -110,33 +110,116 @@ for(let i=0;i<65;i++){{let a=i*2.4+t*.12,r=(.12+(i%10)*.045)*Math.min(w,h);x.fil
 x.fillStyle='#293b35';x.beginPath();x.ellipse(0,h*.2,w*.35,h*.1,0,0,6.28);x.fill();x.fillStyle='#e6a45d';x.beginPath();x.arc(0,-h*.1,Math.min(w,h)*.1,0,6.28);x.fill();x.fillStyle='#29344d';x.fillRect(-w*.065,-h*.01,w*.13,h*.27);x.restore();requestAnimationFrame(draw)}}requestAnimationFrame(draw);
 </script></body></html>"""
 
+def extract_component(text:str, kind:str)->str:
+    """Extract one CSS or JavaScript component from an AI response."""
+    code=(text or "").strip()
+    fence=chr(96)*3
+    if code.startswith(fence):
+        code=re.sub("^"+re.escape(fence)+r"(?:css|javascript|js)?\s*","",code,flags=re.I)
+    if code.endswith(fence):
+        code=code[:-3].rstrip()
+    if not code:
+        raise ValueError(f"NVIDIA returned empty {kind}")
+    # Reject wrappers/explanations instead of silently embedding malformed code.
+    if kind=="CSS":
+        if re.search(r"<\s*/?\s*(?:html|head|body|style)\b",code,re.I):
+            raise ValueError("NVIDIA CSS response contains HTML tags")
+        if re.search(r"@import\b|url\s*\(|https?://|expression\s*\(",code,re.I):
+            raise ValueError("External or unsafe CSS dependency found")
+        if not re.search(r"[{}]",code):
+            raise ValueError("NVIDIA CSS response contains no CSS rules")
+    else:
+        if re.search(r"<\s*/?\s*(?:html|head|body|script)\b",code,re.I):
+            raise ValueError("NVIDIA JavaScript response contains HTML/script tags")
+        if re.search(r"\b(?:import\s*\(|import\s+.+?\s+from|fetch\s*\(|XMLHttpRequest|WebSocket|EventSource|https?://)\b",code,re.I):
+            raise ValueError("External module or network access found in JavaScript")
+        if not re.search(r"\b(?:requestAnimationFrame|function|const|let|var)\b",code):
+            raise ValueError("NVIDIA JavaScript response does not look like animation code")
+    return code
+
 def make_html(s:dict[str,Any])->Path:
-    out=HTML/f"scene_{s['scene']}.html"; key=os.getenv("NVIDIA_API_KEY")
+    """Generate CSS and JS separately, then assemble them into a Python-owned HTML shell."""
+    out=HTML/f"scene_{s['scene']}.html"
+    key=os.getenv("NVIDIA_API_KEY")
     if not key:
         raise RuntimeError("NVIDIA_API_KEY is required; refusing to create a generic fallback scene")
-    client=OpenAI(api_key=key,base_url="https://integrate.api.nvidia.com/v1",timeout=150)
-    prompt=f"""Return ONLY a complete offline HTML5 document starting <!DOCTYPE html>.
-Create a polished animated story scene. Visual: {s['visual']}
+    client=OpenAI(api_key=key,base_url="https://integrate.api.nvidia.com/v1",timeout=180)
+    brief=f"""Story visual: {s['visual']}
 Exact Hindi subtitle: {s['narration']}
-Duration: {s['duration']} seconds. Viewport: {W}x{H}.
-Use only inline HTML/CSS/JavaScript and canvas 2D. No external URL, image, font CDN, library, import, or network request. Layered gradient background, atmospheric particles/sunbeams, expressive vector characters/objects, continuous requestAnimationFrame camera pan/zoom. Keep character design consistent with description. Exact subtitle near bottom, readable rounded rgba(0,0,0,0.65) box, font-family 'Noto Sans Devanagari', sans-serif. Full viewport, no scrolling."""
-    error=None
+Scene duration: {s['duration']} seconds.
+Viewport: {W}x{H} pixels.
+The scene must visually tell this exact story moment, with detailed recognizable characters, expressive faces, clothing, environment and props. Use a polished cinematic composition, atmospheric lighting, layered depth, subtle particles and camera movement. Keep all character details consistent with the visual brief."""
+    css_prompt=f"""Write ONLY production-ready CSS for the story scene described below. Do not return HTML tags, <style> tags, Markdown fences, explanations or JavaScript.
+{brief}
+The Python program will supply this exact HTML structure:
+<div id="stage"><canvas id="scene-canvas"></canvas><div id="subtitle">Hindi narration</div></div>
+Requirements:
+- Style the stage and canvas to fill the viewport exactly, with no scrollbars.
+- Use responsive CSS for the supplied {W}x{H} viewport and other viewport sizes.
+- Style #subtitle as a highly readable rounded dark translucent caption near the bottom, with white Hindi text, generous padding, safe margins and suitable responsive font size.
+- Set a cinematic base background and useful canvas sizing.
+- Use only local CSS. No URL(), @import, remote fonts, images, libraries or network resources.
+- Return CSS rules only."""
+    js_prompt=f"""Write ONLY a complete JavaScript program for an animated 2D Canvas story scene. Do not return HTML tags, <script> tags, Markdown fences, explanations or CSS.
+{brief}
+Python supplies this HTML structure:
+<div id="stage"><canvas id="scene-canvas"></canvas><div id="subtitle">Hindi narration</div></div>
+Requirements:
+- Use canvas 2D and continuously animate with requestAnimationFrame.
+- Get the canvas with document.getElementById("scene-canvas"); draw the complete scene, not a generic placeholder.
+- Build detailed recognizable characters and story props using layered vector paths, shapes, gradients and expressive details. Use the visual brief to decide what to draw.
+- Include atmospheric depth, lighting, subtle particles and gentle cinematic camera movement.
+- Handle devicePixelRatio and window resize correctly.
+- Keep animation running smoothly for at least {s['duration']} seconds.
+- Use plain browser JavaScript only; no imports, libraries, fetch, XHR, WebSocket, external URLs or network access.
+- Do not modify or replace the subtitle text.
+- Return JavaScript source only."""
+    last_error=None
     for attempt in range(3):
         try:
-            r=api_call_with_retry("NVIDIA scene generation",client.chat.completions.create,model=NVIDIA_MODEL,messages=[{"role":"user","content":prompt}],temperature=.55,max_tokens=3600,extra_body={"reasoning_effort":"low"})
-            doc=(r.choices[0].message.content or "").strip()
-            fence=chr(96)*3
-            if doc.startswith(fence): doc=re.sub("^"+re.escape(fence)+r"(?:html)?\s*","",doc,flags=re.I)
-            if doc.endswith(fence): doc=doc[:-3].rstrip()
-            m=re.search(r"<!doctype\s+html",doc,re.I)
-            if not m: raise ValueError("Response is not a full HTML document")
-            doc=doc[m.start():]
-            if re.search(r"""(?:src|href)\s*=\s*["']https?://|@import\s+url|https?://""",doc,re.I): raise ValueError("External URL found in HTML")
-            out.write_text(doc,encoding="utf-8");return out
-        except Exception as e:
-            error=e;wait=min(20,2**attempt+random.random());log.warning("NIM scene %s attempt %s failed: %s",s["scene"],attempt+1,e)
+            css_response=api_call_with_retry("NVIDIA CSS generation",client.chat.completions.create,
+                model=NVIDIA_MODEL,messages=[{"role":"user","content":css_prompt}],
+                temperature=.45,max_tokens=2400,extra_body={"reasoning_effort":"low"})
+            css=extract_component(css_response.choices[0].message.content or "","CSS")
+            js_response=api_call_with_retry("NVIDIA JavaScript generation",client.chat.completions.create,
+                model=NVIDIA_MODEL,messages=[{"role":"user","content":js_prompt}],
+                temperature=.45,max_tokens=4200,extra_body={"reasoning_effort":"low"})
+            js=extract_component(js_response.choices[0].message.content or "","JavaScript")
+            (HTML/f"scene_{s['scene']}.css").write_text(css,encoding="utf-8")
+            (HTML/f"scene_{s['scene']}.js").write_text(js,encoding="utf-8")
+            import html as html_module
+            subtitle=html_module.escape(str(s["narration"]),quote=False)
+            document=f"""<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scene {s['scene']}</title>
+<style>
+*{{box-sizing:border-box}}
+html,body{{margin:0;width:100%;height:100%;overflow:hidden}}
+{css}
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="scene-canvas"></canvas>
+<div id="subtitle">{subtitle}</div>
+</div>
+<script>
+"use strict";
+{js}
+</script>
+</body>
+</html>"""
+            out.write_text(document,encoding="utf-8")
+            return out
+        except Exception as exc:
+            last_error=exc
+            wait=min(20,2**attempt+random.random())
+            log.warning("NIM scene %s CSS/JS generation attempt %s failed: %s",s["scene"],attempt+1,exc)
             if attempt<2: time.sleep(wait)
-    raise RuntimeError(f"NVIDIA could not generate scene {s['scene']} after 3 attempts: {error}") from error
+    raise RuntimeError(f"NVIDIA could not generate CSS/JavaScript for scene {s['scene']} after 3 attempts: {last_error}") from last_error
 
 
 def extract_html(text:str)->str:
