@@ -283,7 +283,7 @@ def generate_scene_module(
     try:
         review, reviewer_name = agents.ask(
             f"3D scene {scene_data['scene']} independent code review",
-            review_prompt, preferred=reviewer, max_tokens=3000,
+            review_prompt, preferred=reviewer, max_tokens=1200,
         )
         if review.strip() and "NO_CHANGES" not in review.upper():
             revision_prompt = (
