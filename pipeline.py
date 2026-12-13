@@ -481,9 +481,10 @@ SOURCE CODE:
             model=NVIDIA_MODEL,messages=[{"role":"user","content":nvidia_dialogue_prompt}],
             temperature=.15,max_tokens=3500,
             extra_body={"chat_template_kwargs":{"enable_thinking":False}})
-        nvidia_dialogue=parse_review_json(
-            nvidia_response_text(nvidia_dialogue_response,"NVIDIA peer discussion scene "+str(s["scene"])),
-            "NVIDIA peer discussion")
+        nvidia_dialogue=json.loads(nvidia_response_text(
+            nvidia_dialogue_response,"NVIDIA peer discussion scene "+str(s["scene"])))
+        if not isinstance(nvidia_dialogue,dict):
+            raise ValueError("NVIDIA peer discussion must return a JSON object")
         log.info("Scene %s NVIDIA discussion response: %s",s["scene"],
                  json.dumps(nvidia_dialogue,ensure_ascii=False))
 
@@ -508,8 +509,9 @@ SOURCE CODE:
             model=GEMINI_MODEL,contents=gemini_dialogue_prompt,
             config=types.GenerateContentConfig(response_mime_type="application/json",
                 response_schema=debate_schema,temperature=.15,max_output_tokens=3500))
-        gemini_dialogue=parse_review_json(
-            gemini_dialogue_result.text or "","Gemini peer discussion")
+        gemini_dialogue=json.loads(gemini_dialogue_result.text or "")
+        if not isinstance(gemini_dialogue,dict):
+            raise ValueError("Gemini peer discussion must return a JSON object")
         log.info("Scene %s Gemini discussion response: %s",s["scene"],
                  json.dumps(gemini_dialogue,ensure_ascii=False))
 
