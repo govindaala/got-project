@@ -50,7 +50,7 @@ def clean_module(raw: str, export_name: str) -> str:
         r"https?://", r"\bfetch\s*\(", r"XMLHttpRequest", r"\bWebSocket\s*\(",
         r"\beval\s*\(", r"new\s+Function\s*\(", r"\bimport\s*\(",
         r"\brequire\s*\(", r"\bprocess\.", r"\bwindow\.", r"\bdocument\.",
-        r"\blocalStorage\b",
+        r"\blocalStorage\b", r"\bMath\.random\s*\(",
     )
     if any(re.search(pattern, code, re.I) for pattern in forbidden) or re.search(r"^\s*import\s", code, re.M) or re.search(r"^\s*export\s+.*\sfrom\s+", code, re.M):
         raise ValueError("Generated module contains a forbidden browser/network/runtime API or external import")
