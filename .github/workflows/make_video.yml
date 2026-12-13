@@ -36,6 +36,8 @@ jobs:
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      META_AI_API_KEY: ${{ secrets.META_AI || secrets.META_AI_API_KEY || secrets.META_AI_KEY }}
+      META_AI_MODEL: "muse-spark-1.3"
       STORY_TOPIC: ${{ inputs.topic }}
       VIDEO_ORIENTATION: ${{ inputs.orientation }}
       TTS_VOICE: ${{ inputs.voice }}
@@ -65,9 +67,14 @@ jobs:
           fi
           echo "Gemini API key is available."
           if [ -z "${NVIDIA_API_KEY:-}" ]; then
-            echo "NVIDIA_API_KEY absent; optional suggestions will be skipped."
+            echo "NVIDIA_API_KEY absent; NVIDIA fallback/review will be skipped."
           else
-            echo "NVIDIA review enabled as advisory only."
+            echo "NVIDIA fallback/review enabled."
+          fi
+          if [ -z "${META_AI_API_KEY:-}" ]; then
+            echo "META_AI secret absent; Meta fallback will be skipped."
+          else
+            echo "Meta AI fallback enabled (muse-spark-1.3)."
           fi
       - name: Generate English visuals, then final Hindi voice
         run: python pipeline.py
