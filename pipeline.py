@@ -146,6 +146,7 @@ def make_story()->list[dict[str,Any]]:
       "mood":str(x.get("mood","bright_day")).strip().lower() if str(x.get("mood","bright_day")).strip().lower() in allowed else "bright_day",
       "character_bible":bible_text,
       "duration_seconds":max(4,min(20,float(x["duration_seconds"])))} for i,x in enumerate(rows,1)]
+    if scenes: scenes[-1]["mood"]="happy_ending"
     (BUILD/"character_bible.json").write_text(json.dumps(CHARACTER_BIBLE,ensure_ascii=False,indent=2),encoding="utf-8")
     (BUILD/"story_english.json").write_text(json.dumps(scenes,ensure_ascii=False,indent=2),encoding="utf-8")
     return scenes
