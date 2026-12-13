@@ -55,3 +55,21 @@ Start with the default one-minute topic. Select vertical or horizontal. The work
 - `prompts/animation_*.md`: separate story, scene-code, review and translation prompts.
 
 The rebuild changes only the story-video workflow and its entry point. Other independent podcast, live-relay and publishing workflows remain untouched.
+
+
+---
+
+## Separate Three.js + WebGL 2.0 test
+
+A separate 3D workflow has been added without replacing the existing 2D workflow.
+
+- Workflow: **GOT Three.js WebGL2 3D Cartoon Test**
+- Entry point: pipeline_3d.py
+- Engine: animation_3d_engine.py
+- Three.js is pinned to r180 and served locally to Chromium; no CDN is used during scene rendering.
+- The first test builds procedural 3D characters and props from Three.js geometries. It does not purchase or call an external 3D asset-generation service.
+- A single character factory module is reused across all scenes to improve character continuity.
+- Generated JavaScript modules are checked with Node before rendering; Chromium checks WebGL2, runtime errors and the first rendered frame.
+- If AI-generated scene code fails, the pipeline retries that scene with a built-in procedural 3D fallback. If WebGL2 itself is unavailable, the run fails clearly rather than silently switching to 2D.
+
+See ANIMATION_3D_PIPELINE.md for the detailed architecture, test limits and run instructions. The first run should use the default one-minute / eight-scene topic.
