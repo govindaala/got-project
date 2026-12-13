@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import asyncio, json, logging, os, re, shutil, subprocess, time
+import asyncio, base64, json, logging, os, re, shutil, subprocess, time
 from pathlib import Path
 from typing import Any
+from io import BytesIO
+import numpy as np
+from PIL import Image
 import edge_tts
 from google import genai
 from google.genai import types
@@ -11,7 +14,7 @@ from openai import OpenAI
 from playwright.async_api import async_playwright
 
 ROOT=Path(__file__).resolve().parent
-BUILD=ROOT/"build"; AUDIO=BUILD/"audio"; HTML=BUILD/"html"; CLIPS=BUILD/"clips"; REC=BUILD/"recordings"; PROMPTS=ROOT/"prompts"
+BUILD=ROOT/"build"; AUDIO=BUILD/"audio"; HTML=BUILD/"html"; CLIPS=BUILD/"clips"; REC=BUILD/"recordings"; IMAGES=BUILD/"images"; PROMPTS=ROOT/"prompts"
 GEMINI_MODEL=os.getenv("GEMINI_MODEL","gemini-3.5-flash-lite")
 NVIDIA_MODEL=os.getenv("NVIDIA_MODEL","nvidia/nemotron-3.5-super-vl-120b-a12b")
 VOICE=os.getenv("TTS_VOICE","hi-IN-MadhurNeural")
@@ -21,6 +24,7 @@ MINUTES=max(1,min(10,int(duration_match.group(1) if duration_match else os.geten
 ORIENTATION=os.getenv("VIDEO_ORIENTATION","vertical").lower()
 W,H=(1080,1920) if ORIENTATION=="vertical" else (1920,1080)
 COUNT=MINUTES*8
+CHARACTER_BIBLE:dict[str,Any]={}
 logging.basicConfig(level=logging.INFO,format="%(asctime)s %(levelname)s %(message)s")
 log=logging.getLogger("got-story")
 
@@ -91,21 +95,37 @@ def generate_text(label:str,gemini_call,prompt_text:str)->str:
     except Exception as meta_error:
         raise RuntimeError(f"{label}: Gemini, NVIDIA and Meta AI all failed. Last error: {meta_error}") from meta_error
 def setup():
-    for p in (BUILD,AUDIO,HTML,CLIPS,REC): p.mkdir(parents=True,exist_ok=True)
+    for p in (BUILD,AUDIO,HTML,CLIPS,REC,IMAGES): p.mkdir(parents=True,exist_ok=True)
 
 def make_story()->list[dict[str,Any]]:
+    global CHARACTER_BIBLE
     client=gemini()
-    schema=types.Schema(type=types.Type.ARRAY,items=types.Schema(type=types.Type.OBJECT,properties={
+    character_schema=types.Schema(type=types.Type.OBJECT,properties={
+      "characters":types.Schema(type=types.Type.ARRAY,items=types.Schema(type=types.Type.OBJECT,properties={
+        "name":types.Schema(type=types.Type.STRING),
+        "exact_appearance":types.Schema(type=types.Type.STRING)},required=["name","exact_appearance"]))},
+      required=["characters"])
+    scene_schema=types.Schema(type=types.Type.ARRAY,items=types.Schema(type=types.Type.OBJECT,properties={
       "scene":types.Schema(type=types.Type.INTEGER),"narration":types.Schema(type=types.Type.STRING),
-      "visual":types.Schema(type=types.Type.STRING),"duration_seconds":types.Schema(type=types.Type.NUMBER)},
-      required=["scene","narration","visual","duration_seconds"]))
+      "visual":types.Schema(type=types.Type.STRING),"mood":types.Schema(type=types.Type.STRING),
+      "duration_seconds":types.Schema(type=types.Type.NUMBER)},
+      required=["scene","narration","visual","mood","duration_seconds"]))
+    root_schema=types.Schema(type=types.Type.OBJECT,properties={
+      "character_bible":character_schema,"scenes":scene_schema},required=["character_bible","scenes"])
     p=prompt("story.md").format(topic=TOPIC,minutes=MINUTES,scene_count=COUNT)
-    cfg=types.GenerateContentConfig(response_mime_type="application/json",response_schema=schema,temperature=.7,max_output_tokens=10000)
-    raw=generate_text("Story + character plan",lambda:client.models.generate_content(model=GEMINI_MODEL,contents=p,config=cfg),p)
-    data=json.loads(raw or "[]")
-    if not isinstance(data,list) or len(data)!=COUNT: raise ValueError(f"Expected {COUNT} scenes")
+    cfg=types.GenerateContentConfig(response_mime_type="application/json",response_schema=root_schema,temperature=.7,max_output_tokens=14000)
+    raw=generate_text("Story + locked character bible",lambda:client.models.generate_content(model=GEMINI_MODEL,contents=p,config=cfg),p)
+    data=json.loads(raw or "{}")
+    CHARACTER_BIBLE=data.get("character_bible") or {"characters":[]}
+    bible_text=json.dumps(CHARACTER_BIBLE,ensure_ascii=False,separators=(",",":"))
+    rows=data.get("scenes",[])
+    if not isinstance(rows,list) or len(rows)!=COUNT: raise ValueError(f"Expected {COUNT} scenes")
+    allowed={"bright_day","magical_glow","tense_forest","happy_ending"}
     scenes=[{"scene":i,"narration_en":str(x["narration"]).strip(),"visual":str(x["visual"]).strip(),
-      "duration_seconds":max(4,min(20,float(x["duration_seconds"])))} for i,x in enumerate(data,1)]
+      "mood":str(x.get("mood","bright_day")).strip().lower() if str(x.get("mood","bright_day")).strip().lower() in allowed else "bright_day",
+      "character_bible":bible_text,
+      "duration_seconds":max(4,min(20,float(x["duration_seconds"])))} for i,x in enumerate(rows,1)]
+    (BUILD/"character_bible.json").write_text(json.dumps(CHARACTER_BIBLE,ensure_ascii=False,indent=2),encoding="utf-8")
     (BUILD/"story_english.json").write_text(json.dumps(scenes,ensure_ascii=False,indent=2),encoding="utf-8")
     return scenes
 
@@ -149,17 +169,120 @@ def make_html(s:dict[str,Any])->Path:
         log.warning("Optional NVIDIA/Gemini discussion failed for scene %s; continuing with Gemini's original code: %s",s["scene"],e)
     out=HTML/f"scene_{s['scene']}.html"; out.write_text(final,encoding="utf-8"); return out
 
+def scene_image_prompt(s:dict[str,Any])->str:
+    mood=s.get("mood","bright_day")
+    light=("golden sunlight, clear sky blue #87CEEB, warm sunlit village and fields, bright cheerful colors, never dark or black"
+      if mood in ("bright_day","happy_ending") else
+      "soft magical glow, rich luminous colors, readable subjects and gentle atmospheric lighting" if mood=="magical_glow" else
+      "cinematic suspense in a forest, visible subjects, controlled shadows, detailed blue-green atmosphere")
+    return ("Create one premium, highly detailed 3D animated storybook film frame, expressive believable characters, "
+      "cinematic composition, physically rich materials, beautiful depth, carefully lit environment. "
+      "Do not add text, captions, logos or watermarks. Maintain the exact character designs below in every scene.\n"
+      "CHARACTER BIBLE (verbatim lock):\n"+s["character_bible"]+
+      "\nSCENE VISUAL:\n"+s["visual"]+"\nMOOD: "+mood+". LIGHTING: "+light+
+      f"\nVertical/horizontal film frame {W}x{H}, full-bleed composition.")
+
+def generate_scene_image(s:dict[str,Any])->Path|None:
+    out=IMAGES/f"scene_{s['scene']}.png"
+    if out.exists() and out.stat().st_size>2048: return out
+    description=scene_image_prompt(s)
+    nkey=os.getenv("NVIDIA_API_KEY")
+    if nkey:
+        try:
+            def request_nvidia():
+                response=requests.post("https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.1-schnell",
+                  headers={"Authorization":f"Bearer {nkey}","Accept":"application/json","Content-Type":"application/json"},
+                  json={"prompt":description,"steps":4,"seed":int(s["scene"])},timeout=180)
+                response.raise_for_status()
+                return response.json()
+            payload=retry(f"NVIDIA image scene {s['scene']}",request_nvidia)
+            encoded=(payload.get("data") or [{}])[0].get("b64_json") or (payload.get("artifacts") or [{}])[0].get("base64")
+            if encoded:
+                out.write_bytes(base64.b64decode(encoded)); Image.open(out).verify()
+                log.info("NVIDIA cinematic image generated for scene %s",s["scene"]); return out
+            raise RuntimeError("NVIDIA image response did not contain base64 image data")
+        except Exception as e: log.warning("NVIDIA image unavailable for scene %s; trying Gemini: %s",s["scene"],e)
+    try:
+        client=gemini()
+        def request_gemini():
+            return client.models.generate_content(model=os.getenv("GEMINI_IMAGE_MODEL","gemini-2.5-flash-image"),
+              contents=description,config=types.GenerateContentConfig(response_modalities=["TEXT","IMAGE"]))
+        response=retry(f"Gemini image scene {s['scene']}",request_gemini)
+        for candidate in (response.candidates or []):
+            for part in (candidate.content.parts or []):
+                if getattr(part,"inline_data",None) and part.inline_data.data:
+                    out.write_bytes(part.inline_data.data); Image.open(out).verify()
+                    log.info("Gemini cinematic image generated for scene %s",s["scene"]); return out
+        raise RuntimeError("Gemini image response contained no image")
+    except Exception as e:
+        log.warning("Image APIs unavailable for scene %s; using AI HTML/Canvas fallback: %s",s["scene"],e)
+        return None
+
+def cinematic_html(s:dict[str,Any],image_path:Path)->str:
+    encoded=base64.b64encode(image_path.read_bytes()).decode("ascii")
+    mood=s.get("mood","bright_day")
+    particles=70 if mood in ("magical_glow","happy_ending") else 42
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+    *{{box-sizing:border-box}}html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:#172b3a}}
+    canvas{{width:100vw;height:100vh;display:block}}
+    </style></head><body><canvas id="film"></canvas><script>
+    const c=document.getElementById('film'),x=c.getContext('2d'),im=new Image();
+    const src='data:image/png;base64,{encoded}'; let start=performance.now(),dust=[];
+    function resize(){{c.width={W};c.height={H};}}
+    window.addEventListener('resize',resize);resize();
+    for(let i=0;i<{particles};i++)dust.push({{x:Math.random()*c.width,y:Math.random()*c.height,r:1+Math.random()*3,v:.15+Math.random()*.55,a:.15+Math.random()*.5}});
+    im.onload=()=>requestAnimationFrame(draw);im.src=src;
+    function draw(now){{const t=Math.min(1,(now-start)/{max(1,float(s["duration_seconds"])) * 1000:.0f});
+      x.clearRect(0,0,c.width,c.height);const z=1+.12*t,sw=c.width/z,sh=c.height/z;
+      const ox=(c.width-sw)*(.5+.12*Math.sin(t*2)),oy=(c.height-sh)*(.5+.08*Math.cos(t*1.5));
+      x.drawImage(im,ox,oy,sw,sh);
+      const g=x.createRadialGradient(c.width*.5,c.height*.42,c.width*.12,c.width*.5,c.height*.5,c.width*.8);
+      g.addColorStop(0,'rgba(255,226,150,0)');g.addColorStop(1,'rgba(8,15,28,.24)');x.fillStyle=g;x.fillRect(0,0,c.width,c.height);
+      dust.forEach(p=>{{p.y-=p.v;if(p.y<0)p.y=c.height;x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fillStyle='rgba(255,215,0,'+p.a+')';x.fill();}});
+      requestAnimationFrame(draw);}}
+    </script></body></html>"""
+
+def safe_fallback_html(s:dict[str,Any])->str:
+    bg="#87CEEB" if s.get("mood") in ("bright_day","happy_ending") else "#31536b"
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+    html,body{{margin:0;width:100%;height:100%;overflow:hidden;background:{bg}}}canvas{{width:100%;height:100%}}
+    </style></head><body><canvas id="c"></canvas><script>
+    const c=document.getElementById('c'),x=c.getContext('2d');c.width={W};c.height={H};
+    let t=0;function draw(){{t+=.01;x.clearRect(0,0,c.width,c.height);
+    const g=x.createLinearGradient(0,0,0,c.height);g.addColorStop(0,'{bg}');g.addColorStop(1,'#e9bd78');x.fillStyle=g;x.fillRect(0,0,c.width,c.height);
+    x.fillStyle='#f8d36b';x.beginPath();x.arc(c.width*.78,c.height*.18,90,0,7);x.fill();
+    x.fillStyle='#6ca66a';x.fillRect(0,c.height*.67,c.width,c.height*.33);
+    x.fillStyle='#8d5634';x.fillRect(c.width*.35,c.height*.38,c.width*.3,c.height*.34);
+    x.fillStyle='#d7a24b';x.beginPath();x.moveTo(c.width*.3,c.height*.4);x.lineTo(c.width*.5,c.height*.22);x.lineTo(c.width*.7,c.height*.4);x.fill();
+    x.fillStyle='#f2c28e';x.beginPath();x.arc(c.width*.5,c.height*.48,48,0,7);x.fill();
+    x.fillStyle='#222';x.fillRect(c.width*.46,c.height*.47,8,8);x.fillRect(c.width*.54,c.height*.47,8,8);
+    requestAnimationFrame(draw)}}draw();</script></body></html>"""
+
 def render_silent(s:dict[str,Any])->Path:
-    idx=s["scene"]; html=make_html(s); folder=REC/f"scene_{idx}"; folder.mkdir(parents=True,exist_ok=True)
+    idx=s["scene"]; folder=REC/f"scene_{idx}"; folder.mkdir(parents=True,exist_ok=True)
     webm=folder/f"scene_{idx}.webm"
+    image_path=generate_scene_image(s)
+    if image_path:
+        html_path=HTML/f"scene_{idx}.html"; html_path.write_text(cinematic_html(s,image_path),encoding="utf-8")
+    else:
+        html_path=make_html(s)
     async def capture():
         async with async_playwright() as p:
             browser=await p.chromium.launch(headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
             context=await browser.new_context(viewport={"width":W,"height":H},device_scale_factor=1,
               record_video_dir=str(folder),record_video_size={"width":W,"height":H})
-            page=await context.new_page(); await page.goto(html.resolve().as_uri(),wait_until="load",timeout=60000)
-            await page.wait_for_timeout(int(s["duration_seconds"]*1000)); video=page.video
-            await context.close(); await browser.close()
+            page=await context.new_page(); errors=[]
+            page.on("pageerror",lambda exc:errors.append(str(exc)))
+            await page.goto(html_path.resolve().as_uri(),wait_until="load",timeout=60000)
+            await page.wait_for_timeout(1000)
+            shot=folder/"validation.png"; await page.screenshot(path=str(shot))
+            pixels=np.asarray(Image.open(shot).convert("RGB"))
+            if errors or float(pixels.std())<8.0:
+                log.warning("Scene %s failed Playwright visual guard (JS errors=%s, std=%.2f); loading safe fallback",
+                            idx,len(errors),float(pixels.std()))
+                await page.set_content(safe_fallback_html(s),wait_until="load")
+            await page.wait_for_timeout(max(0,int(s["duration_seconds"]*1000)-1000))
+            video=page.video; await context.close(); await browser.close()
             if video is None: raise RuntimeError("Playwright recording missing")
             recorded=Path(await video.path())
             if recorded.resolve()!=webm.resolve(): shutil.move(str(recorded),str(webm))
