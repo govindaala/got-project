@@ -125,8 +125,11 @@ jobs:
       - name: Install FFmpeg and Hindi fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core
+          sudo apt-get install -y ffmpeg fonts-noto-core libharfbuzz0b fontconfig
+          fc-match "Noto Sans Devanagari" --format "%{file}\\n"
+          test -f /usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf
           ffmpeg -version
+          ffmpeg -hide_banner -h filter=drawtext 2>&1 | grep -q text_shaping
 
       - name: Set up Python
         uses: actions/setup-python@v5
