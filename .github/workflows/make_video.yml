@@ -1,10 +1,10 @@
-name: GOT Multi-Agent Hindi Story Video
+name: GOT Multi-Agent English Story Video with Final Hindi Voice
 
 on:
   workflow_dispatch:
     inputs:
       topic:
-        description: "कहानी का विषय"
+        description: "कहानी का विषय (हिंदी/अंग्रेज़ी/किसी भी भाषा में)"
         required: true
         default: "एक ईमानदार किसान और जादुई कुएं की कहानी"
         type: string
@@ -21,7 +21,7 @@ on:
         type: choice
         options: [vertical, horizontal]
       voice:
-        description: "हिंदी आवाज़"
+        description: "अंतिम हिंदी आवाज़"
         required: true
         default: "hi-IN-MadhurNeural"
         type: choice
@@ -38,7 +38,7 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     environment: YT_TOKEN_ID
-    timeout-minutes: 90
+    timeout-minutes: 120
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
@@ -53,7 +53,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - name: Install FFmpeg and Hindi fonts
+      - name: Install FFmpeg and fonts
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
@@ -63,27 +63,29 @@ jobs:
           pip install -r requirements.txt
       - name: Install headless Chromium
         run: playwright install chromium --with-deps
-      - name: Validate API keys
+      - name: Validate Gemini API key
         run: |
           if [ -z "${GEMINI_API_KEY:-}" ]; then
-            echo "::error title=Gemini API key missing::Add GEMINI_API_KEY under Settings > Secrets and variables > Actions > Repository secrets. Use this exact name, without quotes or a backslash. If it is an organization secret, grant this repository access. Then rerun the workflow."
+            echo "::error title=Gemini API key missing::Add GEMINI_API_KEY under repository or YT_TOKEN_ID environment secrets."
             exit 1
           fi
-          echo "Gemini API key is available to this workflow."
+          echo "Gemini API key is available."
           if [ -z "${NVIDIA_API_KEY:-}" ]; then
-            echo "::error title=NVIDIA API key missing::NVIDIA_API_KEY is required for HTML scene generation and applying Gemini review corrections. Add it to the YT_TOKEN_ID environment secrets."
-            exit 1
+            echo "NVIDIA_API_KEY absent; optional suggestions will be skipped."
+          else
+            echo "NVIDIA review enabled as advisory only."
           fi
-          echo "NVIDIA_API_KEY is available; Gemini will review each rendered scene and request fixes when needed."
-      - name: Generate video
+      - name: Generate English visuals, then final Hindi voice
         run: python pipeline.py
-      - name: Upload final video and story JSON
+      - name: Upload final video and story files
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: got-hindi-story-video-${{ github.run_id }}
+          name: got-story-video-${{ github.run_id }}
           path: |
             final_video.mp4
-            build/story.json
+            english_silent_video.mp4
+            build/story_english.json
+            build/story_final_hindi.json
           if-no-files-found: warn
           retention-days: 14
