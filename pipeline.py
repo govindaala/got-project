@@ -169,9 +169,9 @@ Return ONLY JSON with keys approved (boolean), issues (array), risks (array), su
         temperature=.15,max_tokens=1600,extra_body={"reasoning_effort":"low"})
     raw=(response.choices[0].message.content or "").strip()
     ticks=chr(96)*3
-    raw=re.sub("^"+re.escape(ticks)+r"(?:json)?\\s*","",raw,flags=re.I)
-    raw=re.sub(r"\\s*"+re.escape(ticks)+"$","",raw)
-    match=re.search(r"\\{.*\\}",raw,re.S)
+    raw=re.sub("^"+re.escape(ticks)+r"(?:json)?\s*","",raw,flags=re.I)
+    raw=re.sub(r"\s*"+re.escape(ticks)+"$","",raw)
+    match=re.search(r"\{.*\}",raw,re.S)
     if not match: raise ValueError("NVIDIA visual reviewer did not return valid JSON")
     review=json.loads(match.group(0))
     if not isinstance(review,dict): raise ValueError("NVIDIA review is not a JSON object")
