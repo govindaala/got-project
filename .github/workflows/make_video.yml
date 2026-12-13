@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       topic:
-        description: "कहानी का विषय (हिंदी/अंग्रेज़ी/किसी भी भाषा में)"
+        description: "कहानी का विषय किसी भी भाषा में; अवधि भी लिखें, जैसे 3 minute story (न लिखें तो 5 मिनट)"
         required: true
         default: "एक ईमानदार किसान और जादुई कुएं की कहानी"
         type: string
