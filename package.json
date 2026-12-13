@@ -1,0 +1,9 @@
+{
+  "name": "got-threejs-renderer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pinned local Three.js runtime for the GOT WebGL2 video renderer",
+  "dependencies": {
+    "three": "0.180.0"
+  }
+}
