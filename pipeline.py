@@ -116,8 +116,104 @@ Use only inline HTML/CSS/JavaScript and canvas 2D. No external URL, image, font 
             if attempt<2: time.sleep(wait)
     log.error("NIM failed; fallback scene %s: %s",s["scene"],error);out.write_text(fallback(s),encoding="utf-8");return out
 
+
+def extract_html(text:str)->str:
+    doc=(text or "").strip()
+    fence=chr(96)*3
+    if doc.startswith(fence): doc=re.sub("^"+re.escape(fence)+r"(?:html)?\s*","",doc,flags=re.I)
+    if doc.endswith(fence): doc=doc[:-3].rstrip()
+    m=re.search(r"<!doctype\s+html",doc,re.I)
+    if not m: raise ValueError("AI response is not a complete HTML document")
+    doc=doc[m.start():]
+    if re.search(r"""(?:src|href)\s*=\s*["']https?://|@import\s+url|https?://""",doc,re.I):
+        raise ValueError("External network URL found; scenes must be fully offline")
+    if "<canvas" not in doc.lower() and "<svg" not in doc.lower():
+        raise ValueError("Scene has no Canvas or SVG visual layer")
+    return doc
+
+def preview_screenshot(html:Path, scene_no:int)->bytes:
+    async def capture()->bytes:
+        async with async_playwright() as p:
+            browser=await p.chromium.launch(headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
+            page=await browser.new_page(viewport={"width":W,"height":H},device_scale_factor=1)
+            await page.goto(html.resolve().as_uri(),wait_until="load",timeout=60000)
+            await page.wait_for_timeout(1200)
+            shot=await page.screenshot(type="png")
+            await browser.close()
+            return shot
+    try:
+        return asyncio.run(capture())
+    except Exception as e:
+        raise RuntimeError(f"Scene {scene_no} preview render failed: {e}") from e
+
+def review_scene_html(s:dict[str,Any], html:Path)->Path:
+    """Gemini inspects both source code and an actual Chromium screenshot.
+    NVIDIA then applies the review notes. A scene is rejected if it remains unapproved.
+    """
+    key=os.getenv("GEMINI_API_KEY")
+    nvidia_key=os.getenv("NVIDIA_API_KEY")
+    if not key: raise RuntimeError("GEMINI_API_KEY is required for scene code review")
+    if not nvidia_key: raise RuntimeError("NVIDIA_API_KEY is required to apply Gemini's scene-code corrections")
+    client=genai.Client(api_key=key)
+    for round_no in range(1,4):
+        code=html.read_text(encoding="utf-8")
+        screenshot=preview_screenshot(html,int(s["scene"]))
+        review_schema=types.Schema(type=types.Type.OBJECT,properties={
+            "approved":types.Schema(type=types.Type.BOOLEAN),
+            "issues":types.Schema(type=types.Type.ARRAY,items=types.Schema(type=types.Type.STRING)),
+            "fix_instructions":types.Schema(type=types.Type.STRING)
+        },required=["approved","issues","fix_instructions"])
+        review_prompt=f"""आप इस वीडियो प्रोजेक्ट के स्वतंत्र वरिष्ठ HTML/CSS/JavaScript दृश्य-गुणवत्ता समीक्षक हैं।
+नीचे वास्तविक Chromium screenshot और उसी दृश्य का पूरा source code दिया गया है।
+कहानी का visual brief: {s['visual']}
+हिंदी narration: {s['narration']}
+वीडियो आकार: {W}x{H}
+जाँचें:
+1. क्या दृश्य brief और narration से मेल खाता है?
+2. क्या दृश्य में केवल साधारण गोला/आयत जैसे placeholder पात्र तो नहीं हैं? पात्रों के चेहरे, शरीर, हाथ-पैर, कपड़े और वस्तुओं में पर्याप्त पहचानने योग्य विवरण हों।
+3. क्या composition साफ है, पात्र कटे नहीं हैं, subtitle पढ़ने योग्य है?
+4. क्या animation requestAnimationFrame से चलता है और कोई JavaScript त्रुटि/खाली दृश्य होने की आशंका है?
+5. क्या code offline है और कोई बाहरी URL/network dependency नहीं है?
+6. क्या यह दृश्य कहानी के इस खास क्षण को दिखाता है, generic background नहीं?
+यदि कोई गंभीर कमी हो तो approved=false करें और fix_instructions में NVIDIA code generator को स्पष्ट, ठोस सुधार निर्देश दें। यदि दृश्य अच्छा और उपयोग योग्य है तभी approved=true करें।
+केवल दिए गए JSON schema के अनुसार उत्तर दें।
+SOURCE CODE:
+{code[:28000]}"""
+        result=client.models.generate_content(
+            model=GEMINI_MODEL,
+            contents=[review_prompt,types.Part.from_bytes(data=screenshot,mime_type="image/png")],
+            config=types.GenerateContentConfig(response_mime_type="application/json",response_schema=review_schema,temperature=.2)
+        )
+        review=json.loads(result.text or "{}")
+        issues=review.get("issues",[])
+        log.info("Gemini review scene %s round %s: approved=%s issues=%s",
+                 s["scene"],round_no,review.get("approved"),issues)
+        if review.get("approved") is True:
+            return html
+        instructions=str(review.get("fix_instructions","")).strip()
+        if not instructions:
+            raise RuntimeError(f"Gemini rejected scene {s['scene']} but returned no actionable corrections")
+        fixer=OpenAI(api_key=nvidia_key,base_url="https://integrate.api.nvidia.com/v1",timeout=180)
+        fix_prompt=f"""You are fixing an existing offline animated HTML5 scene. Return ONLY the complete corrected HTML document.
+Keep all visuals generated using HTML/CSS/JavaScript Canvas or SVG. Do not use external images, image APIs, URLs, fonts, libraries, or network requests.
+Preserve the exact Hindi subtitle and scene meaning. Improve character anatomy, environment, props, composition and animation as instructed.
+Gemini reviewer feedback:
+{json.dumps(issues,ensure_ascii=False)}
+Required corrections:
+{instructions}
+Original complete HTML:
+{code}"""
+        response=fixer.chat.completions.create(
+            model=NVIDIA_MODEL,
+            messages=[{"role":"user","content":fix_prompt}],
+            temperature=.35,max_tokens=10000,extra_body={"reasoning_effort":"low"}
+        )
+        corrected=extract_html(response.choices[0].message.content or "")
+        html.write_text(corrected,encoding="utf-8")
+    raise RuntimeError(f"Scene {s['scene']} failed Gemini visual/code review after 3 rounds; refusing to publish a poor scene")
+
 def render(s:dict[str,Any])->Path:
-    idx=s["scene"];html=make_html(s);tmp=BUILD/"recordings"/f"scene_{idx}";tmp.mkdir(parents=True,exist_ok=True)
+    idx=s["scene"];html=make_html(s);html=review_scene_html(s,html);tmp=BUILD/"recordings"/f"scene_{idx}";tmp.mkdir(parents=True,exist_ok=True)
     webm=tmp/f"scene_{idx}.webm"
     async def capture():
         async with async_playwright() as p:
