@@ -1,0 +1,62 @@
+name: GOT 3D Source Validation
+
+on:
+  push:
+    branches: [main, "fix/3d-runtime-fstring-and-full-validation"]
+  pull_request:
+    branches: [main]
+    paths:
+      - "animation_3d_engine.py"
+      - "animation_agents.py"
+      - "animation_engine.py"
+      - "facebook_publisher.py"
+      - "pipeline_3d.py"
+      - "prompts/animation_3d_*.md"
+      - "package.json"
+      - "requirements.txt"
+      - ".github/workflows/validate_3d.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install pinned Three.js
+        run: |
+          npm install --no-audit --no-fund
+          node -e "const p=require('./node_modules/three/package.json'); if(p.version!=='0.180.0') throw new Error('Unexpected Three.js version: '+p.version); console.log('Three.js '+p.version+' OK')"
+
+      - name: Compile every project Python module
+        run: |
+          python -m compileall -q .
+          python -m py_compile pipeline_3d.py animation_3d_engine.py animation_agents.py animation_engine.py facebook_publisher.py
+
+      - name: Validate prompts, fallback JavaScript and generated runtime JavaScript
+        run: |
+          python - <<'PY'
+          from animation_3d_engine import preflight
+          preflight()
+          print("3D preflight passed: prompts, Three.js pin, fallback modules, generated HTML and Node syntax.")
+          PY
+
+      - name: Check whitespace and patch integrity
+        run: git diff --check
