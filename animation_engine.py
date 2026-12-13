@@ -177,7 +177,7 @@ def fallback_html(scene: dict[str, Any]) -> str:
     @keyframes bob{{50%{{transform:translateY(-12px)}}}}
     @keyframes wave{{50%{{transform:rotate(-24deg)}}}}
     @keyframes drift{{from{{transform:translateX(-8%)}}to{{transform:translateX(8%)}}}}
-    </style></head><body><svg viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
+    </style></head><body><svg viewBox="0 0 {WIDTH} {HEIGHT}" preserveAspectRatio="none">
     <circle class="sun" cx="840" cy="300" r="120"/>
     <g class="cloud" fill="#fff" opacity=".8"><ellipse cx="230" cy="330" rx="130" ry="42"/><ellipse cx="300" cy="300" rx="85" ry="55"/></g>
     <path d="M0 1250 Q250 1050 500 1250 T1080 1210 V1920 H0Z" fill="#78a85d"/>
@@ -244,7 +244,7 @@ def render_silent_scene(agents: ProviderPool, scene: dict[str, Any], bible: list
     command(["ffmpeg", "-y", "-i", str(webm), "-an", "-vf",
              f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=decrease,pad={WIDTH}:{HEIGHT}:(ow-iw)/2:(oh-ih)/2,fps={FPS},format=yuv420p",
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-movflags", "+faststart", str(mp4)], 600)
-    LOG.info("Silent scene %s/%s rendered", scene["scene"], len(list(BUILD.glob("story_english.json"))))
+    LOG.info("Silent scene %s rendered successfully", scene["scene"])
     return mp4
 
 
@@ -392,7 +392,7 @@ def make_final_video(scenes: list[dict[str, Any]]) -> None:
         subtitle_filter = f"subtitles={ass.as_posix()}:fontsdir=/usr/share/fonts/truetype/noto"
         command([
             "ffmpeg", "-y", "-i", str(silent), "-i", str(audio), "-stream_loop", "-1", "-i", str(bgm),
-            "-filter_complex", f"[1:a]volume=1.0[voice];[2:a]volume=0.075[bg];[voice][bg]amix=inputs=2:duration=first:dropout_transition=2[a]",
+            "-filter_complex", f"[1:a]volume=1.0[voice];[2:a]volume=0.075[bg];[voice][bg]amix=inputs=2:duration=longest:dropout_transition=2[a]",
             "-vf", f"tpad=stop_mode=clone:stop_duration={extra:.3f},{subtitle_filter},fps={FPS},format=yuv420p",
             "-map", "0:v", "-map", "[a]", "-t", f"{final_length:.3f}",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
