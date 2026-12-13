@@ -36,6 +36,9 @@ jobs:
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      META_AI_API_KEY: ${{ secrets.META_AI || secrets.META_AI_API_KEY || secrets.META_AI_KEY || secrets.MODEL_API_KEY }}
+      META_AI_MODEL: "muse-ember-1.1"
+      META_SCENE_REVIEW_ATTEMPTS: "5"
       FB_TOKEN: ${{ secrets.FB_TOKEN }}
       FB_PAGE_NAME: "पूजा माटी की"
       FB_GRAPH_API_VERSION: "v27.0"
@@ -94,7 +97,12 @@ jobs:
             echo "::error title=No AI provider key::Add GEMINI_API_KEY or NVIDIA_API_KEY to the YT_TOKEN_ID environment."
             exit 1
           fi
-          echo "Only the already selected Gemini and NVIDIA model IDs are configured."
+          if [ -z "${META_AI_API_KEY:-}" ]; then
+            echo "::error title=Meta visual reviewer key missing::Add the META_AI secret to the YT_TOKEN_ID environment."
+            exit 1
+          fi
+          echo "Meta Muse Ember 1.1 is mandatory for visual approval of every scene."
+          echo "Only Meta-approved scenes can enter the final video."
           [ -n "${GEMINI_API_KEY:-}" ] && echo "Gemini configured" || echo "Gemini key absent"
           [ -n "${NVIDIA_API_KEY:-}" ] && echo "NVIDIA configured" || echo "NVIDIA key absent"
           [ -n "${FB_TOKEN:-}" ] && echo "Facebook publishing token configured" || echo "::warning::FB_TOKEN is absent; video generation will finish without Facebook publishing."
