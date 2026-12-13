@@ -581,12 +581,14 @@ def render_scene(
     for review_attempt in range(1, MAX_SCENE_REVIEW_ATTEMPTS + 1):
         LOG.info("Scene %s quality gate: generating attempt %s/%s",
                  index, review_attempt, MAX_SCENE_REVIEW_ATTEMPTS)
+        module_validation_failed = False
         try:
             scene_module = generate_scene_module(
                 agents, scene_data, bible, scene_dir,
                 feedback=feedback, attempt=review_attempt,
             )
         except Exception as exc:
+            module_validation_failed = True
             LOG.error("AI scene module failed validation for scene %s: %s", index, exc)
             scene_module = fallback_scene_module()
             feedback = (
@@ -608,6 +610,8 @@ def render_scene(
             base_url + relative, scene_dir, webm,
             scene_data["duration_seconds"], scene_data, bible,
         ))
+        rendered_scene_module = (scene_dir / "scene.mjs").read_text(encoding="utf-8")
+        used_fallback_scene = module_validation_failed or rendered_scene_module != scene_module
         frame_paths = [scene_dir / f"review_frame_{n:02d}.jpg" for n in (1, 2, 3)]
         if not all(path.is_file() and path.stat().st_size > 1000 for path in frame_paths):
             raise RuntimeError(f"Scene {index} did not produce all three visual-review frames")
@@ -616,7 +620,7 @@ def render_scene(
         review_prompt = (
             review_prompt.replace("__CHARACTER_BIBLE__", json.dumps(bible, ensure_ascii=False, indent=2))
                          .replace("__SCENE_JSON__", json.dumps(scene_data, ensure_ascii=False, indent=2))
-                         .replace("__MODULE_SOURCE__", scene_module)
+                         .replace("__MODULE_SOURCE__", rendered_scene_module)
         )
         review_prompt += (
             f"\n\nREVIEW ATTEMPT: {review_attempt}/{MAX_SCENE_REVIEW_ATTEMPTS}. "
@@ -628,6 +632,9 @@ def render_scene(
             "fixes (array of specific code changes), suggestions (array of actionable improvements), "
             "reason (short string). APPROVE only when the visual frames and code meet every critical "
             "requirement and score is at least 8. If uncertain, REVISE. "
+            f"\nRENDER FALLBACK USED: {used_fallback_scene}. "
+            "If a built-in fallback scene was rendered instead of the generated scene module, "
+            "you MUST return REVISE even if the fallback looks acceptable. "
         )
         if review_attempt >= 2:
             review_prompt += (
@@ -651,8 +658,10 @@ def render_scene(
             decision == "APPROVE" and score >= 8.0
             and visual_score >= 8.0 and continuity_score >= 8.0
             and not review.get("critical_issues")
+            and not used_fallback_scene
         )
         review["attempt"] = review_attempt
+        review["used_fallback_scene"] = used_fallback_scene
         review["approved"] = approved
         write_json(scene_dir / f"meta_review_attempt_{review_attempt}.json", review)
         LOG.info(
@@ -683,6 +692,8 @@ def render_scene(
             f"Critical issues: {json.dumps(issues, ensure_ascii=False)}. "
             f"Required fixes: {json.dumps(fixes, ensure_ascii=False)}. "
             f"Actionable suggestions: {json.dumps(suggestions, ensure_ascii=False)}. "
+            f"Fallback scene was used: {used_fallback_scene}. "
+            "A fallback scene can never be approved; regenerate a valid story-specific AI scene module. "
             "Regenerate the entire scene module and fix every listed issue."
         )
         LOG.warning("Meta Muse rejected scene %s attempt %s; regenerate. Issues=%s Suggestions=%s",
