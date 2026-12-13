@@ -215,16 +215,23 @@ Requirements:
 - Do not modify or replace the subtitle text.
 - Return JavaScript source only."""
     last_error=None
+    css=None
+    js=None
+    # Disable internal reasoning for code-generation requests so the output budget
+    # is spent on executable CSS/JavaScript rather than hidden reasoning tokens.
+    code_generation_options={"chat_template_kwargs":{"enable_thinking":False}}
     for attempt in range(3):
         try:
-            css_response=api_call_with_retry("NVIDIA CSS generation",client.chat.completions.create,
-                model=NVIDIA_MODEL,messages=[{"role":"user","content":css_prompt}],
-                temperature=.45,max_tokens=2400,extra_body={"reasoning_effort":"low"})
-            css=extract_component(nvidia_response_text(css_response,"NVIDIA CSS scene "+str(s["scene"])),"CSS")
-            js_response=api_call_with_retry("NVIDIA JavaScript generation",client.chat.completions.create,
-                model=NVIDIA_MODEL,messages=[{"role":"user","content":js_prompt}],
-                temperature=.45,max_tokens=4200,extra_body={"reasoning_effort":"low"})
-            js=extract_component(nvidia_response_text(js_response,"NVIDIA JavaScript scene "+str(s["scene"])),"JavaScript")
+            if css is None:
+                css_response=api_call_with_retry("NVIDIA CSS generation",client.chat.completions.create,
+                    model=NVIDIA_MODEL,messages=[{"role":"user","content":css_prompt}],
+                    temperature=.25,max_tokens=6000,extra_body=code_generation_options)
+                css=extract_component(nvidia_response_text(css_response,"NVIDIA CSS scene "+str(s["scene"])),"CSS")
+            if js is None:
+                js_response=api_call_with_retry("NVIDIA JavaScript generation",client.chat.completions.create,
+                    model=NVIDIA_MODEL,messages=[{"role":"user","content":js_prompt}],
+                    temperature=.25,max_tokens=12000,extra_body=code_generation_options)
+                js=extract_component(nvidia_response_text(js_response,"NVIDIA JavaScript scene "+str(s["scene"])),"JavaScript")
             (HTML/f"scene_{s['scene']}.css").write_text(css,encoding="utf-8")
             (HTML/f"scene_{s['scene']}.js").write_text(js,encoding="utf-8")
             import html as html_module
@@ -311,7 +318,7 @@ Return ONLY JSON with keys approved (boolean), issues (array), risks (array), su
             {"type":"text","text":prompt+"\\nSOURCE CODE:\\n"+code[:10000]},
             {"type":"image_url","image_url":{"url":image_url}}
         ]}],
-        temperature=.15,max_tokens=1600,extra_body={"reasoning_effort":"low"})
+        temperature=.1,max_tokens=3000,extra_body={"chat_template_kwargs":{"enable_thinking":False}})
     raw=(response.choices[0].message.content or "").strip()
     ticks=chr(96)*3
     raw=re.sub("^"+re.escape(ticks)+r"(?:json)?\s*","",raw,flags=re.I)
@@ -360,7 +367,7 @@ SOURCE CODE:
         result=api_call_with_retry("Gemini scene review",client.models.generate_content,
             model=GEMINI_MODEL,
             contents=[review_prompt,types.Part.from_bytes(data=screenshot,mime_type="image/png")],
-            config=types.GenerateContentConfig(response_mime_type="application/json",response_schema=review_schema,temperature=.2,max_output_tokens=900))
+            config=types.GenerateContentConfig(response_mime_type="application/json",response_schema=review_schema,temperature=.2,max_output_tokens=1600))
         review=json.loads(result.text or "{}")
         issues=review.get("issues",[])
         log.info("Gemini review scene %s round %s: approved=%s issues=%s",
@@ -385,7 +392,7 @@ Original HTML (trimmed to limit input tokens):
         response=api_call_with_retry("NVIDIA scene correction",fixer.chat.completions.create,
             model=NVIDIA_MODEL,
             messages=[{"role":"user","content":fix_prompt}],
-            temperature=.3,max_tokens=5500,extra_body={"reasoning_effort":"low"}
+            temperature=.2,max_tokens=10000,extra_body={"chat_template_kwargs":{"enable_thinking":False}}
         )
         corrected=extract_html(response.choices[0].message.content or "")
         html.write_text(corrected,encoding="utf-8")
