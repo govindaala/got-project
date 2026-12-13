@@ -287,11 +287,12 @@ def generate_scene_module(
         )
         if review.strip() and "NO_CHANGES" not in review.upper():
             revision_prompt = (
-                "You are the original Three.js scene-module author. Apply only technically correct "
-                "review suggestions. Preserve the exact export API, shared characters, offline-only "
-                "operation, story action and WebGL2 runtime contract. Return ONLY the complete JavaScript "
-                "ES module with export function createScene(ctx).\n\n"
-                f"REVIEW ({reviewer_name}):\n{review}\n\nORIGINAL MODULE:\n{code}"
+                "ROLE: original Three.js coder. TELEGRAPHIC ENGLISH ONLY. "
+                "Apply only valid review fixes. Preserve API, shared character identity, scene action, "
+                "offline security and WebGL2 runtime. No explanation. Return complete JS module only; "
+                "export function createScene(ctx).\n"
+                f"REVIEW ({reviewer_name}):\n{review}\n"
+                f"CODE:\n{code}"
             )
             revised, _ = agents.ask(
                 f"3D scene {scene_data['scene']} reviewed revision",
