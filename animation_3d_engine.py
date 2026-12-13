@@ -361,8 +361,8 @@ try {{
       throw new Error("Character factory did not return a THREE.Object3D for: " + characterSpec.name);
     }}
   }}
-  const controller = createScene({THREE, scene, camera, renderer, sceneData,
-    characterBible, characters, width, height, duration}) || {{}};
+  const controller = createScene({{THREE, scene, camera, renderer, sceneData,
+    characterBible, characters, width, height, duration}}) || {{}};
   if (typeof controller.update !== "function") throw new Error("createScene(ctx) must return an object with update(time, delta)");
   window.__WEBGL2__ = renderer.capabilities.isWebGL2;
   if (!window.__WEBGL2__) throw new Error("Three.js renderer did not initialize WebGL2");
