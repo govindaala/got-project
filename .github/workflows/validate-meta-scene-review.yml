@@ -1,6 +1,9 @@
 name: Validate Meta Muse Scene Review Code
 
 on:
+  push:
+    branches:
+      - feature/meta-muse-scene-quality-gate
   pull_request:
     paths:
       - "animation_agents.py"
