@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import asyncio, base64, json, logging, os, re, shutil, subprocess, time
+import asyncio, base64, json, logging, os, re, shutil, subprocess, time, wave
 from pathlib import Path
 from typing import Any
 from io import BytesIO
@@ -295,13 +295,37 @@ def render_silent(s:dict[str,Any])->Path:
       "-an","-r","30","-c:v","libx264","-preset","fast","-pix_fmt","yuv420p",str(out)],300)
     return out
 
+def media_duration(path:Path)->float:
+    probe=subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(path)],
+      check=True,capture_output=True,text=True)
+    return float(probe.stdout.strip())
+
 def concat_video(scenes:list[dict[str,Any]],prefix:str,out:Path):
-    listing=BUILD/f"{prefix}_concat.txt"
-    with listing.open("w",encoding="utf-8") as f:
-        for s in scenes:
-            p=(CLIPS/f"{prefix}_{s['scene']}.mp4").resolve()
-            f.write("file '"+str(p).replace("'","'\\''")+"'\n")
-    run(["ffmpeg","-y","-f","concat","-safe","0","-i",str(listing),"-c","copy","-movflags","+faststart",str(out)])
+    clips=[CLIPS/f"{prefix}_{s['scene']}.mp4" for s in scenes]
+    if not clips: raise ValueError("No scene clips to join")
+    if len(clips)==1:
+        shutil.copy2(clips[0],out); return
+    durations=[media_duration(x) for x in clips]
+    cmd=["ffmpeg","-y"]
+    for clip in clips: cmd.extend(["-i",str(clip)])
+    filters=[]
+    vprev="0:v"
+    aprev="0:a"
+    for i in range(1,len(clips)):
+        offset=sum(durations[:i])-.4*i
+        vout=f"v{i}"
+        filters.append(f"[{vprev}][{i}:v]xfade=transition=fade:duration=0.4:offset={max(0,offset):.3f}[{vout}]")
+        vprev=vout
+        if prefix=="final":
+            aout=f"a{i}"
+            filters.append(f"[{aprev}][{i}:a]acrossfade=d=0.4:c1=tri:c2=tri[{aout}]")
+            aprev=aout
+    graph=";".join(filters)
+    cmd.extend(["-filter_complex",graph,"-map",f"[{vprev}]"])
+    if prefix=="final": cmd.extend(["-map",f"[{aprev}]","-c:a","aac","-b:a","192k"])
+    else: cmd.append("-an")
+    cmd.extend(["-c:v","libx264","-preset","fast","-pix_fmt","yuv420p","-movflags","+faststart",str(out)])
+    run(cmd,timeout=1800)
 
 def translate(scenes:list[dict[str,Any]]):
     client=gemini()
@@ -317,37 +341,133 @@ def translate(scenes:list[dict[str,Any]]):
     for s in scenes: s["narration_hi"]=mapping[s["scene"]]
     (BUILD/"story_final_hindi.json").write_text(json.dumps(scenes,ensure_ascii=False,indent=2),encoding="utf-8")
 
-async def tts(text:str,path:Path)->float:
+async def tts(text:str,path:Path)->tuple[float,list[dict[str,Any]]]:
     voices=list(dict.fromkeys([VOICE,"hi-IN-SwaraNeural" if VOICE!="hi-IN-SwaraNeural" else "hi-IN-MadhurNeural"]))
     last=None
     for voice in voices:
         for attempt in range(4):
             try:
                 if path.exists(): path.unlink()
-                await edge_tts.Communicate(text,voice).save(str(path))
+                communicate=edge_tts.Communicate(text,voice,boundary="WordBoundary")
+                boundaries=[]
+                with path.open("wb") as audio_file:
+                    async for chunk in communicate.stream():
+                        if chunk.get("type")=="audio":
+                            audio_file.write(chunk.get("data",b""))
+                        elif chunk.get("type")=="WordBoundary":
+                            boundaries.append({"text":str(chunk.get("text","")),
+                              "start":float(chunk.get("offset",0))/10_000_000,
+                              "duration":float(chunk.get("duration",0))/10_000_000})
                 if not path.exists() or path.stat().st_size<1024: raise RuntimeError("Empty TTS audio")
-                return MP3(str(path)).info.length
+                audio_len=MP3(str(path)).info.length
+                if not boundaries:
+                    words=re.findall(r"\S+",text)
+                    step=audio_len/max(1,len(words))
+                    boundaries=[{"text":word,"start":i*step,"duration":step} for i,word in enumerate(words)]
+                return audio_len,boundaries
             except Exception as e:
                 last=e
                 if path.exists(): path.unlink()
-                if attempt<3: await asyncio.sleep(3*2**attempt)
+                if attempt<3: await asyncio.sleep(10)
     raise RuntimeError(f"Hindi TTS failed: {last}") from last
 
+def create_bgm(duration:float)->Path:
+    path=AUDIO/"bgm.wav"; rate=44100
+    count=max(rate,int(rate*duration)); t=np.arange(count,dtype=np.float64)/rate
+    # Gentle tanpura-like drone with a flute-like upper harmonic and slow breathing envelope.
+    pad=(0.34*np.sin(2*np.pi*110*t)+0.22*np.sin(2*np.pi*164.81*t)+
+         0.12*np.sin(2*np.pi*220*t)+0.055*np.sin(2*np.pi*(440+1.2*np.sin(2*np.pi*.12*t))*t))
+    swell=.72+.28*np.sin(2*np.pi*.035*t)**2
+    fade=np.minimum(1,np.minimum(t/2,(duration-t)/2)).clip(0,1)
+    signal=np.clip(pad*swell*fade*.20,-1,1)
+    stereo=np.column_stack((signal,signal*.985))
+    pcm=(stereo*32767).astype(np.int16)
+    with wave.open(str(path),"wb") as wf:
+        wf.setnchannels(2); wf.setsampwidth(2); wf.setframerate(rate); wf.writeframes(pcm.tobytes())
+    return path
+
+def add_hindi_subtitles(html:str,words:list[dict[str,Any]])->str:
+    safe=json.dumps(words,ensure_ascii=False).replace("</","<\\/")
+    overlay=f"""
+    <style>
+    #subtitle-box{{position:fixed;bottom:7%;left:7%;width:86%;box-sizing:border-box;
+      background:rgba(0,0,0,.78);backdrop-filter:blur(6px);padding:24px 30px;
+      border-radius:22px;border:2px solid rgba(255,215,0,.35);color:#fff;
+      font-family:'Noto Sans Devanagari',sans-serif;font-size:42px;font-weight:700;
+      line-height:1.45;text-align:center;white-space:normal;word-wrap:break-word;
+      overflow-wrap:break-word;z-index:9999;}}
+    #subtitle-box .word{{display:inline-block;margin:0 .12em;transition:color .08s,transform .08s;}}
+    #subtitle-box .word.active{{color:#FFD700;transform:scale(1.06);text-shadow:0 0 12px rgba(255,215,0,.5);}}
+    @media(max-width:700px){{#subtitle-box{{font-size:clamp(24px,4vw,42px);padding:16px 18px;}}}}
+    </style>
+    <div id="subtitle-box"></div>
+    <script>
+    (()=>{{const data={safe};const box=document.getElementById('subtitle-box');
+      box.innerHTML=data.map((w,i)=>'<span class="word" data-i="'+i+'">'+
+        String(w.text).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]))+'</span>').join(' ');
+      const spans=[...box.querySelectorAll('.word')],begin=performance.now();
+      function tick(){{const now=(performance.now()-begin)/1000;let active=-1;
+        data.forEach((w,i)=>{{if(now>=w.start && now<=w.start+Math.max(w.duration,.08))active=i;}});
+        spans.forEach((el,i)=>el.classList.toggle('active',i===active));requestAnimationFrame(tick);}}
+      tick();}})();
+    </script>
+    """
+    if "</body>" in html.lower():
+        pos=html.lower().rfind("</body>")
+        return html[:pos]+overlay+html[pos:]
+    return html+overlay
+
+async def render_hindi_scene(html_path:Path,s:dict[str,Any],words:list[dict[str,Any]],duration:float)->Path:
+    folder=REC/f"hindi_{s['scene']}"; folder.mkdir(parents=True,exist_ok=True)
+    webm=folder/f"hindi_{s['scene']}.webm"
+    source=html_path.read_text(encoding="utf-8")
+    rendered=add_hindi_subtitles(source,words)
+    final_html=HTML/f"hindi_scene_{s['scene']}.html"
+    final_html.write_text(rendered,encoding="utf-8")
+    async with async_playwright() as p:
+        browser=await p.chromium.launch(headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
+        context=await browser.new_context(viewport={"width":W,"height":H},device_scale_factor=1,
+          record_video_dir=str(folder),record_video_size={"width":W,"height":H})
+        page=await context.new_page(); errors=[]
+        page.on("pageerror",lambda exc:errors.append(str(exc)))
+        await page.goto(final_html.resolve().as_uri(),wait_until="load",timeout=60000)
+        await page.wait_for_timeout(1000)
+        shot=folder/"validation.png"; await page.screenshot(path=str(shot))
+        pixels=np.asarray(Image.open(shot).convert("RGB"))
+        if errors or float(pixels.std())<8.0:
+            log.warning("Hindi scene %s failed visual guard; using safe fallback",s["scene"])
+            safe=add_hindi_subtitles(safe_fallback_html(s),words)
+            await page.set_content(safe,wait_until="load")
+        await page.wait_for_timeout(max(0,int(duration*1000)-1000))
+        video=page.video; await context.close(); await browser.close()
+        if video is None: raise RuntimeError("Hindi Playwright recording missing")
+        recorded=Path(await video.path())
+        if recorded.resolve()!=webm.resolve(): shutil.move(str(recorded),str(webm))
+    return webm
+
 def final_hindi_video(scenes:list[dict[str,Any]]):
-    # This runs only after the complete silent English video has been assembled.
+    # Hindi translation/TTS/subtitles are applied only after silent English video assembly.
+    bgm=create_bgm(180)
     for s in scenes:
-        audio=AUDIO/f"scene_{s['scene']}.mp3"; audio_len=asyncio.run(tts(s["narration_hi"],audio))
+        audio=AUDIO/f"scene_{s['scene']}.mp3"
+        audio_len,words=asyncio.run(tts(s["narration_hi"],audio))
         silent=CLIPS/f"silent_{s['scene']}.mp4"
-        probe=subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(silent)],
-          check=True,capture_output=True,text=True)
-        video_len=float(probe.stdout.strip()); duration=max(video_len,audio_len+.15)
+        video_len=media_duration(silent)
+        duration=max(video_len,audio_len+.35)
+        base_html=HTML/f"scene_{s['scene']}.html"
+        webm=asyncio.run(render_hindi_scene(base_html,s,words,duration))
+        rendered_len=media_duration(webm)
         out=CLIPS/f"final_{s['scene']}.mp4"
-        run(["ffmpeg","-y","-i",str(silent),"-i",str(audio),"-vf",
-          f"tpad=stop_mode=clone:stop_duration={max(0,duration-video_len):.3f},fps=30,format=yuv420p",
-          "-af","apad","-t",f"{duration:.3f}","-c:v","libx264","-preset","fast","-pix_fmt","yuv420p",
-          "-c:a","aac","-b:a","192k",str(out)],300)
-        log.info("Scene %s Hindi voice %.2fs; final duration %.2fs",s["scene"],audio_len,duration)
+        run(["ffmpeg","-y","-i",str(webm),"-i",str(audio),"-stream_loop","-1","-i",str(bgm),
+          "-filter_complex","[2:a]volume=0.07943[bg];[1:a][bg]amix=inputs=2:duration=first:dropout_transition=2[a]",
+          "-map","0:v","-map","[a]","-vf",
+          f"tpad=stop_mode=clone:stop_duration={max(0,duration-rendered_len):.3f},fps=30,format=yuv420p",
+          "-t",f"{duration:.3f}","-c:v","libx264","-preset","fast","-pix_fmt","yuv420p",
+          "-c:a","aac","-b:a","192k",str(out)],600)
+        log.info("Scene %s Hindi voice %.2fs, word highlights %s, final duration %.2fs",
+                 s["scene"],audio_len,len(words),duration)
     concat_video(scenes,"final",ROOT/"final_video.mp4")
+
 
 def main():
     setup()
