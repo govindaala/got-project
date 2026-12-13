@@ -122,6 +122,26 @@ def make_story(agents: ProviderPool) -> tuple[list[dict[str, Any]], list[dict[st
             "duration_seconds": max(5.0, min(10.0, float(row.get("duration_seconds", 7.5)))),
         })
 
+    # Normalize scene durations so the silent visual track matches the requested runtime.
+    target_seconds = float(minutes * 60)
+    for _ in range(12):
+        delta = target_seconds - sum(item["duration_seconds"] for item in scenes)
+        if abs(delta) < 0.01:
+            break
+        if delta > 0:
+            adjustable = [item for item in scenes if item["duration_seconds"] < 10.0]
+        else:
+            adjustable = [item for item in scenes if item["duration_seconds"] > 5.0]
+        if not adjustable:
+            raise ValueError("Scene durations cannot be normalized to the requested runtime")
+        adjustment = delta / len(adjustable)
+        for item in adjustable:
+            item["duration_seconds"] = round(
+                max(5.0, min(10.0, item["duration_seconds"] + adjustment)), 3
+            )
+    if abs(sum(item["duration_seconds"] for item in scenes) - target_seconds) > 0.05:
+        raise ValueError("Could not normalize 3D scene durations to the requested video length")
+
     write_json(BUILD / "character_bible.json", {"characters": characters, "created_by": author})
     write_json(BUILD / "story_english.json", {
         "topic": legacy.TOPIC, "minutes": minutes, "characters": characters, "scenes": scenes,
