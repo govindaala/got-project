@@ -125,7 +125,9 @@ jobs:
             build/html/threejs/**/*.mjs
             build/html/threejs/**/*.jpg
             build/html/threejs/**/*.png
+            build/html/threejs/**/*.txt
             build/html/threejs/**/meta_review_attempt_*.json
+            build/html/threejs/**/module_validation_failure_*.json
             build/clips/*.mp4
             build/audio/*
             build/browser_recordings/**/*.webm
