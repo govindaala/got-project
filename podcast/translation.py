@@ -50,16 +50,14 @@ def _load_translation_model():
     return translator
 
 
-def translate_english_to_hindi(text):
-    """Translate locally; retry model download/load/inference failures with backoff."""
+def translate_english_to_hindi(text, attempts=3):
+    """Translate locally; retry at fixed 10-second intervals, then fail open."""
     global _TRANSLATOR
     source = str(text or "").strip()
     if not source:
         return ""
 
-    attempt = 0
-    while True:
-        attempt += 1
+    for attempt in range(1, attempts + 1):
         try:
             with _TRANSLATOR_LOCK:
                 if _TRANSLATOR is None:
@@ -78,11 +76,13 @@ def translate_english_to_hindi(text):
         except Exception as exc:
             with _TRANSLATOR_LOCK:
                 _TRANSLATOR = None
-            delay = 10
             print(
-                "ARGOS_HINDI_TRANSLATION_RETRY: attempt={}; error={}; waiting={}s (fixed interval)".format(
-                    attempt, type(exc).__name__, delay
+                "ARGOS_HINDI_TRANSLATION_RETRY: attempt={}/{}; error={}; waiting=10s (fixed interval)".format(
+                    attempt, attempts, type(exc).__name__
                 ),
                 flush=True,
             )
-            time.sleep(delay)
+            if attempt < attempts:
+                time.sleep(10)
+    print("ARGOS_HINDI_TRANSLATION_SKIPPED: exhausted bounded retries; continuing show.", flush=True)
+    return ""
