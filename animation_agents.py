@@ -17,11 +17,12 @@ log = logging.getLogger("got.animation.agents")
 
 
 class ProviderPool:
-    """Z.AI GLM scene coding plus mandatory Gemini visual/code review."""
+    """Z.AI scene coding, Gemini visual advice, Groq text advice and NVIDIA final review."""
 
     def __init__(self) -> None:
         self.keys = {
             "gemini": os.getenv("GEMINI_API_KEY", "").strip(),
+            "groq": os.getenv("GROQ_API_KEY", "").strip(),
             "nvidia": os.getenv("NVIDIA_API_KEY", "").strip(),
             "zai": (
                 os.getenv("Z_AI_API") or os.getenv("ZAI_API_KEY")
@@ -29,9 +30,16 @@ class ProviderPool:
             ).strip(),
         }
         self.gemini_model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+        self.groq_model = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
         self.nvidia_model = os.getenv("NVIDIA_MODEL", "nvidia/nemotron-3.5-super-vl-120b-a12b")
         self.zai_model = os.getenv("ZAI_MODEL", "glm-4.7-flash")
         self.gemini = genai.Client(api_key=self.keys["gemini"]) if self.keys["gemini"] else None
+        self.groq = OpenAI(
+            api_key=self.keys["groq"],
+            base_url="https://api.groq.com/openai/v1",
+            timeout=120,
+            max_retries=0,
+        ) if self.keys["groq"] else None
         self.nvidia = OpenAI(
             api_key=self.keys["nvidia"],
             base_url="https://integrate.api.nvidia.com/v1",
@@ -51,6 +59,8 @@ class ProviderPool:
             log.info("Scene code generator configured: Z.AI %s", self.zai_model)
         if self.gemini:
             log.info("Advisory scene reviewer configured: Gemini %s", self.gemini_model)
+        if self.groq:
+            log.info("Text-only advisory scene reviewer configured: Groq %s", self.groq_model)
         if self.nvidia:
             log.info("Final scene reviewer configured: NVIDIA %s", self.nvidia_model)
 
@@ -106,6 +116,32 @@ class ProviderPool:
         result = (response.text or "").strip()
         if not result:
             raise RuntimeError("Gemini scene reviewer returned an empty response")
+        return result
+
+    def review_scene_groq(self, prompt: str) -> str:
+        """Groq GPT-OSS provides a text-only, non-binding review of scene requirements and source."""
+        if not self.groq:
+            raise RuntimeError("GROQ_API_KEY missing")
+        response = self.groq.chat.completions.create(
+            model=self.groq_model,
+            messages=[{
+                "role": "user",
+                "content": (
+                    "You are an independent text-only technical reviewer. You cannot see rendered images. "
+                    "Review the supplied scene brief, character bible, JavaScript source and other text "
+                    "for requirement coverage, continuity risks, unsafe or undefined references, animation "
+                    "logic, and likely runtime problems. Do not claim to have inspected images or executed "
+                    "the code. Return one JSON object with decision (ADVISE or NO_ISSUES), critical_issues, "
+                    "fixes, suggestions, and reason. This is advisory only; do not act as an approval gate.\\n\\n"
+                    + prompt
+                ),
+            }],
+            temperature=0.1,
+            max_tokens=3500,
+        )
+        result = (response.choices[0].message.content or "").strip()
+        if not result:
+            raise RuntimeError("Groq " + self.groq_model + " returned empty content")
         return result
 
     def final_review_scene(self, prompt: str, image_paths: list[Path]) -> str:
