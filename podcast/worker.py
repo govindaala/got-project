@@ -1639,10 +1639,13 @@ def run():
     print("DISCUSSION_SETTINGS: mode=" + args.discussion_mode + "; spoken_language=" + args.language +
           "; live_caption_language=hi-IN; tone=" + args.tone + "; planned_questions=" + str(len(questions)), flush=True)
     metadata_prompt = (
-        "इस पॉडकास्ट के लिए तथ्यपरक और आकर्षक SEO JSON बनाएँ। भाषा: " + language_profile(args.language)["name"] + "। विषय: " + args.topic +
-        "\nरिसर्च: " + research[:10000] +
-        "\nविपक्ष के आरोप प्रमुखता से रखें, आरोप को प्रमाणित तथ्य न बताएं। शीर्षक 100 अक्षर से कम, "
-        "विवरण 2-3 वाक्य, hashtags 8-15, tags 10-20। वायरल होने की गारंटी न दें। "
+        "इस Facebook Profile Live चर्चा के लिए हिंदी में मजेदार, चुटीला और ध्यान खींचने वाला प्रचार-कैप्शन तैयार करें। "
+        "भाषा: सहज बोलचाल की हिंदी। विषय: " + args.topic +
+        "\\nरिसर्च: " + research[:10000] +
+        "\\nकैप्शन की पहली पंक्ति ऐसी हो कि स्क्रॉल करता व्यक्ति रुक जाए; हल्का व्यंग्य, बुद्धिमान हास्य और जिज्ञासा हो, "
+        "लेकिन व्यक्तिगत अपमान, गाली, झूठा सनसनीखेज दावा या अप्रमाणित आरोप न हो। "
+        "बताएँ कि चर्चा में किन बड़े सवालों, नीतियों, दावों और विरोधाभासों पर बात होगी। "
+        "शीर्षक 100 अक्षरों से कम, विवरण 2-4 छोटे वाक्य, विषय-संगत 8-15 hashtags और 10-20 search tags दें। "
         "केवल JSON: {title, description, hashtags, tags}."
     )
     try:
@@ -1654,8 +1657,9 @@ def run():
         description += "\n\n" + " ".join(hashtags)
     except Exception as exc:
         print("SEO_METADATA_FALLBACK: " + type(exc).__name__, flush=True)
-        title = ("GOT चर्चा: " + args.topic)[:100]
-        description = "रिसर्च-आधारित हिंदी चर्चा: " + args.topic
+        title = ("आज की चर्चा: " + args.topic)[:100]
+        description = ("खबरों का पोस्टमार्टम, दावों की पड़ताल और थोड़े तीखे सवाल! 😄\\n\\n" +
+                       "आज की चर्चा: " + args.topic + "\\n\\nतथ्य, तर्क और जरूरी व्यंग्य—लाइव जुड़िए और अपनी राय रखिए।")
         youtube_tags, hashtags = [], []
     print("SEO_TITLE: " + title, flush=True)
     print("SEO_HASHTAGS: " + " ".join(hashtags), flush=True)
