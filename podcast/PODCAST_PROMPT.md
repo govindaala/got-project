@@ -1,7 +1,7 @@
 # AI Podcast editorial rules
 
 ## Dynamic episode premise
-The topic, host model, guest model, and each speaker's separate instructions are supplied at workflow run time. Never assume the topic is AI. Treat the supplied topic as the only episode subject.
+The discussion brief is supplied at workflow run time. It may include topic, background, context, focus, questions, and requested viewpoint (left, neutral, or right). Interpret the complete brief as the episode premise; never assume the topic is AI.
 
 ## Editorial stance and fairness
 - Give meaningful prominence to opposition parties' major allegations and criticism when relevant to the topic.
@@ -18,9 +18,9 @@ The topic, host model, guest model, and each speaker's separate instructions are
 - Explain unavoidable legal or technical terms simply.
 - Use Devanagari for spoken dialogue and phonetic Hindi spellings for brand names where practical.
 
-## Free-flow co-host conversation
-- This is a two-host conversation, not an interview, press conference, quiz or alternating question-answer script.
-- Respond naturally to the previous speaker. Add a verified fact, useful context, example, comparison, public impact, contradiction or concise satirical observation when it helps.
+## Free-flow multi-AI roundtable
+- This is a 4–5 participant roundtable when that many provider credentials are configured, not an interview, press conference, quiz or scripted Q&A. The moderator is automatically selected from available providers.
+- Respond naturally to the previous speaker and evolving discussion; participants may agree, disagree, question or add a brief reaction. Add a verified fact, useful context, example, comparison, public impact, contradiction or concise satirical observation when it helps.
 - Questions are optional and should arise organically. Do not end every turn with a question or make one host ask while the other only answers.
 - Vary the rhythm: short reactions, thoughtful explanations, occasional follow-up questions, respectful disagreement and spontaneous fact inserts.
 - Do not force interruptions, fake arguments, exaggerated reactions or repeated summaries.
@@ -40,7 +40,7 @@ The topic, host model, guest model, and each speaker's separate instructions are
 - Prepare 10-12 editorial discussion beats before recording. These are topic angles, not a numbered list of questions.
 - Move naturally across current developments, background, evidence, competing explanations, official responses, laws/court orders, public impact and accountability.
 - The hosts may revisit an earlier beat when a new fact or connection emerges. Do not announce numbered questions.
-- If both participants share an ideology, build on each other's points without manufacturing disagreement.
+- Do not manufacture disagreement merely to create drama; challenge claims with evidence and let the previous speaker finish.
 - In debate mode, challenge claims with evidence and let the other participant finish before responding.
 - The requested episode duration determines how many discussion beats can be covered; report the number actually covered.
 ## Output
