@@ -475,8 +475,8 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
 
     instruction = (
         "You are " + ("the automatically selected moderator" if is_host else "one participant") + " in a multi-AI current-affairs roundtable. Topic: " + topic + ". "
-        "SPEAKING LANGUAGE: ENGLISH ONLY. Speak natural Indian English with consistent pronunciation. Never speak Hindi or code-switch. "
-        "Hindi is only for separate on-screen translated captions. Tone: " + tone + ".\n"
+        "SPEAKING LANGUAGE: HINDI ONLY. बोलचाल की स्वाभाविक भारतीय हिंदी देवनागरी में बोलें। तकनीकी शब्दों का सरल हिंदी अर्थ भी बताएं। "
+        "Tone: " + tone + ".\n"
         "Current editorial angle: " + active_beat + ".\n"
         "This is a free-flow scholarly roundtable, not a rigid interview. Respond naturally to the previous speaker. " +
         "Never overlap another voice or interrupt an audio turn; wait for the previous contribution to finish, then respond naturally. "
