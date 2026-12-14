@@ -27,25 +27,33 @@ jobs:
       - name: Compile changed Python modules
         run: |
           python -m py_compile animation_agents.py animation_3d_engine.py animation_engine.py pipeline_3d.py
-      - name: Validate review prompt placeholders and approval gate
+      - name: Validate Z.AI generation, Gemini advisory and NVIDIA final gate
         run: |
           python - <<'PY'
           from pathlib import Path
           prompt = Path("prompts/animation_3d_review.md").read_text(encoding="utf-8")
           engine = Path("animation_3d_engine.py").read_text(encoding="utf-8")
           agents = Path("animation_agents.py").read_text(encoding="utf-8")
+          workflow = Path(".github/workflows/make_video_3d.yml").read_text(encoding="utf-8")
           required = ("__CHARACTER_BIBLE__", "__SCENE_JSON__", "__MODULE_SOURCE__", "OUTPUT ONLY ONE VALID JSON OBJECT")
           missing = [item for item in required if item not in prompt]
           assert not missing, f"Missing review prompt requirements: {missing}"
           assert "agents.review_scene(review_prompt, frame_paths)" in engine
-          assert "The unapproved scene was blocked from the final video." in engine
+          assert "agents.final_review_scene(nvidia_prompt, frame_paths)" in engine
+          assert "Gemini is advisory only" in engine
+          assert "NVIDIA FINAL REVIEW" in engine
+          assert "while True:" in engine
+          assert "MAX_SCENE_REVIEW_ATTEMPTS" not in engine
           assert "and not used_fallback_scene" in engine
-          assert "If a built-in fallback scene was rendered" in engine
           assert "glm-4.7-flash" in agents
           assert "https://api.z.ai/api/paas/v4" in agents
           assert "Z_AI_API" in agents
           assert "types.Part.from_bytes" in agents
+          assert "https://integrate.api.nvidia.com/v1" in agents
+          assert "nvidia/nemotron-3.5-super-vl-120b-a12b" in agents
+          assert "NVIDIA_API_KEY" in workflow
+          assert "timeout-minutes: 360" in workflow
           assert "Gemini" in prompt
           assert "agents.ask_zai(" in engine
-          print("Z.AI coding and Gemini visual review gate static checks passed.")
+          print("Z.AI generation, Gemini advisory and NVIDIA final-review checks passed.")
           PY
