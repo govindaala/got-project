@@ -30,6 +30,9 @@ VISUAL RULES (follow; no commentary):
 - Make the camera motion match sceneData.camera. If it requests a pan/dolly/tracking move, interpolate camera.position and camera.lookAt over time; a static camera is not acceptable.
 - For each scene, include a visible narrative progression across early, middle and late frames. The three samples must not be effectively identical.
 - Animate body parts and props through update(time, delta): walking/bobbing, arm swings, head turns, blinking if modeled, tree leaves moving, water/particles where suitable. Use smooth deterministic math such as Math.sin; do not use Math.random or any random source.
+- NEVER use Math.random, random(), crypto randomness, seeded pseudo-random helpers or any random source. Use fixed coordinates or deterministic trigonometric functions for placement and particles.
+- Guard every optional character/rig reference before animation; do not assume a rig key exists merely because another character has it.
+- Do not reference undeclared variables or animate objects that were not created in this function. Ensure the complete module runs in Chromium, not only that it passes Node syntax checking.
 - Camera framing must work for the supplied portrait or landscape aspect ratio. Keep important faces/action within safe margins. Use the supplied scene camera direction as guidance; camera position/lookAt may be changed.
 - Include a complete visually appealing first frame and a meaningful ending pose.
 - No titles, subtitles, captions, speech bubbles, logos or watermarks.
