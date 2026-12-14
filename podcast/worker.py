@@ -28,6 +28,56 @@ ROOT = Path(__file__).resolve().parent.parent
 GRAPH = "https://graph.facebook.com/v27.0"
 NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+OPENAI_COMPATIBLE_PROVIDERS = {
+    "GROK": ("XAI_API_KEY", "https://api.x.ai/v1/chat/completions", "grok-4.7"),
+    "META": ("META_MODEL_API_KEY", "https://api.meta.ai/v1/chat/completions", "muse-spark-1.3"),
+    "ZAI": ("ZAI_API_KEY", "https://api.z.ai/api/paas/v4/chat/completions", "glm-4.5-air"),
+    "GROQ": ("GROQ_API_KEY", "https://api.groq.com/openai/v1/chat/completions", "llama-3.3-70b-versatile"),
+}
+
+
+def available_ai_providers():
+    """Return only providers whose API credentials are present in this workflow."""
+    providers = []
+    if os.getenv("GEMINI_API_KEY", "").strip():
+        providers.append("GEMINI")
+    if os.getenv("NVIDIA_API_KEY", "").strip():
+        providers.append("NVIDIA")
+    for name, (secret_name, _, _) in OPENAI_COMPATIBLE_PROVIDERS.items():
+        if os.getenv(secret_name, "").strip():
+            providers.append(name)
+    return providers[:5]
+
+
+def openai_compatible_text(provider, prompt, history):
+    secret_name, endpoint, default_model = OPENAI_COMPATIBLE_PROVIDERS[provider]
+    key = need(secret_name)
+    model = os.getenv(provider + "_MODEL", default_model).strip()
+    messages = [{
+        "role": "system",
+        "content": (
+            "You are a participant in a scholarly, free-flow current-affairs roundtable. "
+            "Speak natural Indian English only, in a clear spoken style. Respond to the actual previous speaker; "
+            "you may agree, challenge, ask a short follow-up, add sourced context or make restrained satire. "
+            "Do not force a question-answer format. Be concise when reacting and detailed when explaining. "
+            "Distinguish verified facts, allegations and opinion. Never invent a source, date, statistic or quote. "
+            'Return JSON only: {"speech":"complete spoken English contribution","search_query":""}.'
+        )
+    }]
+    for item in history[-12:]:
+        role = "assistant" if item.get("speaker") == provider else "user"
+        messages.append({"role": role, "content": str(item.get("text", ""))})
+    messages.append({"role": "user", "content": prompt})
+    payload = {"model": model, "messages": messages, "temperature": 0.8, "max_tokens": 1000}
+    if provider == "GROK":
+        payload["search"] = True  # xAI web/X search is enabled for this participant.
+    response = post_with_retry(
+        endpoint, headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
+        json=payload,
+        timeout=90, label=provider + "_TEXT", attempts=1, retry_forever=False,
+    )
+    response.raise_for_status()
+    return response.json()["choices"][0]["message"]["content"]
 
 
 def need(name):
@@ -40,8 +90,9 @@ def need(name):
 def redact_text(value):
     """Remove known credentials and token-like URL parameters from diagnostic text."""
     message = str(value or "")
-    for name in ("GEMINI_API_KEY", "NVIDIA_API_KEY", "FB_TOKEN", "YT_TOKEN",
-                 "YT_TOKEN_JSON", "YT_CLIENT_SECRETS_JSON"):
+    for name in ("GEMINI_API_KEY", "NVIDIA_API_KEY", "GROQ_API_KEY", "XAI_API_KEY",
+                 "ZAI_API_KEY", "META_MODEL_API_KEY", "MICROSOFT_TRANSLATOR_KEY",
+                 "EXA_API_KEY", "FB_TOKEN", "YT_TOKEN", "YT_TOKEN_JSON", "YT_CLIENT_SECRETS_JSON"):
         secret = os.getenv(name, "").strip()
         if secret and len(secret) >= 6:
             message = message.replace(secret, "[REDACTED]")
@@ -126,7 +177,7 @@ def post_with_retry(url, *, headers=None, json=None, files=None, timeout=90,
                 detail = redact_text((response.text or "")[:1200].replace("\n", " "))
                 print(f"{label}_FINAL_HTTP_ERROR: HTTP {response.status_code}; {detail}", flush=True)
                 return response
-            delay, delay_source = _retry_delay_info(response, attempt)
+            delay, delay_source = 10.0, "fixed-interval"
             next_try = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(time.time() + delay))
             mode = "unlimited retry" if retry_forever else f"attempt {attempt}/{attempts}"
             reset_headers = _rate_limit_debug_headers(response)
@@ -135,7 +186,7 @@ def post_with_retry(url, *, headers=None, json=None, files=None, timeout=90,
         except requests.exceptions.RequestException as exc:
             if not retry_forever and attempt >= attempts:
                 raise
-            delay = _retry_delay(None, attempt)
+            delay = 10.0
             mode = "unlimited retry" if retry_forever else f"attempt {attempt}/{attempts}"
             print(f"{label}_RETRY: {type(exc).__name__}; {mode}; waiting {delay:.1f}s", flush=True)
             time.sleep(delay)
@@ -143,34 +194,62 @@ def post_with_retry(url, *, headers=None, json=None, files=None, timeout=90,
 
 
 def exa_search(query, count=5, freshness_days=7):
-    """Search Exa with indefinite retry so transient research outages do not end a run."""
-    key = need("EXA_API_KEY")
-    days = max(1, min(int(freshness_days), 30))
-    published_after = time.strftime(
-        "%Y-%m-%dT%H:%M:%S.000Z", time.gmtime(time.time() - days * 86400)
-    )
-    payload = {"query": query + " latest developments current news",
-               "type": "auto", "numResults": count,
-               "startPublishedDate": published_after,
-               "contents": {"text": {"maxCharacters": 2200}}}
-    attempt = 0
-    while True:
-        attempt += 1
+    """Best-effort public web research; bounded failures never stall the show."""
+    key = os.getenv("EXA_API_KEY", "").strip()
+    if not key:
+        print("EXA_SEARCH_SKIPPED: EXA_API_KEY is not configured.", flush=True)
+        return []
+    days = max(0, min(int(freshness_days), 3650))
+    payload = {
+        "query": query + " latest developments official documents court orders parliamentary records "
+                 "mainstream reporting independent journalism public social media discussion",
+        "type": "auto", "numResults": count,
+        "contents": {"text": {"maxCharacters": 2200}},
+    }
+    if days:
+        payload["startPublishedDate"] = time.strftime(
+            "%Y-%m-%dT%H:%M:%S.000Z", time.gmtime(time.time() - days * 86400)
+        )
+    for attempt in range(1, 4):
         try:
             response = post_with_retry(
                 "https://api.exa.ai/search",
                 headers={"x-api-key": key, "Content-Type": "application/json"},
-                json=payload, timeout=35, label="EXA_SEARCH", retry_forever=True,
+                json=payload, timeout=35, label="EXA_SEARCH", attempts=1, retry_forever=False,
             )
             response.raise_for_status()
             items = response.json().get("results", [])
-            return [{"title": x.get("title", ""), "url": x.get("url", ""),
-                     "published_date": x.get("publishedDate", ""),
-                     "text": (x.get("text") or "")[:2200]} for x in items]
+            return [{
+                "title": x.get("title", ""), "url": x.get("url", ""),
+                "published_date": x.get("publishedDate", ""),
+                "text": (x.get("text") or "")[:2200],
+            } for x in items]
         except Exception as exc:
-            delay = min(180, 10 * (2 ** min(attempt - 1, 4)))
-            print(f"EXA_SEARCH_RETRY: attempt={attempt}; error={type(exc).__name__}; waiting={delay}s; detail={redact_text(exc)}", flush=True)
-            time.sleep(delay)
+            print(f"EXA_SEARCH_RETRY: attempt={attempt}/3; error={type(exc).__name__}; waiting=10s; detail={redact_text(exc)}", flush=True)
+            if attempt < 3:
+                time.sleep(10)
+    print("EXA_SEARCH_UNAVAILABLE: continuing without fresh research results.", flush=True)
+    return []
+
+def research_bundle(topic):
+    """Combine fresh public reporting, primary records, independent analysis and public social discussion."""
+    searches = [
+        (topic + " latest news announcements government policy parliament", 7),
+        (topic + " official government documents court orders parliamentary records", 3650),
+        (topic + " independent journalists investigative reporting analysis interviews", 3650),
+        (topic + " public social media posts videos interviews debate satire viral claims fact check", 30),
+    ]
+    gathered, seen = [], set()
+    for query, freshness in searches:
+        for item in exa_search(query, 5, freshness_days=freshness):
+            url = item.get("url", "")
+            identity = url or (item.get("title", "") + item.get("published_date", ""))
+            if identity and identity not in seen:
+                seen.add(identity)
+                gathered.append(item)
+    print("RESEARCH_BUNDLE_READY: unique_sources={}".format(len(gathered)), flush=True)
+    return gathered
+
 
 def gemini_text(prompt, history):
     key = need("GEMINI_API_KEY")
@@ -184,7 +263,7 @@ def gemini_text(prompt, history):
         GEMINI_URL.format(model=model) + "?key=" + key,
         json={"contents": contents,
               "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json", "maxOutputTokens": 1200}},
-        timeout=90, label="GEMINI_TEXT", retry_forever=True,
+        timeout=90, label="GEMINI_TEXT", attempts=1, retry_forever=False,
     )
     response.raise_for_status()
     data = response.json()
@@ -207,10 +286,19 @@ def nvidia_text(prompt, history):
         NVIDIA_URL,
         headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
         json={"model": model, "messages": messages, "temperature": 0.8, "max_tokens": 1000},
-        timeout=90, label="NVIDIA_TEXT", retry_forever=True,
+        timeout=90, label="NVIDIA_TEXT", attempts=1, retry_forever=False,
     )
     response.raise_for_status()
     return response.json()["choices"][0]["message"]["content"]
+
+
+def provider_text(provider, prompt, history):
+    """Dispatch a text-generation request to one configured AI provider."""
+    if provider == "GEMINI":
+        return gemini_text(prompt, history)
+    if provider == "NVIDIA":
+        return nvidia_text(prompt, history)
+    return openai_compatible_text(provider, prompt, history)
 
 
 def parse_turn(raw):
@@ -244,61 +332,65 @@ def spoken_turn_is_complete(speech):
     return bool(tail) and tail[-1] in "।.!?…"
 
 
-def generate_complete_speech(speaker, prompt, history):
-    """Keep retrying the selected dialogue model until it returns a complete turn."""
-    attempt = 0
-    while True:
-        attempt += 1
+def generate_complete_speech(speaker, prompt, history, attempts=3):
+    """Try one AI a bounded number of times; caller can fail over to another speaker."""
+    for attempt in range(1, attempts + 1):
         try:
-            raw = gemini_text(prompt, history) if speaker == "GEMINI" else nvidia_text(prompt, history)
+            raw = provider_text(speaker, prompt, history)
             speech, search_query = parse_turn(raw)
             if spoken_turn_is_complete(speech):
                 words = len(re.findall(r"\S+", speech))
                 print(f"AI_SPEECH_VALIDATED: speaker={speaker}; chars={len(speech)}; words={words}; attempt={attempt}", flush=True)
                 return speech, search_query
-            print(f"AI_SPEECH_RETRY: speaker={speaker}; attempt={attempt}; reason=incomplete response", flush=True)
-            prompt += (
-                "\nThe previous output was incomplete. Start again and provide a complete 90-150 word response in English only. "
-                "Finish the final sentence. Return valid JSON only: "
-                '{"speech":"complete spoken English response","search_query":""}.'
-            )
+            raise ValueError("AI response was incomplete or invalid.")
         except Exception as exc:
-            delay = min(180, 10 * (2 ** min(attempt - 1, 4)))
-            print(f"AI_PROVIDER_RETRY: speaker={speaker}; attempt={attempt}; error={type(exc).__name__}; waiting={delay}s; detail={redact_text(exc)}", flush=True)
-            time.sleep(delay)
-            continue
-        time.sleep(min(30, 2 * min(attempt, 15)))
+            print(f"AI_PROVIDER_RETRY: speaker={speaker}; attempt={attempt}/{attempts}; error={type(exc).__name__}; waiting=10s; detail={redact_text(exc)}", flush=True)
+            if attempt < attempts:
+                time.sleep(10)
+    raise RuntimeError(f"{speaker} skipped after {attempts} failed attempts.")
 
 def generate_question_plan(topic, research, count=10, language="hi-IN"):
-    """Retry until Gemini returns the requested editorial discussion plan."""
+    """Generate editorial angles with bounded retries and a deterministic fallback."""
     profile = language_profile(language)
     prompt = (
-        "Create an editorial discussion-beat plan for a two-host current-affairs podcast in " + profile["name"] + ". "
+        "Create an editorial discussion-beat plan for a scholarly multi-AI current-affairs roundtable in " + profile["name"] + ". "
         "Topic: " + topic + "\nResearch: " + research[:9000] +
         "\nReturn exactly " + str(count) + " distinct editorial discussion beats, NOT questions. "
-        "Order them from the latest development and context to evidence, competing explanations, public impact, accountability and implications. "
-        "Each beat must be a short editorial statement/angle that can sustain free-flow discussion. Avoid duplicate beats, loaded assumptions and unverified allegations. "
-        'Return only JSON: {"questions":["short editorial discussion beat, not a question", "..."]}.'
+        "Cover current developments, background, official records, court/parliamentary context, mainstream and independent reporting, "
+        "public social-media claims (only when verifiable), competing explanations, public impact and accountability. "
+        "Return only JSON: {\"questions\":[\"short editorial angle\"]}."
     )
-    attempt = 0
-    while True:
-        attempt += 1
+    for attempt in range(1, 4):
         try:
             raw = gemini_text(prompt, [])
             fence = chr(96) * 3
             cleaned = re.sub(r"^\s*" + re.escape(fence) + r"(?:json)?|\s*" + re.escape(fence) + r"\s*$", "", raw.strip(), flags=re.I).strip()
             data = json.loads(cleaned)
-            questions = [str(q).strip() for q in data.get("questions", []) if str(q).strip()]
-            if len(questions) >= count:
-                questions = questions[:count]
-                print(f"QUESTION_PLAN_READY: count={len(questions)}; attempt={attempt}", flush=True)
-                return questions
-            raise ValueError(f"Expected {count} beats; received {len(questions)}.")
+            beats = [str(q).strip() for q in data.get("questions", []) if str(q).strip()]
+            if len(beats) >= count:
+                print(f"QUESTION_PLAN_READY: count={count}; attempt={attempt}", flush=True)
+                return beats[:count]
+            raise ValueError(f"Expected {count} beats; received {len(beats)}.")
         except Exception as exc:
-            delay = min(180, 10 * (2 ** min(attempt - 1, 4)))
-            print(f"QUESTION_PLAN_RETRY: attempt={attempt}; error={type(exc).__name__}; waiting={delay}s", flush=True)
-            time.sleep(delay)
-            prompt += "\nPrevious output was invalid. Return valid JSON with exactly " + str(count) + " complete editorial beats, not questions."
+            print(f"QUESTION_PLAN_RETRY: attempt={attempt}/3; error={type(exc).__name__}; waiting=10s", flush=True)
+            if attempt < 3:
+                time.sleep(10)
+    defaults = [
+        "सबसे ताज़ा घटनाक्रम और उसके पुष्ट तथ्य",
+        "पृष्ठभूमि: यह मुद्दा यहाँ तक कैसे पहुँचा",
+        "सरकारी घोषणा, नीति और आधिकारिक दस्तावेज़",
+        "संसद, न्यायालय और प्रशासनिक रिकॉर्ड का संदर्भ",
+        "मुख्यधारा मीडिया की रिपोर्टिंग और उसका विश्लेषण",
+        "स्वतंत्र पत्रकारों और खोजी रिपोर्टों से मिले तथ्य",
+        "सार्वजनिक सोशल मीडिया दावों की सत्यापन-जाँच",
+        "विपक्ष और आलोचकों के आरोप तथा उपलब्ध प्रमाण",
+        "सरकार/संबंधित पक्ष का जवाब और प्रतिप्रमाण",
+        "आम जनता पर प्रभाव और जवाबदेही के सवाल",
+        "विरोधाभास, अनुत्तरित प्रश्न और व्यंग्यात्मक दृष्टि",
+        "आगे क्या बदल सकता है और किन बातों पर नज़र रखनी चाहिए",
+    ]
+    print("QUESTION_PLAN_FALLBACK: using editorial template.", flush=True)
+    return [topic + " — " + defaults[i % len(defaults)] for i in range(count)]
 
 def make_turn(speaker, topic, history, research, host_model="GEMINI",
               host_instructions="", guest_instructions="", research_instructions="",
@@ -310,7 +402,9 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
     personal = host_instructions if is_host else guest_instructions
     profile = language_profile(language)
     beats = main_questions or [topic]
-    beat_index = min(len(history) // 2, len(beats) - 1)
+    configured = max(1, len(available_ai_providers()))
+    spoken_history = [item for item in history if item.get("speaker") != "AUDIENCE"]
+    beat_index = min(len(spoken_history) // configured, len(beats) - 1)
     active_beat = beats[beat_index]
 
     if discussion_mode == "same":
@@ -341,16 +435,18 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
         )
 
     instruction = (
-        "You are " + ("the lead host" if is_host else "the co-host") + " in a two-AI current-affairs podcast. Topic: " + topic + ". "
+        "You are " + ("the automatically selected moderator" if is_host else "one participant") + " in a multi-AI current-affairs roundtable. Topic: " + topic + ". "
         "SPEAKING LANGUAGE: ENGLISH ONLY. Speak natural Indian English with consistent pronunciation. Never speak Hindi or code-switch. "
         "Hindi is only for separate on-screen translated captions. Tone: " + tone + ".\n"
         "Current editorial angle: " + active_beat + ".\n"
-        "This is a free-flow co-host conversation, not a rigid interview. Respond naturally to the previous speaker. "
+        "This is a free-flow scholarly roundtable, not a rigid interview. Respond naturally to the previous speaker. " +
+        "Never overlap another voice or interrupt an audio turn; wait for the previous contribution to finish, then respond naturally. "
         "Add verified facts, context, examples, public impact, contradictions or restrained satire when useful. "
         "Agree or disagree with reasons; vary short reactions and detailed explanations. Do not force a question or summary every turn.\n"
         "Never invent facts, dates, statistics, allegations or quotations. Distinguish verified facts from allegations and opinion. "
         "Explain uncertainty and conflicting sources. Criticism and satire must address public claims and policies, not private individuals.\n"
-        "Discussion mode and stance: " + stance + "\n"
+        "Discussion mode and stance: " + stance + "\n" +
+        "Read the user's complete brief for the requested ideological lens (left, neutral, or right). Apply that lens as an editorial perspective, but never bend facts or omit material counter-evidence. If no lens is specified, remain evidence-led and balanced.\n"
         "Personal instructions: " + (personal or "Be factual, clear, conversational and engaging.") + "\n"
         "Research instructions: " + (research_instructions or "Use reliable sources for current facts.") + "\n"
         "Conversation history: " + json.dumps(history[-8:], ensure_ascii=False) + "\n"
@@ -668,8 +764,10 @@ def tts_chunk_pcm(text, voice, language="hi-IN", tone="conversational"):
                 return pcm
             except Exception as exc:
                 print(f"TTS_PROVIDER_FAILED: provider={provider}; cycle={cycle}; error={type(exc).__name__}; detail={redact_text(exc)}", flush=True)
-        delay = min(180, 10 * (2 ** min(cycle - 1, 4)))
-        print(f"TTS_PROVIDER_CYCLE_RETRY: speaker={voice}; cycle={cycle}; waiting={delay}s", flush=True)
+        if cycle >= 3:
+            raise RuntimeError("All TTS providers failed after three bounded cycles.")
+        delay = 10
+        print(f"TTS_PROVIDER_CYCLE_RETRY: speaker={voice}; cycle={cycle}/3; waiting={delay}s", flush=True)
         time.sleep(delay)
 
 def tts_pcm(text, voice, language="hi-IN", tone="conversational"):
@@ -736,11 +834,11 @@ def tts_pronunciation_text(text):
 
 
 def translate_turn_to_hindi(text):
-    """Translate locally with Argos; no Gemini or other translation API is called."""
+    """Use configured Microsoft Translator first, then local Argos fallback."""
     return translate_english_to_hindi(text)
 
-def _wrap_caption(text, width=31):
-    """Wrap Devanagari captions conservatively for the 535px text column."""
+def _wrap_caption(text, width=80):
+    """Wrap Devanagari captions for the full-width active-speaker panel."""
     words = str(text or "").split()
     lines, current = [], ""
     for word in words:
@@ -756,38 +854,79 @@ def _wrap_caption(text, width=31):
 
 
 def write_live_speaker_panels(history, overlay_dir):
-    """Refresh compact per-speaker captions; new turns push older lines upward."""
+    """Write only the currently active speaker and that speaker's latest Hindi turn."""
     overlay_dir = Path(overlay_dir)
     overlay_dir.mkdir(parents=True, exist_ok=True)
-    for speaker, filename in (("GEMINI", "gemini_hindi.txt"), ("NVIDIA", "nvidia_hindi.txt")):
-        entries = [item.get("hindi_text", "") for item in history
-                   if item.get("speaker") == speaker and item.get("hindi_text")]
-        lines = []
-        for entry in entries[-3:]:
-            lines.extend(_wrap_caption(entry, 31))
-            lines.append("")
-        # Ten lines at 29px with 10px spacing stay inside the 482px caption area.
-        # Keeping the newest lines makes each new turn visibly scroll older text upward.
-        content = "\n".join(lines[-10:]) or "बातचीत शुरू होने की प्रतीक्षा है..."
+    latest = next((item for item in reversed(history)
+                   if item.get("speaker") and item.get("speaker") != "AUDIENCE"), None)
+    speaker = str((latest or {}).get("speaker") or "चर्चा")
+    hindi = str((latest or {}).get("hindi_text") or "बातचीत शुरू होने की प्रतीक्षा है...")
+    for filename, content in (
+        ("current_speaker.txt", speaker),
+        ("current_hindi.txt", "\n".join(_wrap_caption(hindi, 80)[:10])),
+    ):
         target = overlay_dir / filename
         temp = target.with_suffix(".tmp")
         temp.write_text(content, encoding="utf-8")
         temp.replace(target)
 
 
+def choose_next_speaker(turn, providers, moderator, history):
+    """Moderator picks the most relevant next voice; deterministic rotation is the safe fallback."""
+    if not history:
+        return moderator
+    fallback = providers[turn % len(providers)]
+    prompt = (
+        "You are the roundtable moderator. Choose exactly one next speaker from this available list: "
+        + ", ".join(providers) + ". "
+        "Read the recent conversation and choose the participant best placed to add a new fact, challenge, counterpoint, "
+        "short reaction or useful explanation. Avoid repetitive consecutive turns unless a direct reply is necessary. "
+        "Do not generate dialogue. Return JSON only: {\"next_speaker\":\"one exact provider name\"}.\n"
+        + json.dumps(history[-6:], ensure_ascii=False)
+    )
+    try:
+        raw = provider_text(moderator, prompt, [])
+        cleaned = re.sub(r"^\s*" + re.escape(chr(96) * 3) + r"(?:json)?|\s*" + re.escape(chr(96) * 3) + r"\s*$", "", raw.strip(), flags=re.I).strip()
+        chosen = str(json.loads(cleaned).get("next_speaker", "")).strip().upper()
+        if chosen in providers:
+            print("MODERATOR_NEXT_SPEAKER: " + chosen, flush=True)
+            return chosen
+        raise ValueError("Moderator selected an unavailable participant.")
+    except Exception as exc:
+        print("MODERATOR_SCHEDULER_FALLBACK: error={}; selected={}".format(
+            type(exc).__name__, fallback
+        ), flush=True)
+        return fallback
+
+
 def prepare_audio_turn(turn, topic, history, research, output_dir, host_model="GEMINI",
                        host_instructions="", guest_instructions="", research_instructions="",
                        discussion_mode="neutral", host_ideology="", guest_ideology="",
                        language="hi-IN", tone="conversational", main_questions=None):
-    """Generate one AI turn and persist its synthesized PCM before it is needed."""
-    guest_model = "NVIDIA" if host_model == "GEMINI" else "GEMINI"
-    speaker = host_model if turn % 2 == 0 else guest_model
-    speech = make_turn(speaker, topic, history, research, host_model, host_instructions,
-                       guest_instructions, research_instructions, discussion_mode,
-                       host_ideology, guest_ideology, language, tone, main_questions)
+    """Generate one sequential roundtable turn, fail over across configured AIs, and persist PCM."""
+    providers = available_ai_providers()
+    if not providers:
+        raise RuntimeError("No AI provider credentials are configured.")
+    preferred = choose_next_speaker(turn, providers, host_model, history)
+    speaker = preferred
+    speech = ""
+    preferred_index = providers.index(preferred)
+    candidates = [preferred] + providers[preferred_index + 1:] + providers[:preferred_index]
+    for candidate in candidates:
+        try:
+            speech = make_turn(candidate, topic, history, research, host_model, host_instructions,
+                               guest_instructions, research_instructions, discussion_mode,
+                               host_ideology, guest_ideology, language, tone, main_questions)
+            if speech:
+                speaker = candidate
+                if candidate != preferred:
+                    print(f"AI_FAILOVER_SELECTED: preferred={preferred}; selected={candidate}", flush=True)
+                break
+        except Exception as exc:
+            print(f"AI_PARTICIPANT_SKIPPED: speaker={candidate}; error={type(exc).__name__}; detail={redact_text(exc)}", flush=True)
     if not speech:
-        raise RuntimeError(speaker + " returned an empty turn.")
-    voice = "HOST" if turn % 2 == 0 else "GUEST"
+        raise RuntimeError("All configured AI participants failed for this turn.")
+    voice = "HOST" if speaker == host_model else "GUEST"
     spoken_text = tts_pronunciation_text(speech) if language == "hi-IN" else speech
     translation_result = {}
     translation_thread = threading.Thread(
@@ -797,8 +936,8 @@ def prepare_audio_turn(turn, topic, history, research, output_dir, host_model="G
     translation_thread.start()
     pcm = tts_pcm(spoken_text, voice, language=language, tone=tone)
     seconds = pcm_duration_seconds(pcm)
-    translation_thread.join()
-    hindi_text = translation_result.get("text", "हिंदी अनुवाद तैयार हो रहा है।")
+    translation_thread.join(timeout=60)
+    hindi_text = translation_result.get("text") or "हिंदी अनुवाद अभी उपलब्ध नहीं है।"
     if seconds <= 0:
         raise RuntimeError("Edge TTS returned an empty audio segment.")
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -1061,8 +1200,8 @@ class RetryingLiveAudio:
                 if self.overlay_dir:
                     try:
                         caption_data = json.loads(Path(item).with_suffix(".json").read_text(encoding="utf-8"))
-                        if caption_data.get("speaker") in ("GEMINI", "NVIDIA"):
-                            self.overlay_history.append(caption_data)
+                        if caption_data.get("speaker") and caption_data.get("speaker") != "AUDIENCE":
+                            self.overlay_history = [caption_data]
                             write_live_speaker_panels(self.overlay_history, self.overlay_dir)
                     except Exception as exc:
                         print(f"{self.label}_CAPTION_UPDATE_WARNING: {type(exc).__name__}", flush=True)
@@ -1399,13 +1538,11 @@ def make_cover(path, topic):
     small = ImageFont.truetype(font_path, 34)
     hindi = ImageFont.truetype(hindi_path, 34) if Path(hindi_path).exists() else small
     draw.rounded_rectangle((35, 35, 1245, 685), radius=32, outline=(0, 185, 255), width=5)
-    draw.text((75, 90), "GEMINI  •  HOST", font=small, fill=(90, 190, 255))
-    draw.text((790, 90), "NVIDIA  •  GUEST", font=small, fill=(120, 235, 100))
-    draw.line((640, 150, 640, 560), fill=(70, 95, 140), width=3)
-    draw.text((80, 260), "AI PODCAST", font=font, fill="white")
-    draw.text((80, 350), "LIVE DEBATE", font=small, fill=(255, 205, 40))
-    draw.text((80, 450), topic[:42], font=hindi, fill="white")
-    draw.text((80, 610), "FACEBOOK LIVE  •  AI PODCAST", font=small, fill=(210, 225, 255))
+    draw.text((75, 90), "GOT AI ROUND TABLE", font=small, fill=(90, 190, 255))
+    draw.text((80, 230), "AI PODCAST", font=font, fill="white")
+    draw.text((80, 320), "LIVE DISCUSSION", font=small, fill=(255, 205, 40))
+    draw.text((80, 405), topic[:42], font=hindi, fill="white")
+    draw.text((80, 610), "FACEBOOK PROFILE LIVE", font=small, fill=(210, 225, 255))
     img.save(path)
 
 
@@ -1423,19 +1560,15 @@ def build_ffmpeg_command(targets, cover_path, duration_seconds=None, playback_sp
     ]
     if overlay_dir:
         overlay_dir = Path(overlay_dir)
-        left = str(overlay_dir / "gemini_hindi.txt").replace("\\", "/").replace(":", "\\:")
-        right = str(overlay_dir / "nvidia_hindi.txt").replace("\\", "/").replace(":", "\\:")
+        speaker_file = str(overlay_dir / "current_speaker.txt").replace("\\", "/").replace(":", "\\:")
+        hindi_file = str(overlay_dir / "current_hindi.txt").replace("\\", "/").replace(":", "\\:")
         font = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf"
         heading_font = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
         vf = (
-            "drawbox=x=35:y=135:w=590:h=545:color=black@0.90:t=fill,"
-            "drawbox=x=655:y=135:w=590:h=545:color=black@0.90:t=fill,"
-            "drawbox=x=35:y=135:w=590:h=545:color=0x39BDEB@0.95:t=3,"
-            "drawbox=x=655:y=135:w=590:h=545:color=0x8FEA75@0.95:t=3,"
-            "drawtext=fontfile=" + heading_font + ":text='GEMINI':fontcolor=0x65C8FF:fontsize=29:x=55:y=150,"
-            "drawtext=fontfile=" + heading_font + ":text='NVIDIA':fontcolor=0x8FEA75:fontsize=29:x=675:y=150,"
-            "drawtext=fontfile=" + font + ":textfile=" + left + ":reload=1:expansion=none:text_shaping=1:fontcolor=white:fontsize=29:line_spacing=10:x=55:y=198,"
-            "drawtext=fontfile=" + font + ":textfile=" + right + ":reload=1:expansion=none:text_shaping=1:fontcolor=white:fontsize=29:line_spacing=10:x=675:y=198,"
+            "drawbox=x=35:y=300:w=1210:h=385:color=black@0.90:t=fill,"
+            "drawbox=x=35:y=300:w=1210:h=385:color=0x39BDEB@0.95:t=3,"
+            "drawtext=fontfile=" + heading_font + ":textfile=" + speaker_file + ":reload=1:expansion=none:fontcolor=0x65C8FF:fontsize=25:x=65:y=318,"
+            "drawtext=fontfile=" + font + ":textfile=" + hindi_file + ":reload=1:expansion=none:text_shaping=1:fontcolor=white:fontsize=24:line_spacing=5:x=65:y=355,"
         )
         command[command.index("-vf") + 1] = vf + command[command.index("-vf") + 1]
     for target in targets:
@@ -1604,7 +1737,7 @@ def run():
     parser = argparse.ArgumentParser()
     parser.add_argument("--topic", default="आर्टिफिशियल इंटेलिजेंस भविष्य के लिए क्यों खतरनाक है?")
     parser.add_argument("--duration-minutes", type=int, default=10)
-    parser.add_argument("--host-model", choices=("GEMINI", "NVIDIA"), default="GEMINI")
+    parser.add_argument("--host-model", choices=("AUTO", "GEMINI", "NVIDIA", "GROQ", "GROK", "META", "ZAI"), default="AUTO")
     parser.add_argument("--host-instructions", default="")
     parser.add_argument("--guest-instructions", default="")
     parser.add_argument("--research-instructions", default="")
@@ -1627,6 +1760,18 @@ def run():
     parser.add_argument("--facebook-page-enabled", type=lambda value: value.lower() == "true", default=False)
     parser.add_argument("--facebook-profile-enabled", type=lambda value: value.lower() == "true", default=True)
     args = parser.parse_args()
+    configured_providers = available_ai_providers()
+    if not configured_providers:
+        raise RuntimeError("Configure at least one AI provider secret before running the podcast.")
+    if args.go_live and len(configured_providers) < 4:
+        raise RuntimeError("A public roundtable requires at least four configured AI providers. Add Grok, Meta Model API, Z.ai or Groq keys before Live.");
+    if args.host_model == "AUTO":
+        args.host_model = configured_providers[0]
+    if args.host_model not in configured_providers:
+        print("REQUESTED_HOST_UNAVAILABLE: falling back to first configured provider " + configured_providers[0], flush=True)
+        args.host_model = configured_providers[0]
+    print("AI_ROUNDTABLE_PROVIDERS: " + ", ".join(configured_providers), flush=True)
+    print("AI_ROUNDTABLE_MODERATOR: " + args.host_model, flush=True)
     if args.youtube_enabled or args.facebook_page_enabled or not args.facebook_profile_enabled:
         raise ValueError("This worker is locked to Facebook Personal Profile Live only. Enable Profile and disable YouTube/Page.")
     if not 1 <= args.duration_minutes <= 180:
@@ -1634,28 +1779,51 @@ def run():
     if not 0.5 <= args.playback_speed <= 2.0:
         raise ValueError("playback-speed must be between 0.5 and 2.0.")
     print("PODCAST_TOPIC: " + args.topic)
-    research = json.dumps(exa_search(args.topic, 8), ensure_ascii=False)
+    research = json.dumps(research_bundle(args.topic), ensure_ascii=False)
     questions = generate_question_plan(args.topic, research, args.question_count, args.language)
     print("DISCUSSION_SETTINGS: mode=" + args.discussion_mode + "; spoken_language=" + args.language +
           "; live_caption_language=hi-IN; tone=" + args.tone + "; planned_questions=" + str(len(questions)), flush=True)
     metadata_prompt = (
-        "इस पॉडकास्ट के लिए तथ्यपरक और आकर्षक SEO JSON बनाएँ। भाषा: " + language_profile(args.language)["name"] + "। विषय: " + args.topic +
+        "इस Facebook Profile Live चर्चा के लिए हिंदी में मजेदार, चुटीला और ध्यान खींचने वाला प्रचार-कैप्शन तैयार करें। "
+        "भाषा: सहज बोलचाल की हिंदी। विषय: " + args.topic +
         "\nरिसर्च: " + research[:10000] +
-        "\nविपक्ष के आरोप प्रमुखता से रखें, आरोप को प्रमाणित तथ्य न बताएं। शीर्षक 100 अक्षर से कम, "
-        "विवरण 2-3 वाक्य, hashtags 8-15, tags 10-20। वायरल होने की गारंटी न दें। "
+        "\nकैप्शन की पहली पंक्ति ऐसी हो कि स्क्रॉल करता व्यक्ति रुक जाए; हल्का व्यंग्य, बुद्धिमान हास्य और जिज्ञासा हो, "
+        "लेकिन व्यक्तिगत अपमान, गाली, झूठा सनसनीखेज दावा या अप्रमाणित आरोप न हो। "
+        "बताएँ कि चर्चा में किन बड़े सवालों, नीतियों, दावों और विरोधाभासों पर बात होगी। "
+        "शीर्षक 100 अक्षरों से कम, विवरण 2-4 छोटे वाक्य, विषय-संगत 8-15 hashtags और 10-20 search tags दें। " +
+        "किसी hashtag को trending तभी कहें जब ताज़ा शोध में उसके वर्तमान चलन का स्पष्ट प्रमाण हो; अन्यथा केवल प्रासंगिक hashtags दें। "
         "केवल JSON: {title, description, hashtags, tags}."
     )
-    try:
-        seo = json.loads(gemini_text(metadata_prompt, []))
-        title = str(seo.get("title") or (("GOT Podcast: " if args.language != "hi-IN" else "GOT चर्चा: ") + args.topic))[:100]
+    seo = None
+    for provider in configured_providers:
+        for attempt in range(1, 4):
+            try:
+                raw = provider_text(provider, metadata_prompt, [])
+                cleaned = re.sub(r"^\s*" + re.escape(chr(96) * 3) + r"(?:json)?|\s*" + re.escape(chr(96) * 3) + r"\s*$", "", raw.strip(), flags=re.I).strip()
+                seo = json.loads(cleaned)
+                if not isinstance(seo, dict):
+                    raise ValueError("SEO metadata response was not a JSON object.")
+                print("SEO_METADATA_PROVIDER: " + provider, flush=True)
+                break
+            except Exception as exc:
+                print("SEO_METADATA_RETRY: provider={}; attempt={}/3; error={}; waiting=10s".format(
+                    provider, attempt, type(exc).__name__
+                ), flush=True)
+                if attempt < 3:
+                    time.sleep(10)
+        if seo:
+            break
+    if seo:
+        title = str(seo.get("title") or ("आज की चर्चा: " + args.topic))[:100]
         hashtags = [str(x).replace(" ", "") for x in seo.get("hashtags", [])][:15]
         youtube_tags = [str(x) for x in seo.get("tags", [])][:30]
-        description = str(seo.get("description") or (("Research-based podcast discussion: " if args.language != "hi-IN" else "रिसर्च-आधारित हिंदी चर्चा: ") + args.topic))
+        description = str(seo.get("description") or ("रिसर्च-आधारित हिंदी चर्चा: " + args.topic))
         description += "\n\n" + " ".join(hashtags)
-    except Exception as exc:
-        print("SEO_METADATA_FALLBACK: " + type(exc).__name__, flush=True)
-        title = ("GOT चर्चा: " + args.topic)[:100]
-        description = "रिसर्च-आधारित हिंदी चर्चा: " + args.topic
+    else:
+        print("SEO_METADATA_FALLBACK: all configured AI providers unavailable.", flush=True)
+        title = ("आज की चर्चा: " + args.topic)[:100]
+        description = ("खबरों का पोस्टमार्टम, दावों की पड़ताल और थोड़े तीखे सवाल! 😄\n\n" +
+                       "आज की चर्चा: " + args.topic + "\n\nतथ्य, तर्क और जरूरी व्यंग्य—लाइव जुड़िए और अपनी राय रखिए।")
         youtube_tags, hashtags = [], []
     print("SEO_TITLE: " + title, flush=True)
     print("SEO_HASHTAGS: " + " ".join(hashtags), flush=True)
@@ -1679,24 +1847,26 @@ def run():
     try:
         if not args.go_live:
             print("DRY_RUN: No Facebook/YouTube broadcast will be created.")
+            test_audio_dir.mkdir(parents=True, exist_ok=True)
             for turn in range(args.turns):
-                guest_model = "NVIDIA" if args.host_model == "GEMINI" else "GEMINI"
-                speaker = args.host_model if turn % 2 == 0 else guest_model
-                speech = make_turn(speaker, args.topic, history, research, args.host_model,
-                                   args.host_instructions, args.guest_instructions, args.research_instructions,
-                                   args.discussion_mode, args.host_ideology, args.guest_ideology,
-                                   args.language, args.tone, questions)
-                if not speech:
-                    raise RuntimeError(speaker + " returned an empty turn.")
-                history.append({"speaker": speaker, "text": speech})
-                voice = "HOST" if turn % 2 == 0 else "GUEST"
-                spoken_text = tts_pronunciation_text(speech) if args.language == "hi-IN" else speech
-                pcm = tts_pcm(spoken_text, voice, language=args.language, tone=args.tone)
-                audio = pcm_to_mp3(pcm)
-                output = test_audio_dir / (speaker.lower() + ".mp3")
-                test_audio_dir.mkdir(parents=True, exist_ok=True)
+                # Use the same moderator selection, bounded provider failover,
+                # speaker-specific voice role, and translation path as a Live turn.
+                pcm_path, seconds = prepare_audio_turn(
+                    turn, args.topic, history, research, prepared_dir,
+                    args.host_model, args.host_instructions, args.guest_instructions,
+                    args.research_instructions, args.discussion_mode,
+                    args.host_ideology, args.guest_ideology,
+                    args.language, args.tone, questions,
+                )
+                speaker = history[-1]["speaker"]
+                audio = pcm_to_mp3(pcm_path.read_bytes())
+                output = test_audio_dir / f"turn_{turn + 1:02d}_{speaker.lower()}.mp3"
                 output.write_bytes(audio)
-                print(f"TTS_SAMPLE_READY: {output.name} ({len(audio)} bytes)")
+                print(
+                    f"TTS_SAMPLE_READY: {output.name} ({len(audio)} bytes); "
+                    f"speaker={speaker}; duration={seconds:.1f}s",
+                    flush=True,
+                )
             print(f"PODCAST_TURNS_COMPLETED: {args.turns}")
             return
 
@@ -1861,7 +2031,8 @@ def run():
         # The archive is rendered after the live audio has been generated; it retains subtitles.
         subtitle_path = prepared_dir / "episode_subtitles.srt"
         subtitle_language = args.language if args.subtitle_language == "same" else args.subtitle_language
-        subtitle_history = history if subtitle_language == args.language else translate_transcript(history, subtitle_language)
+        spoken_history = [item for item in history if item.get("speaker") != "AUDIENCE"]
+        subtitle_history = spoken_history if subtitle_language == args.language else translate_transcript(spoken_history, subtitle_language)
         write_hindi_srt(subtitle_history, turn_durations, subtitle_path, args.playback_speed, subtitle_language)
         episode_mp4 = prepared_dir / "got_ai_podcast_episode.mp4"
         render_episode_mp4(initial_files, cover, subtitle_path, episode_mp4,
@@ -1895,7 +2066,7 @@ def run():
         summary_path = os.getenv("GITHUB_STEP_SUMMARY")
         if summary_path:
             with open(summary_path, "a", encoding="utf-8") as summary:
-                summary.write("\\n".join(summary_lines) + "\\n")
+                summary.write("\n".join(summary_lines) + "\n")
         successful = [name for name, result in outcomes.items()
                       if result.get("status") in ("Live stream completed", "Normal video uploaded")]
         if not successful:
