@@ -111,7 +111,7 @@ class ProviderPool:
         response = self.gemini.models.generate_content(
             model=self.gemini_model,
             contents=content,
-            config=types.GenerateContentConfig(temperature=0.1, max_output_tokens=3500, response_mime_type="application/json"),
+            config=types.GenerateContentConfig(temperature=0.1, max_output_tokens=1800, response_mime_type="application/json"),
         )
         result = (response.text or "").strip()
         if not result:
