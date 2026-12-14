@@ -635,6 +635,7 @@ def render_scene(
                          .replace("__SCENE_JSON__", json.dumps(scene_data, ensure_ascii=False, indent=2))
                          .replace("__MODULE_SOURCE__", rendered_scene_module)
         )
+        review_prompt += "\n\nSHARED CHARACTER FACTORY SOURCE (also part of the scene implementation):\n" + characters_module
         review_prompt += (
             f"\n\nREVIEW CYCLE: {attempt}. "
             "The attached images are actual early, middle and late rendered frames. "
