@@ -287,6 +287,15 @@ def nvidia_text(prompt, history):
     return response.json()["choices"][0]["message"]["content"]
 
 
+def provider_text(provider, prompt, history):
+    """Dispatch a text-generation request to one configured AI provider."""
+    if provider == "GEMINI":
+        return gemini_text(prompt, history)
+    if provider == "NVIDIA":
+        return nvidia_text(prompt, history)
+    return openai_compatible_text(provider, prompt, history)
+
+
 def parse_turn(raw):
     """Parse model output without silently truncating malformed JSON into spoken text."""
     text = (raw or "").strip()
@@ -322,12 +331,7 @@ def generate_complete_speech(speaker, prompt, history, attempts=3):
     """Try one AI a bounded number of times; caller can fail over to another speaker."""
     for attempt in range(1, attempts + 1):
         try:
-            if speaker == "GEMINI":
-                raw = gemini_text(prompt, history)
-            elif speaker == "NVIDIA":
-                raw = nvidia_text(prompt, history)
-            else:
-                raw = openai_compatible_text(speaker, prompt, history)
+            raw = provider_text(speaker, prompt, history)
             speech, search_query = parse_turn(raw)
             if spoken_turn_is_complete(speech):
                 words = len(re.findall(r"\S+", speech))
@@ -1752,18 +1756,36 @@ def run():
         "शीर्षक 100 अक्षरों से कम, विवरण 2-4 छोटे वाक्य, विषय-संगत 8-15 hashtags और 10-20 search tags दें। "
         "केवल JSON: {title, description, hashtags, tags}."
     )
-    try:
-        seo = json.loads(gemini_text(metadata_prompt, []))
-        title = str(seo.get("title") or (("GOT Podcast: " if args.language != "hi-IN" else "GOT चर्चा: ") + args.topic))[:100]
+    seo = None
+    for provider in configured_providers:
+        for attempt in range(1, 4):
+            try:
+                raw = provider_text(provider, metadata_prompt, [])
+                cleaned = re.sub(r"^\\s*" + re.escape(chr(96) * 3) + r"(?:json)?|\\s*" + re.escape(chr(96) * 3) + r"\\s*$", "", raw.strip(), flags=re.I).strip()
+                seo = json.loads(cleaned)
+                if not isinstance(seo, dict):
+                    raise ValueError("SEO metadata response was not a JSON object.")
+                print("SEO_METADATA_PROVIDER: " + provider, flush=True)
+                break
+            except Exception as exc:
+                print("SEO_METADATA_RETRY: provider={}; attempt={}/3; error={}; waiting=10s".format(
+                    provider, attempt, type(exc).__name__
+                ), flush=True)
+                if attempt < 3:
+                    time.sleep(10)
+        if seo:
+            break
+    if seo:
+        title = str(seo.get("title") or ("आज की चर्चा: " + args.topic))[:100]
         hashtags = [str(x).replace(" ", "") for x in seo.get("hashtags", [])][:15]
         youtube_tags = [str(x) for x in seo.get("tags", [])][:30]
-        description = str(seo.get("description") or (("Research-based podcast discussion: " if args.language != "hi-IN" else "रिसर्च-आधारित हिंदी चर्चा: ") + args.topic))
-        description += "\n\n" + " ".join(hashtags)
-    except Exception as exc:
-        print("SEO_METADATA_FALLBACK: " + type(exc).__name__, flush=True)
+        description = str(seo.get("description") or ("रिसर्च-आधारित हिंदी चर्चा: " + args.topic))
+        description += "\\n\\n" + " ".join(hashtags)
+    else:
+        print("SEO_METADATA_FALLBACK: all configured AI providers unavailable.", flush=True)
         title = ("आज की चर्चा: " + args.topic)[:100]
-        description = ("खबरों का पोस्टमार्टम, दावों की पड़ताल और थोड़े तीखे सवाल! 😄\n\n" +
-                       "आज की चर्चा: " + args.topic + "\n\nतथ्य, तर्क और जरूरी व्यंग्य—लाइव जुड़िए और अपनी राय रखिए।")
+        description = ("खबरों का पोस्टमार्टम, दावों की पड़ताल और थोड़े तीखे सवाल! 😄\\n\\n" +
+                       "आज की चर्चा: " + args.topic + "\\n\\nतथ्य, तर्क और जरूरी व्यंग्य—लाइव जुड़िए और अपनी राय रखिए।")
         youtube_tags, hashtags = [], []
     print("SEO_TITLE: " + title, flush=True)
     print("SEO_HASHTAGS: " + " ".join(hashtags), flush=True)
