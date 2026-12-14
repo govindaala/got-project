@@ -28,6 +28,52 @@ ROOT = Path(__file__).resolve().parent.parent
 GRAPH = "https://graph.facebook.com/v27.0"
 NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+OPENAI_COMPATIBLE_PROVIDERS = {
+    "GROQ": ("GROQ_API_KEY", "https://api.groq.com/openai/v1/chat/completions", "llama-3.3-70b-versatile"),
+    "GROK": ("XAI_API_KEY", "https://api.x.ai/v1/chat/completions", "grok-3-mini"),
+    "ZAI": ("ZAI_API_KEY", "https://api.z.ai/api/paas/v4/chat/completions", "glm-4.5-air"),
+}
+
+
+def available_ai_providers():
+    """Return only providers whose API credentials are present in this workflow."""
+    providers = []
+    if os.getenv("GEMINI_API_KEY", "").strip():
+        providers.append("GEMINI")
+    if os.getenv("NVIDIA_API_KEY", "").strip():
+        providers.append("NVIDIA")
+    for name, (secret_name, _, _) in OPENAI_COMPATIBLE_PROVIDERS.items():
+        if os.getenv(secret_name, "").strip():
+            providers.append(name)
+    return providers
+
+
+def openai_compatible_text(provider, prompt, history):
+    secret_name, endpoint, default_model = OPENAI_COMPATIBLE_PROVIDERS[provider]
+    key = need(secret_name)
+    model = os.getenv(provider + "_MODEL", default_model).strip()
+    messages = [{
+        "role": "system",
+        "content": (
+            "You are a participant in a scholarly, free-flow current-affairs roundtable. "
+            "Speak natural Indian English only, in a clear spoken style. Respond to the actual previous speaker; "
+            "you may agree, challenge, ask a short follow-up, add sourced context or make restrained satire. "
+            "Do not force a question-answer format. Be concise when reacting and detailed when explaining. "
+            "Distinguish verified facts, allegations and opinion. Never invent a source, date, statistic or quote. "
+            'Return JSON only: {"speech":"complete spoken English contribution","search_query":""}.'
+        )
+    }]
+    for item in history[-12:]:
+        role = "assistant" if item.get("speaker") == provider else "user"
+        messages.append({"role": role, "content": str(item.get("text", ""))})
+    messages.append({"role": "user", "content": prompt})
+    response = post_with_retry(
+        endpoint, headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
+        json={"model": model, "messages": messages, "temperature": 0.8, "max_tokens": 1000},
+        timeout=90, label=provider + "_TEXT", attempts=3, retry_forever=False,
+    )
+    response.raise_for_status()
+    return response.json()["choices"][0]["message"]["content"]
 
 
 def need(name):
@@ -184,7 +230,7 @@ def gemini_text(prompt, history):
         GEMINI_URL.format(model=model) + "?key=" + key,
         json={"contents": contents,
               "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json", "maxOutputTokens": 1200}},
-        timeout=90, label="GEMINI_TEXT", retry_forever=True,
+        timeout=90, label="GEMINI_TEXT", attempts=3, retry_forever=False,
     )
     response.raise_for_status()
     data = response.json()
@@ -207,7 +253,7 @@ def nvidia_text(prompt, history):
         NVIDIA_URL,
         headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
         json={"model": model, "messages": messages, "temperature": 0.8, "max_tokens": 1000},
-        timeout=90, label="NVIDIA_TEXT", retry_forever=True,
+        timeout=90, label="NVIDIA_TEXT", attempts=3, retry_forever=False,
     )
     response.raise_for_status()
     return response.json()["choices"][0]["message"]["content"]
@@ -248,7 +294,12 @@ def generate_complete_speech(speaker, prompt, history, attempts=3):
     """Try one AI a bounded number of times; caller can fail over to another speaker."""
     for attempt in range(1, attempts + 1):
         try:
-            raw = gemini_text(prompt, history) if speaker == "GEMINI" else nvidia_text(prompt, history)
+            if speaker == "GEMINI":
+                raw = gemini_text(prompt, history)
+            elif speaker == "NVIDIA":
+                raw = nvidia_text(prompt, history)
+            else:
+                raw = openai_compatible_text(speaker, prompt, history)
             speech, search_query = parse_turn(raw)
             if spoken_turn_is_complete(speech):
                 words = len(re.findall(r"\S+", speech))
@@ -333,11 +384,11 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
         )
 
     instruction = (
-        "You are " + ("the lead host" if is_host else "the co-host") + " in a two-AI current-affairs podcast. Topic: " + topic + ". "
+        "You are " + ("the automatically selected moderator" if is_host else "one participant") + " in a multi-AI current-affairs roundtable. Topic: " + topic + ". "
         "SPEAKING LANGUAGE: ENGLISH ONLY. Speak natural Indian English with consistent pronunciation. Never speak Hindi or code-switch. "
         "Hindi is only for separate on-screen translated captions. Tone: " + tone + ".\n"
         "Current editorial angle: " + active_beat + ".\n"
-        "This is a free-flow co-host conversation, not a rigid interview. Respond naturally to the previous speaker. "
+        "This is a free-flow scholarly roundtable, not a rigid interview. Respond naturally to the previous speaker. "
         "Add verified facts, context, examples, public impact, contradictions or restrained satire when useful. "
         "Agree or disagree with reasons; vary short reactions and detailed explanations. Do not force a question or summary every turn.\n"
         "Never invent facts, dates, statistics, allegations or quotations. Distinguish verified facts from allegations and opinion. "
@@ -769,12 +820,15 @@ def prepare_audio_turn(turn, topic, history, research, output_dir, host_model="G
                        host_instructions="", guest_instructions="", research_instructions="",
                        discussion_mode="neutral", host_ideology="", guest_ideology="",
                        language="hi-IN", tone="conversational", main_questions=None):
-    """Generate one AI turn and persist its synthesized PCM before it is needed."""
-    guest_model = "NVIDIA" if host_model == "GEMINI" else "GEMINI"
-    preferred = host_model if turn % 2 == 0 else guest_model
+    """Generate one sequential roundtable turn, fail over across configured AIs, and persist PCM."""
+    providers = available_ai_providers()
+    if not providers:
+        raise RuntimeError("No AI provider credentials are configured.")
+    preferred = providers[turn % len(providers)]
     speaker = preferred
     speech = ""
-    for candidate in (preferred, guest_model if preferred == host_model else host_model):
+    candidates = providers[turn % len(providers):] + providers[:turn % len(providers)]
+    for candidate in candidates:
         try:
             speech = make_turn(candidate, topic, history, research, host_model, host_instructions,
                                guest_instructions, research_instructions, discussion_mode,
@@ -788,7 +842,7 @@ def prepare_audio_turn(turn, topic, history, research, output_dir, host_model="G
             print(f"AI_PARTICIPANT_SKIPPED: speaker={candidate}; error={type(exc).__name__}; detail={redact_text(exc)}", flush=True)
     if not speech:
         raise RuntimeError("All configured AI participants failed for this turn.")
-    voice = "HOST" if turn % 2 == 0 else "GUEST"
+    voice = "HOST" if speaker == host_model else "GUEST"
     spoken_text = tts_pronunciation_text(speech) if language == "hi-IN" else speech
     translation_result = {}
     translation_thread = threading.Thread(
@@ -1599,7 +1653,7 @@ def run():
     parser = argparse.ArgumentParser()
     parser.add_argument("--topic", default="आर्टिफिशियल इंटेलिजेंस भविष्य के लिए क्यों खतरनाक है?")
     parser.add_argument("--duration-minutes", type=int, default=10)
-    parser.add_argument("--host-model", choices=("GEMINI", "NVIDIA"), default="GEMINI")
+    parser.add_argument("--host-model", choices=("AUTO", "GEMINI", "NVIDIA", "GROQ", "GROK", "ZAI"), default="AUTO")
     parser.add_argument("--host-instructions", default="")
     parser.add_argument("--guest-instructions", default="")
     parser.add_argument("--research-instructions", default="")
@@ -1622,6 +1676,16 @@ def run():
     parser.add_argument("--facebook-page-enabled", type=lambda value: value.lower() == "true", default=False)
     parser.add_argument("--facebook-profile-enabled", type=lambda value: value.lower() == "true", default=True)
     args = parser.parse_args()
+    configured_providers = available_ai_providers()
+    if not configured_providers:
+        raise RuntimeError("Configure at least one AI provider secret before running the podcast.")
+    if args.host_model == "AUTO":
+        args.host_model = configured_providers[0]
+    if args.host_model not in configured_providers:
+        print("REQUESTED_HOST_UNAVAILABLE: falling back to first configured provider " + configured_providers[0], flush=True)
+        args.host_model = configured_providers[0]
+    print("AI_ROUNDTABLE_PROVIDERS: " + ", ".join(configured_providers), flush=True)
+    print("AI_ROUNDTABLE_MODERATOR: " + args.host_model, flush=True)
     if args.youtube_enabled or args.facebook_page_enabled or not args.facebook_profile_enabled:
         raise ValueError("This worker is locked to Facebook Personal Profile Live only. Enable Profile and disable YouTube/Page.")
     if not 1 <= args.duration_minutes <= 180:
@@ -1679,8 +1743,8 @@ def run():
         if not args.go_live:
             print("DRY_RUN: No Facebook/YouTube broadcast will be created.")
             for turn in range(args.turns):
-                guest_model = "NVIDIA" if args.host_model == "GEMINI" else "GEMINI"
-                speaker = args.host_model if turn % 2 == 0 else guest_model
+                providers = available_ai_providers()
+                speaker = providers[turn % len(providers)]
                 speech = make_turn(speaker, args.topic, history, research, args.host_model,
                                    args.host_instructions, args.guest_instructions, args.research_instructions,
                                    args.discussion_mode, args.host_ideology, args.guest_ideology,
