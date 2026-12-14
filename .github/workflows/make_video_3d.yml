@@ -129,7 +129,8 @@ jobs:
             build/html/threejs/**/*.jpg
             build/html/threejs/**/*.png
             build/html/threejs/**/*.txt
-            build/html/threejs/**/gemini_advisory_attempt_*.json\n            build/html/threejs/**/nvidia_final_review_attempt_*.json
+            build/html/threejs/**/gemini_advisory_attempt_*.json
+            build/html/threejs/**/nvidia_final_review_attempt_*.json
             build/html/threejs/**/module_validation_failure_*.json
             build/clips/*.mp4
             build/audio/*
