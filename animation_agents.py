@@ -207,14 +207,20 @@ class ProviderPool:
         raise RuntimeError(task + ": all AI providers failed. " + " | ".join(failures))
 
 def parse_json(text: str) -> Any:
+    """Parse the first complete JSON value, allowing harmless surrounding prose."""
     raw = (text or "").strip()
     raw = re.sub(r"^\s*```(?:json)?\s*", "", raw, flags=re.I)
     raw = re.sub(r"\s*```\s*$", "", raw)
     start_candidates = [p for p in (raw.find("{"), raw.find("[")) if p >= 0]
     if not start_candidates:
         raise ValueError("AI response contains no JSON object or array")
+
     start = min(start_candidates)
-    end = max(raw.rfind("}"), raw.rfind("]"))
-    if end < start:
-        raise ValueError("AI response contains incomplete JSON")
-    return json.loads(raw[start:end + 1])
+    try:
+        value, _end = json.JSONDecoder().raw_decode(raw[start:])
+        return value
+    except json.JSONDecodeError as exc:
+        # Preserve the precise parser location for the story-generation repair prompt.
+        raise json.JSONDecodeError(
+            exc.msg, raw, start + exc.pos
+        ) from exc
