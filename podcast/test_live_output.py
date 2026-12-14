@@ -11,15 +11,17 @@ import tempfile
 
 
 class LiveOutputTests(unittest.TestCase):
-    def test_ai_provider_uses_three_fixed_ten_second_attempts_before_failover(self):
+    def test_ai_provider_tries_distinct_models_before_failover(self):
         from unittest.mock import patch
-        with patch("worker.gemini_text", side_effect=RuntimeError("provider down")) as generate:
+        with patch("worker.provider_model_candidates", return_value=["model-one", "model-two"]), \
+             patch("worker.provider_text", side_effect=RuntimeError("provider down")) as generate:
             with patch("worker.time.sleep") as sleep:
-                with self.assertRaisesRegex(RuntimeError, "skipped after 3"):
+                with self.assertRaisesRegex(RuntimeError, "skipped after trying 2 model"):
                     generate_complete_speech("GEMINI", "prompt", [], attempts=3)
-        self.assertEqual(generate.call_count, 3)
-        self.assertEqual(sleep.call_count, 2)
-        self.assertEqual([call.args[0] for call in sleep.call_args_list], [10, 10])
+        self.assertEqual(generate.call_count, 2)
+        self.assertEqual([call.kwargs["model"] for call in generate.call_args_list], ["model-one", "model-two"])
+        self.assertEqual(sleep.call_count, 1)
+        self.assertEqual(sleep.call_args_list[0].args[0], 2)
 
     def test_edge_tts_keeps_native_devanagari_hindi(self):
         # Edge TTS receives Hindi in its native script; no transliteration step.
