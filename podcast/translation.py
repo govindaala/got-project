@@ -1,4 +1,4 @@
-"""Offline English-to-Hindi translation using the open-source Argos Translate model."""
+"""English-to-Hindi translation with Microsoft Azure AI Translator and local Argos fallback."""
 import re
 import threading
 import time
