@@ -52,7 +52,7 @@ The discussion brief is supplied at workflow run time. It may include topic, bac
 - In debate mode, challenge claims with evidence and let the other participant finish before responding.
 - The requested episode duration determines how many discussion beats can be covered; report the number actually covered.
 ## Output
-- Each spoken turn should generally be 90-150 English words.
+- Each spoken turn should generally be 90-150 words in the selected spoken language.
 - Do not promise virality or make misleading clickbait claims.
 - SEO title, caption, tags and hashtags must accurately describe the actual episode and research.
 
