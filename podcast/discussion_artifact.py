@@ -27,9 +27,9 @@ def read_brief():
 
 def main():
     providers = available_ai_providers()
-    if len(providers) < 3:
+    if len(providers) < 4:
         raise RuntimeError(
-            "Hindi roundtable needs at least 3 configured providers; found: "
+            "Hindi roundtable needs at least 4 configured providers; found: "
             + ", ".join(providers)
         )
 
@@ -49,30 +49,43 @@ def main():
     records = []
     turns = int(os.getenv("DISCUSSION_TURNS", "20"))
     for index in range(turns):
-        speaker = choose_next_speaker(index, providers, moderator, history)
-        speech = make_turn(
-            speaker=speaker,
-            topic=topic,
-            history=history,
-            research=full_context,
-            host_model=moderator,
-            host_instructions="आप संचालक/प्रतिभागी हैं। दस्तावेजों के आधार पर तीखे लेकिन निष्पक्ष सवाल उठाएं।",
-            guest_instructions="अपनी निर्धारित विशेषज्ञ भूमिका निभाएं। पिछले वक्ता की बात का जवाब दें, केवल नया कोण जोड़ें।",
-            research_instructions=(
-                "साझा केस फाइल में दिए RTI नंबर/उत्तर उपयोगकर्ता द्वारा बताए गए हैं। "
-                "उन्हें मूल दस्तावेज से स्वतंत्र सत्यापन न होने पर 'उपलब्ध कराए गए RTI सार के अनुसार' कहें। "
-                "कानूनी पैरा नंबरों की पुष्टि करें; जीत की संभावना या दोषसिद्धि का प्रतिशत न बताएं। "
-                "जिला/तहसील/गांव का नाम न लें; केवल मध्य प्रदेश कहें।"
-            ),
-            discussion_mode="debate",
-            host_ideology="किसान-केंद्रित आलोचनात्मक दृष्टिकोण; प्रशासन और नीति की जवाबदेही पर सवाल",
-            guest_ideology="सरकार/बीमा कंपनी के संभावित तर्क ईमानदारी से रखें; फिर रिकॉर्ड से जांचें",
-            language="hi-IN",
-            tone="debate",
-            main_questions=beats,
-        )
+        preferred = choose_next_speaker(index, providers, moderator, history)
+        preferred_index = providers.index(preferred)
+        candidates = [preferred] + providers[preferred_index + 1:] + providers[:preferred_index]
+        speech = ""
+        speaker = preferred
+        last_error = None
+        for candidate in candidates:
+            try:
+                speech = make_turn(
+                    speaker=candidate,
+                    topic=topic,
+                    history=history,
+                    research=full_context,
+                    host_model=moderator,
+                    host_instructions="आप संचालक/प्रतिभागी हैं। दस्तावेजों के आधार पर तीखे लेकिन निष्पक्ष सवाल उठाएं।",
+                    guest_instructions="अपनी निर्धारित विशेषज्ञ भूमिका निभाएं। पिछले वक्ता की बात का जवाब दें, केवल नया कोण जोड़ें।",
+                    research_instructions=(
+                        "साझा केस फाइल में दिए RTI नंबर/उत्तर उपयोगकर्ता द्वारा बताए गए हैं। "
+                        "उन्हें मूल दस्तावेज से स्वतंत्र सत्यापन न होने पर 'उपलब्ध कराए गए RTI सार के अनुसार' कहें। "
+                        "कानूनी पैरा नंबरों की पुष्टि करें; जीत की संभावना या दोषसिद्धि का प्रतिशत न बताएं। "
+                        "जिला/तहसील/गांव का नाम न लें; केवल मध्य प्रदेश कहें।"
+                    ),
+                    discussion_mode="debate",
+                    host_ideology="किसान-केंद्रित आलोचनात्मक दृष्टिकोण; प्रशासन और नीति की जवाबदेही पर सवाल",
+                    guest_ideology="सरकार/बीमा कंपनी के संभावित तर्क ईमानदारी से रखें; फिर रिकॉर्ड से जांचें",
+                    language="hi-IN",
+                    tone="debate",
+                    main_questions=beats,
+                )
+                if speech:
+                    speaker = candidate
+                    break
+            except Exception as exc:
+                last_error = exc
+                print(f"DISCUSSION_PROVIDER_FAILOVER: provider={candidate}; error={type(exc).__name__}", flush=True)
         if not speech:
-            raise RuntimeError(f"Empty dialogue from {speaker} at turn {index + 1}")
+            raise RuntimeError(f"All configured providers failed at turn {index + 1}: {last_error}")
         record = {
             "turn": index + 1,
             "speaker": speaker,
