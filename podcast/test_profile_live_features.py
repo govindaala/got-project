@@ -11,10 +11,10 @@ class ProfileLiveFeatureTests(unittest.TestCase):
         from unittest.mock import patch
         values = {
             "GEMINI_API_KEY": "g", "NVIDIA_API_KEY": "n",
-            "GROQ_API_KEY": "q", "XAI_API_KEY": "x", "ZAI_API_KEY": "z", "META_MODEL_API_KEY": "m",
+            "GROQ_API_KEY": "q", "ZAI_API_KEY": "z", "META_MODEL_API_KEY": "m",
         }
         with patch.dict(os.environ, values, clear=True):
-            self.assertEqual(available_ai_providers(), ["GEMINI", "NVIDIA", "GROK", "META", "ZAI"])
+            self.assertEqual(available_ai_providers(), ["GEMINI", "NVIDIA", "META", "ZAI", "GROQ"])
         with patch.dict(os.environ, {"NVIDIA_API_KEY": "n"}, clear=True):
             self.assertEqual(available_ai_providers(), ["NVIDIA"])
 
