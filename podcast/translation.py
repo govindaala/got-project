@@ -78,9 +78,9 @@ def translate_english_to_hindi(text):
         except Exception as exc:
             with _TRANSLATOR_LOCK:
                 _TRANSLATOR = None
-            delay = min(180, 5 * (2 ** min(attempt - 1, 5)))
+            delay = 10
             print(
-                "ARGOS_HINDI_TRANSLATION_RETRY: attempt={}; error={}; waiting={}s".format(
+                "ARGOS_HINDI_TRANSLATION_RETRY: attempt={}; error={}; waiting={}s (fixed interval)".format(
                     attempt, type(exc).__name__, delay
                 ),
                 flush=True,
