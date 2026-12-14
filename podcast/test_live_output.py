@@ -164,8 +164,8 @@ class LiveOutputTests(unittest.TestCase):
             content = output.read_text(encoding="utf-8")
             self.assertIn("00:00:00,000 --> 00:00:10,000", content)
             self.assertIn("00:00:10,000 --> 00:00:20,000", content)
-            self.assertIn("होस्ट: पहला वाक्य", content)
-            self.assertIn("गेस्ट: दूसरा वाक्य", content)
+            self.assertIn("जेमिनी: पहला वाक्य", content)
+            self.assertIn("एनवीडिया: दूसरा वाक्य", content)
 
     def test_pcm_duration_uses_48khz_stereo_s16(self):
         self.assertEqual(pcm_duration_seconds(bytes(192000)), 1.0)
