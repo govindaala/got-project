@@ -1753,7 +1753,8 @@ def run():
         "\nकैप्शन की पहली पंक्ति ऐसी हो कि स्क्रॉल करता व्यक्ति रुक जाए; हल्का व्यंग्य, बुद्धिमान हास्य और जिज्ञासा हो, "
         "लेकिन व्यक्तिगत अपमान, गाली, झूठा सनसनीखेज दावा या अप्रमाणित आरोप न हो। "
         "बताएँ कि चर्चा में किन बड़े सवालों, नीतियों, दावों और विरोधाभासों पर बात होगी। "
-        "शीर्षक 100 अक्षरों से कम, विवरण 2-4 छोटे वाक्य, विषय-संगत 8-15 hashtags और 10-20 search tags दें। "
+        "शीर्षक 100 अक्षरों से कम, विवरण 2-4 छोटे वाक्य, विषय-संगत 8-15 hashtags और 10-20 search tags दें। " +
+        "किसी hashtag को trending तभी कहें जब ताज़ा शोध में उसके वर्तमान चलन का स्पष्ट प्रमाण हो; अन्यथा केवल प्रासंगिक hashtags दें। "
         "केवल JSON: {title, description, hashtags, tags}."
     )
     seo = None
@@ -1761,7 +1762,7 @@ def run():
         for attempt in range(1, 4):
             try:
                 raw = provider_text(provider, metadata_prompt, [])
-                cleaned = re.sub(r"^\\s*" + re.escape(chr(96) * 3) + r"(?:json)?|\\s*" + re.escape(chr(96) * 3) + r"\\s*$", "", raw.strip(), flags=re.I).strip()
+                cleaned = re.sub(r"^\s*" + re.escape(chr(96) * 3) + r"(?:json)?|\s*" + re.escape(chr(96) * 3) + r"\s*$", "", raw.strip(), flags=re.I).strip()
                 seo = json.loads(cleaned)
                 if not isinstance(seo, dict):
                     raise ValueError("SEO metadata response was not a JSON object.")
@@ -1780,12 +1781,12 @@ def run():
         hashtags = [str(x).replace(" ", "") for x in seo.get("hashtags", [])][:15]
         youtube_tags = [str(x) for x in seo.get("tags", [])][:30]
         description = str(seo.get("description") or ("रिसर्च-आधारित हिंदी चर्चा: " + args.topic))
-        description += "\\n\\n" + " ".join(hashtags)
+        description += "\n\n" + " ".join(hashtags)
     else:
         print("SEO_METADATA_FALLBACK: all configured AI providers unavailable.", flush=True)
         title = ("आज की चर्चा: " + args.topic)[:100]
-        description = ("खबरों का पोस्टमार्टम, दावों की पड़ताल और थोड़े तीखे सवाल! 😄\\n\\n" +
-                       "आज की चर्चा: " + args.topic + "\\n\\nतथ्य, तर्क और जरूरी व्यंग्य—लाइव जुड़िए और अपनी राय रखिए।")
+        description = ("खबरों का पोस्टमार्टम, दावों की पड़ताल और थोड़े तीखे सवाल! 😄\n\n" +
+                       "आज की चर्चा: " + args.topic + "\n\nतथ्य, तर्क और जरूरी व्यंग्य—लाइव जुड़िए और अपनी राय रखिए।")
         youtube_tags, hashtags = [], []
     print("SEO_TITLE: " + title, flush=True)
     print("SEO_HASHTAGS: " + " ".join(hashtags), flush=True)
