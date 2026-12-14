@@ -377,7 +377,11 @@ def generate_complete_speech(speaker, prompt, history, attempts=3):
             response = getattr(exc, "response", None)
             status = getattr(response, "status_code", None)
             print(f"AI_MODEL_FAILED: provider={speaker}; model={model}; status={status or 'n/a'}; error={type(exc).__name__}; detail={redact_text(exc)}", flush=True)
-            if status in (401, 402, 403):
+            detail = redact_text(exc).lower()
+            balance_block = status == 429 and any(term in detail for term in (
+                "insufficient balance", "no resource package", '"code":"1113"', "'code': '1113'"
+            ))
+            if status in (401, 402, 403) or balance_block:
                 print(f"AI_PROVIDER_DISABLED: provider={speaker}; reason=account_or_key_error; status={status}", flush=True)
                 break
             if index < len(models):
@@ -395,9 +399,9 @@ def generate_question_plan(topic, research, count=10, language="hi-IN"):
         "public social-media claims (only when verifiable), competing explanations, public impact and accountability. "
         "Return only JSON: {\"questions\":[\"short editorial angle\"]}."
     )
-    for attempt in range(1, 4):
+    for attempt, model in enumerate(provider_model_candidates("GEMINI"), 1):
         try:
-            raw = gemini_text(prompt, [])
+            raw = gemini_text(prompt, [], model=model)
             fence = chr(96) * 3
             cleaned = re.sub(r"^\s*" + re.escape(fence) + r"(?:json)?|\s*" + re.escape(fence) + r"\s*$", "", raw.strip(), flags=re.I).strip()
             data = json.loads(cleaned)
@@ -407,9 +411,9 @@ def generate_question_plan(topic, research, count=10, language="hi-IN"):
                 return beats[:count]
             raise ValueError(f"Expected {count} beats; received {len(beats)}.")
         except Exception as exc:
-            print(f"QUESTION_PLAN_RETRY: attempt={attempt}/3; error={type(exc).__name__}; waiting=10s", flush=True)
-            if attempt < 3:
-                time.sleep(10)
+            print(f"QUESTION_PLAN_MODEL_FAILED: model={model}; attempt={attempt}; error={type(exc).__name__}; detail={redact_text(exc)}", flush=True)
+            if attempt < len(provider_model_candidates("GEMINI")):
+                time.sleep(2)
     defaults = [
         "सबसे ताज़ा घटनाक्रम और उसके पुष्ट तथ्य",
         "पृष्ठभूमि: यह मुद्दा यहाँ तक कैसे पहुँचा",
