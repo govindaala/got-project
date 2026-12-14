@@ -15,9 +15,21 @@ OUT.mkdir(exist_ok=True)
 PROMPT = "Reply with exactly one short sentence confirming this API model is responding."
 RESULTS = []
 
+def safe_detail(value):
+    message = str(value or "")
+    for name in ("GEMINI_API_KEY", "NVIDIA_API_KEY", "GROQ_API_KEY", "ZAI_API_KEY",
+                 "OPENROUTER_API_KEY", "META_API_KEY", "EXA_API_KEY",
+                 "MICROSOFT_TRANSLATOR_KEY"):
+        secret = os.getenv(name, "").strip()
+        if secret:
+            message = message.replace(secret, "[REDACTED]")
+    message = re.sub(r"(?i)([?&](?:key|access_token|token)=)[^&\\s]+", r"\\1[REDACTED]", message)
+    message = re.sub(r"(?i)(Bearer\\s+)\\S+", r"\\1[REDACTED]", message)
+    return message[:350]
+
 def record(provider, model, status, detail="", latency=None):
     item = {"provider": provider, "model": model, "status": status,
-            "detail": str(detail)[:350], "latency_seconds": latency}
+            "detail": safe_detail(detail), "latency_seconds": latency}
     RESULTS.append(item)
     print("AI_TEST_RESULT " + json.dumps(item, ensure_ascii=False), flush=True)
 
