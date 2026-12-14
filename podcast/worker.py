@@ -29,9 +29,10 @@ GRAPH = "https://graph.facebook.com/v27.0"
 NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 OPENAI_COMPATIBLE_PROVIDERS = {
-    "GROQ": ("GROQ_API_KEY", "https://api.groq.com/openai/v1/chat/completions", "llama-3.3-70b-versatile"),
-    "GROK": ("XAI_API_KEY", "https://api.x.ai/v1/chat/completions", "grok-3-mini"),
+    "GROK": ("XAI_API_KEY", "https://api.x.ai/v1/chat/completions", "grok-4.7"),
+    "META": ("META_MODEL_API_KEY", "https://api.meta.ai/v1/chat/completions", "muse-spark-1.3"),
     "ZAI": ("ZAI_API_KEY", "https://api.z.ai/api/paas/v4/chat/completions", "glm-4.5-air"),
+    "GROQ": ("GROQ_API_KEY", "https://api.groq.com/openai/v1/chat/completions", "llama-3.3-70b-versatile"),
 }
 
 
@@ -45,7 +46,7 @@ def available_ai_providers():
     for name, (secret_name, _, _) in OPENAI_COMPATIBLE_PROVIDERS.items():
         if os.getenv(secret_name, "").strip():
             providers.append(name)
-    return providers
+    return providers[:5]
 
 
 def openai_compatible_text(provider, prompt, history):
@@ -1732,7 +1733,7 @@ def run():
     parser = argparse.ArgumentParser()
     parser.add_argument("--topic", default="आर्टिफिशियल इंटेलिजेंस भविष्य के लिए क्यों खतरनाक है?")
     parser.add_argument("--duration-minutes", type=int, default=10)
-    parser.add_argument("--host-model", choices=("AUTO", "GEMINI", "NVIDIA", "GROQ", "GROK", "ZAI"), default="AUTO")
+    parser.add_argument("--host-model", choices=("AUTO", "GEMINI", "NVIDIA", "GROQ", "GROK", "META", "ZAI"), default="AUTO")
     parser.add_argument("--host-instructions", default="")
     parser.add_argument("--guest-instructions", default="")
     parser.add_argument("--research-instructions", default="")
@@ -1758,6 +1759,8 @@ def run():
     configured_providers = available_ai_providers()
     if not configured_providers:
         raise RuntimeError("Configure at least one AI provider secret before running the podcast.")
+    if args.go_live and len(configured_providers) < 4:
+        raise RuntimeError("A public roundtable requires at least four configured AI providers. Add Grok, Meta Model API, Z.ai or Groq keys before Live.");
     if args.host_model == "AUTO":
         args.host_model = configured_providers[0]
     if args.host_model not in configured_providers:
