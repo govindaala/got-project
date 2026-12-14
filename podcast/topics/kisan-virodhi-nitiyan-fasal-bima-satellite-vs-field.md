@@ -52,7 +52,7 @@ PMFBY/फसल बीमा में तकनीक आधारित उप
 10. सुधार क्या हों: सार्वजनिक CCE डेटा, satellite model validation, independent audit, village-level explanation और समयबद्ध अपील?
 
 ## स्रोत — आधिकारिक / प्राथमिक
-- PMFBY 2023 Operational Guidelines (PDF): https://pmfby.gov.in/pdf/Operational_Guidelines_PMF​​BY.pdf
+- PMFBY 2023 Operational Guidelines (PDF): https://pmfby.gov.in/
 - PMFBY official guideline listing: https://pmfby.gov.in/
 - YES-TECH Manual 2023 (PDF): https://pmfby.gov.in/pdf/YES_TECH_Manual_2023.pdf
 - PMFBY official portal and grievance helpline: https://pmfby.gov.in/
