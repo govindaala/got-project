@@ -1847,24 +1847,26 @@ def run():
     try:
         if not args.go_live:
             print("DRY_RUN: No Facebook/YouTube broadcast will be created.")
+            test_audio_dir.mkdir(parents=True, exist_ok=True)
             for turn in range(args.turns):
-                providers = available_ai_providers()
-                speaker = choose_next_speaker(turn, providers, args.host_model, history)
-                speech = make_turn(speaker, args.topic, history, research, args.host_model,
-                                   args.host_instructions, args.guest_instructions, args.research_instructions,
-                                   args.discussion_mode, args.host_ideology, args.guest_ideology,
-                                   args.language, args.tone, questions)
-                if not speech:
-                    raise RuntimeError(speaker + " returned an empty turn.")
-                history.append({"speaker": speaker, "text": speech})
-                voice = "HOST" if turn % 2 == 0 else "GUEST"
-                spoken_text = tts_pronunciation_text(speech) if args.language == "hi-IN" else speech
-                pcm = tts_pcm(spoken_text, voice, language=args.language, tone=args.tone)
-                audio = pcm_to_mp3(pcm)
-                output = test_audio_dir / (speaker.lower() + ".mp3")
-                test_audio_dir.mkdir(parents=True, exist_ok=True)
+                # Use the same moderator selection, bounded provider failover,
+                # speaker-specific voice role, and translation path as a Live turn.
+                pcm_path, seconds = prepare_audio_turn(
+                    turn, args.topic, history, research, prepared_dir,
+                    args.host_model, args.host_instructions, args.guest_instructions,
+                    args.research_instructions, args.discussion_mode,
+                    args.host_ideology, args.guest_ideology,
+                    args.language, args.tone, questions,
+                )
+                speaker = history[-1]["speaker"]
+                audio = pcm_to_mp3(pcm_path.read_bytes())
+                output = test_audio_dir / f"turn_{turn + 1:02d}_{speaker.lower()}.mp3"
                 output.write_bytes(audio)
-                print(f"TTS_SAMPLE_READY: {output.name} ({len(audio)} bytes)")
+                print(
+                    f"TTS_SAMPLE_READY: {output.name} ({len(audio)} bytes); "
+                    f"speaker={speaker}; duration={seconds:.1f}s",
+                    flush=True,
+                )
             print(f"PODCAST_TURNS_COMPLETED: {args.turns}")
             return
 
