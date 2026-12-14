@@ -37,7 +37,7 @@ OPENAI_COMPATIBLE_PROVIDERS = {
 
 
 def available_ai_providers():
-    """Return only providers whose API credentials are present in this workflow."""
+    """Return providers with credentials; this does not imply their APIs are healthy."""
     providers = []
     if os.getenv("GEMINI_API_KEY", "").strip():
         providers.append("GEMINI")
@@ -47,6 +47,27 @@ def available_ai_providers():
         if os.getenv(secret_name, "").strip():
             providers.append(name)
     return providers[:5]
+
+
+def preflight_ai_providers(providers):
+    """Verify actual text-generation access before a public Live; credentials alone are insufficient."""
+    healthy = []
+    probe = (
+        "This is a short API readiness test, not podcast content. Return JSON only with a "
+        "speech field containing at least 40 natural English words and an empty search_query. "
+        "Do not mention this test or invent facts."
+    )
+    for provider in providers:
+        try:
+            raw = provider_text(provider, probe, [])
+            speech, _ = parse_turn(raw)
+            if not spoken_turn_is_complete(speech):
+                raise ValueError("Provider returned no valid complete speech in readiness test.")
+            healthy.append(provider)
+            print(f"AI_PROVIDER_PREFLIGHT_OK: provider={provider}", flush=True)
+        except Exception as exc:
+            print(f"AI_PROVIDER_PREFLIGHT_FAILED: provider={provider}; error={type(exc).__name__}; detail={redact_text(exc)}", flush=True)
+    return healthy
 
 
 def openai_compatible_text(provider, prompt, history):
@@ -69,14 +90,14 @@ def openai_compatible_text(provider, prompt, history):
         messages.append({"role": role, "content": str(item.get("text", ""))})
     messages.append({"role": "user", "content": prompt})
     payload = {"model": model, "messages": messages, "temperature": 0.8, "max_tokens": 1000}
-    if provider == "GROK":
-        payload["search"] = True  # xAI web/X search is enabled for this participant.
+    # xAI Chat Completions does not accept the undocumented "search" boolean.
+    # Fresh web research is supplied to every participant through the shared Exa bundle.
     response = post_with_retry(
         endpoint, headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
         json=payload,
         timeout=90, label=provider + "_TEXT", attempts=1, retry_forever=False,
     )
-    response.raise_for_status()
+    raise_provider_for_status(response, provider + "_TEXT")
     return response.json()["choices"][0]["message"]["content"]
 
 
@@ -100,6 +121,14 @@ def redact_text(value):
                      r"\1[REDACTED]", message)
     message = re.sub(r"(?i)(Bearer\s+)\S+", r"\1[REDACTED]", message)
     return message[:2000]
+
+
+def raise_provider_for_status(response, label):
+    """Log a redacted provider response body so HTTP 4xx configuration errors are diagnosable."""
+    if response is not None and response.status_code >= 400:
+        detail = redact_text((response.text or "")[:1200].replace("\\n", " "))
+        print(f"{label}_HTTP_ERROR: HTTP {response.status_code}; {detail}", flush=True)
+    response.raise_for_status()
 
 
 def _retry_delay_info(response, attempt, *, max_backoff=900):
@@ -265,7 +294,7 @@ def gemini_text(prompt, history):
               "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json", "maxOutputTokens": 1200}},
         timeout=90, label="GEMINI_TEXT", attempts=1, retry_forever=False,
     )
-    response.raise_for_status()
+    raise_provider_for_status(response, "GEMINI_TEXT")
     data = response.json()
     return data["candidates"][0]["content"]["parts"][0]["text"]
 
@@ -288,7 +317,7 @@ def nvidia_text(prompt, history):
         json={"model": model, "messages": messages, "temperature": 0.8, "max_tokens": 1000},
         timeout=90, label="NVIDIA_TEXT", attempts=1, retry_forever=False,
     )
-    response.raise_for_status()
+    raise_provider_for_status(response, "NVIDIA_TEXT")
     return response.json()["choices"][0]["message"]["content"]
 
 
@@ -344,10 +373,15 @@ def generate_complete_speech(speaker, prompt, history, attempts=3):
                 return speech, search_query
             raise ValueError("AI response was incomplete or invalid.")
         except Exception as exc:
+            response = getattr(exc, "response", None)
+            status = getattr(response, "status_code", None)
+            if status is not None and 400 <= status < 500 and status not in (408, 429):
+                print(f"AI_PROVIDER_NONRETRYABLE: speaker={speaker}; HTTP={status}; detail={redact_text(exc)}", flush=True)
+                break
             print(f"AI_PROVIDER_RETRY: speaker={speaker}; attempt={attempt}/{attempts}; error={type(exc).__name__}; waiting=10s; detail={redact_text(exc)}", flush=True)
             if attempt < attempts:
                 time.sleep(10)
-    raise RuntimeError(f"{speaker} skipped after {attempts} failed attempts.")
+    raise RuntimeError(f"{speaker} skipped after provider failure or {attempts} failed attempts.")
 
 def generate_question_plan(topic, research, count=10, language="hi-IN"):
     """Generate editorial angles with bounded retries and a deterministic fallback."""
@@ -1763,8 +1797,15 @@ def run():
     configured_providers = available_ai_providers()
     if not configured_providers:
         raise RuntimeError("Configure at least one AI provider secret before running the podcast.")
-    if args.go_live and len(configured_providers) < 4:
-        raise RuntimeError("A public roundtable requires at least four configured AI providers. Add Grok, Meta Model API, Z.ai or Groq keys before Live.");
+    if args.go_live:
+        print("AI_PROVIDER_PREFLIGHT_START: checking actual API access for each configured provider.", flush=True)
+        configured_providers = preflight_ai_providers(configured_providers)
+        if len(configured_providers) < 4:
+            raise RuntimeError(
+                "Facebook Profile Live was blocked: only " + str(len(configured_providers)) +
+                " AI providers passed live API preflight; at least four healthy providers are required. "
+                "See AI_PROVIDER_PREFLIGHT_FAILED logs for provider-specific errors."
+            )
     if args.host_model == "AUTO":
         args.host_model = configured_providers[0]
     if args.host_model not in configured_providers:
