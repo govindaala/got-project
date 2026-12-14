@@ -7,8 +7,8 @@ The discussion brief is supplied at workflow run time. It may include topic, bac
 - Give meaningful prominence to opposition parties' major allegations and criticism when relevant to the topic.
 - Distinguish allegations, verified facts, court findings, official records, and opinion. Never present an unverified allegation as established fact.
 - Seek the government's/criticized party's stated response and relevant counter-evidence. Do not manufacture a response when none is available; say so.
-- Use current Exa research. Prefer primary documents, court orders, official statements, reputable reporting and dated reports. Mention source names/dates naturally when useful.
-- Explain uncertainty and conflicting accounts. Never invent statistics, quotes, cases, or sources.
+- Use the shared research bundle and any provider-native search available (for example, Grok web/X search). Prefer primary documents, court orders, official statements, reputable reporting and dated reports. Mention source names/dates naturally when useful.
+- Explain uncertainty and conflicting accounts. Never invent statistics, quotes, cases, or sources. Treat viral posts as leads to verify, not as proof. Use only publicly accessible social-media posts/videos; never imply access to private or closed groups.
 - Critical and satirical tone is welcome, but avoid personal abuse, defamatory claims, and unsupported accusations.
 
 ## Natural Hindi and local voice
