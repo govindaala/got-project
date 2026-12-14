@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import base64
 import json
 import logging
 import os
@@ -17,39 +16,32 @@ log = logging.getLogger("got.animation.agents")
 
 
 class ProviderPool:
-    """Gemini/NVIDIA scene generation plus mandatory Meta Muse visual review."""
+    """Z.AI GLM scene coding plus mandatory Gemini visual/code review."""
 
     def __init__(self) -> None:
         self.keys = {
             "gemini": os.getenv("GEMINI_API_KEY", "").strip(),
-            "nvidia": os.getenv("NVIDIA_API_KEY", "").strip(),
-            "meta": (
-                os.getenv("META_AI_API_KEY") or os.getenv("META_AI")
-                or os.getenv("META_AI_KEY") or os.getenv("MODEL_API_KEY", "")
+            "zai": (
+                os.getenv("Z_AI_API") or os.getenv("ZAI_API_KEY")
+                or os.getenv("Z_AI_API_KEY") or os.getenv("ZAI_API", "")
             ).strip(),
         }
         self.gemini_model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
-        self.meta_model = os.getenv("META_AI_MODEL", "muse-ember-1.1")
-        self.nvidia_models = [
-            os.getenv("NVIDIA_CODING_MODEL", "nvidia/nemotron-3.5-bolt-e4b")
-        ]
+        self.zai_model = os.getenv("ZAI_MODEL", "glm-4.7-flash")
         self.gemini = genai.Client(api_key=self.keys["gemini"]) if self.keys["gemini"] else None
-        self.nvidia = OpenAI(
-            api_key=self.keys["nvidia"],
-            base_url="https://integrate.api.nvidia.com/v1",
-            timeout=45,
-            max_retries=0,
-        ) if self.keys["nvidia"] else None
-        self.meta = OpenAI(
-            api_key=self.keys["meta"],
-            base_url="https://api.meta.ai/v1",
+        self.zai = OpenAI(
+            api_key=self.keys["zai"],
+            base_url="https://api.z.ai/api/paas/v4",
             timeout=120,
-            max_retries=1,
-        ) if self.keys["meta"] else None
-        self.order = ("gemini", "nvidia")
-        log.info("AI providers available: %s", ", ".join(k for k, v in self.keys.items() if v) or "none")
-        if self.meta:
-            log.info("Mandatory visual reviewer configured: Meta %s", self.meta_model)
+            max_retries=0,
+        ) if self.keys["zai"] else None
+        self.order = ("zai", "gemini")
+        configured = [name for name, value in self.keys.items() if value]
+        log.info("AI providers configured: %s", ", ".join(configured) or "none")
+        if self.zai:
+            log.info("Scene code generator configured: Z.AI %s", self.zai_model)
+        if self.gemini:
+            log.info("Mandatory scene reviewer configured: Gemini %s", self.gemini_model)
 
     @staticmethod
     def _is_quota_error(exc: Exception) -> bool:
@@ -59,8 +51,7 @@ class ProviderPool:
     @staticmethod
     def _is_transient(exc: Exception) -> bool:
         msg = str(exc).lower()
-        return any(x in msg for x in ("503", "502", "504", "overloaded", "temporarily unavailable",
-                                      "timed out", "timeout", "connection reset", "server error"))
+        return any(x in msg for x in ("503", "502", "504", "overloaded", "temporarily unavailable", "timed out", "timeout", "connection reset", "server error"))
 
     def _gemini_call(self, prompt: str, temperature: float, max_tokens: int) -> str:
         if not self.gemini:
@@ -68,107 +59,84 @@ class ProviderPool:
         response = self.gemini.models.generate_content(
             model=self.gemini_model,
             contents=prompt,
-            config=types.GenerateContentConfig(
-                temperature=temperature,
-                max_output_tokens=max_tokens,
-            ),
+            config=types.GenerateContentConfig(temperature=temperature, max_output_tokens=max_tokens),
         )
         result = (response.text or "").strip()
         if not result:
             raise RuntimeError("Gemini returned an empty response")
         return result
 
-    def _nvidia_call(self, prompt: str, temperature: float, max_tokens: int) -> str:
-        if not self.nvidia:
-            raise RuntimeError("NVIDIA_API_KEY missing")
-        last: Exception | None = None
-        for model in self.nvidia_models:
-            try:
-                response = self.nvidia.chat.completions.create(
-                    model=model,
-                    messages=[{"role": "user", "content": prompt}],
-                    temperature=temperature,
-                    max_tokens=max_tokens,
-                    extra_body={"chat_template_kwargs": {"enable_thinking": False}},
-                )
-                result = (response.choices[0].message.content or "").strip()
-                if not result:
-                    raise RuntimeError(f"NVIDIA {model} returned empty content")
-                return result
-            except Exception as exc:
-                last = exc
-                log.warning("NVIDIA model %s failed: %s", model, exc)
-                if self._is_quota_error(exc):
-                    break
-        raise RuntimeError(f"NVIDIA models unavailable: {last}") from last
+    def _zai_call(self, prompt: str, temperature: float, max_tokens: int) -> str:
+        if not self.zai:
+            raise RuntimeError("Z_AI_API missing; add the Z.AI API key to GitHub Actions secrets.")
+        response = self.zai.chat.completions.create(
+            model=self.zai_model,
+            messages=[{"role": "user", "content": prompt}],
+            temperature=temperature,
+            max_tokens=max_tokens,
+        )
+        result = (response.choices[0].message.content or "").strip()
+        if not result:
+            raise RuntimeError("Z.AI " + self.zai_model + " returned empty content")
+        return result
 
     def review_scene(self, prompt: str, image_paths: list[Path]) -> str:
-        """Review rendered scene frames with Meta Muse Ember 1.1 vision."""
-        if not self.meta:
-            raise RuntimeError("Meta visual reviewer key missing; configure GitHub secret META_AI.")
-        content: list[dict[str, Any]] = [{"type": "input_text", "text": prompt}]
+        """Gemini reviews scene source and actual early/middle/late rendered frames."""
+        if not self.gemini:
+            raise RuntimeError("Gemini reviewer key missing; configure GEMINI_API_KEY.")
+        content: list[Any] = [prompt]
         for image_path in image_paths:
-            encoded = base64.b64encode(image_path.read_bytes()).decode("ascii")
-            content.append({
-                "type": "input_image",
-                "image_url": f"data:image/jpeg;base64,{encoded}",
-                "detail": "high",
-            })
-        response = self.meta.responses.create(
-            model=self.meta_model,
-            reasoning={"effort": "high"},
-            max_output_tokens=3500,
-            store=False,
-            input=[{"role": "user", "content": content}],
+            content.append(types.Part.from_bytes(data=image_path.read_bytes(), mime_type="image/jpeg"))
+        response = self.gemini.models.generate_content(
+            model=self.gemini_model,
+            contents=content,
+            config=types.GenerateContentConfig(temperature=0.1, max_output_tokens=3500, response_mime_type="application/json"),
         )
-        result = (response.output_text or "").strip()
+        result = (response.text or "").strip()
         if not result:
-            raise RuntimeError("Meta Muse reviewer returned an empty response")
+            raise RuntimeError("Gemini scene reviewer returned an empty response")
         return result
 
     def _call_one(self, provider: str, prompt: str, temperature: float, max_tokens: int) -> str:
-        attempts = 2
-        for attempt in range(1, attempts + 1):
+        for attempt in range(1, 3):
             try:
                 if provider == "gemini":
                     return self._gemini_call(prompt, temperature, max_tokens)
-                if provider == "nvidia":
-                    return self._nvidia_call(prompt, temperature, max_tokens)
-                raise ValueError(f"Unknown provider: {provider}")
+                if provider == "zai":
+                    return self._zai_call(prompt, temperature, max_tokens)
+                raise ValueError("Unknown provider: " + provider)
             except Exception as exc:
-                if self._is_quota_error(exc) or not self._is_transient(exc) or attempt == attempts:
+                if self._is_quota_error(exc) or not self._is_transient(exc) or attempt == 2:
                     raise
-                log.warning("%s transient failure (%s/%s); one fixed 10-second retry: %s",
-                            provider, attempt, attempts, exc)
+                log.warning("%s transient failure (%s/2); retrying once: %s", provider, attempt, exc)
                 time.sleep(10)
-        raise RuntimeError(f"{provider} retry loop ended unexpectedly")
+        raise RuntimeError(provider + " retry loop ended unexpectedly")
 
-    def ask(
-        self,
-        task: str,
-        prompt: str,
-        preferred: str = "gemini",
-        temperature: float = 0.25,
-        max_tokens: int = 12000,
-    ) -> tuple[str, str]:
+    def ask_zai(self, task: str, prompt: str, temperature: float = 0.25, max_tokens: int = 12000) -> tuple[str, str]:
+        """Use Z.AI exclusively for code generation; never silently switch coders."""
+        log.info("%s: requesting Z.AI %s", task, self.zai_model)
+        answer = self._zai_call(prompt, temperature, max_tokens)
+        log.info("%s: generated by Z.AI %s", task, self.zai_model)
+        return answer, "zai"
+
+    def ask(self, task: str, prompt: str, preferred: str = "gemini", temperature: float = 0.25, max_tokens: int = 12000) -> tuple[str, str]:
         start = self.order.index(preferred) if preferred in self.order else 0
         chain = self.order[start:] + self.order[:start]
         failures: list[str] = []
         for provider in chain:
             if not self.keys[provider]:
-                failures.append(f"{provider}: key missing")
+                failures.append(provider + ": key missing")
                 continue
             try:
-                log.info("%s: requesting %s (%s)", task, provider,
-                         self.gemini_model if provider == "gemini" else self.nvidia_models[0])
+                model = self.gemini_model if provider == "gemini" else self.zai_model
+                log.info("%s: requesting %s (%s)", task, provider, model)
                 answer = self._call_one(provider, prompt, temperature, max_tokens)
                 log.info("%s: generated by %s", task, provider)
                 return answer, provider
             except Exception as exc:
-                failures.append(f"{provider}: {exc}")
-                log.warning("%s: %s failed; falling back: %s", task, provider, exc)
-        raise RuntimeError(f"{task}: all AI providers failed. " + " | ".join(failures))
-
+                failures.append(provider + ": " + str(exc))
+                log.warning("%s: %s failed; trying fallback: %s", task, provider, exc)
+        raise RuntimeError(task + ": all AI providers failed. " + " | ".join(failures))
 
 def parse_json(text: str) -> Any:
     raw = (text or "").strip()
