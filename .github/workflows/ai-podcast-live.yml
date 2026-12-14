@@ -165,15 +165,20 @@ jobs:
           MICROSOFT_TRANSLATOR_KEY: ${{ secrets.MICROSOFT_TRANSLATOR_KEY }}
           MICROSOFT_TRANSLATOR_REGION: ${{ secrets.MICROSOFT_TRANSLATOR_REGION }}
           GROQ_API_KEY: ${{ secrets.GROQ_AI }}
-          META_MODEL_API_KEY: ${{ secrets.META_API_KEY || secrets.META_AI }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           ZAI_API_KEY: ${{ secrets.Z_AI_API }}
           NVIDIA_MODEL: nvidia/nemotron-3.5-lightning-30b-a3b
-          META_MODEL: muse-ember-1.1
+          NVIDIA_MODELS: nvidia/nemotron-3.5-super-vl-120b-a12b,nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
           ZAI_MODEL: glm-4.7-flash
-          GROQ_MODEL: openai/gpt-oss-120b
+          ZAI_MODELS: glm-4.5-flash,glm-4.6v-flash
+          GROQ_MODEL: openai/gpt-oss-20b
+          GROQ_MODELS: openai/gpt-oss-120b
+          OPENROUTER_MODEL: openrouter/free
+          OPENROUTER_MODELS: nvidia/nemotron-3.5-lightning-30b-a3b:free,google/gemma-4-31b-it:free
           EXA_API_KEY: ${{ secrets.EXA_AI }}
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
           GEMINI_MODEL: gemini-3.5-flash-lite
+          GEMINI_MODELS: gemini-3.8-flash
           GEMINI_TTS_MODEL: gemini-3.8-flash-lite-tts
           GEMINI_TTS_HOST_VOICE: Kore
           GEMINI_TTS_GUEST_VOICE: Puck
