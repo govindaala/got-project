@@ -434,7 +434,8 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
         "SPEAKING LANGUAGE: ENGLISH ONLY. Speak natural Indian English with consistent pronunciation. Never speak Hindi or code-switch. "
         "Hindi is only for separate on-screen translated captions. Tone: " + tone + ".\n"
         "Current editorial angle: " + active_beat + ".\n"
-        "This is a free-flow scholarly roundtable, not a rigid interview. Respond naturally to the previous speaker. "
+        "This is a free-flow scholarly roundtable, not a rigid interview. Respond naturally to the previous speaker. " +
+        "Never overlap another voice or interrupt an audio turn; wait for the previous contribution to finish, then respond naturally. "
         "Add verified facts, context, examples, public impact, contradictions or restrained satire when useful. "
         "Agree or disagree with reasons; vary short reactions and detailed explanations. Do not force a question or summary every turn.\n"
         "Never invent facts, dates, statistics, allegations or quotations. Distinguish verified facts from allegations and opinion. "
@@ -865,6 +866,34 @@ def write_live_speaker_panels(history, overlay_dir):
         temp.replace(target)
 
 
+def choose_next_speaker(turn, providers, moderator, history):
+    """Moderator picks the most relevant next voice; deterministic rotation is the safe fallback."""
+    if not history:
+        return moderator
+    fallback = providers[turn % len(providers)]
+    prompt = (
+        "You are the roundtable moderator. Choose exactly one next speaker from this available list: "
+        + ", ".join(providers) + ". "
+        "Read the recent conversation and choose the participant best placed to add a new fact, challenge, counterpoint, "
+        "short reaction or useful explanation. Avoid repetitive consecutive turns unless a direct reply is necessary. "
+        "Do not generate dialogue. Return JSON only: {\"next_speaker\":\"one exact provider name\"}.\n"
+        + json.dumps(history[-6:], ensure_ascii=False)
+    )
+    try:
+        raw = provider_text(moderator, prompt, [])
+        cleaned = re.sub(r"^\s*" + re.escape(chr(96) * 3) + r"(?:json)?|\s*" + re.escape(chr(96) * 3) + r"\s*$", "", raw.strip(), flags=re.I).strip()
+        chosen = str(json.loads(cleaned).get("next_speaker", "")).strip().upper()
+        if chosen in providers:
+            print("MODERATOR_NEXT_SPEAKER: " + chosen, flush=True)
+            return chosen
+        raise ValueError("Moderator selected an unavailable participant.")
+    except Exception as exc:
+        print("MODERATOR_SCHEDULER_FALLBACK: error={}; selected={}".format(
+            type(exc).__name__, fallback
+        ), flush=True)
+        return fallback
+
+
 def prepare_audio_turn(turn, topic, history, research, output_dir, host_model="GEMINI",
                        host_instructions="", guest_instructions="", research_instructions="",
                        discussion_mode="neutral", host_ideology="", guest_ideology="",
@@ -873,10 +902,11 @@ def prepare_audio_turn(turn, topic, history, research, output_dir, host_model="G
     providers = available_ai_providers()
     if not providers:
         raise RuntimeError("No AI provider credentials are configured.")
-    preferred = providers[turn % len(providers)]
+    preferred = choose_next_speaker(turn, providers, host_model, history)
     speaker = preferred
     speech = ""
-    candidates = providers[turn % len(providers):] + providers[:turn % len(providers)]
+    preferred_index = providers.index(preferred)
+    candidates = [preferred] + providers[preferred_index + 1:] + providers[:preferred_index]
     for candidate in candidates:
         try:
             speech = make_turn(candidate, topic, history, research, host_model, host_instructions,
@@ -1812,7 +1842,7 @@ def run():
             print("DRY_RUN: No Facebook/YouTube broadcast will be created.")
             for turn in range(args.turns):
                 providers = available_ai_providers()
-                speaker = providers[turn % len(providers)]
+                speaker = choose_next_speaker(turn, providers, args.host_model, history)
                 speech = make_turn(speaker, args.topic, history, research, args.host_model,
                                    args.host_instructions, args.guest_instructions, args.research_instructions,
                                    args.discussion_mode, args.host_ideology, args.guest_ideology,
