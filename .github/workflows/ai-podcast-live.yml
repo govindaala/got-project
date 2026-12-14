@@ -10,7 +10,7 @@ on:
       topic:
         description: "Complete discussion brief: topic, background, key questions, desired focus and viewpoint (left / neutral / right). Put the full brief here."
         required: true
-        default: "भारत में सरकार का फ्रीडम ऑफ एक्सप्रेशन पर पहरा"
+        default: "यहाँ अपना पूरा चर्चा-विवरण लिखें: विषय, पृष्ठभूमि, संदर्भ, मुख्य सवाल, चर्चा का फोकस और दृष्टिकोण (वामपंथी / निष्पक्ष / दक्षिणपंथी)।"
         type: string
       duration_minutes:
         description: "Live duration (1-180 minutes)"
@@ -26,17 +26,17 @@ on:
       host_instructions:
         description: "Separate instructions for the host AI"
         required: false
-        default: "तीखे सवाल पूछें, विपक्ष के आरोपों को प्रमुखता दें और तथ्यों की जाँच करें।"
+        default: ""
         type: string
       guest_instructions:
         description: "Separate instructions for the guest AI"
         required: false
-        default: "सरकार की नीतियों और जवाबदेही पर तीखे सवाल उठाएँ; विपक्ष के आरोपों को प्रमाण सहित प्रमुखता दें और जरूरत पर होस्ट से असहमत हों।"
+        default: ""
         type: string
       research_instructions:
         description: "Research and fact-checking instructions"
         required: false
-        default: "Exa से हाल की खबरें, विपक्ष के आरोप, सरकारी जवाब, अदालतों के आदेश और विश्वसनीय रिपोर्ट खोजें। हर आरोप को प्रमाण से अलग रखें।"
+        default: ""
         type: string
       question_count:
         description: "Number of planned main podcast questions"
@@ -53,12 +53,12 @@ on:
       host_ideology:
         description: "Host viewpoint or editorial stance"
         required: false
-        default: "तथ्य-आधारित आलोचनात्मक दृष्टिकोण"
+        default: ""
         type: string
       guest_ideology:
         description: "Guest viewpoint or editorial stance"
         required: false
-        default: "वैकल्पिक और संतुलित दृष्टिकोण"
+        default: ""
         type: string
       language:
         description: "Spoken language and accent"
