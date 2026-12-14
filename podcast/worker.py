@@ -68,9 +68,12 @@ def openai_compatible_text(provider, prompt, history):
         role = "assistant" if item.get("speaker") == provider else "user"
         messages.append({"role": role, "content": str(item.get("text", ""))})
     messages.append({"role": "user", "content": prompt})
+    payload = {"model": model, "messages": messages, "temperature": 0.8, "max_tokens": 1000}
+    if provider == "GROK":
+        payload["search"] = True  # xAI web/X search is enabled for this participant.
     response = post_with_retry(
         endpoint, headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
-        json={"model": model, "messages": messages, "temperature": 0.8, "max_tokens": 1000},
+        json=payload,
         timeout=90, label=provider + "_TEXT", attempts=1, retry_forever=False,
     )
     response.raise_for_status()
@@ -834,8 +837,8 @@ def translate_turn_to_hindi(text):
     """Use configured Microsoft Translator first, then local Argos fallback."""
     return translate_english_to_hindi(text)
 
-def _wrap_caption(text, width=31):
-    """Wrap Devanagari captions conservatively for the 535px text column."""
+def _wrap_caption(text, width=80):
+    """Wrap Devanagari captions for the full-width active-speaker panel."""
     words = str(text or "").split()
     lines, current = [], ""
     for word in words:
@@ -860,7 +863,7 @@ def write_live_speaker_panels(history, overlay_dir):
     hindi = str((latest or {}).get("hindi_text") or "बातचीत शुरू होने की प्रतीक्षा है...")
     for filename, content in (
         ("current_speaker.txt", speaker),
-        ("current_hindi.txt", "\n".join(_wrap_caption(hindi, 64)[:6])),
+        ("current_hindi.txt", "\n".join(_wrap_caption(hindi, 80)[:10])),
     ):
         target = overlay_dir / filename
         temp = target.with_suffix(".tmp")
@@ -1562,10 +1565,10 @@ def build_ffmpeg_command(targets, cover_path, duration_seconds=None, playback_sp
         font = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf"
         heading_font = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
         vf = (
-            "drawbox=x=35:y=445:w=1210:h=240:color=black@0.90:t=fill,"
-            "drawbox=x=35:y=445:w=1210:h=240:color=0x39BDEB@0.95:t=3,"
-            "drawtext=fontfile=" + heading_font + ":textfile=" + speaker_file + ":reload=1:expansion=none:fontcolor=0x65C8FF:fontsize=27:x=65:y=465,"
-            "drawtext=fontfile=" + font + ":textfile=" + hindi_file + ":reload=1:expansion=none:text_shaping=1:fontcolor=white:fontsize=31:line_spacing=8:x=65:y=510,"
+            "drawbox=x=35:y=300:w=1210:h=385:color=black@0.90:t=fill,"
+            "drawbox=x=35:y=300:w=1210:h=385:color=0x39BDEB@0.95:t=3,"
+            "drawtext=fontfile=" + heading_font + ":textfile=" + speaker_file + ":reload=1:expansion=none:fontcolor=0x65C8FF:fontsize=25:x=65:y=318,"
+            "drawtext=fontfile=" + font + ":textfile=" + hindi_file + ":reload=1:expansion=none:text_shaping=1:fontcolor=white:fontsize=24:line_spacing=5:x=65:y=355,"
         )
         command[command.index("-vf") + 1] = vf + command[command.index("-vf") + 1]
     for target in targets:
