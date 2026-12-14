@@ -194,16 +194,17 @@ def exa_search(query, count=5, freshness_days=7):
     if not key:
         print("EXA_SEARCH_SKIPPED: EXA_API_KEY is not configured.", flush=True)
         return []
-    days = max(1, min(int(freshness_days), 30))
-    published_after = time.strftime(
-        "%Y-%m-%dT%H:%M:%S.000Z", time.gmtime(time.time() - days * 86400)
-    )
+    days = max(0, min(int(freshness_days), 3650))
     payload = {
         "query": query + " latest developments official documents court orders parliamentary records "
                  "mainstream reporting independent journalism public social media discussion",
-        "type": "auto", "numResults": count, "startPublishedDate": published_after,
+        "type": "auto", "numResults": count,
         "contents": {"text": {"maxCharacters": 2200}},
     }
+    if days:
+        payload["startPublishedDate"] = time.strftime(
+            "%Y-%m-%dT%H:%M:%S.000Z", time.gmtime(time.time() - days * 86400)
+        )
     for attempt in range(1, 4):
         try:
             response = post_with_retry(
@@ -224,6 +225,26 @@ def exa_search(query, count=5, freshness_days=7):
                 time.sleep(10)
     print("EXA_SEARCH_UNAVAILABLE: continuing without fresh research results.", flush=True)
     return []
+
+def research_bundle(topic):
+    """Combine fresh public reporting, primary records, independent analysis and public social discussion."""
+    searches = [
+        (topic + " latest news announcements government policy parliament", 7),
+        (topic + " official government documents court orders parliamentary records", 3650),
+        (topic + " independent journalists investigative reporting analysis interviews", 3650),
+        (topic + " public social media posts videos interviews debate satire viral claims fact check", 30),
+    ]
+    gathered, seen = [], set()
+    for query, freshness in searches:
+        for item in exa_search(query, 5, freshness_days=freshness):
+            url = item.get("url", "")
+            identity = url or (item.get("title", "") + item.get("published_date", ""))
+            if identity and identity not in seen:
+                seen.add(identity)
+                gathered.append(item)
+    print("RESEARCH_BUNDLE_READY: unique_sources={}".format(len(gathered)), flush=True)
+    return gathered
+
 
 def gemini_text(prompt, history):
     key = need("GEMINI_API_KEY")
@@ -803,7 +824,7 @@ def tts_pronunciation_text(text):
 
 
 def translate_turn_to_hindi(text):
-    """Translate locally with Argos; no Gemini or other translation API is called."""
+    """Use configured Microsoft Translator first, then local Argos fallback."""
     return translate_english_to_hindi(text)
 
 def _wrap_caption(text, width=31):
@@ -1717,7 +1738,7 @@ def run():
     if not 0.5 <= args.playback_speed <= 2.0:
         raise ValueError("playback-speed must be between 0.5 and 2.0.")
     print("PODCAST_TOPIC: " + args.topic)
-    research = json.dumps(exa_search(args.topic, 8), ensure_ascii=False)
+    research = json.dumps(research_bundle(args.topic), ensure_ascii=False)
     questions = generate_question_plan(args.topic, research, args.question_count, args.language)
     print("DISCUSSION_SETTINGS: mode=" + args.discussion_mode + "; spoken_language=" + args.language +
           "; live_caption_language=hi-IN; tone=" + args.tone + "; planned_questions=" + str(len(questions)), flush=True)
