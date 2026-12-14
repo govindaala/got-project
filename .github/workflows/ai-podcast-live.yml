@@ -166,9 +166,11 @@ jobs:
           MICROSOFT_TRANSLATOR_REGION: ${{ secrets.MICROSOFT_TRANSLATOR_REGION }}
           GROQ_API_KEY: ${{ secrets.GROQ_AI }}
           META_MODEL_API_KEY: ${{ secrets.META_API_KEY || secrets.META_AI }}
-          XAI_API_KEY: ${{ secrets.GROK_AI }}
           ZAI_API_KEY: ${{ secrets.Z_AI_API }}
-          NVIDIA_MODEL: nvidia/nemotron-3.5-bolt-e4b
+          NVIDIA_MODEL: nvidia/nemotron-3.5-lightning-30b-a3b
+          META_MODEL: muse-ember-1.1
+          ZAI_MODEL: glm-4.7-flash
+          GROQ_MODEL: openai/gpt-oss-120b
           EXA_API_KEY: ${{ secrets.EXA_AI }}
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
           GEMINI_MODEL: gemini-3.5-flash-lite

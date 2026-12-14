@@ -29,10 +29,12 @@ GRAPH = "https://graph.facebook.com/v27.0"
 NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 OPENAI_COMPATIBLE_PROVIDERS = {
-    "GROK": ("XAI_API_KEY", "https://api.x.ai/v1/chat/completions", "grok-4.7"),
-    "META": ("META_MODEL_API_KEY", "https://api.meta.ai/v1/chat/completions", "muse-spark-1.3"),
-    "ZAI": ("ZAI_API_KEY", "https://api.z.ai/api/paas/v4/chat/completions", "glm-4.5-air"),
-    "GROQ": ("GROQ_API_KEY", "https://api.groq.com/openai/v1/chat/completions", "llama-3.3-70b-versatile"),
+    # Muse Ember 1.1 is promotional-free through 2026-12-15 (Meta terms/rate limits apply).
+    "META": ("META_MODEL_API_KEY", "https://api.meta.ai/v1/chat/completions", "muse-ember-1.1"),
+    # Z.ai's GLM-4.7-Flash free API model.
+    "ZAI": ("ZAI_API_KEY", "https://api.z.ai/api/paas/v4/chat/completions", "glm-4.7-flash"),
+    # Groq's current open-weight replacement for the retired Llama 3.3 70B model.
+    "GROQ": ("GROQ_API_KEY", "https://api.groq.com/openai/v1/chat/completions", "openai/gpt-oss-120b"),
 }
 
 
@@ -90,7 +92,7 @@ def need(name):
 def redact_text(value):
     """Remove known credentials and token-like URL parameters from diagnostic text."""
     message = str(value or "")
-    for name in ("GEMINI_API_KEY", "NVIDIA_API_KEY", "GROQ_API_KEY", "XAI_API_KEY",
+    for name in ("GEMINI_API_KEY", "NVIDIA_API_KEY", "GROQ_API_KEY",
                  "ZAI_API_KEY", "META_MODEL_API_KEY", "MICROSOFT_TRANSLATOR_KEY",
                  "EXA_API_KEY", "FB_TOKEN", "YT_TOKEN", "YT_TOKEN_JSON", "YT_CLIENT_SECRETS_JSON"):
         secret = os.getenv(name, "").strip()
@@ -272,7 +274,7 @@ def gemini_text(prompt, history):
 
 def nvidia_text(prompt, history):
     key = need("NVIDIA_API_KEY")
-    model = os.getenv("NVIDIA_MODEL", "nvidia/nemotron-3.5-bolt-e4b")
+    model = os.getenv("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
     messages = [{"role": "system", "content":
         "You are a co-host on an English-language current-affairs podcast. Speak only natural Indian English; never use Hindi or mix languages. "
         "Give evidence-based reasoning, 90-150 words per turn. Return JSON only: "
@@ -1737,7 +1739,7 @@ def run():
     parser = argparse.ArgumentParser()
     parser.add_argument("--topic", default="आर्टिफिशियल इंटेलिजेंस भविष्य के लिए क्यों खतरनाक है?")
     parser.add_argument("--duration-minutes", type=int, default=10)
-    parser.add_argument("--host-model", choices=("AUTO", "GEMINI", "NVIDIA", "GROQ", "GROK", "META", "ZAI"), default="AUTO")
+    parser.add_argument("--host-model", choices=("AUTO", "GEMINI", "NVIDIA", "GROQ", "META", "ZAI"), default="AUTO")
     parser.add_argument("--host-instructions", default="")
     parser.add_argument("--guest-instructions", default="")
     parser.add_argument("--research-instructions", default="")
