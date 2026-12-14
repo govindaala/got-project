@@ -695,6 +695,27 @@ def render_scene(
             f"\nRENDER FALLBACK USED: {used_fallback_scene}. "
         )
 
+        # Groq GPT-OSS is text-only: it reviews source/requirements, never rendered frames.
+        groq_advice: dict[str, Any]
+        try:
+            raw_groq = agents.review_scene_groq(review_prompt)
+            parsed_groq = parse_json(raw_groq)
+            groq_advice = parsed_groq if isinstance(parsed_groq, dict) else {
+                "decision": "ADVISORY_UNAVAILABLE",
+                "suggestions": ["Groq returned a non-object response."],
+            }
+        except Exception as exc:
+            LOG.warning("Groq text advisory unavailable on scene %s cycle %s: %s",
+                        index, attempt, exc)
+            groq_advice = {
+                "decision": "ADVISORY_UNAVAILABLE",
+                "suggestions": [f"Groq advisory review error: {exc}"],
+            }
+        groq_advice["cycle"] = attempt
+        write_json(scene_dir / f"groq_advisory_attempt_{attempt}.json", groq_advice)
+        LOG.info("Groq GPT-OSS text advisory scene %s cycle %s: decision=%s (non-binding)",
+                 index, attempt, groq_advice.get("decision", "UNKNOWN"))
+
         # Gemini is advisory only. A rejection never blocks the scene by itself.
         gemini_advice: dict[str, Any]
         try:
@@ -720,6 +741,8 @@ def render_scene(
             review_prompt
             + "\n\nGEMINI ADVISORY (NON-BINDING; YOU MUST INDEPENDENTLY VERIFY):\n"
             + json.dumps(gemini_advice, ensure_ascii=False, indent=2)
+            + "\n\nGROQ GPT-OSS TEXT ADVISORY (NON-BINDING; TEXT-ONLY, NO IMAGE INSPECTION):\n"
+            + json.dumps(groq_advice, ensure_ascii=False, indent=2)
             + "\n\nYOU ARE THE FINAL AUTHORITY. Independently inspect the complete JavaScript "
               "source and all three actual rendered frames. Gemini may be wrong; do not reject "
               "only because Gemini said REVISE, and do not approve only because Gemini said APPROVE. "
@@ -784,9 +807,10 @@ def render_scene(
             f"Required fixes: {json.dumps(final_review.get('fixes', []), ensure_ascii=False)}. "
             f"NVIDIA suggestions: {json.dumps(final_review.get('suggestions', []), ensure_ascii=False)}. "
             f"Gemini non-binding advice: {json.dumps(gemini_advice, ensure_ascii=False)}. "
+            f"Groq GPT-OSS text-only non-binding advice: {json.dumps(groq_advice, ensure_ascii=False)}. "
             f"Fallback scene was used: {used_fallback_scene}. "
             "Regenerate the complete scene module. NVIDIA is the final approval authority; "
-            "consider Gemini's suggestions but independently satisfy NVIDIA's verified corrections."
+            "consider Gemini and Groq advisory suggestions but independently satisfy NVIDIA's verified corrections."
         )
         LOG.warning("NVIDIA requested scene %s revision on cycle %s; regenerating with Z.AI",
                     index, attempt)
