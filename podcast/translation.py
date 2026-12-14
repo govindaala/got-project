@@ -70,7 +70,7 @@ def _microsoft_translate(source, attempts=3):
     }
     for attempt in range(1, attempts + 1):
         try:
-            response = requests.post(url, headers=headers, json=[{"text": source}], timeout=20)
+            response = requests.post(url, headers=headers, json=[{"text": source}], timeout=8)
             response.raise_for_status()
             data = response.json()
             translated = str(data[0]["translations"][0]["text"]).strip()
