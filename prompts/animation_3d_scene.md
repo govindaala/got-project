@@ -24,7 +24,11 @@ VISUAL RULES (follow; no commentary):
 - Use actual 3D meshes, lighting, materials, camera perspective and shadows. Do not create a flat SVG/Canvas/HTML illustration.
 - Build environment props with appropriate Three.js primitives and BufferGeometry. Use instancing or repeated geometry when useful.
 - Set scene.background and add a HemisphereLight plus one DirectionalLight. Keep lighting performant; avoid dozens of shadow-casting lights.
-- Place the existing characters at meaningful world positions. Their action must visibly progress during the shot.
+- Place every character required by the scene brief at meaningful world positions. Do not omit named entities that are present in the scene. Reuse the exact groups from ctx.characters; do not create generic replacements.
+- Treat sceneData.visual, sceneData.character_action, sceneData.camera and sceneData.mood as binding requirements, not loose inspiration. Build the environment from the visual description (e.g. barren/cracked soil must not become green grass).
+- Animate the exact stated action, not a generic idle loop. For an action such as kicking dirt, visibly lift and swing the leg, tilt the torso, and show deterministic dirt particles or a small dirt burst at contact. Do not make a character hover unless the brief explicitly requires it.
+- Make the camera motion match sceneData.camera. If it requests a pan/dolly/tracking move, interpolate camera.position and camera.lookAt over time; a static camera is not acceptable.
+- For each scene, include a visible narrative progression across early, middle and late frames. The three samples must not be effectively identical.
 - Animate body parts and props through update(time, delta): walking/bobbing, arm swings, head turns, blinking if modeled, tree leaves moving, water/particles where suitable. Use smooth deterministic math such as Math.sin; do not use Math.random or any random source.
 - Camera framing must work for the supplied portrait or landscape aspect ratio. Keep important faces/action within safe margins. Use the supplied scene camera direction as guidance; camera position/lookAt may be changed.
 - Include a complete visually appealing first frame and a meaningful ending pose.
