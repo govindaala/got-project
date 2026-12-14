@@ -127,17 +127,15 @@ class ProviderPool:
             messages=[{
                 "role": "user",
                 "content": (
-                    "You are an independent text-only technical reviewer. You cannot see rendered images. "
-                    "Review the supplied scene brief, character bible, JavaScript source and other text "
-                    "for requirement coverage, continuity risks, unsafe or undefined references, animation "
-                    "logic, and likely runtime problems. Do not claim to have inspected images or executed "
-                    "the code. Return one JSON object with decision (ADVISE or NO_ISSUES), critical_issues, "
-                    "fixes, suggestions, and reason. This is advisory only; do not act as an approval gate.\\n\\n"
+                                        "Text-only review: inspect brief/bible/source; never claim image inspection or execution. Find concrete requirement, continuity, undefined-reference, animation/runtime defects. "
+                    "Return compact JSON only: decision, critical_issues, fixes, suggestions, reason. "
+                    "Each fix: P1|TARGET|DO: exact imperative change|WHY: short|CHECK: pass condition. Suggestions use P2. "
+                    "No essays, vague advice, duplicates or repeated brief. Coder must implement P1 and applicable P2. Advisory only.\\n\\n"
                     + prompt
                 ),
             }],
             temperature=0.1,
-            max_tokens=3500,
+            max_tokens=1400,
         )
         result = (response.choices[0].message.content or "").strip()
         if not result:
@@ -163,7 +161,7 @@ class ProviderPool:
                     model=self.nvidia_model,
                     messages=[{"role": "user", "content": content}],
                     temperature=0.1,
-                    max_tokens=6000,
+                    max_tokens=2400,
                     extra_body={"chat_template_kwargs": {"enable_thinking": False}},
                 )
                 result = (response.choices[0].message.content or "").strip()
