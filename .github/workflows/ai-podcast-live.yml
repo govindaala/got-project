@@ -1,14 +1,22 @@
 name: GOT AI Podcast Live
 
 on:
+  # Run syntax and unit tests on the active development branch and default branch.
+  push:
+    branches:
+      - main
+      - feature/telegraphic-ai-prompts-facebook-page-ready
+      - feature/profile-live-worker-workflow-fixes
   pull_request:
-    branches: [main]
+    branches:
+      - main
+      - feature/telegraphic-ai-prompts-facebook-page-ready
   workflow_dispatch:
     inputs:
       topic:
-        description: "Podcast topic"
+        description: "Complete discussion brief: topic, background, key questions, desired focus and viewpoint (left / neutral / right). Put the full brief here."
         required: true
-        default: "भारत में सरकार का फ्रीडम ऑफ एक्सप्रेशन पर पहरा"
+        default: "यहाँ अपना पूरा चर्चा-विवरण लिखें: विषय, पृष्ठभूमि, संदर्भ, मुख्य सवाल, चर्चा का फोकस और दृष्टिकोण (वामपंथी / निष्पक्ष / दक्षिणपंथी)।"
         type: string
       duration_minutes:
         description: "Live duration (1-180 minutes)"
@@ -16,25 +24,25 @@ on:
         default: "10"
         type: string
       host_model:
-        description: "Choose the host AI; the other model becomes guest"
+        description: "Moderator is selected automatically from configured AI providers"
         required: true
-        default: "GEMINI"
+        default: "AUTO"
         type: choice
-        options: ["GEMINI", "NVIDIA"]
+        options: ["AUTO"]
       host_instructions:
         description: "Separate instructions for the host AI"
         required: false
-        default: "तीखे सवाल पूछें, विपक्ष के आरोपों को प्रमुखता दें और तथ्यों की जाँच करें।"
+        default: ""
         type: string
       guest_instructions:
         description: "Separate instructions for the guest AI"
         required: false
-        default: "सरकार की नीतियों और जवाबदेही पर तीखे सवाल उठाएँ; विपक्ष के आरोपों को प्रमाण सहित प्रमुखता दें और जरूरत पर होस्ट से असहमत हों।"
+        default: ""
         type: string
       research_instructions:
         description: "Research and fact-checking instructions"
         required: false
-        default: "Exa से हाल की खबरें, विपक्ष के आरोप, सरकारी जवाब, अदालतों के आदेश और विश्वसनीय रिपोर्ट खोजें। हर आरोप को प्रमाण से अलग रखें।"
+        default: ""
         type: string
       question_count:
         description: "Number of planned main podcast questions"
@@ -51,12 +59,12 @@ on:
       host_ideology:
         description: "Host viewpoint or editorial stance"
         required: false
-        default: "तथ्य-आधारित आलोचनात्मक दृष्टिकोण"
+        default: ""
         type: string
       guest_ideology:
         description: "Guest viewpoint or editorial stance"
         required: false
-        default: "वैकल्पिक और संतुलित दृष्टिकोण"
+        default: ""
         type: string
       language:
         description: "Spoken language and accent"
@@ -71,7 +79,7 @@ on:
         type: choice
         options: ["conversational", "serious", "humorous", "energetic", "calm", "news", "debate"]
       subtitle_language:
-        description: "Live Hindi captions appear separately in the Gemini and NVIDIA panels"
+        description: "Only the current speaker name and current Hindi translation are shown"
         required: true
         default: "hi-IN"
         type: choice
@@ -154,6 +162,12 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          MICROSOFT_TRANSLATOR_KEY: ${{ secrets.MICROSOFT_TRANSLATOR_KEY }}
+          MICROSOFT_TRANSLATOR_REGION: ${{ secrets.MICROSOFT_TRANSLATOR_REGION }}
+          GROQ_API_KEY: ${{ secrets.GROQ_AI }}
+          META_MODEL_API_KEY: ${{ secrets.META_API_KEY || secrets.META_AI }}
+          XAI_API_KEY: ${{ secrets.GROK_AI }}
+          ZAI_API_KEY: ${{ secrets.Z_AI_API }}
           NVIDIA_MODEL: nvidia/nemotron-3.5-bolt-e4b
           EXA_API_KEY: ${{ secrets.EXA_AI }}
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
@@ -165,7 +179,7 @@ jobs:
           NVIDIA_TTS_LANGUAGE: hi-IN
           NVIDIA_TTS_HOST_VOICE: Magpie-Multilingual.HI-IN.Sofia
           NVIDIA_TTS_GUEST_VOICE: Magpie-Multilingual.HI-IN.Jason
-          HOST_MODEL: ${{ inputs.host_model }}
+          HOST_MODEL: AUTO
           HOST_INSTRUCTIONS: ${{ inputs.host_instructions }}
           GUEST_INSTRUCTIONS: ${{ inputs.guest_instructions }}
           RESEARCH_INSTRUCTIONS: ${{ inputs.research_instructions }}
