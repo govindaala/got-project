@@ -2029,7 +2029,8 @@ def run():
         # The archive is rendered after the live audio has been generated; it retains subtitles.
         subtitle_path = prepared_dir / "episode_subtitles.srt"
         subtitle_language = args.language if args.subtitle_language == "same" else args.subtitle_language
-        subtitle_history = history if subtitle_language == args.language else translate_transcript(history, subtitle_language)
+        spoken_history = [item for item in history if item.get("speaker") != "AUDIENCE"]
+        subtitle_history = spoken_history if subtitle_language == args.language else translate_transcript(spoken_history, subtitle_language)
         write_hindi_srt(subtitle_history, turn_durations, subtitle_path, args.playback_speed, subtitle_language)
         episode_mp4 = prepared_dir / "got_ai_podcast_episode.mp4"
         render_episode_mp4(initial_files, cover, subtitle_path, episode_mp4,
