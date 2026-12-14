@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: got-ai-api-model-matrix
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   test-ai:
