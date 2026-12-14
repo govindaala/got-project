@@ -4,13 +4,23 @@ import base64
 import unittest
 from contextlib import redirect_stdout
 
-from worker import build_ffmpeg_command, select_target_page, facebook_live_endpoint, _drain_ffmpeg_stderr, pcm_duration_seconds, tts_pronunciation_text
+from worker import build_ffmpeg_command, select_target_page, facebook_live_endpoint, _drain_ffmpeg_stderr, pcm_duration_seconds, tts_pronunciation_text, generate_complete_speech
 from media_assets import decode_nvidia_image_response, write_hindi_srt
 from pathlib import Path
 import tempfile
 
 
 class LiveOutputTests(unittest.TestCase):
+    def test_ai_provider_uses_three_fixed_ten_second_attempts_before_failover(self):
+        from unittest.mock import patch
+        with patch("worker.gemini_text", side_effect=RuntimeError("provider down")) as generate:
+            with patch("worker.time.sleep") as sleep:
+                with self.assertRaisesRegex(RuntimeError, "skipped after 3"):
+                    generate_complete_speech("GEMINI", "prompt", [], attempts=3)
+        self.assertEqual(generate.call_count, 3)
+        self.assertEqual(sleep.call_count, 2)
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], [10, 10])
+
     def test_edge_tts_keeps_native_devanagari_hindi(self):
         # Edge TTS receives Hindi in its native script; no transliteration step.
         text = "आज हम AI के भविष्य पर चर्चा करेंगे।"
@@ -74,7 +84,7 @@ class LiveOutputTests(unittest.TestCase):
         self.assertIn("rtmps://facebook.invalid/live/secret", command)
         self.assertEqual(command[-1], "rtmp://youtube.invalid/live/secret")
 
-    def test_live_hindi_overlay_uses_shaping_readable_font_and_dark_panels(self):
+    def test_live_hindi_overlay_uses_shaping_readable_font_and_one_active_caption(self):
         with tempfile.TemporaryDirectory() as directory:
             command = build_ffmpeg_command(
                 ["rtmp://example.invalid/live/key"], "cover.png",
@@ -82,11 +92,15 @@ class LiveOutputTests(unittest.TestCase):
             )
             vf = command[command.index("-vf") + 1]
             self.assertIn("text_shaping=1", vf)
-            self.assertIn("fontsize=29", vf)
+            self.assertIn("fontsize=24", vf)
             self.assertIn("black@0.90", vf)
             self.assertIn("NotoSansDevanagari-Regular.ttf", vf)
+            self.assertIn("current_speaker.txt", vf)
+            self.assertIn("current_hindi.txt", vf)
+            self.assertNotIn("gemini_hindi.txt", vf)
+            self.assertNotIn("nvidia_hindi.txt", vf)
 
-    def test_live_caption_files_keep_recent_lines_and_use_devanagari_text(self):
+    def test_live_caption_files_show_only_latest_speaker_and_translation(self):
         from worker import write_live_speaker_panels
         with tempfile.TemporaryDirectory() as directory:
             history = [
@@ -94,12 +108,11 @@ class LiveOutputTests(unittest.TestCase):
                 {"speaker": "NVIDIA", "hindi_text": "लोकतंत्र में नागरिक अधिकारों का महत्व।"},
             ]
             write_live_speaker_panels(history, directory)
-            left = (Path(directory) / "gemini_hindi.txt").read_text(encoding="utf-8")
-            right = (Path(directory) / "nvidia_hindi.txt").read_text(encoding="utf-8")
-            self.assertIn("भारत", left)
-            self.assertIn("लोकतंत्र", right)
-            self.assertLessEqual(len(left.splitlines()), 10)
-            self.assertLessEqual(len(right.splitlines()), 10)
+            speaker = (Path(directory) / "current_speaker.txt").read_text(encoding="utf-8")
+            hindi = (Path(directory) / "current_hindi.txt").read_text(encoding="utf-8")
+            self.assertEqual(speaker, "NVIDIA")
+            self.assertIn("लोकतंत्र", hindi)
+            self.assertNotIn("भारत में सार्वजनिक", hindi)
 
     def test_ffmpeg_applies_requested_runtime_limit(self):
         command = build_ffmpeg_command(["rtmps://facebook.invalid/live/key"], "cover.png", 7200)
@@ -151,8 +164,8 @@ class LiveOutputTests(unittest.TestCase):
             content = output.read_text(encoding="utf-8")
             self.assertIn("00:00:00,000 --> 00:00:10,000", content)
             self.assertIn("00:00:10,000 --> 00:00:20,000", content)
-            self.assertIn("होस्ट: पहला वाक्य", content)
-            self.assertIn("गेस्ट: दूसरा वाक्य", content)
+            self.assertIn("जेमिनी: पहला वाक्य", content)
+            self.assertIn("एनवीडिया: दूसरा वाक्य", content)
 
     def test_pcm_duration_uses_48khz_stereo_s16(self):
         self.assertEqual(pcm_duration_seconds(bytes(192000)), 1.0)
