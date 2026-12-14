@@ -35,6 +35,8 @@ jobs:
     timeout-minutes: 360
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY || secrets.GROK_API_KEY }}
+      GROQ_MODEL: "openai/gpt-oss-120b"
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
       NVIDIA_MODEL: "nvidia/nemotron-3.5-super-vl-120b-a12b"
       Z_AI_API: ${{ secrets.Z_AI_API || secrets.ZAI_API_KEY || secrets.Z_AI_API_KEY }}
@@ -105,7 +107,12 @@ jobs:
             exit 1
           fi
           echo "Z.AI GLM-4.7-Flash generates the story and all scene code."
-          echo "Gemini provides non-binding scene-review advice only."
+          echo "Gemini provides non-binding visual/code scene-review advice only."
+          if [ -n "${GROQ_API_KEY:-}" ]; then
+            echo "Groq GPT-OSS 120B provides additional non-binding text/code review."
+          else
+            echo "::warning::GROQ_API_KEY (or GROK_API_KEY) is absent; Groq advisory review will be skipped."
+          fi
           echo "NVIDIA Nemotron 3.5 Super VL makes the final scene approval decision."
           echo "Scene revision cycles are unlimited in code; GitHub hosted-runner maximum is 6 hours."
           [ -n "${FB_TOKEN:-}" ] && echo "Facebook publishing token configured" || echo "::warning::FB_TOKEN is absent; video generation will finish without Facebook publishing."
@@ -130,6 +137,7 @@ jobs:
             build/html/threejs/**/*.png
             build/html/threejs/**/*.txt
             build/html/threejs/**/gemini_advisory_attempt_*.json
+            build/html/threejs/**/groq_advisory_attempt_*.json
             build/html/threejs/**/nvidia_final_review_attempt_*.json
             build/html/threejs/**/module_validation_failure_*.json
             build/clips/*.mp4
