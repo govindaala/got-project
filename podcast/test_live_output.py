@@ -4,13 +4,23 @@ import base64
 import unittest
 from contextlib import redirect_stdout
 
-from worker import build_ffmpeg_command, select_target_page, facebook_live_endpoint, _drain_ffmpeg_stderr, pcm_duration_seconds, tts_pronunciation_text
+from worker import build_ffmpeg_command, select_target_page, facebook_live_endpoint, _drain_ffmpeg_stderr, pcm_duration_seconds, tts_pronunciation_text, generate_complete_speech
 from media_assets import decode_nvidia_image_response, write_hindi_srt
 from pathlib import Path
 import tempfile
 
 
 class LiveOutputTests(unittest.TestCase):
+    def test_ai_provider_uses_three_fixed_ten_second_attempts_before_failover(self):
+        from unittest.mock import patch
+        with patch("worker.gemini_text", side_effect=RuntimeError("provider down")) as generate:
+            with patch("worker.time.sleep") as sleep:
+                with self.assertRaisesRegex(RuntimeError, "skipped after 3"):
+                    generate_complete_speech("GEMINI", "prompt", [], attempts=3)
+        self.assertEqual(generate.call_count, 3)
+        self.assertEqual(sleep.call_count, 2)
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], [10, 10])
+
     def test_edge_tts_keeps_native_devanagari_hindi(self):
         # Edge TTS receives Hindi in its native script; no transliteration step.
         text = "आज हम AI के भविष्य पर चर्चा करेंगे।"
