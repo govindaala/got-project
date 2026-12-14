@@ -1,0 +1,40 @@
+name: GOT Full AI Provider Model Matrix
+on:
+  push:
+    branches:
+      - test/ai-provider-full-matrix-2026-12-14
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: got-ai-provider-full-matrix
+  cancel-in-progress: true
+jobs:
+  full-matrix:
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROK_AI }}
+      ZAI_API_KEY: ${{ secrets.Z_AI_API }}
+      EXA_API_KEY: ${{ secrets.EXA_AI }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: python -m pip install --upgrade requests edge-tts
+      - name: Test all selected provider models and APIs
+        run: python scripts/ai_provider_full_matrix_test.py
+      - name: Upload JSON report and model catalogs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-provider-full-matrix-${{ github.run_id }}
+          path: ai_full_matrix_output/
+          if-no-files-found: warn
+          retention-days: 14
