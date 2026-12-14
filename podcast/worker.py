@@ -244,11 +244,9 @@ def spoken_turn_is_complete(speech):
     return bool(tail) and tail[-1] in "।.!?…"
 
 
-def generate_complete_speech(speaker, prompt, history):
-    """Keep retrying the selected dialogue model until it returns a complete turn."""
-    attempt = 0
-    while True:
-        attempt += 1
+def generate_complete_speech(speaker, prompt, history, attempts=3):
+    """Try one AI a bounded number of times; caller can fail over to another speaker."""
+    for attempt in range(1, attempts + 1):
         try:
             raw = gemini_text(prompt, history) if speaker == "GEMINI" else nvidia_text(prompt, history)
             speech, search_query = parse_turn(raw)
@@ -256,18 +254,12 @@ def generate_complete_speech(speaker, prompt, history):
                 words = len(re.findall(r"\S+", speech))
                 print(f"AI_SPEECH_VALIDATED: speaker={speaker}; chars={len(speech)}; words={words}; attempt={attempt}", flush=True)
                 return speech, search_query
-            print(f"AI_SPEECH_RETRY: speaker={speaker}; attempt={attempt}; reason=incomplete response", flush=True)
-            prompt += (
-                "\nThe previous output was incomplete. Start again and provide a complete 90-150 word response in English only. "
-                "Finish the final sentence. Return valid JSON only: "
-                '{"speech":"complete spoken English response","search_query":""}.'
-            )
+            raise ValueError("AI response was incomplete or invalid.")
         except Exception as exc:
-            delay = min(180, 10 * (2 ** min(attempt - 1, 4)))
-            print(f"AI_PROVIDER_RETRY: speaker={speaker}; attempt={attempt}; error={type(exc).__name__}; waiting={delay}s; detail={redact_text(exc)}", flush=True)
-            time.sleep(delay)
-            continue
-        time.sleep(min(30, 2 * min(attempt, 15)))
+            print(f"AI_PROVIDER_RETRY: speaker={speaker}; attempt={attempt}/{attempts}; error={type(exc).__name__}; waiting=10s; detail={redact_text(exc)}", flush=True)
+            if attempt < attempts:
+                time.sleep(10)
+    raise RuntimeError(f"{speaker} skipped after {attempts} failed attempts.")
 
 def generate_question_plan(topic, research, count=10, language="hi-IN"):
     """Retry until Gemini returns the requested editorial discussion plan."""
@@ -756,19 +748,17 @@ def _wrap_caption(text, width=31):
 
 
 def write_live_speaker_panels(history, overlay_dir):
-    """Refresh compact per-speaker captions; new turns push older lines upward."""
+    """Write only the currently active speaker and that speaker's latest Hindi turn."""
     overlay_dir = Path(overlay_dir)
     overlay_dir.mkdir(parents=True, exist_ok=True)
-    for speaker, filename in (("GEMINI", "gemini_hindi.txt"), ("NVIDIA", "nvidia_hindi.txt")):
-        entries = [item.get("hindi_text", "") for item in history
-                   if item.get("speaker") == speaker and item.get("hindi_text")]
-        lines = []
-        for entry in entries[-3:]:
-            lines.extend(_wrap_caption(entry, 31))
-            lines.append("")
-        # Ten lines at 29px with 10px spacing stay inside the 482px caption area.
-        # Keeping the newest lines makes each new turn visibly scroll older text upward.
-        content = "\n".join(lines[-10:]) or "बातचीत शुरू होने की प्रतीक्षा है..."
+    latest = next((item for item in reversed(history)
+                   if item.get("speaker") and item.get("speaker") != "AUDIENCE"), None)
+    speaker = str((latest or {}).get("speaker") or "चर्चा")
+    hindi = str((latest or {}).get("hindi_text") or "बातचीत शुरू होने की प्रतीक्षा है...")
+    for filename, content in (
+        ("current_speaker.txt", speaker),
+        ("current_hindi.txt", "\n".join(_wrap_caption(hindi, 64)[:6])),
+    ):
         target = overlay_dir / filename
         temp = target.with_suffix(".tmp")
         temp.write_text(content, encoding="utf-8")
@@ -781,12 +771,23 @@ def prepare_audio_turn(turn, topic, history, research, output_dir, host_model="G
                        language="hi-IN", tone="conversational", main_questions=None):
     """Generate one AI turn and persist its synthesized PCM before it is needed."""
     guest_model = "NVIDIA" if host_model == "GEMINI" else "GEMINI"
-    speaker = host_model if turn % 2 == 0 else guest_model
-    speech = make_turn(speaker, topic, history, research, host_model, host_instructions,
-                       guest_instructions, research_instructions, discussion_mode,
-                       host_ideology, guest_ideology, language, tone, main_questions)
+    preferred = host_model if turn % 2 == 0 else guest_model
+    speaker = preferred
+    speech = ""
+    for candidate in (preferred, guest_model if preferred == host_model else host_model):
+        try:
+            speech = make_turn(candidate, topic, history, research, host_model, host_instructions,
+                               guest_instructions, research_instructions, discussion_mode,
+                               host_ideology, guest_ideology, language, tone, main_questions)
+            if speech:
+                speaker = candidate
+                if candidate != preferred:
+                    print(f"AI_FAILOVER_SELECTED: preferred={preferred}; selected={candidate}", flush=True)
+                break
+        except Exception as exc:
+            print(f"AI_PARTICIPANT_SKIPPED: speaker={candidate}; error={type(exc).__name__}; detail={redact_text(exc)}", flush=True)
     if not speech:
-        raise RuntimeError(speaker + " returned an empty turn.")
+        raise RuntimeError("All configured AI participants failed for this turn.")
     voice = "HOST" if turn % 2 == 0 else "GUEST"
     spoken_text = tts_pronunciation_text(speech) if language == "hi-IN" else speech
     translation_result = {}
@@ -797,8 +798,8 @@ def prepare_audio_turn(turn, topic, history, research, output_dir, host_model="G
     translation_thread.start()
     pcm = tts_pcm(spoken_text, voice, language=language, tone=tone)
     seconds = pcm_duration_seconds(pcm)
-    translation_thread.join()
-    hindi_text = translation_result.get("text", "हिंदी अनुवाद तैयार हो रहा है।")
+    translation_thread.join(timeout=35)
+    hindi_text = translation_result.get("text") or "हिंदी अनुवाद अभी उपलब्ध नहीं है।"
     if seconds <= 0:
         raise RuntimeError("Edge TTS returned an empty audio segment.")
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -1061,8 +1062,8 @@ class RetryingLiveAudio:
                 if self.overlay_dir:
                     try:
                         caption_data = json.loads(Path(item).with_suffix(".json").read_text(encoding="utf-8"))
-                        if caption_data.get("speaker") in ("GEMINI", "NVIDIA"):
-                            self.overlay_history.append(caption_data)
+                        if caption_data.get("speaker") and caption_data.get("speaker") != "AUDIENCE":
+                            self.overlay_history = [caption_data]
                             write_live_speaker_panels(self.overlay_history, self.overlay_dir)
                     except Exception as exc:
                         print(f"{self.label}_CAPTION_UPDATE_WARNING: {type(exc).__name__}", flush=True)
@@ -1399,13 +1400,11 @@ def make_cover(path, topic):
     small = ImageFont.truetype(font_path, 34)
     hindi = ImageFont.truetype(hindi_path, 34) if Path(hindi_path).exists() else small
     draw.rounded_rectangle((35, 35, 1245, 685), radius=32, outline=(0, 185, 255), width=5)
-    draw.text((75, 90), "GEMINI  •  HOST", font=small, fill=(90, 190, 255))
-    draw.text((790, 90), "NVIDIA  •  GUEST", font=small, fill=(120, 235, 100))
-    draw.line((640, 150, 640, 560), fill=(70, 95, 140), width=3)
-    draw.text((80, 260), "AI PODCAST", font=font, fill="white")
-    draw.text((80, 350), "LIVE DEBATE", font=small, fill=(255, 205, 40))
-    draw.text((80, 450), topic[:42], font=hindi, fill="white")
-    draw.text((80, 610), "FACEBOOK LIVE  •  AI PODCAST", font=small, fill=(210, 225, 255))
+    draw.text((75, 90), "GOT AI ROUND TABLE", font=small, fill=(90, 190, 255))
+    draw.text((80, 230), "AI PODCAST", font=font, fill="white")
+    draw.text((80, 320), "LIVE DISCUSSION", font=small, fill=(255, 205, 40))
+    draw.text((80, 405), topic[:42], font=hindi, fill="white")
+    draw.text((80, 610), "FACEBOOK PROFILE LIVE", font=small, fill=(210, 225, 255))
     img.save(path)
 
 
@@ -1423,19 +1422,15 @@ def build_ffmpeg_command(targets, cover_path, duration_seconds=None, playback_sp
     ]
     if overlay_dir:
         overlay_dir = Path(overlay_dir)
-        left = str(overlay_dir / "gemini_hindi.txt").replace("\\", "/").replace(":", "\\:")
-        right = str(overlay_dir / "nvidia_hindi.txt").replace("\\", "/").replace(":", "\\:")
+        speaker_file = str(overlay_dir / "current_speaker.txt").replace("\\", "/").replace(":", "\\:")
+        hindi_file = str(overlay_dir / "current_hindi.txt").replace("\\", "/").replace(":", "\\:")
         font = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf"
         heading_font = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
         vf = (
-            "drawbox=x=35:y=135:w=590:h=545:color=black@0.90:t=fill,"
-            "drawbox=x=655:y=135:w=590:h=545:color=black@0.90:t=fill,"
-            "drawbox=x=35:y=135:w=590:h=545:color=0x39BDEB@0.95:t=3,"
-            "drawbox=x=655:y=135:w=590:h=545:color=0x8FEA75@0.95:t=3,"
-            "drawtext=fontfile=" + heading_font + ":text='GEMINI':fontcolor=0x65C8FF:fontsize=29:x=55:y=150,"
-            "drawtext=fontfile=" + heading_font + ":text='NVIDIA':fontcolor=0x8FEA75:fontsize=29:x=675:y=150,"
-            "drawtext=fontfile=" + font + ":textfile=" + left + ":reload=1:expansion=none:text_shaping=1:fontcolor=white:fontsize=29:line_spacing=10:x=55:y=198,"
-            "drawtext=fontfile=" + font + ":textfile=" + right + ":reload=1:expansion=none:text_shaping=1:fontcolor=white:fontsize=29:line_spacing=10:x=675:y=198,"
+            "drawbox=x=35:y=445:w=1210:h=240:color=black@0.90:t=fill,"
+            "drawbox=x=35:y=445:w=1210:h=240:color=0x39BDEB@0.95:t=3,"
+            "drawtext=fontfile=" + heading_font + ":textfile=" + speaker_file + ":reload=1:expansion=none:fontcolor=0x65C8FF:fontsize=27:x=65:y=465,"
+            "drawtext=fontfile=" + font + ":textfile=" + hindi_file + ":reload=1:expansion=none:text_shaping=1:fontcolor=white:fontsize=31:line_spacing=8:x=65:y=510,"
         )
         command[command.index("-vf") + 1] = vf + command[command.index("-vf") + 1]
     for target in targets:
