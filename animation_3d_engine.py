@@ -707,6 +707,8 @@ def render_scene(
                          .replace("__MODULE_SOURCE__", rendered_scene_module)
         )
         review_prompt += "\n\nSHARED CHARACTER FACTORY SOURCE (also part of the scene implementation):\n" + characters_module
+        if feedback.strip():
+            review_prompt += "\n\nPRIOR CYCLE FEEDBACK (compare; do not repeat unresolved vague advice):\n" + feedback.strip()[:5000]
         review_prompt += (
             f"\n\nCYCLE:{attempt}. Actual early/mid/late frames attached. Inspect frames + source. "
             "Output compact JSON only. Each defect: P1|TARGET|DO: exact imperative edit|WHY: short|CHECK: pass condition. "
