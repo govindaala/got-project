@@ -92,7 +92,7 @@ class LiveOutputTests(unittest.TestCase):
             )
             vf = command[command.index("-vf") + 1]
             self.assertIn("text_shaping=1", vf)
-            self.assertIn("fontsize=29", vf)
+            self.assertIn("fontsize=24", vf)
             self.assertIn("black@0.90", vf)
             self.assertIn("NotoSansDevanagari-Regular.ttf", vf)
             self.assertIn("current_speaker.txt", vf)
