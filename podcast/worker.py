@@ -324,17 +324,17 @@ def generate_question_plan(topic, research, count=10, language="hi-IN"):
     profile = language_profile(language)
     prompt = (
         "Create an editorial discussion-beat plan for a scholarly multi-AI current-affairs roundtable in " + profile["name"] + ". "
-        "Topic: " + topic + "\\nResearch: " + research[:9000] +
-        "\\nReturn exactly " + str(count) + " distinct editorial discussion beats, NOT questions. "
+        "Topic: " + topic + "\nResearch: " + research[:9000] +
+        "\nReturn exactly " + str(count) + " distinct editorial discussion beats, NOT questions. "
         "Cover current developments, background, official records, court/parliamentary context, mainstream and independent reporting, "
         "public social-media claims (only when verifiable), competing explanations, public impact and accountability. "
-        "Return only JSON: {\\"questions\\":[\\"short editorial angle\\"]}."
+        "Return only JSON: {\"questions\":[\"short editorial angle\"]}."
     )
     for attempt in range(1, 4):
         try:
             raw = gemini_text(prompt, [])
             fence = chr(96) * 3
-            cleaned = re.sub(r"^\\s*" + re.escape(fence) + r"(?:json)?|\\s*" + re.escape(fence) + r"\\s*$", "", raw.strip(), flags=re.I).strip()
+            cleaned = re.sub(r"^\s*" + re.escape(fence) + r"(?:json)?|\s*" + re.escape(fence) + r"\s*$", "", raw.strip(), flags=re.I).strip()
             data = json.loads(cleaned)
             beats = [str(q).strip() for q in data.get("questions", []) if str(q).strip()]
             if len(beats) >= count:
@@ -372,7 +372,9 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
     personal = host_instructions if is_host else guest_instructions
     profile = language_profile(language)
     beats = main_questions or [topic]
-    beat_index = min(len(history) // 2, len(beats) - 1)
+    configured = max(1, len(available_ai_providers()))
+    spoken_history = [item for item in history if item.get("speaker") != "AUDIENCE"]
+    beat_index = min(len(spoken_history) // configured, len(beats) - 1)
     active_beat = beats[beat_index]
 
     if discussion_mode == "same":
