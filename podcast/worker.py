@@ -445,6 +445,13 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
     spoken_history = [item for item in history if item.get("speaker") != "AUDIENCE"]
     beat_index = min(len(spoken_history) // configured, len(beats) - 1)
     active_beat = beats[beat_index]
+    participant_role = {
+        "GEMINI": "संचालक: चर्चा को दिशा दें, दावों की जांच करें और सबको बोलने का अवसर दें।",
+        "GROQ": "किसान की आवाज: खेत का अनुभव, प्रीमियम, नुकसान और किसान पर असर सामने रखें।",
+        "NVIDIA": "तकनीकी विश्लेषक: YES-TECH, CCE, उपज अनुमान और तकनीकी सीमाएं सरल भाषा में समझाएं।",
+        "OPENROUTER": "सरकार/बीमा पक्ष का संभावित तर्क ईमानदारी से रखें और फिर उपलब्ध रिकॉर्ड से उसकी जांच करें।",
+        "ZAI": "नीति और कानून विश्लेषक: गाइडलाइन, जवाबदेही और शिकायत प्रक्रिया समझाएं।",
+    }.get(speaker, "स्वतंत्र विश्लेषक: नया तथ्य, सवाल या वैकल्पिक दृष्टिकोण जोड़ें।")
 
     if discussion_mode == "same":
         stance = ("दोनों होस्ट का साझा दृष्टिकोण: " +
@@ -477,7 +484,8 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
         "You are " + ("the automatically selected moderator" if is_host else "one participant") + " in a multi-AI current-affairs roundtable. Topic: " + topic + ". "
         "SPEAKING LANGUAGE: HINDI ONLY. बोलचाल की स्वाभाविक भारतीय हिंदी देवनागरी में बोलें। तकनीकी शब्दों का सरल हिंदी अर्थ भी बताएं। "
         "Tone: " + tone + ".\n"
-        "Current editorial angle: " + active_beat + ".\n"
+        "तुम्हारी विशेष भूमिका: " + participant_role + "\n"
+        + "Current editorial angle: " + active_beat + ".\n"
         "This is a free-flow scholarly roundtable, not a rigid interview. Respond naturally to the previous speaker. " +
         "Never overlap another voice or interrupt an audio turn; wait for the previous contribution to finish, then respond naturally. "
         "Add verified facts, context, examples, public impact, contradictions or restrained satire when useful. "
