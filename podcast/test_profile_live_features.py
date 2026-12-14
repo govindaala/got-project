@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from worker import build_ffmpeg_command, write_live_speaker_panels, available_ai_providers
+from worker import build_ffmpeg_command, write_live_speaker_panels, available_ai_providers, choose_next_speaker
 
 
 class ProfileLiveFeatureTests(unittest.TestCase):
@@ -17,6 +17,24 @@ class ProfileLiveFeatureTests(unittest.TestCase):
             self.assertEqual(available_ai_providers(), ["GEMINI", "NVIDIA", "GROK", "META", "ZAI"])
         with patch.dict(os.environ, {"NVIDIA_API_KEY": "n"}, clear=True):
             self.assertEqual(available_ai_providers(), ["NVIDIA"])
+
+    def test_moderator_selects_next_available_speaker(self):
+        from unittest.mock import patch
+        with patch("worker.provider_text", return_value='{"next_speaker":"META"}'):
+            self.assertEqual(
+                choose_next_speaker(1, ["GEMINI", "NVIDIA", "META"], "GEMINI",
+                                    [{"speaker": "GEMINI", "text": "A point."}]),
+                "META",
+            )
+
+    def test_moderator_scheduler_falls_back_when_response_is_invalid(self):
+        from unittest.mock import patch
+        with patch("worker.provider_text", side_effect=RuntimeError("temporary outage")):
+            self.assertEqual(
+                choose_next_speaker(1, ["GEMINI", "NVIDIA", "META"], "GEMINI",
+                                    [{"speaker": "GEMINI", "text": "A point."}]),
+                "NVIDIA",
+            )
 
     def test_live_caption_overlay_replaces_speaker_and_text_together(self):
         with tempfile.TemporaryDirectory() as folder:
