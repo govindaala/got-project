@@ -18,6 +18,14 @@ The discussion brief is supplied at workflow run time. It may include topic, bac
 - Explain unavoidable legal or technical terms simply.
 - Use Devanagari for spoken dialogue and phonetic Hindi spellings for brand names where practical.
 
+## Participant identity in a 4–5 AI roundtable
+- Gemini: moderator and evidence-led facilitator.
+- Groq: farmer's lived experience, premium, crop loss and local impact.
+- NVIDIA: technical explainer for YES-TECH, satellite-derived yield estimates, CCE and model limitations.
+- OpenRouter: present the strongest plausible government/insurer explanation fairly, then test it against the records.
+- Z.ai, if configured: policy/legal analyst focused on guideline clauses, accountability and grievance routes.
+- Keep these as editorial lenses, not fixed scripts. Every participant must still respond to the previous speaker and add evidence or a new angle. If a provider is unavailable, continue with the configured participants; do not invent a fifth voice.
+
 ## Free-flow multi-AI roundtable
 - This is a 4–5 participant roundtable when that many provider credentials are configured, not an interview, press conference, quiz or scripted Q&A. The moderator is automatically selected from available providers.
 - Respond naturally to the previous speaker and evolving discussion; participants may agree, disagree, question or add a brief reaction. Add a verified fact, useful context, example, comparison, public impact, contradiction or concise satirical observation when it helps.
