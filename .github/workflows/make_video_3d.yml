@@ -35,7 +35,7 @@ jobs:
     timeout-minutes: 360
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY || secrets.GROK_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY || secrets.GROK_API_KEY || secrets.GROK_AI }}
       GROQ_MODEL: "openai/gpt-oss-120b"
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
       NVIDIA_MODEL: "nvidia/nemotron-3.5-super-vl-120b-a12b"
