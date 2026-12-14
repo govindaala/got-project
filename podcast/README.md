@@ -4,9 +4,9 @@ An isolated podcast module. It does not change or import the existing Shorts pip
 
 ## Roundtable roles and provider availability
 - The moderator is selected automatically as the first configured provider; Gemini is preferred when its key is present.
-- Up to five AI participants are supported: Gemini, NVIDIA Nemotron, Groq, xAI Grok and Z.ai GLM. Only providers with configured keys join. Meta AI is not treated as an API provider because this workflow has no verified public Meta AI inference endpoint.
+- Up to five AI participants are supported: Gemini, NVIDIA Nemotron, xAI Grok, Meta Model API (Muse Spark), Z.ai GLM and Groq. Only the first five configured providers join the roundtable. Meta uses the official OpenAI-compatible Model API endpoint.
 - Participants speak sequentially; if one provider fails three times, the worker skips it and tries the next configured provider. AI request retries use a fixed 10-second interval, never exponential waits.
-- Groq, xAI and Z.ai use OpenAI-compatible chat endpoints. Model IDs can be overridden with GROQ_MODEL, GROK_MODEL and ZAI_MODEL.
+- Groq, xAI and Z.ai use OpenAI-compatible chat endpoints. Model IDs can be overridden with GROK_MODEL, META_MODEL, ZAI_MODEL and GROQ_MODEL.
 - Exa Search is a shared, best-effort research source covering current developments, official documents, court/parliamentary records, mainstream reporting, independent journalism and publicly accessible social-media discussion. A failed search does not stop the show.
 - Microsoft Edge TTS is primary for every new audio chunk, using Indian English voices for both speakers.
 - If Edge fails, Hindi-only NVIDIA Magpie is skipped for English; Gemini TTS is the fallback. If every eligible provider fails, the provider chain cycles and retries instead of abandoning the chunk.
@@ -33,7 +33,7 @@ Configure these in the existing `YT_TOKEN_ID` Environment unless noted:
 - `NVIDIA_API_KEY` (used for NVIDIA text, image generation, and Magpie TTS)
 - `EXA_AI` (workflow maps this to `EXA_API_KEY`)
 - `MICROSOFT_TRANSLATOR_KEY` and `MICROSOFT_TRANSLATOR_REGION` (optional; Microsoft Translator is preferred when both are set)
-- `GROQ_AI`, `GROK_AI`, and `Z_AI_API` (optional provider keys for Groq, xAI Grok and Z.ai; add only if credentials and quotas are active)
+- `GROK_AI`, `META_API_KEY` (or `META_AI`), `Z_AI_API`, and `GROQ_AI` (optional provider keys for xAI Grok, Meta Model API, Z.ai and Groq; add only if credentials and quotas are active)
 - `FB_TOKEN` (user token with personal Profile Live Video permissions and any available Profile Live comments access)
 
 Optional workflow environment overrides:
