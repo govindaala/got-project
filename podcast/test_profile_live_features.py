@@ -2,10 +2,22 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from worker import build_ffmpeg_command, write_live_speaker_panels
+from worker import build_ffmpeg_command, write_live_speaker_panels, available_ai_providers
 
 
 class ProfileLiveFeatureTests(unittest.TestCase):
+    def test_provider_roster_includes_only_configured_ai_apis(self):
+        import os
+        from unittest.mock import patch
+        values = {
+            "GEMINI_API_KEY": "g", "NVIDIA_API_KEY": "n",
+            "GROQ_API_KEY": "q", "XAI_API_KEY": "x", "ZAI_API_KEY": "z",
+        }
+        with patch.dict(os.environ, values, clear=True):
+            self.assertEqual(available_ai_providers(), ["GEMINI", "NVIDIA", "GROQ", "GROK", "ZAI"])
+        with patch.dict(os.environ, {"NVIDIA_API_KEY": "n"}, clear=True):
+            self.assertEqual(available_ai_providers(), ["NVIDIA"])
+
     def test_live_caption_overlay_replaces_speaker_and_text_together(self):
         with tempfile.TemporaryDirectory() as folder:
             write_live_speaker_panels([
