@@ -590,14 +590,12 @@ def render_scene(
     for review_attempt in range(1, MAX_SCENE_REVIEW_ATTEMPTS + 1):
         LOG.info("Scene %s quality gate: generating attempt %s/%s",
                  index, review_attempt, MAX_SCENE_REVIEW_ATTEMPTS)
-        module_validation_failed = False
         try:
             scene_module = generate_scene_module(
                 agents, scene_data, bible, scene_dir,
                 feedback=feedback, attempt=review_attempt,
             )
         except SceneModuleValidationError as exc:
-            module_validation_failed = True
             LOG.error("Z.AI generated invalid JavaScript for scene %s (attempt %s): %s",
                       index, review_attempt, exc)
             last_review = {
@@ -632,8 +630,7 @@ def render_scene(
         ))
         rendered_scene_module = (scene_dir / "scene.mjs").read_text(encoding="utf-8")
         used_fallback_scene = (
-            module_validation_failed
-            or rendered_scene_module != scene_module
+            rendered_scene_module != scene_module
             or rendered_scene_module.strip() == fallback_scene_module().strip()
         )
         frame_paths = [scene_dir / f"review_frame_{n:02d}.jpg" for n in (1, 2, 3)]
@@ -723,8 +720,14 @@ def render_scene(
         LOG.warning("Gemini rejected scene %s attempt %s; regenerate. Issues=%s Suggestions=%s",
                     index, review_attempt, issues, suggestions)
 
+    if last_review.get("reason") == "Z.AI generated JavaScript failed local static validation.":
+        raise RuntimeError(
+            f"Scene {index}: Z.AI failed to produce valid JavaScript after "
+            f"{MAX_SCENE_REVIEW_ATTEMPTS} generation attempts. Gemini review was not run. "
+            f"Last validation error: {json.dumps(last_review, ensure_ascii=False)}"
+        )
     raise RuntimeError(
-        f"Scene {index} was not approved by Gemini after {MAX_SCENE_REVIEW_ATTEMPTS} attempts. "
+        f"Scene {index} was not approved by Gemini after {MAX_SCENE_REVIEW_ATTEMPTS} review attempts. "
         f"Last review: {json.dumps(last_review, ensure_ascii=False)}. "
         "The unapproved scene was blocked from the final video."
     )
