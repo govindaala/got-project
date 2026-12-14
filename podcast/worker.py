@@ -936,7 +936,7 @@ def prepare_audio_turn(turn, topic, history, research, output_dir, host_model="G
     translation_thread.start()
     pcm = tts_pcm(spoken_text, voice, language=language, tone=tone)
     seconds = pcm_duration_seconds(pcm)
-    translation_thread.join(timeout=35)
+    translation_thread.join(timeout=60)
     hindi_text = translation_result.get("text") or "हिंदी अनुवाद अभी उपलब्ध नहीं है।"
     if seconds <= 0:
         raise RuntimeError("Edge TTS returned an empty audio segment.")
