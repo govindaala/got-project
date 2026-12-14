@@ -23,8 +23,8 @@ def safe_detail(value):
         secret = os.getenv(name, "").strip()
         if secret:
             message = message.replace(secret, "[REDACTED]")
-    message = re.sub(r"(?i)([?&](?:key|access_token|token)=)[^&\\s]+", r"\\1[REDACTED]", message)
-    message = re.sub(r"(?i)(Bearer\\s+)\\S+", r"\\1[REDACTED]", message)
+    message = re.sub(r"(?i)([?&](?:key|access_token|token)=)[^&\s]+", r"\1[REDACTED]", message)
+    message = re.sub(r"(?i)(Bearer\s+)\S+", r"\1[REDACTED]", message)
     return message[:350]
 
 def record(provider, model, status, detail="", latency=None):
@@ -156,7 +156,7 @@ async def test_edge_tts():
         import edge_tts
         path=OUT/"edge_tts_sample.mp3"
         start=time.monotonic()
-        await edge_tts.Communicate("नमस्ते, यह आवाज़ की जाँच है।","hi-IN-MadhurNeural").save(str(path))
+        await asyncio.wait_for(edge_tts.Communicate("नमस्ते, यह आवाज़ की जाँच है।","hi-IN-MadhurNeural").save(str(path)), timeout=25)
         size=path.stat().st_size
         record("Microsoft Edge TTS","hi-IN-MadhurNeural","PASS" if size>1000 else "FAIL",
                f"MP3 bytes={size}",round(time.monotonic()-start,2))
