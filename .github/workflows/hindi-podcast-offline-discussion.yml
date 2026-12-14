@@ -1,0 +1,80 @@
+name: Hindi Podcast — Offline AI Discussion
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Hindi discussion topic"
+        required: true
+        type: string
+        default: "किसान विरोधी नीतियां और फसल बीमा का सच: सैटेलाइट के आंकड़े बनाम खेत की हकीकत"
+      turns:
+        description: "Total AI dialogue turns (20 recommended)"
+        required: true
+        default: "20"
+        type: choice
+        options: ["16", "20", "24", "30"]
+      tone:
+        description: "Dialogue tone"
+        required: true
+        default: "debate"
+        type: choice
+        options: ["debate", "serious", "conversational"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hindi-podcast-offline-discussion
+  cancel-in-progress: false
+
+jobs:
+  discussion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install browser and Hindi fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core
+          python -m pip install --upgrade pip
+          python -m pip install -r podcast/requirements.txt playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Validate Python
+        run: |
+          python -m py_compile podcast/worker.py podcast/offline_production.py podcast/discussion.py podcast/media_assets.py
+
+      - name: Generate AI roundtable dialogue and browser screenshots
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROK_AI }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          EXA_API_KEY: ${{ secrets.EXA_AI }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          GEMINI_MODELS: gemini-3-flash-preview,gemini-3.1-flash-lite
+          NVIDIA_MODEL: nvidia/nemotron-3.5-lightning-30b-a3b
+          NVIDIA_MODELS: nvidia/nemotron-3.5-super-vl-120b-a12b,nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
+          GROQ_MODEL: qwen/qwen3.8-27b
+          GROQ_MODELS: allam-2-7b
+          OPENROUTER_MODEL: openrouter/free
+          OPENROUTER_MODELS: google/gemma-4-31b-it:free,nvidia/nemotron-3.5-lightning-30b-a3b:free
+        run: |
+          python podcast/offline_production.py \
+            --topic "${{ inputs.topic }}" \
+            --turns "${{ inputs.turns }}" \
+            --tone "${{ inputs.tone }}" \
+            --output podcast_offline_output
+
+      - name: Upload dialogue and browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hindi-podcast-discussion-and-screenshots-${{ github.run_id }}
+          path: podcast_offline_output/
+          if-no-files-found: warn
+          retention-days: 30
