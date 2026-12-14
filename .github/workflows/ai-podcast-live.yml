@@ -159,6 +159,7 @@ jobs:
           MICROSOFT_TRANSLATOR_KEY: ${{ secrets.MICROSOFT_TRANSLATOR_KEY }}
           MICROSOFT_TRANSLATOR_REGION: ${{ secrets.MICROSOFT_TRANSLATOR_REGION }}
           GROQ_API_KEY: ${{ secrets.GROQ_AI }}
+          META_MODEL_API_KEY: ${{ secrets.META_API_KEY || secrets.META_AI }}
           XAI_API_KEY: ${{ secrets.GROK_AI }}
           ZAI_API_KEY: ${{ secrets.Z_AI_API }}
           NVIDIA_MODEL: nvidia/nemotron-3.5-bolt-e4b
