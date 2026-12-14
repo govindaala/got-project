@@ -290,6 +290,28 @@ class SceneModuleValidationError(RuntimeError):
     """Z.AI returned code, but the generated JavaScript failed local validation."""
 
 
+def _telegraphic_review(review: dict[str, Any], limit: int = 8) -> dict[str, Any]:
+    """Reduce inter-agent feedback to short, imperative directives."""
+    def items(value: Any) -> list[str]:
+        if not isinstance(value, list):
+            return []
+        result = []
+        for item in value[:limit]:
+            if isinstance(item, dict):
+                text = " | ".join(f"{key}:{str(val).strip()}" for key, val in item.items() if val not in (None, "", [], {}))
+            else:
+                text = str(item).strip()
+            if text:
+                result.append(text[:320])
+        return result
+    return {
+        "decision": str(review.get("decision", "UNKNOWN"))[:24],
+        "critical_issues": items(review.get("critical_issues")),
+        "fixes": items(review.get("fixes")),
+        "suggestions": items(review.get("suggestions")),
+        "reason": str(review.get("reason", ""))[:360],
+    }
+
 def make_character_module(agents: ProviderPool, bible: list[dict[str, Any]]) -> str:
     bible_json = json.dumps(bible, ensure_ascii=False, indent=2)
     prompt = read_prompt("animation_3d_characters.md").replace("__CHARACTER_BIBLE__", bible_json)
@@ -800,17 +822,14 @@ def render_scene(
             return mp4
 
         last_review = final_review
+        nvidia_directives = _telegraphic_review(final_review)
+        gemini_directives = _telegraphic_review(gemini_advice)
+        groq_directives = _telegraphic_review(groq_advice)
         feedback = (
-            f"NVIDIA FINAL REVIEW requested changes on scene {index}, cycle {attempt}. "
-            f"Reason: {final_review.get('reason', 'No reason supplied')}. "
-            f"Critical issues: {json.dumps(final_review.get('critical_issues', []), ensure_ascii=False)}. "
-            f"Required fixes: {json.dumps(final_review.get('fixes', []), ensure_ascii=False)}. "
-            f"NVIDIA suggestions: {json.dumps(final_review.get('suggestions', []), ensure_ascii=False)}. "
-            f"Gemini non-binding advice: {json.dumps(gemini_advice, ensure_ascii=False)}. "
-            f"Groq GPT-OSS text-only non-binding advice: {json.dumps(groq_advice, ensure_ascii=False)}. "
-            f"Fallback scene was used: {used_fallback_scene}. "
-            "Regenerate the complete scene module. NVIDIA is the final approval authority; "
-            "consider Gemini and Groq advisory suggestions but independently satisfy NVIDIA's verified corrections."
+            f"REVISION:{attempt}|NVIDIA_FINAL:" + json.dumps(nvidia_directives, ensure_ascii=False, separators=(",", ":"))
+            + "|GEMINI_ADVICE:" + json.dumps(gemini_directives, ensure_ascii=False, separators=(",", ":"))
+            + "|GROQ_TEXT_ONLY:" + json.dumps(groq_directives, ensure_ascii=False, separators=(",", ":"))
+            + f"|FALLBACK:{used_fallback_scene}. IMPLEMENT every P1 and applicable P2. NVIDIA is final authority; verify advice against brief/frames. Resolve conflicts for NVIDIA + brief + runtime/security. Return complete corrected module only."
         )
         LOG.warning("NVIDIA requested scene %s revision on cycle %s; regenerating with Z.AI",
                     index, attempt)
