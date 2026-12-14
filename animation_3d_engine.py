@@ -28,7 +28,6 @@ LOG = logging.getLogger("got.animation3d")
 FPS = 30
 RENDER_WIDTH, RENDER_HEIGHT = (720, 1280) if legacy.ORIENTATION == "vertical" else (1280, 720)
 THREE_VERSION = "0.180.0"
-MAX_SCENE_REVIEW_ATTEMPTS = max(2, min(8, int(os.getenv("GEMINI_SCENE_REVIEW_ATTEMPTS", "5"))))
 
 
 def read_prompt(name: str) -> str:
@@ -93,7 +92,7 @@ def make_story(agents: ProviderPool) -> tuple[list[dict[str, Any]], list[dict[st
     prompt = (prompt.replace("__TOPIC__", legacy.TOPIC)
                     .replace("__MINUTES__", str(minutes))
                     .replace("__COUNT__", str(count)))
-    raw, author = agents.ask("3D story and character bible", prompt, preferred="gemini", max_tokens=12000)
+    raw, author = agents.ask_zai("3D story and character bible", prompt, max_tokens=12000)
     data = parse_json(raw)
     characters_raw = data.get("characters", [])
     scenes_raw = data.get("scenes", [])
@@ -292,7 +291,7 @@ def generate_scene_module(
                    .replace("__SCENE_JSON__", scene_json))
     if feedback.strip():
         prompt += (
-            "\n\nMANDATORY GEMINI REVIEW FIXES — address every item below in the new complete module. "
+            "\n\nREVIEW FEEDBACK — consider and implement the actionable points below in the new complete module. "
             "Do not merely explain the fixes. Preserve the exact story action, character identity, "
             "Three.js r180 API, offline restrictions and runtime contract.\n"
             + feedback.strip()
@@ -582,42 +581,35 @@ def render_scene(
         characters_module = fallback_characters_module()
 
     feedback = ""
-    last_review: dict[str, Any] = {}
+    attempt = 0
     relative = f"/scene_{index:03d}/index.html"
     webm = legacy.RAW_DIR / f"scene_{index:03d}.webm"
     import asyncio
 
-    for review_attempt in range(1, MAX_SCENE_REVIEW_ATTEMPTS + 1):
-        LOG.info("Scene %s quality gate: generating attempt %s/%s",
-                 index, review_attempt, MAX_SCENE_REVIEW_ATTEMPTS)
+    # No fixed review-attempt cap. The GitHub Actions runner itself has a
+    # platform maximum runtime; each generation/review cycle continues until
+    # NVIDIA's final reviewer approves the scene or a non-retryable error occurs.
+    while True:
+        attempt += 1
+        LOG.info("Scene %s quality cycle: generation attempt %s (unlimited)", index, attempt)
         try:
             scene_module = generate_scene_module(
                 agents, scene_data, bible, scene_dir,
-                feedback=feedback, attempt=review_attempt,
+                feedback=feedback, attempt=attempt,
             )
         except SceneModuleValidationError as exc:
             LOG.error("Z.AI generated invalid JavaScript for scene %s (attempt %s): %s",
-                      index, review_attempt, exc)
-            last_review = {
-                "decision": "REVISE",
-                "reason": "Z.AI generated JavaScript failed local static validation.",
-                "critical_issues": [str(exc)],
-                "approved": False,
-                "attempt": review_attempt,
-                "used_fallback_scene": False,
-            }
+                      index, attempt, exc)
             feedback = (
                 feedback.strip() + "\n\n" if feedback.strip() else ""
             ) + (
-                "Your previous JavaScript was returned by Z.AI but failed local static validation: "
-                f"{exc}. Fix the exact reported construct and return a complete valid "
-                "createScene(ctx) module. Do not use imports, browser globals or external resources."
+                "LOCAL JAVASCRIPT VALIDATION FAILED. Fix this exact error and return a complete "
+                "valid createScene(ctx) module: " + str(exc)
+                + ". Do not use imports, browser globals or external resources."
             )
-            write_json(scene_dir / f"module_validation_failure_{review_attempt}.json", {
-                "attempt": review_attempt, "error": str(exc),
-                "source": "zai_generated_code",
+            write_json(scene_dir / f"module_validation_failure_{attempt}.json", {
+                "attempt": attempt, "error": str(exc), "source": "zai_generated_code",
             })
-            # Do not render a built-in fallback or ask Gemini to review it.
             continue
 
         (scene_dir / "scene.mjs").write_text(scene_module, encoding="utf-8")
@@ -644,50 +636,81 @@ def render_scene(
                          .replace("__MODULE_SOURCE__", rendered_scene_module)
         )
         review_prompt += (
-            f"\n\nREVIEW ATTEMPT: {review_attempt}/{MAX_SCENE_REVIEW_ATTEMPTS}. "
-            "The three attached images are actual frames captured from the rendered scene "
-            "(early, middle and late). Inspect the images, not just the code. "
-            "Return exactly one JSON object and no Markdown fences with keys: "
-            "decision (APPROVE or REVISE), score (0-10), visual_score (0-10), "
-            "continuity_score (0-10), critical_issues (array of strings), "
-            "fixes (array of specific code changes), suggestions (array of actionable improvements), "
-            "reason (short string). APPROVE only when the visual frames and code meet every critical "
-            "requirement and score is at least 8. If uncertain, REVISE. "
+            f"\n\nREVIEW CYCLE: {attempt}. "
+            "The attached images are actual early, middle and late rendered frames. "
+            "Review visual accuracy, character identity, actions, environment, camera, animation, "
+            "continuity, and JavaScript correctness. Return one JSON object with decision "
+            "(APPROVE or REVISE), score, visual_score, continuity_score, critical_issues, fixes, "
+            "suggestions and reason. Treat this as a technical review, not a final approval gate. "
             f"\nRENDER FALLBACK USED: {used_fallback_scene}. "
-            "If a built-in fallback scene was rendered instead of the generated scene module, "
-            "you MUST return REVISE even if the fallback looks acceptable. "
         )
-        if review_attempt >= 2:
-            review_prompt += (
-                "This is a repeated rejection cycle. Be especially specific: provide prioritized, "
-                "implementable suggestions in the suggestions array, explain what the previous fix "
-                "failed to solve, and state exactly what the next code revision must change. "
-            )
 
-        raw_review = agents.review_scene(review_prompt, frame_paths)
-        review = parse_json(raw_review)
-        if not isinstance(review, dict):
-            raise ValueError(f"Gemini reviewer returned an invalid JSON object for scene {index}")
-        decision = str(review.get("decision", "")).strip().upper()
+        # Gemini is advisory only. A rejection never blocks the scene by itself.
+        gemini_advice: dict[str, Any]
         try:
-            score = float(review.get("score", 0))
-            visual_score = float(review.get("visual_score", 0))
-            continuity_score = float(review.get("continuity_score", 0))
+            raw_advice = agents.review_scene(review_prompt, frame_paths)
+            parsed_advice = parse_json(raw_advice)
+            gemini_advice = parsed_advice if isinstance(parsed_advice, dict) else {
+                "decision": "ADVISORY_UNAVAILABLE",
+                "suggestions": ["Gemini returned a non-object response."],
+            }
+        except Exception as exc:
+            LOG.warning("Gemini advisory review unavailable on scene %s cycle %s: %s",
+                        index, attempt, exc)
+            gemini_advice = {
+                "decision": "ADVISORY_UNAVAILABLE",
+                "suggestions": [f"Gemini advisory review error: {exc}"],
+            }
+        gemini_advice["cycle"] = attempt
+        write_json(scene_dir / f"gemini_advisory_attempt_{attempt}.json", gemini_advice)
+        LOG.info("Gemini advisory scene %s cycle %s: decision=%s (non-binding)",
+                 index, attempt, gemini_advice.get("decision", "UNKNOWN"))
+
+        nvidia_prompt = (
+            review_prompt
+            + "\n\nGEMINI ADVISORY (NON-BINDING; YOU MUST INDEPENDENTLY VERIFY):\n"
+            + json.dumps(gemini_advice, ensure_ascii=False, indent=2)
+            + "\n\nYOU ARE THE FINAL AUTHORITY. Independently inspect the complete JavaScript "
+              "source and all three actual rendered frames. Gemini may be wrong; do not reject "
+              "only because Gemini said REVISE, and do not approve only because Gemini said APPROVE. "
+              "Approve only if the scene meets the story requirements, the code is safe/valid, "
+              "all critical visual details are correct, and no critical issue remains. "
+              "Return exactly one JSON object with decision (APPROVE or REVISE), score, "
+              "visual_score, continuity_score, critical_issues (array), fixes (array), "
+              "suggestions (array), and reason. APPROVE requires all scores >= 8, no critical "
+              "issues, and no rendered fallback. Otherwise return REVISE with specific corrections."
+        )
+        raw_final = agents.final_review_scene(nvidia_prompt, frame_paths)
+        try:
+            parsed_final = parse_json(raw_final)
+            final_review = parsed_final if isinstance(parsed_final, dict) else {}
+        except Exception as exc:
+            final_review = {
+                "decision": "REVISE", "score": 0, "visual_score": 0,
+                "continuity_score": 0, "critical_issues": [f"NVIDIA response was not valid JSON: {exc}"],
+                "fixes": [], "suggestions": [], "reason": "Invalid NVIDIA review response",
+            }
+
+        decision = str(final_review.get("decision", "")).strip().upper()
+        try:
+            score = float(final_review.get("score", 0))
+            visual_score = float(final_review.get("visual_score", 0))
+            continuity_score = float(final_review.get("continuity_score", 0))
         except (TypeError, ValueError):
             score = visual_score = continuity_score = 0.0
         approved = (
             decision == "APPROVE" and score >= 8.0
             and visual_score >= 8.0 and continuity_score >= 8.0
-            and not review.get("critical_issues")
+            and not final_review.get("critical_issues")
             and not used_fallback_scene
         )
-        review["attempt"] = review_attempt
-        review["used_fallback_scene"] = used_fallback_scene
-        review["approved"] = approved
-        write_json(scene_dir / f"gemini_review_attempt_{review_attempt}.json", review)
+        final_review["attempt"] = attempt
+        final_review["used_fallback_scene"] = used_fallback_scene
+        final_review["approved"] = approved
+        write_json(scene_dir / f"nvidia_final_review_attempt_{attempt}.json", final_review)
         LOG.info(
-            "Gemini review scene %s attempt %s: decision=%s score=%.1f visual=%.1f continuity=%.1f",
-            index, review_attempt, decision, score, visual_score, continuity_score,
+            "NVIDIA FINAL REVIEW scene %s cycle %s: decision=%s score=%.1f visual=%.1f continuity=%.1f",
+            index, attempt, decision, score, visual_score, continuity_score,
         )
 
         if approved:
@@ -700,37 +723,23 @@ def render_scene(
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
                 "-movflags", "+faststart", str(mp4),
             ], 900)
-            LOG.info("Scene %s APPROVED by Gemini and converted to silent MP4", index)
+            LOG.info("Scene %s APPROVED by NVIDIA final reviewer and converted to silent MP4", index)
             return mp4
 
-        last_review = review
-        issues = review.get("critical_issues", [])
-        fixes = review.get("fixes", [])
-        suggestions = review.get("suggestions", [])
+        last_review = final_review
         feedback = (
-            f"Gemini rejected scene {index} on review attempt {review_attempt}. "
-            f"Reason: {review.get('reason', 'No reason supplied')}. "
-            f"Critical issues: {json.dumps(issues, ensure_ascii=False)}. "
-            f"Required fixes: {json.dumps(fixes, ensure_ascii=False)}. "
-            f"Actionable suggestions: {json.dumps(suggestions, ensure_ascii=False)}. "
+            f"NVIDIA FINAL REVIEW requested changes on scene {index}, cycle {attempt}. "
+            f"Reason: {final_review.get('reason', 'No reason supplied')}. "
+            f"Critical issues: {json.dumps(final_review.get('critical_issues', []), ensure_ascii=False)}. "
+            f"Required fixes: {json.dumps(final_review.get('fixes', []), ensure_ascii=False)}. "
+            f"NVIDIA suggestions: {json.dumps(final_review.get('suggestions', []), ensure_ascii=False)}. "
+            f"Gemini non-binding advice: {json.dumps(gemini_advice, ensure_ascii=False)}. "
             f"Fallback scene was used: {used_fallback_scene}. "
-            "A fallback scene can never be approved; regenerate a valid story-specific AI scene module. "
-            "Regenerate the entire scene module and fix every listed issue."
+            "Regenerate the complete scene module. NVIDIA is the final approval authority; "
+            "consider Gemini's suggestions but independently satisfy NVIDIA's verified corrections."
         )
-        LOG.warning("Gemini rejected scene %s attempt %s; regenerate. Issues=%s Suggestions=%s",
-                    index, review_attempt, issues, suggestions)
-
-    if last_review.get("reason") == "Z.AI generated JavaScript failed local static validation.":
-        raise RuntimeError(
-            f"Scene {index}: Z.AI failed to produce valid JavaScript after "
-            f"{MAX_SCENE_REVIEW_ATTEMPTS} generation attempts. Gemini review was not run. "
-            f"Last validation error: {json.dumps(last_review, ensure_ascii=False)}"
-        )
-    raise RuntimeError(
-        f"Scene {index} was not approved by Gemini after {MAX_SCENE_REVIEW_ATTEMPTS} review attempts. "
-        f"Last review: {json.dumps(last_review, ensure_ascii=False)}. "
-        "The unapproved scene was blocked from the final video."
-    )
+        LOG.warning("NVIDIA requested scene %s revision on cycle %s; regenerating with Z.AI",
+                    index, attempt)
 
 
 def preflight() -> None:
