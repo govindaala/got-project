@@ -20,13 +20,13 @@ jobs:
     environment: YT_TOKEN_ID
     timeout-minutes: 25
     env:
-      GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
-      NVIDIA_API_KEY: \${{ secrets.NVIDIA_API_KEY }}
-      ZAI_API_KEY: \${{ secrets.Z_AI_API }}
-      GROQ_API_KEY: \${{ secrets.GROK_AI }}
-      OPENROUTER_API_KEY: \${{ secrets.OPENROUTER_API_KEY }}
-      META_API_KEY: \${{ secrets.META_API_KEY || secrets.META_AI || secrets.META_AI_API_KEY || secrets.META_AI_KEY }}
-      EXA_API_KEY: \${{ secrets.EXA_AI }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      ZAI_API_KEY: ${{ secrets.Z_AI_API }}
+      GROQ_API_KEY: ${{ secrets.GROK_AI }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      META_API_KEY: ${{ secrets.META_API_KEY || secrets.META_AI || secrets.META_AI_API_KEY || secrets.META_AI_KEY }}
+      EXA_API_KEY: ${{ secrets.EXA_AI }}
       GEMINI_TTS_MODEL: gemini-3.8-flash-lite-tts
       NVIDIA_TTS_FUNCTION_ID: 877104f7-e885-42b9-8de8-f6e4c6303969
       PYTHONUNBUFFERED: "1"
@@ -45,7 +45,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: got-ai-api-model-test-\${{ github.run_id }}
+          name: got-ai-api-model-test-${{ github.run_id }}
           path: ai_test_output/
           if-no-files-found: warn
           retention-days: 14
