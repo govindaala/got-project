@@ -357,9 +357,9 @@ def generate_scene_module(
                    .replace("__SCENE_JSON__", scene_json))
     if feedback.strip():
         prompt += (
-            "\n\nREVIEW FEEDBACK — consider and implement the actionable points below in the new complete module. "
-            "Do not merely explain the fixes. Preserve the exact story action, character identity, "
-            "Three.js r180 API, offline restrictions and runtime contract.\n"
+            "\n\nMANDATORY REVISION DIRECTIVES: implement every P1 and applicable P2 DO instruction. "
+            "Do not merely acknowledge or explain. If impossible, state blocker and use closest safe alternative. "
+            "Return complete corrected module only. Preserve story, identity, Three.js r180, offline and runtime rules.\n"
             + feedback.strip()
         )
     # A Z.AI transport/API failure is deliberately allowed to propagate. It must
@@ -708,13 +708,11 @@ def render_scene(
         )
         review_prompt += "\n\nSHARED CHARACTER FACTORY SOURCE (also part of the scene implementation):\n" + characters_module
         review_prompt += (
-            f"\n\nREVIEW CYCLE: {attempt}. "
-            "The attached images are actual early, middle and late rendered frames. "
-            "Review visual accuracy, character identity, actions, environment, camera, animation, "
-            "continuity, and JavaScript correctness. Return one JSON object with decision "
-            "(APPROVE or REVISE), score, visual_score, continuity_score, critical_issues, fixes, "
-            "suggestions and reason. Treat this as a technical review, not a final approval gate. "
-            f"\nRENDER FALLBACK USED: {used_fallback_scene}. "
+            f"\n\nCYCLE:{attempt}. Actual early/mid/late frames attached. Inspect frames + source. "
+            "Output compact JSON only. Each defect: P1|TARGET|DO: exact imperative edit|WHY: short|CHECK: pass condition. "
+            "P2 for polish. No vague advice, essays, duplicates or restating brief. On repeat rejection, identify failed prior fix and prescribe a different correction. "
+            "Coder MUST implement all P1 and applicable P2. "
+            f"FALLBACK:{used_fallback_scene}. "
         )
 
         # Groq GPT-OSS is text-only: it reviews source/requirements, never rendered frames.
@@ -762,18 +760,18 @@ def render_scene(
         nvidia_prompt = (
             review_prompt
             + "\n\nGEMINI ADVISORY (NON-BINDING; YOU MUST INDEPENDENTLY VERIFY):\n"
-            + json.dumps(gemini_advice, ensure_ascii=False, indent=2)
+            + json.dumps(_telegraphic_review(gemini_advice), ensure_ascii=False, separators=(",", ":"))
             + "\n\nGROQ GPT-OSS TEXT ADVISORY (NON-BINDING; TEXT-ONLY, NO IMAGE INSPECTION):\n"
-            + json.dumps(groq_advice, ensure_ascii=False, indent=2)
+            + json.dumps(_telegraphic_review(groq_advice), ensure_ascii=False, separators=(",", ":"))
             + "\n\nYOU ARE THE FINAL AUTHORITY. Independently inspect the complete JavaScript "
               "source and all three actual rendered frames. Gemini may be wrong; do not reject "
               "only because Gemini said REVISE, and do not approve only because Gemini said APPROVE. "
               "Approve only if the scene meets the story requirements, the code is safe/valid, "
               "all critical visual details are correct, and no critical issue remains. "
-              "Return exactly one JSON object with decision (APPROVE or REVISE), score, "
-              "visual_score, continuity_score, critical_issues (array), fixes (array), "
-              "suggestions (array), and reason. APPROVE requires all scores >= 8, no critical "
-              "issues, and no rendered fallback. Otherwise return REVISE with specific corrections."
+              "Return compact JSON only: decision, score, visual_score, continuity_score, critical_issues[], fixes[], suggestions[], reason. "
+              "Every fix MUST be imperative: P1|TARGET|DO: exact change|WHY: short|CHECK: pass condition. P2 for polish. "
+              "No vague advice, essays or duplicates. On repeat cycle, identify failed prior fix and prescribe a different correction. "
+              "Coder MUST implement all P1 and applicable P2. APPROVE only if all scores >=8, no critical issue and no fallback."
         )
         raw_final = agents.final_review_scene(nvidia_prompt, frame_paths)
         try:
