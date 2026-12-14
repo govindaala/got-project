@@ -29,13 +29,37 @@ GRAPH = "https://graph.facebook.com/v27.0"
 NVIDIA_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 OPENAI_COMPATIBLE_PROVIDERS = {
-    # Muse Ember 1.1 is promotional-free through 2026-12-15 (Meta terms/rate limits apply).
-    "META": ("META_MODEL_API_KEY", "https://api.meta.ai/v1/chat/completions", "muse-ember-1.1"),
-    # Z.ai's GLM-4.7-Flash free API model.
     "ZAI": ("ZAI_API_KEY", "https://api.z.ai/api/paas/v4/chat/completions", "glm-4.7-flash"),
-    # Groq's current open-weight replacement for the retired Llama 3.3 70B model.
-    "GROQ": ("GROQ_API_KEY", "https://api.groq.com/openai/v1/chat/completions", "openai/gpt-oss-120b"),
+    "GROQ": ("GROQ_API_KEY", "https://api.groq.com/openai/v1/chat/completions", "openai/gpt-oss-20b"),
+    "OPENROUTER": ("OPENROUTER_API_KEY", "https://openrouter.ai/api/v1/chat/completions", "openrouter/free"),
 }
+
+PROVIDER_MODEL_FALLBACKS = {
+    "GEMINI": ["gemini-3.5-flash-lite", "gemini-3.8-flash"],
+    "NVIDIA": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    ],
+    "ZAI": ["glm-4.7-flash", "glm-4.5-flash", "glm-4.6v-flash"],
+    "GROQ": ["openai/gpt-oss-20b", "openai/gpt-oss-120b"],
+    "OPENROUTER": [
+        "openrouter/free",
+        "nvidia/nemotron-3.5-lightning-30b-a3b:free",
+        "google/gemma-4-31b-it:free",
+    ],
+}
+
+
+def provider_model_candidates(provider):
+    """Return unique model IDs in user-configured priority order, then safe fallbacks."""
+    configured = os.getenv(provider + "_MODELS", "").strip()
+    primary = os.getenv(provider + "_MODEL", "").strip()
+    candidates = [primary] if primary else []
+    if configured:
+        candidates.extend(part.strip() for part in configured.split(",") if part.strip())
+    candidates.extend(PROVIDER_MODEL_FALLBACKS.get(provider, []))
+    return list(dict.fromkeys(candidates))
 
 
 def available_ai_providers():
@@ -51,10 +75,10 @@ def available_ai_providers():
     return providers[:5]
 
 
-def openai_compatible_text(provider, prompt, history):
+def openai_compatible_text(provider, prompt, history, model=None):
     secret_name, endpoint, default_model = OPENAI_COMPATIBLE_PROVIDERS[provider]
     key = need(secret_name)
-    model = os.getenv(provider + "_MODEL", default_model).strip()
+    model = (model or os.getenv(provider + "_MODEL", default_model)).strip()
     messages = [{
         "role": "system",
         "content": (
@@ -93,7 +117,7 @@ def redact_text(value):
     """Remove known credentials and token-like URL parameters from diagnostic text."""
     message = str(value or "")
     for name in ("GEMINI_API_KEY", "NVIDIA_API_KEY", "GROQ_API_KEY",
-                 "ZAI_API_KEY", "META_MODEL_API_KEY", "MICROSOFT_TRANSLATOR_KEY",
+                 "ZAI_API_KEY", "OPENROUTER_API_KEY", "META_MODEL_API_KEY", "MICROSOFT_TRANSLATOR_KEY",
                  "EXA_API_KEY", "FB_TOKEN", "YT_TOKEN", "YT_TOKEN_JSON", "YT_CLIENT_SECRETS_JSON"):
         secret = os.getenv(name, "").strip()
         if secret and len(secret) >= 6:
@@ -253,9 +277,9 @@ def research_bundle(topic):
     return gathered
 
 
-def gemini_text(prompt, history):
+def gemini_text(prompt, history, model=None):
     key = need("GEMINI_API_KEY")
-    model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+    model = (model or os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")).strip()
     contents = []
     for item in history[-12:]:
         role = "user" if item.get("speaker") in ("NVIDIA", "AUDIENCE") else "model"
@@ -272,9 +296,9 @@ def gemini_text(prompt, history):
     return data["candidates"][0]["content"]["parts"][0]["text"]
 
 
-def nvidia_text(prompt, history):
+def nvidia_text(prompt, history, model=None):
     key = need("NVIDIA_API_KEY")
-    model = os.getenv("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
+    model = (model or os.getenv("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")).strip()
     messages = [{"role": "system", "content":
         "You are a co-host on an English-language current-affairs podcast. Speak only natural Indian English; never use Hindi or mix languages. "
         "Give evidence-based reasoning, 90-150 words per turn. Return JSON only: "
@@ -294,13 +318,13 @@ def nvidia_text(prompt, history):
     return response.json()["choices"][0]["message"]["content"]
 
 
-def provider_text(provider, prompt, history):
-    """Dispatch a text-generation request to one configured AI provider."""
+def provider_text(provider, prompt, history, model=None):
+    """Dispatch a text-generation request to one configured AI provider/model."""
     if provider == "GEMINI":
-        return gemini_text(prompt, history)
+        return gemini_text(prompt, history, model=model)
     if provider == "NVIDIA":
-        return nvidia_text(prompt, history)
-    return openai_compatible_text(provider, prompt, history)
+        return nvidia_text(prompt, history, model=model)
+    return openai_compatible_text(provider, prompt, history, model=model)
 
 
 def parse_turn(raw):
@@ -335,22 +359,31 @@ def spoken_turn_is_complete(speech):
 
 
 def generate_complete_speech(speaker, prompt, history, attempts=3):
-    """Try one AI a bounded number of times; caller can fail over to another speaker."""
-    for attempt in range(1, attempts + 1):
+    """Try each free model in order; do not waste retries on one broken model."""
+    models = provider_model_candidates(speaker)
+    if not models:
+        raise RuntimeError(f"No configured models are available for {speaker}.")
+    for index, model in enumerate(models, 1):
         try:
-            raw = provider_text(speaker, prompt, history)
+            print(f"AI_MODEL_ATTEMPT: provider={speaker}; model={model}; model_index={index}/{len(models)}", flush=True)
+            raw = provider_text(speaker, prompt, history, model=model)
             speech, search_query = parse_turn(raw)
             if spoken_turn_is_complete(speech):
-                words = len(re.findall(r"\S+", speech))
-                print(f"AI_SPEECH_VALIDATED: speaker={speaker}; chars={len(speech)}; words={words}; attempt={attempt}", flush=True)
+                words = len(re.findall(r"\\S+", speech))
+                print(f"AI_SPEECH_VALIDATED: speaker={speaker}; model={model}; chars={len(speech)}; words={words}", flush=True)
                 return speech, search_query
             raise ValueError("AI response was incomplete or invalid.")
         except Exception as exc:
-            print(f"AI_PROVIDER_RETRY: speaker={speaker}; attempt={attempt}/{attempts}; error={type(exc).__name__}; waiting=10s; detail={redact_text(exc)}", flush=True)
-            if attempt < attempts:
-                time.sleep(10)
-    raise RuntimeError(f"{speaker} skipped after {attempts} failed attempts.")
-
+            response = getattr(exc, "response", None)
+            status = getattr(response, "status_code", None)
+            print(f"AI_MODEL_FAILED: provider={speaker}; model={model}; status={status or 'n/a'}; error={type(exc).__name__}; detail={redact_text(exc)}", flush=True)
+            if status in (401, 402, 403):
+                print(f"AI_PROVIDER_DISABLED: provider={speaker}; reason=account_or_key_error; status={status}", flush=True)
+                break
+            if index < len(models):
+                print(f"AI_MODEL_FALLBACK: provider={speaker}; next_model={models[index]}", flush=True)
+                time.sleep(2)
+    raise RuntimeError(f"{speaker} skipped after trying {len(models)} model(s).")
 def generate_question_plan(topic, research, count=10, language="hi-IN"):
     """Generate editorial angles with bounded retries and a deterministic fallback."""
     profile = language_profile(language)
