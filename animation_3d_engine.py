@@ -93,7 +93,38 @@ def make_story(agents: ProviderPool) -> tuple[list[dict[str, Any]], list[dict[st
                     .replace("__MINUTES__", str(minutes))
                     .replace("__COUNT__", str(count)))
     raw, author = agents.ask_zai("3D story and character bible", prompt, max_tokens=12000)
-    data = parse_json(raw)
+
+    # A successful HTTP response is not necessarily valid JSON. Keep the story
+    # stage alive and ask Z.AI to repair its own complete response instead of
+    # terminating the entire video run on a formatting mistake.
+    json_repair_attempt = 0
+    while True:
+        try:
+            data = parse_json(raw)
+            if not isinstance(data, dict):
+                raise ValueError("Story response root must be a JSON object")
+            break
+        except (ValueError, json.JSONDecodeError) as exc:
+            json_repair_attempt += 1
+            LOG.warning(
+                "Z.AI story response was not valid JSON (repair attempt %s); requesting a complete JSON-only correction: %s",
+                json_repair_attempt, exc,
+            )
+            repair_prompt = (
+                "You previously generated the story and recurring character bible, but your response "
+                "was not valid JSON. Return the COMPLETE corrected JSON object only—no Markdown fences, "
+                "no explanation, and no text before or after it. Preserve the original story, all "
+                "characters, and all scenes. Ensure every property is separated by commas, all strings "
+                "use valid JSON double quotes, and there are no trailing commas. Required root keys: "
+                '"characters" (array) and "scenes" (array).\n\n'
+                "Parser error: " + str(exc) + "\n\n"
+                "Your previous response to correct:\n" + raw
+            )
+            raw, author = agents.ask_zai(
+                f"3D story JSON correction attempt {json_repair_attempt}",
+                repair_prompt, temperature=0.1, max_tokens=12000,
+            )
+
     characters_raw = data.get("characters", [])
     scenes_raw = data.get("scenes", [])
     if not isinstance(characters_raw, list) or not 1 <= len(characters_raw) <= 5:
