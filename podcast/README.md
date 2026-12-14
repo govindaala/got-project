@@ -71,19 +71,19 @@ This is not a claim that every provider can render identical emotion. Provider-s
 
 - Spoken dialogue is fixed to Indian English (en-IN) for Gemini and NVIDIA. Hindi is never used for TTS.
 - Each completed turn is translated to Hindi. A single active caption area displays only the current speaker and current Hindi translation; it is replaced when the next speaker begins.
-- Profile Live comments are polled read-only from that exact personal Profile Live video ID, including pagination. New comment IDs are deduplicated and queued for the next AI turn. The poller retries errors indefinitely with backoff; it never blocks audio generation or RTMP writing.
+- Profile Live comments are polled read-only from that exact personal Profile Live video ID, including pagination. New comment IDs are deduplicated and queued for the next AI turn. The poller retries independently; it never blocks audio generation or RTMP writing.
 - No YouTube or Facebook Page endpoint, upload, or fallback is used. The workflow enables only Facebook Profile Live.
 - Prebuffer remains 25% by default.
 - Microsoft Azure AI Translator is preferred when MICROSOFT_TRANSLATOR_KEY and MICROSOFT_TRANSLATOR_REGION are configured. It retries at a fixed 10-second interval for up to three attempts. If unavailable or exhausted, local Argos Translate is used as fallback with bounded fixed 10-second retries. If both fail, the show continues with an explicit unavailable-translation caption.
 
 
-## Offline Hindi translation
+## Hindi translation and fallback
 
-- `podcast/translation.py` uses the open-source Argos Translate package and its English-to-Hindi language model.
-- The first run downloads the model package from the Argos package index; GitHub Actions caches the model directory for later runs.
-- Translation inference runs locally on the GitHub Actions CPU. It does not use a translation API or the Gemini key.
-- This model is smaller and less fluent than large hosted language models; review important captions for meaning and names.
-- If the model index/download/inference is temporarily unavailable, the translator retries at fixed 10-second intervals, with a bounded attempt count. A permanently invalid environment or unavailable model can therefore hold turn preparation instead of silently displaying a false translation.
+- Microsoft Azure AI Translator is preferred when `MICROSOFT_TRANSLATOR_KEY` and `MICROSOFT_TRANSLATOR_REGION` are configured.
+- Microsoft requests have a bounded three-attempt policy with a fixed 10-second interval; each request has a timeout.
+- If Microsoft is not configured or remains unavailable, local Argos Translate is attempted with bounded fixed 10-second retries.
+- If both providers fail, the turn continues with an explicit Hindi translation-unavailable caption; the worker does not invent a translation.
+- The GitHub workflow maps the optional Microsoft secrets into the process. Do not put keys in source files or logs.
 
 ## Retry and failure isolation
 
