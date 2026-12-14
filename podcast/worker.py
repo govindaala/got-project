@@ -70,7 +70,7 @@ def openai_compatible_text(provider, prompt, history):
     response = post_with_retry(
         endpoint, headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
         json={"model": model, "messages": messages, "temperature": 0.8, "max_tokens": 1000},
-        timeout=90, label=provider + "_TEXT", attempts=3, retry_forever=False,
+        timeout=90, label=provider + "_TEXT", attempts=1, retry_forever=False,
     )
     response.raise_for_status()
     return response.json()["choices"][0]["message"]["content"]
@@ -172,7 +172,7 @@ def post_with_retry(url, *, headers=None, json=None, files=None, timeout=90,
                 detail = redact_text((response.text or "")[:1200].replace("\n", " "))
                 print(f"{label}_FINAL_HTTP_ERROR: HTTP {response.status_code}; {detail}", flush=True)
                 return response
-            delay, delay_source = _retry_delay_info(response, attempt)
+            delay, delay_source = 10.0, "fixed-interval"
             next_try = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(time.time() + delay))
             mode = "unlimited retry" if retry_forever else f"attempt {attempt}/{attempts}"
             reset_headers = _rate_limit_debug_headers(response)
@@ -181,7 +181,7 @@ def post_with_retry(url, *, headers=None, json=None, files=None, timeout=90,
         except requests.exceptions.RequestException as exc:
             if not retry_forever and attempt >= attempts:
                 raise
-            delay = _retry_delay(None, attempt)
+            delay = 10.0
             mode = "unlimited retry" if retry_forever else f"attempt {attempt}/{attempts}"
             print(f"{label}_RETRY: {type(exc).__name__}; {mode}; waiting {delay:.1f}s", flush=True)
             time.sleep(delay)
@@ -189,34 +189,41 @@ def post_with_retry(url, *, headers=None, json=None, files=None, timeout=90,
 
 
 def exa_search(query, count=5, freshness_days=7):
-    """Search Exa with indefinite retry so transient research outages do not end a run."""
-    key = need("EXA_API_KEY")
+    """Best-effort public web research; bounded failures never stall the show."""
+    key = os.getenv("EXA_API_KEY", "").strip()
+    if not key:
+        print("EXA_SEARCH_SKIPPED: EXA_API_KEY is not configured.", flush=True)
+        return []
     days = max(1, min(int(freshness_days), 30))
     published_after = time.strftime(
         "%Y-%m-%dT%H:%M:%S.000Z", time.gmtime(time.time() - days * 86400)
     )
-    payload = {"query": query + " latest developments current news",
-               "type": "auto", "numResults": count,
-               "startPublishedDate": published_after,
-               "contents": {"text": {"maxCharacters": 2200}}}
-    attempt = 0
-    while True:
-        attempt += 1
+    payload = {
+        "query": query + " latest developments official documents court orders parliamentary records "
+                 "mainstream reporting independent journalism public social media discussion",
+        "type": "auto", "numResults": count, "startPublishedDate": published_after,
+        "contents": {"text": {"maxCharacters": 2200}},
+    }
+    for attempt in range(1, 4):
         try:
             response = post_with_retry(
                 "https://api.exa.ai/search",
                 headers={"x-api-key": key, "Content-Type": "application/json"},
-                json=payload, timeout=35, label="EXA_SEARCH", retry_forever=True,
+                json=payload, timeout=35, label="EXA_SEARCH", attempts=1, retry_forever=False,
             )
             response.raise_for_status()
             items = response.json().get("results", [])
-            return [{"title": x.get("title", ""), "url": x.get("url", ""),
-                     "published_date": x.get("publishedDate", ""),
-                     "text": (x.get("text") or "")[:2200]} for x in items]
+            return [{
+                "title": x.get("title", ""), "url": x.get("url", ""),
+                "published_date": x.get("publishedDate", ""),
+                "text": (x.get("text") or "")[:2200],
+            } for x in items]
         except Exception as exc:
-            delay = min(180, 10 * (2 ** min(attempt - 1, 4)))
-            print(f"EXA_SEARCH_RETRY: attempt={attempt}; error={type(exc).__name__}; waiting={delay}s; detail={redact_text(exc)}", flush=True)
-            time.sleep(delay)
+            print(f"EXA_SEARCH_RETRY: attempt={attempt}/3; error={type(exc).__name__}; waiting=10s; detail={redact_text(exc)}", flush=True)
+            if attempt < 3:
+                time.sleep(10)
+    print("EXA_SEARCH_UNAVAILABLE: continuing without fresh research results.", flush=True)
+    return []
 
 def gemini_text(prompt, history):
     key = need("GEMINI_API_KEY")
@@ -230,7 +237,7 @@ def gemini_text(prompt, history):
         GEMINI_URL.format(model=model) + "?key=" + key,
         json={"contents": contents,
               "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json", "maxOutputTokens": 1200}},
-        timeout=90, label="GEMINI_TEXT", attempts=3, retry_forever=False,
+        timeout=90, label="GEMINI_TEXT", attempts=1, retry_forever=False,
     )
     response.raise_for_status()
     data = response.json()
@@ -253,7 +260,7 @@ def nvidia_text(prompt, history):
         NVIDIA_URL,
         headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
         json={"model": model, "messages": messages, "temperature": 0.8, "max_tokens": 1000},
-        timeout=90, label="NVIDIA_TEXT", attempts=3, retry_forever=False,
+        timeout=90, label="NVIDIA_TEXT", attempts=1, retry_forever=False,
     )
     response.raise_for_status()
     return response.json()["choices"][0]["message"]["content"]
@@ -313,35 +320,47 @@ def generate_complete_speech(speaker, prompt, history, attempts=3):
     raise RuntimeError(f"{speaker} skipped after {attempts} failed attempts.")
 
 def generate_question_plan(topic, research, count=10, language="hi-IN"):
-    """Retry until Gemini returns the requested editorial discussion plan."""
+    """Generate editorial angles with bounded retries and a deterministic fallback."""
     profile = language_profile(language)
     prompt = (
-        "Create an editorial discussion-beat plan for a two-host current-affairs podcast in " + profile["name"] + ". "
-        "Topic: " + topic + "\nResearch: " + research[:9000] +
-        "\nReturn exactly " + str(count) + " distinct editorial discussion beats, NOT questions. "
-        "Order them from the latest development and context to evidence, competing explanations, public impact, accountability and implications. "
-        "Each beat must be a short editorial statement/angle that can sustain free-flow discussion. Avoid duplicate beats, loaded assumptions and unverified allegations. "
-        'Return only JSON: {"questions":["short editorial discussion beat, not a question", "..."]}.'
+        "Create an editorial discussion-beat plan for a scholarly multi-AI current-affairs roundtable in " + profile["name"] + ". "
+        "Topic: " + topic + "\\nResearch: " + research[:9000] +
+        "\\nReturn exactly " + str(count) + " distinct editorial discussion beats, NOT questions. "
+        "Cover current developments, background, official records, court/parliamentary context, mainstream and independent reporting, "
+        "public social-media claims (only when verifiable), competing explanations, public impact and accountability. "
+        "Return only JSON: {\\"questions\\":[\\"short editorial angle\\"]}."
     )
-    attempt = 0
-    while True:
-        attempt += 1
+    for attempt in range(1, 4):
         try:
             raw = gemini_text(prompt, [])
             fence = chr(96) * 3
-            cleaned = re.sub(r"^\s*" + re.escape(fence) + r"(?:json)?|\s*" + re.escape(fence) + r"\s*$", "", raw.strip(), flags=re.I).strip()
+            cleaned = re.sub(r"^\\s*" + re.escape(fence) + r"(?:json)?|\\s*" + re.escape(fence) + r"\\s*$", "", raw.strip(), flags=re.I).strip()
             data = json.loads(cleaned)
-            questions = [str(q).strip() for q in data.get("questions", []) if str(q).strip()]
-            if len(questions) >= count:
-                questions = questions[:count]
-                print(f"QUESTION_PLAN_READY: count={len(questions)}; attempt={attempt}", flush=True)
-                return questions
-            raise ValueError(f"Expected {count} beats; received {len(questions)}.")
+            beats = [str(q).strip() for q in data.get("questions", []) if str(q).strip()]
+            if len(beats) >= count:
+                print(f"QUESTION_PLAN_READY: count={count}; attempt={attempt}", flush=True)
+                return beats[:count]
+            raise ValueError(f"Expected {count} beats; received {len(beats)}.")
         except Exception as exc:
-            delay = min(180, 10 * (2 ** min(attempt - 1, 4)))
-            print(f"QUESTION_PLAN_RETRY: attempt={attempt}; error={type(exc).__name__}; waiting={delay}s", flush=True)
-            time.sleep(delay)
-            prompt += "\nPrevious output was invalid. Return valid JSON with exactly " + str(count) + " complete editorial beats, not questions."
+            print(f"QUESTION_PLAN_RETRY: attempt={attempt}/3; error={type(exc).__name__}; waiting=10s", flush=True)
+            if attempt < 3:
+                time.sleep(10)
+    defaults = [
+        "सबसे ताज़ा घटनाक्रम और उसके पुष्ट तथ्य",
+        "पृष्ठभूमि: यह मुद्दा यहाँ तक कैसे पहुँचा",
+        "सरकारी घोषणा, नीति और आधिकारिक दस्तावेज़",
+        "संसद, न्यायालय और प्रशासनिक रिकॉर्ड का संदर्भ",
+        "मुख्यधारा मीडिया की रिपोर्टिंग और उसका विश्लेषण",
+        "स्वतंत्र पत्रकारों और खोजी रिपोर्टों से मिले तथ्य",
+        "सार्वजनिक सोशल मीडिया दावों की सत्यापन-जाँच",
+        "विपक्ष और आलोचकों के आरोप तथा उपलब्ध प्रमाण",
+        "सरकार/संबंधित पक्ष का जवाब और प्रतिप्रमाण",
+        "आम जनता पर प्रभाव और जवाबदेही के सवाल",
+        "विरोधाभास, अनुत्तरित प्रश्न और व्यंग्यात्मक दृष्टि",
+        "आगे क्या बदल सकता है और किन बातों पर नज़र रखनी चाहिए",
+    ]
+    print("QUESTION_PLAN_FALLBACK: using editorial template.", flush=True)
+    return [topic + " — " + defaults[i % len(defaults)] for i in range(count)]
 
 def make_turn(speaker, topic, history, research, host_model="GEMINI",
               host_instructions="", guest_instructions="", research_instructions="",
@@ -711,8 +730,10 @@ def tts_chunk_pcm(text, voice, language="hi-IN", tone="conversational"):
                 return pcm
             except Exception as exc:
                 print(f"TTS_PROVIDER_FAILED: provider={provider}; cycle={cycle}; error={type(exc).__name__}; detail={redact_text(exc)}", flush=True)
-        delay = min(180, 10 * (2 ** min(cycle - 1, 4)))
-        print(f"TTS_PROVIDER_CYCLE_RETRY: speaker={voice}; cycle={cycle}; waiting={delay}s", flush=True)
+        if cycle >= 3:
+            raise RuntimeError("All TTS providers failed after three bounded cycles.")
+        delay = 10
+        print(f"TTS_PROVIDER_CYCLE_RETRY: speaker={voice}; cycle={cycle}/3; waiting={delay}s", flush=True)
         time.sleep(delay)
 
 def tts_pcm(text, voice, language="hi-IN", tone="conversational"):
