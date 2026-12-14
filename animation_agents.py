@@ -98,8 +98,8 @@ class ProviderPool:
         return result
 
     def _call_one(self, provider: str, prompt: str, temperature: float, max_tokens: int) -> str:
-        # Z.AI rate limits (HTTP 429) and transient network/server failures get
-        # bounded exponential backoff. Hard quota/billing failures fail immediately.
+        # Z.AI rate limits (HTTP 429) and transient network/server failures
+        # retry at a fixed 5-second interval. Hard quota/billing failures fail immediately.
         max_attempts = max(1, min(6, int(os.getenv("ZAI_MAX_ATTEMPTS", "4")))) if provider == "zai" else 2
         for attempt in range(1, max_attempts + 1):
             try:
@@ -118,7 +118,7 @@ class ProviderPool:
                     log.error("%s request failed after %s/%s attempt(s): %s",
                               provider, attempt, max_attempts, exc)
                     raise
-                delay = min(120, 15 * (2 ** (attempt - 1)))
+                delay = 5
                 log.warning(
                     "%s temporary/rate-limit failure (%s/%s); retrying in %ss: %s",
                     provider, attempt, max_attempts, delay, exc,
