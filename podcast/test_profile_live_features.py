@@ -2,7 +2,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from worker import build_ffmpeg_command, write_live_speaker_panels, available_ai_providers, choose_next_speaker
+from worker import (build_ffmpeg_command, write_live_speaker_panels, available_ai_providers,
+                    choose_next_speaker, provider_model_candidates, generate_complete_speech)
 
 
 class ProfileLiveFeatureTests(unittest.TestCase):
@@ -11,12 +12,38 @@ class ProfileLiveFeatureTests(unittest.TestCase):
         from unittest.mock import patch
         values = {
             "GEMINI_API_KEY": "g", "NVIDIA_API_KEY": "n",
-            "GROQ_API_KEY": "q", "ZAI_API_KEY": "z", "META_MODEL_API_KEY": "m",
+            "GROQ_API_KEY": "q", "ZAI_API_KEY": "z", "OPENROUTER_API_KEY": "o", "META_MODEL_API_KEY": "m",
         }
         with patch.dict(os.environ, values, clear=True):
-            self.assertEqual(available_ai_providers(), ["GEMINI", "NVIDIA", "META", "ZAI", "GROQ"])
+            self.assertEqual(available_ai_providers(), ["GEMINI", "NVIDIA", "ZAI", "GROQ", "OPENROUTER"])
         with patch.dict(os.environ, {"NVIDIA_API_KEY": "n"}, clear=True):
             self.assertEqual(available_ai_providers(), ["NVIDIA"])
+
+    def test_provider_model_candidates_use_primary_then_fallbacks(self):
+        import os
+        from unittest.mock import patch
+        with patch.dict(os.environ, {
+            "ZAI_MODEL": "glm-primary",
+            "ZAI_MODELS": "glm-secondary,glm-tertiary",
+        }, clear=True):
+            self.assertEqual(
+                provider_model_candidates("ZAI"),
+                ["glm-primary", "glm-secondary", "glm-tertiary", "glm-4.7-flash", "glm-4.5-flash", "glm-4.6v-flash"],
+            )
+
+    def test_speech_generation_tries_next_model_after_invalid_output(self):
+        from unittest.mock import patch
+        valid = (
+            '{"speech":"This is a complete contribution with enough words to pass the spoken '
+            'turn validation. It responds to the previous point, adds context, and explains '
+            'why the evidence should be checked carefully before reaching a conclusion.","search_query":""}'
+        )
+        with patch("worker.provider_model_candidates", return_value=["bad-model", "good-model"]), \
+             patch("worker.provider_text", side_effect=["{invalid json", valid]) as call:
+            speech, query = generate_complete_speech("ZAI", "Discuss the issue", [])
+            self.assertIn("complete contribution", speech)
+            self.assertEqual(query, "")
+            self.assertEqual([x.kwargs["model"] for x in call.call_args_list], ["bad-model", "good-model"])
 
     def test_moderator_selects_next_available_speaker(self):
         from unittest.mock import patch
