@@ -74,7 +74,7 @@ class LiveOutputTests(unittest.TestCase):
         self.assertIn("rtmps://facebook.invalid/live/secret", command)
         self.assertEqual(command[-1], "rtmp://youtube.invalid/live/secret")
 
-    def test_live_hindi_overlay_uses_shaping_readable_font_and_dark_panels(self):
+    def test_live_hindi_overlay_uses_shaping_readable_font_and_one_active_caption(self):
         with tempfile.TemporaryDirectory() as directory:
             command = build_ffmpeg_command(
                 ["rtmp://example.invalid/live/key"], "cover.png",
@@ -85,8 +85,12 @@ class LiveOutputTests(unittest.TestCase):
             self.assertIn("fontsize=29", vf)
             self.assertIn("black@0.90", vf)
             self.assertIn("NotoSansDevanagari-Regular.ttf", vf)
+            self.assertIn("current_speaker.txt", vf)
+            self.assertIn("current_hindi.txt", vf)
+            self.assertNotIn("gemini_hindi.txt", vf)
+            self.assertNotIn("nvidia_hindi.txt", vf)
 
-    def test_live_caption_files_keep_recent_lines_and_use_devanagari_text(self):
+    def test_live_caption_files_show_only_latest_speaker_and_translation(self):
         from worker import write_live_speaker_panels
         with tempfile.TemporaryDirectory() as directory:
             history = [
@@ -94,12 +98,11 @@ class LiveOutputTests(unittest.TestCase):
                 {"speaker": "NVIDIA", "hindi_text": "लोकतंत्र में नागरिक अधिकारों का महत्व।"},
             ]
             write_live_speaker_panels(history, directory)
-            left = (Path(directory) / "gemini_hindi.txt").read_text(encoding="utf-8")
-            right = (Path(directory) / "nvidia_hindi.txt").read_text(encoding="utf-8")
-            self.assertIn("भारत", left)
-            self.assertIn("लोकतंत्र", right)
-            self.assertLessEqual(len(left.splitlines()), 10)
-            self.assertLessEqual(len(right.splitlines()), 10)
+            speaker = (Path(directory) / "current_speaker.txt").read_text(encoding="utf-8")
+            hindi = (Path(directory) / "current_hindi.txt").read_text(encoding="utf-8")
+            self.assertEqual(speaker, "NVIDIA")
+            self.assertIn("लोकतंत्र", hindi)
+            self.assertNotIn("भारत में सार्वजनिक", hindi)
 
     def test_ffmpeg_applies_requested_runtime_limit(self):
         command = build_ffmpeg_command(["rtmps://facebook.invalid/live/key"], "cover.png", 7200)
