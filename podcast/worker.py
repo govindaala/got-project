@@ -87,8 +87,9 @@ def need(name):
 def redact_text(value):
     """Remove known credentials and token-like URL parameters from diagnostic text."""
     message = str(value or "")
-    for name in ("GEMINI_API_KEY", "NVIDIA_API_KEY", "FB_TOKEN", "YT_TOKEN",
-                 "YT_TOKEN_JSON", "YT_CLIENT_SECRETS_JSON"):
+    for name in ("GEMINI_API_KEY", "NVIDIA_API_KEY", "GROQ_API_KEY", "XAI_API_KEY",
+                 "ZAI_API_KEY", "META_MODEL_API_KEY", "MICROSOFT_TRANSLATOR_KEY",
+                 "EXA_API_KEY", "FB_TOKEN", "YT_TOKEN", "YT_TOKEN_JSON", "YT_CLIENT_SECRETS_JSON"):
         secret = os.getenv(name, "").strip()
         if secret and len(secret) >= 6:
             message = message.replace(secret, "[REDACTED]")
