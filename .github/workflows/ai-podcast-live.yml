@@ -1,10 +1,16 @@
 name: GOT AI Podcast Live
 
 on:
+  # Run syntax and unit tests on the active development branch and default branch.
   push:
-    branches: [feature/profile-live-resilience-captions]
+    branches:
+      - main
+      - feature/telegraphic-ai-prompts-facebook-page-ready
+      - feature/profile-live-worker-workflow-fixes
   pull_request:
-    branches: [main]
+    branches:
+      - main
+      - feature/telegraphic-ai-prompts-facebook-page-ready
   workflow_dispatch:
     inputs:
       topic:
