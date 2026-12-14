@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GOT AI Podcast worker: Gemini + NVIDIA English dialogue, Profile Live only."""
+"""GOT AI Podcast worker: Hindi multi-provider roundtable, Profile Live only."""
 import argparse
 import asyncio
 import base64
@@ -513,7 +513,7 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
         followup = (
             "Read the new sources and continue the natural co-host conversation. "
             "Use verified information only; do not make unsupported claims. लगभग 90-150 हिंदी शब्द बोलें। "
-            'Return valid JSON only: {"speech":"complete English dialogue","search_query":""}.\nNew research:\n' + fresh
+            'Return valid JSON only: {"speech":"complete Hindi dialogue","search_query":""}.\nNew research:\n' + fresh
         )
         speech, _ = generate_complete_speech(
             speaker, followup, history + [{"speaker": speaker, "text": speech}]
