@@ -414,7 +414,8 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
         "Agree or disagree with reasons; vary short reactions and detailed explanations. Do not force a question or summary every turn.\n"
         "Never invent facts, dates, statistics, allegations or quotations. Distinguish verified facts from allegations and opinion. "
         "Explain uncertainty and conflicting sources. Criticism and satire must address public claims and policies, not private individuals.\n"
-        "Discussion mode and stance: " + stance + "\n"
+        "Discussion mode and stance: " + stance + "\n" +
+        "Read the user's complete brief for the requested ideological lens (left, neutral, or right). Apply that lens as an editorial perspective, but never bend facts or omit material counter-evidence. If no lens is specified, remain evidence-led and balanced.\n"
         "Personal instructions: " + (personal or "Be factual, clear, conversational and engaging.") + "\n"
         "Research instructions: " + (research_instructions or "Use reliable sources for current facts.") + "\n"
         "Conversation history: " + json.dumps(history[-8:], ensure_ascii=False) + "\n"
