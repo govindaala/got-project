@@ -1,14 +1,15 @@
-name: Validate Meta Muse Scene Review Code
+name: Validate Z.AI and Gemini Scene Review Code
 
 on:
   push:
     branches:
-      - feature/meta-muse-scene-quality-gate
+      - feature/zai-code-gemini-review
   pull_request:
     paths:
       - "animation_agents.py"
       - "animation_3d_engine.py"
       - "prompts/animation_3d_review.md"
+      - "prompts/animation_3d_scene.md"
       - ".github/workflows/make_video_3d.yml"
       - ".github/workflows/validate-meta-scene-review.yml"
 
@@ -40,6 +41,11 @@ jobs:
           assert "The unapproved scene was blocked from the final video." in engine
           assert "and not used_fallback_scene" in engine
           assert "If a built-in fallback scene was rendered" in engine
-          assert "muse-ember-1.1" in agents
-          print("Meta Muse visual review gate static checks passed.")
+          assert "glm-4.7-flash" in agents
+          assert "https://api.z.ai/api/paas/v4" in agents
+          assert "Z_AI_API" in agents
+          assert "types.Part.from_bytes" in agents
+          assert "Gemini" in prompt
+          assert "agents.ask_zai(" in engine
+          print("Z.AI coding and Gemini visual review gate static checks passed.")
           PY
