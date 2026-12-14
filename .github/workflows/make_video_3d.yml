@@ -35,15 +35,13 @@ jobs:
     timeout-minutes: 120
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-      META_AI_API_KEY: ${{ secrets.META_AI || secrets.META_AI_API_KEY || secrets.META_AI_KEY || secrets.MODEL_API_KEY }}
-      META_AI_MODEL: "muse-ember-1.1"
-      META_SCENE_REVIEW_ATTEMPTS: "5"
+      Z_AI_API: ${{ secrets.Z_AI_API || secrets.ZAI_API_KEY || secrets.Z_AI_API_KEY }}
+      GEMINI_SCENE_REVIEW_ATTEMPTS: "5"
+      ZAI_MODEL: "glm-4.7-flash"
       FB_TOKEN: ${{ secrets.FB_TOKEN }}
       FB_PAGE_NAME: "पूजा माटी की"
       FB_GRAPH_API_VERSION: "v27.0"
       GEMINI_MODEL: "gemini-3.5-flash-lite"
-      NVIDIA_CODING_MODEL: "nvidia/nemotron-3.5-bolt-e4b"
       STORY_TOPIC: ${{ inputs.topic }}
       VIDEO_ORIENTATION: ${{ inputs.orientation }}
       TTS_VOICE: ${{ inputs.voice }}
@@ -93,18 +91,16 @@ jobs:
 
       - name: Check existing free-tier AI provider keys
         run: |
-          if [ -z "${GEMINI_API_KEY:-}" ] && [ -z "${NVIDIA_API_KEY:-}" ]; then
-            echo "::error title=No AI provider key::Add GEMINI_API_KEY or NVIDIA_API_KEY to the YT_TOKEN_ID environment."
+          if [ -z "${Z_AI_API:-}" ]; then
+            echo "::error title=Z.AI code generator key missing::Add Z_AI_API to the YT_TOKEN_ID environment."
             exit 1
           fi
-          if [ -z "${META_AI_API_KEY:-}" ]; then
-            echo "::error title=Meta visual reviewer key missing::Add the META_AI secret to the YT_TOKEN_ID environment."
+          if [ -z "${GEMINI_API_KEY:-}" ]; then
+            echo "::error title=Gemini reviewer key missing::Add GEMINI_API_KEY to the YT_TOKEN_ID environment."
             exit 1
           fi
-          echo "Meta Muse Ember 1.1 is mandatory for visual approval of every scene."
-          echo "Only Meta-approved scenes can enter the final video."
-          [ -n "${GEMINI_API_KEY:-}" ] && echo "Gemini configured" || echo "Gemini key absent"
-          [ -n "${NVIDIA_API_KEY:-}" ] && echo "NVIDIA configured" || echo "NVIDIA key absent"
+          echo "Z.AI GLM-4.7-Flash generates scene code."
+          echo "Gemini reviews every rendered scene; only Gemini-approved scenes enter the final video."
           [ -n "${FB_TOKEN:-}" ] && echo "Facebook publishing token configured" || echo "::warning::FB_TOKEN is absent; video generation will finish without Facebook publishing."
 
       - name: Generate 3D story, render WebGL2 scenes, then add Hindi voice
@@ -126,7 +122,7 @@ jobs:
             build/html/threejs/**/*.jpg
             build/html/threejs/**/*.png
             build/html/threejs/**/*.txt
-            build/html/threejs/**/meta_review_attempt_*.json
+            build/html/threejs/**/gemini_review_attempt_*.json
             build/html/threejs/**/module_validation_failure_*.json
             build/clips/*.mp4
             build/audio/*
