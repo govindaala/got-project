@@ -1,4 +1,4 @@
-name: Hindi Podcast Discussion Artifact (Text Only)
+name: Hindi Farmer Insurance AI Roundtable
 
 on:
   workflow_dispatch:
@@ -57,9 +57,15 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROK_AI }}
+          ZAI_API_KEY: ${{ secrets.Z_AI_API }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           ZAI_API_KEY: ${{ secrets.Z_AI_API }}
           EXA_API_KEY: ${{ secrets.EXA_AI }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          NVIDIA_MODEL: moonshotai/kimi-k3.1-pro
+          ZAI_MODEL: glm-4.5-flash
+          GROQ_MODEL: qwen/qwen3.8-27b
+          OPENROUTER_MODEL: openrouter/free
           DISCUSSION_DURATION_MINUTES: ${{ inputs.duration_minutes }}
           DISCUSSION_MAX_TURNS: ${{ inputs.max_turns }}
           TURN_MIN_SECONDS: "15"
