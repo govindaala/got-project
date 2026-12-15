@@ -370,9 +370,12 @@ def nvidia_text(prompt, history, model=None):
     response = post_with_retry(
         NVIDIA_URL,
         headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
-        json={"model": model, "messages": messages, "temperature": 0.8, "max_tokens": 1000},
+        json={"model": model, "messages": messages, "temperature": 1, "top_p": 0.95, "max_tokens": 1024, "seed": 42, "stream": False, "chat_template_kwargs": {"enable_thinking": True}},
         timeout=90, label="NVIDIA_TEXT", attempts=4, retry_forever=False,
     )
+    if not response.ok:
+        detail = redact_text((response.text or "")[:1800].replace("\\n", " "))
+        print(f"NVIDIA_TEXT_HTTP_ERROR: status={response.status_code}; model={model}; detail={detail}", flush=True)
     response.raise_for_status()
     return response.json()["choices"][0]["message"]["content"]
 
@@ -465,7 +468,9 @@ def generate_question_plan(topic, research, count=10, language="hi-IN"):
             fence = chr(96) * 3
             cleaned = re.sub(r"^\s*" + re.escape(fence) + r"(?:json)?|\s*" + re.escape(fence) + r"\s*$", "", raw.strip(), flags=re.I).strip()
             data = json.loads(cleaned)
-            beats = [str(q).strip() for q in data.get("questions", []) if str(q).strip()]
+            # Providers sometimes return a JSON array directly instead of the documented object.
+            raw_beats = data if isinstance(data, list) else data.get("questions", []) if isinstance(data, dict) else []
+            beats = [str(q).strip() for q in raw_beats if str(q).strip()]
             if len(beats) >= count:
                 print(f"QUESTION_PLAN_READY: count={count}; attempt={attempt}", flush=True)
                 return beats[:count]
@@ -557,7 +562,7 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
 
     instruction = (
         "You are " + ("the automatically selected moderator" if is_host else "one participant") + " in a multi-AI current-affairs roundtable. Topic: " + topic + ". "
-        "OUTPUT LANGUAGE: Do not impose a language. Use whichever language lets you reason most clearly and accurately. Do not force Hindi or English, and do not optimize for TTS. This is written discussion only; the complete dialogue will be translated into Hindi after the discussion. Browser screenshots and IndicF5 audio must use that same Hindi translation. "
+        "OUTPUT LANGUAGE: Write natural Indian English only. Do not use Hindi, Devanagari, or code-switching. This written discussion is translated into Hindi after all turns are complete; browser screenshots and IndicF5 audio use that same Hindi translation. "
         "Tone: " + tone + ".\n"
         "तुम्हारी विशेष भूमिका: " + participant_role + "\n"
         + "Current editorial angle: " + active_beat + ".\n"
@@ -574,7 +579,7 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
         "Conversation history: " + json.dumps(history[-8:], ensure_ascii=False) + "\n"
         "Editorial rules: " + editorial_rules + "\n"
         "Research and sources: " + research + "\n"
-        "Write about 35-65 words in your chosen language. Keep one main idea per turn, use clear conversational sentences, and do not generate audio. Return JSON only: "
+        "Write about 35-65 words in English only. Keep one main idea per turn, use clear conversational sentences, and do not generate audio. Return JSON only: "
         '{"speech":"complete written dialogue","search_query":""}. '
         "If a new fact needs verification, provide a concise search_query; otherwise leave it empty."
     )
@@ -590,7 +595,7 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
         fresh = json.dumps(results, ensure_ascii=False)
         followup = (
             "Read the new sources and continue the natural co-host conversation. "
-            "Use verified information only; do not make unsupported claims. Write about 35-65 words in the language you reason most clearly in. Hindi translation and F5 audio are downstream steps. "
+            "Use verified information only; do not make unsupported claims. Write about 35-65 words in natural Indian English only. Hindi translation and F5 audio are downstream steps. "
             'Return valid JSON only: {"speech":"complete written dialogue","search_query":""}.\nNew research:\n' + fresh
         )
         speech, _ = generate_complete_speech(
