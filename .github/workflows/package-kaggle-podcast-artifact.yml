@@ -47,7 +47,7 @@ jobs:
           mkdir -p kaggle-output
           kaggle kernels output "$KAGGLE_KERNEL" -p kaggle-output
           find kaggle-output -maxdepth 3 -type f -print
-          ZIP_FILE="$(find kaggle-output -type f -name 'GOT_Hindi_Podcast_Final_Artifact.zip' -print -quit)"
+          ZIP_FILE="$(find kaggle-output -type f \( -name 'GOT_Farmer_Roundtable_Final.zip' -o -name 'GOT_Hindi_Podcast_Final_Artifact.zip' \) -print -quit)"
           if [ -n "$ZIP_FILE" ]; then
             mkdir -p final-artifact
             python -m zipfile -e "$ZIP_FILE" final-artifact
