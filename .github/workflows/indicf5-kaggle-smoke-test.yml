@@ -72,7 +72,7 @@ jobs:
           python - <<'PY'
           import json, os
           meta={
-            "id":os.environ["KAGGLE_USERNAME"]+"/got-indicf5-smoke-test",
+            "id":os.environ["KAGGLE_USERNAME"]+"/got-indicf5-isolated-python-3-10-gpu-smoke-test",
             "title":"GOT IndicF5 Isolated Python 3.10 GPU Smoke Test",
             "code_file":"notebook.ipynb",
             "language":"python",
