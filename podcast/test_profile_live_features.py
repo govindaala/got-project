@@ -38,12 +38,14 @@ class ProfileLiveFeatureTests(unittest.TestCase):
             'turn validation. It responds to the previous point, adds context, and explains '
             'why the evidence should be checked carefully before reaching a conclusion.","search_query":""}'
         )
-        with patch("worker.provider_model_candidates", return_value=["bad-model", "good-model"]), \
+        with patch.dict("os.environ", {}, clear=True), \
+             patch("worker.provider_model_candidates", return_value=["bad-model", "good-model"]), \
              patch("worker.provider_text", side_effect=["{invalid json", valid]) as call:
             speech, query = generate_complete_speech("ZAI", "Discuss the issue", [])
             self.assertIn("complete contribution", speech)
             self.assertEqual(query, "")
             self.assertEqual([x.kwargs["model"] for x in call.call_args_list], ["bad-model", "good-model"])
+            self.assertEqual(__import__("os").environ["ZAI_MODEL"], "good-model")
 
     def test_moderator_selects_next_available_speaker(self):
         from unittest.mock import patch
