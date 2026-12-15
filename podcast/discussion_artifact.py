@@ -56,7 +56,7 @@ def main():
     for index in range(max_turns):
         if elapsed >= target_seconds:
             break
-        preferred = ORDER[index % 2]
+        preferred = "GEMINI" if not history or history[-1]["speaker"] == "NVIDIA" else "NVIDIA"
         # Keep the two-person exchange alive if one provider is temporarily unavailable.
         candidates = [preferred, ORDER[1] if preferred == ORDER[0] else ORDER[0]]
         speech, speaker, last_error = "", preferred, None
