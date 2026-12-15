@@ -370,6 +370,8 @@ def generate_complete_speech(speaker, prompt, history, attempts=3):
             speech, search_query = parse_turn(raw)
             if spoken_turn_is_complete(speech):
                 words = len(re.findall(r"\\S+", speech))
+                os.environ["GOT_LAST_MODEL"] = model
+                os.environ[speaker + "_MODEL"] = model
                 print(f"AI_SPEECH_VALIDATED: speaker={speaker}; model={model}; chars={len(speech)}; words={words}", flush=True)
                 return speech, search_query
             raise ValueError("AI response was incomplete or invalid.")
