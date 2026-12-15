@@ -426,30 +426,38 @@ def generate_complete_speech(speaker, prompt, history, attempts=3):
     if not models:
         raise RuntimeError(f"No configured models are available for {speaker}.")
     for index, model in enumerate(models, 1):
-        try:
-            print(f"AI_MODEL_ATTEMPT: provider={speaker}; model={model}; model_index={index}/{len(models)}", flush=True)
-            raw = provider_text(speaker, prompt, history, model=model)
-            speech, search_query = parse_turn(raw)
-            if spoken_turn_is_complete(speech):
-                words = len(re.findall(r"\S+", speech))
-                os.environ["GOT_LAST_MODEL"] = model
-                os.environ[speaker + "_MODEL"] = model
-                print(f"AI_SPEECH_VALIDATED: speaker={speaker}; model={model}; chars={len(speech)}; words={words}", flush=True)
-                return speech, search_query
-            raise ValueError("AI response was incomplete or invalid.")
-        except Exception as exc:
-            response = getattr(exc, "response", None)
-            status = getattr(response, "status_code", None)
-            print(f"AI_MODEL_FAILED: provider={speaker}; model={model}; status={status or 'n/a'}; error={type(exc).__name__}; detail={redact_text(exc)}", flush=True)
-            detail = redact_text(exc).lower()
-            balance_block = status == 429 and any(term in detail for term in (
-                "insufficient balance", "no resource package", '"code":"1113"', "'code': '1113'"
-            ))
-            if status in (401, 402, 403) or balance_block:
-                print(f"AI_PROVIDER_DISABLED: provider={speaker}; reason=account_or_key_error; status={status}", flush=True)
+        for attempt in range(1, max(1, attempts) + 1):
+            try:
+                print(f"AI_MODEL_ATTEMPT: provider={speaker}; model={model}; model_index={index}/{len(models)}; attempt={attempt}/{max(1, attempts)}", flush=True)
+                raw = provider_text(speaker, prompt, history, model=model)
+                speech, search_query = parse_turn(raw)
+                if spoken_turn_is_complete(speech):
+                    words = len(re.findall(r"\\S+", speech))
+                    os.environ["GOT_LAST_MODEL"] = model
+                    os.environ[speaker + "_MODEL"] = model
+                    print(f"AI_SPEECH_VALIDATED: speaker={speaker}; model={model}; chars={len(speech)}; words={words}", flush=True)
+                    return speech, search_query
+                raise ValueError("AI response was incomplete or invalid.")
+            except Exception as exc:
+                response = getattr(exc, "response", None)
+                status = getattr(response, "status_code", None)
+                detail = redact_text(exc).lower()
+                print(f"AI_MODEL_FAILED: provider={speaker}; model={model}; status={status or 'n/a'}; attempt={attempt}/{max(1, attempts)}; error={type(exc).__name__}; detail={redact_text(exc)}", flush=True)
+                balance_block = status == 429 and any(term in detail for term in (
+                    "insufficient balance", "no resource package", '"code":"1113"', "'code': '1113'"
+                ))
+                if status in (401, 402, 403) or balance_block:
+                    print(f"AI_PROVIDER_DISABLED: provider={speaker}; reason=account_or_key_error; status={status}", flush=True)
+                    break
+                # Invalid/incomplete model output is worth retrying once or twice.
+                # Provider HTTP failures (especially NVIDIA DEGRADED/400) go straight
+                # to the next model instead of wasting repeated calls.
+                if isinstance(exc, ValueError) and attempt < max(1, attempts):
+                    time.sleep(min(2 * attempt, 5))
+                    continue
                 break
-            if index < len(models):
-                print(f"AI_MODEL_FALLBACK: provider={speaker}; next_model={models[index]}", flush=True)
+        if index < len(models):
+            print(f"AI_MODEL_FALLBACK: provider={speaker}; next_model={models[index]}", flush=True)
     raise RuntimeError(f"{speaker} skipped after trying {len(models)} model(s).")
 def generate_question_plan(topic, research, count=10, language="hi-IN"):
     """Generate editorial angles with bounded retries and a deterministic fallback."""
