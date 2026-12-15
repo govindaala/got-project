@@ -569,6 +569,9 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
     speech, search_query = generate_complete_speech(speaker, instruction, history)
     if search_query:
         results = exa_search(search_query, 4)
+        if not results:
+            print("TURN_RESEARCH_FALLBACK: Exa unavailable/empty; trying Gemini Google Search.", flush=True)
+            results = gemini_grounded_search(search_query, 5)
         fresh = json.dumps(results, ensure_ascii=False)
         followup = (
             "Read the new sources and continue the natural co-host conversation. "
