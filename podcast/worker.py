@@ -100,7 +100,7 @@ def openai_compatible_text(provider, prompt, history, model=None):
     response = post_with_retry(
         endpoint, headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
         json=payload,
-        timeout=90, label=provider + "_TEXT", attempts=1, retry_forever=False,
+        timeout=90, label=provider + "_TEXT", attempts=4, retry_forever=False,
     )
     response.raise_for_status()
     return response.json()["choices"][0]["message"]["content"]
@@ -289,7 +289,7 @@ def gemini_text(prompt, history, model=None):
         GEMINI_URL.format(model=model) + "?key=" + key,
         json={"contents": contents,
               "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json", "maxOutputTokens": 1200}},
-        timeout=90, label="GEMINI_TEXT", attempts=1, retry_forever=False,
+        timeout=90, label="GEMINI_TEXT", attempts=4, retry_forever=False,
     )
     response.raise_for_status()
     data = response.json()
@@ -312,7 +312,7 @@ def nvidia_text(prompt, history, model=None):
         NVIDIA_URL,
         headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
         json={"model": model, "messages": messages, "temperature": 0.8, "max_tokens": 1000},
-        timeout=90, label="NVIDIA_TEXT", attempts=1, retry_forever=False,
+        timeout=90, label="NVIDIA_TEXT", attempts=4, retry_forever=False,
     )
     response.raise_for_status()
     return response.json()["choices"][0]["message"]["content"]
