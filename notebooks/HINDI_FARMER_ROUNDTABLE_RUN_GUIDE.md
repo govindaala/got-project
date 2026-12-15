@@ -1,35 +1,45 @@
-# किसान–फसल बीमा AI Roundtable: दो AI वाला रन गाइड
+# किसान–फसल बीमा AI Roundtable: स्वचालित रन गाइड
 
-## 1. Gemini + NVIDIA चर्चा और स्क्रीनशॉट
+## एक क्लिक में पूरी चर्चा और वीडियो निर्माण
 1. GitHub repository `govindaala/got-project` खोलें।
 2. Actions में **Hindi Farmer Insurance — Gemini + NVIDIA Roundtable** workflow चुनें।
-3. पहले परीक्षण के लिए 3 या 5 मिनट चुनें और Run workflow करें।
-4. सफल होने पर `got-hindi-gemini-nvidia-...` artifact डाउनलोड करें। इसमें repository की मौजूदा `aavaj.mp3` sample voice भी शामिल होगी।
-5. Artifact में `discussion.json`, `discussion.md`, `model_usage.json`, `reel_candidates.json` और `browser_screenshots/` होंगे।
-6. Transcript में हर turn के साथ इस्तेमाल हुआ exact model भी दर्ज होगा। मॉडल fail या अधूरा जवाब दे तो उसी provider का अगला model आजमाया जाएगा; जरूरत पड़ने पर दूसरे AI से turn पूरा होगा।
+3. पहले परीक्षण के लिए 3 मिनट चुनें और Run workflow करें।
+4. पहला job Gemini + NVIDIA की चर्चा तैयार करता है, Exa से रिसर्च करता है और जरूरत पड़ने पर Gemini Google Search grounding fallback लेता है।
+5. चर्चा पूरी होते ही Playwright/Chromium ब्राउज़र में प्रत्येक turn के हिंदी discussion panel के landscape और vertical screenshots बनते हैं।
+6. दूसरा job पहले job का artifact अपने-आप डाउनलोड करता है, उसे Kaggle Dataset के रूप में अपलोड/अपडेट करता है और Kaggle GPU notebook चलाता है।
+7. Kaggle में IndicF5 केवल हर संवाद का हिंदी audio बनाता है। उसके बाद FFmpeg उन्हीं audio tracks और matching browser screenshots से 16:9 मुख्य MP4 तथा चुने हुए महत्वपूर्ण अंशों की vertical Reels बनाता है।
+8. Kaggle output अपने-आप GitHub Actions artifact `got-hindi-roundtable-final-...` में वापस आता है। इसमें final MP4, Reels, audio और ZIP शामिल होंगे।
 
-## 2. Kaggle में F5 audio और video
-1. Kaggle Notebook में `notebooks/hindi_farmer_roundtable_f5_production.ipynb` Import करें।
-2. GitHub Actions से डाउनलोड किया Stage 1 artifact एक Kaggle Dataset बनाकर Notebook input में जोड़ें।
-3. Notebook settings में Internet और GPU accelerator चालू करें।
-4. Notebook repository की पहले से मौजूद `aavaj.mp3` को पहली voice बनाएगा। Whisper पहले 12 सेकंड का transcript निकालेगा।
-5. दूसरी voice अलग Hindi neural voice से Notebook के भीतर बनेगी; 45 voice samples या manual voice manifest की जरूरत नहीं।
-6. Cells क्रम से चलाएं। IndicF5 हर Gemini/NVIDIA turn का audio बनाएगा।
-7. हर turn के सभी screenshot pages उसी turn के audio के दौरान क्रमशः बदलेंगे। मुख्य video 16:9 Facebook Live-ready MP4 होगा; साथ में अधिकतम 3 vertical Reels भी बनेंगी।
-8. अंतिम ZIP Kaggle Output में `GOT_Farmer_Roundtable_Final.zip` नाम से मिलेगा।
+## पहली बार जरूरी Kaggle setup
+GitHub Environment `YT_TOKEN_ID` में ये दोनों मौजूदा secrets उपलब्ध होने चाहिए:
+- `KAGGLE_USERNAME`
+- `KAGGLE_KEY1`
+
+Workflow Kaggle पर ये resources अपने-आप बनाएगा/अपडेट करेगा:
+- Dataset: `<KAGGLE_USERNAME>/got-hindi-farmer-roundtable-input`
+- Private GPU notebook: `<KAGGLE_USERNAME>/got-hindi-farmer-roundtable`
+
+Kaggle account में GPU और Internet-enabled notebook execution की अनुमति होनी चाहिए। Notebook execution की वास्तविक सफलता GitHub Actions के Kaggle job और final artifact से ही प्रमाणित होगी।
 
 ## Research और भाषा / आवाज़
-- Research के लिए workflow का मौजूदा secret `EXA_AI` ही `EXA_API_KEY` में map होता है। Exa से पहले ताज़ा समाचार, सरकारी/कानूनी दस्तावेज़, स्वतंत्र रिपोर्ट और सार्वजनिक दावों की खोज होगी।
-- Exa से पर्याप्त नतीजे न मिलने या Exa असफल होने पर Gemini की Google Search grounding fallback के रूप में आजमाई जाएगी। दोनों उपलब्ध न हों तो मॉडल को बिना प्रमाण दावे नहीं करने हैं।
-- Gemini और NVIDIA केवल हिंदी लिखित संवाद तैयार करेंगे। कोई AI अपनी आवाज़/ऑडियो नहीं बनाएगा। अंतिम हिंदी आवाज़, भाव और prosody Kaggle में IndicF5 से ही synthesize होंगे। दूसरी reference voice Notebook में बनती है; वह final dialogue audio नहीं है।
+- Research के लिए मौजूदा secret `EXA_AI` ही `EXA_API_KEY` में map होता है। Exa से ताज़ा समाचार, सरकारी/कानूनी दस्तावेज़, स्वतंत्र रिपोर्ट और सार्वजनिक दावों की खोज होगी।
+- Exa से पर्याप्त नतीजे न मिलने या Exa असफल होने पर Gemini की Google Search grounding fallback के रूप में आजमाई जाएगी। दोनों उपलब्ध न हों तो मॉडल बिना प्रमाण दावे नहीं जोड़ेगा।
+- Gemini और NVIDIA केवल हिंदी लिखित संवाद तैयार करेंगे। कोई AI अपनी आवाज़/ऑडियो नहीं बनाएगा। अंतिम हिंदी आवाज़, भाव और prosody Kaggle में IndicF5 से synthesize होंगे।
+- पहली आवाज़ repository की `aavaj.mp3` reference है; दूसरी अलग Hindi reference voice है। इनका उपयोग केवल उन्हीं आवाज़ों के लिए करें जिनकी अनुमति आपके पास है।
+
+## वीडियो और Reels
+- हर discussion turn के screenshot pages उसी turn के F5 audio की अवधि के दौरान क्रमशः दिखाई देंगे।
+- मुख्य वीडियो landscape 16:9 होगा।
+- Reels के लिए discussion के प्रमुख तकनीकी/किसान मुद्दों वाले turns को score करके चुना जाता है और 9:16 वीडियो बनता है।
+- स्क्रीनशॉट Playwright/Chromium में तैयार किए गए चर्चा-दृश्य हैं; वे Gemini या NVIDIA के निजी provider chat interface की screen recording नहीं हैं।
+- यह pipeline वीडियो और Reels GitHub पर लौटाती है। Facebook पर सार्वजनिक पोस्ट/रील अपलोड अलग Meta publishing चरण है; उसे target destination और token permissions सत्यापित किए बिना सफल नहीं माना जाएगा। Personal Professional Mode profile और Facebook Page अलग destinations हैं। Profile Live API भी सामान्य profile video upload के समान नहीं है।
 
 ## मॉडल चयन
-- Gemini प्राथमिक: `gemini-3.5-flash-lite`; फिर Gemini के fallback models।
+- Gemini प्राथमिक: `gemini-3.5-flash-lite`; फिर Gemini fallback models।
 - NVIDIA प्राथमिक: `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`; फिर NVIDIA fallback models।
-- चर्चा से पहले Gemini और NVIDIA के सभी उपलब्ध candidate models को एक ही Hindi prompt दिया जाएगा। पहले अधूरे/अमान्य उत्तर हटेंगे, फिर दूसरा AI वैध उत्तरों में से भाषा, स्पष्टता, विषय-संगति और तथ्य-सावधानी के आधार पर बेहतर उत्तर चुनेगा। जज उपलब्ध न हो तो length/completeness heuristic fallback रहेगा। चुने गए models को उसी run की चर्चा में प्राथमिकता मिलेगी; model selection और model usage reports artifact में रहेंगी।
+- दोनों providers के candidate models को एक ही Hindi prompt दिया जाएगा। वैध उत्तरों में cross-evaluation से बेहतर model चुना जाएगा; judge असफल हो तो heuristic fallback रहेगा। मॉडल उपयोग और चयन रिपोर्ट discussion artifact में रहती है।
 
 ## जरूरी बातें
-- GitHub Environment `YT_TOKEN_ID` में केवल `GEMINI_API_KEY` और `NVIDIA_API_KEY` इस चर्चा के लिए जरूरी हैं। `EXA_AI` केवल स्रोत-खोज के लिए वैकल्पिक है।
-- किसी भी secret का नाम नहीं बदला गया है; `FB_TOKEN`, `KAGGLE_KEY1` और अन्य मौजूदा secrets जस के तस हैं।
-- Notebook video बनाता है, लेकिन अपने-आप Facebook पर Live शुरू या सार्वजनिक पोस्ट नहीं करता। पहले video सुनें/देखें और फिर अपने Facebook Professional profile पर Live चलाएं।
-- IndicF5 voice cloning के लिए वही आवाज़ें इस्तेमाल करें जिनके उपयोग की अनुमति आपके पास है।
+- इस चर्चा के लिए `GEMINI_API_KEY` और `NVIDIA_API_KEY` जरूरी हैं; `EXA_AI` research के लिए वैकल्पिक है।
+- मौजूदा secret names `FB_TOKEN`, `KAGGLE_KEY1`, `KAGGLE_USERNAME`, `GEMINI_API_KEY`, `NVIDIA_API_KEY` और `EXA_AI` नहीं बदले गए हैं।
+- पहले 3 मिनट का test run करें और final artifact का audio/video सुनकर देखें। Kaggle notebook का पहला वास्तविक run अभी runtime validation है; केवल source-code checks को सफल video generation न समझें।
