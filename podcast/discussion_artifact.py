@@ -25,17 +25,15 @@ def main():
             "Detected: " + ", ".join(providers)
         )
 
-    # Lock this specific farmer-insurance worker to the two previously successful models.
-    # No other model is allowed to silently take over a discussion turn.
-    locked_models = {
-        "GEMINI": "gemini-3.5-flash-lite",
-        "NVIDIA": "nvidia/nemotron-3.5-bolt-e4b",
+    # Keep the two requested participants, but allow each provider's configured
+    # model candidates to fail over. A single degraded model must not kill the episode.
+    selected_models = {
+        provider: provider_model_candidates(provider)[0]
+        for provider in ORDER
+        if provider_model_candidates(provider)
     }
-    for provider, model in locked_models.items():
-        os.environ[provider + "_MODEL"] = model
-        os.environ[provider + "_MODELS"] = ""
-        PROVIDER_MODEL_FALLBACKS[provider] = [model]
-
+    if len(selected_models) != 2:
+        raise RuntimeError("Both Gemini and NVIDIA must have at least one model candidate.")
     brief = TOPIC_FILE.read_text(encoding="utf-8")
     OUT.mkdir(parents=True, exist_ok=True)
     print("ROUND_TABLE_PROVIDERS: GEMINI, NVIDIA", flush=True)
@@ -49,7 +47,7 @@ def main():
         raise RuntimeError("Both Gemini and NVIDIA must have at least one configured model candidate.")
     (OUT / "model_selection_report.json").write_text(json.dumps({
         "selected": selected_models,
-        "selection": "locked to the two previously successful model IDs; no model substitution",
+        "selection": "provider model candidates with automatic per-provider fallback",
         "candidates": {p: provider_model_candidates(p) for p in ORDER},
         "benchmark": "skipped to avoid redundant API calls before discussion",
     }, ensure_ascii=False, indent=2), encoding="utf-8")
