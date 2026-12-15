@@ -88,16 +88,16 @@ def main():
             "आप हिंदी रेडियो चर्चा के संपादकीय गुणवत्ता-जज हैं। नीचे एक ही प्रश्न पर अलग मॉडलों के उत्तर हैं। "
             "सबसे स्वाभाविक, स्पष्ट, विषय-संगत, तथ्य-सावधान और सुनने में प्रभावशाली उत्तर चुनें। "
             "केवल लंबाई देखकर चयन न करें। किसी उत्तर में मनगढ़ंत तथ्य दिखें तो उसे कम अंक दें। "
-            "JSON लौटाएं: {\\"best_model\\":\\"exact model id\\",\\"reason\\":\\"short Hindi reason\\"}.\\n"
+            + 'JSON लौटाएं: {"best_model":"exact model id","reason":"short Hindi reason"}.\n'
             + json.dumps(valid_candidates, ensure_ascii=False)
         )
         try:
             raw = provider_text(judge_provider, judge_prompt, [], model=selected_models[judge_provider])
-            cleaned = re.sub(r"^\\s*" + re.escape(chr(96) * 3) + r"(?:json)?|\\s*" + re.escape(chr(96) * 3) + r"\\s*$", "", raw.strip(), flags=re.I).strip()
+            cleaned = re.sub(r"^\s*" + re.escape(chr(96) * 3) + r"(?:json)?|\s*" + re.escape(chr(96) * 3) + r"\s*$", "", raw.strip(), flags=re.I).strip()
             try:
                 verdict = json.loads(cleaned)
             except json.JSONDecodeError:
-                match = re.search(r'"best_model"\\s*:\\s*"([^"]+)"', cleaned)
+                match = re.search(r'"best_model"\s*:\s*"([^"]+)"', cleaned)
                 verdict = {"best_model": match.group(1) if match else "", "reason": "parsed from model output"}
             choice = str(verdict.get("best_model", "")).strip()
             allowed = {x["model"] for x in valid_candidates}
