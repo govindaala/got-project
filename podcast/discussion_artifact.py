@@ -28,7 +28,7 @@ def benchmark_and_select(provider, topic):
         "किसान फसल बीमा पर रेडियो चर्चा के लिए F5 TTS हेतु 40-50 शब्दों का एक प्रभावशाली लिखित संवाद, "
         "तथ्य-सावधान हिंदी वक्तव्य लिखें। इसमें खेत की वास्तविकता, आंकड़ों की सीमा और "
         "किसान की जवाबदेही का सवाल स्वाभाविक रूप से आए। केवल JSON लौटाएं: "
-        '{"speech":"पूरा बोला जाने वाला वक्तव्य","search_query":""}.'
+        '{"speech":"पूरा लिखा हुआ हिंदी संवाद","search_query":""}.'
     )
     report, valid = [], []
     candidates = provider_model_candidates(provider)
@@ -37,7 +37,7 @@ def benchmark_and_select(provider, topic):
             raw = provider_text(provider, prompt, [], model=model)
             speech, _ = parse_turn(raw)
             if not spoken_turn_is_complete(speech):
-                raise ValueError("incomplete Hindi speech")
+                raise ValueError("incomplete Hindi text")
             words = len(re.findall(r"\S+", speech))
             score = 100 - (2 * abs(words - 46))
             if any(term in speech for term in ("किसान", "बीमा", "खेत")):
