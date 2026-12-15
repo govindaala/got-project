@@ -35,12 +35,13 @@ OPENAI_COMPATIBLE_PROVIDERS = {
 }
 
 PROVIDER_MODEL_FALLBACKS = {
-    "GEMINI": ["gemini-3.5-flash-lite", "gemini-3.8-flash"],
+    # Primary models are the ones that actually completed turns in the earlier run.
+    # Fallbacks are attempted only when the current model fails or returns invalid speech.
+    "GEMINI": ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash"],
     "NVIDIA": [
-        "moonshotai/kimi-k3.1-pro",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
         "nvidia/nemotron-3.5-super-vl-120b-a12b",
         "nvidia/nemotron-3.5-lightning-30b-a3b",
-        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     ],
     "ZAI": ["glm-4.5-flash", "glm-4.7-flash", "glm-4.6v-flash"],
     "GROQ": ["openai/gpt-oss-20b", "openai/gpt-oss-120b"],
@@ -70,10 +71,8 @@ def available_ai_providers():
         providers.append("GEMINI")
     if os.getenv("NVIDIA_API_KEY", "").strip():
         providers.append("NVIDIA")
-    for name, (secret_name, _, _) in OPENAI_COMPATIBLE_PROVIDERS.items():
-        if os.getenv(secret_name, "").strip():
-            providers.append(name)
-    return providers[:5]
+    # This roundtable intentionally has exactly two AI participants.
+    return providers
 
 
 def openai_compatible_text(provider, prompt, history, model=None):
@@ -371,6 +370,7 @@ def generate_complete_speech(speaker, prompt, history, attempts=3):
             speech, search_query = parse_turn(raw)
             if spoken_turn_is_complete(speech):
                 words = len(re.findall(r"\S+", speech))
+                os.environ["GOT_LAST_MODEL"] = model
                 print(f"AI_SPEECH_VALIDATED: speaker={speaker}; model={model}; chars={len(speech)}; words={words}", flush=True)
                 return speech, search_query
             raise ValueError("AI response was incomplete or invalid.")
