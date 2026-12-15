@@ -47,8 +47,16 @@ def main():
 
     history = []
     records = []
-    turns = int(os.getenv("DISCUSSION_TURNS", "20"))
-    for index in range(turns):
+    target_minutes = max(1, int(os.getenv("DISCUSSION_DURATION_MINUTES", "10")))
+    target_seconds = target_minutes * 60
+    estimated_seconds = 0.0
+    max_turns = int(os.getenv("DISCUSSION_MAX_TURNS", "240"))
+    turn_seconds_min = int(os.getenv("TURN_MIN_SECONDS", "15"))
+    turn_seconds_max = int(os.getenv("TURN_MAX_SECONDS", "30"))
+    print(f"DISCUSSION_TARGET: minutes={target_minutes}; turn_target={turn_seconds_min}-{turn_seconds_max}s; max_turns={max_turns}", flush=True)
+    for index in range(max_turns):
+        if estimated_seconds >= target_seconds:
+            break
         preferred = choose_next_speaker(index, providers, moderator, history)
         preferred_index = providers.index(preferred)
         candidates = [preferred] + providers[preferred_index + 1:] + providers[:preferred_index]
@@ -60,8 +68,8 @@ def main():
                 speech = make_turn(
                     speaker=candidate,
                     topic=topic,
-                    history=history,
-                    research=full_context,
+                    history=history[-2:],
+                    research=full_context[:1800],
                     host_model=moderator,
                     host_instructions="आप संचालक/प्रतिभागी हैं। दस्तावेजों के आधार पर तीखे लेकिन निष्पक्ष सवाल उठाएं।",
                     guest_instructions="अपनी निर्धारित विशेषज्ञ भूमिका निभाएं। पिछले वक्ता की बात का जवाब दें, केवल नया कोण जोड़ें।",
@@ -86,8 +94,16 @@ def main():
                 print(f"DISCUSSION_PROVIDER_FAILOVER: provider={candidate}; error={type(exc).__name__}", flush=True)
         if not speech:
             raise RuntimeError(f"All configured providers failed at turn {index + 1}: {last_error}")
+        word_count = len(re.findall(r"\\S+", speech))
+        estimated_turn_seconds = max(turn_seconds_min, min(turn_seconds_max, word_count / 2.2))
+        if estimated_seconds + estimated_turn_seconds > target_seconds and estimated_seconds > 0:
+            print(f"DURATION_TARGET_REACHED: estimated_seconds={estimated_seconds:.1f}; next_turn_skipped", flush=True)
+            break
+        estimated_seconds += estimated_turn_seconds
         record = {
             "turn": index + 1,
+            "word_count": word_count,
+            "estimated_duration_seconds": round(estimated_turn_seconds, 2),
             "speaker": speaker,
             "speaker_label": {
                 "GEMINI": "संचालक",
@@ -109,6 +125,9 @@ def main():
         "providers": providers,
         "moderator": moderator,
         "turn_count": len(records),
+        "target_duration_minutes": target_minutes,
+        "estimated_dialogue_duration_seconds": round(estimated_seconds, 2),
+        "duration_is_estimate_until_tts": True,
         "turns": records,
         "research_note": "RTI dossier supplied by user; verify original documents before publication.",
     }
@@ -137,6 +156,7 @@ def main():
     print(f"DISCUSSION_JSON_READY: {OUT / 'discussion.json'}", flush=True)
     print(f"DISCUSSION_MARKDOWN_READY: {OUT / 'discussion.md'}", flush=True)
     print(f"REEL_CANDIDATES_READY: {min(6, len(candidates))}", flush=True)
+    print(f"DISCUSSION_ESTIMATED_DURATION: {estimated_seconds:.1f}s; turns={len(records)}", flush=True)
 
 
 if __name__ == "__main__":
