@@ -37,7 +37,7 @@ OPENAI_COMPATIBLE_PROVIDERS = {
 PROVIDER_MODEL_FALLBACKS = {
     # Primary models are the ones that actually completed turns in the earlier run.
     # Fallbacks are attempted only when the current model fails or returns invalid speech.
-    "GEMINI": ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash"],
+    "GEMINI": ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-flash"],
     "NVIDIA": [
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
         "nvidia/nemotron-3.5-super-vl-120b-a12b",
