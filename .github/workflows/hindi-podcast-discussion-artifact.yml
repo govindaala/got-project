@@ -43,16 +43,33 @@ jobs:
           python -m pip install playwright
           python -m playwright install --with-deps chromium
 
+      # Support both the original secret names and the conventional API-key names.
+      # Never print secret values in logs.
       - name: Generate AI discussion transcript (no TTS, no Live)
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROK_AI }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          ZAI_API_KEY: ${{ secrets.Z_AI_API }}
-          EXA_API_KEY: ${{ secrets.EXA_AI }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY || secrets.NVIDIA_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY || secrets.GROK_AI }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.OPENROUTER_KEY }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY || secrets.Z_AI_API }}
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY || secrets.EXA_AI }}
           DISCUSSION_TURNS: ${{ inputs.turns }}
-        run: python podcast/discussion_artifact.py
+        run: |
+          python - <<'PY'
+          import os
+          names = ("GEMINI_API_KEY", "NVIDIA_API_KEY", "GROQ_API_KEY",
+                   "OPENROUTER_API_KEY", "ZAI_API_KEY", "EXA_API_KEY")
+          for name in names:
+              print(f"SECRET_CHECK {name}: " + ("configured" if os.getenv(name, "").strip() else "MISSING"))
+          configured = [name for name in names[:5] if os.getenv(name, "").strip()]
+          if len(configured) < 4:
+              raise SystemExit(
+                  "At least 4 AI-provider keys are required. Add the missing values as "
+                  "GitHub Repository secrets (Settings > Secrets and variables > Actions). "
+                  "Only presence is checked; key values are never printed."
+              )
+          PY
+          python podcast/discussion_artifact.py
 
       - name: Capture Hindi speaker screens in Chromium
         run: python podcast/capture_discussion_screens.py
