@@ -52,12 +52,14 @@ jobs:
 
       # These are Environment secrets from the YT_TOKEN_ID environment.
       # Never print secret values in logs.
+      - name: Validate Python source
+        run: python -m py_compile podcast/worker.py podcast/discussion_artifact.py podcast/capture_discussion_screens.py
+
       - name: Generate AI discussion transcript (no TTS, no Live)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROK_AI }}
-          ZAI_API_KEY: ${{ secrets.Z_AI_API }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           ZAI_API_KEY: ${{ secrets.Z_AI_API }}
           EXA_API_KEY: ${{ secrets.EXA_AI }}
