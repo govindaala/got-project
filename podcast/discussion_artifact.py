@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a Hindi multi-provider discussion transcript and browser-ready speaker panels.
-
-This stage is text-only: it must never create or publish a live broadcast.
-"""
+"""Create a two-speaker Gemini/NVIDIA Hindi farmer-insurance roundtable."""
 import json
 import os
 import re
@@ -10,7 +7,6 @@ from pathlib import Path
 
 from worker import (
     available_ai_providers,
-    choose_next_speaker,
     generate_question_plan,
     make_turn,
     research_bundle,
@@ -19,71 +15,78 @@ from worker import (
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "discussion_artifact"
 TOPIC_FILE = ROOT / "podcast" / "topics" / "kisan-virodhi-nitiyan-fasal-bima-satellite-vs-field.md"
-
-
-def read_brief():
-    return TOPIC_FILE.read_text(encoding="utf-8")
+ORDER = ["GEMINI", "NVIDIA"]
 
 
 def main():
-    providers = available_ai_providers()
-    if len(providers) < 4:
+    configured = available_ai_providers()
+    providers = [name for name in ORDER if name in configured]
+    if providers != ORDER:
         raise RuntimeError(
-            "Hindi roundtable needs at least 4 configured providers; found: "
-            + ", ".join(providers)
+            "Exactly GEMINI_API_KEY and NVIDIA_API_KEY are required for this two-speaker discussion. "
+            "Detected: " + ", ".join(providers)
         )
 
-    topic = "किसान विरोधी नीतियां और फसल बीमा का सच: सैटेलाइट के आंकड़े बनाम खेत की हकीकत"
-    brief = read_brief()
+    topic = "किसान और फसल बीमा का सच: सैटेलाइट के आंकड़े बनाम खेत की हकीकत"
+    brief = TOPIC_FILE.read_text(encoding="utf-8")
     OUT.mkdir(parents=True, exist_ok=True)
+    print("ROUND_TABLE_PROVIDERS: GEMINI, NVIDIA", flush=True)
+    print("SPEAKER_ROTATION: GEMINI -> NVIDIA -> GEMINI -> NVIDIA", flush=True)
 
-    print("TEXT_ONLY_MODE: no TTS, no video publishing, no Live APIs.")
-    print("ROUND_TABLE_PROVIDERS: " + ", ".join(providers), flush=True)
-
-    research = json.dumps(research_bundle(topic), ensure_ascii=False)
-    full_context = "उपयोगकर्ता का विस्तृत केस ब्रीफ:\n" + brief + "\n\nवेब/प्राथमिक स्रोत शोध:\n" + research
-    moderator = "GEMINI" if "GEMINI" in providers else providers[0]
+    research_items = research_bundle(topic)
+    research = json.dumps(research_items, ensure_ascii=False)
+    full_context = (
+        "किसान-केंद्रित संपादकीय ब्रीफ:\n" + brief
+        + "\n\nताज़ा वेब/प्राथमिक स्रोत शोध:\n" + research
+    )
     beats = generate_question_plan(topic, full_context, count=10, language="hi-IN")
 
-    history = []
-    records = []
-    target_minutes = max(1, int(os.getenv("DISCUSSION_DURATION_MINUTES", "10")))
+    history, records, model_stats = [], [], {}
+    target_minutes = max(1, int(os.getenv("DISCUSSION_DURATION_MINUTES", "5")))
     target_seconds = target_minutes * 60
-    estimated_seconds = 0.0
-    max_turns = int(os.getenv("DISCUSSION_MAX_TURNS", "240"))
-    turn_seconds_min = int(os.getenv("TURN_MIN_SECONDS", "15"))
-    turn_seconds_max = int(os.getenv("TURN_MAX_SECONDS", "30"))
-    print(f"DISCUSSION_TARGET: minutes={target_minutes}; turn_target={turn_seconds_min}-{turn_seconds_max}s; max_turns={max_turns}", flush=True)
+    max_turns = int(os.getenv("DISCUSSION_MAX_TURNS", "120"))
+    turn_min = int(os.getenv("TURN_MIN_SECONDS", "18"))
+    turn_max = int(os.getenv("TURN_MAX_SECONDS", "32"))
+    elapsed = 0.0
+    print(
+        f"DISCUSSION_TARGET: minutes={target_minutes}; turn={turn_min}-{turn_max}s; max_turns={max_turns}",
+        flush=True,
+    )
+
     for index in range(max_turns):
-        if estimated_seconds >= target_seconds:
+        if elapsed >= target_seconds:
             break
-        preferred = providers[index % len(providers)]
-        preferred_index = providers.index(preferred)
-        candidates = [preferred] + providers[preferred_index + 1:] + providers[:preferred_index]
-        speech = ""
-        speaker = preferred
-        last_error = None
+        preferred = ORDER[index % 2]
+        # Keep the two-person exchange alive if one provider is temporarily unavailable.
+        candidates = [preferred, ORDER[1] if preferred == ORDER[0] else ORDER[0]]
+        speech, speaker, last_error = "", preferred, None
         for candidate in candidates:
             try:
+                os.environ.pop("GOT_LAST_MODEL", None)
                 speech = make_turn(
                     speaker=candidate,
                     topic=topic,
-                    history=history[-2:],
-                    research=full_context[:5000],
-                    host_model=moderator,
-                    host_instructions="आप संचालक/प्रतिभागी हैं। दस्तावेजों के आधार पर तीखे लेकिन निष्पक्ष सवाल उठाएं।",
-                    guest_instructions="अपनी निर्धारित विशेषज्ञ भूमिका निभाएं। पिछले वक्ता की बात का जवाब दें, केवल नया कोण जोड़ें।",
+                    history=history[-8:],
+                    research=full_context[:9000],
+                    host_model="GEMINI",
+                    host_instructions=(
+                        "आप किसान-केंद्रित संचालक हैं। हर दावे का स्रोत पूछें, चर्चा को आगे बढ़ाएं "
+                        "और सरकारी/बीमा पक्ष के तर्क को भी ईमानदारी से परखें।"
+                    ),
+                    guest_instructions=(
+                        "आप तकनीकी सह-विश्लेषक हैं। पिछले वक्ता को सीधे जवाब दें; सैटेलाइट, "
+                        "CCE, YES-TECH, बीमा गणना और डेटा की सीमाएं सरल भाषा में समझाएं।"
+                    ),
                     research_instructions=(
-                        "साझा केस फाइल में दिए RTI नंबर/उत्तर उपयोगकर्ता द्वारा बताए गए हैं। "
-                        "उन्हें मूल दस्तावेज से स्वतंत्र सत्यापन न होने पर 'उपलब्ध कराए गए RTI सार के अनुसार' कहें। "
-                        "कानूनी पैरा नंबरों की पुष्टि करें; जीत की संभावना या दोषसिद्धि का प्रतिशत न बताएं। "
-                        "जिला/तहसील/गांव का नाम न लें; केवल मध्य प्रदेश कहें।"
+                        "मध्य प्रदेश का सामान्य संदर्भ दें, किसी खास गांव/तहसील का नाम न लें। "
+                        "उपयोगकर्ता के RTI सार को स्वतंत्र सत्यापन के बिना आधिकारिक रूप से प्रमाणित न बताएं। "
+                        "तथ्य, आरोप और राय अलग रखें; किसान के हित, जवाबदेही और मजबूत प्रतितर्क दोनों जांचें।"
                     ),
                     discussion_mode="debate",
-                    host_ideology="किसान-केंद्रित आलोचनात्मक दृष्टिकोण; प्रशासन और नीति की जवाबदेही पर सवाल",
-                    guest_ideology="सरकार/बीमा कंपनी के संभावित तर्क ईमानदारी से रखें; फिर रिकॉर्ड से जांचें",
+                    host_ideology="किसान-केंद्रित, वाम/जनपक्षीय आलोचनात्मक दृष्टिकोण; तथ्य से समझौता नहीं",
+                    guest_ideology="तकनीकी और प्रशासनिक दृष्टिकोण; नीति/बीमा पक्ष के वैध तर्क भी रखें",
                     language="hi-IN",
-                    tone="debate",
+                    tone="भावपूर्ण, संवादात्मक, गंभीर लेकिन सहज; रेडियो चर्चा जैसी स्वाभाविक लय",
                     main_questions=beats,
                 )
                 if speech:
@@ -91,74 +94,90 @@ def main():
                     break
             except Exception as exc:
                 last_error = exc
-                print(f"DISCUSSION_PROVIDER_FAILOVER: provider={candidate}; error={type(exc).__name__}", flush=True)
+                print(
+                    f"TURN_PROVIDER_FAILOVER: requested={preferred}; tried={candidate}; "
+                    f"error={type(exc).__name__}",
+                    flush=True,
+                )
         if not speech:
-            raise RuntimeError(f"All configured providers failed at turn {index + 1}: {last_error}")
-        word_count = len(re.findall(r"\S+", speech))
-        estimated_turn_seconds = max(turn_seconds_min, min(turn_seconds_max, word_count / 2.2))
-        if estimated_seconds + estimated_turn_seconds > target_seconds and estimated_seconds > 0:
-            print(f"DURATION_TARGET_REACHED: estimated_seconds={estimated_seconds:.1f}; next_turn_skipped", flush=True)
+            raise RuntimeError(f"Both Gemini and NVIDIA failed at turn {index + 1}: {last_error}")
+
+        model = os.getenv("GOT_LAST_MODEL", "unknown")
+        words = len(re.findall(r"\\S+", speech))
+        seconds = max(turn_min, min(turn_max, words / 2.15))
+        if elapsed and elapsed + seconds > target_seconds:
             break
-        estimated_seconds += estimated_turn_seconds
-        record = {
+        elapsed += seconds
+        label = "संचालक" if speaker == "GEMINI" else "तकनीकी सह-विश्लेषक"
+        records.append({
             "turn": index + 1,
-            "word_count": word_count,
-            "estimated_duration_seconds": round(estimated_turn_seconds, 2),
             "speaker": speaker,
-            "speaker_label": {
-                "GEMINI": "संचालक",
-                "GROQ": "किसान की आवाज",
-                "NVIDIA": "तकनीकी विश्लेषक",
-                "OPENROUTER": "सरकार/बीमा पक्ष का विश्लेषक",
-                "ZAI": "नीति और कानून विश्लेषक",
-            }.get(speaker, speaker),
+            "speaker_label": label,
+            "model": model,
+            "word_count": words,
+            "estimated_duration_seconds": round(seconds, 2),
             "language": "hi-IN",
             "text": speech,
-        }
-        records.append(record)
+        })
         history.append({"speaker": speaker, "text": speech, "hindi_text": speech})
-        print(f"DIALOGUE_TURN_READY: {index + 1}/{max_turns}; speaker={speaker}; chars={len(speech)}", flush=True)
+        model_stats.setdefault(speaker, {})
+        model_stats[speaker][model] = model_stats[speaker].get(model, 0) + 1
+        print(
+            f"DIALOGUE_TURN_READY: {index + 1}/{max_turns}; speaker={speaker}; "
+            f"model={model}; words={words}",
+            flush=True,
+        )
+
+    if len(records) < 4:
+        raise RuntimeError("Too few valid turns; refusing to package an incomplete discussion.")
 
     transcript = {
         "title": topic,
         "language": "hi-IN",
         "providers": providers,
-        "moderator": moderator,
+        "moderator": "GEMINI",
         "turn_count": len(records),
         "target_duration_minutes": target_minutes,
-        "estimated_dialogue_duration_seconds": round(estimated_seconds, 2),
+        "estimated_dialogue_duration_seconds": round(elapsed, 2),
         "duration_is_estimate_until_tts": True,
-        "speaker_rotation": "round_robin_all_configured_ai_providers",
+        "speaker_rotation": "strict_gemini_nvidia_alternation_with_provider_failover",
+        "model_usage": model_stats,
         "editorial_lens": "left, farmer-centred, evidence-led and non-partisan",
         "turns": records,
-        "research_note": "RTI dossier supplied by user; verify original documents before publication.",
+        "research_note": "User-provided RTI summary; verify original documents before publication.",
     }
     (OUT / "discussion.json").write_text(
         json.dumps(transcript, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-
-    md = ["# " + topic, "", "**भाषा:** हिंदी | **AI प्रतिभागी:** " + ", ".join(providers), ""]
+    md = [
+        "# " + topic, "",
+        "**AI प्रतिभागी:** Gemini और NVIDIA", "",
+        "**मॉडल उपयोग:** " + json.dumps(model_stats, ensure_ascii=False), "",
+    ]
     for item in records:
-        md.extend([f"## {item['turn']}. {item['speaker_label']} ({item['speaker']})", "", item["text"], ""])
+        md.extend([
+            f"## {item['turn']}. {item['speaker_label']} ({item['speaker']} · {item['model']})",
+            "", item["text"], "",
+        ])
     (OUT / "discussion.md").write_text("\n".join(md), encoding="utf-8")
 
-    # Reel candidates are suggestions only; final in/out points are calculated after F5 audio exists.
-    reel_terms = ("क्लेम", "ग्राउंड", "सीसीई", "सैटेलाइट", "जवाबदेही", "बीमा")
+    reel_terms = ("क्लेम", "ग्राउंड", "सीसीई", "सैटेलाइट", "जवाबदेही", "बीमा", "किसान")
     candidates = []
     for item in records:
-        text = item["text"]
-        score = sum(text.count(term) for term in reel_terms)
+        score = sum(item["text"].count(term) for term in reel_terms)
         if score:
-            candidates.append({"turn": item["turn"], "speaker": item["speaker"], "score": score, "reason": "मुख्य दावा/तकनीकी विरोधाभास"})
+            candidates.append({
+                "turn": item["turn"], "speaker": item["speaker"],
+                "score": score, "reason": "मुख्य दावा/तकनीकी विरोधाभास",
+            })
     candidates.sort(key=lambda x: (-x["score"], x["turn"]))
     (OUT / "reel_candidates.json").write_text(
         json.dumps(candidates[:6], ensure_ascii=False, indent=2), encoding="utf-8"
     )
-
-    print(f"DISCUSSION_JSON_READY: {OUT / 'discussion.json'}", flush=True)
-    print(f"DISCUSSION_MARKDOWN_READY: {OUT / 'discussion.md'}", flush=True)
-    print(f"REEL_CANDIDATES_READY: {min(6, len(candidates))}", flush=True)
-    print(f"DISCUSSION_ESTIMATED_DURATION: {estimated_seconds:.1f}s; turns={len(records)}", flush=True)
+    (OUT / "model_usage.json").write_text(
+        json.dumps(model_stats, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    print(f"DISCUSSION_JSON_READY: turns={len(records)}; duration_estimate={elapsed:.1f}s", flush=True)
 
 
 if __name__ == "__main__":
