@@ -64,6 +64,13 @@ jobs:
           echo "Gemini and NVIDIA credentials are configured."
           if [ -n "$EXA_API_KEY" ]; then echo "Exa research is configured; Gemini Google Search is the automatic fallback."; else echo "Exa key is absent; Gemini Google Search fallback will be used."; fi
 
+      - name: Restore discussion checkpoint from a previous attempt
+        uses: actions/download-artifact@v4
+        with:
+          name: got-hindi-discussion-progress-${{ github.run_number }}
+          path: discussion_artifact
+          if-no-artifact-found: ignore
+
       - name: Generate source-language Gemini + NVIDIA discussion and translate to Hindi
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -77,6 +84,15 @@ jobs:
           TURN_MIN_SECONDS: "18"
           TURN_MAX_SECONDS: "32"
         run: python podcast/discussion_artifact.py
+
+      - name: Preserve discussion checkpoint if generation fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-hindi-discussion-progress-${{ github.run_number }}
+          path: discussion_artifact/discussion_progress.json
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Capture translated Hindi discussion screens in Chromium browser
         run: python podcast/capture_discussion_screens.py
