@@ -25,7 +25,7 @@ ORDER = ["GEMINI", "NVIDIA"]
 def benchmark_and_select(provider, topic):
     """Compare configured provider models on the same Hindi prompt and retain the best valid response."""
     prompt = (
-        "किसान फसल बीमा पर रेडियो चर्चा के लिए 40-50 शब्दों का एक प्रभावशाली, "
+        "किसान फसल बीमा पर रेडियो चर्चा के लिए F5 TTS हेतु 40-50 शब्दों का एक प्रभावशाली लिखित संवाद, "
         "तथ्य-सावधान हिंदी वक्तव्य लिखें। इसमें खेत की वास्तविकता, आंकड़ों की सीमा और "
         "किसान की जवाबदेही का सवाल स्वाभाविक रूप से आए। केवल JSON लौटाएं: "
         '{"speech":"पूरा बोला जाने वाला वक्तव्य","search_query":""}.'
