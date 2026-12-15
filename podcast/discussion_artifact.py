@@ -42,9 +42,6 @@ def main():
 
     # Skip the redundant model benchmark and cross-judge API calls. Runtime model fallback
     # handles temporary provider/model errors while generating the actual discussion.
-    selected_models = {p: locked_models[p] for p in ORDER}
-    if len(selected_models) != 2:
-        raise RuntimeError("Both Gemini and NVIDIA must have at least one configured model candidate.")
     (OUT / "model_selection_report.json").write_text(json.dumps({
         "selected": selected_models,
         "selection": "provider model candidates with automatic per-provider fallback",
