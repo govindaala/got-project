@@ -5,7 +5,7 @@ import os
 import re
 from pathlib import Path
 
-from worker import available_ai_providers, generate_question_plan, make_turn, research_bundle, provider_model_candidates
+from worker import available_ai_providers, generate_question_plan, make_turn, research_bundle, provider_model_candidates, PROVIDER_MODEL_FALLBACKS
 from translation import translate_dialogue_to_hindi
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,6 +25,17 @@ def main():
             "Detected: " + ", ".join(providers)
         )
 
+    # Lock this specific farmer-insurance worker to the two previously successful models.
+    # No other model is allowed to silently take over a discussion turn.
+    locked_models = {
+        "GEMINI": "gemini-3.5-flash-lite",
+        "NVIDIA": "nvidia/nemotron-3.5-bolt-e4b",
+    }
+    for provider, model in locked_models.items():
+        os.environ[provider + "_MODEL"] = model
+        os.environ[provider + "_MODELS"] = ""
+        PROVIDER_MODEL_FALLBACKS[provider] = [model]
+
     brief = TOPIC_FILE.read_text(encoding="utf-8")
     OUT.mkdir(parents=True, exist_ok=True)
     print("ROUND_TABLE_PROVIDERS: GEMINI, NVIDIA", flush=True)
@@ -33,12 +44,12 @@ def main():
 
     # Skip the redundant model benchmark and cross-judge API calls. Runtime model fallback
     # handles temporary provider/model errors while generating the actual discussion.
-    selected_models = {p: provider_model_candidates(p)[0] for p in ORDER if provider_model_candidates(p)}
+    selected_models = {p: locked_models[p] for p in ORDER}
     if len(selected_models) != 2:
         raise RuntimeError("Both Gemini and NVIDIA must have at least one configured model candidate.")
     (OUT / "model_selection_report.json").write_text(json.dumps({
         "selected": selected_models,
-        "selection": "configured primary; runtime fallback on provider/model errors",
+        "selection": "locked to the two previously successful model IDs; no model substitution",
         "candidates": {p: provider_model_candidates(p) for p in ORDER},
         "benchmark": "skipped to avoid redundant API calls before discussion",
     }, ensure_ascii=False, indent=2), encoding="utf-8")
