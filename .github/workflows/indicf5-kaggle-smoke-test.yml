@@ -2,6 +2,11 @@ name: IndicF5 Kaggle GPU Smoke Test
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feature/hindi-farmer-insurance-roundtable
+    paths:
+      - '.github/workflows/indicf5-kaggle-smoke-test.yml'
 
 permissions:
   contents: read
