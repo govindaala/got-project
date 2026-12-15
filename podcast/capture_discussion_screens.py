@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture paginated Hindi speaker panels in landscape and vertical layouts."""
+"""Capture paginated Hindi-translated speaker panels in landscape and vertical layouts."""
 import json
 import re
 from pathlib import Path
@@ -51,7 +51,7 @@ with sync_playwright() as p:
     page = browser.new_page(viewport={"width":1920,"height":1080},device_scale_factor=1)
     total = 0
     for item in DATA["turns"]:
-        texts = split_text(item["text"])
+        texts = split_text(item.get("hindi_text") or item["text"])
         for index, chunk in enumerate(texts, start=1):
             page.set_viewport_size({"width":1920,"height":1080})
             page.set_content(render_html(item,chunk,index,len(texts)),wait_until="networkidle")
