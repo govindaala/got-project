@@ -7,6 +7,7 @@ on:
       - feature/hindi-farmer-insurance-roundtable
     paths:
       - '.github/workflows/indicf5-kaggle-smoke-test.yml'
+      - 'notebooks/indicf5_kaggle_smoke_test.ipynb'
 
 permissions:
   contents: read
