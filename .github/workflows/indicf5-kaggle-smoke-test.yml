@@ -80,7 +80,7 @@ jobs:
             "is_private":True,
             "enable_gpu":True,
             "enable_internet":True,
-            "dataset_sources":[os.environ["KAGGLE_USERNAME"]+"/got-hindi-farmer-roundtable-input"],
+            "dataset_sources":[os.environ["KAGGLE_USERNAME"]+"/got-hindi-farmer-roundtable-input",os.environ["KAGGLE_USERNAME"]+"/got-indicf5-hf-token-private"],
             "competition_sources":[],
             "kernel_sources":[]
           }
@@ -88,6 +88,44 @@ jobs:
               json.dump(meta,f,ensure_ascii=False,indent=2)
           PY
           echo "KAGGLE_SMOKE_KERNEL_READY"
+
+      - name: Publish HF token as a private Kaggle input dataset
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$HF_TOKEN" || (echo "::error::GitHub Actions secret HF_TOKEN is missing." && exit 1)
+          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then
+            export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"
+            unset KAGGLE_KEY || true
+          else
+            export KAGGLE_KEY="$KAGGLE_CREDENTIAL"
+            unset KAGGLE_API_TOKEN || true
+          fi
+          mkdir -p kaggle-hf-private
+          printf '%s' "$HF_TOKEN" > kaggle-hf-private/hf_token.txt
+          chmod 600 kaggle-hf-private/hf_token.txt
+          python - <<'PY'
+          import json, os
+          meta={
+            "title":"GOT IndicF5 HF Token Private",
+            "id":os.environ["KAGGLE_USERNAME"]+"/got-indicf5-hf-token-private",
+            "licenses":[{"name":"other"}],
+            "isPrivate":True
+          }
+          with open("kaggle-hf-private/dataset-metadata.json","w",encoding="utf-8") as f:
+              json.dump(meta,f,ensure_ascii=False,indent=2)
+          PY
+          DATASET="$KAGGLE_USERNAME/got-indicf5-hf-token-private"
+          if kaggle datasets status "$DATASET" >/dev/null 2>&1; then
+            kaggle datasets version -p kaggle-hf-private -m "Refresh private IndicF5 access token" -r zip
+          else
+            kaggle datasets create -p kaggle-hf-private -r zip
+          fi
+          rm -f kaggle-hf-private/hf_token.txt
+          echo "PRIVATE_HF_TOKEN_DATASET_READY"
 
       - name: Push and execute smoke-test notebook on Kaggle T4
         env:
