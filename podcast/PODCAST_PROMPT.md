@@ -12,9 +12,10 @@ The discussion brief is supplied at workflow run time. It may include topic, bac
 - Critical and satirical tone is welcome, but avoid personal abuse, defamatory claims, and unsupported accusations.
 
 ## Source-language discussion (translation happens after the debate)
-- Write the source discussion in clear, natural English. Do not optimize the discussion for Hindi, Devanagari, pronunciation or TTS.
-- The AI participants may use the language in which they reason most clearly, but this production workflow currently requests English so the existing English-to-Hindi translator can process it reliably.
-- Keep original source-language turns intact. Translate each completed turn once, after discussion, into natural spoken Hindi for the Indian audience.
+- Do not impose a source-language restriction. Each AI participant may reason and write in whichever language lets it express the strongest, clearest and most accurate analysis.
+- Do not force Hindi, English, Devanagari, pronunciation conventions or TTS-friendly wording during the discussion.
+- Keep every original source-language turn intact. After the complete discussion, detect each turn's language and translate it into natural spoken Hindi for the Indian audience.
+- Preserve facts, names, figures, dates, uncertainty, allegations and counterarguments. Never add information during translation.
 - The exact same Hindi translation must feed Chromium screenshots and IndicF5 audio; never translate those two outputs independently.
 
 ## Participant identity in a two-AI roundtable
