@@ -188,12 +188,10 @@ jobs:
           with open(root+"/dataset-metadata.json","w",encoding="utf-8") as f:
               json.dump({"title":"GOT Hindi Farmer Roundtable Input","id":os.environ["KAGGLE_USERNAME"]+"/got-hindi-farmer-roundtable-input","licenses":[{"name":"CC0-1.0"}]},f)
           PY
-          if kaggle datasets create -p kaggle-input --dir-mode zip; then
-            echo "KAGGLE_DATASET_CREATED"
-          else
-            echo "Dataset may already exist; attempting a version update."
-            kaggle datasets version -p kaggle-input -m "Discussion run ${RUN_NUMBER}" --dir-mode zip
-          fi
+          # This dataset slug already exists. Always publish a new version so the
+          # kernel consumes the current run's discussion, screenshots and WAV references.
+          kaggle datasets version -p kaggle-input -m "Discussion run ${RUN_NUMBER}" --dir-mode zip
+          echo "KAGGLE_DATASET_VERSION_PUBLISHED"
           mkdir -p kaggle-kernel
           cp notebooks/hindi_farmer_roundtable_f5_production.ipynb kaggle-kernel/notebook.ipynb
           python - <<'PY'
@@ -224,6 +222,12 @@ jobs:
             fi
             if echo "$status" | grep -Eqi 'ERROR|CANCEL'; then
               echo "::error::Kaggle kernel failed: $status"
+              echo "===== KAGGLE NOTEBOOK EXECUTION LOGS (last 240 lines) ====="
+              kaggle kernels logs "$KERNEL_ID" 2>&1 | tail -n 240 || true
+              echo "===== END KAGGLE NOTEBOOK EXECUTION LOGS ====="
+              echo "===== AVAILABLE KAGGLE OUTPUT FILES ====="
+              kaggle kernels files "$KERNEL_ID" 2>&1 || true
+              echo "===== END KAGGLE OUTPUT FILES ====="
               exit 1
             fi
             if [ "$attempt" -eq 180 ]; then
