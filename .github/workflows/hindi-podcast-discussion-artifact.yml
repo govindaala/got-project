@@ -57,11 +57,12 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          EXA_API_KEY: ${{ secrets.EXA_AI }}
         run: |
           test -n "$GEMINI_API_KEY" || (echo "GEMINI_API_KEY missing in YT_TOKEN_ID" && exit 1)
           test -n "$NVIDIA_API_KEY" || (echo "NVIDIA_API_KEY missing in YT_TOKEN_ID" && exit 1)
           echo "Gemini and NVIDIA credentials are configured."
-          if [ -n "${{ secrets.EXA_AI }}" ]; then echo "Exa research is configured; Gemini Google Search is the automatic fallback."; else echo "Exa key is absent; Gemini Google Search fallback will be used."; fi
+          if [ -n "$EXA_API_KEY" ]; then echo "Exa research is configured; Gemini Google Search is the automatic fallback."; else echo "Exa key is absent; Gemini Google Search fallback will be used."; fi
 
       - name: Generate two-speaker Hindi discussion
         env:
