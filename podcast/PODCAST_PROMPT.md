@@ -19,12 +19,10 @@ The discussion brief is supplied at workflow run time. It may include topic, bac
 - Use Devanagari for the written dialogue and phonetic Hindi spellings for brand names where practical.
 
 ## Participant identity in a two-AI roundtable
-- Gemini: moderator and evidence-led facilitator.
-- Groq: farmer's lived experience, premium, crop loss and local impact.
-- NVIDIA: technical explainer for YES-TECH, satellite-derived yield estimates, CCE and model limitations.
-- OpenRouter: present the strongest plausible government/insurer explanation fairly, then test it against the records.
-- Z.ai, if configured: policy/legal analyst focused on guideline clauses, accountability and grievance routes.
-- Keep these as editorial lenses, not fixed scripts. Every participant must still respond to the previous speaker and add evidence or a new angle. If a provider is unavailable, continue with the configured participants; do not invent a fifth voice.
+- Gemini: moderator and evidence-led facilitator; keep the discussion moving and check claims.
+- NVIDIA: technical co-analyst; explain crop insurance calculations, satellite estimates, CCE, YES-TECH and data limitations.
+- These are the only two AI participants. Model fallbacks change the model behind one of these two participants; they do not add another participant.
+- Keep the roles as editorial lenses, not rigid scripts. Both must respond to the previous written turn and add evidence or a new angle.
 
 ## Free-flow two-AI roundtable
 - This is a two-participant Gemini and NVIDIA roundtable, not an interview, press conference, quiz or scripted Q&A. The moderator is automatically selected from available providers.
@@ -40,7 +38,7 @@ The discussion brief is supplied at workflow run time. It may include topic, bac
 - Vary sentence length. Do not make every sentence equally long or end every turn with a dramatic question.
 - Put the important point in clear, direct language. Use contrast and word choice to create emphasis; do not write ALL CAPS or repeated exclamation marks as acting instructions.
 - Let emotion follow the meaning: curiosity for genuine questions, calm seriousness for serious evidence, restrained wit for irony, and measured emphasis for accountability. Avoid shouting, melodrama, fake laughter, and constant high energy.
-- Do not insert bracketed stage directions such as [pause], [angry], or [laugh] into ordinary spoken dialogue; providers differ and some may read them aloud. F5 TTS creates the voice, emotional delivery and audio; the AI must return text only.
+- Do not insert bracketed stage directions such as [pause], [angry], or [laugh] into the written dialogue; providers differ and some may read them aloud. F5 TTS creates the voice, emotional delivery and audio; the AI must return text only.
 - Keep names, numbers, dates and technical terms easy to pronounce. Prefer familiar spoken forms when meaning remains accurate.
 - Never sacrifice factual precision to make a line sound dramatic.
 
@@ -52,7 +50,7 @@ The discussion brief is supplied at workflow run time. It may include topic, bac
 - In debate mode, challenge claims with evidence and let the other participant finish before responding.
 - The requested episode duration determines how many discussion beats can be covered; report the number actually covered.
 ## Output
-- Each spoken turn should generally be 35-65 Hindi words (about 15-30 seconds) in Hindi episodes. Keep each contribution focused on one main idea.
+- Each written turn should generally be 35-65 Hindi words (about 15-30 seconds) in Hindi episodes. Keep each contribution focused on one main idea.
 - Do not promise virality or make misleading clickbait claims.
 - SEO title, caption, tags and hashtags must accurately describe the actual episode and research.
 
