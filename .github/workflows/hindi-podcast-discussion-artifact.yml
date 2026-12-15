@@ -227,13 +227,16 @@ jobs:
           done
           mkdir -p kaggle-output
           kaggle kernels output "$KERNEL_ID" -p kaggle-output
-          ZIP_FILE="$(find kaggle-output -type f -name 'GOT_Farmer_Roundtable_Final.zip' -print -quit)"
+          ZIP_FILE="$(find kaggle-output -type f -name 'GOT_Farmer_Roundtable_F5_Audio.zip' -print -quit)"
           test -n "$ZIP_FILE" || (echo "::error::Kaggle completed but final video ZIP was not returned." && exit 1)
           mkdir -p final-artifact
           python -m zipfile -e "$ZIP_FILE" final-artifact
-          test -n "$(find final-artifact -type f -name '*.mp4' -print -quit)" || (echo "::error::No MP4 found in Kaggle output." && exit 1)
           cp "$ZIP_FILE" final-artifact/
-          echo "KAGGLE_RENDER_OUTPUT_READY"
+          echo "KAGGLE_F5_AUDIO_OUTPUT_READY"
+
+      - name: Assemble synced MP4 and Reels with FFmpeg on GitHub Actions
+        run: python podcast/render_hindi_video.py --artifact-dir discussion_artifact --audio-dir final-artifact/GOT_Farmer_Roundtable --output-dir final-artifact/video
+
 
       - name: Upload final audio, FFmpeg video and Reels back to GitHub Actions
         uses: actions/upload-artifact@v4
