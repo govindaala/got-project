@@ -20,8 +20,7 @@ class LiveOutputTests(unittest.TestCase):
                     generate_complete_speech("GEMINI", "prompt", [], attempts=3)
         self.assertEqual(generate.call_count, 2)
         self.assertEqual([call.kwargs["model"] for call in generate.call_args_list], ["model-one", "model-two"])
-        self.assertEqual(sleep.call_count, 1)
-        self.assertEqual(sleep.call_args_list[0].args[0], 2)
+        self.assertEqual(sleep.call_count, 0)  # model fallback is immediate; no fixed wait between distinct model IDs
 
     def test_edge_tts_keeps_native_devanagari_hindi(self):
         # Edge TTS receives Hindi in its native script; no transliteration step.
