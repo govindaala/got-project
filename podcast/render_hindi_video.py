@@ -25,7 +25,8 @@ def find_pages(screen_dir, item, vertical):
     raise FileNotFoundError("Missing browser screenshot for turn {}: {}".format(item["turn"],stem))
 
 def make_segment(item, audio_dir, screen_dir, work_dir, vertical=False, output=None):
-    audio=audio_dir/item["audio_file"]
+    audio=audio_dir/"audio"/item["audio_file"]
+    if not audio.exists(): audio=audio_dir/item["audio_file"]
     if not audio.exists(): raise FileNotFoundError("Missing F5 WAV: "+str(audio))
     pages=find_pages(screen_dir,item,vertical)
     duration=probe_duration(audio)
