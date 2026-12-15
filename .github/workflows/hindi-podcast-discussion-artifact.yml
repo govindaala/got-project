@@ -169,6 +169,9 @@ jobs:
             unset KAGGLE_API_TOKEN || true
             echo "Using legacy Kaggle API key authentication."
           fi
+          echo "Verifying Kaggle authentication before attempting dataset upload..."
+          kaggle quota
+          echo "KAGGLE_AUTHENTICATION_VERIFIED"
           DATASET_ID="$KAGGLE_USERNAME/got-hindi-farmer-roundtable-input"
           KERNEL_ID="$KAGGLE_USERNAME/got-hindi-farmer-roundtable"
           mkdir -p kaggle-input
