@@ -426,6 +426,7 @@ def generate_complete_speech(speaker, prompt, history, attempts=3):
     if not models:
         raise RuntimeError(f"No configured models are available for {speaker}.")
     for index, model in enumerate(models, 1):
+        provider_disabled = False
         for attempt in range(1, max(1, attempts) + 1):
             try:
                 print(f"AI_MODEL_ATTEMPT: provider={speaker}; model={model}; model_index={index}/{len(models)}; attempt={attempt}/{max(1, attempts)}", flush=True)
@@ -448,6 +449,7 @@ def generate_complete_speech(speaker, prompt, history, attempts=3):
                 ))
                 if status in (401, 402, 403) or balance_block:
                     print(f"AI_PROVIDER_DISABLED: provider={speaker}; reason=account_or_key_error; status={status}", flush=True)
+                    provider_disabled = True
                     break
                 # Invalid/incomplete model output is worth retrying once or twice.
                 # Provider HTTP failures (especially NVIDIA DEGRADED/400) go straight
@@ -456,6 +458,8 @@ def generate_complete_speech(speaker, prompt, history, attempts=3):
                     time.sleep(min(2 * attempt, 5))
                     continue
                 break
+        if provider_disabled:
+            break
         if index < len(models):
             print(f"AI_MODEL_FALLBACK: provider={speaker}; next_model={models[index]}", flush=True)
     raise RuntimeError(f"{speaker} skipped after trying {len(models)} model(s).")
