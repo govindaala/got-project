@@ -94,7 +94,7 @@ def main():
                 print(f"DISCUSSION_PROVIDER_FAILOVER: provider={candidate}; error={type(exc).__name__}", flush=True)
         if not speech:
             raise RuntimeError(f"All configured providers failed at turn {index + 1}: {last_error}")
-        word_count = len(re.findall(r"\\S+", speech))
+        word_count = len(re.findall(r"\S+", speech))
         estimated_turn_seconds = max(turn_seconds_min, min(turn_seconds_max, word_count / 2.2))
         if estimated_seconds + estimated_turn_seconds > target_seconds and estimated_seconds > 0:
             print(f"DURATION_TARGET_REACHED: estimated_seconds={estimated_seconds:.1f}; next_turn_skipped", flush=True)
@@ -117,7 +117,7 @@ def main():
         }
         records.append(record)
         history.append({"speaker": speaker, "text": speech, "hindi_text": speech})
-        print(f"DIALOGUE_TURN_READY: {index + 1}/{turns}; speaker={speaker}; chars={len(speech)}", flush=True)
+        print(f"DIALOGUE_TURN_READY: {index + 1}/{max_turns}; speaker={speaker}; chars={len(speech)}", flush=True)
 
     transcript = {
         "title": topic,
