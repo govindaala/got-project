@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create source-language Gemini/NVIDIA dialogue, then translate for Hindi production."""
+"""Create provider-native Gemini/NVIDIA dialogue, then batch-translate it for Hindi production."""
 import json
 import os
 import re
