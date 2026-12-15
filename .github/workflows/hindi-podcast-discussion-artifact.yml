@@ -193,7 +193,7 @@ jobs:
           import json, os
           meta={
             "id":os.environ["KAGGLE_USERNAME"]+"/got-hindi-farmer-roundtable",
-            "title":"GOT Hindi Farmer Roundtable F5 Audio and FFmpeg Video",
+            "title":"GOT Hindi Farmer Roundtable",
             "code_file":"notebook.ipynb",
             "language":"python",
             "kernel_type":"notebook",
