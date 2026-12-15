@@ -10,12 +10,50 @@ from worker import (
     generate_question_plan,
     make_turn,
     research_bundle,
+    provider_model_candidates,
+    provider_text,
+    parse_turn,
+    spoken_turn_is_complete,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "discussion_artifact"
 TOPIC_FILE = ROOT / "podcast" / "topics" / "kisan-virodhi-nitiyan-fasal-bima-satellite-vs-field.md"
 ORDER = ["GEMINI", "NVIDIA"]
+
+
+def benchmark_and_select(provider, topic):
+    """Compare configured provider models on the same Hindi prompt and retain the best valid response."""
+    prompt = (
+        "किसान फसल बीमा पर रेडियो चर्चा के लिए 40-50 शब्दों का एक प्रभावशाली, "
+        "तथ्य-सावधान हिंदी वक्तव्य लिखें। इसमें खेत की वास्तविकता, आंकड़ों की सीमा और "
+        "किसान की जवाबदेही का सवाल स्वाभाविक रूप से आए। केवल JSON लौटाएं: "
+        '{"speech":"पूरा बोला जाने वाला वक्तव्य","search_query":""}.'
+    )
+    report, valid = [], []
+    candidates = provider_model_candidates(provider)
+    for position, model in enumerate(candidates, 1):
+        try:
+            raw = provider_text(provider, prompt, [], model=model)
+            speech, _ = parse_turn(raw)
+            if not spoken_turn_is_complete(speech):
+                raise ValueError("incomplete Hindi speech")
+            words = len(re.findall(r"\\S+", speech))
+            score = 100 - (2 * abs(words - 46))
+            if any(term in speech for term in ("किसान", "बीमा", "खेत")):
+                score += 5
+            report.append({"model": model, "status": "valid", "words": words, "score": score})
+            valid.append((score, -position, model))
+            print(f"MODEL_BENCHMARK_VALID: provider={provider}; model={model}; words={words}; score={score}", flush=True)
+        except Exception as exc:
+            report.append({"model": model, "status": "failed", "error": type(exc).__name__})
+            print(f"MODEL_BENCHMARK_FAILED: provider={provider}; model={model}; error={type(exc).__name__}", flush=True)
+    if not valid:
+        raise RuntimeError(f"No model passed the Hindi response benchmark for {provider}.")
+    selected = max(valid)[2]
+    os.environ[provider + "_MODEL"] = selected
+    print(f"MODEL_SELECTED: provider={provider}; model={selected}", flush=True)
+    return selected, report
 
 
 def main():
@@ -32,6 +70,17 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     print("ROUND_TABLE_PROVIDERS: GEMINI, NVIDIA", flush=True)
     print("SPEAKER_ROTATION: GEMINI -> NVIDIA -> GEMINI -> NVIDIA", flush=True)
+
+    model_selection = {}
+    selected_models = {}
+    for provider in ORDER:
+        selected, report = benchmark_and_select(provider, topic)
+        selected_models[provider] = selected
+        model_selection[provider] = report
+    (OUT / "model_selection_report.json").write_text(
+        json.dumps({"selected": selected_models, "tests": model_selection}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
 
     research_items = research_bundle(topic)
     research = json.dumps(research_items, ensure_ascii=False)
@@ -142,6 +191,8 @@ def main():
         "duration_is_estimate_until_tts": True,
         "speaker_rotation": "strict_gemini_nvidia_alternation_with_provider_failover",
         "model_usage": model_stats,
+        "selected_models": selected_models,
+        "model_selection": model_selection,
         "editorial_lens": "left, farmer-centred, evidence-led and non-partisan",
         "turns": records,
         "research_note": "User-provided RTI summary; verify original documents before publication.",
@@ -152,6 +203,7 @@ def main():
     md = [
         "# " + topic, "",
         "**AI प्रतिभागी:** Gemini और NVIDIA", "",
+        "**चुने गए मॉडल:** " + json.dumps(selected_models, ensure_ascii=False), "",
         "**मॉडल उपयोग:** " + json.dumps(model_stats, ensure_ascii=False), "",
     ]
     for item in records:
