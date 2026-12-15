@@ -1,15 +1,6 @@
 name: Hindi Podcast — Offline AI Discussion
 
 on:
-  push:
-    branches:
-      - feature/hindi-farmer-insurance-roundtable
-    paths:
-      - .github/workflows/hindi-podcast-offline-discussion.yml
-      - podcast/offline_production.py
-      - podcast/worker.py
-      - podcast/PODCAST_PROMPT.md
-      - podcast/topics/kisan-virodhi-nitiyan-fasal-bima-satellite-vs-field.md
   workflow_dispatch:
     inputs:
       topic:
