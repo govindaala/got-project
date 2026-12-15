@@ -1,26 +1,26 @@
-name: Hindi Farmer Insurance AI Roundtable
+name: Hindi Farmer Insurance — Gemini + NVIDIA Roundtable
 
 on:
   workflow_dispatch:
     inputs:
       duration_minutes:
-        description: "Target podcast duration (minutes)"
+        description: "Target discussion duration"
         required: true
-        default: "10"
+        default: "5"
         type: choice
-        options: ["5", "10", "15", "30", "45", "60"]
+        options: ["3", "5", "10", "15", "30"]
       max_turns:
-        description: "Safety ceiling; actual turn count is duration-driven"
+        description: "Maximum safety limit"
         required: true
-        default: "240"
+        default: "120"
         type: choice
-        options: ["120", "180", "240", "360"]
+        options: ["40", "80", "120", "180"]
 
 permissions:
   contents: read
 
 concurrency:
-  group: got-hindi-discussion-artifact
+  group: got-hindi-two-ai-roundtable
   cancel-in-progress: false
 
 jobs:
@@ -50,52 +50,38 @@ jobs:
           python -m pip install playwright
           python -m playwright install --with-deps chromium
 
-      # These are Environment secrets from the YT_TOKEN_ID environment.
-      # Never print secret values in logs.
       - name: Validate Python source
         run: python -m py_compile podcast/worker.py podcast/discussion_artifact.py podcast/capture_discussion_screens.py
 
-      - name: Generate AI discussion transcript (no TTS, no Live)
+      - name: Validate only the two required AI keys
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROK_AI }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          ZAI_API_KEY: ${{ secrets.Z_AI_API }}
+        run: |
+          test -n "$GEMINI_API_KEY" || (echo "GEMINI_API_KEY missing in YT_TOKEN_ID" && exit 1)
+          test -n "$NVIDIA_API_KEY" || (echo "NVIDIA_API_KEY missing in YT_TOKEN_ID" && exit 1)
+          echo "Gemini and NVIDIA credentials are configured."
+
+      - name: Generate two-speaker Hindi discussion
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           EXA_API_KEY: ${{ secrets.EXA_AI }}
           GEMINI_MODEL: gemini-3.5-flash-lite
-          NVIDIA_MODEL: moonshotai/kimi-k3.1-pro
-          ZAI_MODEL: glm-4.5-flash
-          GROQ_MODEL: qwen/qwen3.8-27b
-          OPENROUTER_MODEL: openrouter/free
+          NVIDIA_MODEL: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
           DISCUSSION_DURATION_MINUTES: ${{ inputs.duration_minutes }}
           DISCUSSION_MAX_TURNS: ${{ inputs.max_turns }}
-          TURN_MIN_SECONDS: "15"
-          TURN_MAX_SECONDS: "30"
-        run: |
-          python - <<'PY'
-          import os
-          names = ("GEMINI_API_KEY", "NVIDIA_API_KEY", "GROQ_API_KEY",
-                   "OPENROUTER_API_KEY", "ZAI_API_KEY", "EXA_API_KEY")
-          for name in names:
-              print(f"SECRET_CHECK {name}: " + ("configured" if os.getenv(name, "").strip() else "MISSING"))
-          configured = [name for name in names[:5] if os.getenv(name, "").strip()]
-          if len(configured) < 4:
-              raise SystemExit(
-                  "At least 4 AI-provider keys are required. Add the missing values as "
-                  "Environment secrets under YT_TOKEN_ID (Settings > Environments > YT_TOKEN_ID). "
-                  "Only presence is checked; key values are never printed."
-              )
-          PY
-          python podcast/discussion_artifact.py
+          TURN_MIN_SECONDS: "18"
+          TURN_MAX_SECONDS: "32"
+        run: python podcast/discussion_artifact.py
 
-      - name: Capture Hindi speaker screens in Chromium
+      - name: Capture Hindi speaker screenshots
         run: python podcast/capture_discussion_screens.py
 
-      - name: Upload discussion and browser screenshots
+      - name: Upload discussion, screenshots and model report
         uses: actions/upload-artifact@v4
         with:
-          name: got-hindi-discussion-stage1-${{ github.run_number }}
+          name: got-hindi-gemini-nvidia-${{ github.run_number }}
           path: discussion_artifact/
           if-no-files-found: error
           retention-days: 30
