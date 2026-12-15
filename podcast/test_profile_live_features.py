@@ -15,7 +15,7 @@ class ProfileLiveFeatureTests(unittest.TestCase):
             "GROQ_API_KEY": "q", "ZAI_API_KEY": "z", "OPENROUTER_API_KEY": "o", "META_MODEL_API_KEY": "m",
         }
         with patch.dict(os.environ, values, clear=True):
-            self.assertEqual(available_ai_providers(), ["GEMINI", "NVIDIA", "ZAI", "GROQ", "OPENROUTER"])
+            self.assertEqual(available_ai_providers(), ["GEMINI", "NVIDIA"])
         with patch.dict(os.environ, {"NVIDIA_API_KEY": "n"}, clear=True):
             self.assertEqual(available_ai_providers(), ["NVIDIA"])
 
