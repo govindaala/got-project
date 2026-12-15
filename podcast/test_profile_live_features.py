@@ -28,7 +28,7 @@ class ProfileLiveFeatureTests(unittest.TestCase):
         }, clear=True):
             self.assertEqual(
                 provider_model_candidates("ZAI"),
-                ["glm-primary", "glm-secondary", "glm-tertiary", "glm-4.7-flash", "glm-4.5-flash", "glm-4.6v-flash"],
+                ["glm-primary", "glm-secondary", "glm-tertiary", "glm-4.5-flash", "glm-4.7-flash", "glm-4.6v-flash"],
             )
 
     def test_speech_generation_tries_next_model_after_invalid_output(self):
