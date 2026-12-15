@@ -94,7 +94,7 @@ def openai_compatible_text(provider, prompt, history, model=None):
         role = "assistant" if item.get("speaker") == provider else "user"
         messages.append({"role": role, "content": str(item.get("text", ""))})
     messages.append({"role": "user", "content": prompt})
-    payload = {"model": model, "messages": messages, "temperature": 0.8, "max_tokens": 1000}
+    payload = {"model": model, "messages": messages, "temperature": 0.8, "max_tokens": 220}
     if provider == "GROK":
         payload["search"] = True  # xAI web/X search is enabled for this participant.
     response = post_with_retry(
@@ -288,7 +288,7 @@ def gemini_text(prompt, history, model=None):
     response = post_with_retry(
         GEMINI_URL.format(model=model) + "?key=" + key,
         json={"contents": contents,
-              "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json", "maxOutputTokens": 1200}},
+              "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json", "maxOutputTokens": 260}},
         timeout=90, label="GEMINI_TEXT", attempts=1, retry_forever=False,
     )
     response.raise_for_status()
@@ -301,7 +301,7 @@ def nvidia_text(prompt, history, model=None):
     model = (model or os.getenv("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")).strip()
     messages = [{"role": "system", "content":
         "You are a co-host on a current-affairs podcast. Follow the language specified in the user prompt; for Hindi, speak natural Indian Hindi in Devanagari. "
-        "Give evidence-based reasoning, 90-150 words per turn. Return JSON only: "
+        "Give one concise spoken contribution of 28-68 Hindi words (about 15-30 seconds). Return JSON only: "
         '{"speech":"spoken dialogue in the requested language","search_query":""}. '
         "If a fresh fact needs verification, put a concise Exa query in search_query; otherwise leave it empty."}]
     for item in history[-12:]:
@@ -386,7 +386,6 @@ def generate_complete_speech(speaker, prompt, history, attempts=3):
                 break
             if index < len(models):
                 print(f"AI_MODEL_FALLBACK: provider={speaker}; next_model={models[index]}", flush=True)
-                time.sleep(2)
     raise RuntimeError(f"{speaker} skipped after trying {len(models)} model(s).")
 def generate_question_plan(topic, research, count=10, language="hi-IN"):
     """Generate editorial angles with bounded retries and a deterministic fallback."""
@@ -499,7 +498,7 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
         "Conversation history: " + json.dumps(history[-8:], ensure_ascii=False) + "\n"
         "Editorial rules: " + editorial_rules + "\n"
         "Research and sources: " + research + "\n"
-        "लगभग 90-150 हिंदी शब्द बोलें। Return JSON only: "
+        "लगभग 28-68 हिंदी शब्द बोलें (15-30 सेकंड)। एक ही मुख्य विचार रखें, छोटे वाक्य बोलें। Return JSON only: "
         '{"speech":"complete spoken Hindi dialogue","search_query":""}. '
         "If a new fact needs verification, provide a concise search_query; otherwise leave it empty."
     )
