@@ -1,28 +1,30 @@
-# किसान–फसल बीमा AI Roundtable: run guide
+# किसान–फसल बीमा AI Roundtable: दो AI वाला रन गाइड
 
-## 1) चर्चा और स्क्रीनशॉट बनाएं
+## 1. Gemini + NVIDIA चर्चा और स्क्रीनशॉट
 1. GitHub repository `govindaala/got-project` खोलें।
-2. Actions में **Hindi Farmer Insurance AI Roundtable** workflow चुनें।
-3. पहले परीक्षण के लिए 5 या 10 मिनट चुनें; max turns 120 रखें।
-4. Run workflow करें। सफल होने पर `got-hindi-discussion-stage1-...` artifact डाउनलोड करें।
-5. Artifact में `discussion.json`, `discussion.md`, `reel_candidates.json` और `browser_screenshots/` होंगे।
+2. Actions में **Hindi Farmer Insurance — Gemini + NVIDIA Roundtable** workflow चुनें।
+3. पहले परीक्षण के लिए 3 या 5 मिनट चुनें और Run workflow करें।
+4. सफल होने पर `got-hindi-gemini-nvidia-...` artifact डाउनलोड करें।
+5. Artifact में `discussion.json`, `discussion.md`, `model_usage.json`, `reel_candidates.json` और `browser_screenshots/` होंगे।
+6. Transcript में हर turn के साथ इस्तेमाल हुआ exact model भी दर्ज होगा। मॉडल fail या अधूरा जवाब दे तो उसी provider का अगला model आजमाया जाएगा; जरूरत पड़ने पर दूसरे AI से turn पूरा होगा।
 
-## 2) Kaggle voice Dataset तैयार करें
-1. 45 अलग, अनुमति-प्राप्त reference clips रखें: `voice_01.mp3` से `voice_45.mp3`।
-2. हर clip के लिए रिकॉर्डिंग में बोले गए शब्दों का बिल्कुल सही transcript लिखें।
-3. `voice_manifest.template.json` की कॉपी बनाकर `voice_manifest.json` नाम दें और हर `text` भरें।
-4. 45 audio clips और `voice_manifest.json` को एक Kaggle Dataset में अपलोड करें।
-5. Stage 1 artifact को भी अलग Kaggle Dataset के रूप में जोड़ें।
+## 2. Kaggle में F5 audio और video
+1. Kaggle Notebook में `notebooks/hindi_farmer_roundtable_f5_production.ipynb` Import करें।
+2. GitHub Actions से डाउनलोड किया Stage 1 artifact एक Kaggle Dataset बनाकर Notebook input में जोड़ें।
+3. Notebook settings में Internet और GPU accelerator चालू करें।
+4. Notebook repository की पहले से मौजूद `aavaj.mp3` को पहली voice बनाएगा। Whisper पहले 12 सेकंड का transcript निकालेगा।
+5. दूसरी voice अलग Hindi neural voice से Notebook के भीतर बनेगी; 45 voice samples या manual voice manifest की जरूरत नहीं।
+6. Cells क्रम से चलाएं। IndicF5 हर Gemini/NVIDIA turn का audio बनाएगा।
+7. हर turn के सभी screenshot pages उसी turn के audio के दौरान क्रमशः बदलेंगे। मुख्य video 16:9 Facebook Live-ready MP4 होगा; साथ में अधिकतम 3 vertical Reels भी बनेंगी।
+8. अंतिम ZIP Kaggle Output में `GOT_Farmer_Roundtable_Final.zip` नाम से मिलेगा।
 
-## 3) IndicF5 वीडियो तैयार करें
-1. Kaggle में `notebooks/hindi_farmer_roundtable_f5_production.ipynb` Import करें।
-2. Stage 1 artifact Dataset और 45-voice Dataset को Notebook inputs में जोड़ें।
-3. GPU accelerator चालू करें।
-4. Notebook के cells क्रम से चलाएं। हर AI वक्ता को अलग random reference voice मिलेगी और उसकी आवाज़ पूरे शो में स्थिर रहेगी।
-5. हर turn के multiple screenshot pages उसी turn के audio के दौरान क्रम से दिखेंगे। Notebook मुख्य 16:9 MP4 और अधिकतम 3 vertical Reels बनाकर ZIP देगा।
+## मॉडल चयन
+- Gemini प्राथमिक: `gemini-3.5-flash-lite`; फिर Gemini के fallback models।
+- NVIDIA प्राथमिक: `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`; फिर NVIDIA fallback models।
+- हर turn के बाद model usage report बनेगी। कई सफल turns में जो मॉडल लगातार बेहतर और स्थिर उत्तर देगा, उसे प्राथमिक रखा जा सकेगा।
 
-## महत्वपूर्ण
-- 45 clips के exact transcripts अनिवार्य हैं; गलत transcript से voice cloning/उच्चारण खराब हो सकता है।
-- पहले 5–10 मिनट का परीक्षण करें और audio/video सुनकर जांचें।
-- यह चरण Facebook पर Live या पोस्ट नहीं करता। सार्वजनिक प्रकाशन के लिए अलग final review और Meta publishing integration आवश्यक है।
-- मौजूदा Environment secret नाम नहीं बदले गए हैं।
+## जरूरी बातें
+- GitHub Environment `YT_TOKEN_ID` में केवल `GEMINI_API_KEY` और `NVIDIA_API_KEY` इस चर्चा के लिए जरूरी हैं। `EXA_AI` केवल स्रोत-खोज के लिए वैकल्पिक है।
+- किसी भी secret का नाम नहीं बदला गया है; `FB_TOKEN`, `KAGGLE_KEY1` और अन्य मौजूदा secrets जस के तस हैं।
+- Notebook video बनाता है, लेकिन अपने-आप Facebook पर Live शुरू या सार्वजनिक पोस्ट नहीं करता। पहले video सुनें/देखें और फिर अपने Facebook Professional profile पर Live चलाएं।
+- IndicF5 voice cloning के लिए वही आवाज़ें इस्तेमाल करें जिनके उपयोग की अनुमति आपके पास है।
