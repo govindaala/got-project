@@ -4,7 +4,7 @@
 1. GitHub repository `govindaala/got-project` खोलें।
 2. Actions में **Hindi Farmer Insurance — Gemini + NVIDIA Roundtable** workflow चुनें।
 3. पहले परीक्षण के लिए 3 या 5 मिनट चुनें और Run workflow करें।
-4. सफल होने पर `got-hindi-gemini-nvidia-...` artifact डाउनलोड करें।
+4. सफल होने पर `got-hindi-gemini-nvidia-...` artifact डाउनलोड करें। इसमें repository की मौजूदा `aavaj.mp3` sample voice भी शामिल होगी।
 5. Artifact में `discussion.json`, `discussion.md`, `model_usage.json`, `reel_candidates.json` और `browser_screenshots/` होंगे।
 6. Transcript में हर turn के साथ इस्तेमाल हुआ exact model भी दर्ज होगा। मॉडल fail या अधूरा जवाब दे तो उसी provider का अगला model आजमाया जाएगा; जरूरत पड़ने पर दूसरे AI से turn पूरा होगा।
 
