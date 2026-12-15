@@ -38,7 +38,7 @@ def benchmark_and_select(provider, topic):
             speech, _ = parse_turn(raw)
             if not spoken_turn_is_complete(speech):
                 raise ValueError("incomplete Hindi speech")
-            words = len(re.findall(r"\\S+", speech))
+            words = len(re.findall(r"\S+", speech))
             score = 100 - (2 * abs(words - 46))
             if any(term in speech for term in ("किसान", "बीमा", "खेत")):
                 score += 5
