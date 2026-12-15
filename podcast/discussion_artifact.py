@@ -42,7 +42,7 @@ def benchmark_and_select(provider, topic):
             score = 100 - (2 * abs(words - 46))
             if any(term in speech for term in ("किसान", "बीमा", "खेत")):
                 score += 5
-            report.append({"model": model, "status": "valid", "words": words, "score": score})
+            report.append({"model": model, "status": "valid", "words": words, "score": score, "speech": speech})
             valid.append((score, -position, model))
             print(f"MODEL_BENCHMARK_VALID: provider={provider}; model={model}; words={words}; score={score}", flush=True)
         except Exception as exc:
@@ -77,8 +77,48 @@ def main():
         selected, report = benchmark_and_select(provider, topic)
         selected_models[provider] = selected
         model_selection[provider] = report
+    judge_results = {}
+    for provider in ORDER:
+        judge_provider = "NVIDIA" if provider == "GEMINI" else "GEMINI"
+        valid_candidates = [x for x in model_selection[provider] if x.get("status") == "valid"]
+        if len(valid_candidates) < 2:
+            judge_results[provider] = {"status": "skipped", "reason": "fewer than two valid model responses"}
+            continue
+        judge_prompt = (
+            "आप हिंदी रेडियो चर्चा के संपादकीय गुणवत्ता-जज हैं। नीचे एक ही प्रश्न पर अलग मॉडलों के उत्तर हैं। "
+            "सबसे स्वाभाविक, स्पष्ट, विषय-संगत, तथ्य-सावधान और सुनने में प्रभावशाली उत्तर चुनें। "
+            "केवल लंबाई देखकर चयन न करें। किसी उत्तर में मनगढ़ंत तथ्य दिखें तो उसे कम अंक दें। "
+            "JSON लौटाएं: {\\"best_model\\":\\"exact model id\\",\\"reason\\":\\"short Hindi reason\\"}.\\n"
+            + json.dumps(valid_candidates, ensure_ascii=False)
+        )
+        try:
+            raw = provider_text(judge_provider, judge_prompt, [], model=selected_models[judge_provider])
+            cleaned = re.sub(r"^\\s*" + re.escape(chr(96) * 3) + r"(?:json)?|\\s*" + re.escape(chr(96) * 3) + r"\\s*$", "", raw.strip(), flags=re.I).strip()
+            try:
+                verdict = json.loads(cleaned)
+            except json.JSONDecodeError:
+                match = re.search(r'"best_model"\\s*:\\s*"([^"]+)"', cleaned)
+                verdict = {"best_model": match.group(1) if match else "", "reason": "parsed from model output"}
+            choice = str(verdict.get("best_model", "")).strip()
+            allowed = {x["model"] for x in valid_candidates}
+            if choice in allowed:
+                selected_models[provider] = choice
+                os.environ[provider + "_MODEL"] = choice
+                judge_results[provider] = {
+                    "status": "cross_judged",
+                    "judge": judge_provider,
+                    "judge_model": selected_models[judge_provider],
+                    "selected": choice,
+                    "reason": str(verdict.get("reason", ""))[:500],
+                }
+            else:
+                judge_results[provider] = {"status": "heuristic_fallback", "reason": "judge returned an unknown model id"}
+        except Exception as exc:
+            judge_results[provider] = {"status": "heuristic_fallback", "error": type(exc).__name__}
+        print(f"MODEL_FINAL_SELECTION: provider={provider}; model={selected_models[provider]}; judge={judge_results[provider]['status']}", flush=True)
+
     (OUT / "model_selection_report.json").write_text(
-        json.dumps({"selected": selected_models, "tests": model_selection}, ensure_ascii=False, indent=2),
+        json.dumps({"selected": selected_models, "tests": model_selection, "cross_judges": judge_results}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
 
@@ -193,6 +233,7 @@ def main():
         "model_usage": model_stats,
         "selected_models": selected_models,
         "model_selection": model_selection,
+        "model_cross_judges": judge_results,
         "editorial_lens": "left, farmer-centred, evidence-led and non-partisan",
         "turns": records,
         "research_note": "User-provided RTI summary; verify original documents before publication.",
