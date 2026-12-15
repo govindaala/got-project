@@ -417,18 +417,18 @@ def generate_question_plan(topic, research, count=10, language="hi-IN"):
             if attempt < len(provider_model_candidates("GEMINI")):
                 time.sleep(2)
     defaults = [
-        "सबसे ताज़ा घटनाक्रम और उसके पुष्ट तथ्य",
-        "पृष्ठभूमि: यह मुद्दा यहाँ तक कैसे पहुँचा",
-        "सरकारी घोषणा, नीति और आधिकारिक दस्तावेज़",
-        "संसद, न्यायालय और प्रशासनिक रिकॉर्ड का संदर्भ",
-        "मुख्यधारा मीडिया की रिपोर्टिंग और उसका विश्लेषण",
-        "स्वतंत्र पत्रकारों और खोजी रिपोर्टों से मिले तथ्य",
-        "सार्वजनिक सोशल मीडिया दावों की सत्यापन-जाँच",
-        "विपक्ष और आलोचकों के आरोप तथा उपलब्ध प्रमाण",
-        "सरकार/संबंधित पक्ष का जवाब और प्रतिप्रमाण",
-        "आम जनता पर प्रभाव और जवाबदेही के सवाल",
-        "विरोधाभास, अनुत्तरित प्रश्न और व्यंग्यात्मक दृष्टि",
-        "आगे क्या बदल सकता है और किन बातों पर नज़र रखनी चाहिए",
+        "The latest verified developments and established facts",
+        "How the issue reached its current state",
+        "Government announcements, policy and official documents",
+        "Court, parliamentary and administrative records",
+        "Mainstream reporting and its evidence",
+        "Independent investigations and field reporting",
+        "Verification of public social-media claims",
+        "Critics' allegations and the available evidence",
+        "The government's and insurers' responses",
+        "Impact on farmers and public accountability",
+        "Contradictions, unanswered questions and competing explanations",
+        "What may change next and what evidence to watch",
     ]
     print("QUESTION_PLAN_FALLBACK: using editorial template.", flush=True)
     return [topic + " — " + defaults[i % len(defaults)] for i in range(count)]
