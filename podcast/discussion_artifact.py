@@ -57,7 +57,7 @@ def main():
     for index in range(max_turns):
         if estimated_seconds >= target_seconds:
             break
-        preferred = choose_next_speaker(index, providers, moderator, history)
+        preferred = providers[index % len(providers)]
         preferred_index = providers.index(preferred)
         candidates = [preferred] + providers[preferred_index + 1:] + providers[:preferred_index]
         speech = ""
@@ -69,7 +69,7 @@ def main():
                     speaker=candidate,
                     topic=topic,
                     history=history[-2:],
-                    research=full_context[:1800],
+                    research=full_context[:5000],
                     host_model=moderator,
                     host_instructions="आप संचालक/प्रतिभागी हैं। दस्तावेजों के आधार पर तीखे लेकिन निष्पक्ष सवाल उठाएं।",
                     guest_instructions="अपनी निर्धारित विशेषज्ञ भूमिका निभाएं। पिछले वक्ता की बात का जवाब दें, केवल नया कोण जोड़ें।",
@@ -128,6 +128,8 @@ def main():
         "target_duration_minutes": target_minutes,
         "estimated_dialogue_duration_seconds": round(estimated_seconds, 2),
         "duration_is_estimate_until_tts": True,
+        "speaker_rotation": "round_robin_all_configured_ai_providers",
+        "editorial_lens": "left, farmer-centred, evidence-led and non-partisan",
         "turns": records,
         "research_note": "RTI dossier supplied by user; verify original documents before publication.",
     }
