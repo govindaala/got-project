@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 from worker import available_ai_providers, generate_question_plan, make_turn, research_bundle, provider_model_candidates
-from translation import translate_english_to_hindi
+from translation import translate_dialogue_to_hindi
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "discussion_artifact"
@@ -28,7 +28,7 @@ def main():
     brief = TOPIC_FILE.read_text(encoding="utf-8")
     OUT.mkdir(parents=True, exist_ok=True)
     print("ROUND_TABLE_PROVIDERS: GEMINI, NVIDIA", flush=True)
-    print("DISCUSSION_LANGUAGE: English source dialogue; Hindi translation is a downstream production step", flush=True)
+    print("DISCUSSION_LANGUAGE: provider-native language; Hindi translation is a downstream production step", flush=True)
     print("SPEAKER_ROTATION: GEMINI -> NVIDIA -> GEMINI -> NVIDIA", flush=True)
 
     # Skip the redundant model benchmark and cross-judge API calls. Runtime model fallback
@@ -99,12 +99,6 @@ def main():
         if not speech:
             raise RuntimeError(f"Both Gemini and NVIDIA failed at turn {index + 1}: {last_error}")
 
-        # Translate each completed source-language turn exactly once. Both downstream
-        # consumers (Chromium screenshots and IndicF5) read this same Hindi field.
-        hindi_text = translate_english_to_hindi(speech)
-        if not hindi_text or not re.search(r"[\u0900-\u097F]", hindi_text):
-            raise RuntimeError(f"Hindi translation failed for turn {index + 1}; refusing mismatched production assets.")
-
         model = os.getenv("GOT_LAST_MODEL", selected_models.get(speaker, "unknown"))
         source_words = len(re.findall(r"\S+", speech))
         hindi_words = len(re.findall(r"\S+", hindi_text))
@@ -115,10 +109,10 @@ def main():
         label = "संचालक" if speaker == "GEMINI" else "तकनीकी सह-विश्लेषक"
         records.append({
             "turn": index + 1, "speaker": speaker, "speaker_label": label, "model": model,
-            "source_language": "en", "source_word_count": source_words,
-            "hindi_word_count": hindi_words, "word_count": hindi_words,
+            "source_language": "provider_native_auto", "source_word_count": source_words,
+            "word_count": source_words,
             "estimated_duration_seconds": round(seconds, 2),
-            "text": speech, "hindi_text": hindi_text,
+            "text": speech,
         })
         history.append({"speaker": speaker, "text": speech})
         model_stats.setdefault(speaker, {})
@@ -128,9 +122,20 @@ def main():
     if len(records) < 4:
         raise RuntimeError("Too few valid turns; refusing to package an incomplete discussion.")
 
+    # Translate only after the complete source-language discussion is finished.
+    hindi_translations = translate_dialogue_to_hindi(records, batch_size=10)
+    for item, hindi_text in zip(records, hindi_translations):
+        if not hindi_text or not re.search(r"[\u0900-\u097F]", hindi_text):
+            raise RuntimeError(f"Hindi translation failed for turn {item['turn']}; refusing mismatched production assets.")
+        item["hindi_text"] = hindi_text
+        item["hindi_word_count"] = len(re.findall(r"\S+", hindi_text))
+        item["word_count"] = item["hindi_word_count"]
+        item["estimated_duration_seconds"] = round(max(turn_min, min(turn_max, item["hindi_word_count"] / 2.15)), 2)
+    elapsed = sum(item["estimated_duration_seconds"] for item in records)
+
     transcript = {
         "title": DISPLAY_TITLE, "source_topic": SOURCE_TOPIC,
-        "source_language": "en", "production_language": "hi-IN",
+        "source_language": "provider_native_auto", "production_language": "hi-IN",
         "providers": providers, "moderator": "GEMINI", "turn_count": len(records),
         "target_duration_minutes": target_minutes,
         "estimated_dialogue_duration_seconds": round(elapsed, 2),
@@ -145,7 +150,7 @@ def main():
 
     md = [
         "# " + DISPLAY_TITLE, "", "**AI participants:** Gemini and NVIDIA", "",
-        "**Source discussion language:** English", "", "**Production language:** Hindi", "",
+        "**Source discussion language:** Native language chosen by each AI provider", "", "**Production language:** Hindi", "",
         "**Selected models:** " + json.dumps(selected_models, ensure_ascii=False), "",
         "**Model usage:** " + json.dumps(model_stats, ensure_ascii=False), "",
     ]
