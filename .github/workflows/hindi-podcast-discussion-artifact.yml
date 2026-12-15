@@ -127,31 +127,48 @@ jobs:
           name: got-hindi-gemini-nvidia-${{ github.run_number }}
           path: kaggle-input
 
-      - name: Configure Kaggle credentials
+      - name: Configure Kaggle credentials (new token or legacy key)
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
-          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY1 }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
         run: |
-          test -n "$KAGGLE_USERNAME" || (echo "KAGGLE_USERNAME missing in YT_TOKEN_ID" && exit 1)
-          test -n "$KAGGLE_KEY" || (echo "KAGGLE_KEY1 missing in YT_TOKEN_ID" && exit 1)
+          set -euo pipefail
+          test -n "$KAGGLE_USERNAME" || (echo "::error::KAGGLE_USERNAME missing in YT_TOKEN_ID" && exit 1)
+          test -n "$KAGGLE_CREDENTIAL" || (echo "::error::KAGGLE_KEY1 missing in YT_TOKEN_ID" && exit 1)
           python -m pip install --upgrade kaggle
           mkdir -p "$HOME/.kaggle"
-          python - <<'PY'
+          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then
+            printf '%s' "$KAGGLE_CREDENTIAL" > "$HOME/.kaggle/access_token"
+            chmod 600 "$HOME/.kaggle/access_token"
+            echo "Detected new Kaggle API token; configured access_token without printing it."
+          else
+            python - <<'PY'
           import json, os
           p=os.path.expanduser("~/.kaggle/kaggle.json")
           with open(p,"w",encoding="utf-8") as f:
-              json.dump({"username":os.environ["KAGGLE_USERNAME"],"key":os.environ["KAGGLE_KEY"]},f)
+              json.dump({"username":os.environ["KAGGLE_USERNAME"],"key":os.environ["KAGGLE_CREDENTIAL"]},f)
           os.chmod(p,0o600)
           PY
-          echo "Kaggle credentials configured without printing secret values."
+            echo "Detected legacy Kaggle API key; configured kaggle.json without printing it."
+          fi
 
       - name: Publish discussion input dataset and launch F5 notebook on Kaggle GPU
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
-          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY1 }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
           RUN_NUMBER: ${{ github.run_number }}
         run: |
           set -euo pipefail
+          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then
+            export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"
+            unset KAGGLE_KEY || true
+            rm -f "$HOME/.kaggle/kaggle.json"
+            echo "Using new Kaggle API token authentication."
+          else
+            export KAGGLE_KEY="$KAGGLE_CREDENTIAL"
+            unset KAGGLE_API_TOKEN || true
+            echo "Using legacy Kaggle API key authentication."
+          fi
           DATASET_ID="$KAGGLE_USERNAME/got-hindi-farmer-roundtable-input"
           KERNEL_ID="$KAGGLE_USERNAME/got-hindi-farmer-roundtable"
           mkdir -p kaggle-input
