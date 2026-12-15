@@ -101,8 +101,7 @@ def main():
 
         model = os.getenv("GOT_LAST_MODEL", selected_models.get(speaker, "unknown"))
         source_words = len(re.findall(r"\S+", speech))
-        hindi_words = len(re.findall(r"\S+", hindi_text))
-        seconds = max(turn_min, min(turn_max, hindi_words / 2.15))
+        seconds = max(turn_min, min(turn_max, source_words / 2.15))
         if elapsed and elapsed + seconds > target_seconds:
             break
         elapsed += seconds
@@ -117,7 +116,7 @@ def main():
         history.append({"speaker": speaker, "text": speech})
         model_stats.setdefault(speaker, {})
         model_stats[speaker][model] = model_stats[speaker].get(model, 0) + 1
-        print(f"DIALOGUE_TURN_READY: {index + 1}/{max_turns}; speaker={speaker}; model={model}; source_words={source_words}; hindi_words={hindi_words}", flush=True)
+        print(f"DIALOGUE_TURN_READY: {index + 1}/{max_turns}; speaker={speaker}; model={model}; source_words={source_words}", flush=True)
 
     if len(records) < 4:
         raise RuntimeError("Too few valid turns; refusing to package an incomplete discussion.")
