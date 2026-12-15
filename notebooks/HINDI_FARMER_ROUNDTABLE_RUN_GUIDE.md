@@ -18,6 +18,11 @@
 7. हर turn के सभी screenshot pages उसी turn के audio के दौरान क्रमशः बदलेंगे। मुख्य video 16:9 Facebook Live-ready MP4 होगा; साथ में अधिकतम 3 vertical Reels भी बनेंगी।
 8. अंतिम ZIP Kaggle Output में `GOT_Farmer_Roundtable_Final.zip` नाम से मिलेगा।
 
+## Research और भाषा / आवाज़
+- Research के लिए workflow का मौजूदा secret `EXA_AI` ही `EXA_API_KEY` में map होता है। Exa से पहले ताज़ा समाचार, सरकारी/कानूनी दस्तावेज़, स्वतंत्र रिपोर्ट और सार्वजनिक दावों की खोज होगी।
+- Exa से पर्याप्त नतीजे न मिलने या Exa असफल होने पर Gemini की Google Search grounding fallback के रूप में आजमाई जाएगी। दोनों उपलब्ध न हों तो मॉडल को बिना प्रमाण दावे नहीं करने हैं।
+- Gemini और NVIDIA केवल हिंदी लिखित संवाद तैयार करेंगे। कोई AI अपनी आवाज़/ऑडियो नहीं बनाएगा। अंतिम हिंदी आवाज़, भाव और prosody Kaggle में IndicF5 से ही synthesize होंगे। दूसरी reference voice Notebook में बनती है; वह final dialogue audio नहीं है।
+
 ## मॉडल चयन
 - Gemini प्राथमिक: `gemini-3.5-flash-lite`; फिर Gemini के fallback models।
 - NVIDIA प्राथमिक: `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`; फिर NVIDIA fallback models।
