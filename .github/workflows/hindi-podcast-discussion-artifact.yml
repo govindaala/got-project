@@ -1,20 +1,27 @@
-name: Hindi Podcast Discussion Artifact (Text Only)
+name: Hindi Farmer Insurance — Gemini + NVIDIA Roundtable
 
 on:
   workflow_dispatch:
     inputs:
-      turns:
-        description: "Number of AI dialogue turns"
+      duration_minutes:
+        description: "Target discussion duration"
         required: true
-        default: "20"
+        default: "5"
         type: choice
-        options: ["16", "20", "24", "30"]
+        options: ["3", "5", "10", "15", "30"]
+      max_turns:
+        description: "Maximum safety limit"
+        required: true
+        default: "120"
+        type: choice
+        options: ["40", "80", "120", "180"]
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
-  group: got-hindi-discussion-artifact
+  group: got-hindi-two-ai-roundtable
   cancel-in-progress: false
 
 jobs:
@@ -25,8 +32,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          ref: feature/hindi-farmer-insurance-roundtable
+        # Checkout the ref that triggered this workflow (main after promotion).
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -40,45 +46,163 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core
           python -m pip install --upgrade pip
-          python -m pip install -r podcast/requirements.txt
+          python -m pip install requests google-api-python-client google-auth Pillow indic-transliteration edge-tts 'argostranslate>=1.9.6'
           python -m pip install playwright
           python -m playwright install --with-deps chromium
 
-      # These are Environment secrets from the YT_TOKEN_ID environment.
-      # Never print secret values in logs.
-      - name: Generate AI discussion transcript (no TTS, no Live)
+      - name: Validate Python source
+        run: python -m py_compile podcast/worker.py podcast/discussion_artifact.py podcast/capture_discussion_screens.py
+
+      - name: Validate only the two required AI keys
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROK_AI }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          ZAI_API_KEY: ${{ secrets.Z_AI_API }}
           EXA_API_KEY: ${{ secrets.EXA_AI }}
-          DISCUSSION_TURNS: ${{ inputs.turns }}
         run: |
-          python - <<'PY'
-          import os
-          names = ("GEMINI_API_KEY", "NVIDIA_API_KEY", "GROQ_API_KEY",
-                   "OPENROUTER_API_KEY", "ZAI_API_KEY", "EXA_API_KEY")
-          for name in names:
-              print(f"SECRET_CHECK {name}: " + ("configured" if os.getenv(name, "").strip() else "MISSING"))
-          configured = [name for name in names[:5] if os.getenv(name, "").strip()]
-          if len(configured) < 4:
-              raise SystemExit(
-                  "At least 4 AI-provider keys are required. Add the missing values as "
-                  "Environment secrets under YT_TOKEN_ID (Settings > Environments > YT_TOKEN_ID). "
-                  "Only presence is checked; key values are never printed."
-              )
-          PY
-          python podcast/discussion_artifact.py
+          test -n "$GEMINI_API_KEY" || (echo "GEMINI_API_KEY missing in YT_TOKEN_ID" && exit 1)
+          test -n "$NVIDIA_API_KEY" || (echo "NVIDIA_API_KEY missing in YT_TOKEN_ID" && exit 1)
+          echo "Gemini and NVIDIA credentials are configured."
+          if [ -n "$EXA_API_KEY" ]; then echo "Exa research is configured; Gemini Google Search is the automatic fallback."; else echo "Exa key is absent; Gemini Google Search fallback will be used."; fi
 
-      - name: Capture Hindi speaker screens in Chromium
+      - name: Generate source-language Gemini + NVIDIA discussion and translate to Hindi
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          EXA_API_KEY: ${{ secrets.EXA_AI }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          NVIDIA_MODEL: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
+          DISCUSSION_DURATION_MINUTES: ${{ inputs.duration_minutes }}
+          DISCUSSION_MAX_TURNS: ${{ inputs.max_turns }}
+          TURN_MIN_SECONDS: "18"
+          TURN_MAX_SECONDS: "32"
+        run: python podcast/discussion_artifact.py
+
+      - name: Capture translated Hindi discussion screens in Chromium browser
         run: python podcast/capture_discussion_screens.py
 
-      - name: Upload discussion and browser screenshots
+      - name: Include the repository voice sample for Kaggle F5
+        run: |
+          mkdir -p discussion_artifact/voice_samples
+          cp aavaj.mp3 discussion_artifact/voice_samples/aavaj.mp3
+
+      - name: Upload discussion, browser screenshots and model report
         uses: actions/upload-artifact@v4
         with:
-          name: got-hindi-discussion-stage1-${{ github.run_number }}
+          name: got-hindi-gemini-nvidia-${{ github.run_number }}
           path: discussion_artifact/
+          if-no-files-found: error
+          retention-days: 30
+
+  kaggle-render:
+    needs: discussion
+    environment: YT_TOKEN_ID
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout production notebook
+        uses: actions/checkout@v4
+        # Use the branch selected when this workflow is launched.
+
+      - name: Download the completed discussion artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: got-hindi-gemini-nvidia-${{ github.run_number }}
+          path: kaggle-input
+
+      - name: Configure Kaggle credentials
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY1 }}
+        run: |
+          test -n "$KAGGLE_USERNAME" || (echo "KAGGLE_USERNAME missing in YT_TOKEN_ID" && exit 1)
+          test -n "$KAGGLE_KEY" || (echo "KAGGLE_KEY1 missing in YT_TOKEN_ID" && exit 1)
+          python -m pip install --upgrade kaggle
+          mkdir -p "$HOME/.kaggle"
+          python - <<'PY'
+          import json, os
+          p=os.path.expanduser("~/.kaggle/kaggle.json")
+          with open(p,"w",encoding="utf-8") as f:
+              json.dump({"username":os.environ["KAGGLE_USERNAME"],"key":os.environ["KAGGLE_KEY"]},f)
+          os.chmod(p,0o600)
+          PY
+          echo "Kaggle credentials configured without printing secret values."
+
+      - name: Publish discussion input dataset and launch F5 notebook on Kaggle GPU
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY1 }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          DATASET_ID="$KAGGLE_USERNAME/got-hindi-farmer-roundtable-input"
+          KERNEL_ID="$KAGGLE_USERNAME/got-hindi-farmer-roundtable"
+          mkdir -p kaggle-input
+          python - <<'PY'
+          import json, os
+          root="kaggle-input"
+          with open(root+"/dataset-metadata.json","w",encoding="utf-8") as f:
+              json.dump({"title":"GOT Hindi Farmer Roundtable Input","id":os.environ["KAGGLE_USERNAME"]+"/got-hindi-farmer-roundtable-input","licenses":[{"name":"CC0-1.0"}]},f)
+          PY
+          if kaggle datasets create -p kaggle-input --dir-mode zip; then
+            echo "KAGGLE_DATASET_CREATED"
+          else
+            echo "Dataset may already exist; attempting a version update."
+            kaggle datasets version -p kaggle-input -m "Discussion run ${RUN_NUMBER}" --dir-mode zip
+          fi
+          mkdir -p kaggle-kernel
+          cp notebooks/hindi_farmer_roundtable_f5_production.ipynb kaggle-kernel/notebook.ipynb
+          python - <<'PY'
+          import json, os
+          meta={
+            "id":os.environ["KAGGLE_USERNAME"]+"/got-hindi-farmer-roundtable",
+            "title":"GOT Hindi Farmer Roundtable F5 Audio and FFmpeg Video",
+            "code_file":"notebook.ipynb",
+            "language":"python",
+            "kernel_type":"notebook",
+            "is_private":True,
+            "enable_gpu":True,
+            "enable_internet":True,
+            "dataset_sources":[os.environ["KAGGLE_USERNAME"]+"/got-hindi-farmer-roundtable-input"],
+            "competition_sources":[],
+            "kernel_sources":[]
+          }
+          with open("kaggle-kernel/kernel-metadata.json","w",encoding="utf-8") as f: json.dump(meta,f,ensure_ascii=False,indent=2)
+          PY
+          kaggle kernels push -p kaggle-kernel
+          echo "KAGGLE_KERNEL_ID=$KERNEL_ID" >> "$GITHUB_ENV"
+          for attempt in $(seq 1 180); do
+            status="$(kaggle kernels status "$KERNEL_ID" 2>&1 || true)"
+            echo "KAGGLE_STATUS_CHECK $attempt: $status"
+            if echo "$status" | grep -Eqi 'COMPLETE'; then
+              echo "KAGGLE_KERNEL_COMPLETE"
+              break
+            fi
+            if echo "$status" | grep -Eqi 'ERROR|CANCEL'; then
+              echo "::error::Kaggle kernel failed: $status"
+              exit 1
+            fi
+            if [ "$attempt" -eq 180 ]; then
+              echo "::error::Timed out waiting for Kaggle GPU notebook."
+              exit 1
+            fi
+            sleep 30
+          done
+          mkdir -p kaggle-output
+          kaggle kernels output "$KERNEL_ID" -p kaggle-output
+          ZIP_FILE="$(find kaggle-output -type f -name 'GOT_Farmer_Roundtable_Final.zip' -print -quit)"
+          test -n "$ZIP_FILE" || (echo "::error::Kaggle completed but final video ZIP was not returned." && exit 1)
+          mkdir -p final-artifact
+          python -m zipfile -e "$ZIP_FILE" final-artifact
+          test -n "$(find final-artifact -type f -name '*.mp4' -print -quit)" || (echo "::error::No MP4 found in Kaggle output." && exit 1)
+          cp "$ZIP_FILE" final-artifact/
+          echo "KAGGLE_RENDER_OUTPUT_READY"
+
+      - name: Upload final audio, FFmpeg video and Reels back to GitHub Actions
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-hindi-roundtable-final-${{ github.run_number }}
+          path: |
+            final-artifact/
+            kaggle-output/
           if-no-files-found: error
           retention-days: 30
