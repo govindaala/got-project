@@ -7,7 +7,7 @@ on:
       - "podcast/**"
       - ".github/workflows/podcast-checks.yml"
   push:
-    branches: [main]
+    branches: [main, feature/hindi-farmer-insurance-roundtable]
     paths:
       - "podcast/**"
       - ".github/workflows/podcast-checks.yml"
