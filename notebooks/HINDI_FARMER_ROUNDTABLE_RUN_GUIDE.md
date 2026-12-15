@@ -4,8 +4,8 @@
 1. GitHub repository `govindaala/got-project` खोलें।
 2. Actions में **Hindi Farmer Insurance — Gemini + NVIDIA Roundtable** workflow चुनें।
 3. पहले परीक्षण के लिए 3 मिनट चुनें और Run workflow करें।
-4. पहला job Gemini + NVIDIA की चर्चा तैयार करता है, Exa से रिसर्च करता है और जरूरत पड़ने पर Gemini Google Search grounding fallback लेता है।
-5. चर्चा पूरी होते ही Playwright/Chromium ब्राउज़र में प्रत्येक turn के हिंदी discussion panel के landscape और vertical screenshots बनते हैं।
+4. पहला job Gemini + NVIDIA की मूल चर्चा अंग्रेज़ी में तैयार करता है। कोई Hindi-only benchmark नहीं है और अनावश्यक model cross-benchmark API calls हटाए गए हैं। Exa से रिसर्च करता है और जरूरत पड़ने पर Gemini Google Search grounding fallback लेता है।
+5. हर मूल turn सुरक्षित रखने के बाद उसका एक हिंदी अनुवाद किया जाता है। वही एकसमान हिंदी टेक्स्ट Playwright/Chromium screenshots और IndicF5 audio—दोनों को दिया जाता है।
 6. दूसरा job पहले job का artifact अपने-आप डाउनलोड करता है, उसे Kaggle Dataset के रूप में अपलोड/अपडेट करता है और Kaggle GPU notebook चलाता है।
 7. Kaggle में IndicF5 केवल हर संवाद का हिंदी audio बनाता है। उसके बाद FFmpeg उन्हीं audio tracks और matching browser screenshots से 16:9 मुख्य MP4 तथा चुने हुए महत्वपूर्ण अंशों की vertical Reels बनाता है।
 8. Kaggle output अपने-आप GitHub Actions artifact `got-hindi-roundtable-final-...` में वापस आता है। इसमें final MP4, Reels, audio और ZIP शामिल होंगे।
@@ -24,7 +24,7 @@ Kaggle account में GPU और Internet-enabled notebook execution की �
 ## Research और भाषा / आवाज़
 - Research के लिए मौजूदा secret `EXA_AI` ही `EXA_API_KEY` में map होता है। Exa से ताज़ा समाचार, सरकारी/कानूनी दस्तावेज़, स्वतंत्र रिपोर्ट और सार्वजनिक दावों की खोज होगी।
 - Exa से पर्याप्त नतीजे न मिलने या Exa असफल होने पर Gemini की Google Search grounding fallback के रूप में आजमाई जाएगी। दोनों उपलब्ध न हों तो मॉडल बिना प्रमाण दावे नहीं जोड़ेगा।
-- Gemini और NVIDIA केवल हिंदी लिखित संवाद तैयार करेंगे। कोई AI अपनी आवाज़/ऑडियो नहीं बनाएगा। अंतिम हिंदी आवाज़, भाव और prosody Kaggle में IndicF5 से synthesize होंगे।
+- Gemini और NVIDIA मूल चर्चा अंग्रेज़ी में करते हैं; हिंदी लिखना उनके लिए अनिवार्य नहीं है। मूल चर्चा सुरक्षित रहती है। हर turn का एक हिंदी अनुवाद होता है, जिसे screenshots और IndicF5 दोनों साझा करते हैं। कोई AI अपनी आवाज़/ऑडियो नहीं बनाता।
 - पहली आवाज़ repository की `aavaj.mp3` reference है; दूसरी अलग Hindi reference voice है। इनका उपयोग केवल उन्हीं आवाज़ों के लिए करें जिनकी अनुमति आपके पास है।
 
 ## वीडियो और Reels
@@ -37,9 +37,9 @@ Kaggle account में GPU और Internet-enabled notebook execution की �
 ## मॉडल चयन
 - Gemini प्राथमिक: `gemini-3.5-flash-lite`; फिर Gemini fallback models।
 - NVIDIA प्राथमिक: `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`; फिर NVIDIA fallback models।
-- दोनों providers के candidate models को एक ही Hindi prompt दिया जाएगा। वैध उत्तरों में cross-evaluation से बेहतर model चुना जाएगा; judge असफल हो तो heuristic fallback रहेगा। मॉडल उपयोग और चयन रिपोर्ट discussion artifact में रहती है।
+- अब चर्चा शुरू होने से पहले हर candidate model पर अलग Hindi benchmark या cross-judge call नहीं होता। इससे अनावश्यक API load घटता है। चुना हुआ प्राथमिक मॉडल विफल हो तो worker अगले configured fallback model को आजमाता है; transient HTTP 503/429/5xx पर bounded retry भी होता है।
 
 ## जरूरी बातें
 - इस चर्चा के लिए `GEMINI_API_KEY` और `NVIDIA_API_KEY` जरूरी हैं; `EXA_AI` research के लिए वैकल्पिक है।
-- मौजूदा secret names `FB_TOKEN`, `KAGGLE_KEY1`, `KAGGLE_USERNAME`, `GEMINI_API_KEY`, `NVIDIA_API_KEY` और `EXA_AI` नहीं बदले गए हैं।
+- मौजूदा secret names `FB_TOKEN`, `KAGGLE_KEY1`, `KAGGLE_USERNAME`, `GEMINI_API_KEY`, `NVIDIA_API_KEY` और `EXA_AI` नहीं बदले गए हैं। Hindi translation के लिए Argos Translate workflow में install होता है; Azure Translator secrets optional हैं।
 - पहले 3 मिनट का test run करें और final artifact का audio/video सुनकर देखें। Kaggle notebook का पहला वास्तविक run अभी runtime validation है; केवल source-code checks को सफल video generation न समझें।
