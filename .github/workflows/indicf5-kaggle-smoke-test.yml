@@ -1,0 +1,136 @@
+name: IndicF5 Kaggle GPU Smoke Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: got-indicf5-kaggle-smoke-test
+  cancel-in-progress: false
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 360
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+
+      - name: Configure Kaggle API credentials
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
+        run: |
+          set -euo pipefail
+          test -n "$KAGGLE_USERNAME" || (echo "::error::KAGGLE_USERNAME missing in YT_TOKEN_ID" && exit 1)
+          test -n "$KAGGLE_CREDENTIAL" || (echo "::error::KAGGLE_KEY1 missing in YT_TOKEN_ID" && exit 1)
+          python -m pip install --upgrade kaggle
+          mkdir -p "$HOME/.kaggle"
+          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then
+            printf '%s' "$KAGGLE_CREDENTIAL" > "$HOME/.kaggle/access_token"
+            chmod 600 "$HOME/.kaggle/access_token"
+            echo "Configured new Kaggle API token without printing it."
+          else
+            python - <<'PY'
+          import json, os
+          p=os.path.expanduser("~/.kaggle/kaggle.json")
+          with open(p,"w",encoding="utf-8") as f:
+              json.dump({"username":os.environ["KAGGLE_USERNAME"],"key":os.environ["KAGGLE_CREDENTIAL"]},f)
+          os.chmod(p,0o600)
+          PY
+            echo "Configured legacy Kaggle API credentials without printing them."
+          fi
+
+      - name: Verify Kaggle access and prepare smoke-test kernel
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
+        run: |
+          set -euo pipefail
+          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then
+            export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"
+            unset KAGGLE_KEY || true
+            rm -f "$HOME/.kaggle/kaggle.json"
+          else
+            export KAGGLE_KEY="$KAGGLE_CREDENTIAL"
+            unset KAGGLE_API_TOKEN || true
+          fi
+          kaggle quota
+          echo "KAGGLE_AUTHENTICATION_VERIFIED"
+          mkdir -p kaggle-smoke-test
+          cp notebooks/indicf5_kaggle_smoke_test.ipynb kaggle-smoke-test/notebook.ipynb
+          python - <<'PY'
+          import json, os
+          meta={
+            "id":os.environ["KAGGLE_USERNAME"]+"/got-indicf5-smoke-test",
+            "title":"GOT IndicF5 Isolated Python 3.10 GPU Smoke Test",
+            "code_file":"notebook.ipynb",
+            "language":"python",
+            "kernel_type":"notebook",
+            "is_private":True,
+            "enable_gpu":True,
+            "enable_internet":True,
+            "dataset_sources":[os.environ["KAGGLE_USERNAME"]+"/got-hindi-farmer-roundtable-input"],
+            "competition_sources":[],
+            "kernel_sources":[]
+          }
+          with open("kaggle-smoke-test/kernel-metadata.json","w",encoding="utf-8") as f:
+              json.dump(meta,f,ensure_ascii=False,indent=2)
+          PY
+          echo "KAGGLE_SMOKE_KERNEL_READY"
+
+      - name: Push and execute smoke-test notebook on Kaggle T4
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
+        run: |
+          set -euo pipefail
+          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then
+            export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"
+            unset KAGGLE_KEY || true
+          else
+            export KAGGLE_KEY="$KAGGLE_CREDENTIAL"
+            unset KAGGLE_API_TOKEN || true
+          fi
+          KERNEL_ID="$KAGGLE_USERNAME/got-indicf5-smoke-test"
+          kaggle kernels push -p kaggle-smoke-test
+          echo "KAGGLE_SMOKE_KERNEL_SUBMITTED"
+          completed=0
+          for attempt in $(seq 1 180); do
+            status="$(kaggle kernels status "$KERNEL_ID" 2>&1 || true)"
+            echo "KAGGLE_SMOKE_STATUS_CHECK $attempt: $status"
+            if echo "$status" | grep -Eqi 'COMPLETE'; then
+              completed=1
+              echo "KAGGLE_SMOKE_KERNEL_COMPLETE"
+              break
+            fi
+            if echo "$status" | grep -Eqi 'ERROR|CANCEL'; then
+              echo "::error::Kaggle smoke-test kernel failed: $status"
+              kaggle kernels logs "$KERNEL_ID" 2>&1 | tail -n 300 || true
+              exit 1
+            fi
+            if [ "$attempt" -eq 180 ]; then
+              echo "::error::Timed out waiting for Kaggle smoke-test kernel."
+              kaggle kernels logs "$KERNEL_ID" 2>&1 | tail -n 300 || true
+              exit 1
+            fi
+            sleep 30
+          done
+          test "$completed" -eq 1
+          mkdir -p kaggle-smoke-output
+          kaggle kernels output "$KERNEL_ID" -p kaggle-smoke-output
+          echo "KAGGLE_SMOKE_OUTPUT_DOWNLOADED"
+
+      - name: Upload smoke-test WAV and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: indicf5-kaggle-smoke-test-${{ github.run_number }}
+          path: |
+            kaggle-smoke-output/
+          if-no-files-found: warn
+          retention-days: 14
