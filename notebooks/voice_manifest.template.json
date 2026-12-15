@@ -1,0 +1,14 @@
+{
+  "voices": [
+    {
+      "speaker": "GEMINI",
+      "file": "aavaj.mp3",
+      "transcript": "Whisper will transcribe the first 12 seconds automatically in Kaggle."
+    },
+    {
+      "speaker": "NVIDIA",
+      "file": "generated_hi-IN-SwaraNeural.wav",
+      "transcript": "Generated automatically in Kaggle; the exact reference text is stored in voice_manifest.json."
+    }
+  ]
+}
