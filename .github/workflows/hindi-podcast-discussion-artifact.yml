@@ -65,11 +65,12 @@ jobs:
           if [ -n "$EXA_API_KEY" ]; then echo "Exa research is configured; Gemini Google Search is the automatic fallback."; else echo "Exa key is absent; Gemini Google Search fallback will be used."; fi
 
       - name: Restore discussion checkpoint from a previous attempt
+        # The first attempt has no artifact yet; do not fail the job when it is absent.
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: got-hindi-discussion-progress-${{ github.run_number }}
           path: discussion_artifact
-          if-no-artifact-found: ignore
 
       - name: Generate source-language Gemini + NVIDIA discussion and translate to Hindi
         env:
