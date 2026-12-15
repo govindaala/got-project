@@ -103,7 +103,7 @@ def main():
             raise RuntimeError(f"Both Gemini and NVIDIA failed at turn {index + 1}: {last_error}")
 
         model = os.getenv("GOT_LAST_MODEL", "unknown")
-        words = len(re.findall(r"\\S+", speech))
+        words = len(re.findall(r"\S+", speech))
         seconds = max(turn_min, min(turn_max, words / 2.15))
         if elapsed and elapsed + seconds > target_seconds:
             break
