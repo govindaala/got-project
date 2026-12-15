@@ -101,8 +101,7 @@ jobs:
     steps:
       - name: Checkout production notebook
         uses: actions/checkout@v4
-        with:
-          ref: feature/hindi-farmer-insurance-roundtable
+        # Use the branch selected when this workflow is launched.
 
       - name: Download the completed discussion artifact
         uses: actions/download-artifact@v4
