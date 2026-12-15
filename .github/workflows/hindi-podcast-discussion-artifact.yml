@@ -3,12 +3,18 @@ name: Hindi Podcast Discussion Artifact (Text Only)
 on:
   workflow_dispatch:
     inputs:
-      turns:
-        description: "Number of AI dialogue turns"
+      duration_minutes:
+        description: "Target podcast duration (minutes)"
         required: true
-        default: "20"
+        default: "10"
         type: choice
-        options: ["16", "20", "24", "30"]
+        options: ["5", "10", "15", "30", "45", "60"]
+      max_turns:
+        description: "Safety ceiling; actual turn count is duration-driven"
+        required: true
+        default: "240"
+        type: choice
+        options: ["120", "180", "240", "360"]
 
 permissions:
   contents: read
@@ -54,7 +60,10 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           ZAI_API_KEY: ${{ secrets.Z_AI_API }}
           EXA_API_KEY: ${{ secrets.EXA_AI }}
-          DISCUSSION_TURNS: ${{ inputs.turns }}
+          DISCUSSION_DURATION_MINUTES: ${{ inputs.duration_minutes }}
+          DISCUSSION_MAX_TURNS: ${{ inputs.max_turns }}
+          TURN_MIN_SECONDS: "15"
+          TURN_MAX_SECONDS: "30"
         run: |
           python - <<'PY'
           import os
