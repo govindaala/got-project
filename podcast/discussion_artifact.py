@@ -60,16 +60,32 @@ def main():
     )
     beats = generate_question_plan(SOURCE_TOPIC, full_context, count=10, language="en-IN")
 
-    history, records, model_stats = [], [], {}
     target_minutes = max(1, int(os.getenv("DISCUSSION_DURATION_MINUTES", "5")))
     target_seconds = target_minutes * 60
     max_turns = int(os.getenv("DISCUSSION_MAX_TURNS", "120"))
     turn_min = int(os.getenv("TURN_MIN_SECONDS", "18"))
     turn_max = int(os.getenv("TURN_MAX_SECONDS", "32"))
-    elapsed = 0.0
+    progress_path = OUT / "discussion_progress.json"
+    records = []
+    if progress_path.exists():
+        try:
+            saved = json.loads(progress_path.read_text(encoding="utf-8"))
+            if saved.get("source_topic") == SOURCE_TOPIC and saved.get("target_duration_minutes") == target_minutes:
+                records = saved.get("turns", [])
+                print(f"DISCUSSION_RESUME: recovered_turns={len(records)}", flush=True)
+            else:
+                print("DISCUSSION_RESUME: ignoring checkpoint for a different topic/duration.", flush=True)
+        except Exception as exc:
+            print(f"DISCUSSION_RESUME: checkpoint unreadable; starting fresh: {type(exc).__name__}", flush=True)
+    history = [{"speaker": item["speaker"], "text": item["text"]} for item in records]
+    model_stats = {}
+    for item in records:
+        model_stats.setdefault(item["speaker"], {})
+        model_stats[item["speaker"]][item["model"]] = model_stats[item["speaker"]].get(item["model"], 0) + 1
+    elapsed = sum(float(item.get("estimated_duration_seconds", 0)) for item in records)
     print(f"DISCUSSION_TARGET: minutes={target_minutes}; turn={turn_min}-{turn_max}s; max_turns={max_turns}", flush=True)
 
-    for index in range(max_turns):
+    for index in range(len(records), max_turns):
         if elapsed >= target_seconds:
             break
         preferred = "GEMINI" if not history or history[-1]["speaker"] == "NVIDIA" else "NVIDIA"
@@ -123,6 +139,11 @@ def main():
             "text": speech,
         })
         history.append({"speaker": speaker, "text": speech})
+        progress_path.write_text(json.dumps({
+            "source_topic": SOURCE_TOPIC,
+            "target_duration_minutes": target_minutes,
+            "turns": records,
+        }, ensure_ascii=False, indent=2), encoding="utf-8")
         model_stats.setdefault(speaker, {})
         model_stats[speaker][model] = model_stats[speaker].get(model, 0) + 1
         print(f"DIALOGUE_TURN_READY: {index + 1}/{max_turns}; speaker={speaker}; model={model}; source_words={source_words}", flush=True)
@@ -179,6 +200,8 @@ def main():
     candidates.sort(key=lambda x: (-x["score"], x["turn"]))
     (OUT / "reel_candidates.json").write_text(json.dumps(candidates[:6], ensure_ascii=False, indent=2), encoding="utf-8")
     (OUT / "model_usage.json").write_text(json.dumps(model_stats, ensure_ascii=False, indent=2), encoding="utf-8")
+    if progress_path.exists():
+        progress_path.unlink()
     print(f"DISCUSSION_JSON_READY: turns={len(records)}; duration_estimate={elapsed:.1f}s", flush=True)
 
 
