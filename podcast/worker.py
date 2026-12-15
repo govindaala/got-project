@@ -37,11 +37,12 @@ OPENAI_COMPATIBLE_PROVIDERS = {
 PROVIDER_MODEL_FALLBACKS = {
     "GEMINI": ["gemini-3.5-flash-lite", "gemini-3.8-flash"],
     "NVIDIA": [
-        "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "moonshotai/kimi-k3.1-pro",
         "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "nvidia/nemotron-3.5-lightning-30b-a3b",
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     ],
-    "ZAI": ["glm-4.7-flash", "glm-4.5-flash", "glm-4.6v-flash"],
+    "ZAI": ["glm-4.5-flash", "glm-4.7-flash", "glm-4.6v-flash"],
     "GROQ": ["openai/gpt-oss-20b", "openai/gpt-oss-120b"],
     "OPENROUTER": [
         "openrouter/free",
@@ -94,7 +95,7 @@ def openai_compatible_text(provider, prompt, history, model=None):
         role = "assistant" if item.get("speaker") == provider else "user"
         messages.append({"role": role, "content": str(item.get("text", ""))})
     messages.append({"role": "user", "content": prompt})
-    payload = {"model": model, "messages": messages, "temperature": 0.8, "max_tokens": 220}
+    payload = {"model": model, "messages": messages, "temperature": 0.8, "max_tokens": 520}
     if provider == "GROK":
         payload["search"] = True  # xAI web/X search is enabled for this participant.
     response = post_with_retry(
@@ -288,7 +289,7 @@ def gemini_text(prompt, history, model=None):
     response = post_with_retry(
         GEMINI_URL.format(model=model) + "?key=" + key,
         json={"contents": contents,
-              "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json", "maxOutputTokens": 260}},
+              "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json", "maxOutputTokens": 520}},
         timeout=90, label="GEMINI_TEXT", attempts=1, retry_forever=False,
     )
     response.raise_for_status()
@@ -498,7 +499,7 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
         "Conversation history: " + json.dumps(history[-8:], ensure_ascii=False) + "\n"
         "Editorial rules: " + editorial_rules + "\n"
         "Research and sources: " + research + "\n"
-        "लगभग 28-68 हिंदी शब्द बोलें (15-30 सेकंड)। एक ही मुख्य विचार रखें, छोटे वाक्य बोलें। Return JSON only: "
+        "लगभग 35-65 हिंदी शब्द बोलें (15-30 सेकंड)। एक ही मुख्य विचार रखें, छोटे वाक्य बोलें। Return JSON only: "
         '{"speech":"complete spoken Hindi dialogue","search_query":""}. '
         "If a new fact needs verification, provide a concise search_query; otherwise leave it empty."
     )
@@ -511,7 +512,7 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
         fresh = json.dumps(results, ensure_ascii=False)
         followup = (
             "Read the new sources and continue the natural co-host conversation. "
-            "Use verified information only; do not make unsupported claims. लगभग 90-150 हिंदी शब्द बोलें। "
+            "Use verified information only; do not make unsupported claims. लगभग 35-65 हिंदी शब्द बोलें। "
             'Return valid JSON only: {"speech":"complete Hindi dialogue","search_query":""}.\nNew research:\n' + fresh
         )
         speech, _ = generate_complete_speech(
