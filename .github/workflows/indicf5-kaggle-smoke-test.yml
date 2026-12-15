@@ -102,7 +102,7 @@ jobs:
             export KAGGLE_KEY="$KAGGLE_CREDENTIAL"
             unset KAGGLE_API_TOKEN || true
           fi
-          KERNEL_ID="$KAGGLE_USERNAME/got-indicf5-smoke-test"
+          KERNEL_ID="$KAGGLE_USERNAME/got-indicf5-isolated-python-3-10-gpu-smoke-test"
           kaggle kernels push -p kaggle-smoke-test
           echo "KAGGLE_SMOKE_KERNEL_SUBMITTED"
           completed=0
