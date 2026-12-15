@@ -83,7 +83,7 @@ def openai_compatible_text(provider, prompt, history, model=None):
         "role": "system",
         "content": (
             "You are a participant in a scholarly, free-flow current-affairs roundtable. "
-            "Follow the language specified in the user prompt; for Hindi, speak natural Indian Hindi in Devanagari. Respond to the actual previous speaker; "
+            "Follow the language specified in the user prompt; for Hindi, write natural Indian Hindi in Devanagari. F5 TTS alone will speak the text. Respond to the actual previous speaker; "
             "you may agree, challenge, ask a short follow-up, add sourced context or make restrained satire. "
             "Do not force a question-answer format. Be concise when reacting and detailed when explaining. "
             "Distinguish verified facts, allegations and opinion. Never invent a source, date, statistic or quote. "
@@ -257,13 +257,62 @@ def exa_search(query, count=5, freshness_days=7):
     print("EXA_SEARCH_UNAVAILABLE: continuing without fresh research results.", flush=True)
     return []
 
+def gemini_grounded_search(query, count=5):
+    """Fallback public web search through Gemini Google Search grounding when Exa is unavailable."""
+    key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not key:
+        return []
+    model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
+    prompt = (
+        "Search the public web for this research query: " + query + "\\n"
+        "Return a concise factual research brief. Separate confirmed facts, allegations and official responses. "
+        "Do not invent citations. Include dates and named source organisations where available."
+    )
+    try:
+        response = post_with_retry(
+            GEMINI_URL.format(model=model) + "?key=" + key,
+            json={
+                "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                "tools": [{"google_search": {}}],
+                "generationConfig": {"temperature": 0.2, "maxOutputTokens": 1400},
+            },
+            timeout=75, label="GEMINI_GOOGLE_SEARCH", attempts=1, retry_forever=False,
+        )
+        response.raise_for_status()
+        candidate = response.json().get("candidates", [{}])[0]
+        parts = candidate.get("content", {}).get("parts", [])
+        summary = " ".join(str(part.get("text", "")) for part in parts if part.get("text"))
+        metadata = candidate.get("groundingMetadata", {})
+        chunks = metadata.get("groundingChunks", [])
+        results = []
+        for chunk in chunks[:count]:
+            web = chunk.get("web", {})
+            if web.get("uri"):
+                results.append({
+                    "title": web.get("title", "Google Search source"),
+                    "url": web["uri"], "published_date": "",
+                    "text": summary[:2200], "search_provider": "Gemini Google Search",
+                })
+        if not results and summary:
+            results.append({
+                "title": "Gemini Google Search research summary", "url": "",
+                "published_date": "", "text": summary[:5000],
+                "search_provider": "Gemini Google Search",
+            })
+        print("GEMINI_GOOGLE_SEARCH_READY: sources={}".format(len(results)), flush=True)
+        return results
+    except Exception as exc:
+        print("GEMINI_GOOGLE_SEARCH_UNAVAILABLE: {}".format(type(exc).__name__), flush=True)
+        return []
+
+
 def research_bundle(topic):
-    """Combine fresh public reporting, primary records, independent analysis and public social discussion."""
+    """Use Exa as primary research; fall back to Gemini Google Search grounding if needed."""
     searches = [
         (topic + " latest news announcements government policy parliament", 7),
         (topic + " official government documents court orders parliamentary records", 3650),
         (topic + " independent journalists investigative reporting analysis interviews", 3650),
-        (topic + " public social media posts videos interviews debate satire viral claims fact check", 30),
+        (topic + " public social media posts videos interviews debate viral claims fact check", 30),
     ]
     gathered, seen = [], set()
     for query, freshness in searches:
@@ -273,7 +322,17 @@ def research_bundle(topic):
             if identity and identity not in seen:
                 seen.add(identity)
                 gathered.append(item)
-    print("RESEARCH_BUNDLE_READY: unique_sources={}".format(len(gathered)), flush=True)
+    exa_count = len(gathered)
+    if exa_count < 3:
+        print("RESEARCH_FALLBACK: Exa returned only {}; trying Gemini Google Search.".format(exa_count), flush=True)
+        for query, _ in searches[:3]:
+            for item in gemini_grounded_search(query, 5):
+                url = item.get("url", "")
+                identity = url or (item.get("title", "") + item.get("text", "")[:100])
+                if identity and identity not in seen:
+                    seen.add(identity)
+                    gathered.append(item)
+    print("RESEARCH_BUNDLE_READY: exa_sources={}; total_unique_sources={}".format(exa_count, len(gathered)), flush=True)
     return gathered
 
 
@@ -300,8 +359,8 @@ def nvidia_text(prompt, history, model=None):
     key = need("NVIDIA_API_KEY")
     model = (model or os.getenv("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")).strip()
     messages = [{"role": "system", "content":
-        "You are a co-host on a current-affairs podcast. Follow the language specified in the user prompt; for Hindi, speak natural Indian Hindi in Devanagari. "
-        "Give one concise spoken contribution of 28-68 Hindi words (about 15-30 seconds). Return JSON only: "
+        "You are a research and dialogue-writing AI, not an audio speaker. Follow the language specified in the user prompt; for Hindi, write natural Indian Hindi in Devanagari. F5 TTS will create all audio. "
+        "Write one concise Hindi dialogue contribution of 35-65 words, designed for later F5 TTS. Do not generate or describe audio. Return JSON only: "
         '{"speech":"spoken dialogue in the requested language","search_query":""}. '
         "If a fresh fact needs verification, put a concise Exa query in search_query; otherwise leave it empty."}]
     for item in history[-12:]:
@@ -483,12 +542,12 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
 
     instruction = (
         "You are " + ("the automatically selected moderator" if is_host else "one participant") + " in a multi-AI current-affairs roundtable. Topic: " + topic + ". "
-        "SPEAKING LANGUAGE: HINDI ONLY. बोलचाल की स्वाभाविक भारतीय हिंदी देवनागरी में बोलें। तकनीकी शब्दों का सरल हिंदी अर्थ भी बताएं। "
+        "OUTPUT LANGUAGE: HINDI TEXT ONLY. स्वाभाविक भारतीय हिंदी देवनागरी में संवाद लिखें; AI से ऑडियो या आवाज़ नहीं बनवानी है। हिंदी आवाज़ और भावपूर्ण delivery केवल Kaggle के F5 TTS से बनेगी। तकनीकी शब्दों का सरल हिंदी अर्थ भी लिखें। "
         "Tone: " + tone + ".\n"
         "तुम्हारी विशेष भूमिका: " + participant_role + "\n"
         + "Current editorial angle: " + active_beat + ".\n"
         "This is a free-flow scholarly roundtable, not a rigid interview. Respond naturally to the previous speaker. " +
-        "Never overlap another voice or interrupt an audio turn; wait for the previous contribution to finish, then respond naturally. "
+        "पिछले लिखित turn का सीधा जवाब दें; audio timing और आवाज़ों का क्रम F5 TTS/video pipeline संभालेगी। "
         "Add verified facts, context, examples, public impact, contradictions or restrained satire when useful. "
         "Agree or disagree with reasons; vary short reactions and detailed explanations. Do not force a question or summary every turn.\n"
         "Never invent facts, dates, statistics, allegations or quotations. Distinguish verified facts from allegations and opinion. "
@@ -500,7 +559,7 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
         "Conversation history: " + json.dumps(history[-8:], ensure_ascii=False) + "\n"
         "Editorial rules: " + editorial_rules + "\n"
         "Research and sources: " + research + "\n"
-        "लगभग 35-65 हिंदी शब्द बोलें (15-30 सेकंड)। एक ही मुख्य विचार रखें, छोटे वाक्य बोलें। Return JSON only: "
+        "लगभग 35-65 हिंदी शब्द लिखें ताकि F5 TTS इसे सहजता से सुना सके। एक ही मुख्य विचार रखें, छोटे वाक्य लिखें। Return JSON only: "
         '{"speech":"complete spoken Hindi dialogue","search_query":""}. '
         "If a new fact needs verification, provide a concise search_query; otherwise leave it empty."
     )
@@ -513,7 +572,7 @@ def make_turn(speaker, topic, history, research, host_model="GEMINI",
         fresh = json.dumps(results, ensure_ascii=False)
         followup = (
             "Read the new sources and continue the natural co-host conversation. "
-            "Use verified information only; do not make unsupported claims. लगभग 35-65 हिंदी शब्द बोलें। "
+            "Use verified information only; do not make unsupported claims. लगभग 35-65 हिंदी शब्द लिखें; आवाज़ F5 TTS बनाएगा। "
             'Return valid JSON only: {"speech":"complete Hindi dialogue","search_query":""}.\nNew research:\n' + fresh
         )
         speech, _ = generate_complete_speech(
