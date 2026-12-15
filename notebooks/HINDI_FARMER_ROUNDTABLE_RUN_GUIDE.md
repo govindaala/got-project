@@ -21,7 +21,7 @@
 ## मॉडल चयन
 - Gemini प्राथमिक: `gemini-3.5-flash-lite`; फिर Gemini के fallback models।
 - NVIDIA प्राथमिक: `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`; फिर NVIDIA fallback models।
-- हर turn के बाद model usage report बनेगी। कई सफल turns में जो मॉडल लगातार बेहतर और स्थिर उत्तर देगा, उसे प्राथमिक रखा जा सकेगा।
+- चर्चा से पहले Gemini और NVIDIA के सभी उपलब्ध candidate models को एक ही Hindi prompt दिया जाएगा। पहले अधूरे/अमान्य उत्तर हटेंगे, फिर दूसरा AI वैध उत्तरों में से भाषा, स्पष्टता, विषय-संगति और तथ्य-सावधानी के आधार पर बेहतर उत्तर चुनेगा। जज उपलब्ध न हो तो length/completeness heuristic fallback रहेगा। चुने गए models को उसी run की चर्चा में प्राथमिकता मिलेगी; model selection और model usage reports artifact में रहेंगी।
 
 ## जरूरी बातें
 - GitHub Environment `YT_TOKEN_ID` में केवल `GEMINI_API_KEY` और `NVIDIA_API_KEY` इस चर्चा के लिए जरूरी हैं। `EXA_AI` केवल स्रोत-खोज के लिए वैकल्पिक है।
