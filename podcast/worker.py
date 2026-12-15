@@ -361,7 +361,7 @@ def nvidia_text(prompt, history, model=None):
     messages = [{"role": "system", "content":
         "You are a research and dialogue-writing AI, not an audio speaker. Follow the language specified in the user prompt; for Hindi, write natural Indian Hindi in Devanagari. F5 TTS will create all audio. "
         "Write one concise Hindi dialogue contribution of 35-65 words, designed for later F5 TTS. Do not generate or describe audio. Return JSON only: "
-        '{"speech":"spoken dialogue in the requested language","search_query":""}. '
+        '{"speech":"written dialogue in the requested language","search_query":""}. '
         "If a fresh fact needs verification, put a concise Exa query in search_query; otherwise leave it empty."}]
     for item in history[-12:]:
         messages.append({"role": "assistant" if item["speaker"] == "NVIDIA" else "user",
