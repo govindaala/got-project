@@ -93,7 +93,7 @@ jobs:
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_TOKEN: ${{ secrets.HUGGING_TOKEN }}
         run: |
           set -euo pipefail
           test -n "$HF_TOKEN" || (echo "::error::GitHub Actions secret HF_TOKEN is missing." && exit 1)
