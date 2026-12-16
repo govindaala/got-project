@@ -54,15 +54,15 @@ def make_script(research: dict) -> dict:
         raise RuntimeError("GEMINI_API_KEY is missing.")
     client = genai.Client(api_key=key)
     prompt = (
-        "आप एक अनुभवी हिंदी विज्ञान-कथावाचक हैं। IndicF5 TTS के लिए 45-60 सेकंड की बोलने योग्य स्क्रिप्ट लिखें। "
-        "लक्ष्य 90-110 शब्द रखें; हर वाक्य छोटा, साफ और स्वाभाविक हो। "
+        "आप एक अनुभवी हिंदी विज्ञान-कथावाचक हैं। IndicF5 TTS के लिए 60-90 सेकंड की बोलने योग्य स्क्रिप्ट लिखें। "
+        "लक्ष्य 120-150 शब्द रखें; हर वाक्य छोटा, साफ और स्वाभाविक हो। "
         "शुरुआत 1 छोटे आकर्षक सवाल/हुक से करें, फिर तथ्य सरल क्रम में समझाएँ और अंत में याद रहने वाली पंक्ति दें। "
         "देवनागरी हिंदी का प्रयोग करें; अंग्रेज़ी शब्दों, संक्षिप्त रूपों, कठिन वैज्ञानिक नामों और कोष्ठकों से बचें। "
         "जरूरी विदेशी/वैज्ञानिक नाम का आसान हिंदी उच्चारण देवनागरी में लिखें; अंक, तारीख और इकाइयाँ शब्दों में लिखें। "
         "एक वाक्य में एक मुख्य विचार रखें; अल्पविराम कम और पूर्ण विराम/प्रश्नवाचक विराम का सही उपयोग करें। "
         "शीर्षक या बुलेट narration में न डालें। स्क्रिप्ट में दृश्य निर्देश, इमोजी, हैशटैग या स्रोत-सूची न रखें। "
         "दिए गए शोध से बाहर तथ्य न जोड़ें; अपुष्ट दावे न करें। "
-        "JSON object लौटाएँ: topic, title (अधिकतम 80 अक्षर), narration (90-110 शब्द), "
+        "JSON object लौटाएँ: topic, title (अधिकतम 80 अक्षर), narration (120-150 शब्द), "
         "caption (2-3 छोटे वाक्य), hashtags (5-8), source_notes, visual_search_queries (8-12 छोटे English search queries). "
         "सभी source_urls शोध से ही लें।\nResearch:\n" + json.dumps(research, ensure_ascii=False)
     )
@@ -87,8 +87,8 @@ def make_script(research: dict) -> dict:
                 if any(not str(obj.get(k, "")).strip() for k in required):
                     raise ValueError("Gemini returned incomplete script fields.")
                 words = len(obj["narration"].split())
-                if not 85 <= words <= 120:
-                    raise ValueError(f"IndicF5 narration must contain 85-120 words, got {words}.")
+                if not 115 <= words <= 155:
+                    raise ValueError(f"IndicF5 narration must contain 115-155 words, got {words}.")
                 if not isinstance(obj.get("hashtags"), list):
                     raise ValueError("Gemini hashtags must be a JSON array.")
                 if not isinstance(obj.get("visual_search_queries"), list):

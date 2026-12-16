@@ -162,8 +162,23 @@ jobs:
           import json,os
           json.dump({'id':os.environ['KAGGLE_USERNAME']+'/got-space-reel-indicf5','title':'GOT Space Reel IndicF5','code_file':'notebook.ipynb','language':'python','kernel_type':'notebook','is_private':True,'enable_gpu':True,'enable_internet':True,'dataset_sources':[os.environ['KAGGLE_USERNAME']+'/got-space-reel-indicf5-input',os.environ['KAGGLE_USERNAME']+'/got-indicf5-hf-token-private'],'competition_sources':[],'kernel_sources':[]},open('kaggle-kernel/kernel-metadata.json','w'))
           PY
-          kaggle kernels push -p kaggle-kernel
           KERNEL="$KAGGLE_USERNAME/got-space-reel-indicf5"
+          # Kaggle may return a malformed response after accepting a kernel push.
+          # Check remote state before treating the CLI response as a hard failure.
+          set +e
+          PUSH_OUTPUT="$(kaggle kernels push -p kaggle-kernel 2>&1)"
+          PUSH_CODE=$?
+          set -e
+          printf '%s\n' "$PUSH_OUTPUT"
+          if [ "$PUSH_CODE" -ne 0 ]; then
+            STATUS_AFTER_PUSH="$(kaggle kernels status "$KERNEL" 2>&1 || true)"
+            echo "KAGGLE_STATUS_AFTER_PUSH_WARNING: $STATUS_AFTER_PUSH"
+            if ! echo "$STATUS_AFTER_PUSH" | grep -Eqi 'QUEUED|RUNNING'; then
+              echo "::error::Kaggle push failed and remote kernel is not queued/running; refusing to waste GPU time."
+              exit "$PUSH_CODE"
+            fi
+            echo "KAGGLE_PUSH_ACCEPTED_DESPITE_CLI_RESPONSE_ERROR"
+          fi
           complete=0
           for attempt in $(seq 1 180); do
             status="$(kaggle kernels status "$KERNEL" 2>&1 || true)"
