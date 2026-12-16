@@ -301,7 +301,7 @@ jobs:
               if any(topic==' '.join(x.get('topic','').casefold().split()) for x in history):
                   saved=True; print('TOPIC_ALREADY_IN_PUBLISHED_HISTORY'); break
               history.append({'topic':script.get('topic',''),'title':script.get('title',''),'published_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'facebook_video_id':vid,'source_urls':script.get('source_urls',[])})
-              state['published']=history[-300:]
+              state['published']=history
               body={'message':'Record published science Reel topic','content':base64.b64encode(json.dumps(state,ensure_ascii=False,indent=2).encode()).decode(),'branch':'main'}
               if sha: body['sha']=sha
               update=requests.put(url,headers=headers,json=body,timeout=30)
