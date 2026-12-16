@@ -6,6 +6,7 @@ IndicF5 WAV is supplied. It never substitutes a still image for a missing clip.
 """
 from __future__ import annotations
 import argparse, json, os, re, sys, time
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 import requests
@@ -32,7 +33,7 @@ def exa_topic() -> dict:
     if not key:
         raise RuntimeError("EXA_API_KEY is missing; Exa is required for current-topic discovery.")
     payload = {
-        "query": "latest trending space astronomy NASA ESA ISRO planetary science nature science discovery December 2026",
+        "query": f"latest trending space astronomy NASA ESA ISRO planetary science nature science discovery {date.today():%B %Y}",
         "type": "auto", "numResults": 8,
         "contents": {"text": {"maxCharacters": 1400}}
     }
