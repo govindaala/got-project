@@ -67,6 +67,13 @@ jobs:
         with:
           name: got-space-reel-source-${{ github.run_number }}
           path: space_reels_output
+      - name: Install FFmpeg before reference-audio extraction
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
       - name: Configure Kaggle API
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
@@ -157,7 +164,6 @@ jobs:
       - name: Render and validate final vertical Reel
         run: |
           set -euo pipefail
-          sudo apt-get update && sudo apt-get install -y ffmpeg
           python -m pip install --disable-pip-version-check google-genai requests
           python -m py_compile space_reel_pipeline.py
           python - <<'PY'
