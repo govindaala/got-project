@@ -580,9 +580,9 @@ def render(script: dict, media: list[dict], audio_path: Path):
             if i % 3 == 0:
                 motion = "zoompan=z='min(zoom+0.0012,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
             elif i % 3 == 1:
-                motion = "zoompan=z='if(eq(on,1),1.12,max(1.0,zoom-0.0012))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=150:s=1080x1920:fps=30"
+                motion = "zoompan=z='if(eq(on,1),1.12,max(1.0,zoom-0.0012))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
             else:
-                motion = "zoompan=z='min(zoom+0.001,1.10)':x='(iw-iw/zoom)*on/149':y='ih/2-(ih/zoom/2)':d=150:s=1080x1920:fps=30"
+                motion = "zoompan=z='min(zoom+0.001,1.10)':x='(iw-iw/zoom)*on/149':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
             filters.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,{motion},setsar=1,format=yuv420p,trim=duration=5,settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
         else:
             filters.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p,trim=duration=5,settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
