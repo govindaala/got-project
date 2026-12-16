@@ -170,8 +170,11 @@ def _fallback_visual_plan(script: dict, research: dict) -> dict:
     scenes, image_queries, video_queries = [], [], []
     for i, excerpt in enumerate(chunks):
         asset_type = "video" if i < 3 else "image"
-        query = f"{base} {topic} scientific research visual {i+1}"
-        alternates = [f"{topic} science illustration {i+1}", f"{base} experiment laboratory research visual"]
+        # Prefer source-specific English titles when available; use narration excerpts
+        # only as a secondary clue so the fallback still targets the actual discovery.
+        query_seed = base if base.casefold() != topic.casefold() else topic
+        query = f"{query_seed} {topic} scientific research visual"
+        alternates = [f"{query_seed} science illustration", f"{query_seed} experiment laboratory research visual"]
         scene = {
             "scene_no": i + 1, "narration_excerpt": excerpt,
             "asset_type": asset_type, "search_query": query,
