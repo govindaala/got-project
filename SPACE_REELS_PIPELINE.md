@@ -1,37 +1,34 @@
-# GOT Space Reels — staged pipeline
+# GOT Space Reels — complete production pipeline
 
-This workflow is intentionally a **research/media-only** stage. It does not use Piper,
-does not consume Kaggle GPU time, and does not publish anything to Facebook.
+The research-only workflow remains available for inexpensive topic/media checks. The complete production workflow is now **GOT Space Reel — Full Production (Exa + Gemini + IndicF5 + Facebook Page)**.
 
-## Stage 1: research and media
+## Full workflow
 
-Run **GOT Space Reel — Research and Media Stage** manually from the
-`feature/space-reels-indicf5-facebook-page` branch.
+Run `.github/workflows/space-reels-production.yml` manually from branch `feature/space-reels-full-production`.
 
-Required existing environment secrets in `YT_TOKEN_ID`:
+1. Exa researches a current Space/Nature/Science topic.
+2. Gemini creates a fact-grounded Hindi Reel script and related English visual-search queries.
+3. NASA Image and Video Library search tries the exact topic and related scientific concepts; asset IDs are de-duplicated. The media preflight requires at least three real images and one actual MP4 clip.
+4. Kaggle GPU runs IndicF5 using the first 12 seconds of repository `aavaj.mp3` as the voice reference. No NVIDIA voice or Piper fallback is used.
+5. FFmpeg renders a vertical 1080×1920 video with transitions including fade, smooth slide, dissolve, wipe and circle reveal. The visual timeline is extended to cover the full narration.
+6. The final Reel and source assets are retained as a GitHub Actions artifact.
+7. Facebook Page publishing is optional and defaults to OFF. Enable `publish=true` only when the video is ready to be published.
+
+## Publish-only retry
+
+If rendering succeeds but Facebook upload fails, run `.github/workflows/publish-space-reel-page.yml` with the original Actions run ID. It downloads the saved final Reel and does not repeat research, TTS or rendering.
+
+## Required existing secrets in GitHub Environment `YT_TOKEN_ID`
+
 - `EXA_API_KEY`
 - `GEMINI_API_KEY`
+- `KAGGLE_USERNAME`
+- `KAGGLE_KEY1`
+- `HUGGING_TOKEN`
+- `FB_TOKEN` only when publishing is enabled.
 
-It asks Exa for current space/nature/science research, uses Gemini to create a
-Hindi Reel script, then downloads NASA Image and Video Library assets. Gemini also supplies a set
-of related scientific visual-search phrases. The collector tries the exact
-topic first, then related concepts and synonyms, de-duplicates NASA asset IDs,
-and validates downloaded files. It fails closed unless it has at least three
-real image files and one actual MP4 clip; it never replaces a missing video
-with a still image.
+The Kaggle input dataset and Hugging Face token dataset are private. No secret value is printed or committed. See `SPACE_REELS_PRODUCTION.md` for architecture, validation and operational details.
 
-When a final audio WAV is supplied to the renderer, the shot sequence uses
-short CapCut-style FFmpeg transitions (fade, smooth slide, circle reveal,
-wipe and dissolve) between scenes. These are rendered into the MP4 itself,
-not dependent on an editor extension or plugin.
+## Acceptance checks
 
-The resulting artifact is named `got-space-reel-research-<run number>` and
-contains `script.json`, `exa_research.json`, `media_manifest.json`, and
-the downloaded media directory.
-
-## Remaining stages
-
-IndicF5/Kaggle audio generation is not yet wired into this workflow. A native Facebook Page Reels publisher script has been added, but it is not yet connected to the end-to-end workflow. Do not treat the research
-artifact as a finished Reel. The known-good voice sample selection is the first
-12 seconds of repository `aavaj.mp3`; the eventual Kaggle stage must use that
-sample and must not silently fall back to Piper.
+A successful GitHub workflow run proves that the automated stages completed and produced a technically valid MP4. It does not replace listening to the generated Hindi narration, checking that selected NASA visuals are contextually relevant, or verifying the public Facebook Page post.
