@@ -545,10 +545,40 @@ def render(script: dict, media: list[dict], audio_path: Path):
     target = OUT / "final_space_reel.mp4"
     clips = [ROOT / x["file"] for x in media if x["media_type"] == "video"]
     images = [ROOT / x["file"] for x in media if x["media_type"] == "image"]
-    # Lead with up to three MP4 clips, then interleave the 10-12 stills across the narration.
-    base_sequence = [(p, False) for p in clips[:3]] + [(p, True) for p in images[:12]]
     if len(images) < 10:
         raise RuntimeError(f"Rendering requires at least 10 selected images; found {len(images)}.")
+    # Follow Gemini's storyboard scene order. Each scene receives the best
+    # matching downloaded asset; a missing MP4 scene is filled with a still.
+    plan_scenes = (script.get("visual_plan") or {}).get("scenes", [])
+    base_sequence = []
+    used_images, used_videos = set(), set()
+    def choose_asset(candidates, scene, used):
+        query_list = [scene.get("search_query", "")] + list(scene.get("alternate_search_queries", []) or [])
+        available = [x for x in candidates if x["file"] not in used]
+        if not available: available = candidates
+        if not available: return None
+        best = max(available, key=lambda x: _relevance(x.get("title", ""), x.get("description", ""), query_list))
+        used.add(best["file"])
+        return best
+    if plan_scenes:
+        for scene in plan_scenes:
+            kind = scene.get("asset_type")
+            if kind == "video":
+                asset = choose_asset([x for x in media if x["media_type"] == "video"], scene, used_videos)
+                if asset:
+                    base_sequence.append((ROOT / asset["file"], False))
+                    continue
+            asset = choose_asset([x for x in media if x["media_type"] == "image"], scene, used_images)
+            if asset: base_sequence.append((ROOT / asset["file"], True))
+    else:
+        base_sequence = [(p, False) for p in clips[:3]] + [(p, True) for p in images[:12]]
+    # Append any selected stills not assigned by Gemini so all 10-12 are used.
+    used_paths = {str(p.relative_to(ROOT)) for p, is_image in base_sequence if is_image}
+    for p in images[:12]:
+        if str(p.relative_to(ROOT)) not in used_paths:
+            base_sequence.append((p, True))
+    if not base_sequence:
+        raise RuntimeError("No validated visual assets are available for rendering.")
     if not base_sequence:
         raise RuntimeError("No validated visual assets are available for rendering.")
     # Extend the visual timeline to cover the complete narration. Reuse available
