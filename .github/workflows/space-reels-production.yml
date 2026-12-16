@@ -40,6 +40,16 @@ jobs:
           test -n "$EXA_AI" || (echo "::error::EXA_AI missing in YT_TOKEN_ID" && exit 1)
           test -n "$GEMINI_API_KEY" || (echo "::error::GEMINI_API_KEY missing in YT_TOKEN_ID" && exit 1)
           python -m py_compile space_reel_pipeline.py
+          # Validate the Kaggle notebook JSON and Python cell syntax before Exa/Gemini or media APIs are called.
+          python - <<'PY'
+          import ast, json
+          notebook=json.load(open('notebooks/space_reel_indicf5.ipynb',encoding='utf-8'))
+          code_cells=[c for c in notebook.get('cells',[]) if c.get('cell_type')=='code']
+          if not code_cells: raise SystemExit('NOTEBOOK_PREFLIGHT_FAILED: no code cells')
+          for index,cell in enumerate(code_cells,1):
+              ast.parse(''.join(cell.get('source',[])),filename=f'IndicF5 notebook cell {index}')
+          print('NOTEBOOK_JSON_AND_PYTHON_PREFLIGHT: PASS; code_cells=',len(code_cells))
+          PY
           python - <<'PY'
           import space_reel_pipeline as p, json
           p.OUT.mkdir(exist_ok=True)
