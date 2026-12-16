@@ -208,7 +208,7 @@ def record_published_topic(script: dict, facebook_video_id: str) -> None:
             "facebook_video_id": facebook_video_id,
             "source_urls": script.get("source_urls", [])
         })
-        state["published"] = history[-300:]
+        state["published"] = history
         body = {"message": "Record published science Reel topic", "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"), "branch": "main"}
         if sha: body["sha"] = sha
         saved = requests.put(url, headers=headers, json=body, timeout=30)
