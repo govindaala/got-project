@@ -60,6 +60,7 @@ jobs:
               branch,
               per_page: 20
             });
+            let checkpointCandidate = null;
             for (const run of runs.data.workflow_runs) {
               if (run.id === context.runId || run.run_number >= context.runNumber) continue;
               const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
@@ -80,14 +81,15 @@ jobs:
                 return;
               }
               const checkpoint = artifacts.data.artifacts.find(a => a.name === checkpointName && !a.expired);
-              if (checkpoint) {
-                core.setOutput("run_id", String(run.id));
-                core.setOutput("run_number", String(run.run_number));
-                core.setOutput("artifact_name", checkpointName);
-                core.setOutput("artifact_type", "checkpoint");
-                core.info("Reusable partial discussion checkpoint found in run " + run.run_number);
-                return;
-              }
+              if (checkpoint && !checkpointCandidate) checkpointCandidate = {run, checkpointName};
+            }
+            if (checkpointCandidate) {
+              core.setOutput("run_id", String(checkpointCandidate.run.id));
+              core.setOutput("run_number", String(checkpointCandidate.run.run_number));
+              core.setOutput("artifact_name", checkpointCandidate.checkpointName);
+              core.setOutput("artifact_type", "checkpoint");
+              core.info("Reusable partial discussion checkpoint found in run " + checkpointCandidate.run.run_number);
+              return;
             }
             core.setOutput("run_id", "");
             core.setOutput("run_number", "");
