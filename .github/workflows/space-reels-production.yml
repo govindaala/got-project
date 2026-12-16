@@ -164,7 +164,7 @@ jobs:
           cp space_reels_output/script.json kaggle-input/script.json
           python - <<'PY'
           import json,os
-          json.dump({'title':'GOT Science Reel IndicF5 Input','id':os.environ['KAGGLE_USERNAME']+'/got-space-reel-indicf5-input','licenses':[{'name':'other'}],'isPrivate':True},open('kaggle-input/dataset-metadata.json','w'))
+          json.dump({'title':'GOT Science Reel IndicF5 Input','id':os.environ['KAGGLE_USERNAME']+'/got-science-reel-indicf5-input','licenses':[{'name':'other'}],'isPrivate':True},open('kaggle-input/dataset-metadata.json','w'))
           PY
           python - <<'PY'
           import pathlib
@@ -178,7 +178,7 @@ jobs:
           if total > 5*1024*1024:
               raise SystemExit(f'KAGGLE_INPUT_TOO_LARGE: {total} bytes; expected under 5 MiB')
           PY
-          DATASET="$KAGGLE_USERNAME/got-space-reel-indicf5-input"
+          DATASET="$KAGGLE_USERNAME/got-science-reel-indicf5-input"
           if kaggle datasets status "$DATASET" >/dev/null 2>&1; then kaggle datasets version -p kaggle-input -m "Space Reel run ${{ github.run_number }}" --dir-mode zip; else kaggle datasets create -p kaggle-input -r zip; fi
       - name: Publish HF token to existing private Kaggle token dataset
         env:
@@ -209,9 +209,9 @@ jobs:
           cp notebooks/space_reel_indicf5.ipynb kaggle-kernel/notebook.ipynb
           python - <<'PY'
           import json,os
-          json.dump({'id':os.environ['KAGGLE_USERNAME']+'/got-space-reel-indicf5','title':'GOT Science Reel IndicF5','code_file':'notebook.ipynb','language':'python','kernel_type':'notebook','is_private':True,'enable_gpu':True,'enable_internet':True,'dataset_sources':[os.environ['KAGGLE_USERNAME']+'/got-space-reel-indicf5-input',os.environ['KAGGLE_USERNAME']+'/got-indicf5-hf-token-private'],'competition_sources':[],'kernel_sources':[]},open('kaggle-kernel/kernel-metadata.json','w'))
+          json.dump({'id':os.environ['KAGGLE_USERNAME']+'/got-science-reel-indicf5','title':'GOT Science Reel IndicF5','code_file':'notebook.ipynb','language':'python','kernel_type':'notebook','is_private':True,'enable_gpu':True,'enable_internet':True,'dataset_sources':[os.environ['KAGGLE_USERNAME']+'/got-science-reel-indicf5-input',os.environ['KAGGLE_USERNAME']+'/got-indicf5-hf-token-private'],'competition_sources':[],'kernel_sources':[]},open('kaggle-kernel/kernel-metadata.json','w'))
           PY
-          KERNEL="$KAGGLE_USERNAME/got-space-reel-indicf5"
+          KERNEL="$KAGGLE_USERNAME/got-science-reel-indicf5"
           # Kaggle may return a malformed response after accepting a kernel push.
           # Check remote state before treating the CLI response as a hard failure.
           set +e
