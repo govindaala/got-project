@@ -185,7 +185,7 @@ Production notebook:
 - Production notebook में भी int16 normalization का नियम लागू है:
   `if audio.dtype == np.int16: audio = audio.astype(np.float32) / 32768.0`।
 
-**महत्वपूर्ण integration सावधानी:** Smoke-test notebook में isolated Python 3.10 environment और explicit dependency pins हैं; production notebook का वर्तमान install cell अलग तरीका अपनाता है—IndicF5 को `--no-deps` से install करके Kaggle के preinstalled NumPy/PyTorch/CUDA stack को बचाता है। Smoke-test की पूरी dependency list को production में बिना compatibility test के copy न करें। Production notebook को उसके अपने Kaggle run में validate करना होगा।
+**पहले production में एक महत्वपूर्ण अंतर था:** notebook Kaggle के base Python 3.13 / NumPy 2.1.3 / Torch 2.11 runtime में चल रही थी। Smoke-test का isolated Python 3.10 stack production में लागू नहीं हुआ था; यही कारण था कि दोनों environments वास्तव में समान नहीं थे।
 
 ### Smoke-test fixes को production में आगे ले जाने के लिए किए गए बदलाव
 
@@ -272,3 +272,24 @@ Production notebook fix committed on the feature branch:
 The same failed run also reported Python 3.13 / NumPy 2.1.3 while the isolated smoke-test notebook uses Python 3.10 / NumPy 1.26.4. This is a separate environment difference, not the traceback's immediate cause. Reassess it if a later failure occurs after the gated-file preflight passes.
 
 **Not yet verified:** the new production authentication fix has been committed but has not yet been run on Kaggle. Do not mark the production audio/video pipeline as successful until the next Kaggle kernel completes and the generated WAVs are listened to and validated.
+
+
+## 10. Production notebook में smoke-test parity — 2026-12-16
+
+Production notebook को अब smoke-test की सफल architecture के अनुरूप बदला गया है:
+
+- Kaggle के base Python 3.13 / NumPy 2.x / Torch 2.11 runtime में IndicF5 inference नहीं चलता।
+- Install cell `uv` से CPython 3.10 का isolated environment `/opt/indicf5-py310` बनाता है।
+- वही मुख्य tested pins: Torch 2.2.0 + torchaudio 2.2.0 (CUDA 12.1 wheels), NumPy 1.26.4, SciPy 1.13.0, Transformers 4.49.0, Accelerate 0.33.0, Hugging Face Hub 0.29.0, SoundFile 0.12.1, Faster-Whisper 1.1.1, datasets 2.14.4 और PyArrow 14.0.2।
+- Datasets/PyArrow compatibility और isolated Python/Torch/CUDA GPU tensor operation install के बाद जाँचे जाते हैं।
+- Reference transcription, HF identity check, IndicF5 model load और सभी dialogue turns की generation एक ही isolated Python 3.10 subprocess में होती है।
+- Smoke-test वाला SoundFile आधारित `torchaudio.load` patch लागू है।
+- HF token environment variables के माध्यम से subprocess को दिया जाता है; token print या script/file में नहीं लिखा जाता।
+- दोनों reference clips को Faster-Whisper small से Hindi में transcribe किया जाता है। Transcript बहुत छोटा हो तो run fail होता है।
+- Model एक बार load होता है; हर turn के लिए दोबारा load नहीं किया जाता।
+- हर generated WAV पर int16 normalization (/32768), finite samples, peak/RMS, silence, 24 kHz mono PCM16 metadata और file-size checks लागू हैं।
+- सभी turns और manifests के बाद ही audio ZIP बनता है; subprocess या ZIP validation fail होने पर Kaggle notebook fail होगी और downstream FFmpeg stage नहीं चलेगी।
+
+**Source change:** production notebook में isolated Python 3.10 parity commit `dca93768affa53eda3b3db0c968fa0693dbc4401`, उसके बाद notebook cell line-boundary और runner corrections commits `c50d25b316ee5f7588870db7506a8c514dfd2043`, `703d98e48dc3da3b6b7ce40f4d2d0abbb0eca70d` और `4d830c623c2f0881ad6339243496621f08166c5f`।
+
+**सीमा:** यह source-level integration है; अभी तक नया production Kaggle run execute नहीं हुआ है। Smoke test का pass होना multi-turn production run का pass होना नहीं है। अगली workflow run से Python 3.13 वाला पुराना IndicF5 path हट जाना चाहिए; log में `/opt/indicf5-py310/bin/python`, Python 3.10 और pinned versions दिखने चाहिए। इसके बाद भी final WAV सुनकर जाँचना होगा।
