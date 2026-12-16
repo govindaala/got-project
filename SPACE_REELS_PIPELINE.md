@@ -7,7 +7,7 @@ The research-only workflow remains available for inexpensive topic/media checks.
 Run `.github/workflows/space-reels-production.yml` manually from branch `feature/space-reels-full-production`.
 
 1. Exa researches a current Space/Nature/Science topic.
-2. Gemini creates a fact-grounded Hindi Reel script and related English visual-search queries.
+2. Gemini 3.5 Flash-Lite creates a fact-grounded Hindi Reel script and related English visual-search queries; Gemini 3.5 Flash is the current-model fallback. A stale configured model is skipped after its 404, without wasting time on a retry.
 3. NASA, Wikimedia Commons and Internet Archive are searched in parallel using the topic and related concepts. Images from all three libraries are de-duplicated and ranked by relevance, resolution/quality and license metadata; the best relevant assets are selected. At least three usable images and one actual MP4 clip are required.
 4. Kaggle GPU runs IndicF5 using the first 12 seconds of repository `aavaj.mp3` as the voice reference. No NVIDIA voice or Piper fallback is used.
 5. FFmpeg renders a vertical 1080×1920 video with transitions including fade, smooth slide, dissolve, wipe and circle reveal. The visual timeline is extended to cover the full narration.
