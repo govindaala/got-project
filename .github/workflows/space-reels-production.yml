@@ -1,4 +1,4 @@
-name: GOT Space Reel — Full Production (Exa + Gemini + IndicF5 + Facebook Page)
+name: GOT Science Reel — Full Production (Exa + Gemini + IndicF5 + Facebook Page)
 on:
   workflow_dispatch:
     inputs:
@@ -133,7 +133,7 @@ jobs:
           cp space_reels_output/script.json kaggle-input/script.json
           python - <<'PY'
           import json,os
-          json.dump({'title':'GOT Space Reel IndicF5 Input','id':os.environ['KAGGLE_USERNAME']+'/got-space-reel-indicf5-input','licenses':[{'name':'other'}],'isPrivate':True},open('kaggle-input/dataset-metadata.json','w'))
+          json.dump({'title':'GOT Science Reel IndicF5 Input','id':os.environ['KAGGLE_USERNAME']+'/got-space-reel-indicf5-input','licenses':[{'name':'other'}],'isPrivate':True},open('kaggle-input/dataset-metadata.json','w'))
           PY
           python - <<'PY'
           import pathlib
@@ -178,7 +178,7 @@ jobs:
           cp notebooks/space_reel_indicf5.ipynb kaggle-kernel/notebook.ipynb
           python - <<'PY'
           import json,os
-          json.dump({'id':os.environ['KAGGLE_USERNAME']+'/got-space-reel-indicf5','title':'GOT Space Reel IndicF5','code_file':'notebook.ipynb','language':'python','kernel_type':'notebook','is_private':True,'enable_gpu':True,'enable_internet':True,'dataset_sources':[os.environ['KAGGLE_USERNAME']+'/got-space-reel-indicf5-input',os.environ['KAGGLE_USERNAME']+'/got-indicf5-hf-token-private'],'competition_sources':[],'kernel_sources':[]},open('kaggle-kernel/kernel-metadata.json','w'))
+          json.dump({'id':os.environ['KAGGLE_USERNAME']+'/got-space-reel-indicf5','title':'GOT Science Reel IndicF5','code_file':'notebook.ipynb','language':'python','kernel_type':'notebook','is_private':True,'enable_gpu':True,'enable_internet':True,'dataset_sources':[os.environ['KAGGLE_USERNAME']+'/got-space-reel-indicf5-input',os.environ['KAGGLE_USERNAME']+'/got-indicf5-hf-token-private'],'competition_sources':[],'kernel_sources':[]},open('kaggle-kernel/kernel-metadata.json','w'))
           PY
           KERNEL="$KAGGLE_USERNAME/got-space-reel-indicf5"
           # Kaggle may return a malformed response after accepting a kernel push.
