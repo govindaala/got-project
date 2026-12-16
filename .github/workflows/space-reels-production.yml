@@ -56,6 +56,12 @@ jobs:
           name: got-space-reel-source-${{ github.run_number }}
           path: space_reels_output/
           retention-days: 14
+      - name: Preserve lightweight IndicF5 script input
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-space-reel-script-${{ github.run_number }}
+          path: space_reels_output/script.json
+          retention-days: 1
   indicf5-audio-and-render:
     needs: research-and-media
     runs-on: ubuntu-latest
@@ -63,9 +69,10 @@ jobs:
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - name: Download script only for IndicF5 input
+        uses: actions/download-artifact@v4
         with:
-          name: got-space-reel-source-${{ github.run_number }}
+          name: got-space-reel-script-${{ github.run_number }}
           path: space_reels_output
       - name: Install FFmpeg before reference-audio extraction
         run: |
@@ -161,6 +168,11 @@ jobs:
           test -n "$WAV" || (echo "::error::Kaggle completed without narration.wav" && exit 1)
           cp "$WAV" space_reels_output/narration.wav
           cp "$(dirname "$WAV")/audio_manifest.json" space_reels_output/audio_manifest.json
+      - name: Download research media for GitHub-side rendering only
+        uses: actions/download-artifact@v4
+        with:
+          name: got-space-reel-source-${{ github.run_number }}
+          path: space_reels_output
       - name: Render and validate final vertical Reel
         run: |
           set -euo pipefail
