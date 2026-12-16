@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Research and rank rights-aware NASA, Wikimedia Commons and Internet Archive media for Hindi science Reels.
 
-This stage deliberately stops before TTS/render/publishing unless a validated
-IndicF5 WAV is supplied. It never substitutes a still image for a missing clip.
+This stage creates a science-news script and visual storyboard, then searches
+rights-aware image/video libraries. Still images are a supported video fallback.
 """
 from __future__ import annotations
 import argparse, json, os, re, sys, time
@@ -125,6 +125,9 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
                 raise ValueError("Gemini script JSON is missing required fields.")
             words = len(obj["narration"].split())
             if not 125 <= words <= 145: raise ValueError(f"IndicF5 narration must contain 125-145 words; got {words}.")
+            sentences = [x.strip() for x in re.split(r"(?<=[।?!])\s*", obj["narration"]) if x.strip()]
+            longest_sentence = max((len(x.split()) for x in sentences), default=0)
+            if longest_sentence > 20: raise ValueError(f"IndicF5 sentence too long: {longest_sentence} words; keep each sentence at 8-14 words and never over 20.")
             if _topic_is_duplicate(obj["topic"], history): raise ValueError("Gemini selected a previously published or near-duplicate topic.")
             if not isinstance(obj.get("hashtags"), list): raise ValueError("hashtags must be a JSON array.")
             obj["model_used"] = model
@@ -562,7 +565,10 @@ def render(script: dict, media: list[dict], audio_path: Path):
     sequence = sequence[:count_needed]
     inputs = []
     for p, is_image in sequence:
-        inputs += ["-stream_loop", "-1", "-i", str(p)]
+        if is_image:
+            inputs += ["-loop", "1", "-framerate", "30", "-i", str(p)]
+        else:
+            inputs += ["-stream_loop", "-1", "-i", str(p)]
     inputs += ["-i", str(audio_path)]
     count = len(sequence)
     filters = []
@@ -571,7 +577,7 @@ def render(script: dict, media: list[dict], audio_path: Path):
         if is_image:
             # Ken Burns movement keeps still-image scenes visually alive.
             if i % 3 == 0:
-                motion = "zoompan=z='min(zoom+0.0012,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=150:s=1080x1920:fps=30"
+                motion = "zoompan=z='min(zoom+0.0012,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
             elif i % 3 == 1:
                 motion = "zoompan=z='if(eq(on,1),1.12,max(1.0,zoom-0.0012))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=150:s=1080x1920:fps=30"
             else:
