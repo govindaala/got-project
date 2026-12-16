@@ -111,6 +111,7 @@ jobs:
         id: reuse_check
         env:
           REQUESTED_DURATION: ${{ inputs.duration_minutes }}
+          REQUESTED_MAX_TURNS: ${{ inputs.max_turns }}
           PREVIOUS_RUN_ID: ${{ steps.previous_discussion.outputs.run_id }}
           PREVIOUS_ARTIFACT_TYPE: ${{ steps.previous_discussion.outputs.artifact_type }}
         run: |
@@ -130,7 +131,7 @@ jobs:
                       reusable = (
                           data.get("source_topic") == expected_topic
                           and int(data.get("target_duration_minutes", -1)) == int(os.environ["REQUESTED_DURATION"])
-                          and len(data.get("turns", [])) >= 4
+                          and 4 <= len(data.get("turns", [])) <= int(os.environ["REQUESTED_MAX_TURNS"])
                           and (root / "browser_screenshots").is_dir()
                           and (root / "voice_samples" / "gemini_reference.wav").is_file()
                           and (root / "voice_samples" / "nvidia_reference.wav").is_file()
@@ -140,7 +141,7 @@ jobs:
                       core_reuse = (
                           data.get("source_topic") == expected_topic
                           and int(data.get("target_duration_minutes", -1)) == int(os.environ["REQUESTED_DURATION"])
-                          and len(data.get("turns", [])) >= 4
+                          and 4 <= len(data.get("turns", [])) <= int(os.environ["REQUESTED_MAX_TURNS"])
                       )
                   elif os.environ.get("PREVIOUS_ARTIFACT_TYPE") == "checkpoint" and checkpoint_path.is_file():
                       data = json.loads(checkpoint_path.read_text(encoding="utf-8"))
