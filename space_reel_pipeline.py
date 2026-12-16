@@ -124,7 +124,7 @@ def collect_media(topic: str, search_queries: list[str] | None = None) -> list[d
     # help find relevant visuals when NASA has no exact-keyword match.
     queries = []
     for query in [topic, *(search_queries or [])]:
-        query = re.sub(r"\\s+", " ", str(query)).strip()
+        query = re.sub(r"\s+", " ", str(query)).strip()
         if query and query.casefold() not in {x.casefold() for x in queries}:
             queries.append(query)
     if not queries:
