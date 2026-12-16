@@ -114,6 +114,10 @@ jobs:
           ffmpeg -y -hide_banner -loglevel error -i aavaj.mp3 -ss 0 -t 12 -ac 1 -ar 24000 kaggle-input/voice_reference.wav
           cp space_reels_output/script.json kaggle-input/script.json
           python - <<'PY'
+          import json,os
+          json.dump({'title':'GOT Space Reel IndicF5 Input','id':os.environ['KAGGLE_USERNAME']+'/got-space-reel-indicf5-input','licenses':[{'name':'other'}],'isPrivate':True},open('kaggle-input/dataset-metadata.json','w'))
+          PY
+          python - <<'PY'
           import pathlib
           root=pathlib.Path('kaggle-input')
           expected={'dataset-metadata.json','script.json','voice_reference.wav'}
@@ -124,10 +128,6 @@ jobs:
           print('KAGGLE_INPUT_ALLOWLIST_PASS:', sorted(actual), 'bytes=', total)
           if total > 5*1024*1024:
               raise SystemExit(f'KAGGLE_INPUT_TOO_LARGE: {total} bytes; expected under 5 MiB')
-          PY
-          python - <<'PY'
-          import json,os
-          json.dump({'title':'GOT Space Reel IndicF5 Input','id':os.environ['KAGGLE_USERNAME']+'/got-space-reel-indicf5-input','licenses':[{'name':'other'}],'isPrivate':True},open('kaggle-input/dataset-metadata.json','w'))
           PY
           DATASET="$KAGGLE_USERNAME/got-space-reel-indicf5-input"
           if kaggle datasets status "$DATASET" >/dev/null 2>&1; then kaggle datasets version -p kaggle-input -m "Space Reel run ${{ github.run_number }}" --dir-mode zip; else kaggle datasets create -p kaggle-input -r zip; fi
