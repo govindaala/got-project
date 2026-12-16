@@ -134,10 +134,14 @@ def _terms(text: str) -> set[str]:
 
 def _relevance(title: str, description: str, queries: list[str]) -> float:
     haystack = _terms((title or "") + " " + (description or ""))
-    query_terms = set().union(*(_terms(q) for q in queries)) if queries else set()
-    if not query_terms:
-        return 0.0
-    return len(haystack & query_terms) / max(1, len(query_terms))
+    # Score against the best matching individual search phrase. Combining every
+    # phrase into one giant denominator unfairly penalizes relevant niche assets.
+    phrase_scores = []
+    for query in queries:
+        terms = _terms(query)
+        if terms:
+            phrase_scores.append(len(haystack & terms) / len(terms))
+    return max(phrase_scores, default=0.0)
 
 
 def _nasa_search_all(queries: list[str]) -> tuple[list[dict], list[dict]]:
