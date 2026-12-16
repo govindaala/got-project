@@ -15,20 +15,26 @@ def probe_duration(path):
 def quote_concat(path):
     return str(path.resolve()).replace("'","'\\''")
 
-def find_pages(screen_dir, item, vertical):
+def find_pages(artifact_dir, item, vertical):
+    # GitHub artifact download can preserve an extra parent directory depending
+    # on how the artifact was uploaded. Search recursively from the artifact root
+    # instead of assuming browser_screenshots is exactly one directory deep.
     prefix="reel_turn_" if vertical else "turn_"
     stem="{}{:02d}_{}".format(prefix,int(item["turn"]),item["speaker"].lower())
-    pages=sorted(screen_dir.glob(stem+"_page_*.png"))
+    pages=sorted(artifact_dir.rglob(stem+"_page_*.png"))
     if pages: return pages
-    one=screen_dir/(stem+".png")
-    if one.exists(): return [one]
-    raise FileNotFoundError("Missing browser screenshot for turn {}: {}".format(item["turn"],stem))
+    singles=sorted(artifact_dir.rglob(stem+".png"))
+    if singles: return [singles[0]]
+    available=sorted(p.name for p in artifact_dir.rglob("*.png"))
+    raise FileNotFoundError(
+        "Missing browser screenshot for turn {}: {}. Artifact root: {}. PNG files found: {}. First names: {}".format(
+            item["turn"],stem,artifact_dir,len(available),available[:12]))
 
 def make_segment(item, audio_dir, screen_dir, work_dir, vertical=False, output=None):
     audio=audio_dir/"audio"/item["audio_file"]
     if not audio.exists(): audio=audio_dir/item["audio_file"]
     if not audio.exists(): raise FileNotFoundError("Missing F5 WAV: "+str(audio))
-    pages=find_pages(screen_dir,item,vertical)
+    pages=find_pages(screen_dir.parent,item,vertical)
     duration=probe_duration(audio)
     each=duration/len(pages)
     listing=work_dir/("slides_{:03d}_{}.txt".format(int(item["turn"]),"v" if vertical else "h"))
@@ -53,7 +59,7 @@ def main():
     ap.add_argument("--output-dir",required=True)
     a=ap.parse_args()
     artifact=Path(a.artifact_dir); audio_dir=Path(a.audio_dir); out=Path(a.output_dir)
-    screen=artifact/"browser_screenshots"
+    screen=artifact/"browser_screenshots"\n    print("SCREENSHOT_SEARCH_ROOT:",artifact.resolve(),"direct_folder_exists:",screen.is_dir(),"png_count:",len(list(artifact.rglob("*.png"))))
     out.mkdir(parents=True,exist_ok=True)
     manifest=json.loads((audio_dir/"audio_manifest.json").read_text(encoding="utf-8"))
     if not manifest: raise RuntimeError("F5 audio manifest is empty.")
