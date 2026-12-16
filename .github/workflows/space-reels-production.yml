@@ -1,0 +1,224 @@
+name: GOT Space Reel — Full Production (Exa + Gemini + IndicF5 + Facebook Page)
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the finished Reel to the configured Facebook Page
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: got-space-reel-production
+  cancel-in-progress: false
+jobs:
+  research-and-media:
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 30
+    outputs:
+      topic: ${{ steps.script.outputs.topic }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install research dependencies
+        run: python -m pip install --disable-pip-version-check google-genai requests
+      - name: Discover topic, write Hindi script, collect relevant NASA visuals
+        id: script
+        env:
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-2.5-flash
+        run: |
+          set -euo pipefail
+          test -n "$EXA_API_KEY" || (echo "::error::EXA_API_KEY missing in YT_TOKEN_ID" && exit 1)
+          test -n "$GEMINI_API_KEY" || (echo "::error::GEMINI_API_KEY missing in YT_TOKEN_ID" && exit 1)
+          python -m py_compile space_reel_pipeline.py
+          python - <<'PY'
+          import space_reel_pipeline as p, json, pathlib, os
+          p.OUT.mkdir(exist_ok=True)
+          research=p.exa_topic()
+          (p.OUT/'exa_research.json').write_text(json.dumps(research,ensure_ascii=False,indent=2),encoding='utf-8')
+          script=p.make_script(research)
+          (p.OUT/'script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
+          media=p.collect_media(script['topic'],script.get('visual_search_queries',[]))
+          (p.OUT/'media_manifest.json').write_text(json.dumps(media,ensure_ascii=False,indent=2),encoding='utf-8')
+          print('TOPIC:',script['topic'])
+          PY
+          echo "topic=$(python -c "import json;print(json.load(open('space_reels_output/script.json'))['topic'].replace('%','%25').replace('\n','%0A'))")" >> "$GITHUB_OUTPUT"
+      - name: Preserve research and media package
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-space-reel-source-${{ github.run_number }}
+          path: space_reels_output/
+          retention-days: 14
+  indicf5-audio-and-render:
+    needs: research-and-media
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: got-space-reel-source-${{ github.run_number }}
+          path: space_reels_output
+      - name: Configure Kaggle API
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
+        run: |
+          set -euo pipefail
+          test -n "$KAGGLE_USERNAME" || (echo "::error::KAGGLE_USERNAME missing" && exit 1)
+          test -n "$KAGGLE_CREDENTIAL" || (echo "::error::KAGGLE_KEY1 missing" && exit 1)
+          python -m pip install --disable-pip-version-check kaggle
+          mkdir -p "$HOME/.kaggle"
+          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then
+            printf '%s' "$KAGGLE_CREDENTIAL" > "$HOME/.kaggle/access_token"; chmod 600 "$HOME/.kaggle/access_token"
+            export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"
+          else
+            python - <<'PY'
+          import json,os
+          p=os.path.expanduser('~/.kaggle/kaggle.json')
+          json.dump({'username':os.environ['KAGGLE_USERNAME'],'key':os.environ['KAGGLE_CREDENTIAL']},open(p,'w'));os.chmod(p,0o600)
+          PY
+            export KAGGLE_KEY="$KAGGLE_CREDENTIAL"
+          fi
+          kaggle quota
+      - name: Prepare 12-second known-good reference and private Kaggle input dataset
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
+        run: |
+          set -euo pipefail
+          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
+          mkdir -p kaggle-input
+          ffmpeg -y -hide_banner -loglevel error -i aavaj.mp3 -ss 0 -t 12 -ac 1 -ar 24000 kaggle-input/voice_reference.wav
+          # Reference transcript is an explicit input to avoid expensive/uncertain Whisper transcription.
+          test -s voice_reference.txt || (echo "::error::voice_reference.txt with verified transcript is required" && exit 1)
+          cp voice_reference.txt kaggle-input/voice_reference.txt
+          cp space_reels_output/script.json kaggle-input/script.json
+          python - <<'PY'
+          import json,os
+          json.dump({'title':'GOT Space Reel IndicF5 Input','id':os.environ['KAGGLE_USERNAME']+'/got-space-reel-indicf5-input','licenses':[{'name':'other'}]},open('kaggle-input/dataset-metadata.json','w'))
+          PY
+          DATASET="$KAGGLE_USERNAME/got-space-reel-indicf5-input"
+          if kaggle datasets status "$DATASET" >/dev/null 2>&1; then kaggle datasets version -p kaggle-input -m "Space Reel run ${{ github.run_number }}" -r zip; else kaggle datasets create -p kaggle-input -r zip; fi
+      - name: Publish HF token to existing private Kaggle token dataset
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
+          HF_TOKEN: ${{ secrets.HUGGING_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$HF_TOKEN" || (echo "::error::HUGGING_TOKEN missing" && exit 1)
+          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
+          mkdir -p kaggle-hf
+          printf '%s' "$HF_TOKEN" > kaggle-hf/hf_token.txt
+          python - <<'PY'
+          import json,os
+          json.dump({'title':'GOT IndicF5 HF Token Private','id':os.environ['KAGGLE_USERNAME']+'/got-indicf5-hf-token-private','licenses':[{'name':'other'}],'isPrivate':True},open('kaggle-hf/dataset-metadata.json','w'))
+          PY
+          DATASET="$KAGGLE_USERNAME/got-indicf5-hf-token-private"
+          if kaggle datasets status "$DATASET" >/dev/null 2>&1; then kaggle datasets version -p kaggle-hf -m "Refresh private IndicF5 token" -r zip; else kaggle datasets create -p kaggle-hf -r zip; fi
+          rm -f kaggle-hf/hf_token.txt
+      - name: Push IndicF5 notebook to Kaggle GPU and wait
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
+        run: |
+          set -euo pipefail
+          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
+          mkdir -p kaggle-kernel
+          cp notebooks/space_reel_indicf5.ipynb kaggle-kernel/notebook.ipynb
+          python - <<'PY'
+          import json,os
+          json.dump({'id':os.environ['KAGGLE_USERNAME']+'/got-space-reel-indicf5','title':'GOT Space Reel IndicF5','code_file':'notebook.ipynb','language':'python','kernel_type':'notebook','is_private':True,'enable_gpu':True,'enable_internet':True,'dataset_sources':[os.environ['KAGGLE_USERNAME']+'/got-space-reel-indicf5-input',os.environ['KAGGLE_USERNAME']+'/got-indicf5-hf-token-private'],'competition_sources':[],'kernel_sources':[]},open('kaggle-kernel/kernel-metadata.json','w'))
+          PY
+          kaggle kernels push -p kaggle-kernel
+          KERNEL="$KAGGLE_USERNAME/got-space-reel-indicf5"
+          complete=0
+          for attempt in $(seq 1 180); do
+            status="$(kaggle kernels status "$KERNEL" 2>&1 || true)"
+            echo "KAGGLE_STATUS_CHECK $attempt: $status"
+            if echo "$status" | grep -Eqi 'COMPLETE'; then complete=1; break; fi
+            if echo "$status" | grep -Eqi 'ERROR|CANCEL'; then kaggle kernels logs "$KERNEL" 2>&1 | tail -n 240 || true; exit 1; fi
+            if [ "$attempt" -eq 180 ]; then echo "::error::Kaggle IndicF5 timed out"; exit 1; fi
+            sleep 30
+          done
+          test "$complete" -eq 1
+          mkdir -p kaggle-output
+          kaggle kernels output "$KERNEL" -p kaggle-output
+          WAV="$(find kaggle-output -type f -name narration.wav -print -quit)"
+          test -n "$WAV" || (echo "::error::Kaggle completed without narration.wav" && exit 1)
+          cp "$WAV" space_reels_output/narration.wav
+          cp "$(dirname "$WAV")/audio_manifest.json" space_reels_output/audio_manifest.json
+      - name: Render and validate final vertical Reel
+        run: |
+          set -euo pipefail
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          python -m pip install --disable-pip-version-check google-genai requests
+          python -m py_compile space_reel_pipeline.py
+          python - <<'PY'
+          import json,pathlib
+          import space_reel_pipeline as p
+          root=pathlib.Path('space_reels_output')
+          script=json.loads((root/'script.json').read_text(encoding='utf-8'))
+          media=json.loads((root/'media_manifest.json').read_text(encoding='utf-8'))
+          # Rewrite paths from downloaded artifact relative to repository root.
+          for item in media: item['file']=str(rootlib:=pathlib.Path(item['file']))
+          out=p.render(script,media,root/'narration.wav')
+          print('FINAL_REEL:',out)
+          PY
+      - name: Upload finished Reel and supporting assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-space-reel-final-${{ github.run_number }}
+          path: space_reels_output/
+          retention-days: 30
+  publish-facebook-page:
+    needs: indicf5-audio-and-render
+    if: ${{ inputs.publish == true }}
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: got-space-reel-final-${{ github.run_number }}
+          path: space_reels_output
+      - name: Publish native Facebook Page Reel
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          FB_PAGE_ID: '300322056968342'
+        run: |
+          set -euo pipefail
+          test -n "$FB_TOKEN" || (echo "::error::FB_TOKEN missing in YT_TOKEN_ID" && exit 1)
+          python - <<'PY'
+          import os,pathlib,requests,json
+          token=os.environ['FB_TOKEN']; page=os.environ['FB_PAGE_ID']; root=pathlib.Path('space_reels_output')
+          video=root/'final_space_reel.mp4'
+          if not video.is_file() or video.stat().st_size<100000: raise SystemExit('Final Reel missing or too small; refusing upload')
+          base='https://graph.facebook.com/v27.0'
+          def post(url,**kwargs):
+              r=requests.post(url,timeout=(30,1800),**kwargs)
+              if not r.ok:
+                  try: msg=r.json().get('error',{}).get('message','Meta API error')
+                  except Exception: msg='Meta API HTTP '+str(r.status_code)
+                  raise RuntimeError(msg)
+              return r.json()
+          start=post(f'{base}/{page}/video_reels',data={'upload_phase':'start','access_token':token})
+          vid=start.get('video_id'); upload_url=start.get('upload_url')
+          if not vid or not upload_url: raise RuntimeError('Meta did not return Reel upload session')
+          with video.open('rb') as f:
+              response=requests.post(upload_url,data=f,headers={'Authorization':'OAuth '+token,'offset':'0','file_size':str(video.stat().st_size),'Content-Type':'application/octet-stream'},timeout=(30,1800))
+          if not response.ok: raise RuntimeError('Meta video transfer failed HTTP '+str(response.status_code))
+          finish=post(f'{base}/{page}/video_reels',data={'upload_phase':'finish','video_id':vid,'video_state':'PUBLISHED','description':json.loads((root/'script.json').read_text())['caption']+'\n\n'+' '.join(json.loads((root/'script.json').read_text()).get('hashtags',[])),'access_token':token})
+          print('FACEBOOK_PAGE_REEL_PUBLISHED:',vid)
+          print('META_FINISH_RESPONSE:',json.dumps(finish)[:1000])
+          PY
