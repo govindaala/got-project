@@ -210,7 +210,7 @@ jobs:
                   raise RuntimeError(msg)
               return r.json()
           start=post(f'{base}/{page}/video_reels',data={'upload_phase':'start','access_token':token})
-          vid=start.get('video_id'); upload_url=start.get('upload_url')
+          vid=start.get('video_id'); upload_url=start.get('upload_url') or (f'https://rupload.facebook.com/video-upload/v27.0/{vid}' if vid else None)
           if not vid or not upload_url: raise RuntimeError('Meta did not return Reel upload session')
           with video.open('rb') as f:
               response=requests.post(upload_url,data=f,headers={'Authorization':'OAuth '+token,'offset':'0','file_size':str(video.stat().st_size),'Content-Type':'application/octet-stream'},timeout=(30,1800))
