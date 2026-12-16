@@ -54,32 +54,43 @@ def make_script(research: dict) -> dict:
         raise RuntimeError("GEMINI_API_KEY is missing.")
     client = genai.Client(api_key=key)
     prompt = (
-        "आप हिंदी में 45-60 सेकंड की तथ्य-जाँची हुई Facebook Reel लिखें। "
-        "केवल दिए गए शोध पर आधारित रहें; अपुष्ट दावे, सनसनी और काल्पनिक तारीख/आँकड़े न जोड़ें। "
-        "ऐसा एक विषय चुनें जिसके लिए NASA Images and Video Library में दृश्य उपलब्ध हों। "
-        "JSON object लौटाएँ: topic, title (अधिकतम 80 अक्षर), narration (110-140 हिंदी शब्द), "
-        "caption (2-3 वाक्य), hashtags (5-8), source_notes, visual_search_queries (8-12 छोटे English search queries). "
-        "सभी source_urls शोध से ही लें। "
-        "Research:\n" + json.dumps(research, ensure_ascii=False)
+        "आप एक अनुभवी हिंदी विज्ञान-कथावाचक हैं। IndicF5 TTS के लिए 45-60 सेकंड की बोलने योग्य स्क्रिप्ट लिखें। "
+        "लक्ष्य 90-110 शब्द रखें; हर वाक्य छोटा, साफ और स्वाभाविक हो। "
+        "शुरुआत 1 छोटे आकर्षक सवाल/हुक से करें, फिर तथ्य सरल क्रम में समझाएँ और अंत में याद रहने वाली पंक्ति दें। "
+        "देवनागरी हिंदी का प्रयोग करें; अंग्रेज़ी शब्दों, संक्षिप्त रूपों, कठिन वैज्ञानिक नामों और कोष्ठकों से बचें। "
+        "जरूरी विदेशी/वैज्ञानिक नाम का आसान हिंदी उच्चारण देवनागरी में लिखें; अंक, तारीख और इकाइयाँ शब्दों में लिखें। "
+        "एक वाक्य में एक मुख्य विचार रखें; अल्पविराम कम और पूर्ण विराम/प्रश्नवाचक विराम का सही उपयोग करें। "
+        "शीर्षक या बुलेट narration में न डालें। स्क्रिप्ट में दृश्य निर्देश, इमोजी, हैशटैग या स्रोत-सूची न रखें। "
+        "दिए गए शोध से बाहर तथ्य न जोड़ें; अपुष्ट दावे न करें। "
+        "JSON object लौटाएँ: topic, title (अधिकतम 80 अक्षर), narration (90-110 शब्द), "
+        "caption (2-3 छोटे वाक्य), hashtags (5-8), source_notes, visual_search_queries (8-12 छोटे English search queries). "
+        "सभी source_urls शोध से ही लें।\nResearch:\n" + json.dumps(research, ensure_ascii=False)
     )
     last = None
     for model in [os.getenv("GEMINI_MODEL", "gemini-2.5-flash"), "gemini-2.5-flash-lite"]:
         try:
             result = client.models.generate_content(
                 model=model, contents=prompt,
-                config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.35)
+                config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.25)
             )
             obj = json.loads((result.text or "").strip())
             required = ("topic", "title", "narration", "caption")
             if any(not str(obj.get(k, "")).strip() for k in required):
                 raise ValueError("Gemini returned incomplete script fields.")
+            words = len(obj["narration"].split())
+            if not 85 <= words <= 120:
+                raise ValueError(f"IndicF5 narration must contain 85-120 words, got {words}.")
             if not isinstance(obj.get("hashtags"), list):
                 raise ValueError("Gemini hashtags must be a JSON array.")
+            if not isinstance(obj.get("visual_search_queries"), list):
+                obj["visual_search_queries"] = [obj["topic"]]
             obj["model_used"] = model
+            obj["narration_word_count"] = words
+            obj["tts_style"] = "Hindi conversational; short sentences; Devanagari pronunciation; numbers written as words"
             return obj
         except Exception as exc:
             last = exc
-            print("GEMINI_MODEL_FAILED:", model, type(exc).__name__, flush=True)
+            print("GEMINI_MODEL_FAILED:", model, type(exc).__name__, str(exc)[:180], flush=True)
             time.sleep(5)
     raise RuntimeError("Gemini script generation failed on both configured models.") from last
 
@@ -117,74 +128,242 @@ def nasa_video_download(item: dict, destination: Path) -> dict | None:
     return None
 
 
-def collect_media(topic: str, search_queries: list[str] | None = None) -> list[dict]:
-    media_dir = OUT / "media"
-    media_dir.mkdir(parents=True, exist_ok=True)
-    records = []
-    # Exact phrase is only the first search. Related scientific concepts and synonyms
-    # help find relevant visuals when NASA has no exact-keyword match.
-    queries = []
-    for query in [topic, *(search_queries or [])]:
-        query = re.sub(r"\s+", " ", str(query)).strip()
-        if query and query.casefold() not in {x.casefold() for x in queries}:
-            queries.append(query)
-    if not queries:
-        queries = [topic]
-    image_seen, video_seen = set(), set()
-    image_items, video_items = [], []
+def _terms(text: str) -> set[str]:
+    return {x.lower() for x in re.findall(r"[a-z0-9]{3,}|[\\u0900-\\u097f]{3,}", text or "")}
+
+
+def _relevance(title: str, description: str, queries: list[str]) -> float:
+    haystack = _terms((title or "") + " " + (description or ""))
+    query_terms = set().union(*(_terms(q) for q in queries)) if queries else set()
+    if not query_terms:
+        return 0.0
+    return len(haystack & query_terms) / max(1, len(query_terms))
+
+
+def _nasa_search_all(queries: list[str]) -> tuple[list[dict], list[dict]]:
+    images, videos, seen_i, seen_v = [], [], set(), set()
+    for query in queries[:12]:
+        for kind, target, seen in [("image", images, seen_i), ("video", videos, seen_v)]:
+            try:
+                for item in nasa_items(query, kind):
+                    nasa_id = (item.get("data") or [{}])[0].get("nasa_id")
+                    if nasa_id and nasa_id not in seen:
+                        seen.add(nasa_id); target.append(item)
+            except Exception as exc:
+                print("NASA_QUERY_FAILED:", query, type(exc).__name__, flush=True)
+        if len(images) >= 20 and len(videos) >= 8:
+            break
+    return images, videos
+
+
+def _commons_search_all(queries: list[str]) -> list[dict]:
+    found, seen = [], set()
+    endpoint = "https://commons.wikimedia.org/w/api.php"
     for query in queries[:12]:
         try:
-            for item in nasa_items(query, "image"):
-                nasa_id = (item.get("data") or [{}])[0].get("nasa_id")
-                if nasa_id and nasa_id not in image_seen:
-                    image_seen.add(nasa_id)
-                    image_items.append(item)
-            for item in nasa_items(query, "video"):
-                nasa_id = (item.get("data") or [{}])[0].get("nasa_id")
-                if nasa_id and nasa_id not in video_seen:
-                    video_seen.add(nasa_id)
-                    video_items.append(item)
+            data = get_json(endpoint, params={
+                "action": "query", "generator": "search",
+                "gsrsearch": query, "gsrnamespace": 6, "gsrlimit": 30,
+                "prop": "imageinfo", "iiprop": "url|size|extmetadata",
+                "iiurlwidth": 1800, "format": "json"
+            })
+            for page in (data.get("query", {}).get("pages", {}) or {}).values():
+                info = (page.get("imageinfo") or [{}])[0]
+                url = info.get("thumburl") or info.get("url")
+                original = info.get("url", "")
+                if not url or not original or original in seen:
+                    continue
+                ext = Path(urlparse(original).path).suffix.lower()
+                if ext not in {".jpg", ".jpeg", ".png", ".webp"}:
+                    continue
+                meta = info.get("extmetadata", {}) or {}
+                license_name = (meta.get("LicenseShortName") or {}).get("value", "")
+                if not license_name:
+                    continue
+                seen.add(original)
+                found.append({
+                    "source": "Wikimedia Commons", "title": page.get("title", ""),
+                    "url": original, "download_url": url, "width": info.get("width", 0),
+                    "height": info.get("height", 0), "license": re.sub("<[^>]+>", "", license_name),
+                    "artist": re.sub("<[^>]+>", "", (meta.get("Artist") or {}).get("value", ""))[:300],
+                    "description": re.sub("<[^>]+>", " ", (meta.get("ImageDescription") or {}).get("value", ""))[:600]
+                })
         except Exception as exc:
-            print("NASA_QUERY_FAILED:", query, type(exc).__name__, flush=True)
-        if len(image_items) >= 12 and len(video_items) >= 5:
-            break
-    print("NASA_VISUAL_SEARCH_QUERIES:", json.dumps(queries[:12], ensure_ascii=False), flush=True)
-    # Collect a broad candidate pool, then validate the actual downloadable files.
-    for item in image_items[:30]:
-        data = item.get("data", [{}])[0]
-        links = item.get("links", [])
-        url = next((x.get("href") for x in links if x.get("rel") == "preview" and x.get("href")), None)
-        if not url:
-            continue
-        ext = Path(urlparse(url).path).suffix.lower()
-        if ext not in {".jpg", ".jpeg", ".png"}:
-            continue
-        dest = media_dir / f"nasa_image_{len([r for r in records if r['media_type']=='image'])+1:02d}{ext}"
+            print("WIKIMEDIA_QUERY_FAILED:", query, type(exc).__name__, flush=True)
+    return found
+
+
+def _archive_search_all(queries: list[str]) -> tuple[list[dict], list[dict]]:
+    images, videos, seen = [], [], set()
+    endpoint = "https://archive.org/advancedsearch.php"
+    for query in queries[:10]:
         try:
-            response = SESSION.get(url, timeout=60); response.raise_for_status()
-            if len(response.content) < 20_000:
-                continue
-            dest.write_bytes(response.content)
-            records.append({"file": str(dest.relative_to(ROOT)), "nasa_id": data.get("nasa_id"),
-                "title": data.get("title",""), "url": url, "bytes": len(response.content),
-                "media_type": "image", "source": "NASA Image and Video Library",
-                "rights_note": "NASA media; verify embedded third-party credits before reuse."})
+            data = get_json(endpoint, params={
+                "q": f'({query}) AND (mediatype:image OR mediatype:movies)',
+                "fl[]": ["identifier", "title", "description", "mediatype"],
+                "rows": 25, "page": 1, "output": "json"
+            })
+            for doc in data.get("response", {}).get("docs", []):
+                ident = doc.get("identifier")
+                if not ident or ident in seen:
+                    continue
+                seen.add(ident)
+                try:
+                    meta = get_json(f"https://archive.org/metadata/{requests.utils.quote(ident, safe='')}")
+                    md = meta.get("metadata", {}) or {}
+                    rights = str(md.get("licenseurl") or md.get("rights") or "").strip()
+                    if not rights:
+                        continue
+                    files = meta.get("files", []) or []
+                    candidates = []
+                    for file in files:
+                        name = file.get("name", "")
+                        ext = Path(name).suffix.lower()
+                        if ext in {".jpg", ".jpeg", ".png", ".webp", ".mp4"} and not file.get("private"):
+                            candidates.append(file)
+                    for file in candidates:
+                        ext = Path(file["name"]).suffix.lower()
+                        record = {
+                            "source": "Internet Archive", "identifier": ident,
+                            "title": str(doc.get("title", ""))[:300],
+                            "description": str(doc.get("description", ""))[:700],
+                            "url": f"https://archive.org/download/{ident}/{requests.utils.quote(file['name'])}",
+                            "license": rights, "bytes": int(file.get("size", 0) or 0),
+                            "media_type": "video" if ext == ".mp4" else "image"
+                        }
+                        (videos if ext == ".mp4" else images).append(record)
+                        if len(images) >= 30 and len(videos) >= 12:
+                            break
+                except Exception as exc:
+                    print("ARCHIVE_METADATA_FAILED:", ident, type(exc).__name__, flush=True)
         except Exception as exc:
-            print("NASA_IMAGE_DOWNLOAD_FAILED:", type(exc).__name__, flush=True)
-    for item in video_items[:30]:
-        data = item.get("data", [{}])[0]
-        nasa_id = data.get("nasa_id", "clip")
-        dest = media_dir / f"nasa_video_{len([r for r in records if r['media_type']=='video'])+1:02d}.mp4"
-        record = nasa_video_download(item, dest)
-        if record:
-            record["file"] = str(dest.relative_to(ROOT))
-            records.append(record)
-            if len([r for r in records if r["media_type"] == "video"]) >= 2:
-                break
+            print("ARCHIVE_QUERY_FAILED:", query, type(exc).__name__, flush=True)
+        if len(images) >= 30 and len(videos) >= 12:
+            break
+    return images, videos
+
+
+def _download_record(record: dict, destination: Path) -> dict | None:
+    url = record.get("download_url") or record.get("url")
+    try:
+        with SESSION.get(url, stream=True, timeout=(20, 120)) as response:
+            response.raise_for_status()
+            total = 0
+            with destination.open("wb") as handle:
+                for chunk in response.iter_content(1024 * 1024):
+                    if chunk:
+                        handle.write(chunk); total += len(chunk)
+            minimum = 100_000 if record["media_type"] == "video" else 25_000
+            if total < minimum:
+                destination.unlink(missing_ok=True); return None
+        record["file"] = str(destination.relative_to(ROOT))
+        record["downloaded_bytes"] = total
+        return record
+    except Exception as exc:
+        destination.unlink(missing_ok=True)
+        print("MEDIA_DOWNLOAD_FAILED:", record.get("source"), type(exc).__name__, flush=True)
+        return None
+
+
+def collect_media(topic: str, search_queries: list[str] | None = None) -> list[dict]:
+    from concurrent.futures import ThreadPoolExecutor
+    media_dir = OUT / "media"
+    media_dir.mkdir(parents=True, exist_ok=True)
+    queries, seen = [], set()
+    for query in [topic, *(search_queries or [])]:
+        query = re.sub(r"\\s+", " ", str(query)).strip()
+        if query and query.casefold() not in seen:
+            queries.append(query); seen.add(query.casefold())
+    queries = queries[:12] or [topic]
+    print("PARALLEL_MEDIA_SEARCH: NASA + Wikimedia Commons + Internet Archive", flush=True)
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        nasa_future = pool.submit(_nasa_search_all, queries)
+        commons_future = pool.submit(_commons_search_all, queries)
+        archive_future = pool.submit(_archive_search_all, queries)
+        nasa_images, nasa_videos = nasa_future.result()
+        commons_images = commons_future.result()
+        archive_images, archive_videos = archive_future.result()
+
+    image_candidates = []
+    for item in nasa_images:
+        data = (item.get("data") or [{}])[0]
+        url = next((x.get("href") for x in item.get("links", []) if x.get("rel") == "preview" and x.get("href")), "")
+        width, height = int(data.get("width") or 0), int(data.get("height") or 0)
+        if url and Path(urlparse(url).path).suffix.lower() in {".jpg", ".jpeg", ".png"}:
+            image_candidates.append({
+                "source": "NASA Image and Video Library", "title": data.get("title", ""),
+                "description": data.get("description", ""), "url": url,
+                "width": width, "height": height, "license": "NASA media; check third-party credits",
+                "media_type": "image", "nasa_id": data.get("nasa_id")
+            })
+    for item in commons_images:
+        item["media_type"] = "image"; image_candidates.append(item)
+    for item in archive_images:
+        image_candidates.append(item)
+
+    for record in image_candidates:
+        record["relevance_score"] = round(_relevance(record.get("title", ""), record.get("description", ""), queries), 4)
+        pixels = int(record.get("width") or 0) * int(record.get("height") or 0)
+        record["quality_score"] = min(1.0, pixels / (2400 * 1600)) if pixels else 0.5
+        record["selection_score"] = round(0.72 * record["relevance_score"] + 0.28 * record["quality_score"], 4)
+    image_candidates.sort(key=lambda x: (x["selection_score"], x.get("width", 0) * x.get("height", 0)), reverse=True)
+
+    # Pick the best relevant candidates across all three libraries, avoiding duplicate hashes/URLs.
+    chosen, urls = [], set()
+    for record in image_candidates:
+        if record["url"] in urls: continue
+        if record["relevance_score"] < 0.015: continue
+        urls.add(record["url"]); chosen.append(record)
+        if len(chosen) >= 12: break
+
+    video_candidates = []
+    for item in nasa_videos:
+        data = (item.get("data") or [{}])[0]
+        ident = data.get("nasa_id")
+        if ident:
+            video_candidates.append({"source": "NASA Image and Video Library", "title": data.get("title", ""),
+                "description": data.get("description", ""), "nasa_id": ident, "media_type": "video",
+                "license": "NASA media; check third-party credits"})
+    for item in archive_videos:
+        video_candidates.append(item)
+    for record in video_candidates:
+        record["relevance_score"] = round(_relevance(record.get("title", ""), record.get("description", ""), queries), 4)
+    video_candidates.sort(key=lambda x: x["relevance_score"], reverse=True)
+
+    records = []
+    for index, record in enumerate(chosen, 1):
+        ext = Path(urlparse(record.get("url", "")).path).suffix.lower()
+        if ext not in {".jpg", ".jpeg", ".png", ".webp"}: ext = ".jpg"
+        downloaded = _download_record(record, media_dir / f"best_image_{index:02d}{ext}")
+        if downloaded: records.append(downloaded)
+
+    for record in video_candidates:
+        if len([x for x in records if x["media_type"] == "video"]) >= 3: break
+        if record["source"] == "NASA Image and Video Library":
+            ident = record.get("nasa_id")
+            try:
+                manifest = get_json(NASA_ASSET + requests.utils.quote(ident, safe=""))
+                urls = [x.get("href", "") for x in manifest.get("collection", {}).get("items", [])
+                        if str(x.get("href", "")).lower().split("?")[0].endswith(".mp4")]
+                for url in urls:
+                    test = dict(record, url=url)
+                    path = media_dir / f"nasa_clip_{len(records)+1:02d}.mp4"
+                    got = _download_record(test, path)
+                    if got: records.append(got); break
+            except Exception as exc:
+                print("NASA_VIDEO_MANIFEST_FAILED:", type(exc).__name__, flush=True)
+        else:
+            path = media_dir / f"archive_clip_{len(records)+1:02d}.mp4"
+            got = _download_record(record, path)
+            if got: records.append(got)
+
     images = [x for x in records if x["media_type"] == "image"]
     videos = [x for x in records if x["media_type"] == "video"]
-    if len(images) < 3 or not videos:
-        raise RuntimeError(f"Media preflight failed: need >=3 real images and >=1 real video clip; found images={len(images)}, videos={len(videos)}. No still-image substitution allowed.")
+    if len(images) < 3:
+        raise RuntimeError(f"Combined media preflight failed: need >=3 usable images from NASA/Wikimedia/Archive; found {len(images)}.")
+    if not videos:
+        raise RuntimeError("Combined media preflight failed: no real MP4 clip found in NASA or Internet Archive.")
+    print("MEDIA_SELECTION_COUNTS:", json.dumps({s: sum(x["source"] == s for x in records) for s in ["NASA Image and Video Library", "Wikimedia Commons", "Internet Archive"]}), flush=True)
     return records
 
 
