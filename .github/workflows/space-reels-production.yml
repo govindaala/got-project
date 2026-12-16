@@ -27,7 +27,7 @@ jobs:
           python-version: '3.11'
       - name: Install research dependencies
         run: python -m pip install --disable-pip-version-check google-genai requests
-      - name: Discover topic, write Hindi script, collect relevant NASA visuals
+      - name: Discover topic, write IndicF5-friendly Hindi script, search NASA + Wikimedia + Internet Archive in parallel
         id: script
         env:
           EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
