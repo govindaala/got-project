@@ -251,3 +251,24 @@ Final audio/video को successful कहने से पहले:
 ---
 
 **Change policy:** Smoke-test fixes को पहले इसी branch में रखकर test करें। `main` या production branch को बिना स्पष्ट अनुरोध के न बदलें। HF/Kaggle/API secrets को कभी repository में commit न करें।
+
+
+## Production run failure: gated vocab.txt returned 401 (2026-12-16)
+
+The production Kaggle kernel authenticated successfully with `HfApi().whoami(token=HF_TOKEN)`, but model loading then failed while IndicF5's downloaded custom `model.py` called:
+
+```python
+hf_hub_download(config.name_or_path, filename="checkpoints/vocab.txt")
+```
+
+That internal call did not receive the explicit `token` argument passed to `AutoModel.from_pretrained`. A successful `whoami` check proves that the token is valid, but does not by itself prove that a subsequent gated-file request is authenticated or authorized.
+
+Production notebook fix committed on the feature branch:
+- Commit: `ca982b5770f3e04ad118db7962cc5bd5fba1efad`
+- Before model loading, it now calls `login(token=HF_TOKEN, add_to_git_credential=False)`, sets the Hub token environment variables, and explicitly preflights `checkpoints/vocab.txt` using `hf_hub_download(..., token=HF_TOKEN)`.
+- Only after the exact gated vocabulary download succeeds does it load IndicF5.
+- The token itself is never printed.
+
+The same failed run also reported Python 3.13 / NumPy 2.1.3 while the isolated smoke-test notebook uses Python 3.10 / NumPy 1.26.4. This is a separate environment difference, not the traceback's immediate cause. Reassess it if a later failure occurs after the gated-file preflight passes.
+
+**Not yet verified:** the new production authentication fix has been committed but has not yet been run on Kaggle. Do not mark the production audio/video pipeline as successful until the next Kaggle kernel completes and the generated WAVs are listened to and validated.
