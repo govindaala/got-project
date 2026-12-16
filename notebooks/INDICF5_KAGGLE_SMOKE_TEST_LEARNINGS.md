@@ -352,3 +352,20 @@ Correction committed to the feature branch:
 Commit: 0400d07a9bd77b276f1b539e6b3081517d1c3a28 — Pin x-transformers to Torch 2.2 compatible release.
 
 Source JSON and the final notebook install cell were re-read and verified after commit. The next production Kaggle run is still required to prove that the pinned package combination imports and completes actual speech generation; do not mark it successful based only on source inspection.
+
+## Production run #27 — IndicF5 audio succeeded; video render screenshot lookup failed (2026-12-16)
+
+Run #27 (GitHub run ID 49711872967) completed the Gemini/NVIDIA discussion job and the Kaggle render job's model/audio stage. The Kaggle output ZIP was returned to GitHub Actions and the logs show WAV outputs for the discussion. The overall run failed only in the following video-render step, at `podcast/render_hindi_video.py`, with `FileNotFoundError: Missing browser screenshot for turn 1: turn_01_gemini`.
+
+The run's discussion artifact was downloaded and inspected. It contains `browser_screenshots/turn_01_gemini.png` and matching landscape and vertical screenshot files for all 14 turns in that discussion artifact. The renderer's original lookup assumed screenshots were directly inside one exact directory level. The renderer has now been changed to search recursively from the supplied artifact root and to print the screenshot search root, PNG count, and available names if a match is still missing.
+
+Additional input hygiene was added to the production notebook:
+- Before inference, verify that every turn in `discussion.json` has a corresponding landscape screenshot or paginated screenshots. Fail early with a clear discussion/screenshots mismatch instead of generating audio that cannot be rendered.
+- Delete the previous `audio/` output directory before generating the current run, preventing old WAVs from leaking into the new ZIP.
+- Print `INPUT_SCREENSHOT_PREFLIGHT: PASS` when the current discussion and screenshot inputs match.
+
+Commits on `feature/hindi-farmer-insurance-roundtable`:
+- `07bbfb7cdb623f69bdec4b1c2f5d2a3e7fe8146e` — recursive screenshot lookup and better diagnostics in `podcast/render_hindi_video.py`.
+- `3110257c727cccf91f1ed955da2e83a777cc2c53` — screenshot/input preflight and stale audio cleanup in the production notebook.
+
+The 27th run's overall video/reel pipeline is not complete. The next run must show the screenshot preflight passing, then `GITHUB_ACTIONS_FFMPEG_COMPLETE`, and final MP4/Reel files. Do not treat successful IndicF5 WAV generation alone as completion of the video artifact.
