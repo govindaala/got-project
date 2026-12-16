@@ -1,0 +1,53 @@
+name: GOT Space Reel — Research and Media Stage
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: got-space-reel-research
+  cancel-in-progress: false
+
+jobs:
+  research-media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: YT_TOKEN_ID
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install only research-stage dependencies
+        run: python -m pip install --disable-pip-version-check google-genai requests
+      - name: Validate required research credentials
+        env:
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$EXA_API_KEY" || (echo "::error::EXA_API_KEY is missing in YT_TOKEN_ID" && exit 1)
+          test -n "$GEMINI_API_KEY" || (echo "::error::GEMINI_API_KEY is missing in YT_TOKEN_ID" && exit 1)
+          echo "Research credentials present; values are not printed."
+      - name: Install FFmpeg for media and later render validation
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Discover current topic, draft Hindi script, collect real NASA media
+        env:
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-2.5-flash
+        run: |
+          python -m py_compile space_reel_pipeline.py
+          python space_reel_pipeline.py
+      - name: Upload validated research, script and media package
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-space-reel-research-${{ github.run_number }}
+          path: space_reels_output/
+          if-no-files-found: error
+          retention-days: 14
