@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Research and collect rights-aware NASA image/video assets for a Hindi space Reel.
+"""Research and rank rights-aware NASA, Wikimedia Commons and Internet Archive media for Hindi science Reels.
 
 This stage deliberately stops before TTS/render/publishing unless a validated
 IndicF5 WAV is supplied. It never substitutes a still image for a missing clip.
@@ -129,7 +129,7 @@ def nasa_video_download(item: dict, destination: Path) -> dict | None:
 
 
 def _terms(text: str) -> set[str]:
-    return {x.lower() for x in re.findall(r"[a-z0-9]{3,}|[\\u0900-\\u097f]{3,}", text or "")}
+    return {x.lower() for x in re.findall(r"[a-z0-9]{3,}|[\u0900-\u097f]{3,}", text or "")}
 
 
 def _relevance(title: str, description: str, queries: list[str]) -> float:
@@ -271,7 +271,7 @@ def collect_media(topic: str, search_queries: list[str] | None = None) -> list[d
     media_dir.mkdir(parents=True, exist_ok=True)
     queries, seen = [], set()
     for query in [topic, *(search_queries or [])]:
-        query = re.sub(r"\\s+", " ", str(query)).strip()
+        query = re.sub(r"\s+", " ", str(query)).strip()
         if query and query.casefold() not in seen:
             queries.append(query); seen.add(query.casefold())
     queries = queries[:12] or [topic]
