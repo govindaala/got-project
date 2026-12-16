@@ -30,12 +30,12 @@ jobs:
       - name: Discover topic, write IndicF5-friendly Hindi script, search NASA + Wikimedia + Internet Archive in parallel
         id: script
         env:
-          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+          EXA_AI: ${{ secrets.EXA_AI }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-2.5-flash
         run: |
           set -euo pipefail
-          test -n "$EXA_API_KEY" || (echo "::error::EXA_API_KEY missing in YT_TOKEN_ID" && exit 1)
+          test -n "$EXA_AI" || (echo "::error::EXA_AI missing in YT_TOKEN_ID" && exit 1)
           test -n "$GEMINI_API_KEY" || (echo "::error::GEMINI_API_KEY missing in YT_TOKEN_ID" && exit 1)
           python -m py_compile space_reel_pipeline.py
           python - <<'PY'
