@@ -302,7 +302,7 @@ def _nasa_search_all(queries: list[str]) -> tuple[list[dict], list[dict]]:
 def _commons_search_all(queries: list[str]) -> list[dict]:
     found, seen = [], set()
     endpoint = "https://commons.wikimedia.org/w/api.php"
-    for query in queries[:12]:
+    for query in queries[:13]:
         try:
             data = get_json(endpoint, params={
                 "action": "query", "generator": "search",
@@ -486,6 +486,7 @@ def collect_media(topic: str, search_queries: list[str] | None = None) -> list[d
         video_candidates.append(item)
     for record in video_candidates:
         record["relevance_score"] = round(_relevance(record.get("title", ""), record.get("description", ""), queries), 4)
+    video_candidates = [x for x in video_candidates if x["relevance_score"] >= 0.015]
     video_candidates.sort(key=lambda x: x["relevance_score"], reverse=True)
 
     records = []
