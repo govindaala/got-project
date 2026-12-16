@@ -173,8 +173,8 @@ def _fallback_visual_plan(script: dict, research: dict) -> dict:
         # Prefer source-specific English titles when available; use narration excerpts
         # only as a secondary clue so the fallback still targets the actual discovery.
         query_seed = base if base.casefold() != topic.casefold() else topic
-        query = f"{query_seed} {topic} scientific research visual"
-        alternates = [f"{query_seed} science illustration", f"{query_seed} experiment laboratory research visual"]
+        query = f"{query_seed} {topic} scientific research visual scene {i+1}"
+        alternates = [f"{query_seed} science illustration scene {i+1}", f"{query_seed} experiment laboratory research visual"]
         scene = {
             "scene_no": i + 1, "narration_excerpt": excerpt,
             "asset_type": asset_type, "search_query": query,
