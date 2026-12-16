@@ -102,6 +102,11 @@ def make_script(research: dict) -> dict:
                 status = getattr(exc, "code", None) or getattr(exc, "status_code", None)
                 print("GEMINI_MODEL_FAILED:", model, "attempt", attempt + 1,
                       "status", status, type(exc).__name__, str(exc)[:180], flush=True)
+                # If a model ignores the requested narration length, give it one
+                # explicit correction pass before falling through to the next model.
+                if attempt == 0 and isinstance(exc, ValueError) and "must contain" in str(exc):
+                    prompt += "\n\nपिछला उत्तर शब्द-सीमा से छोटा या बड़ा था। narration को दोबारा लिखें: केवल 125-140 अलग-अलग हिंदी शब्द, 60-90 सेकंड की स्वाभाविक वाणी। JSON के बाकी fields भी लौटाएँ।"
+                    continue
                 # A 404/400 is a permanent model/configuration error: move on
                 # immediately. Retry only transient rate-limit/server failures.
                 transient = status == 429 or (isinstance(status, int) and status >= 500)
@@ -372,7 +377,7 @@ def collect_media(topic: str, search_queries: list[str] | None = None) -> list[d
         if downloaded: records.append(downloaded)
 
     for record in video_candidates:
-        if len([x for x in records if x["media_type"] == "video"]) >= 2: break
+        if len([x for x in records if x["media_type"] == "video"]) >= 3: break
         if record["source"] == "NASA Image and Video Library":
             ident = record.get("nasa_id")
             try:
@@ -393,10 +398,12 @@ def collect_media(topic: str, search_queries: list[str] | None = None) -> list[d
 
     images = [x for x in records if x["media_type"] == "image"]
     videos = [x for x in records if x["media_type"] == "video"]
-    if len(images) < 3:
-        raise RuntimeError(f"Combined media preflight failed: need >=3 usable images from NASA/Wikimedia/Archive; found {len(images)}.")
+    if len(images) < 10:
+        raise RuntimeError(f"Combined media preflight failed: target is 10-12 usable images from NASA/Wikimedia/Archive; found {len(images)}. Video is optional, but the visual image minimum is required.")
     if not videos:
-        raise RuntimeError("Combined media preflight failed: no real MP4 clip found in NASA or Internet Archive.")
+        # Still-image sequences are a valid Reel fallback. Never fail research
+        # just because NASA/Archive returned no downloadable MP4 for this topic.
+        print("MEDIA_VIDEO_FALLBACK: no usable MP4 clips; rendering will use selected still images with motion/transitions.", flush=True)
     print("MEDIA_SELECTION_COUNTS:", json.dumps({s: sum(x["source"] == s for x in records) for s in ["NASA Image and Video Library", "Wikimedia Commons", "Internet Archive"]}), flush=True)
     return records
 
@@ -418,7 +425,11 @@ def render(script: dict, media: list[dict], audio_path: Path):
     target = OUT / "final_space_reel.mp4"
     clips = [ROOT / x["file"] for x in media if x["media_type"] == "video"]
     images = [ROOT / x["file"] for x in media if x["media_type"] == "image"]
-    base_sequence = clips[:2] + images[:4]
+    # Lead with up to three real clips, then fill the rest with 10-12 selected stills.
+    # Still images receive motion through the existing FFmpeg transitions.
+    base_sequence = clips[:3] + images[:12]
+    if len(images) < 10:
+        raise RuntimeError(f"Rendering requires at least 10 selected images; found {len(images)}.")
     if not base_sequence:
         raise RuntimeError("No validated visual assets are available for rendering.")
     # Extend the visual timeline to cover the complete narration. Reuse available
@@ -427,7 +438,7 @@ def render(script: dict, media: list[dict], audio_path: Path):
         ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(audio_path)], text=True
     ))
     audio_duration = float(audio_info["format"]["duration"])
-    shot_duration, transition_duration = 8.0, 0.7
+    shot_duration, transition_duration = 5.0, 0.6
     count_needed = max(1, int(__import__("math").ceil((audio_duration - shot_duration) / (shot_duration - transition_duration))) + 1)
     sequence = []
     while len(sequence) < count_needed:
@@ -442,7 +453,7 @@ def render(script: dict, media: list[dict], audio_path: Path):
     filters = []
     labels = []
     for i in range(count):
-        filters.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p,trim=duration=8,settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
+        filters.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p,trim=duration=5,settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
         labels.append(f"[v{i}]")
     # CapCut-style transitions between shots; vary subtle effects rather than forcing one cut style.
     transition_names = ["fade", "smoothleft", "dissolve", "wipeleft", "circleopen"]
