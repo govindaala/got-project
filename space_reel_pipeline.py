@@ -67,32 +67,49 @@ def make_script(research: dict) -> dict:
         "सभी source_urls शोध से ही लें।\nResearch:\n" + json.dumps(research, ensure_ascii=False)
     )
     last = None
-    for model in [os.getenv("GEMINI_MODEL", "gemini-2.5-flash"), "gemini-2.5-flash-lite"]:
-        try:
-            result = client.models.generate_content(
-                model=model, contents=prompt,
-                config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.25)
-            )
-            obj = json.loads((result.text or "").strip())
-            required = ("topic", "title", "narration", "caption")
-            if any(not str(obj.get(k, "")).strip() for k in required):
-                raise ValueError("Gemini returned incomplete script fields.")
-            words = len(obj["narration"].split())
-            if not 85 <= words <= 120:
-                raise ValueError(f"IndicF5 narration must contain 85-120 words, got {words}.")
-            if not isinstance(obj.get("hashtags"), list):
-                raise ValueError("Gemini hashtags must be a JSON array.")
-            if not isinstance(obj.get("visual_search_queries"), list):
-                obj["visual_search_queries"] = [obj["topic"]]
-            obj["model_used"] = model
-            obj["narration_word_count"] = words
-            obj["tts_style"] = "Hindi conversational; short sentences; Devanagari pronunciation; numbers written as words"
-            return obj
-        except Exception as exc:
-            last = exc
-            print("GEMINI_MODEL_FAILED:", model, type(exc).__name__, str(exc)[:180], flush=True)
-            time.sleep(5)
-    raise RuntimeError("Gemini script generation failed on both configured models.") from last
+    # Prefer the low-cost current stable model. Keep an explicitly configured
+    # model first for controlled experiments, but always retain current fallbacks.
+    models = []
+    for candidate in [os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
+                      "gemini-3.5-flash-lite", "gemini-3.5-flash"]:
+        candidate = candidate.strip()
+        if candidate and candidate not in models:
+            models.append(candidate)
+    for model in models:
+        for attempt in range(2):
+            try:
+                result = client.models.generate_content(
+                    model=model, contents=prompt,
+                    config=types.GenerateContentConfig(response_mime_type="application/json")
+                )
+                obj = json.loads((result.text or "").strip())
+                required = ("topic", "title", "narration", "caption")
+                if any(not str(obj.get(k, "")).strip() for k in required):
+                    raise ValueError("Gemini returned incomplete script fields.")
+                words = len(obj["narration"].split())
+                if not 85 <= words <= 120:
+                    raise ValueError(f"IndicF5 narration must contain 85-120 words, got {words}.")
+                if not isinstance(obj.get("hashtags"), list):
+                    raise ValueError("Gemini hashtags must be a JSON array.")
+                if not isinstance(obj.get("visual_search_queries"), list):
+                    obj["visual_search_queries"] = [obj["topic"]]
+                obj["model_used"] = model
+                obj["narration_word_count"] = words
+                obj["tts_style"] = "Hindi conversational; short sentences; Devanagari pronunciation; numbers written as words"
+                return obj
+            except Exception as exc:
+                last = exc
+                status = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+                print("GEMINI_MODEL_FAILED:", model, "attempt", attempt + 1,
+                      "status", status, type(exc).__name__, str(exc)[:180], flush=True)
+                # A 404/400 is a permanent model/configuration error: move on
+                # immediately. Retry only transient rate-limit/server failures.
+                transient = status == 429 or (isinstance(status, int) and status >= 500)
+                if attempt == 0 and transient:
+                    time.sleep(5)
+                    continue
+                break
+    raise RuntimeError(f"Gemini script generation failed on models: {', '.join(models)}.") from last
 
 
 def nasa_items(query: str, media_type: str):
