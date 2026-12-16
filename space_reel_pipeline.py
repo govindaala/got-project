@@ -90,20 +90,26 @@ def _generate_json(prompt: str, label: str) -> tuple[dict, str]:
 
 
 def _normal_topic(value: str) -> str:
-    return " ".join(re.findall(r"[a-z0-9]+|[\u0900-\u097f]+", (value or "").casefold()))
+    stopwords = {"the", "and", "for", "with", "from", "into", "new", "latest", "study", "research", "scientists", "science", "discovery", "breakthrough", "reveals", "finds", "found"}
+    words = re.findall(r"[a-z0-9]+|[\u0900-\u097f]+", (value or "").casefold())
+    return " ".join(x for x in words if x not in stopwords)
 
 
 def _topic_is_duplicate(topic: str, history: list[dict] | list[str]) -> bool:
-    current = set(_normal_topic(topic).split())
+    normalized = _normal_topic(topic)
+    current = set(normalized.split())
     if not current: return False
     for item in history:
         old = item if isinstance(item, str) else str(item.get("topic", "") + " " + item.get("title", ""))
-        previous = set(_normal_topic(old).split())
-        if previous:
-            overlap = len(current & previous) / max(1, min(len(current), len(previous)))
-            if _normal_topic(topic) == _normal_topic(old) or overlap >= 0.78:
-                print("PUBLISHED_TOPIC_DUPLICATE_BLOCKED:", topic, "matches", old, flush=True)
-                return True
+        old_normalized = _normal_topic(old)
+        previous = set(old_normalized.split())
+        shared = len(current & previous)
+        overlap = shared / max(1, min(len(current), len(previous)))
+        # Exact short titles are duplicates; fuzzy matches need at least three
+        # meaningful shared terms to avoid blocking unrelated stories in one field.
+        if normalized == old_normalized or (shared >= 3 and overlap >= 0.75):
+            print("PUBLISHED_TOPIC_DUPLICATE_BLOCKED:", topic, "matches", old, flush=True)
+            return True
     return False
 
 
