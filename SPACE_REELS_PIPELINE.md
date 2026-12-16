@@ -8,7 +8,7 @@ Run `.github/workflows/space-reels-production.yml` manually from branch `feature
 
 1. Exa researches a current Space/Nature/Science topic.
 2. Gemini creates a fact-grounded Hindi Reel script and related English visual-search queries.
-3. NASA Image and Video Library search tries the exact topic and related scientific concepts; asset IDs are de-duplicated. The media preflight requires at least three real images and one actual MP4 clip.
+3. NASA, Wikimedia Commons and Internet Archive are searched in parallel using the topic and related concepts. Images from all three libraries are de-duplicated and ranked by relevance, resolution/quality and license metadata; the best relevant assets are selected. At least three usable images and one actual MP4 clip are required.
 4. Kaggle GPU runs IndicF5 using the first 12 seconds of repository `aavaj.mp3` as the voice reference. No NVIDIA voice or Piper fallback is used.
 5. FFmpeg renders a vertical 1080×1920 video with transitions including fade, smooth slide, dissolve, wipe and circle reveal. The visual timeline is extended to cover the full narration.
 6. The final Reel and source assets are retained as a GitHub Actions artifact.
