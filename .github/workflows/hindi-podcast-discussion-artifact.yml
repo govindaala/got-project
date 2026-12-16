@@ -45,26 +45,6 @@ jobs:
           cache: pip
           cache-dependency-path: podcast/requirements.txt
 
-      - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core
-          python -m pip install --upgrade pip
-          python -m pip install requests google-api-python-client google-auth Pillow indic-transliteration edge-tts 'argostranslate>=1.9.6'
-          python -m pip install playwright
-          python -m playwright install --with-deps chromium
-
-      - name: Validate only the two required AI keys
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          EXA_API_KEY: ${{ secrets.EXA_AI }}
-        run: |
-          test -n "$GEMINI_API_KEY" || (echo "GEMINI_API_KEY missing in YT_TOKEN_ID" && exit 1)
-          test -n "$NVIDIA_API_KEY" || (echo "NVIDIA_API_KEY missing in YT_TOKEN_ID" && exit 1)
-          echo "Gemini and NVIDIA credentials are configured."
-          if [ -n "$EXA_API_KEY" ]; then echo "Exa research is configured; Gemini Google Search is the automatic fallback."; else echo "Exa key is absent; Gemini Google Search fallback will be used."; fi
-
       # Reuse a completed discussion artifact from the latest earlier run on this branch.
       # This prevents paying for Gemini/NVIDIA discussion and screenshots again when Kaggle/FFmpeg failed.
       - name: Find previous completed discussion artifact
@@ -143,6 +123,26 @@ jobs:
               out.write("reusable=" + ("true" if reusable else "false") + "\n")
           PY
 
+      - name: Validate AI keys only when a new discussion is needed
+        if: steps.reuse_check.outputs.reusable != 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          EXA_API_KEY: ${{ secrets.EXA_AI }}
+        run: |
+          test -n "$GEMINI_API_KEY" || (echo "GEMINI_API_KEY missing in YT_TOKEN_ID" && exit 1)
+          test -n "$NVIDIA_API_KEY" || (echo "NVIDIA_API_KEY missing in YT_TOKEN_ID" && exit 1)
+          echo "Gemini and NVIDIA credentials are configured."
+          if [ -n "$EXA_API_KEY" ]; then echo "Exa research is configured; Gemini Google Search is the automatic fallback."; else echo "Exa key is absent; Gemini Google Search fallback will be used."; fi
+
+      - name: Install discussion dependencies only for a new discussion
+        if: steps.reuse_check.outputs.reusable != 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+          python -m pip install --upgrade pip
+          python -m pip install requests google-api-python-client google-auth Pillow indic-transliteration edge-tts 'argostranslate>=1.9.6'
+
       - name: Generate source-language Gemini + NVIDIA discussion and translate to Hindi
         if: steps.reuse_check.outputs.reusable != 'true'
         env:
@@ -166,6 +166,12 @@ jobs:
           path: discussion_artifact/discussion_progress.json
           if-no-files-found: ignore
           retention-days: 7
+
+      - name: Install Chromium only when new screenshots are needed
+        if: steps.reuse_check.outputs.reusable != 'true'
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
 
       - name: Capture translated Hindi discussion screens in Chromium browser
         if: steps.reuse_check.outputs.reusable != 'true'
@@ -361,6 +367,11 @@ jobs:
           python -m zipfile -e "$ZIP_FILE" final-artifact/GOT_Farmer_Roundtable
           cp "$ZIP_FILE" final-artifact/
           echo "KAGGLE_F5_AUDIO_OUTPUT_READY"
+
+      - name: Install FFmpeg for final MP4 and Reels rendering
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
 
       - name: Assemble synced MP4 and Reels with FFmpeg on GitHub Actions
         run: python podcast/render_hindi_video.py --artifact-dir discussion_artifact --audio-dir final-artifact/GOT_Farmer_Roundtable --output-dir final-artifact/video
