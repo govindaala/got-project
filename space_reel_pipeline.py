@@ -176,16 +176,49 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
 def load_published_history() -> list[dict]:
     token = os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN", "")
     repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got-project")
-    if not token:
-        raise RuntimeError("GITHUB_TOKEN is required to read published-topic history.")
+    if not token: raise RuntimeError("GITHUB_TOKEN is required to read published-topic history.")
     url = f"https://api.github.com/repos/{repo}/contents/data/published_science_topics.json"
     response = requests.get(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}, params={"ref": "main"}, timeout=30)
     if response.status_code == 404:
-        return []
-    response.raise_for_status()
-    import base64
-    data = json.loads(base64.b64decode(response.json().get("content", "")).decode("utf-8"))
-    return data.get("published", []) if isinstance(data, dict) else []
+        history = []
+    else:
+        response.raise_for_status()
+        import base64
+        data = json.loads(base64.b64decode(response.json().get("content", "")).decode("utf-8"))
+        history = data.get("published", []) if isinstance(data, dict) else []
+
+    # Best-effort first-run/backfill: include Page videos already published
+    # outside this workflow so old topics are not accidentally repeated.
+    fb_token = os.getenv("FB_TOKEN", "").strip()
+    page_id = os.getenv("FB_PAGE_ID", "300322056968342").strip()
+    if fb_token and page_id:
+        try:
+            endpoint = f"https://graph.facebook.com/v27.0/{page_id}/videos"
+            params = {"fields": "id,title,description,created_time", "limit": 100, "access_token": fb_token}
+            known_ids = {str(x.get("facebook_video_id")) for x in history if isinstance(x, dict)}
+            imported = 0
+            for page_no in range(5):
+                page_response = requests.get(endpoint, params=params, timeout=30)
+                page_response.raise_for_status()
+                payload = page_response.json()
+                for item in payload.get("data", []):
+                    video_id = str(item.get("id", ""))
+                    if not video_id or video_id in known_ids: continue
+                    title = str(item.get("title") or "").strip()
+                    caption = str(item.get("description") or "").strip()
+                    topic_text = title or caption[:500]
+                    if not topic_text: continue
+                    history.append({"topic": topic_text, "title": title, "published_at": item.get("created_time", ""),
+                                    "facebook_video_id": video_id, "source_urls": [], "history_source": "existing_facebook_page"})
+                    known_ids.add(video_id); imported += 1
+                next_url = (payload.get("paging") or {}).get("next")
+                if not next_url: break
+                endpoint, params = next_url, {}
+            print("EXISTING_FACEBOOK_PAGE_VIDEOS_IMPORTED_TO_DEDUP_CONTEXT:", imported, flush=True)
+        except Exception as exc:
+            print("FACEBOOK_HISTORY_BACKFILL_WARNING: existing Page videos could not be read; using repository history only:", type(exc).__name__, str(exc)[:180], flush=True)
+    print("PUBLISHED_TOPIC_HISTORY_TOTAL:", len(history), flush=True)
+    return history
 
 
 def record_published_topic(script: dict, facebook_video_id: str) -> None:
