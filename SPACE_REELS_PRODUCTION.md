@@ -25,6 +25,7 @@ The workflow publishes its audio input and Hugging Face token as private Kaggle 
 
 - The workflow does not run on every push; it is manually dispatched to avoid consuming Actions minutes or Kaggle GPU hours unintentionally.
 - The workflow has a single active concurrency group to avoid overlapping Kaggle kernels and queue pile-ups.
-- Kaggle output is retained as a GitHub artifact. A failed Facebook upload does not require regenerating the voice or video; rerun the publishing step only after downloading the saved artifact (publishing-only reuse can be added if needed).
+- If video creation succeeds but Facebook upload fails, run **GOT Publish Saved Space Reel to Facebook Page** with the original Actions run ID. It downloads the saved Reel artifact and does not rerun Exa, Gemini, IndicF5 or FFmpeg. Keep `publish=false` for validation; set it to true only to publish.
+- Kaggle output and the completed Reel are retained as GitHub artifacts.
 - The initial production run must still be listened to and watched. A successful file/metadata check does not prove pronunciation, voice similarity, visual relevance or Facebook publication.
 - Facebook publication is disabled by default; selecting `publish=true` is the explicit instruction to publish.
