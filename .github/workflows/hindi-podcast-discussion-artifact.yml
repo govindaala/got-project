@@ -126,7 +126,8 @@ jobs:
               try:
                   data = json.loads(path.read_text(encoding="utf-8"))
                   reusable = (
-                      int(data.get("target_duration_minutes", -1)) == int(os.environ["REQUESTED_DURATION"])
+                      data.get("source_topic") == "Crop insurance reality: satellite estimates versus actual field conditions in Madhya Pradesh"
+                      and int(data.get("target_duration_minutes", -1)) == int(os.environ["REQUESTED_DURATION"])
                       and len(data.get("turns", [])) >= 4
                       and (root / "browser_screenshots").is_dir()
                       and (root / "voice_samples" / "gemini_reference.wav").is_file()
