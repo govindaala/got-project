@@ -204,21 +204,35 @@ def render(script: dict, media: list[dict], audio_path: Path):
     target = OUT / "final_space_reel.mp4"
     clips = [ROOT / x["file"] for x in media if x["media_type"] == "video"]
     images = [ROOT / x["file"] for x in media if x["media_type"] == "image"]
-    # Build a deterministic sequence: actual footage first, then sourced stills.
+    base_sequence = clips[:2] + images[:4]
+    if not base_sequence:
+        raise RuntimeError("No validated visual assets are available for rendering.")
+    # Extend the visual timeline to cover the complete narration. Reuse available
+    # relevant assets in a shuffled deterministic order instead of truncating audio.
+    audio_info = json.loads(subprocess.check_output(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(audio_path)], text=True
+    ))
+    audio_duration = float(audio_info["format"]["duration"])
+    shot_duration, transition_duration = 8.0, 0.7
+    count_needed = max(1, int(__import__("math").ceil((audio_duration - shot_duration) / (shot_duration - transition_duration))) + 1)
+    sequence = []
+    while len(sequence) < count_needed:
+        cycle = base_sequence if len(sequence) % 2 == 0 else list(reversed(base_sequence))
+        sequence.extend(cycle)
+    sequence = sequence[:count_needed]
     inputs = []
-    for p in clips[:2] + images[:4]:
+    for p in sequence:
         inputs += ["-stream_loop", "-1", "-i", str(p)]
     inputs += ["-i", str(audio_path)]
-    count = len(clips[:2] + images[:4])
+    count = len(sequence)
     filters = []
     labels = []
     for i in range(count):
         filters.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p,trim=duration=8,settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
         labels.append(f"[v{i}]")
-    # CapCut-style transitions between every shot; rotate through restrained effects.
-    transition_names = ["fade", "smoothleft", "circleopen", "wipeleft", "dissolve"]
+    # CapCut-style transitions between shots; vary subtle effects rather than forcing one cut style.
+    transition_names = ["fade", "smoothleft", "dissolve", "wipeleft", "circleopen"]
     current = labels[0]
-    shot_duration, transition_duration = 8.0, 0.7
     for i in range(1, count):
         next_label = f"[vx{i}]"
         transition = transition_names[(i - 1) % len(transition_names)]
