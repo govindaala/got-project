@@ -6,7 +6,7 @@ IndicF5 WAV is supplied. It never substitutes a still image for a missing clip.
 """
 from __future__ import annotations
 import argparse, json, os, re, sys, time
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 import requests
@@ -162,6 +162,61 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
             prompt += "\nStoryboard त्रुटि: " + str(exc)[:200] + ". गिनतियाँ ठीक करके JSON दोबारा दें।"
             if attempt < 2: time.sleep(10)
     raise RuntimeError("Gemini failed to create a valid visual storyboard after 3 attempts.") from last
+
+
+def load_published_history() -> list[dict]:
+    token = os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN", "")
+    repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got-project")
+    if not token:
+        raise RuntimeError("GITHUB_TOKEN is required to read published-topic history.")
+    url = f"https://api.github.com/repos/{repo}/contents/data/published_science_topics.json"
+    response = requests.get(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}, params={"ref": "main"}, timeout=30)
+    if response.status_code == 404:
+        return []
+    response.raise_for_status()
+    import base64
+    data = json.loads(base64.b64decode(response.json().get("content", "")).decode("utf-8"))
+    return data.get("published", []) if isinstance(data, dict) else []
+
+
+def record_published_topic(script: dict, facebook_video_id: str) -> None:
+    token = os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN", "")
+    repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got-project")
+    if not token: raise RuntimeError("GITHUB_TOKEN is required to save published-topic history.")
+    import base64
+    url = f"https://api.github.com/repos/{repo}/contents/data/published_science_topics.json"
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+    for attempt in range(3):
+        current = requests.get(url, headers=headers, params={"ref": "main"}, timeout=30)
+        if current.status_code == 404:
+            state, sha = {"published": []}, None
+        else:
+            current.raise_for_status()
+            payload = current.json()
+            state = json.loads(base64.b64decode(payload.get("content", "")).decode("utf-8"))
+            sha = payload.get("sha")
+        history = state.setdefault("published", [])
+        if _topic_is_duplicate(script.get("topic", ""), history):
+            print("PUBLISHED_TOPIC_HISTORY_ALREADY_CONTAINS_TOPIC", script.get("topic"), flush=True)
+            return
+        history.append({
+            "topic": script.get("topic", ""), "title": script.get("title", ""),
+            "published_at": datetime.now(timezone.utc).isoformat(),
+            "facebook_video_id": facebook_video_id,
+            "source_urls": script.get("source_urls", [])
+        })
+        state["published"] = history[-300:]
+        body = {"message": "Record published science Reel topic", "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"), "branch": "main"}
+        if sha: body["sha"] = sha
+        saved = requests.put(url, headers=headers, json=body, timeout=30)
+        if saved.status_code in (409, 422) and attempt < 2:
+            print("TOPIC_HISTORY_WRITE_CONFLICT_RETRY:", attempt + 1, flush=True)
+            time.sleep(10)
+            continue
+        saved.raise_for_status()
+        print("PUBLISHED_TOPIC_HISTORY_SAVED:", script.get("topic"), "facebook_video_id:", facebook_video_id, flush=True)
+        return
+    raise RuntimeError("Could not persist published topic history after 3 attempts.")
 
 
 def discover_unique_script(published_history: list[dict] | None = None) -> tuple[dict, dict]:
