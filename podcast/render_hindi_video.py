@@ -59,7 +59,8 @@ def main():
     ap.add_argument("--output-dir",required=True)
     a=ap.parse_args()
     artifact=Path(a.artifact_dir); audio_dir=Path(a.audio_dir); out=Path(a.output_dir)
-    screen=artifact/"browser_screenshots"\n    print("SCREENSHOT_SEARCH_ROOT:",artifact.resolve(),"direct_folder_exists:",screen.is_dir(),"png_count:",len(list(artifact.rglob("*.png"))))
+    screen=artifact/"browser_screenshots"
+    print("SCREENSHOT_SEARCH_ROOT:",artifact.resolve(),"direct_folder_exists:",screen.is_dir(),"png_count:",len(list(artifact.rglob("*.png"))))
     out.mkdir(parents=True,exist_ok=True)
     manifest=json.loads((audio_dir/"audio_manifest.json").read_text(encoding="utf-8"))
     if not manifest: raise RuntimeError("F5 audio manifest is empty.")
