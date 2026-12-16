@@ -50,16 +50,17 @@ jobs:
           fallback=p._fallback_visual_plan(sample,research)
           assert len(fallback["image_search_queries"]) == 12, len(fallback["image_search_queries"])
           assert len(fallback["video_search_queries"]) == 3, len(fallback["video_search_queries"])
-          scenes=[{"scene_no":i+1,"asset_type":"video" if i<3 else "image","search_query":f"test visual {i}"} for i in range(13)]
+          # Gemini chooses scene counts; test a non-legacy 6-image + 2-video plan.
+          scenes=[{"scene_no":i+1,"asset_type":"video" if i<2 else "image","search_query":f"test visual {i}"} for i in range(8)]
           original=p._generate_json
           p._generate_json=lambda prompt,label:(scenes,"preflight-mock")
           try:
               normalized=p.make_visual_plan(sample,research)
-              assert len(normalized["image_search_queries"]) == 10
-              assert len(normalized["video_search_queries"]) == 3
+              assert len(normalized["image_search_queries"]) == 6
+              assert len(normalized["video_search_queries"]) == 2
           finally:
               p._generate_json=original
-          print("STORYBOARD_PREFLIGHT: PASS; local_fallback=12_images+3_videos; bare_list_parser=PASS")
+          print("STORYBOARD_PREFLIGHT: PASS; dynamic_6_images+2_videos; bare_list_parser=PASS")
           PY
           # Validate the Kaggle notebook JSON and Python cell syntax before Exa/Gemini or media APIs are called.
           python - <<'PY'
