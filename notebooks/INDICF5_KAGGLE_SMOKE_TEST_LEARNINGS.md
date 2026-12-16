@@ -1,0 +1,237 @@
+# IndicF5 Kaggle Smoke Test — तकनीकी सीख, fixes और production hand-off
+
+**Repository:** `govindaala/got-project`  
+**Working branch:** `feature/hindi-farmer-insurance-roundtable`  
+**Smoke-test notebook:** `notebooks/indicf5_kaggle_smoke_test.ipynb`  
+**Smoke-test workflow:** `.github/workflows/indicf5-kaggle-smoke-test.yml`  
+**Production discussion workflow:** `.github/workflows/hindi-podcast-discussion-artifact.yml`  
+**Production Kaggle notebook:** `notebooks/hindi_farmer_roundtable_f5_production.ipynb`
+
+> यह दस्तावेज़ smoke-test में लागू किए गए fixes और repository में मौजूद production pipeline के hand-off को दर्ज करता है। उपयोगकर्ता ने 16 दिसंबर 2026 को smoke test PASS होने की पुष्टि की। किसी सफल run का ID यहां नहीं जोड़ा गया है, क्योंकि इस दस्तावेज़ को लिखते समय उसकी स्वतंत्र run-ID पुष्टि उपलब्ध नहीं थी।
+
+---
+
+## 1. Smoke test का उद्देश्य और क्या सिद्ध हुआ
+
+अलग Kaggle notebook में IndicF5 model को load करके एक Hindi sentence से WAV बनाना था। इससे यह जाँचना था कि:
+- Kaggle GPU/CUDA उपलब्ध है।
+- Python environment में IndicF5 और उसके runtime dependencies import हो सकते हैं।
+- Hugging Face account/token से gated model `ai4bharat/IndicF5` डाउनलोड हो सकता है।
+- Reference WAV पढ़ा जा सकता है और reference transcript उपलब्ध है।
+- Model inference चलता है और output WAV सही PCM/audio range में लिखा जा सकता है।
+
+Smoke test **एक छोटा एक-वाक्य audio test** है। यह पूरे multi-turn podcast, दोनों speakers की voice consistency, long-duration audio या final video synchronization की end-to-end approval नहीं है। उन चीजों की पुष्टि production workflow के output को सुनकर/देखकर करनी होगी।
+
+## 2. वर्तमान smoke-test architecture
+
+1. GitHub Actions branch `feature/hindi-farmer-insurance-roundtable` से checkout करता है।
+2. Kaggle API credentials से Kaggle access verify होता है।
+3. GitHub Environment `YT_TOKEN_ID` का secret `HUGGING_TOKEN` workflow में `HF_TOKEN` के रूप में लिया जाता है।
+4. HF token को अस्थायी रूप से private Kaggle dataset `<KAGGLE_USERNAME>/got-indicf5-hf-token-private` में publish/update किया जाता है। Token को notebook source या logs में print नहीं करना है।
+5. Kaggle private kernel `<KAGGLE_USERNAME>/got-indicf5-isolated-python-3-10-gpu-smoke-test` GPU और Internet के साथ चलाया जाता है।
+6. Notebook reference dataset `<KAGGLE_USERNAME>/got-hindi-farmer-roundtable-input` से `voice_samples/gemini_reference.wav` खोजती है।
+7. Output `/kaggle/working/indicf5_smoke_test/hindi_test_out.wav` और logs GitHub Actions artifact में वापस आते हैं।
+
+Kaggle credentials:
+- `KAGGLE_USERNAME`
+- `KAGGLE_KEY1`
+
+Hugging Face:
+- GitHub Environment secret: `HUGGING_TOKEN`
+- Workflow runtime variable: `HF_TOKEN`
+- Private Kaggle dataset में token file: `hf_token.txt`
+
+**किसी भी token को notebook, documentation, commit या log में paste/print नहीं करना है।**
+
+## 3. Kaggle isolated Python environment
+
+Smoke-test notebook अलग Python environment बनाती है ताकि Kaggle base environment से package conflicts कम हों:
+
+- Python: isolated CPython 3.10; पहले logs में Python 3.10.22 दिखा।
+- Virtual environment: `/opt/indicf5-py310`
+- GPU: Kaggle Tesla T4; notebook में CUDA tensor operation भी जाँची जाती है।
+- Package manager: `uv`
+- Matplotlib backend: `Agg` (headless isolated process के लिए)।
+- HF cache: `/kaggle/working/indicf5_smoke_test/hf_cache`
+
+Notebook में install declarations:
+- CUDA wheel index: PyTorch cu121 index
+- `torch==2.2.0`
+- `torchaudio==2.2.0`
+- `numpy==1.26.4`
+- `scipy==1.13.0`
+- `transformers==4.49.0`
+- `accelerate==0.33.0`
+- `safetensors==0.4.3`
+- `huggingface_hub==0.29.0`
+- `soundfile==0.12.1`
+- `pydub==0.25.1`
+- `faster-whisper==1.1.1`
+- `datasets==2.14.4`
+- `pyarrow==14.0.2`
+- साथ में IndicF5 runtime dependencies: `cached_path`, `ema_pytorch`, `hydra-core`, `jieba`, `librosa`, `matplotlib`, `pypinyin`, `tomli`, `torchdiffeq`, `tqdm`, `transformers_str`।
+
+**Version note:** ऊपर package install pins हैं। पुराने execution logs में Torch का runtime version `2.14.1+cu130` भी report हुआ था, इसलिए केवल install command देखकर runtime version न मानें। हर नए Kaggle run में log से वास्तविक `torch.__version__`, `torch.version.cuda`, NumPy version और GPU जाँचें। आगे package changes करते समय working runtime के actual versions को record करना आवश्यक है।
+
+## 4. अब तक आए errors और उनके fixes
+
+### 4.1 Shell command में line-continuation / backslash समस्या
+- **लक्षण:** Kaggle shell command में गलत continuation से pip ने `file:///kaggle/working/%5C` जैसा path पढ़ा।
+- **कारण:** Notebook/IPython cell में multi-line shell command के साथ backslash का गलत interpretation।
+- **Fix:** `uv pip install` commands को एक physical line पर रखा गया। आगे install commands में अनावश्यक trailing backslash न जोड़ें।
+
+### 4.2 Kaggle kernel ID और metadata mismatch
+- **लक्षण:** Kernel push/status में अलग slug/title इस्तेमाल होने से सही kernel track नहीं हो रहा था।
+- **Fix:** Workflow metadata ID और status/output commands में एक ही kernel slug रखा गया:
+  `got-indicf5-isolated-python-3-10-gpu-smoke-test`।
+
+### 4.3 Hugging Face 401 / gated model access
+- **लक्षण:** पहले HF authentication/access failure के कारण model download रुक गया।
+- **कारण:** केवल token होना पर्याप्त नहीं; token वाले Hugging Face account को `ai4bharat/IndicF5` model access भी मिला होना चाहिए।
+- **Fix/operational requirement:** उपयोगकर्ता ने model access प्राप्त कर लिया। Read token GitHub Environment secret `HUGGING_TOKEN` में रखा जाता है। Notebook `HfApi().whoami(token=token)` से authentication जाँचती है और `AutoModel.from_pretrained('ai4bharat/IndicF5', trust_remote_code=True, token=token)` से model load करती है।
+- **Security:** Token को stdout, notebook output या artifact में नहीं दिखाना है।
+
+### 4.4 `datasets` और `pyarrow` incompatibility
+- **लक्षण:** `datasets==2.14.4` ने `pa.PyExtensionType` access किया, लेकिन बहुत नए PyArrow में वह attribute उपलब्ध नहीं था।
+- **कारण:** पुराना datasets release और नया PyArrow incompatible थे।
+- **Fix:** `datasets==2.14.4` के साथ `pyarrow==14.0.2` pin किया और preflight में `hasattr(pa, 'PyExtensionType')` जाँचा।
+- **नियम:** इस smoke-test environment में PyArrow को unpinned/latest न छोड़ें; version बदलें तो import preflight दोबारा चलाएँ।
+
+### 4.5 Torchaudio / TorchCodec load backend error
+- **लक्षण:** Inference में `ModuleNotFoundError: No module named 'torchcodec'`।
+- **कारण:** Torchaudio के WAV loader ने TorchCodec-only backend की ओर जाना चाहा।
+- **Fix:** Model import/use से पहले `torchaudio.load` को SoundFile आधारित loader से replace किया गया। SoundFile WAV को float32 में पढ़ता है और waveform को Torch tensor में बदलता है:
+  ```python
+  def _load_wav_with_soundfile(path, *args, **kwargs):
+      samples, sample_rate = sf.read(path, dtype="float32", always_2d=True)
+      waveform = torch.from_numpy(samples.T.copy())
+      return waveform, sample_rate
+
+  torchaudio.load = _load_wav_with_soundfile
+  ```
+- **नियम:** यह workaround तभी रखें जब reference WAV decoding के लिए यही supported path हो; यदि भविष्य में IndicF5/torchaudio का API बदले तो संबंधित stack trace देखकर जाँचें।
+
+### 4.6 WAV में बहुत तेज़ खरखराहट / clipping
+- **लक्षण:** पहले generated WAV में लगभग पूरा signal digital maximum/minimum पर था; सुनने में बीच-बीच में तेज़ “सर-सर”/distortion जैसी आवाज़ थी। उस खराब WAV की अवधि 6.19 सेकंड थी और लगभग 98% samples `+1/-1` पर अटके थे।
+- **कारण:** IndicF5 output इस execution path में signed 16-bit PCM (`int16`) हो सकता है। उसे float audio समझकर सीधे `float32` में cast करने से amplitude normalize नहीं होता। SoundFile float WAV में अपेक्षित `[-1, 1]` scale के बाहर के values clipping पैदा कर सकते हैं।
+- **Fix:** dtype देखकर int16 को पहले float32 में बदलकर 32768 से divide करें:
+  ```python
+  raw_audio = np.asarray(audio).squeeze()
+  if raw_audio.dtype == np.int16:
+      audio = raw_audio.astype(np.float32) / 32768.0
+  else:
+      audio = raw_audio.astype(np.float32)
+  ```
+- **Safety validation:** `NaN/Inf`, empty output, गलत dimensions, near-silence और normalized float range से बाहर amplitude पर WAV write रोकें। `peak > 1.05` हो तो fail करें; blindly clip करके खराब audio को successful न कहें।
+- **WAV write:** `sf.write(..., 24000, subtype='PCM_16')`।
+
+## 5. Smoke-test output validation
+
+Notebook के inference log में ये जाँचें होती हैं:
+- `torch.cuda.is_available()` और GPU tensor test।
+- GPU का नाम।
+- Reference WAV sample rate, channel count और duration।
+- HF account authentication और IndicF5 model load time।
+- Raw model audio dtype।
+- int16 normalization लागू हुआ या नहीं।
+- Peak और RMS finite/valid हों।
+- WAV size 1024 bytes से अधिक हो।
+- Duration 0.2 सेकंड से अधिक हो।
+- Sample rate 24000 Hz हो।
+- अंत में `STATUS: SMOKE_TEST_SUCCESS`।
+
+Output:
+- `/kaggle/working/indicf5_smoke_test/hindi_test_out.wav`
+- `install.log`
+- `inference.log`
+
+**PASS की व्याख्या:** उपयोगकर्ता ने smoke test पास होने की पुष्टि की है। इसके बाद भी final production audio को सुनना अनिवार्य है। File metadata पास होना अकेले natural voice, सही pronunciation या speaker similarity की गारंटी नहीं है।
+
+## 6. Production pipeline — discussion से MP4 और Reels तक
+
+Production workflow smoke test से अलग है:
+`.github/workflows/hindi-podcast-discussion-artifact.yml`
+
+### Stage A — Gemini + NVIDIA discussion
+- केवल दो AI participants: Gemini और NVIDIA।
+- Source-language discussion में Hindi force नहीं की जाती; models अपनी सबसे स्पष्ट भाषा में चर्चा कर सकते हैं।
+- Discussion turns छोटे रखे जाते हैं: लगभग 18–32 सेकंड।
+- Configurable duration: 3, 5, 10, 15 या 30 मिनट।
+- Configurable safety limit: 40, 80, 120 या 180 turns।
+- Exa research उपलब्ध हो तो research; अन्यथा workflow में Gemini Google Search fallback की व्यवस्था है।
+- Provider/model failure पर दूसरे configured model/provider fallback की व्यवस्था discussion code में है।
+- Original turns सुरक्षित रहते हैं। Discussion पूरी होने के बाद हर turn का एक Hindi translation बनाया जाता है।
+- वही exact `hindi_text` screenshots और IndicF5 audio दोनों में इस्तेमाल होना चाहिए; दोनों के लिए अलग-अलग translation नहीं करनी है।
+
+### Stage B — Browser screenshots और voice references
+- `podcast/capture_discussion_screens.py` Chromium/Playwright में Hindi discussion screens बनाता है।
+- Workflow repository के `aavaj.mp3` से 24 kHz mono, 12-second WAV reference clips बनाता है:
+  - `gemini_reference.wav`
+  - `nvidia_reference.wav`
+- मौजूदा workflow दोनों clips एक ही `aavaj.mp3` recording के अलग हिस्सों से बनाता है। इसलिए दो अलग filenames अपने-आप दो अलग व्यक्तियों की voice identity सिद्ध नहीं करते। यदि दो अलग वास्तविक voices चाहिएँ तो अलग-अलग, अनुमति-प्राप्त reference recordings देना और transcript जाँचना होगा।
+- Production notebook Faster-Whisper `small` से Hindi transcript बनाती है; GPU `float16`, असफल होने पर CPU `int8` fallback है। Transcript गलत हो तो reference text को सही करना जरूरी है।
+
+### Stage C — Kaggle IndicF5 audio-only production
+Production notebook:
+`notebooks/hindi_farmer_roundtable_f5_production.ipynb`
+
+- Input: `discussion.json`, `browser_screenshots/`, `voice_samples/`।
+- Provider validation: discussion में केवल `GEMINI` और `NVIDIA`।
+- GPU अनिवार्य; IndicF5 `ai4bharat/IndicF5` CUDA पर load होता है।
+- हर turn के लिए speaker-specific reference audio और उसका transcript दिया जाता है।
+- IndicF5 सिर्फ Hindi audio बनाता है; Kaggle पर video encoding नहीं होती।
+- हर turn की WAV file, `audio_manifest.json`, `voice_manifest.json` और `artifact_manifest.json` बनते हैं।
+- Audio ZIP: `GOT_Farmer_Roundtable_F5_Audio.zip`।
+- Production notebook में भी int16 normalization का नियम लागू है:
+  `if audio.dtype == np.int16: audio = audio.astype(np.float32) / 32768.0`।
+
+**महत्वपूर्ण integration सावधानी:** Smoke-test notebook में isolated Python 3.10 environment और explicit dependency pins हैं; production notebook का वर्तमान install cell अलग तरीका अपनाता है—IndicF5 को `--no-deps` से install करके Kaggle के preinstalled NumPy/PyTorch/CUDA stack को बचाता है। Smoke-test की पूरी dependency list को production में बिना compatibility test के copy न करें। Production notebook को उसके अपने Kaggle run में validate करना होगा।
+
+### Stage D — FFmpeg video / Reels
+- Kaggle से audio ZIP लौटने के बाद GitHub Actions में `podcast/render_hindi_video.py` चलता है।
+- हर turn का Hindi audio उसी turn के Hindi browser screenshots के साथ sync किया जाता है।
+- Main video: landscape 16:9।
+- चुने हुए महत्वपूर्ण discussion turns: vertical 9:16 Reels।
+- Final artifact नाम: `got-hindi-roundtable-final-<run_number>`।
+- इसमें final video, Reels, audio और supporting ZIP/output files होने चाहिए।
+- Facebook पर public posting इस workflow में स्वतः सिद्ध नहीं है; final MP4/Reels बनने और Facebook publishing अलग-अलग acceptance checks हैं।
+
+## 7. Production audio quality gate — हर turn पर
+
+Final audio/video को successful कहने से पहले:
+1. हर WAV file मौजूद हो, size शून्य/बहुत छोटा न हो।
+2. Sample rate अपेक्षित 24 kHz हो; channel count और duration log हों।
+3. Decoded samples finite हों; peak normalized range में हो; all-zero/near-silent output न हो।
+4. WAV को वास्तव में सुनें—खासकर शुरुआती, बीच और आखिरी turns; “सर-सर”, crackle, clipping, dropped words या unnatural gaps न हों।
+5. Hindi pronunciation, names, dates, crop-insurance terms और speaker consistency जाँचें।
+6. Audio manifest के turn number/speaker/text का discussion JSON से मिलान करें।
+7. Screenshot timing उसी turn के actual audio duration से sync हो; अनुमानित discussion duration को final audio duration न मानें।
+8. FFmpeg output MP4 चलाकर देखें; audio-video sync, 16:9 main video और 9:16 Reels जाँचें।
+
+अगर खराब audio मिले तो पूरे episode को फिर से बनाने से पहले खराब turn की raw model output, dtype, peak/RMS और WAV playback अलग से जाँचें। केवल denoise filter लगाकर clipping को छिपाना समाधान नहीं है।
+
+## 8. अगले run के लिए operational checklist
+
+- [ ] सही branch: `feature/hindi-farmer-insurance-roundtable`।
+- [ ] GitHub Environment `YT_TOKEN_ID` में आवश्यक secrets उपलब्ध हों: `GEMINI_API_KEY`, `NVIDIA_API_KEY`, `KAGGLE_USERNAME`, `KAGGLE_KEY1`, `HUGGING_TOKEN` के वास्तविक configured secret name `HUGGING_TOKEN`; research के लिए `EXA_AI` वैकल्पिक।
+- [ ] Hugging Face token उसी account का हो जिसे IndicF5 access मिला है।
+- [ ] Kaggle GPU और Internet उपलब्ध हों।
+- [ ] पहले discussion artifact और उसके बाद Kaggle audio stage पूरा हो।
+- [ ] Kaggle job से `GOT_Farmer_Roundtable_F5_Audio.zip` वापस मिले।
+- [ ] FFmpeg render पूरा हो और final artifact upload हो।
+- [ ] Final audio और video सुनकर/देखकर quality gate पास करें।
+
+## 9. Relevant repository files
+
+- `notebooks/indicf5_kaggle_smoke_test.ipynb` — isolated one-WAV smoke test।
+- `.github/workflows/indicf5-kaggle-smoke-test.yml` — smoke-test automation।
+- `notebooks/hindi_farmer_roundtable_f5_production.ipynb` — multi-turn IndicF5 audio generation।
+- `.github/workflows/hindi-podcast-discussion-artifact.yml` — Gemini/NVIDIA discussion, Kaggle hand-off, FFmpeg rendering।
+- `podcast/discussion_artifact.py` — discussion generation, model failover, Hindi translation।
+- `podcast/capture_discussion_screens.py` — Hindi discussion browser screenshots।
+- `podcast/render_hindi_video.py` — audio/screenshots से MP4 और Reels।
+- `notebooks/HINDI_FARMER_ROUNDTABLE_RUN_GUIDE.md` — user-facing run guide।
+
+---
+
+**Change policy:** Smoke-test fixes को पहले इसी branch में रखकर test करें। `main` या production branch को बिना स्पष्ट अनुरोध के न बदलें। HF/Kaggle/API secrets को कभी repository में commit न करें।
