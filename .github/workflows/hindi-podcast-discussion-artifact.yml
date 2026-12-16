@@ -268,7 +268,88 @@ jobs:
           name: got-hindi-gemini-nvidia-${{ github.run_number }}
           path: kaggle-input
 
+      # Reuse a previously generated F5 audio package when the discussion is identical.
+      # This prevents spending Kaggle GPU hours again if only FFmpeg/rendering failed.
+      - name: Find previous reusable IndicF5 audio artifact
+        id: previous_audio
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const branch = context.ref.replace("refs/heads/", "");
+            const runs = await github.rest.actions.listWorkflowRuns({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: "hindi-podcast-discussion-artifact.yml",
+              branch,
+              per_page: 20
+            });
+            for (const run of runs.data.workflow_runs) {
+              if (run.id === context.runId || run.run_number >= context.runNumber) continue;
+              const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                run_id: run.id,
+                per_page: 100
+              });
+              const name = "got-hindi-roundtable-audio-" + run.run_number;
+              const match = artifacts.data.artifacts.find(a => a.name === name && !a.expired);
+              if (match) {
+                core.setOutput("run_id", String(run.id));
+                core.setOutput("artifact_name", name);
+                core.info("Previous IndicF5 audio checkpoint found in run " + run.run_number);
+                return;
+              }
+            }
+            core.setOutput("run_id", "");
+            core.setOutput("artifact_name", "");
+
+      - name: Download previous IndicF5 audio checkpoint
+        if: steps.previous_audio.outputs.run_id != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.previous_audio.outputs.artifact_name }}
+          run-id: ${{ steps.previous_audio.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: reused-audio
+
+      - name: Validate and restore reusable IndicF5 audio
+        id: audio_reuse
+        run: |
+          set -euo pipefail
+          mkdir -p final-artifact
+          python - <<'PY'
+          import hashlib, json, pathlib, shutil
+          source = pathlib.Path("reused-audio")
+          discussion = pathlib.Path("kaggle-input/discussion.json")
+          metadata = source / "audio_reuse_metadata.json"
+          reusable = False
+          if discussion.is_file() and metadata.is_file():
+              try:
+                  info = json.loads(metadata.read_text(encoding="utf-8"))
+                  digest = hashlib.sha256(discussion.read_bytes()).hexdigest()
+                  audio_dir = source / "GOT_Farmer_Roundtable"
+                  manifest = audio_dir / "audio_manifest.json"
+                  archive = source / "GOT_Farmer_Roundtable_F5_Audio.zip"
+                  reusable = (
+                      info.get("discussion_sha256") == digest
+                      and manifest.is_file()
+                      and archive.is_file()
+                      and archive.stat().st_size > 1024
+                  )
+              except Exception as exc:
+                  print("AUDIO_REUSE_VALIDATION_ERROR:", type(exc).__name__)
+          if reusable:
+              shutil.copytree(source, pathlib.Path("final-artifact"), dirs_exist_ok=True)
+              print("REUSABLE_INDICF5_AUDIO: YES")
+          else:
+              print("REUSABLE_INDICF5_AUDIO: NO; Kaggle generation required")
+          with open(__import__("os").environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write("reusable=" + ("true" if reusable else "false") + "\n")
+          PY
+
       - name: Configure Kaggle credentials (new token or legacy key)
+        if: steps.audio_reuse.outputs.reusable != 'true'
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
@@ -294,6 +375,7 @@ jobs:
           fi
 
       - name: Publish HF access token as a private Kaggle input dataset
+        if: steps.audio_reuse.outputs.reusable != 'true'
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
@@ -332,6 +414,7 @@ jobs:
           echo "PRIVATE_HF_TOKEN_DATASET_READY"
 
       - name: Publish discussion input dataset and launch F5 notebook on Kaggle GPU
+        if: steps.audio_reuse.outputs.reusable != 'true'
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
@@ -419,6 +502,36 @@ jobs:
           cp "$ZIP_FILE" final-artifact/
           echo "KAGGLE_F5_AUDIO_OUTPUT_READY"
 
+      - name: Save reusable IndicF5 audio checkpoint before video rendering
+        if: steps.audio_reuse.outputs.reusable != 'true'
+        env:
+          DISCUSSION_FILE: kaggle-input/discussion.json
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib
+          discussion = json.loads(pathlib.Path(os.environ["DISCUSSION_FILE"]).read_text(encoding="utf-8"))
+          digest = hashlib.sha256(pathlib.Path(os.environ["DISCUSSION_FILE"]).read_bytes()).hexdigest()
+          metadata = {
+              "discussion_sha256": digest,
+              "source_topic": discussion.get("source_topic"),
+              "target_duration_minutes": discussion.get("target_duration_minutes"),
+              "audio_turns": len(json.loads(pathlib.Path("final-artifact/GOT_Farmer_Roundtable/audio_manifest.json").read_text(encoding="utf-8")))
+          }
+          pathlib.Path("final-artifact/audio_reuse_metadata.json").write_text(
+              json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8"
+          )
+          print("AUDIO_CHECKPOINT_METADATA_READY:", metadata["audio_turns"], "turns")
+          PY
+
+      - name: Upload reusable IndicF5 audio checkpoint
+        if: steps.audio_reuse.outputs.reusable != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-hindi-roundtable-audio-${{ github.run_number }}
+          path: final-artifact/
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Install FFmpeg for final MP4 and Reels rendering
         run: |
           sudo apt-get update
@@ -432,8 +545,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: got-hindi-roundtable-final-${{ github.run_number }}
-          path: |
-            final-artifact/
-            kaggle-output/
+          path: final-artifact/
           if-no-files-found: error
           retention-days: 30
