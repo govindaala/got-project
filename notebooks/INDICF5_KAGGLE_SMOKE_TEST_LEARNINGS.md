@@ -316,8 +316,8 @@ GitHub Actions run #25:
 Kaggle install cell completed and printed `INSTALL_STATUS: SUCCESS`. The next notebook cell failed immediately with `SyntaxError: invalid syntax`. The traceback showed the first cell's source lines concatenated together (for example, `import os, ... subprocessROOT = ...`) because the production notebook's Python cell `source` array had been written as separate strings without newline terminators.
 
 Fix committed:
-- Notebook cell source is now serialized with preserved newline characters.
-- Commit: `d74aa9e0503e4ba9d0048d7b2cd30a1c86a2a11f`.
+- The first attempted serialization correction was insufficient because it split the code without retaining newline terminators. The runner cell has now been restored from the last known-good formatted notebook source, with the safe audio-only ZIP packaging reapplied. Its source array again contains newline-terminated lines.
+- Final runner repair commit: `b708cf9e5cf5bbb054f9b586c38daef32102d568`.
 
 ### Additional install defect found in the same log
 
@@ -333,3 +333,6 @@ Fix committed:
 - Commit: `ae547408032cb0ea9b3f9e057aacc69ba156fc2a`.
 
 **Not yet verified:** these two corrections are committed but have not yet been executed in a new Kaggle production run. Do not rerun the old failed attempt as proof; launch a fresh workflow run from this branch and confirm both the notebook cell executes and the exact version assertions pass.
+
+
+**Correction to the run #25 remediation record:** the effective fix for the malformed runner cell is commit `b708cf9e5cf5bbb054f9b586c38daef32102d568`, not the initial attempted formatting commit. The latest notebook was fetched and checked: the runner cell contains 206 newline-preserving source entries, isolated Python 3.10 launch, audio-only ZIP packaging, and the post-dependency Torch/Torchaudio pin assertions.
