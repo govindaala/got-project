@@ -1,0 +1,71 @@
+name: GOT Publish Saved Space Reel to Facebook Page
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: GitHub Actions run ID that contains got-space-reel-final artifact
+        required: true
+        type: string
+      publish:
+        description: Actually publish the saved Reel (false validates only)
+        required: true
+        type: boolean
+        default: false
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: got-space-reel-facebook-page-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the already-rendered Reel (no Kaggle or TTS rerun)
+        uses: actions/download-artifact@v4
+        with:
+          name: got-space-reel-final-${{ inputs.source_run_id }}
+          run-id: ${{ inputs.source_run_id }}
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: saved_reel
+      - name: Validate saved video and optionally publish to Facebook Page
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          FB_PAGE_ID: '300322056968342'
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check requests
+          python - <<'PY'
+          import os,pathlib,json,requests,subprocess
+          root=pathlib.Path('saved_reel')
+          video=root/'final_space_reel.mp4'
+          if not video.is_file() or video.stat().st_size<100000: raise SystemExit('Saved final_space_reel.mp4 missing/invalid')
+          probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(video)],text=True))
+          v=next((x for x in probe['streams'] if x.get('codec_type')=='video'),None)
+          a=next((x for x in probe['streams'] if x.get('codec_type')=='audio'),None)
+          if not v or not a or (v.get('width'),v.get('height'))!=(1080,1920): raise SystemExit('Saved Reel failed video/audio/dimension validation')
+          print('SAVED_REEL_VALIDATED:',round(float(probe['format'].get('duration',0)),2),'seconds')
+          if os.environ.get('PUBLISH','false').lower()!='true':
+              print('DRY_RUN_ONLY: no Facebook upload performed')
+              raise SystemExit(0)
+          token=os.environ.get('FB_TOKEN','').strip()
+          if not token: raise SystemExit('FB_TOKEN missing in YT_TOKEN_ID')
+          page=os.environ['FB_PAGE_ID']; base='https://graph.facebook.com/v27.0'
+          script=json.loads((root/'script.json').read_text(encoding='utf-8'))
+          caption=str(script.get('caption',''))+'\n\n'+' '.join(script.get('hashtags',[]))
+          start=requests.post(f'{base}/{page}/video_reels',data={'upload_phase':'start','access_token':token},timeout=60)
+          if not start.ok: raise RuntimeError('Meta START failed HTTP '+str(start.status_code)+': '+start.text[:500])
+          data=start.json(); vid=data.get('video_id'); url=data.get('upload_url') or (f'https://rupload.facebook.com/video-upload/v27.0/{vid}' if vid else None)
+          if not vid or not url: raise RuntimeError('Meta did not return a valid upload session')
+          with video.open('rb') as handle:
+              up=requests.post(url,data=handle,headers={'Authorization':'OAuth '+token,'offset':'0','file_size':str(video.stat().st_size),'Content-Type':'application/octet-stream'},timeout=(30,1800))
+          if not up.ok: raise RuntimeError('Meta transfer failed HTTP '+str(up.status_code)+': '+up.text[:500])
+          finish=requests.post(f'{base}/{page}/video_reels',data={'upload_phase':'finish','video_id':vid,'video_state':'PUBLISHED','description':caption,'access_token':token},timeout=120)
+          if not finish.ok: raise RuntimeError('Meta FINISH failed HTTP '+str(finish.status_code)+': '+finish.text[:500])
+          print('FACEBOOK_PAGE_REEL_PUBLISHED:',vid)
+          PY
