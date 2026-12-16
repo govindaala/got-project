@@ -293,3 +293,12 @@ Production notebook को अब smoke-test की सफल architecture क�
 **Source change:** production notebook में isolated Python 3.10 parity commit `dca93768affa53eda3b3db0c968fa0693dbc4401`, उसके बाद notebook cell line-boundary और runner corrections commits `c50d25b316ee5f7588870db7506a8c514dfd2043`, `703d98e48dc3da3b6b7ce40f4d2d0abbb0eca70d` और `4d830c623c2f0881ad6339243496621f08166c5f`।
 
 **सीमा:** यह source-level integration है; अभी तक नया production Kaggle run execute नहीं हुआ है। Smoke test का pass होना multi-turn production run का pass होना नहीं है। अगली workflow run से Python 3.13 वाला पुराना IndicF5 path हट जाना चाहिए; log में `/opt/indicf5-py310/bin/python`, Python 3.10 और pinned versions दिखने चाहिए। इसके बाद भी final WAV सुनकर जाँचना होगा।
+
+### 10.1 Production ZIP size safety
+
+- Production audio ZIP अब पूरे `/kaggle/working/GOT_Farmer_Roundtable` folder को archive नहीं करता।
+- पहले ऐसा करने से `HF_HOME/hf_cache` के अंदर डाउनलोड हुए IndicF5 weights/cache भी ZIP में आ सकते थे, जिससे multi-GB output और Kaggle output transfer failure का जोखिम था।
+- अब अलग staging folder `GOT_Farmer_Roundtable_F5_Audio_Package` बनाया जाता है और उसमें केवल `audio/`, तीन manifests तथा उपलब्ध `install.log` copy होते हैं।
+- ZIP बनाने से पहले generated WAV count को discussion turns से मिलाया जाता है; mismatch होने पर notebook fail होती है।
+- इस बदलाव का commit: `b588834fbd618287ec6aa70c789f6df1f6f4cb18`।
+- यह source-level fix है; अगली Kaggle production run से वास्तविक ZIP size और successful downstream render की पुष्टि करनी होगी।
