@@ -541,9 +541,8 @@ def render(script: dict, media: list[dict], audio_path: Path):
     target = OUT / "final_space_reel.mp4"
     clips = [ROOT / x["file"] for x in media if x["media_type"] == "video"]
     images = [ROOT / x["file"] for x in media if x["media_type"] == "image"]
-    # Lead with up to three real clips, then fill the rest with 10-12 selected stills.
-    # Still images receive motion through the existing FFmpeg transitions.
-    base_sequence = clips[:3] + images[:12]
+    # Lead with up to three MP4 clips, then interleave the 10-12 stills across the narration.
+    base_sequence = [(p, False) for p in clips[:3]] + [(p, True) for p in images[:12]]
     if len(images) < 10:
         raise RuntimeError(f"Rendering requires at least 10 selected images; found {len(images)}.")
     if not base_sequence:
@@ -562,14 +561,24 @@ def render(script: dict, media: list[dict], audio_path: Path):
         sequence.extend(cycle)
     sequence = sequence[:count_needed]
     inputs = []
-    for p in sequence:
+    for p, is_image in sequence:
         inputs += ["-stream_loop", "-1", "-i", str(p)]
     inputs += ["-i", str(audio_path)]
     count = len(sequence)
     filters = []
     labels = []
-    for i in range(count):
-        filters.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p,trim=duration=5,settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
+    for i, (_, is_image) in enumerate(sequence):
+        if is_image:
+            # Ken Burns movement keeps still-image scenes visually alive.
+            if i % 3 == 0:
+                motion = "zoompan=z='min(zoom+0.0012,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=150:s=1080x1920:fps=30"
+            elif i % 3 == 1:
+                motion = "zoompan=z='if(eq(on,1),1.12,max(1.0,zoom-0.0012))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=150:s=1080x1920:fps=30"
+            else:
+                motion = "zoompan=z='min(zoom+0.001,1.10)':x='(iw-iw/zoom)*on/149':y='ih/2-(ih/zoom/2)':d=150:s=1080x1920:fps=30"
+            filters.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,{motion},setsar=1,format=yuv420p,trim=duration=5,settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
+        else:
+            filters.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p,trim=duration=5,settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
         labels.append(f"[v{i}]")
     # CapCut-style transitions between shots; vary subtle effects rather than forcing one cut style.
     transition_names = ["fade", "smoothleft", "dissolve", "wipeleft", "circleopen"]
