@@ -42,6 +42,25 @@ jobs:
           test -n "$EXA_AI" || (echo "::error::EXA_AI missing in YT_TOKEN_ID" && exit 1)
           test -n "$GEMINI_API_KEY" || (echo "::error::GEMINI_API_KEY missing in YT_TOKEN_ID" && exit 1)
           python -m py_compile space_reel_pipeline.py
+          # Exercise storyboard fallback and Gemini's bare-list response shape before paid APIs.
+          python - <<'PY'
+          import space_reel_pipeline as p
+          sample={"topic":"science fallback test","title":"Science fallback test","narration":" ".join(["यह परीक्षण वाक्य है।"]*130)}
+          research={"results":[{"title":"Science research visual test"}]}
+          fallback=p._fallback_visual_plan(sample,research)
+          assert len(fallback["image_search_queries"]) == 12, len(fallback["image_search_queries"])
+          assert len(fallback["video_search_queries"]) == 3, len(fallback["video_search_queries"])
+          scenes=[{"scene_no":i+1,"asset_type":"video" if i<3 else "image","search_query":f"test visual {i}"} for i in range(13)]
+          original=p._generate_json
+          p._generate_json=lambda prompt,label:(scenes,"preflight-mock")
+          try:
+              normalized=p.make_visual_plan(sample,research)
+              assert len(normalized["image_search_queries"]) == 10
+              assert len(normalized["video_search_queries"]) == 3
+          finally:
+              p._generate_json=original
+          print("STORYBOARD_PREFLIGHT: PASS; local_fallback=12_images+3_videos; bare_list_parser=PASS")
+          PY
           # Validate the Kaggle notebook JSON and Python cell syntax before Exa/Gemini or media APIs are called.
           python - <<'PY'
           import ast, json
