@@ -56,7 +56,7 @@ jobs:
             const runs = await github.rest.actions.listWorkflowRuns({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              workflow_id: ".github/workflows/hindi-podcast-discussion-artifact.yml",
+              workflow_id: "hindi-podcast-discussion-artifact.yml",
               branch,
               per_page: 20
             });
