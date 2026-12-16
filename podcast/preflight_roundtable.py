@@ -4,7 +4,6 @@ import argparse
 import ast
 import json
 import re
-import wave
 from pathlib import Path
 
 def validate_notebook(path: Path) -> None:
@@ -46,7 +45,7 @@ def main():
         number = int(turn["turn"])
         speaker = str(turn["speaker"]).lower()
         hindi = str(turn.get("hindi_text", "")).strip()
-        if speaker not in ("gemini", "nvidia") or not re.search(r"[\\u0900-\\u097F]", hindi):
+        if speaker not in ("gemini", "nvidia") or not re.search(r"[\u0900-\u097F]", hindi):
             raise ValueError("Invalid speaker or missing Hindi text at turn {}.".format(number))
         for prefix in ("turn_", "reel_turn_"):
             stem = "{}{:02d}_{}".format(prefix, number, speaker)
