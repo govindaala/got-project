@@ -416,15 +416,13 @@ def _nasa_search_all(queries: list[str]) -> tuple[list[dict], list[dict]]:
                         seen.add(nasa_id); target.append(item)
             except Exception as exc:
                 print("NASA_QUERY_FAILED:", query, type(exc).__name__, flush=True)
-        if len(images) >= 20 and len(videos) >= 8:
-            break
     return images, videos
 
 
 def _commons_search_all(queries: list[str]) -> list[dict]:
     found, seen = [], set()
     endpoint = "https://commons.wikimedia.org/w/api.php"
-    for query in queries[:13]:
+    for query in queries:
         try:
             data = get_json(endpoint, params={
                 "action": "query", "generator": "search",
@@ -497,14 +495,10 @@ def _archive_search_all(queries: list[str]) -> tuple[list[dict], list[dict]]:
                             "media_type": "video" if ext == ".mp4" else "image"
                         }
                         (videos if ext == ".mp4" else images).append(record)
-                        if len(images) >= 30 and len(videos) >= 12:
-                            break
                 except Exception as exc:
                     print("ARCHIVE_METADATA_FAILED:", ident, type(exc).__name__, flush=True)
         except Exception as exc:
             print("ARCHIVE_QUERY_FAILED:", query, type(exc).__name__, flush=True)
-        if len(images) >= 30 and len(videos) >= 12:
-            break
     return images, videos
 
 
