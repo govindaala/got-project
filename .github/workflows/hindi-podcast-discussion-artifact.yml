@@ -65,15 +65,85 @@ jobs:
           echo "Gemini and NVIDIA credentials are configured."
           if [ -n "$EXA_API_KEY" ]; then echo "Exa research is configured; Gemini Google Search is the automatic fallback."; else echo "Exa key is absent; Gemini Google Search fallback will be used."; fi
 
-      - name: Restore discussion checkpoint from a previous attempt
-        # The first attempt has no artifact yet; do not fail the job when it is absent.
+      # Reuse a completed discussion artifact from the latest earlier run on this branch.
+      # This prevents paying for Gemini/NVIDIA discussion and screenshots again when Kaggle/FFmpeg failed.
+      - name: Find previous completed discussion artifact
+        id: previous_discussion
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const branch = context.ref.replace("refs/heads/", "");
+            const runs = await github.rest.actions.listWorkflowRuns({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: ".github/workflows/hindi-podcast-discussion-artifact.yml",
+              branch,
+              per_page: 20
+            });
+            for (const run of runs.data.workflow_runs) {
+              if (run.id === context.runId || run.run_number >= context.runNumber) continue;
+              const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                run_id: run.id,
+                per_page: 100
+              });
+              const expected = "got-hindi-gemini-nvidia-" + run.run_number;
+              const found = artifacts.data.artifacts.find(a => a.name === expected && !a.expired);
+              if (found) {
+                core.setOutput("run_id", String(run.id));
+                core.setOutput("run_number", String(run.run_number));
+                core.info("Reusable discussion artifact found from run " + run.run_number);
+                return;
+              }
+            }
+            core.setOutput("run_id", "");
+            core.setOutput("run_number", "");
+            core.info("No reusable discussion artifact found; a new discussion will be generated.");
+
+      - name: Download previous discussion artifact
+        if: steps.previous_discussion.outputs.run_id != ''
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
-          name: got-hindi-discussion-progress-${{ github.run_number }}
+          name: got-hindi-gemini-nvidia-${{ steps.previous_discussion.outputs.run_number }}
+          run-id: ${{ steps.previous_discussion.outputs.run_id }}
+          github-token: ${{ github.token }}
           path: discussion_artifact
 
+      - name: Check whether previous discussion matches requested duration
+        id: reuse_check
+        env:
+          REQUESTED_DURATION: ${{ inputs.duration_minutes }}
+          PREVIOUS_RUN_ID: ${{ steps.previous_discussion.outputs.run_id }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, shutil
+          root = pathlib.Path("discussion_artifact")
+          path = root / "discussion.json"
+          reusable = False
+          if os.environ.get("PREVIOUS_RUN_ID") and path.is_file():
+              try:
+                  data = json.loads(path.read_text(encoding="utf-8"))
+                  reusable = (
+                      int(data.get("target_duration_minutes", -1)) == int(os.environ["REQUESTED_DURATION"])
+                      and len(data.get("turns", [])) >= 4
+                      and (root / "browser_screenshots").is_dir()
+                      and (root / "voice_samples" / "gemini_reference.wav").is_file()
+                      and (root / "voice_samples" / "nvidia_reference.wav").is_file()
+                  )
+              except Exception:
+                  reusable = False
+          if not reusable:
+              shutil.rmtree(root, ignore_errors=True)
+              root.mkdir(parents=True, exist_ok=True)
+          print("REUSE_PREVIOUS_DISCUSSION:", "YES" if reusable else "NO")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write("reusable=" + ("true" if reusable else "false") + "\\n")
+          PY
+
       - name: Generate source-language Gemini + NVIDIA discussion and translate to Hindi
+        if: steps.reuse_check.outputs.reusable != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
@@ -97,12 +167,14 @@ jobs:
           retention-days: 7
 
       - name: Capture translated Hindi discussion screens in Chromium browser
+        if: steps.reuse_check.outputs.reusable != 'true'
         run: python podcast/capture_discussion_screens.py
 
       - name: Validate discussion assets and complete IndicF5 notebook before Kaggle
         run: python podcast/preflight_roundtable.py --artifact-dir discussion_artifact --notebook notebooks/hindi_farmer_roundtable_f5_production.ipynb
 
       - name: Prepare two IndicF5 reference WAV clips on GitHub Actions
+        if: steps.reuse_check.outputs.reusable != 'true'
         run: |
           set -euo pipefail
           mkdir -p discussion_artifact/voice_samples
@@ -232,8 +304,8 @@ jobs:
           with open(root+"/dataset-metadata.json","w",encoding="utf-8") as f:
               json.dump({"title":"GOT Hindi Farmer Roundtable Input","id":os.environ["KAGGLE_USERNAME"]+"/got-hindi-farmer-roundtable-input","licenses":[{"name":"CC0-1.0"}]},f)
           PY
-          # This dataset slug already exists. Always publish a new version so the
-          # kernel consumes the current run's discussion, screenshots and WAV references.
+          # This dataset slug already exists. Upload only discussion JSON and voice references;
+          # screenshots stay on GitHub and are used only by the final FFmpeg renderer.
           kaggle datasets version -p kaggle-input -m "Discussion run ${RUN_NUMBER}" --dir-mode zip
           echo "KAGGLE_DATASET_VERSION_PUBLISHED"
           mkdir -p kaggle-kernel
