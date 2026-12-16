@@ -118,9 +118,9 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
     excluded = [str(x.get("topic", "")) for x in history if isinstance(x, dict)]
     prompt = (
         "आप अनुभवी हिंदी विज्ञान पत्रकार और IndicF5-अनुकूल कथावाचक हैं। चैनल केवल अंतरिक्ष नहीं, पूरे विज्ञान क्षेत्र की ताज़ा खबरें कवर करता है: भौतिकी, जीवविज्ञान, चिकित्सा, रसायन, जलवायु, पृथ्वी-विज्ञान, रोबोटिक्स, कृत्रिम बुद्धिमत्ता, ऊर्जा, सामग्री-विज्ञान, गणित और अंतरिक्ष विज्ञान। शोध में सबसे नया, महत्वपूर्ण और दर्शकों के लिए उपयोगी विषय चुनें। "
-        "IndicF5 के लिए 60-90 सेकंड की स्वाभाविक हिंदी narration लिखें। कम से कम 125 और अधिकतम 145 शब्द; लक्ष्य 130-138 शब्द। छोटे वाक्य, आमतौर पर 8-14 शब्द; सरल बोलचाल की देवनागरी हिंदी; एक वाक्य में एक विचार। कठिन संयुक्ताक्षर, लंबे अंग्रेज़ी शब्द, अंग्रेज़ी संक्षिप्त रूप, कोष्ठक, स्लैश, इमोजी, बुलेट और दृश्य निर्देश न लिखें। वैज्ञानिक नामों का आसान देवनागरी उच्चारण दें। अंक, तारीख और इकाइयाँ शब्दों में लिखें। अनावश्यक अल्पविराम न लगाएँ। "
+        "IndicF5 के लिए ऐसी स्वाभाविक हिंदी narration लिखें जिसकी अवधि विषय के अनुसार हो; कोई अधिकतम समय या शब्द-सीमा नहीं है। कम से कम 125 शब्द। कोई अधिकतम शब्द-सीमा नहीं। विषय की जटिलता और जरूरी तथ्यों के अनुसार जितनी narration स्वाभाविक रूप से आवश्यक हो उतनी लिखें; केवल शब्द बढ़ाने के लिए दोहराव न करें। छोटे वाक्य, आमतौर पर 8-14 शब्द; सरल बोलचाल की देवनागरी हिंदी; एक वाक्य में एक विचार। कठिन संयुक्ताक्षर, लंबे अंग्रेज़ी शब्द, अंग्रेज़ी संक्षिप्त रूप, कोष्ठक, स्लैश, इमोजी, बुलेट और दृश्य निर्देश न लिखें। वैज्ञानिक नामों का आसान देवनागरी उच्चारण दें। अंक, तारीख और इकाइयाँ शब्दों में लिखें। अनावश्यक अल्पविराम न लगाएँ। "
         "स्थापित तथ्य, वैज्ञानिक सिद्धांत, परिकल्पना और शुरुआती/अप्रमाणित शोध को स्पष्ट रूप से अलग करें; hypothesis को सिद्ध तथ्य न बताएं। शोध से बाहर तथ्य न गढ़ें। हुक, सरल व्याख्या और यादगार निष्कर्ष रखें। "
-        "पहले प्रकाशित विषयों को दोबारा न चुनें, उसी घटना को नए शब्दों में भी न दोहराएँ। JSON लौटाएँ: topic, title (80 अक्षर तक), narration (125-145 शब्द), caption, hashtags (5-8), source_notes, source_urls (केवल दिए स्रोत), visual_search_queries (खाली array)। Research: "
+        "पहले प्रकाशित विषयों को दोबारा न चुनें, उसी घटना को नए शब्दों में भी न दोहराएँ। JSON लौटाएँ: topic, title (80 अक्षर तक), narration (कम से कम 125 शब्द; कोई अधिकतम सीमा नहीं), caption, hashtags (5-8), source_notes, source_urls (केवल दिए स्रोत), visual_search_queries (खाली array)। Research: "
         + json.dumps(research, ensure_ascii=False) + "\nपहले प्रकाशित विषय: " + json.dumps(excluded[-80:], ensure_ascii=False)
     )
     last = None
@@ -130,7 +130,7 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
             if any(not str(obj.get(k, "")).strip() for k in ("topic", "title", "narration", "caption")):
                 raise ValueError("Gemini script JSON is missing required fields.")
             words = len(obj["narration"].split())
-            if not 125 <= words <= 145: raise ValueError(f"IndicF5 narration must contain 125-145 words; got {words}.")
+            if words < 125: raise ValueError(f"IndicF5 narration must contain at least 125 words; got {words}. There is no maximum word limit.")
             sentences = [x.strip() for x in re.split(r"(?<=[।?!])\s*", obj["narration"]) if x.strip()]
             longest_sentence = max((len(x.split()) for x in sentences), default=0)
             if longest_sentence > 20: raise ValueError(f"IndicF5 sentence too long: {longest_sentence} words; keep each sentence at 8-14 words and never over 20.")
@@ -143,14 +143,14 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
             return obj
         except Exception as exc:
             last = exc; print("SCRIPT_VALIDATION_RETRY:", correction + 1, type(exc).__name__, str(exc)[:200], flush=True)
-            prompt += "\nपिछला उत्तर स्वीकार नहीं हुआ: " + str(exc)[:240] + ". उसी शोध से सही JSON और 125-145 शब्द की आसान IndicF5 narration फिर से दें।"
+            prompt += "\nपिछला उत्तर स्वीकार नहीं हुआ: " + str(exc)[:240] + ". उसी शोध से सही JSON और कम से कम 125 शब्द की आसान IndicF5 narration फिर से दें। कोई अधिकतम शब्द-सीमा नहीं है।"
             if correction < 2: time.sleep(10)
     raise RuntimeError("Gemini could not produce a valid, non-duplicate IndicF5 script after 3 correction attempts.") from last
 
 
 def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict:
     prompt = (
-        "आप अनुभवी science-Reel video editor और visual researcher हैं। स्वीकृत हिंदी narration बदले बिना vertical 9:16, 60-90 सेकंड का दृश्य storyboard बनाइए। कुल 10-12 अलग still-image scenes और 2-3 video-clip scenes रखें। वीडियो क्लिप शुरुआत में 2-3 छोटे shots हों; बाकी narration के बीच सही images लगाएँ। हर दृश्य narration के उसी हिस्से से जुड़ा हो; असंबंधित space imagery न डालें। वास्तविक फुटेज/तस्वीर न मिले तो साफ तौर पर illustrative/animation/concept-art दृश्य सुझाएँ; कल्पनात्मक चित्र को वास्तविक वैज्ञानिक फोटो या प्रमाण न बताएं। "
+        "आप अनुभवी science-Reel video editor और visual researcher हैं। स्वीकृत हिंदी narration बदले बिना vertical 9:16 का दृश्य storyboard, जिसकी अवधि पूरी narration को कवर करे बनाइए। कुल 10-12 अलग still-image scenes और 2-3 video-clip scenes रखें। वीडियो क्लिप शुरुआत में 2-3 छोटे shots हों; बाकी narration के बीच सही images लगाएँ। हर दृश्य narration के उसी हिस्से से जुड़ा हो; असंबंधित space imagery न डालें। वास्तविक फुटेज/तस्वीर न मिले तो साफ तौर पर illustrative/animation/concept-art दृश्य सुझाएँ; कल्पनात्मक चित्र को वास्तविक वैज्ञानिक फोटो या प्रमाण न बताएं। "
         "हर scene में scene_no, narration_excerpt, asset_type (image/video), search_query (सटीक English query), alternate_search_queries (2 विकल्प), visual_description, illustrative (true/false), duration_seconds दें। image scenes 10-12 और video scenes 2-3 हों। image_search_queries 10-12, video_search_queries 3-5 और fallback_search_queries कम से कम 8 दें। कीवर्ड में वैज्ञानिक वस्तु/घटना, मिशन/प्रयोग, स्थान, संस्थान और दृश्य का प्रकार स्पष्ट हो। दोहराए generic keywords न दें। JSON ही लौटाएँ। Approved script: "
         + json.dumps(script, ensure_ascii=False) + "\nResearch: " + json.dumps(research, ensure_ascii=False)
         + (("\nपहली media खोज में पर्याप्त matching assets नहीं मिले। keywords व्यापक और अलग बनाएं: " + correction) if correction else "")
