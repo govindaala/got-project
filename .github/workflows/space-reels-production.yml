@@ -8,7 +8,7 @@ on:
         type: boolean
         default: false
 permissions:
-  contents: read
+  contents: write
   actions: read
 concurrency:
   group: got-space-reel-production
@@ -27,27 +27,45 @@ jobs:
           python-version: '3.11'
       - name: Install research dependencies
         run: python -m pip install --disable-pip-version-check google-genai requests
-      - name: Discover topic, write IndicF5-friendly Hindi script, search NASA + Wikimedia + Internet Archive in parallel
+      - name: Discover a new science topic, generate IndicF5 script, create visual storyboard and search media
         id: script
         env:
           EXA_AI: ${{ secrets.EXA_AI }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.5-flash-lite
+          GH_HISTORY_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
           test -n "$EXA_AI" || (echo "::error::EXA_AI missing in YT_TOKEN_ID" && exit 1)
           test -n "$GEMINI_API_KEY" || (echo "::error::GEMINI_API_KEY missing in YT_TOKEN_ID" && exit 1)
           python -m py_compile space_reel_pipeline.py
           python - <<'PY'
-          import space_reel_pipeline as p, json, pathlib, os
+          import space_reel_pipeline as p, json
           p.OUT.mkdir(exist_ok=True)
-          research=p.exa_topic()
+          history=p.load_published_history()
+          print('PUBLISHED_TOPIC_HISTORY_COUNT:',len(history))
+          research,script=p.discover_unique_script(history)
           (p.OUT/'exa_research.json').write_text(json.dumps(research,ensure_ascii=False,indent=2),encoding='utf-8')
-          script=p.make_script(research)
+          plan=p.make_visual_plan(script,research)
+          media=None
+          for media_attempt in range(2):
+              queries=(plan.get('image_search_queries',[])+plan.get('video_search_queries',[])+plan.get('fallback_search_queries',[]))
+              try:
+                  media=p.collect_media(script['topic'],queries)
+                  break
+              except RuntimeError as exc:
+                  print('MEDIA_KEYWORD_RETRY:',media_attempt+1,str(exc)[:240],flush=True)
+                  if media_attempt==1: raise
+                  plan=p.make_visual_plan(script,research,correction=str(exc)+'; use completely different, broader, alternate English keywords and search for both images and MP4 footage')
+          if media is None: raise RuntimeError('Media collection did not return a validated package.')
+          script['visual_plan']=plan
+          (p.OUT/'visual_plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2),encoding='utf-8')
           (p.OUT/'script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
-          media=p.collect_media(script['topic'],script.get('visual_search_queries',[]))
           (p.OUT/'media_manifest.json').write_text(json.dumps(media,ensure_ascii=False,indent=2),encoding='utf-8')
           print('TOPIC:',script['topic'])
+          print('STORYBOARD_COUNTS: images=',sum(x.get('asset_type')=='image' for x in plan['scenes']),'videos=',sum(x.get('asset_type')=='video' for x in plan['scenes']))
+          print('DOWNLOADED_MEDIA_COUNTS: images=',sum(x['media_type']=='image' for x in media),'videos=',sum(x['media_type']=='video' for x in media))
           PY
           echo "topic=$(python -c "import json;print(json.load(open('space_reels_output/script.json'))['topic'].replace('%','%25').replace('\n','%0A'))")" >> "$GITHUB_OUTPUT"
       - name: Preserve research and media package
