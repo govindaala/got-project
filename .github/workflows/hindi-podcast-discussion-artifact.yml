@@ -538,7 +538,7 @@ jobs:
           sudo apt-get install -y ffmpeg
 
       - name: Assemble synced MP4 and Reels with FFmpeg on GitHub Actions
-        run: python podcast/render_hindi_video.py --artifact-dir discussion_artifact --audio-dir final-artifact/GOT_Farmer_Roundtable --output-dir final-artifact/video
+        run: python podcast/render_hindi_video.py --artifact-dir kaggle-input --audio-dir final-artifact/GOT_Farmer_Roundtable --output-dir final-artifact/video
 
 
       - name: Upload final audio, FFmpeg video and Reels back to GitHub Actions
