@@ -32,7 +32,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        # Checkout the ref that triggered this workflow (main after promotion).
+
+      # Fail on syntax errors before dependency installs or any API/GPU work.
+      - name: Fast source syntax preflight
+        run: |
+          python -m py_compile podcast/worker.py podcast/discussion_artifact.py podcast/translation.py podcast/capture_discussion_screens.py podcast/render_hindi_video.py podcast/preflight_roundtable.py
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -49,9 +53,6 @@ jobs:
           python -m pip install requests google-api-python-client google-auth Pillow indic-transliteration edge-tts 'argostranslate>=1.9.6'
           python -m pip install playwright
           python -m playwright install --with-deps chromium
-
-      - name: Validate Python source
-        run: python -m py_compile podcast/worker.py podcast/discussion_artifact.py podcast/capture_discussion_screens.py
 
       - name: Validate only the two required AI keys
         env:
@@ -97,6 +98,9 @@ jobs:
 
       - name: Capture translated Hindi discussion screens in Chromium browser
         run: python podcast/capture_discussion_screens.py
+
+      - name: Validate discussion assets and complete IndicF5 notebook before Kaggle
+        run: python podcast/preflight_roundtable.py --artifact-dir discussion_artifact --notebook notebooks/hindi_farmer_roundtable_f5_production.ipynb
 
       - name: Prepare two IndicF5 reference WAV clips on GitHub Actions
         run: |
@@ -220,6 +224,8 @@ jobs:
           DATASET_ID="$KAGGLE_USERNAME/got-hindi-farmer-roundtable-input"
           KERNEL_ID="$KAGGLE_USERNAME/got-hindi-farmer-roundtable"
           mkdir -p kaggle-input
+          # Kaggle generates audio only; screenshots stay on GitHub for FFmpeg rendering.
+          find kaggle-input -mindepth 1 -maxdepth 1 ! -name 'discussion.json' ! -name 'voice_samples' -exec rm -rf {} +
           python - <<'PY'
           import json, os
           root="kaggle-input"
