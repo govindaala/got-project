@@ -180,8 +180,6 @@ jobs:
       - name: Install discussion dependencies only when generating or resuming AI discussion
         if: steps.reuse_check.outputs.reusable != 'true' && steps.reuse_check.outputs.core_reuse != 'true'
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core
           python -m pip install --upgrade pip
           python -m pip install requests google-api-python-client google-auth Pillow indic-transliteration edge-tts 'argostranslate>=1.9.6'
 
