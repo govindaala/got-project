@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Research and rank rights-aware NASA, Wikimedia Commons and Internet Archive media for Hindi science Reels.
 
-This stage deliberately stops before TTS/render/publishing unless a validated
-IndicF5 WAV is supplied. It never substitutes a still image for a missing clip.
+This stage creates a science-news script and visual storyboard, then searches
+rights-aware image/video libraries. Still images are a supported video fallback.
 """
 from __future__ import annotations
 import argparse, json, os, re, sys, time
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 import requests
@@ -23,99 +23,216 @@ SESSION.headers.update({"User-Agent": "GOT-SpaceReels/1.0 (research and educatio
 
 
 def get_json(url: str, **kwargs):
-    response = SESSION.get(url, timeout=45, **kwargs)
-    response.raise_for_status()
-    return response.json()
-
-
-def exa_topic() -> dict:
-    key = os.getenv("EXA_AI", "").strip()
-    if not key:
-        raise RuntimeError("EXA_AI is missing; Exa is required for current-topic discovery.")
-    payload = {
-        "query": f"latest trending space astronomy NASA ESA ISRO planetary science nature science discovery {date.today():%B %Y}",
-        "type": "auto", "numResults": 8,
-        "contents": {"text": {"maxCharacters": 1400}}
-    }
-    response = SESSION.post(EXA_SEARCH, json=payload,
-        headers={"x-api-key": key, "Content-Type": "application/json"}, timeout=60)
-    response.raise_for_status()
-    results = response.json().get("results", [])
-    if not results:
-        raise RuntimeError("Exa returned no current research results.")
-    return {"results": [{"title": x.get("title",""), "url": x.get("url",""),
-                         "published_date": x.get("publishedDate"),
-                         "text": (x.get("text") or "")[:1200]} for x in results[:8]]}
-
-
-def make_script(research: dict) -> dict:
-    key = os.getenv("GEMINI_API_KEY", "").strip()
-    if not key:
-        raise RuntimeError("GEMINI_API_KEY is missing.")
-    client = genai.Client(api_key=key)
-    prompt = (
-        "आप एक अनुभवी हिंदी विज्ञान-कथावाचक हैं। IndicF5 TTS के लिए 60-90 सेकंड की बोलने योग्य स्क्रिप्ट लिखें। "
-        "लक्ष्य 120-150 शब्द रखें; हर वाक्य छोटा, साफ और स्वाभाविक हो। "
-        "शुरुआत 1 छोटे आकर्षक सवाल/हुक से करें, फिर तथ्य सरल क्रम में समझाएँ और अंत में याद रहने वाली पंक्ति दें। "
-        "देवनागरी हिंदी का प्रयोग करें; अंग्रेज़ी शब्दों, संक्षिप्त रूपों, कठिन वैज्ञानिक नामों और कोष्ठकों से बचें। "
-        "जरूरी विदेशी/वैज्ञानिक नाम का आसान हिंदी उच्चारण देवनागरी में लिखें; अंक, तारीख और इकाइयाँ शब्दों में लिखें। "
-        "एक वाक्य में एक मुख्य विचार रखें; अल्पविराम कम और पूर्ण विराम/प्रश्नवाचक विराम का सही उपयोग करें। "
-        "शीर्षक या बुलेट narration में न डालें। स्क्रिप्ट में दृश्य निर्देश, इमोजी, हैशटैग या स्रोत-सूची न रखें। "
-        "दिए गए शोध से बाहर तथ्य न जोड़ें; अपुष्ट दावे न करें। "
-        "JSON object लौटाएँ: topic, title (अधिकतम 80 अक्षर), narration (120-150 शब्द), "
-        "caption (2-3 छोटे वाक्य), hashtags (5-8), source_notes, visual_search_queries (8-12 छोटे English search queries). "
-        "सभी source_urls शोध से ही लें।\nResearch:\n" + json.dumps(research, ensure_ascii=False)
-    )
     last = None
-    # Prefer the low-cost current stable model. Keep an explicitly configured
-    # model first for controlled experiments, but always retain current fallbacks.
+    for attempt in range(3):
+        try:
+            response = SESSION.get(url, timeout=45, **kwargs)
+            response.raise_for_status()
+            return response.json()
+        except Exception as exc:
+            last = exc
+            print("HTTP_GET_RETRY:", attempt + 1, type(exc).__name__, str(exc)[:160], flush=True)
+            if attempt < 2: time.sleep(10)
+    raise RuntimeError(f"GET failed after 3 attempts: {url}") from last
+
+
+def exa_topic(excluded_topics: list[str] | None = None) -> dict:
+    key = os.getenv("EXA_AI", "").strip()
+    if not key: raise RuntimeError("EXA_AI is missing; Exa is required for current science-topic discovery.")
+    excluded = [str(x).strip() for x in (excluded_topics or []) if str(x).strip()][-80:]
+    domains = "physics biology chemistry medicine climate earth science robotics AI materials energy neuroscience mathematics space astronomy"
+    payload = {"query": f"latest important trending science research discoveries across {domains}; prioritize credible recent reporting and primary research; {date.today():%B %Y}. Avoid previously published topics: " + "; ".join(excluded[-30:]), "type": "auto", "numResults": 10, "contents": {"text": {"maxCharacters": 1600}}}
+    last = None
+    for attempt in range(3):
+        try:
+            response = SESSION.post(EXA_SEARCH, json=payload, headers={"x-api-key": key, "Content-Type": "application/json"}, timeout=60)
+            response.raise_for_status()
+            results = response.json().get("results", [])
+            if not results: raise RuntimeError("Exa returned no current science results.")
+            return {"results": [{"title": x.get("title",""), "url": x.get("url",""), "published_date": x.get("publishedDate"), "text": (x.get("text") or "")[:1600]} for x in results[:10]], "excluded_recent_topics": excluded[-30:]}
+        except Exception as exc:
+            last = exc; print("EXA_TOPIC_RETRY:", attempt + 1, type(exc).__name__, str(exc)[:180], flush=True)
+            if attempt < 2: time.sleep(10)
+    raise RuntimeError("Exa science-topic discovery failed after 3 attempts.") from last
+
+
+def _gemini_client():
+    key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not key: raise RuntimeError("GEMINI_API_KEY is missing.")
+    return genai.Client(api_key=key)
+
+
+def _gemini_models() -> list[str]:
     models = []
-    for candidate in [os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
-                      "gemini-3.5-flash-lite", "gemini-3.5-flash"]:
+    for candidate in [os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"), "gemini-3.5-flash-lite", "gemini-3.5-flash"]:
         candidate = candidate.strip()
-        if candidate and candidate not in models:
-            models.append(candidate)
-    for model in models:
-        for attempt in range(2):
+        if candidate and candidate not in models: models.append(candidate)
+    return models
+
+
+def _generate_json(prompt: str, label: str) -> tuple[dict, str]:
+    client = _gemini_client()
+    last = None
+    for model in _gemini_models():
+        for attempt in range(3):
             try:
-                result = client.models.generate_content(
-                    model=model, contents=prompt,
-                    config=types.GenerateContentConfig(response_mime_type="application/json")
-                )
-                obj = json.loads((result.text or "").strip())
-                required = ("topic", "title", "narration", "caption")
-                if any(not str(obj.get(k, "")).strip() for k in required):
-                    raise ValueError("Gemini returned incomplete script fields.")
-                words = len(obj["narration"].split())
-                if not 115 <= words <= 155:
-                    raise ValueError(f"IndicF5 narration must contain 115-155 words, got {words}.")
-                if not isinstance(obj.get("hashtags"), list):
-                    raise ValueError("Gemini hashtags must be a JSON array.")
-                if not isinstance(obj.get("visual_search_queries"), list):
-                    obj["visual_search_queries"] = [obj["topic"]]
-                obj["model_used"] = model
-                obj["narration_word_count"] = words
-                obj["tts_style"] = "Hindi conversational; short sentences; Devanagari pronunciation; numbers written as words"
-                return obj
+                result = client.models.generate_content(model=model, contents=prompt, config=types.GenerateContentConfig(response_mime_type="application/json"))
+                raw = (result.text or "").strip()
+                if not raw: raise ValueError("Gemini returned an empty response.")
+                return json.loads(raw), model
             except Exception as exc:
                 last = exc
                 status = getattr(exc, "code", None) or getattr(exc, "status_code", None)
-                print("GEMINI_MODEL_FAILED:", model, "attempt", attempt + 1,
-                      "status", status, type(exc).__name__, str(exc)[:180], flush=True)
-                # If a model ignores the requested narration length, give it one
-                # explicit correction pass before falling through to the next model.
-                if attempt == 0 and isinstance(exc, ValueError) and "must contain" in str(exc):
-                    prompt += "\n\nपिछला उत्तर शब्द-सीमा से छोटा या बड़ा था। narration को दोबारा लिखें: केवल 125-140 अलग-अलग हिंदी शब्द, 60-90 सेकंड की स्वाभाविक वाणी। JSON के बाकी fields भी लौटाएँ।"
-                    continue
-                # A 404/400 is a permanent model/configuration error: move on
-                # immediately. Retry only transient rate-limit/server failures.
-                transient = status == 429 or (isinstance(status, int) and status >= 500)
-                if attempt == 0 and transient:
-                    time.sleep(5)
-                    continue
-                break
-    raise RuntimeError(f"Gemini script generation failed on models: {', '.join(models)}.") from last
+                print(f"GEMINI_{label}_FAILED:", model, "attempt", attempt + 1, "status", status, type(exc).__name__, str(exc)[:180], flush=True)
+                if attempt < 2: time.sleep(10)
+                else: break
+    raise RuntimeError(f"Gemini {label} failed on all configured fallback models.") from last
 
+
+def _normal_topic(value: str) -> str:
+    return " ".join(re.findall(r"[a-z0-9]+|[\u0900-\u097f]+", (value or "").casefold()))
+
+
+def _topic_is_duplicate(topic: str, history: list[dict] | list[str]) -> bool:
+    current = set(_normal_topic(topic).split())
+    if not current: return False
+    for item in history:
+        old = item if isinstance(item, str) else str(item.get("topic", "") + " " + item.get("title", ""))
+        previous = set(_normal_topic(old).split())
+        if previous:
+            overlap = len(current & previous) / max(1, min(len(current), len(previous)))
+            if _normal_topic(topic) == _normal_topic(old) or overlap >= 0.78:
+                print("PUBLISHED_TOPIC_DUPLICATE_BLOCKED:", topic, "matches", old, flush=True)
+                return True
+    return False
+
+
+def make_script(research: dict, published_history: list[dict] | None = None) -> dict:
+    history = published_history or []
+    excluded = [str(x.get("topic", "")) for x in history if isinstance(x, dict)]
+    prompt = (
+        "आप अनुभवी हिंदी विज्ञान पत्रकार और IndicF5-अनुकूल कथावाचक हैं। चैनल केवल अंतरिक्ष नहीं, पूरे विज्ञान क्षेत्र की ताज़ा खबरें कवर करता है: भौतिकी, जीवविज्ञान, चिकित्सा, रसायन, जलवायु, पृथ्वी-विज्ञान, रोबोटिक्स, कृत्रिम बुद्धिमत्ता, ऊर्जा, सामग्री-विज्ञान, गणित और अंतरिक्ष विज्ञान। शोध में सबसे नया, महत्वपूर्ण और दर्शकों के लिए उपयोगी विषय चुनें। "
+        "IndicF5 के लिए 60-90 सेकंड की स्वाभाविक हिंदी narration लिखें। कम से कम 125 और अधिकतम 145 शब्द; लक्ष्य 130-138 शब्द। छोटे वाक्य, आमतौर पर 8-14 शब्द; सरल बोलचाल की देवनागरी हिंदी; एक वाक्य में एक विचार। कठिन संयुक्ताक्षर, लंबे अंग्रेज़ी शब्द, अंग्रेज़ी संक्षिप्त रूप, कोष्ठक, स्लैश, इमोजी, बुलेट और दृश्य निर्देश न लिखें। वैज्ञानिक नामों का आसान देवनागरी उच्चारण दें। अंक, तारीख और इकाइयाँ शब्दों में लिखें। अनावश्यक अल्पविराम न लगाएँ। "
+        "स्थापित तथ्य, वैज्ञानिक सिद्धांत, परिकल्पना और शुरुआती/अप्रमाणित शोध को स्पष्ट रूप से अलग करें; hypothesis को सिद्ध तथ्य न बताएं। शोध से बाहर तथ्य न गढ़ें। हुक, सरल व्याख्या और यादगार निष्कर्ष रखें। "
+        "पहले प्रकाशित विषयों को दोबारा न चुनें, उसी घटना को नए शब्दों में भी न दोहराएँ। JSON लौटाएँ: topic, title (80 अक्षर तक), narration (125-145 शब्द), caption, hashtags (5-8), source_notes, source_urls (केवल दिए स्रोत), visual_search_queries (खाली array)। Research: "
+        + json.dumps(research, ensure_ascii=False) + "\nपहले प्रकाशित विषय: " + json.dumps(excluded[-80:], ensure_ascii=False)
+    )
+    last = None
+    for correction in range(3):
+        try:
+            obj, model = _generate_json(prompt, "SCRIPT")
+            if any(not str(obj.get(k, "")).strip() for k in ("topic", "title", "narration", "caption")):
+                raise ValueError("Gemini script JSON is missing required fields.")
+            words = len(obj["narration"].split())
+            if not 125 <= words <= 145: raise ValueError(f"IndicF5 narration must contain 125-145 words; got {words}.")
+            sentences = [x.strip() for x in re.split(r"(?<=[।?!])\s*", obj["narration"]) if x.strip()]
+            longest_sentence = max((len(x.split()) for x in sentences), default=0)
+            if longest_sentence > 20: raise ValueError(f"IndicF5 sentence too long: {longest_sentence} words; keep each sentence at 8-14 words and never over 20.")
+            if _topic_is_duplicate(obj["topic"], history): raise ValueError("Gemini selected a previously published or near-duplicate topic.")
+            if not isinstance(obj.get("hashtags"), list): raise ValueError("hashtags must be a JSON array.")
+            obj["model_used"] = model
+            obj["narration_word_count"] = words
+            obj["tts_style"] = "Hindi conversational; short 8-14 word sentences; simple Devanagari pronunciation; numbers written as words"
+            print("SCRIPT_VALIDATED:", words, "words; model:", model, flush=True)
+            return obj
+        except Exception as exc:
+            last = exc; print("SCRIPT_VALIDATION_RETRY:", correction + 1, type(exc).__name__, str(exc)[:200], flush=True)
+            prompt += "\nपिछला उत्तर स्वीकार नहीं हुआ: " + str(exc)[:240] + ". उसी शोध से सही JSON और 125-145 शब्द की आसान IndicF5 narration फिर से दें।"
+            if correction < 2: time.sleep(10)
+    raise RuntimeError("Gemini could not produce a valid, non-duplicate IndicF5 script after 3 correction attempts.") from last
+
+
+def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict:
+    prompt = (
+        "आप अनुभवी science-Reel video editor और visual researcher हैं। स्वीकृत हिंदी narration बदले बिना vertical 9:16, 60-90 सेकंड का दृश्य storyboard बनाइए। कुल 10-12 अलग still-image scenes और 2-3 video-clip scenes रखें। वीडियो क्लिप शुरुआत में 2-3 छोटे shots हों; बाकी narration के बीच सही images लगाएँ। हर दृश्य narration के उसी हिस्से से जुड़ा हो; असंबंधित space imagery न डालें। वास्तविक फुटेज/तस्वीर न मिले तो साफ तौर पर illustrative/animation/concept-art दृश्य सुझाएँ; कल्पनात्मक चित्र को वास्तविक वैज्ञानिक फोटो या प्रमाण न बताएं। "
+        "हर scene में scene_no, narration_excerpt, asset_type (image/video), search_query (सटीक English query), alternate_search_queries (2 विकल्प), visual_description, illustrative (true/false), duration_seconds दें। image scenes 10-12 और video scenes 2-3 हों। image_search_queries 10-12, video_search_queries 3-5 और fallback_search_queries कम से कम 8 दें। कीवर्ड में वैज्ञानिक वस्तु/घटना, मिशन/प्रयोग, स्थान, संस्थान और दृश्य का प्रकार स्पष्ट हो। दोहराए generic keywords न दें। JSON ही लौटाएँ। Approved script: "
+        + json.dumps(script, ensure_ascii=False) + "\nResearch: " + json.dumps(research, ensure_ascii=False)
+        + (("\nपहली media खोज में पर्याप्त matching assets नहीं मिले। keywords व्यापक और अलग बनाएं: " + correction) if correction else "")
+    )
+    last = None
+    for attempt in range(3):
+        try:
+            plan, model = _generate_json(prompt, "VISUAL_PLAN")
+            images, videos, scenes = plan.get("image_search_queries", []), plan.get("video_search_queries", []), plan.get("scenes", [])
+            if not isinstance(images, list) or not 10 <= len(images) <= 12: raise ValueError("Storyboard must contain 10-12 image search queries.")
+            if not isinstance(videos, list) or not 3 <= len(videos) <= 5: raise ValueError("Storyboard must contain 3-5 video search queries.")
+            if not 10 <= sum(x.get("asset_type") == "image" for x in scenes) <= 12: raise ValueError("Storyboard needs 10-12 image scenes.")
+            if not 2 <= sum(x.get("asset_type") == "video" for x in scenes) <= 3: raise ValueError("Storyboard needs 2-3 video scenes.")
+            plan["model_used"] = model
+            return plan
+        except Exception as exc:
+            last = exc; print("VISUAL_PLAN_VALIDATION_RETRY:", attempt + 1, type(exc).__name__, str(exc)[:180], flush=True)
+            prompt += "\nStoryboard त्रुटि: " + str(exc)[:200] + ". गिनतियाँ ठीक करके JSON दोबारा दें।"
+            if attempt < 2: time.sleep(10)
+    raise RuntimeError("Gemini failed to create a valid visual storyboard after 3 attempts.") from last
+
+
+def load_published_history() -> list[dict]:
+    token = os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN", "")
+    repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got-project")
+    if not token:
+        raise RuntimeError("GITHUB_TOKEN is required to read published-topic history.")
+    url = f"https://api.github.com/repos/{repo}/contents/data/published_science_topics.json"
+    response = requests.get(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}, params={"ref": "main"}, timeout=30)
+    if response.status_code == 404:
+        return []
+    response.raise_for_status()
+    import base64
+    data = json.loads(base64.b64decode(response.json().get("content", "")).decode("utf-8"))
+    return data.get("published", []) if isinstance(data, dict) else []
+
+
+def record_published_topic(script: dict, facebook_video_id: str) -> None:
+    token = os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN", "")
+    repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got-project")
+    if not token: raise RuntimeError("GITHUB_TOKEN is required to save published-topic history.")
+    import base64
+    url = f"https://api.github.com/repos/{repo}/contents/data/published_science_topics.json"
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+    for attempt in range(3):
+        current = requests.get(url, headers=headers, params={"ref": "main"}, timeout=30)
+        if current.status_code == 404:
+            state, sha = {"published": []}, None
+        else:
+            current.raise_for_status()
+            payload = current.json()
+            state = json.loads(base64.b64decode(payload.get("content", "")).decode("utf-8"))
+            sha = payload.get("sha")
+        history = state.setdefault("published", [])
+        if _topic_is_duplicate(script.get("topic", ""), history):
+            print("PUBLISHED_TOPIC_HISTORY_ALREADY_CONTAINS_TOPIC", script.get("topic"), flush=True)
+            return
+        history.append({
+            "topic": script.get("topic", ""), "title": script.get("title", ""),
+            "published_at": datetime.now(timezone.utc).isoformat(),
+            "facebook_video_id": facebook_video_id,
+            "source_urls": script.get("source_urls", [])
+        })
+        state["published"] = history[-300:]
+        body = {"message": "Record published science Reel topic", "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"), "branch": "main"}
+        if sha: body["sha"] = sha
+        saved = requests.put(url, headers=headers, json=body, timeout=30)
+        if saved.status_code in (409, 422) and attempt < 2:
+            print("TOPIC_HISTORY_WRITE_CONFLICT_RETRY:", attempt + 1, flush=True)
+            time.sleep(10)
+            continue
+        saved.raise_for_status()
+        print("PUBLISHED_TOPIC_HISTORY_SAVED:", script.get("topic"), "facebook_video_id:", facebook_video_id, flush=True)
+        return
+    raise RuntimeError("Could not persist published topic history after 3 attempts.")
+
+
+def discover_unique_script(published_history: list[dict] | None = None) -> tuple[dict, dict]:
+    history = published_history or []
+    last = None
+    for attempt in range(3):
+        try:
+            research = exa_topic([str(x.get("topic", "")) for x in history if isinstance(x, dict)])
+            return research, make_script(research, history)
+        except Exception as exc:
+            last = exc; print("TOPIC_DISCOVERY_RETRY:", attempt + 1, type(exc).__name__, str(exc)[:200], flush=True)
+            if attempt < 2: time.sleep(10)
+    raise RuntimeError("Could not discover a new science topic and valid narration after 3 rounds.") from last
 
 def nasa_items(query: str, media_type: str):
     data = get_json(NASA_SEARCH, params={"q": query, "media_type": media_type, "page_size": 30})
@@ -168,7 +285,7 @@ def _relevance(title: str, description: str, queries: list[str]) -> float:
 
 def _nasa_search_all(queries: list[str]) -> tuple[list[dict], list[dict]]:
     images, videos, seen_i, seen_v = [], [], set(), set()
-    for query in queries[:12]:
+    for query in queries[:18]:
         for kind, target, seen in [("image", images, seen_i), ("video", videos, seen_v)]:
             try:
                 for item in nasa_items(query, kind):
@@ -222,7 +339,7 @@ def _commons_search_all(queries: list[str]) -> list[dict]:
 def _archive_search_all(queries: list[str]) -> tuple[list[dict], list[dict]]:
     images, videos, seen = [], [], set()
     endpoint = "https://archive.org/advancedsearch.php"
-    for query in queries[:10]:
+    for query in queries[:18]:
         try:
             data = get_json(endpoint, params={
                 "q": f'({query}) AND (mediatype:image OR mediatype:movies)',
@@ -271,37 +388,39 @@ def _archive_search_all(queries: list[str]) -> tuple[list[dict], list[dict]]:
 
 def _download_record(record: dict, destination: Path) -> dict | None:
     url = record.get("download_url") or record.get("url")
-    # Keep the research artifact bounded: at most 12 MiB per still and
-    # 120 MiB per source clip. Oversized assets are skipped, not truncated.
     limit = 120 * 1024 * 1024 if record["media_type"] == "video" else 12 * 1024 * 1024
-    try:
-        with SESSION.get(url, stream=True, timeout=(20, 120)) as response:
-            response.raise_for_status()
-            declared = int(response.headers.get("Content-Length") or 0)
-            if declared > limit:
-                print("MEDIA_SKIP_TOO_LARGE:", record.get("source"), declared, "limit", limit, flush=True)
-                return None
-            total = 0
-            with destination.open("wb") as handle:
-                for chunk in response.iter_content(1024 * 1024):
-                    if chunk:
-                        total += len(chunk)
-                        if total > limit:
-                            handle.close()
-                            destination.unlink(missing_ok=True)
-                            print("MEDIA_SKIP_TOO_LARGE:", record.get("source"), total, "limit", limit, flush=True)
-                            return None
-                        handle.write(chunk)
-            minimum = 100_000 if record["media_type"] == "video" else 25_000
-            if total < minimum:
-                destination.unlink(missing_ok=True); return None
-        record["file"] = str(destination.relative_to(ROOT))
-        record["downloaded_bytes"] = total
-        return record
-    except Exception as exc:
-        destination.unlink(missing_ok=True)
-        print("MEDIA_DOWNLOAD_FAILED:", record.get("source"), type(exc).__name__, flush=True)
-        return None
+    last = None
+    for attempt in range(3):
+        try:
+            with SESSION.get(url, stream=True, timeout=(20, 120)) as response:
+                response.raise_for_status()
+                declared = int(response.headers.get("Content-Length") or 0)
+                if declared > limit:
+                    print("MEDIA_SKIP_TOO_LARGE:", record.get("source"), declared, "limit", limit, flush=True)
+                    return None
+                total = 0
+                with destination.open("wb") as handle:
+                    for chunk in response.iter_content(1024 * 1024):
+                        if chunk:
+                            total += len(chunk)
+                            if total > limit:
+                                destination.unlink(missing_ok=True)
+                                print("MEDIA_SKIP_TOO_LARGE:", record.get("source"), total, "limit", limit, flush=True)
+                                return None
+                            handle.write(chunk)
+                minimum = 100_000 if record["media_type"] == "video" else 25_000
+                if total < minimum:
+                    raise ValueError(f"Downloaded media too small: {total} bytes")
+            record["file"] = str(destination.relative_to(ROOT))
+            record["downloaded_bytes"] = total
+            return record
+        except Exception as exc:
+            last = exc
+            destination.unlink(missing_ok=True)
+            print("MEDIA_DOWNLOAD_RETRY:", record.get("source"), attempt + 1, type(exc).__name__, str(exc)[:150], flush=True)
+            if attempt < 2: time.sleep(10)
+    print("MEDIA_DOWNLOAD_GAVE_UP:", record.get("title", ""), type(last).__name__ if last else "unknown", flush=True)
+    return None
 
 
 def collect_media(topic: str, search_queries: list[str] | None = None) -> list[dict]:
@@ -313,7 +432,7 @@ def collect_media(topic: str, search_queries: list[str] | None = None) -> list[d
         query = re.sub(r"\s+", " ", str(query)).strip()
         if query and query.casefold() not in seen:
             queries.append(query); seen.add(query.casefold())
-    queries = queries[:12] or [topic]
+    queries = queries[:18] or [topic]
     print("PARALLEL_MEDIA_SEARCH: NASA + Wikimedia Commons + Internet Archive", flush=True)
     with ThreadPoolExecutor(max_workers=3) as pool:
         nasa_future = pool.submit(_nasa_search_all, queries)
@@ -425,9 +544,8 @@ def render(script: dict, media: list[dict], audio_path: Path):
     target = OUT / "final_space_reel.mp4"
     clips = [ROOT / x["file"] for x in media if x["media_type"] == "video"]
     images = [ROOT / x["file"] for x in media if x["media_type"] == "image"]
-    # Lead with up to three real clips, then fill the rest with 10-12 selected stills.
-    # Still images receive motion through the existing FFmpeg transitions.
-    base_sequence = clips[:3] + images[:12]
+    # Lead with up to three MP4 clips, then interleave the 10-12 stills across the narration.
+    base_sequence = [(p, False) for p in clips[:3]] + [(p, True) for p in images[:12]]
     if len(images) < 10:
         raise RuntimeError(f"Rendering requires at least 10 selected images; found {len(images)}.")
     if not base_sequence:
@@ -446,14 +564,27 @@ def render(script: dict, media: list[dict], audio_path: Path):
         sequence.extend(cycle)
     sequence = sequence[:count_needed]
     inputs = []
-    for p in sequence:
-        inputs += ["-stream_loop", "-1", "-i", str(p)]
+    for p, is_image in sequence:
+        if is_image:
+            inputs += ["-loop", "1", "-framerate", "30", "-i", str(p)]
+        else:
+            inputs += ["-stream_loop", "-1", "-i", str(p)]
     inputs += ["-i", str(audio_path)]
     count = len(sequence)
     filters = []
     labels = []
-    for i in range(count):
-        filters.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p,trim=duration=5,settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
+    for i, (_, is_image) in enumerate(sequence):
+        if is_image:
+            # Ken Burns movement keeps still-image scenes visually alive.
+            if i % 3 == 0:
+                motion = "zoompan=z='min(zoom+0.0012,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
+            elif i % 3 == 1:
+                motion = "zoompan=z='if(eq(on,1),1.12,max(1.0,zoom-0.0012))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=150:s=1080x1920:fps=30"
+            else:
+                motion = "zoompan=z='min(zoom+0.001,1.10)':x='(iw-iw/zoom)*on/149':y='ih/2-(ih/zoom/2)':d=150:s=1080x1920:fps=30"
+            filters.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,{motion},setsar=1,format=yuv420p,trim=duration=5,settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
+        else:
+            filters.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p,trim=duration=5,settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
         labels.append(f"[v{i}]")
     # CapCut-style transitions between shots; vary subtle effects rather than forcing one cut style.
     transition_names = ["fade", "smoothleft", "dissolve", "wipeleft", "circleopen"]
@@ -482,14 +613,27 @@ def main():
     parser.add_argument("--audio", help="Validated IndicF5 WAV returned by Kaggle; omit for research/media-only stage.")
     args = parser.parse_args()
     OUT.mkdir(exist_ok=True)
-    research = exa_topic()
-    (OUT / "exa_research.json").write_text(json.dumps(research,ensure_ascii=False,indent=2),encoding="utf-8")
-    script = make_script(research)
-    (OUT / "script.json").write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding="utf-8")
-    media = collect_media(script["topic"], script.get("visual_search_queries", []))
-    (OUT / "media_manifest.json").write_text(json.dumps(media,ensure_ascii=False,indent=2),encoding="utf-8")
-    print("RESEARCH_AND_MEDIA_PREFLIGHT_OK", "images=",sum(x["media_type"]=="image" for x in media),
-          "videos=",sum(x["media_type"]=="video" for x in media), flush=True)
+    history = load_published_history()
+    research, script = discover_unique_script(history)
+    (OUT / "exa_research.json").write_text(json.dumps(research, ensure_ascii=False, indent=2), encoding="utf-8")
+    plan = make_visual_plan(script, research)
+    media = None
+    for attempt in range(3):
+        queries = plan.get("image_search_queries", []) + plan.get("video_search_queries", []) + plan.get("fallback_search_queries", [])
+        try:
+            media = collect_media(script["topic"], queries)
+            break
+        except RuntimeError as exc:
+            print("MEDIA_KEYWORD_RETRY:", attempt + 1, str(exc)[:240], flush=True)
+            if attempt == 2: raise
+            plan = make_visual_plan(script, research, correction=str(exc) + "; change and broaden search keywords")
+    if media is None: raise RuntimeError("No validated media package was returned.")
+    script["visual_plan"] = plan
+    (OUT / "visual_plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
+    (OUT / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
+    (OUT / "media_manifest.json").write_text(json.dumps(media, ensure_ascii=False, indent=2), encoding="utf-8")
+    print("RESEARCH_AND_MEDIA_PREFLIGHT_OK", "images=", sum(x["media_type"] == "image" for x in media),
+          "videos=", sum(x["media_type"] == "video" for x in media), flush=True)
     if args.audio:
         video = render(script, media, Path(args.audio).resolve())
         print("SPACE_REEL_READY:", video, flush=True)
