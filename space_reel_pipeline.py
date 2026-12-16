@@ -200,8 +200,8 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
     prompt = (
         "आप अनुभवी science-Reel video editor और visual researcher हैं। स्वीकृत हिंदी narration बदले बिना vertical 9:16 का दृश्य storyboard, जिसकी अवधि पूरी narration को कवर करे बनाइए। कुल 10-12 अलग still-image scenes और 2-3 video-clip scenes रखें। वीडियो क्लिप शुरुआत में 2-3 छोटे shots हों; बाकी narration के बीच सही images लगाएँ। हर दृश्य narration के उसी हिस्से से जुड़ा हो; असंबंधित space imagery न डालें। वास्तविक फुटेज/तस्वीर न मिले तो साफ तौर पर illustrative/animation/concept-art दृश्य सुझाएँ; कल्पनात्मक चित्र को वास्तविक वैज्ञानिक फोटो या प्रमाण न बताएं। "
         "हर scene में scene_no, narration_excerpt, asset_type (image/video), search_query, alternate_search_queries, visual_description, illustrative, duration_seconds दें। image_search_queries 10-12, video_search_queries 3-5 और fallback_search_queries कम से कम 8 दें। JSON object लौटाएँ। Approved script: "
-        + json.dumps(script, ensure_ascii=False) + "\\nResearch: " + json.dumps(research, ensure_ascii=False)
-        + (("\\nपहली media खोज में पर्याप्त matching assets नहीं मिले। keywords व्यापक और अलग बनाएं: " + correction) if correction else "")
+        + json.dumps(script, ensure_ascii=False) + "\nResearch: " + json.dumps(research, ensure_ascii=False)
+        + (("\nपहली media खोज में पर्याप्त matching assets नहीं मिले। keywords व्यापक और अलग बनाएं: " + correction) if correction else "")
     )
     last = None
     for attempt in range(3):
@@ -246,7 +246,7 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
         except Exception as exc:
             last = exc
             print("VISUAL_PLAN_VALIDATION_RETRY:", attempt + 1, type(exc).__name__, str(exc)[:180], flush=True)
-            prompt += "\\nStoryboard त्रुटि: " + str(exc)[:200] + ". JSON object में सही गिनतियाँ और scenes array दें।"
+            prompt += "\nStoryboard त्रुटि: " + str(exc)[:200] + ". JSON object में सही गिनतियाँ और scenes array दें।"
             if attempt < 2: time.sleep(10)
     print("VISUAL_PLAN_LOCAL_FALLBACK_ACTIVATED:", type(last).__name__ if last else "unknown", str(last)[:200] if last else "", flush=True)
     return _fallback_visual_plan(script, research)
