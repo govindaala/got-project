@@ -88,7 +88,7 @@ def publish(path: Path, caption: str) -> str:
 
 
 def main() -> None:
-    if not re.fullmatch(r"v\\d+\\.\\d+", GRAPH_VERSION):
+    if not re.fullmatch(r"v\d+\.\d+", GRAPH_VERSION):
         raise ValueError("FB_GRAPH_API_VERSION must look like v27.0")
     import argparse
     parser = argparse.ArgumentParser()
