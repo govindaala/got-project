@@ -187,6 +187,22 @@ Production notebook:
 
 **महत्वपूर्ण integration सावधानी:** Smoke-test notebook में isolated Python 3.10 environment और explicit dependency pins हैं; production notebook का वर्तमान install cell अलग तरीका अपनाता है—IndicF5 को `--no-deps` से install करके Kaggle के preinstalled NumPy/PyTorch/CUDA stack को बचाता है। Smoke-test की पूरी dependency list को production में बिना compatibility test के copy न करें। Production notebook को उसके अपने Kaggle run में validate करना होगा।
 
+### Smoke-test fixes को production में आगे ले जाने के लिए किए गए बदलाव
+
+Smoke test पास होने के बाद उसी feature branch में production path पर ये आवश्यक integration बदलाव किए गए:
+
+- Production notebook के model load से पहले `torchaudio.load` को SoundFile loader से replace किया गया, ताकि smoke test में मिला TorchCodec backend error दोबारा न आए।
+- Production notebook अब private Kaggle input dataset से `hf_token.txt` पढ़ती है, `HfApi().whoami(token=HF_TOKEN)` से authentication जाँचती है और `AutoModel.from_pretrained(..., token=HF_TOKEN)` को token देती है।
+- Production workflow अब GitHub Environment secret `HUGGING_TOKEN` को private Kaggle dataset `<KAGGLE_USERNAME>/got-indicf5-hf-token-private` में publish/update करती है और इस dataset को production Kaggle kernel के `dataset_sources` में attach करती है।
+- Production audio cell int16 normalization, finite-value check, peak/RMS check, silence rejection और PCM_16 WAV writing लागू करती है।
+
+**इन बदलावों के commits:**
+- Smoke-test सीखों का दस्तावेज़: `7afa1d28121681784957ff8c191388650e23de3d`
+- Production notebook integration: `5dc66c2b3ca36ce14f92f1803ea9e6216c559e62`
+- Production workflow में private HF token dataset: `6d9e128302604110249abad06974e0effdf9938d`
+
+इन source changes की JSON/required-block जाँच सफल हुई है। लेकिन production Kaggle run और final MP4/Reels अभी runtime पर चलाकर सत्यापित नहीं हुए हैं।
+
 ### Stage D — FFmpeg video / Reels
 - Kaggle से audio ZIP लौटने के बाद GitHub Actions में `podcast/render_hindi_video.py` चलता है।
 - हर turn का Hindi audio उसी turn के Hindi browser screenshots के साथ sync किया जाता है।
@@ -213,7 +229,7 @@ Final audio/video को successful कहने से पहले:
 ## 8. अगले run के लिए operational checklist
 
 - [ ] सही branch: `feature/hindi-farmer-insurance-roundtable`।
-- [ ] GitHub Environment `YT_TOKEN_ID` में आवश्यक secrets उपलब्ध हों: `GEMINI_API_KEY`, `NVIDIA_API_KEY`, `KAGGLE_USERNAME`, `KAGGLE_KEY1`, `HUGGING_TOKEN` के वास्तविक configured secret name `HUGGING_TOKEN`; research के लिए `EXA_AI` वैकल्पिक।
+- [ ] GitHub Environment `YT_TOKEN_ID` में `GEMINI_API_KEY`, `NVIDIA_API_KEY`, `KAGGLE_USERNAME`, `KAGGLE_KEY1`, `HUGGING_TOKEN` secrets उपलब्ध हों; research के लिए `EXA_AI` वैकल्पिक है।
 - [ ] Hugging Face token उसी account का हो जिसे IndicF5 access मिला है।
 - [ ] Kaggle GPU और Internet उपलब्ध हों।
 - [ ] पहले discussion artifact और उसके बाद Kaggle audio stage पूरा हो।
