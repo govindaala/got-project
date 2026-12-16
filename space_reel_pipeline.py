@@ -201,8 +201,8 @@ def _fallback_visual_plan(script: dict, research: dict) -> dict:
 
 def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict:
     prompt = (
-        "आप अनुभवी science-Reel video editor और visual researcher हैं। स्वीकृत हिंदी narration बदले बिना vertical 9:16 का दृश्य storyboard, जिसकी अवधि पूरी narration को कवर करे बनाइए। कुल 10-12 अलग still-image scenes और 2-3 video-clip scenes रखें। वीडियो क्लिप शुरुआत में 2-3 छोटे shots हों; बाकी narration के बीच सही images लगाएँ। हर दृश्य narration के उसी हिस्से से जुड़ा हो; असंबंधित space imagery न डालें। वास्तविक फुटेज/तस्वीर न मिले तो साफ तौर पर illustrative/animation/concept-art दृश्य सुझाएँ; कल्पनात्मक चित्र को वास्तविक वैज्ञानिक फोटो या प्रमाण न बताएं। "
-        "हर scene में scene_no, narration_excerpt, asset_type (image/video), search_query, alternate_search_queries, visual_description, illustrative, duration_seconds दें। image_search_queries 10-12, video_search_queries 3-5 और fallback_search_queries कम से कम 8 दें। JSON object लौटाएँ। Approved script: "
+        "आप अनुभवी science-Reel video editor और visual researcher हैं। स्वीकृत हिंदी narration बदले बिना vertical 9:16 का दृश्य storyboard, जिसकी अवधि पूरी narration को कवर करे बनाइए। विषय की जटिलता, narration की लंबाई, दृश्य बदलाव और दर्शकों की समझ के अनुसार स्वयं तय करें कि कितने still-image scenes और कितने video-clip scenes चाहिए। इमेज या वीडियो की कोई पूर्व-निर्धारित संख्या नहीं है; 8, 12, 15 या जितनी संख्या कहानी के लिए उचित हो चुनें। शुरुआत में जरूरत के अनुसार छोटे video shots रखें और narration के महत्वपूर्ण हिस्सों में images तथा clips का संतुलित उपयोग करें। हर दृश्य narration के उसी हिस्से से जुड़ा हो; असंबंधित space imagery न डालें। वास्तविक फुटेज/तस्वीर न मिले तो साफ तौर पर illustrative/animation/concept-art दृश्य सुझाएँ; कल्पनात्मक चित्र को वास्तविक वैज्ञानिक फोटो या प्रमाण न बताएं। "
+        "हर scene में scene_no, narration_excerpt, asset_type (image/video), search_query, alternate_search_queries, visual_description, illustrative, duration_seconds दें। image_search_queries में हर image scene का एक सटीक English keyword query और video_search_queries में हर video scene का एक query दें; इन arrays की संख्या scenes की चुनी हुई संख्या से मेल खानी चाहिए। fallback_search_queries कम से कम 8 दें। scenes की संख्या आप स्वयं तय करें; कोई fixed minimum/maximum नहीं। JSON object लौटाएँ। Approved script: "
         + json.dumps(script, ensure_ascii=False) + "\nResearch: " + json.dumps(research, ensure_ascii=False)
         + (("\nपहली media खोज में पर्याप्त matching assets नहीं मिले। keywords व्यापक और अलग बनाएं: " + correction) if correction else "")
     )
@@ -230,16 +230,18 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
                 videos = [x.get("search_query", "") for x in scenes if x.get("asset_type") == "video"]
             images = [str(x).strip() for x in images if str(x).strip()]
             videos = [str(x).strip() for x in videos if str(x).strip()]
-            if not 10 <= len(images) <= 12:
-                raise ValueError("Storyboard must contain 10-12 image search queries.")
-            if not 3 <= len(videos) <= 5:
-                raise ValueError("Storyboard must contain 3-5 video search queries.")
             image_scenes = sum(x.get("asset_type") == "image" for x in scenes)
             video_scenes = sum(x.get("asset_type") == "video" for x in scenes)
-            if not 10 <= image_scenes <= 12:
-                raise ValueError("Storyboard needs 10-12 image scenes.")
-            if not 2 <= video_scenes <= 3:
-                raise ValueError("Storyboard needs 2-3 video scenes.")
+            if not scenes:
+                raise ValueError("Storyboard must contain at least one scene.")
+            if image_scenes < 1:
+                raise ValueError("Storyboard must include at least one image scene.")
+            if video_scenes < 0:
+                raise ValueError("Invalid video scene count.")
+            if len(images) != image_scenes:
+                raise ValueError(f"Image query count ({len(images)}) must match Gemini's image scene count ({image_scenes}).")
+            if len(videos) != video_scenes:
+                raise ValueError(f"Video query count ({len(videos)}) must match Gemini's video scene count ({video_scenes}).")
             plan["image_search_queries"] = images
             plan["video_search_queries"] = videos
             if not isinstance(plan.get("fallback_search_queries"), list):
@@ -548,7 +550,7 @@ def _download_record(record: dict, destination: Path) -> dict | None:
     return None
 
 
-def collect_media(topic: str, search_queries: list[str] | None = None) -> list[dict]:
+def collect_media(topic: str, search_queries: list[str] | None = None, desired_image_count: int = 10) -> list[dict]:
     from concurrent.futures import ThreadPoolExecutor
     media_dir = OUT / "media"
     media_dir.mkdir(parents=True, exist_ok=True)
@@ -597,7 +599,7 @@ def collect_media(topic: str, search_queries: list[str] | None = None) -> list[d
         if record["url"] in urls: continue
         if record["relevance_score"] < 0.015: continue
         urls.add(record["url"]); chosen.append(record)
-        if len(chosen) >= 12: break
+        if len(chosen) >= max(1, int(desired_image_count)): break
 
     video_candidates = []
     for item in nasa_videos:
@@ -643,8 +645,8 @@ def collect_media(topic: str, search_queries: list[str] | None = None) -> list[d
 
     images = [x for x in records if x["media_type"] == "image"]
     videos = [x for x in records if x["media_type"] == "video"]
-    if len(images) < 10:
-        raise RuntimeError(f"Combined media preflight failed: target is 10-12 usable images from NASA/Wikimedia/Archive; found {len(images)}. Video is optional, but the visual image minimum is required.")
+    if not images:
+        raise RuntimeError("Combined media preflight failed: no usable still images were found across NASA, Wikimedia Commons and Internet Archive.")
     if not videos:
         # Still-image sequences are a valid Reel fallback. Never fail research
         # just because NASA/Archive returned no downloadable MP4 for this topic.
@@ -670,8 +672,6 @@ def render(script: dict, media: list[dict], audio_path: Path):
     target = OUT / "final_space_reel.mp4"
     clips = [ROOT / x["file"] for x in media if x["media_type"] == "video"]
     images = [ROOT / x["file"] for x in media if x["media_type"] == "image"]
-    if len(images) < 10:
-        raise RuntimeError(f"Rendering requires at least 10 selected images; found {len(images)}.")
     # Follow Gemini's storyboard scene order. Each scene receives the best
     # matching downloaded asset; a missing MP4 scene is filled with a still.
     plan_scenes = (script.get("visual_plan") or {}).get("scenes", [])
@@ -696,10 +696,10 @@ def render(script: dict, media: list[dict], audio_path: Path):
             asset = choose_asset([x for x in media if x["media_type"] == "image"], scene, used_images)
             if asset: base_sequence.append((ROOT / asset["file"], True))
     else:
-        base_sequence = [(p, False) for p in clips[:3]] + [(p, True) for p in images[:12]]
-    # Append any selected stills not assigned by Gemini so all 10-12 are used.
+        base_sequence = [(p, False) for p in clips] + [(p, True) for p in images]
+    # Append any selected stills not assigned by Gemini so all downloaded stills can be used.
     used_paths = {str(p.relative_to(ROOT)) for p, is_image in base_sequence if is_image}
-    for p in images[:12]:
+    for p in images:
         if str(p.relative_to(ROOT)) not in used_paths:
             base_sequence.append((p, True))
     if not base_sequence:
@@ -777,7 +777,8 @@ def main():
     for attempt in range(3):
         queries = plan.get("image_search_queries", []) + plan.get("video_search_queries", []) + plan.get("fallback_search_queries", [])
         try:
-            media = collect_media(script["topic"], queries)
+            planned_image_count = sum(1 for scene in plan.get("scenes", []) if scene.get("asset_type") == "image")
+            media = collect_media(script["topic"], queries, desired_image_count=planned_image_count)
             break
         except RuntimeError as exc:
             print("MEDIA_KEYWORD_RETRY:", attempt + 1, str(exc)[:240], flush=True)
