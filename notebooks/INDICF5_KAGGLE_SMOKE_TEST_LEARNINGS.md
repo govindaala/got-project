@@ -336,3 +336,19 @@ Fix committed:
 
 
 **Correction to the run #25 remediation record:** the effective fix for the malformed runner cell is commit `b708cf9e5cf5bbb054f9b586c38daef32102d568`, not the initial attempted formatting commit. The latest notebook was fetched and checked: the runner cell contains 206 newline-preserving source entries, isolated Python 3.10 launch, audio-only ZIP packaging, and the post-dependency Torch/Torchaudio pin assertions.
+
+## Production run #26 failure and dependency correction — 2026-12-16
+
+Run #26 passed discussion generation, Hindi translation, screenshots, reference WAV preparation, Kaggle credentials, HF token publication, Kaggle Python 3.10 setup, Torch 2.2.0 + CUDA 12.1 verification, Tesla T4 tensor test, HF authentication, and both Faster-Whisper reference transcriptions.
+
+It failed when importing the IndicF5 custom model because the resolved x-transformers 2.35.1 imported torch.nn.attention.flex_attention.BlockMask. The production environment deliberately re-pinned PyTorch to 2.2.0, which does not provide torch.nn.attention. Thus the resolved latest x-transformers was incompatible with the pinned Torch runtime. This was a dependency compatibility failure, not an HF token, GPU, transcript, or model-access failure.
+
+Correction committed to the feature branch:
+- Pin x_transformers==1.31.14 rather than the unbounded >=1.31.14.
+- The tagged release source does not import torch.nn.attention or BlockMask, avoiding the exact failing import on Torch 2.2.0.
+- Add a production install preflight that imports x_transformers and f5_tts.model.CFM, verifies the exact x-transformers version, and prints F5_TTS_IMPORT_PREFLIGHT: PASS before inference.
+- Keep the Torch 2.2.0 / Torchaudio 2.2.0 / CUDA 12.1 assertions.
+
+Commit: 0400d07a9bd77b276f1b539e6b3081517d1c3a28 — Pin x-transformers to Torch 2.2 compatible release.
+
+Source JSON and the final notebook install cell were re-read and verified after commit. The next production Kaggle run is still required to prove that the pinned package combination imports and completes actual speech generation; do not mark it successful based only on source inspection.
