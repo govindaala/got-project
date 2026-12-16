@@ -302,3 +302,34 @@ Production notebook को अब smoke-test की सफल architecture क�
 - ZIP बनाने से पहले generated WAV count को discussion turns से मिलाया जाता है; mismatch होने पर notebook fail होती है।
 - इस बदलाव का commit: `b588834fbd618287ec6aa70c789f6df1f6f4cb18`।
 - यह source-level fix है; अगली Kaggle production run से वास्तविक ZIP size और successful downstream render की पुष्टि करनी होगी।
+
+## 11. Workflow run #25 failure analysis and fixes — 2026-12-16
+
+GitHub Actions run #25:
+- Run ID: `49704027094`
+- Branch: `feature/hindi-farmer-insurance-roundtable`
+- Discussion job: successful.
+- Kaggle render job: failed at the Kaggle notebook execution step; FFmpeg was skipped.
+
+### Exact failure
+
+Kaggle install cell completed and printed `INSTALL_STATUS: SUCCESS`. The next notebook cell failed immediately with `SyntaxError: invalid syntax`. The traceback showed the first cell's source lines concatenated together (for example, `import os, ... subprocessROOT = ...`) because the production notebook's Python cell `source` array had been written as separate strings without newline terminators.
+
+Fix committed:
+- Notebook cell source is now serialized with preserved newline characters.
+- Commit: `d74aa9e0503e4ba9d0048d7b2cd30a1c86a2a11f`.
+
+### Additional install defect found in the same log
+
+Although the smoke-test versions were requested, the final environment log showed:
+- Torch `2.14.1+cu130`, not tested `2.2.0+cu121`.
+- Torchaudio `2.11.1`, not tested `2.2.0`.
+
+The second dependency installation had upgraded the earlier pinned Torch/Torchaudio. This did not cause the immediate SyntaxError in run #25, but it meant the runtime was not actually equivalent to the passing smoke test.
+
+Fix committed:
+- Reinstall exact Torch `2.2.0` and Torchaudio `2.2.0` from the CUDA 12.1 PyTorch wheel index after installing the remaining dependencies.
+- Add hard assertions for NumPy `1.26.4`, Torch `2.2.0`, Torchaudio `2.2.0`, CUDA build `12.1`, and GPU availability. A mismatch now stops the install cell before inference.
+- Commit: `ae547408032cb0ea9b3f9e057aacc69ba156fc2a`.
+
+**Not yet verified:** these two corrections are committed but have not yet been executed in a new Kaggle production run. Do not rerun the old failed attempt as proof; launch a fresh workflow run from this branch and confirm both the notebook cell executes and the exact version assertions pass.
