@@ -1,0 +1,56 @@
+name: Space Reels — Static Validation
+on:
+  pull_request:
+    paths:
+      - 'space_reel_pipeline.py'
+      - 'publish_space_reel.py'
+      - 'notebooks/space_reel_indicf5.ipynb'
+      - '.github/workflows/space-reels-production.yml'
+      - '.github/workflows/publish-space-reel-page.yml'
+      - '.github/workflows/space-reels-static-check.yml'
+  push:
+    branches:
+      - feature/space-reels-full-production
+    paths:
+      - 'space_reel_pipeline.py'
+      - 'publish_space_reel.py'
+      - 'notebooks/space_reel_indicf5.ipynb'
+      - '.github/workflows/space-reels-production.yml'
+      - '.github/workflows/publish-space-reel-page.yml'
+      - '.github/workflows/space-reels-static-check.yml'
+permissions:
+  contents: read
+jobs:
+  static-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install YAML parser
+        run: python -m pip install --disable-pip-version-check pyyaml
+      - name: Compile Python source and embedded Kaggle notebook cell
+        run: |
+          set -euo pipefail
+          python -m py_compile space_reel_pipeline.py publish_space_reel.py
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('notebooks/space_reel_indicf5.ipynb')
+          notebook=json.loads(p.read_text(encoding='utf-8'))
+          assert notebook.get('nbformat')==4
+          code=[c for c in notebook.get('cells',[]) if c.get('cell_type')=='code']
+          assert code, 'No executable Kaggle notebook cell found'
+          for i,cell in enumerate(code,1):
+              compile(''.join(cell.get('source',[])),f'{p}:cell-{i}','exec')
+          print('NOTEBOOK_JSON_AND_PYTHON: PASS')
+          PY
+      - name: Validate workflow YAML syntax
+        run: |
+          python - <<'PY'
+          import yaml,pathlib
+          for name in ['.github/workflows/space-reels-production.yml','.github/workflows/publish-space-reel-page.yml']:
+              with pathlib.Path(name).open(encoding='utf-8') as f: yaml.safe_load(f)
+              print('YAML_SYNTAX_PASS:',name)
+          PY
