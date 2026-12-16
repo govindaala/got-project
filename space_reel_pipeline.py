@@ -57,7 +57,7 @@ def make_script(research: dict) -> dict:
         "केवल दिए गए शोध पर आधारित रहें; अपुष्ट दावे, सनसनी और काल्पनिक तारीख/आँकड़े न जोड़ें। "
         "ऐसा एक विषय चुनें जिसके लिए NASA Images and Video Library में दृश्य उपलब्ध हों। "
         "JSON object लौटाएँ: topic, title (अधिकतम 80 अक्षर), narration (110-140 हिंदी शब्द), "
-        "caption (2-3 वाक्य), hashtags (5-8), source_notes. "
+        "caption (2-3 वाक्य), hashtags (5-8), source_notes, visual_search_queries (8-12 छोटे English search queries). "
         "सभी source_urls शोध से ही लें। "
         "Research:\n" + json.dumps(research, ensure_ascii=False)
     )
@@ -116,12 +116,40 @@ def nasa_video_download(item: dict, destination: Path) -> dict | None:
     return None
 
 
-def collect_media(topic: str) -> list[dict]:
+def collect_media(topic: str, search_queries: list[str] | None = None) -> list[dict]:
     media_dir = OUT / "media"
     media_dir.mkdir(parents=True, exist_ok=True)
     records = []
-    # Prefer NASA library assets; image and video are independently mandatory.
-    for item in nasa_items(topic, "image")[:15]:
+    # Exact phrase is only the first search. Related scientific concepts and synonyms
+    # help find relevant visuals when NASA has no exact-keyword match.
+    queries = []
+    for query in [topic, *(search_queries or [])]:
+        query = re.sub(r"\\s+", " ", str(query)).strip()
+        if query and query.casefold() not in {x.casefold() for x in queries}:
+            queries.append(query)
+    if not queries:
+        queries = [topic]
+    image_seen, video_seen = set(), set()
+    image_items, video_items = [], []
+    for query in queries[:12]:
+        try:
+            for item in nasa_items(query, "image"):
+                nasa_id = (item.get("data") or [{}])[0].get("nasa_id")
+                if nasa_id and nasa_id not in image_seen:
+                    image_seen.add(nasa_id)
+                    image_items.append(item)
+            for item in nasa_items(query, "video"):
+                nasa_id = (item.get("data") or [{}])[0].get("nasa_id")
+                if nasa_id and nasa_id not in video_seen:
+                    video_seen.add(nasa_id)
+                    video_items.append(item)
+        except Exception as exc:
+            print("NASA_QUERY_FAILED:", query, type(exc).__name__, flush=True)
+        if len(image_items) >= 12 and len(video_items) >= 5:
+            break
+    print("NASA_VISUAL_SEARCH_QUERIES:", json.dumps(queries[:12], ensure_ascii=False), flush=True)
+    # Collect a broad candidate pool, then validate the actual downloadable files.
+    for item in image_items[:30]:
         data = item.get("data", [{}])[0]
         links = item.get("links", [])
         url = next((x.get("href") for x in links if x.get("rel") == "preview" and x.get("href")), None)
@@ -142,7 +170,7 @@ def collect_media(topic: str) -> list[dict]:
                 "rights_note": "NASA media; verify embedded third-party credits before reuse."})
         except Exception as exc:
             print("NASA_IMAGE_DOWNLOAD_FAILED:", type(exc).__name__, flush=True)
-    for item in nasa_items(topic, "video")[:20]:
+    for item in video_items[:30]:
         data = item.get("data", [{}])[0]
         nasa_id = data.get("nasa_id", "clip")
         dest = media_dir / f"nasa_video_{len([r for r in records if r['media_type']=='video'])+1:02d}.mp4"
@@ -185,9 +213,19 @@ def render(script: dict, media: list[dict], audio_path: Path):
     filters = []
     labels = []
     for i in range(count):
-        filters.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,trim=duration=8,setpts=PTS-STARTPTS[v{i}]")
+        filters.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p,trim=duration=8,settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
         labels.append(f"[v{i}]")
-    filters.append("".join(labels) + f"concat=n={count}:v=1:a=0[vout]")
+    # CapCut-style transitions between every shot; rotate through restrained effects.
+    transition_names = ["fade", "smoothleft", "circleopen", "wipeleft", "dissolve"]
+    current = labels[0]
+    shot_duration, transition_duration = 8.0, 0.7
+    for i in range(1, count):
+        next_label = f"[vx{i}]"
+        transition = transition_names[(i - 1) % len(transition_names)]
+        offset = i * (shot_duration - transition_duration)
+        filters.append(f"{current}{labels[i]}xfade=transition={transition}:duration={transition_duration}:offset={offset:.3f}{next_label}")
+        current = next_label
+    filters.append(f"{current}format=yuv420p[vout]")
     command = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *inputs,
         "-filter_complex", ";".join(filters), "-map", "[vout]", "-map", f"{count}:a:0",
         "-shortest", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
@@ -209,7 +247,7 @@ def main():
     (OUT / "exa_research.json").write_text(json.dumps(research,ensure_ascii=False,indent=2),encoding="utf-8")
     script = make_script(research)
     (OUT / "script.json").write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding="utf-8")
-    media = collect_media(script["topic"])
+    media = collect_media(script["topic"], script.get("visual_search_queries", []))
     (OUT / "media_manifest.json").write_text(json.dumps(media,ensure_ascii=False,indent=2),encoding="utf-8")
     print("RESEARCH_AND_MEDIA_PREFLIGHT_OK", "images=",sum(x["media_type"]=="image" for x in media),
           "videos=",sum(x["media_type"]=="video" for x in media), flush=True)
