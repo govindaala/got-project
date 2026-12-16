@@ -29,9 +29,9 @@ def get_json(url: str, **kwargs):
 
 
 def exa_topic() -> dict:
-    key = os.getenv("EXA_API_KEY", "").strip()
+    key = os.getenv("EXA_AI", "").strip()
     if not key:
-        raise RuntimeError("EXA_API_KEY is missing; Exa is required for current-topic discovery.")
+        raise RuntimeError("EXA_AI is missing; Exa is required for current-topic discovery.")
     payload = {
         "query": f"latest trending space astronomy NASA ESA ISRO planetary science nature science discovery {date.today():%B %Y}",
         "type": "auto", "numResults": 8,

@@ -20,7 +20,7 @@ If rendering succeeds but Facebook upload fails, run `.github/workflows/publish-
 
 ## Required existing secrets in GitHub Environment `YT_TOKEN_ID`
 
-- `EXA_API_KEY`
+- `EXA_AI`
 - `GEMINI_API_KEY`
 - `KAGGLE_USERNAME`
 - `KAGGLE_KEY1`

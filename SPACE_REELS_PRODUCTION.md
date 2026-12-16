@@ -12,7 +12,7 @@ Run **GOT Space Reel — Full Production (Exa + Gemini + IndicF5 + Facebook Page
 
 ## Required existing secrets in GitHub Environment `YT_TOKEN_ID`
 
-- `EXA_API_KEY`
+- `EXA_AI`
 - `GEMINI_API_KEY`
 - `KAGGLE_USERNAME`
 - `KAGGLE_KEY1`
