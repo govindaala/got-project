@@ -266,14 +266,27 @@ def _archive_search_all(queries: list[str]) -> tuple[list[dict], list[dict]]:
 
 def _download_record(record: dict, destination: Path) -> dict | None:
     url = record.get("download_url") or record.get("url")
+    # Keep the research artifact bounded: at most 12 MiB per still and
+    # 120 MiB per source clip. Oversized assets are skipped, not truncated.
+    limit = 120 * 1024 * 1024 if record["media_type"] == "video" else 12 * 1024 * 1024
     try:
         with SESSION.get(url, stream=True, timeout=(20, 120)) as response:
             response.raise_for_status()
+            declared = int(response.headers.get("Content-Length") or 0)
+            if declared > limit:
+                print("MEDIA_SKIP_TOO_LARGE:", record.get("source"), declared, "limit", limit, flush=True)
+                return None
             total = 0
             with destination.open("wb") as handle:
                 for chunk in response.iter_content(1024 * 1024):
                     if chunk:
-                        handle.write(chunk); total += len(chunk)
+                        total += len(chunk)
+                        if total > limit:
+                            handle.close()
+                            destination.unlink(missing_ok=True)
+                            print("MEDIA_SKIP_TOO_LARGE:", record.get("source"), total, "limit", limit, flush=True)
+                            return None
+                        handle.write(chunk)
             minimum = 100_000 if record["media_type"] == "video" else 25_000
             if total < minimum:
                 destination.unlink(missing_ok=True); return None
@@ -359,7 +372,7 @@ def collect_media(topic: str, search_queries: list[str] | None = None) -> list[d
         if downloaded: records.append(downloaded)
 
     for record in video_candidates:
-        if len([x for x in records if x["media_type"] == "video"]) >= 3: break
+        if len([x for x in records if x["media_type"] == "video"]) >= 2: break
         if record["source"] == "NASA Image and Video Library":
             ident = record.get("nasa_id")
             try:
