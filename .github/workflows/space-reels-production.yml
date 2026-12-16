@@ -49,14 +49,14 @@ jobs:
           (p.OUT/'exa_research.json').write_text(json.dumps(research,ensure_ascii=False,indent=2),encoding='utf-8')
           plan=p.make_visual_plan(script,research)
           media=None
-          for media_attempt in range(2):
+          for media_attempt in range(3):
               queries=(plan.get('image_search_queries',[])+plan.get('video_search_queries',[])+plan.get('fallback_search_queries',[]))
               try:
                   media=p.collect_media(script['topic'],queries)
                   break
               except RuntimeError as exc:
                   print('MEDIA_KEYWORD_RETRY:',media_attempt+1,str(exc)[:240],flush=True)
-                  if media_attempt==1: raise
+                  if media_attempt==2: raise
                   plan=p.make_visual_plan(script,research,correction=str(exc)+'; use completely different, broader, alternate English keywords and search for both images and MP4 footage')
           if media is None: raise RuntimeError('Media collection did not return a validated package.')
           script['visual_plan']=plan
