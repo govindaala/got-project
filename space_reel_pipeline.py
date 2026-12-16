@@ -613,14 +613,27 @@ def main():
     parser.add_argument("--audio", help="Validated IndicF5 WAV returned by Kaggle; omit for research/media-only stage.")
     args = parser.parse_args()
     OUT.mkdir(exist_ok=True)
-    research = exa_topic()
-    (OUT / "exa_research.json").write_text(json.dumps(research,ensure_ascii=False,indent=2),encoding="utf-8")
-    script = make_script(research)
-    (OUT / "script.json").write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding="utf-8")
-    media = collect_media(script["topic"], script.get("visual_search_queries", []))
-    (OUT / "media_manifest.json").write_text(json.dumps(media,ensure_ascii=False,indent=2),encoding="utf-8")
-    print("RESEARCH_AND_MEDIA_PREFLIGHT_OK", "images=",sum(x["media_type"]=="image" for x in media),
-          "videos=",sum(x["media_type"]=="video" for x in media), flush=True)
+    history = load_published_history()
+    research, script = discover_unique_script(history)
+    (OUT / "exa_research.json").write_text(json.dumps(research, ensure_ascii=False, indent=2), encoding="utf-8")
+    plan = make_visual_plan(script, research)
+    media = None
+    for attempt in range(3):
+        queries = plan.get("image_search_queries", []) + plan.get("video_search_queries", []) + plan.get("fallback_search_queries", [])
+        try:
+            media = collect_media(script["topic"], queries)
+            break
+        except RuntimeError as exc:
+            print("MEDIA_KEYWORD_RETRY:", attempt + 1, str(exc)[:240], flush=True)
+            if attempt == 2: raise
+            plan = make_visual_plan(script, research, correction=str(exc) + "; change and broaden search keywords")
+    if media is None: raise RuntimeError("No validated media package was returned.")
+    script["visual_plan"] = plan
+    (OUT / "visual_plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
+    (OUT / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
+    (OUT / "media_manifest.json").write_text(json.dumps(media, ensure_ascii=False, indent=2), encoding="utf-8")
+    print("RESEARCH_AND_MEDIA_PREFLIGHT_OK", "images=", sum(x["media_type"] == "image" for x in media),
+          "videos=", sum(x["media_type"] == "video" for x in media), flush=True)
     if args.audio:
         video = render(script, media, Path(args.audio).resolve())
         print("SPACE_REEL_READY:", video, flush=True)
