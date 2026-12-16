@@ -8,7 +8,7 @@ on:
         type: boolean
         default: false
 permissions:
-  contents: read
+  contents: write
   actions: read
 concurrency:
   group: got-space-reel-production
@@ -27,27 +27,45 @@ jobs:
           python-version: '3.11'
       - name: Install research dependencies
         run: python -m pip install --disable-pip-version-check google-genai requests
-      - name: Discover topic, write IndicF5-friendly Hindi script, search NASA + Wikimedia + Internet Archive in parallel
+      - name: Discover a new science topic, generate IndicF5 script, create visual storyboard and search media
         id: script
         env:
           EXA_AI: ${{ secrets.EXA_AI }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.5-flash-lite
+          GH_HISTORY_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
           test -n "$EXA_AI" || (echo "::error::EXA_AI missing in YT_TOKEN_ID" && exit 1)
           test -n "$GEMINI_API_KEY" || (echo "::error::GEMINI_API_KEY missing in YT_TOKEN_ID" && exit 1)
           python -m py_compile space_reel_pipeline.py
           python - <<'PY'
-          import space_reel_pipeline as p, json, pathlib, os
+          import space_reel_pipeline as p, json
           p.OUT.mkdir(exist_ok=True)
-          research=p.exa_topic()
+          history=p.load_published_history()
+          print('PUBLISHED_TOPIC_HISTORY_COUNT:',len(history))
+          research,script=p.discover_unique_script(history)
           (p.OUT/'exa_research.json').write_text(json.dumps(research,ensure_ascii=False,indent=2),encoding='utf-8')
-          script=p.make_script(research)
+          plan=p.make_visual_plan(script,research)
+          media=None
+          for media_attempt in range(3):
+              queries=(plan.get('image_search_queries',[])+plan.get('video_search_queries',[])+plan.get('fallback_search_queries',[]))
+              try:
+                  media=p.collect_media(script['topic'],queries)
+                  break
+              except RuntimeError as exc:
+                  print('MEDIA_KEYWORD_RETRY:',media_attempt+1,str(exc)[:240],flush=True)
+                  if media_attempt==2: raise
+                  plan=p.make_visual_plan(script,research,correction=str(exc)+'; use completely different, broader, alternate English keywords and search for both images and MP4 footage')
+          if media is None: raise RuntimeError('Media collection did not return a validated package.')
+          script['visual_plan']=plan
+          (p.OUT/'visual_plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2),encoding='utf-8')
           (p.OUT/'script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
-          media=p.collect_media(script['topic'],script.get('visual_search_queries',[]))
           (p.OUT/'media_manifest.json').write_text(json.dumps(media,ensure_ascii=False,indent=2),encoding='utf-8')
           print('TOPIC:',script['topic'])
+          print('STORYBOARD_COUNTS: images=',sum(x.get('asset_type')=='image' for x in plan['scenes']),'videos=',sum(x.get('asset_type')=='video' for x in plan['scenes']))
+          print('DOWNLOADED_MEDIA_COUNTS: images=',sum(x['media_type']=='image' for x in media),'videos=',sum(x['media_type']=='video' for x in media))
           PY
           echo "topic=$(python -c "import json;print(json.load(open('space_reels_output/script.json'))['topic'].replace('%','%25').replace('\n','%0A'))")" >> "$GITHUB_OUTPUT"
       - name: Preserve research and media package
@@ -238,6 +256,8 @@ jobs:
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
           FB_PAGE_ID: '300322056968342'
+          GH_HISTORY_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
           test -n "$FB_TOKEN" || (echo "::error::FB_TOKEN missing in YT_TOKEN_ID" && exit 1)
@@ -260,7 +280,34 @@ jobs:
           with video.open('rb') as f:
               response=requests.post(upload_url,data=f,headers={'Authorization':'OAuth '+token,'offset':'0','file_size':str(video.stat().st_size),'Content-Type':'application/octet-stream'},timeout=(30,1800))
           if not response.ok: raise RuntimeError('Meta video transfer failed HTTP '+str(response.status_code))
-          finish=post(f'{base}/{page}/video_reels',data={'upload_phase':'finish','video_id':vid,'video_state':'PUBLISHED','description':json.loads((root/'script.json').read_text())['caption']+'\n\n'+' '.join(json.loads((root/'script.json').read_text()).get('hashtags',[])),'access_token':token})
+          script=json.loads((root/'script.json').read_text(encoding='utf-8'))
+          finish=post(f'{base}/{page}/video_reels',data={'upload_phase':'finish','video_id':vid,'video_state':'PUBLISHED','description':script['caption']+'\\n\\n'+' '.join(script.get('hashtags',[])),'access_token':token})
           print('FACEBOOK_PAGE_REEL_PUBLISHED:',vid)
           print('META_FINISH_RESPONSE:',json.dumps(finish)[:1000])
+          # Persist topic only after Meta confirms publication.
+          import base64,datetime,time
+          gh=os.environ['GH_HISTORY_TOKEN']; repo=os.environ['GITHUB_REPOSITORY']
+          url=f'https://api.github.com/repos/{repo}/contents/data/published_science_topics.json'
+          headers={'Authorization':'Bearer '+gh,'Accept':'application/vnd.github+json'}
+          saved=False
+          for attempt in range(3):
+              current=requests.get(url,headers=headers,params={'ref':'main'},timeout=30)
+              if current.status_code==404: state={'published':[]}; sha=None
+              else:
+                  current.raise_for_status(); payload=current.json()
+                  state=json.loads(base64.b64decode(payload['content']).decode('utf-8')); sha=payload['sha']
+              history=state.setdefault('published',[])
+              topic=' '.join(script.get('topic','').casefold().split())
+              if any(topic==' '.join(x.get('topic','').casefold().split()) for x in history):
+                  saved=True; print('TOPIC_ALREADY_IN_PUBLISHED_HISTORY'); break
+              history.append({'topic':script.get('topic',''),'title':script.get('title',''),'published_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'facebook_video_id':vid,'source_urls':script.get('source_urls',[])})
+              state['published']=history[-300:]
+              body={'message':'Record published science Reel topic','content':base64.b64encode(json.dumps(state,ensure_ascii=False,indent=2).encode()).decode(),'branch':'main'}
+              if sha: body['sha']=sha
+              update=requests.put(url,headers=headers,json=body,timeout=30)
+              if update.status_code in (409,422) and attempt<2:
+                  print('TOPIC_HISTORY_WRITE_RETRY:',attempt+1); time.sleep(10); continue
+              update.raise_for_status(); saved=True; break
+          if not saved: raise RuntimeError('Facebook Reel published, but topic history could not be saved; repair history before next publish.')
+          print('PUBLISHED_TOPIC_HISTORY_SAVED:',script.get('topic'))
           PY
