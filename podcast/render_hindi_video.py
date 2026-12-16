@@ -94,14 +94,24 @@ def main():
     run(["ffmpeg","-y","-hide_banner","-loglevel","error","-f","concat","-safe","0","-i",str(concat),
          "-c","copy","-movflags","+faststart",str(episode)])
     validate_media(episode)
+    # Always produce exactly three distinct Reels. Prefer editorial candidates,
+    # then fill any missing slots with the next available discussion turns.
     candidates=[]
     cp=artifact/"reel_candidates.json"
+    valid_turns={int(x["turn"]): x for x in manifest}
     if cp.exists():
         for c in json.loads(cp.read_text(encoding="utf-8")):
-            if any(int(x["turn"])==int(c["turn"]) for x in manifest) and int(c["turn"]) not in [int(y["turn"]) for y in candidates]:
-                candidates.append(c)
+            number=int(c.get("turn", -1))
+            if number in valid_turns and number not in [int(y["turn"]) for y in candidates]:
+                candidates.append({"turn": number, "speaker": valid_turns[number]["speaker"]})
             if len(candidates)==3: break
-    if not candidates: candidates=[{"turn":x["turn"],"speaker":x["speaker"]} for x in manifest[:3]]
+    for item in manifest:
+        number=int(item["turn"])
+        if number not in [int(x["turn"]) for x in candidates]:
+            candidates.append({"turn": number, "speaker": item["speaker"]})
+        if len(candidates)==3: break
+    if len(candidates)!=3:
+        raise RuntimeError("Cannot create three distinct Reels: discussion has fewer than three audio turns.")
     reels=[]
     for i,c in enumerate(candidates,1):
         item=next(x for x in manifest if int(x["turn"])==int(c["turn"]))
