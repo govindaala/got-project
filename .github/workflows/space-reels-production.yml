@@ -298,6 +298,13 @@ jobs:
           video=root/'final_space_reel.mp4'
           if not video.is_file() or video.stat().st_size<100000: raise SystemExit('Final Reel missing or too small; refusing upload')
           base='https://graph.facebook.com/v27.0'
+          def graph_get(url,**kwargs):
+              r=requests.get(url,timeout=(20,60),**kwargs)
+              if not r.ok:
+                  try: msg=r.json().get('error',{}).get('message','Meta API error')
+                  except Exception: msg='Meta API HTTP '+str(r.status_code)
+                  raise RuntimeError('Meta Page-token lookup failed: '+msg)
+              return r.json()
           def post(url,**kwargs):
               r=requests.post(url,timeout=(30,1800),**kwargs)
               if not r.ok:
@@ -305,14 +312,25 @@ jobs:
                   except Exception: msg='Meta API HTTP '+str(r.status_code)
                   raise RuntimeError(msg)
               return r.json()
-          start=post(f'{base}/{page}/video_reels',data={'upload_phase':'start','access_token':token})
+          # Resolve the configured Page and use its Page Access Token for all Reel phases.
+          accounts=graph_get(f'{base}/me/accounts',params={'fields':'id,name,access_token,tasks','limit':100,'access_token':token})
+          matches=[p for p in accounts.get('data',[]) if str(p.get('id',''))==page]
+          if len(matches)!=1: raise RuntimeError(f'Expected exactly one accessible Facebook Page with ID {page}; found {len(matches)}.')
+          target=matches[0]
+          page_token=str(target.get('access_token','')).strip()
+          if not page_token: raise RuntimeError(f'Meta did not return a Page Access Token for target Page {page}.')
+          tasks=target.get('tasks')
+          if isinstance(tasks,list) and tasks and not any(str(t).upper() in {'CREATE_CONTENT','MANAGE'} for t in tasks):
+              raise RuntimeError(f'Target Page {page} token lacks CREATE_CONTENT or MANAGE task: {tasks}')
+          print('FACEBOOK_TARGET_PAGE_CONFIRMED:',target.get('name'),page)
+          start=post(f'{base}/{page}/video_reels',data={'upload_phase':'start','access_token':page_token})
           vid=start.get('video_id'); upload_url=start.get('upload_url') or (f'https://rupload.facebook.com/video-upload/v27.0/{vid}' if vid else None)
           if not vid or not upload_url: raise RuntimeError('Meta did not return Reel upload session')
           with video.open('rb') as f:
-              response=requests.post(upload_url,data=f,headers={'Authorization':'OAuth '+token,'offset':'0','file_size':str(video.stat().st_size),'Content-Type':'application/octet-stream'},timeout=(30,1800))
+              response=requests.post(upload_url,data=f,headers={'Authorization':'OAuth '+page_token,'offset':'0','file_size':str(video.stat().st_size),'Content-Type':'application/octet-stream'},timeout=(30,1800))
           if not response.ok: raise RuntimeError('Meta video transfer failed HTTP '+str(response.status_code))
           script=json.loads((root/'script.json').read_text(encoding='utf-8'))
-          finish=post(f'{base}/{page}/video_reels',data={'upload_phase':'finish','video_id':vid,'video_state':'PUBLISHED','description':script['caption']+'\\n\\n'+' '.join(script.get('hashtags',[])),'access_token':token})
+          finish=post(f'{base}/{page}/video_reels',data={'upload_phase':'finish','video_id':vid,'video_state':'PUBLISHED','description':script['caption']+'\\n\\n'+' '.join(script.get('hashtags',[])),'access_token':page_token})
           print('FACEBOOK_PAGE_REEL_PUBLISHED:',vid)
           print('META_FINISH_RESPONSE:',json.dumps(finish)[:1000])
           # Persist topic only after Meta confirms publication.
