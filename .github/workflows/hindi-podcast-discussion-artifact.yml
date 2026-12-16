@@ -436,8 +436,13 @@ jobs:
           echo "KAGGLE_AUTHENTICATION_VERIFIED"
           DATASET_ID="$KAGGLE_USERNAME/got-hindi-farmer-roundtable-input"
           KERNEL_ID="$KAGGLE_USERNAME/got-hindi-farmer-roundtable"
-          mkdir -p kaggle-input
-          # Kaggle generates audio only; screenshots stay on GitHub for FFmpeg rendering.
+          mkdir -p kaggle-input render-input
+          # Preserve the complete discussion/screenshots separately before slimming the Kaggle upload.
+          # The Kaggle dataset must contain only discussion JSON and voice references.
+          cp -a kaggle-input/. render-input/
+          SCREENSHOT_COUNT="$(find render-input -type f -name '*.png' | wc -l)"
+          echo "PRESERVED_RENDER_SCREENSHOTS: ${SCREENSHOT_COUNT}"
+          test "${SCREENSHOT_COUNT}" -gt 0 || (echo "::error::No browser screenshots were preserved for FFmpeg rendering." && exit 1)
           find kaggle-input -mindepth 1 -maxdepth 1 ! -name 'discussion.json' ! -name 'voice_samples' -exec rm -rf {} +
           python - <<'PY'
           import json, os
@@ -538,7 +543,7 @@ jobs:
           sudo apt-get install -y ffmpeg
 
       - name: Assemble synced MP4 and Reels with FFmpeg on GitHub Actions
-        run: python podcast/render_hindi_video.py --artifact-dir kaggle-input --audio-dir final-artifact/GOT_Farmer_Roundtable --output-dir final-artifact/video
+        run: python podcast/render_hindi_video.py --artifact-dir render-input --audio-dir final-artifact/GOT_Farmer_Roundtable --output-dir final-artifact/video
 
 
       - name: Upload final audio, FFmpeg video and Reels back to GitHub Actions
