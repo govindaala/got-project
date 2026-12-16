@@ -227,7 +227,7 @@ def _relevance(title: str, description: str, queries: list[str]) -> float:
 
 def _nasa_search_all(queries: list[str]) -> tuple[list[dict], list[dict]]:
     images, videos, seen_i, seen_v = [], [], set(), set()
-    for query in queries[:12]:
+    for query in queries[:18]:
         for kind, target, seen in [("image", images, seen_i), ("video", videos, seen_v)]:
             try:
                 for item in nasa_items(query, kind):
@@ -281,7 +281,7 @@ def _commons_search_all(queries: list[str]) -> list[dict]:
 def _archive_search_all(queries: list[str]) -> tuple[list[dict], list[dict]]:
     images, videos, seen = [], [], set()
     endpoint = "https://archive.org/advancedsearch.php"
-    for query in queries[:10]:
+    for query in queries[:18]:
         try:
             data = get_json(endpoint, params={
                 "q": f'({query}) AND (mediatype:image OR mediatype:movies)',
@@ -330,37 +330,39 @@ def _archive_search_all(queries: list[str]) -> tuple[list[dict], list[dict]]:
 
 def _download_record(record: dict, destination: Path) -> dict | None:
     url = record.get("download_url") or record.get("url")
-    # Keep the research artifact bounded: at most 12 MiB per still and
-    # 120 MiB per source clip. Oversized assets are skipped, not truncated.
     limit = 120 * 1024 * 1024 if record["media_type"] == "video" else 12 * 1024 * 1024
-    try:
-        with SESSION.get(url, stream=True, timeout=(20, 120)) as response:
-            response.raise_for_status()
-            declared = int(response.headers.get("Content-Length") or 0)
-            if declared > limit:
-                print("MEDIA_SKIP_TOO_LARGE:", record.get("source"), declared, "limit", limit, flush=True)
-                return None
-            total = 0
-            with destination.open("wb") as handle:
-                for chunk in response.iter_content(1024 * 1024):
-                    if chunk:
-                        total += len(chunk)
-                        if total > limit:
-                            handle.close()
-                            destination.unlink(missing_ok=True)
-                            print("MEDIA_SKIP_TOO_LARGE:", record.get("source"), total, "limit", limit, flush=True)
-                            return None
-                        handle.write(chunk)
-            minimum = 100_000 if record["media_type"] == "video" else 25_000
-            if total < minimum:
-                destination.unlink(missing_ok=True); return None
-        record["file"] = str(destination.relative_to(ROOT))
-        record["downloaded_bytes"] = total
-        return record
-    except Exception as exc:
-        destination.unlink(missing_ok=True)
-        print("MEDIA_DOWNLOAD_FAILED:", record.get("source"), type(exc).__name__, flush=True)
-        return None
+    last = None
+    for attempt in range(3):
+        try:
+            with SESSION.get(url, stream=True, timeout=(20, 120)) as response:
+                response.raise_for_status()
+                declared = int(response.headers.get("Content-Length") or 0)
+                if declared > limit:
+                    print("MEDIA_SKIP_TOO_LARGE:", record.get("source"), declared, "limit", limit, flush=True)
+                    return None
+                total = 0
+                with destination.open("wb") as handle:
+                    for chunk in response.iter_content(1024 * 1024):
+                        if chunk:
+                            total += len(chunk)
+                            if total > limit:
+                                destination.unlink(missing_ok=True)
+                                print("MEDIA_SKIP_TOO_LARGE:", record.get("source"), total, "limit", limit, flush=True)
+                                return None
+                            handle.write(chunk)
+                minimum = 100_000 if record["media_type"] == "video" else 25_000
+                if total < minimum:
+                    raise ValueError(f"Downloaded media too small: {total} bytes")
+            record["file"] = str(destination.relative_to(ROOT))
+            record["downloaded_bytes"] = total
+            return record
+        except Exception as exc:
+            last = exc
+            destination.unlink(missing_ok=True)
+            print("MEDIA_DOWNLOAD_RETRY:", record.get("source"), attempt + 1, type(exc).__name__, str(exc)[:150], flush=True)
+            if attempt < 2: time.sleep(10)
+    print("MEDIA_DOWNLOAD_GAVE_UP:", record.get("title", ""), type(last).__name__ if last else "unknown", flush=True)
+    return None
 
 
 def collect_media(topic: str, search_queries: list[str] | None = None) -> list[dict]:
@@ -372,7 +374,7 @@ def collect_media(topic: str, search_queries: list[str] | None = None) -> list[d
         query = re.sub(r"\s+", " ", str(query)).strip()
         if query and query.casefold() not in seen:
             queries.append(query); seen.add(query.casefold())
-    queries = queries[:12] or [topic]
+    queries = queries[:18] or [topic]
     print("PARALLEL_MEDIA_SEARCH: NASA + Wikimedia Commons + Internet Archive", flush=True)
     with ThreadPoolExecutor(max_workers=3) as pool:
         nasa_future = pool.submit(_nasa_search_all, queries)
