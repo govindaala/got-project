@@ -12,6 +12,23 @@ def probe_duration(path):
     p=subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(path)],check=True,text=True,capture_output=True)
     return float(p.stdout.strip())
 
+def validate_media(path):
+    if not path.is_file() or path.stat().st_size < 2048:
+        raise RuntimeError("Rendered media is missing or unexpectedly small: {}".format(path))
+    p=subprocess.run(
+        ["ffprobe","-v","error","-show_entries","format=duration:stream=codec_type","-of","json",str(path)],
+        check=True,text=True,capture_output=True
+    )
+    info=json.loads(p.stdout)
+    kinds={item.get("codec_type") for item in info.get("streams",[])}
+    duration=float(info.get("format",{}).get("duration",0) or 0)
+    if not {"video","audio"}.issubset(kinds) or duration <= 0:
+        raise RuntimeError("Rendered media lacks a valid video/audio stream: {}".format(path))
+    print("MEDIA_FILE_CHECK: PASS; file={}; duration={:.2f}s; size_mb={:.2f}".format(
+        path.name,duration,path.stat().st_size/1024/1024
+    ))
+    return duration
+
 def quote_concat(path):
     return str(path.resolve()).replace("'","'\\''")
 
@@ -50,6 +67,7 @@ def make_segment(item, audio_dir, screen_dir, work_dir, vertical=False, output=N
     run(["ffmpeg","-y","-hide_banner","-loglevel","error","-f","concat","-safe","0","-i",str(listing),
          "-i",str(audio),"-vf",vf,"-map","0:v:0","-map","1:a:0","-c:v","libx264","-preset","veryfast",
          "-crf","20","-c:a","aac","-b:a","160k","-shortest","-movflags","+faststart",str(output)])
+    validate_media(output)
     return output
 
 def main():
@@ -64,12 +82,18 @@ def main():
     out.mkdir(parents=True,exist_ok=True)
     manifest=json.loads((audio_dir/"audio_manifest.json").read_text(encoding="utf-8"))
     if not manifest: raise RuntimeError("F5 audio manifest is empty.")
+    turns=[int(x["turn"]) for x in manifest]
+    if len(turns)!=len(set(turns)):
+        raise RuntimeError("F5 audio manifest contains duplicate turn numbers.")
+    if any(x.get("speaker") not in ("GEMINI","NVIDIA") or not x.get("audio_file") for x in manifest):
+        raise RuntimeError("F5 audio manifest contains an invalid speaker or missing audio filename.")
     segments=[make_segment(x,audio_dir,screen,out) for x in manifest]
     concat=out/"episode_concat.txt"
     concat.write_text("\n".join("file '{}'".format(quote_concat(x)) for x in segments)+"\n",encoding="utf-8")
     episode=out/"GOT_Fasal_Bima_Facebook_Live_Ready.mp4"
     run(["ffmpeg","-y","-hide_banner","-loglevel","error","-f","concat","-safe","0","-i",str(concat),
          "-c","copy","-movflags","+faststart",str(episode)])
+    validate_media(episode)
     candidates=[]
     cp=artifact/"reel_candidates.json"
     if cp.exists():
@@ -84,6 +108,7 @@ def main():
         target=out/"GOT_Fasal_Bima_Reel_{:02d}.mp4".format(i)
         make_segment(item,audio_dir,screen,out,vertical=True,output=target)
         reels.append(str(target))
+    print("MEDIA_FILE_CHECKS: PASS; main_video=1; reels={}".format(len(reels)))
     print("GITHUB_ACTIONS_FFMPEG_COMPLETE")
     print("FINAL_VIDEO:",episode,"size_mb:",round(episode.stat().st_size/1024/1024,1))
     print("REELS:",reels)
