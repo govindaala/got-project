@@ -105,7 +105,7 @@ def make_script(research: dict) -> dict:
                 # If a model ignores the requested narration length, give it one
                 # explicit correction pass before falling through to the next model.
                 if attempt == 0 and isinstance(exc, ValueError) and "must contain" in str(exc):
-                    prompt += "\\n\\nपिछला उत्तर शब्द-सीमा से छोटा या बड़ा था। narration को दोबारा लिखें: केवल 125-140 अलग-अलग हिंदी शब्द, 60-90 सेकंड की स्वाभाविक वाणी। JSON के बाकी fields भी लौटाएँ।"
+                    prompt += "\n\nपिछला उत्तर शब्द-सीमा से छोटा या बड़ा था। narration को दोबारा लिखें: केवल 125-140 अलग-अलग हिंदी शब्द, 60-90 सेकंड की स्वाभाविक वाणी। JSON के बाकी fields भी लौटाएँ।"
                     continue
                 # A 404/400 is a permanent model/configuration error: move on
                 # immediately. Retry only transient rate-limit/server failures.
