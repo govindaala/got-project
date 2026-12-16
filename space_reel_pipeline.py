@@ -102,6 +102,11 @@ def make_script(research: dict) -> dict:
                 status = getattr(exc, "code", None) or getattr(exc, "status_code", None)
                 print("GEMINI_MODEL_FAILED:", model, "attempt", attempt + 1,
                       "status", status, type(exc).__name__, str(exc)[:180], flush=True)
+                # If a model ignores the requested narration length, give it one
+                # explicit correction pass before falling through to the next model.
+                if attempt == 0 and isinstance(exc, ValueError) and "must contain" in str(exc):
+                    prompt += "\\n\\nपिछला उत्तर शब्द-सीमा से छोटा या बड़ा था। narration को दोबारा लिखें: केवल 125-140 अलग-अलग हिंदी शब्द, 60-90 सेकंड की स्वाभाविक वाणी। JSON के बाकी fields भी लौटाएँ।"
+                    continue
                 # A 404/400 is a permanent model/configuration error: move on
                 # immediately. Retry only transient rate-limit/server failures.
                 transient = status == 429 or (isinstance(status, int) and status >= 500)
@@ -396,7 +401,9 @@ def collect_media(topic: str, search_queries: list[str] | None = None) -> list[d
     if len(images) < 3:
         raise RuntimeError(f"Combined media preflight failed: need >=3 usable images from NASA/Wikimedia/Archive; found {len(images)}.")
     if not videos:
-        raise RuntimeError("Combined media preflight failed: no real MP4 clip found in NASA or Internet Archive.")
+        # Still-image sequences are a valid Reel fallback. Never fail research
+        # just because NASA/Archive returned no downloadable MP4 for this topic.
+        print("MEDIA_VIDEO_FALLBACK: no usable MP4 clips; rendering will use selected still images with motion/transitions.", flush=True)
     print("MEDIA_SELECTION_COUNTS:", json.dumps({s: sum(x["source"] == s for x in records) for s in ["NASA Image and Video Library", "Wikimedia Commons", "Internet Archive"]}), flush=True)
     return records
 
