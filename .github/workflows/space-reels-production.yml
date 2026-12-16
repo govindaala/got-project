@@ -256,6 +256,8 @@ jobs:
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
           FB_PAGE_ID: '300322056968342'
+          GH_HISTORY_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
           test -n "$FB_TOKEN" || (echo "::error::FB_TOKEN missing in YT_TOKEN_ID" && exit 1)
@@ -278,7 +280,34 @@ jobs:
           with video.open('rb') as f:
               response=requests.post(upload_url,data=f,headers={'Authorization':'OAuth '+token,'offset':'0','file_size':str(video.stat().st_size),'Content-Type':'application/octet-stream'},timeout=(30,1800))
           if not response.ok: raise RuntimeError('Meta video transfer failed HTTP '+str(response.status_code))
-          finish=post(f'{base}/{page}/video_reels',data={'upload_phase':'finish','video_id':vid,'video_state':'PUBLISHED','description':json.loads((root/'script.json').read_text())['caption']+'\n\n'+' '.join(json.loads((root/'script.json').read_text()).get('hashtags',[])),'access_token':token})
+          script=json.loads((root/'script.json').read_text(encoding='utf-8'))
+          finish=post(f'{base}/{page}/video_reels',data={'upload_phase':'finish','video_id':vid,'video_state':'PUBLISHED','description':script['caption']+'\\n\\n'+' '.join(script.get('hashtags',[])),'access_token':token})
           print('FACEBOOK_PAGE_REEL_PUBLISHED:',vid)
           print('META_FINISH_RESPONSE:',json.dumps(finish)[:1000])
+          # Persist topic only after Meta confirms publication.
+          import base64,datetime,time
+          gh=os.environ['GH_HISTORY_TOKEN']; repo=os.environ['GITHUB_REPOSITORY']
+          url=f'https://api.github.com/repos/{repo}/contents/data/published_science_topics.json'
+          headers={'Authorization':'Bearer '+gh,'Accept':'application/vnd.github+json'}
+          saved=False
+          for attempt in range(3):
+              current=requests.get(url,headers=headers,params={'ref':'main'},timeout=30)
+              if current.status_code==404: state={'published':[]}; sha=None
+              else:
+                  current.raise_for_status(); payload=current.json()
+                  state=json.loads(base64.b64decode(payload['content']).decode('utf-8')); sha=payload['sha']
+              history=state.setdefault('published',[])
+              topic=' '.join(script.get('topic','').casefold().split())
+              if any(topic==' '.join(x.get('topic','').casefold().split()) for x in history):
+                  saved=True; print('TOPIC_ALREADY_IN_PUBLISHED_HISTORY'); break
+              history.append({'topic':script.get('topic',''),'title':script.get('title',''),'published_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'facebook_video_id':vid,'source_urls':script.get('source_urls',[])})
+              state['published']=history[-300:]
+              body={'message':'Record published science Reel topic','content':base64.b64encode(json.dumps(state,ensure_ascii=False,indent=2).encode()).decode(),'branch':'main'}
+              if sha: body['sha']=sha
+              update=requests.put(url,headers=headers,json=body,timeout=30)
+              if update.status_code in (409,422) and attempt<2:
+                  print('TOPIC_HISTORY_WRITE_RETRY:',attempt+1); time.sleep(10); continue
+              update.raise_for_status(); saved=True; break
+          if not saved: raise RuntimeError('Facebook Reel published, but topic history could not be saved; repair history before next publish.')
+          print('PUBLISHED_TOPIC_HISTORY_SAVED:',script.get('topic'))
           PY
