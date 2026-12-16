@@ -98,16 +98,13 @@ jobs:
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
           mkdir -p kaggle-input
           ffmpeg -y -hide_banner -loglevel error -i aavaj.mp3 -ss 0 -t 12 -ac 1 -ar 24000 kaggle-input/voice_reference.wav
-          # Reference transcript is an explicit input to avoid expensive/uncertain Whisper transcription.
-          test -s voice_reference.txt || (echo "::error::voice_reference.txt with verified transcript is required" && exit 1)
-          cp voice_reference.txt kaggle-input/voice_reference.txt
           cp space_reels_output/script.json kaggle-input/script.json
           python - <<'PY'
           import json,os
-          json.dump({'title':'GOT Space Reel IndicF5 Input','id':os.environ['KAGGLE_USERNAME']+'/got-space-reel-indicf5-input','licenses':[{'name':'other'}]},open('kaggle-input/dataset-metadata.json','w'))
+          json.dump({'title':'GOT Space Reel IndicF5 Input','id':os.environ['KAGGLE_USERNAME']+'/got-space-reel-indicf5-input','licenses':[{'name':'other'}],'isPrivate':True},open('kaggle-input/dataset-metadata.json','w'))
           PY
           DATASET="$KAGGLE_USERNAME/got-space-reel-indicf5-input"
-          if kaggle datasets status "$DATASET" >/dev/null 2>&1; then kaggle datasets version -p kaggle-input -m "Space Reel run ${{ github.run_number }}" -r zip; else kaggle datasets create -p kaggle-input -r zip; fi
+          if kaggle datasets status "$DATASET" >/dev/null 2>&1; then kaggle datasets version -p kaggle-input -m "Space Reel run ${{ github.run_number }}" --dir-mode zip; else kaggle datasets create -p kaggle-input -r zip; fi
       - name: Publish HF token to existing private Kaggle token dataset
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
