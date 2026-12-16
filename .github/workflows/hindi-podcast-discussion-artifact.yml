@@ -47,7 +47,7 @@ jobs:
 
       # Reuse a completed discussion artifact from the latest earlier run on this branch.
       # This prevents paying for Gemini/NVIDIA discussion and screenshots again when Kaggle/FFmpeg failed.
-      - name: Find previous completed discussion artifact
+      - name: Find previous reusable discussion artifact or progress checkpoint
         id: previous_discussion
         uses: actions/github-script@v7
         with:
@@ -68,59 +68,87 @@ jobs:
                 run_id: run.id,
                 per_page: 100
               });
-              const expected = "got-hindi-gemini-nvidia-" + run.run_number;
-              const found = artifacts.data.artifacts.find(a => a.name === expected && !a.expired);
-              if (found) {
+              const completeName = "got-hindi-gemini-nvidia-" + run.run_number;
+              const checkpointName = "got-hindi-discussion-progress-" + run.run_number;
+              const complete = artifacts.data.artifacts.find(a => a.name === completeName && !a.expired);
+              if (complete) {
                 core.setOutput("run_id", String(run.id));
                 core.setOutput("run_number", String(run.run_number));
-                core.info("Reusable discussion artifact found from run " + run.run_number);
+                core.setOutput("artifact_name", completeName);
+                core.setOutput("artifact_type", "complete");
+                core.info("Reusable completed discussion found in run " + run.run_number);
+                return;
+              }
+              const checkpoint = artifacts.data.artifacts.find(a => a.name === checkpointName && !a.expired);
+              if (checkpoint) {
+                core.setOutput("run_id", String(run.id));
+                core.setOutput("run_number", String(run.run_number));
+                core.setOutput("artifact_name", checkpointName);
+                core.setOutput("artifact_type", "checkpoint");
+                core.info("Reusable partial discussion checkpoint found in run " + run.run_number);
                 return;
               }
             }
             core.setOutput("run_id", "");
             core.setOutput("run_number", "");
-            core.info("No reusable discussion artifact found; a new discussion will be generated.");
+            core.setOutput("artifact_name", "");
+            core.setOutput("artifact_type", "");
+            core.info("No reusable discussion artifact/checkpoint found.");
 
-      - name: Download previous discussion artifact
+      - name: Download previous discussion artifact or checkpoint
         if: steps.previous_discussion.outputs.run_id != ''
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
-          name: got-hindi-gemini-nvidia-${{ steps.previous_discussion.outputs.run_number }}
+          name: ${{ steps.previous_discussion.outputs.artifact_name }}
           run-id: ${{ steps.previous_discussion.outputs.run_id }}
           github-token: ${{ github.token }}
           path: discussion_artifact
 
-      - name: Check whether previous discussion matches requested duration
+      - name: Check previous discussion artifact and resume checkpoint
         id: reuse_check
         env:
           REQUESTED_DURATION: ${{ inputs.duration_minutes }}
           PREVIOUS_RUN_ID: ${{ steps.previous_discussion.outputs.run_id }}
+          PREVIOUS_ARTIFACT_TYPE: ${{ steps.previous_discussion.outputs.artifact_type }}
         run: |
           python - <<'PY'
           import json, os, pathlib, shutil
           root = pathlib.Path("discussion_artifact")
-          path = root / "discussion.json"
+          complete_path = root / "discussion.json"
+          checkpoint_path = root / "discussion_progress.json"
           reusable = False
-          if os.environ.get("PREVIOUS_RUN_ID") and path.is_file():
+          resume = False
+          if os.environ.get("PREVIOUS_RUN_ID"):
               try:
-                  data = json.loads(path.read_text(encoding="utf-8"))
-                  reusable = (
-                      data.get("source_topic") == "Crop insurance reality: satellite estimates versus actual field conditions in Madhya Pradesh"
-                      and int(data.get("target_duration_minutes", -1)) == int(os.environ["REQUESTED_DURATION"])
-                      and len(data.get("turns", [])) >= 4
-                      and (root / "browser_screenshots").is_dir()
-                      and (root / "voice_samples" / "gemini_reference.wav").is_file()
-                      and (root / "voice_samples" / "nvidia_reference.wav").is_file()
-                  )
+                  if os.environ.get("PREVIOUS_ARTIFACT_TYPE") == "complete" and complete_path.is_file():
+                      data = json.loads(complete_path.read_text(encoding="utf-8"))
+                      reusable = (
+                          data.get("source_topic") == "Crop insurance reality: satellite estimates versus actual field conditions in Madhya Pradesh"
+                          and int(data.get("target_duration_minutes", -1)) == int(os.environ["REQUESTED_DURATION"])
+                          and len(data.get("turns", [])) >= 4
+                          and (root / "browser_screenshots").is_dir()
+                          and (root / "voice_samples" / "gemini_reference.wav").is_file()
+                          and (root / "voice_samples" / "nvidia_reference.wav").is_file()
+                      )
+                  elif os.environ.get("PREVIOUS_ARTIFACT_TYPE") == "checkpoint" and checkpoint_path.is_file():
+                      data = json.loads(checkpoint_path.read_text(encoding="utf-8"))
+                      resume = (
+                          data.get("source_topic") == "Crop insurance reality: satellite estimates versus actual field conditions in Madhya Pradesh"
+                          and int(data.get("target_duration_minutes", -1)) == int(os.environ["REQUESTED_DURATION"])
+                          and isinstance(data.get("turns"), list)
+                      )
               except Exception:
                   reusable = False
-          if not reusable:
+                  resume = False
+          if not reusable and not resume:
               shutil.rmtree(root, ignore_errors=True)
               root.mkdir(parents=True, exist_ok=True)
           print("REUSE_PREVIOUS_DISCUSSION:", "YES" if reusable else "NO")
+          print("RESUME_DISCUSSION_CHECKPOINT:", "YES" if resume else "NO")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write("reusable=" + ("true" if reusable else "false") + "\n")
+              out.write("resume=" + ("true" if resume else "false") + "\n")
           PY
 
       - name: Validate AI keys only when a new discussion is needed
