@@ -221,13 +221,10 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
                 raise ValueError("Storyboard scenes must be an array.")
             scenes = [x for x in scenes if isinstance(x, dict)]
             plan["scenes"] = scenes
-            # Derive query arrays from scenes if Gemini omitted them.
-            images = plan.get("image_search_queries")
-            videos = plan.get("video_search_queries")
-            if not isinstance(images, list):
-                images = [x.get("search_query", "") for x in scenes if x.get("asset_type") == "image"]
-            if not isinstance(videos, list):
-                videos = [x.get("search_query", "") for x in scenes if x.get("asset_type") == "video"]
+            # The scene list is authoritative: derive one query per scene so
+            # missing or malformed summary arrays cannot invalidate Gemini's plan.
+            images = [x.get("search_query", "") for x in scenes if x.get("asset_type") == "image"]
+            videos = [x.get("search_query", "") for x in scenes if x.get("asset_type") == "video"]
             images = [str(x).strip() for x in images if str(x).strip()]
             videos = [str(x).strip() for x in videos if str(x).strip()]
             image_scenes = sum(x.get("asset_type") == "image" for x in scenes)
@@ -236,8 +233,6 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
                 raise ValueError("Storyboard must contain at least one scene.")
             if image_scenes < 1:
                 raise ValueError("Storyboard must include at least one image scene.")
-            if video_scenes < 0:
-                raise ValueError("Invalid video scene count.")
             if len(images) != image_scenes:
                 raise ValueError(f"Image query count ({len(images)}) must match Gemini's image scene count ({image_scenes}).")
             if len(videos) != video_scenes:
@@ -412,7 +407,7 @@ def _relevance(title: str, description: str, queries: list[str]) -> float:
 
 def _nasa_search_all(queries: list[str]) -> tuple[list[dict], list[dict]]:
     images, videos, seen_i, seen_v = [], [], set(), set()
-    for query in queries[:18]:
+    for query in queries:
         for kind, target, seen in [("image", images, seen_i), ("video", videos, seen_v)]:
             try:
                 for item in nasa_items(query, kind):
@@ -466,7 +461,7 @@ def _commons_search_all(queries: list[str]) -> list[dict]:
 def _archive_search_all(queries: list[str]) -> tuple[list[dict], list[dict]]:
     images, videos, seen = [], [], set()
     endpoint = "https://archive.org/advancedsearch.php"
-    for query in queries[:18]:
+    for query in queries:
         try:
             data = get_json(endpoint, params={
                 "q": f'({query}) AND (mediatype:image OR mediatype:movies)',
@@ -550,7 +545,7 @@ def _download_record(record: dict, destination: Path) -> dict | None:
     return None
 
 
-def collect_media(topic: str, search_queries: list[str] | None = None, desired_image_count: int = 10) -> list[dict]:
+def collect_media(topic: str, search_queries: list[str] | None = None, desired_image_count: int = 10, desired_video_count: int = 3) -> list[dict]:
     from concurrent.futures import ThreadPoolExecutor
     media_dir = OUT / "media"
     media_dir.mkdir(parents=True, exist_ok=True)
@@ -559,7 +554,7 @@ def collect_media(topic: str, search_queries: list[str] | None = None, desired_i
         query = re.sub(r"\s+", " ", str(query)).strip()
         if query and query.casefold() not in seen:
             queries.append(query); seen.add(query.casefold())
-    queries = queries[:18] or [topic]
+    queries = queries or [topic]
     print("PARALLEL_MEDIA_SEARCH: NASA + Wikimedia Commons + Internet Archive", flush=True)
     with ThreadPoolExecutor(max_workers=3) as pool:
         nasa_future = pool.submit(_nasa_search_all, queries)
@@ -624,7 +619,7 @@ def collect_media(topic: str, search_queries: list[str] | None = None, desired_i
         if downloaded: records.append(downloaded)
 
     for record in video_candidates:
-        if len([x for x in records if x["media_type"] == "video"]) >= 3: break
+        if len([x for x in records if x["media_type"] == "video"]) >= max(0, int(desired_video_count)): break
         if record["source"] == "NASA Image and Video Library":
             ident = record.get("nasa_id")
             try:
@@ -778,7 +773,8 @@ def main():
         queries = plan.get("image_search_queries", []) + plan.get("video_search_queries", []) + plan.get("fallback_search_queries", [])
         try:
             planned_image_count = sum(1 for scene in plan.get("scenes", []) if scene.get("asset_type") == "image")
-            media = collect_media(script["topic"], queries, desired_image_count=planned_image_count)
+            planned_video_count = sum(1 for scene in plan.get("scenes", []) if scene.get("asset_type") == "video")
+            media = collect_media(script["topic"], queries, desired_image_count=planned_image_count, desired_video_count=planned_video_count)
             break
         except RuntimeError as exc:
             print("MEDIA_KEYWORD_RETRY:", attempt + 1, str(exc)[:240], flush=True)
