@@ -139,7 +139,7 @@ jobs:
               root.mkdir(parents=True, exist_ok=True)
           print("REUSE_PREVIOUS_DISCUSSION:", "YES" if reusable else "NO")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-              out.write("reusable=" + ("true" if reusable else "false") + "\\n")
+              out.write("reusable=" + ("true" if reusable else "false") + "\n")
           PY
 
       - name: Generate source-language Gemini + NVIDIA discussion and translate to Hindi
