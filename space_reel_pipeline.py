@@ -249,6 +249,10 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
         except Exception as exc:
             last = exc
             print("VISUAL_PLAN_VALIDATION_RETRY:", attempt + 1, type(exc).__name__, str(exc)[:180], flush=True)
+            # _generate_json already exhausted all model fallbacks with fixed waits.
+            # Do not repeat the same provider outage three more times.
+            if isinstance(exc, RuntimeError) and "failed on all configured fallback models" in str(exc):
+                break
             prompt += "\nStoryboard त्रुटि: " + str(exc)[:200] + ". JSON object में सही गिनतियाँ और scenes array दें।"
             if attempt < 2: time.sleep(10)
     print("VISUAL_PLAN_LOCAL_FALLBACK_ACTIVATED:", type(last).__name__ if last else "unknown", str(last)[:200] if last else "", flush=True)
