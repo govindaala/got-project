@@ -149,6 +149,7 @@ jobs:
                           data.get("source_topic") == expected_topic
                           and int(data.get("target_duration_minutes", -1)) == int(os.environ["REQUESTED_DURATION"])
                           and isinstance(data.get("turns"), list)
+                          and len(data.get("turns", [])) <= int(os.environ["REQUESTED_MAX_TURNS"])
                       )
               except Exception:
                   reusable = False
