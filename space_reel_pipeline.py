@@ -80,8 +80,9 @@ def exa_topic(excluded_topics: list[str] | None = None, selected_branch: dict | 
             descriptor = str(item).strip()
         if descriptor: excluded.append(descriptor)
     excluded = excluded[-80:]
-    domains = "physics biology chemistry medicine climate earth science robotics AI materials energy neuroscience mathematics space astronomy"
-    payload = {"query": f"latest important trending science research discoveries across {domains}; prioritize credible recent reporting and primary research; {date.today():%B %Y}. Do not repeat previously published stories, titles, or source articles, even with reworded titles: " + "; ".join(excluded[-30:]), "type": "auto", "numResults": 10, "contents": {"text": {"maxCharacters": 1600}}}
+    branch = selected_branch or {}
+    focus = f"{branch.get('science_branch', 'science')} / {branch.get('science_subbranch', 'new research')}"
+    payload = {"query": f"latest important trending scientific discoveries and primary research specifically in {focus}; prioritize credible recent reporting; {date.today():%B %Y}. Do not repeat previously published stories, titles, or source articles, even with reworded titles: " + "; ".join(excluded[-30:]), "type": "auto", "numResults": 10, "contents": {"text": {"maxCharacters": 1600}}}
     last = None
     for attempt in range(3):
         try:
@@ -208,7 +209,20 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
             longest_sentence = max((len(x.split()) for x in sentences), default=0)
             # No sentence-length ceiling: short sentences are a narration style preference only.
             if _topic_is_duplicate(obj["topic"], history, obj.get("title", ""), obj.get("source_urls", [])): raise ValueError("Gemini selected a previously generated, published, or near-duplicate story. Choose a different scientific event and different source article.")
-            if not isinstance(obj.get("hashtags"), list): raise ValueError("hashtags must be a JSON array.")
+            if not isinstance(obj.get("hashtags"), list) or not 5 <= len(obj["hashtags"]) <= 8:
+                raise ValueError("hashtags must contain 5-8 topic-relevant tags.")
+            tags = []
+            for tag in obj["hashtags"]:
+                clean = re.sub(r"[^\\w]", "", str(tag).lstrip("#"))
+                if clean and ("#" + clean) not in tags: tags.append("#" + clean)
+            if len(tags) < 5: raise ValueError("At least five valid topic-related hashtags are required.")
+            obj["hashtags"] = tags[:8]
+            keywords = obj.get("seo_keywords", [])
+            obj["seo_keywords"] = [str(x).strip() for x in keywords if str(x).strip()][:8] if isinstance(keywords, list) else []
+            branch = research.get("selected_branch", {})
+            obj["science_branch_id"] = branch.get("science_branch_id", "")
+            obj["science_branch"] = branch.get("science_branch", "")
+            obj["science_subbranch"] = branch.get("science_subbranch", "")
             obj["model_used"] = model
             obj["narration_word_count"] = words
             obj["tts_style"] = "Hindi conversational; short 8-14 word sentences; simple Devanagari pronunciation; numbers written as words"
@@ -408,6 +422,9 @@ def record_topic_selection(script: dict) -> None:
         generated.append({
             "topic": title or str(script.get("topic", "")),
             "topic_category": str(script.get("topic", "")),
+            "science_branch_id": script.get("science_branch_id", ""),
+            "science_branch": script.get("science_branch", ""),
+            "science_subbranch": script.get("science_subbranch", ""),
             "title": title,
             "selected_at": datetime.now(timezone.utc).isoformat(),
             "source_urls": source_urls,
@@ -456,7 +473,10 @@ def record_published_topic(script: dict, facebook_video_id: str) -> None:
             "topic": script.get("topic", ""), "title": script.get("title", ""),
             "published_at": datetime.now(timezone.utc).isoformat(),
             "facebook_video_id": facebook_video_id,
-            "source_urls": script.get("source_urls", [])
+            "source_urls": script.get("source_urls", []),
+            "science_branch_id": script.get("science_branch_id", ""),
+            "science_branch": script.get("science_branch", ""),
+            "science_subbranch": script.get("science_subbranch", "")
         })
         state["published"] = history
         body = {"message": "Record published science Reel topic", "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"), "branch": "main"}
@@ -476,12 +496,16 @@ def discover_unique_script(published_history: list[dict] | None = None) -> tuple
     history = published_history or []
     last = None
     rejected_candidates = []
+    attempted_branches = set()
     for attempt in range(5):
         try:
             excluded = [{"topic": x.get("topic", ""), "title": x.get("title", ""),
                          "source_urls": x.get("source_urls", [])}
                         for x in history if isinstance(x, dict)] + rejected_candidates
-            research = exa_topic(excluded)
+            selected_branch = choose_science_branch(history, attempted_branches)
+            attempted_branches.add(selected_branch["science_branch_id"])
+            print("SCIENCE_BRANCH_SELECTED:", selected_branch["science_branch"], "/", selected_branch["science_subbranch"], flush=True)
+            research = exa_topic(excluded, selected_branch)
             script = make_script(research, history)
             record_topic_selection(script)
             return research, script
