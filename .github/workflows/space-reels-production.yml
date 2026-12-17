@@ -37,6 +37,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
           FB_PAGE_ID: '300322056968342'
+          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
         run: |
           set -euo pipefail
           test -n "$EXA_AI" || (echo "::error::EXA_AI missing in YT_TOKEN_ID" && exit 1)
