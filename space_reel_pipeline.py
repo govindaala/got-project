@@ -505,74 +505,123 @@ def _archive_search_all(queries: list[str]) -> tuple[list[dict], list[dict]]:
 
 
 def _brave_browser_search_all(queries: list[str]) -> tuple[list[dict], list[dict]]:
-    """Search Brave public pages with Chromium; no Search API key required."""
+    """Search public image/video result pages sequentially; one blocked engine never stops the others."""
     try:
         from playwright.sync_api import sync_playwright
     except Exception as exc:
-        print("BRAVE_BROWSER_UNAVAILABLE:", type(exc).__name__, str(exc)[:160], flush=True)
+        print("PUBLIC_BROWSER_SEARCH_UNAVAILABLE:", type(exc).__name__, str(exc)[:160], flush=True)
         return [], []
+
+    # Google Images is intentionally not scraped: automated scraping of Google
+    # Search is not an approved public interface. Bing's retired API is not used.
+    engines = [
+        ("Brave", "https://search.brave.com/{kind}?q={q}"),
+        ("Bing", "https://www.bing.com/{kind}/search?q={q}"),
+        ("Yahoo", "https://{kind}.search.yahoo.com/search/{kind}?p={q}"),
+        ("DuckDuckGo", "https://duckduckgo.com/?q={q}&iax={kind}&ia={kind}"),
+        ("Yandex", "https://yandex.com/{kind}/search?text={q}"),
+    ]
     images, videos, seen_images, seen_videos = [], [], set(), set()
+    blocked: set[tuple[str, str]] = set()
     capture_dir = OUT / "media" / "browser_captures"
     capture_dir.mkdir(parents=True, exist_ok=True)
+
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
         page = browser.new_page(viewport={"width": 1440, "height": 1100})
-        for query in queries:
-            q = re.sub(r"\s+", " ", f"{query} Creative Commons CC0 open source").strip()[:350]
-            for kind in ("images", "videos"):
-                try:
-                    url = f"{BRAVE_WEB_SEARCH}/{kind}?q={requests.utils.quote(q)}"
-                    print("BRAVE_BROWSER_SEARCH:", kind, q[:140], flush=True)
-                    response = page.goto(url, wait_until="domcontentloaded", timeout=45000)
-                    page.wait_for_timeout(1800)
-                    if response and response.status >= 400:
-                        print("BRAVE_BROWSER_HTTP_STATUS:", kind, response.status, flush=True)
-                        continue
-                    if kind == "images":
-                        rows = page.locator("img").evaluate_all("""els => els.map(e => ({
-                            src:e.currentSrc || e.src || e.getAttribute('data-src') || '',
-                            alt:e.alt || '', width:e.naturalWidth || 0, height:e.naturalHeight || 0
-                        }))""")
-                        for row in rows:
-                            src = str(row.get("src") or "")
-                            width, height = int(row.get("width") or 0), int(row.get("height") or 0)
-                            if not src.startswith(("http://", "https://")) or width < 500 or height < 350 or src in seen_images:
+        try:
+            for query in queries:
+                q = re.sub(r"\s+", " ", f"{query} Creative Commons CC0 open source").strip()[:350]
+                encoded = requests.utils.quote(q)
+                for engine_name, template in engines:
+                    for kind in ("images", "videos"):
+                        key = (engine_name, kind)
+                        if key in blocked:
+                            continue
+                        try:
+                            if engine_name == "Yahoo":
+                                url = template.format(kind="images" if kind == "images" else "video", q=encoded)
+                            elif engine_name == "DuckDuckGo":
+                                url = template.format(kind="images" if kind == "images" else "videos", q=encoded)
+                            else:
+                                url = template.format(kind=kind, q=encoded)
+                            print(f"PUBLIC_BROWSER_SEARCH: {engine_name} {kind} {q[:120]}", flush=True)
+                            response = page.goto(url, wait_until="domcontentloaded", timeout=45000)
+                            page.wait_for_timeout(1400)
+                            if response and response.status >= 400:
+                                print(f"PUBLIC_BROWSER_HTTP_STATUS: {engine_name} {kind} {response.status}", flush=True)
+                                if response.status in (403, 429):
+                                    blocked.add(key)
                                 continue
-                            seen_images.add(src)
-                            item = {"source":"Brave Browser Image Search", "title":str(row.get("alt") or q)[:300],
-                                "description":str(row.get("alt") or q)[:500], "url":src, "download_url":src,
-                                "width":width, "height":height, "license":"Search result", "media_type":"image"}
-                            if width >= 1200 and height >= 700:
-                                try:
-                                    idx = page.locator("img").evaluate_all("(els, target) => els.findIndex(e => (e.currentSrc || e.src) === target)", src)
-                                    if idx >= 0:
-                                        path = capture_dir / f"brave_visible_{len(images)+1:05d}.png"
-                                        page.locator("img").nth(idx).screenshot(path=str(path), timeout=10000)
-                                        if path.is_file() and path.stat().st_size > 20000:
-                                            item["local_capture"] = str(path.relative_to(ROOT))
-                                except Exception as cap_exc:
-                                    print("BRAVE_IMAGE_CAPTURE_SKIPPED:", type(cap_exc).__name__, flush=True)
-                            images.append(item)
-                    else:
-                        rows = page.locator("a[href]").evaluate_all("""els => els.map(a => ({
-                            href:a.href, text:(a.innerText || a.getAttribute('aria-label') || '').trim(),
-                            title:a.title || ''
-                        }))""")
-                        for row in rows:
-                            href = str(row.get("href") or "")
-                            label = " ".join([str(row.get("text") or ""), str(row.get("title") or "")]).strip()
-                            if not href.startswith(("http://","https://")) or "search.brave.com" in href or not label or href in seen_videos:
-                                continue
-                            seen_videos.add(href)
-                            videos.append({"source":"Brave Browser Video Search", "title":label[:300],
-                                "description":label[:700], "url":href, "download_url":href,
-                                "license":"Search result", "media_type":"video"})
-                except Exception as exc:
-                    print("BRAVE_BROWSER_SEARCH_FAILED:", kind, q[:100], type(exc).__name__, str(exc)[:160], flush=True)
-        browser.close()
-    print("BRAVE_BROWSER_SEARCH_TOTALS:", len(images), "images;", len(videos), "video pages", flush=True)
-    return images, videos
 
+                            if kind == "images":
+                                rows = page.locator("img").evaluate_all("""els => els.map(e => ({
+                                    src:e.currentSrc || e.src || e.getAttribute('data-src') || e.getAttribute('data-original') || '',
+                                    alt:e.alt || e.getAttribute('aria-label') || '',
+                                    width:e.naturalWidth || e.width || 0,
+                                    height:e.naturalHeight || e.height || 0
+                                }))""")
+                                for row in rows:
+                                    src = str(row.get("src") or "")
+                                    width, height = int(row.get("width") or 0), int(row.get("height") or 0)
+                                    if (not src.startswith(("http://", "https://")) or width < 500 or
+                                            height < 350 or src in seen_images):
+                                        continue
+                                    seen_images.add(src)
+                                    item = {
+                                        "source": f"{engine_name} Browser Image Search",
+                                        "title": str(row.get("alt") or q)[:300],
+                                        "description": str(row.get("alt") or q)[:500],
+                                        "url": src, "download_url": src, "width": width,
+                                        "height": height, "license": "Search result", "media_type": "image"
+                                    }
+                                    if width >= 1200 and height >= 700:
+                                        try:
+                                            idx = page.locator("img").evaluate_all(
+                                                "(els, target) => els.findIndex(e => (e.currentSrc || e.src) === target)", src)
+                                            if idx >= 0:
+                                                path = capture_dir / f"{engine_name.lower()}_visible_{len(images)+1:05d}.png"
+                                                page.locator("img").nth(idx).screenshot(path=str(path), timeout=10000)
+                                                if path.is_file() and path.stat().st_size > 20000:
+                                                    item["local_capture"] = str(path.relative_to(ROOT))
+                                        except Exception as cap_exc:
+                                            print(f"{engine_name.upper()}_IMAGE_CAPTURE_SKIPPED:", type(cap_exc).__name__, flush=True)
+                                    images.append(item)
+                            else:
+                                rows = page.locator("a[href]").evaluate_all("""els => els.map(a => ({
+                                    href:a.href, text:(a.innerText || a.getAttribute('aria-label') || '').trim(),
+                                    title:a.title || ''
+                                }))""")
+                                for row in rows:
+                                    href = str(row.get("href") or "")
+                                    label = " ".join([str(row.get("text") or ""), str(row.get("title") or "")]).strip()
+                                    if (not href.startswith(("http://", "https://")) or not label or
+                                            href in seen_videos):
+                                        continue
+                                    host = (urlparse(href).hostname or "").lower()
+                                    path = (urlparse(href).path or "").lower()
+                                    if host in {"search.brave.com", "www.bing.com", "bing.com",
+                                                "video.search.yahoo.com", "duckduckgo.com",
+                                                "www.duckduckgo.com", "yandex.com"} and (
+                                                path in {"/", "/videos/search", "/video/search", "/images/search"}):
+                                        continue
+                                    seen_videos.add(href)
+                                    videos.append({
+                                        "source": f"{engine_name} Browser Video Search",
+                                        "title": label[:300], "description": label[:700],
+                                        "url": href, "download_url": href,
+                                        "license": "Search result", "media_type": "video"
+                                    })
+                        except Exception as exc:
+                            print(f"PUBLIC_BROWSER_SEARCH_FAILED: {engine_name} {kind} {q[:90]}",
+                                  type(exc).__name__, str(exc)[:160], flush=True)
+                time.sleep(2)
+        finally:
+            browser.close()
+
+    print("PUBLIC_BROWSER_SEARCH_TOTALS:", len(images), "images;", len(videos), "video pages", flush=True)
+    print("PUBLIC_BROWSER_BLOCKED_ENGINES:", json.dumps(sorted([f"{a}:{b}" for a, b in blocked])), flush=True)
+    return images, videos
 
 def _brave_image_search_all(queries: list[str]) -> list[dict]:
     return _brave_browser_search_all(queries)[0]
@@ -638,7 +687,6 @@ def _download_record(record: dict, destination: Path) -> dict | None:
 
 
 def collect_media(topic: str, search_queries: list[str] | None = None, desired_image_count: int = 10, desired_video_count: int = 3) -> list[dict]:
-    from concurrent.futures import ThreadPoolExecutor
     media_dir = OUT / "media"
     media_dir.mkdir(parents=True, exist_ok=True)
     queries, seen = [], set()
@@ -647,16 +695,11 @@ def collect_media(topic: str, search_queries: list[str] | None = None, desired_i
         if query and query.casefold() not in seen:
             queries.append(query); seen.add(query.casefold())
     queries = queries or [topic]
-    print("PARALLEL_MEDIA_SEARCH: Brave browser Images/Videos + NASA + Wikimedia Commons + Internet Archive", flush=True)
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        brave_future = pool.submit(_brave_browser_search_all, queries)
-        nasa_future = pool.submit(_nasa_search_all, queries)
-        commons_future = pool.submit(_commons_search_all, queries)
-        archive_future = pool.submit(_archive_search_all, queries)
-        brave_images, brave_videos = brave_future.result()
-        nasa_images, nasa_videos = nasa_future.result()
-        commons_images, commons_videos = commons_future.result()
-        archive_images, archive_videos = archive_future.result()
+    print("SEQUENTIAL_MEDIA_SEARCH_ORDER: Brave -> Bing -> Yahoo -> DuckDuckGo -> Yandex -> NASA -> Wikimedia Commons -> Internet Archive", flush=True)
+    brave_images, brave_videos = _brave_browser_search_all(queries)
+    nasa_images, nasa_videos = _nasa_search_all(queries)
+    commons_images, commons_videos = _commons_search_all(queries)
+    archive_images, archive_videos = _archive_search_all(queries)
 
     image_candidates = []
     for item in nasa_images:
@@ -755,7 +798,10 @@ def collect_media(topic: str, search_queries: list[str] | None = None, desired_i
         # Still-image sequences are a valid Reel fallback. Never fail research
         # just because NASA/Archive returned no downloadable MP4 for this topic.
         print("MEDIA_VIDEO_FALLBACK: no usable MP4 clips; rendering will use selected still images with motion/transitions.", flush=True)
-    print("MEDIA_SELECTION_COUNTS:", json.dumps({s: sum(x["source"] == s for x in records) for s in ["NASA Image and Video Library", "Wikimedia Commons", "Internet Archive"]}), flush=True)
+    source_counts = {}
+    for item in records:
+        source_counts[item.get("source", "Unknown")] = source_counts.get(item.get("source", "Unknown"), 0) + 1
+    print("MEDIA_SELECTION_COUNTS:", json.dumps(source_counts, ensure_ascii=False, sort_keys=True), flush=True)
     return records
 
 
