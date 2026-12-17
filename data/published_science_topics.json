@@ -89,6 +89,19 @@
         "https://www.nature.com/news"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक",
+      "topic_category": "seawater-electrolysis-hydrogen",
+      "science_branch_id": "engineering_technology",
+      "science_branch": "अभियांत्रिकी एवं प्रौद्योगिकी",
+      "science_subbranch": "हाइड्रोजन ऊर्जा",
+      "title": "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक",
+      "selected_at": "2026-12-17T16:07:54.653123+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41467-026-80731-1"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
