@@ -385,7 +385,7 @@ def record_published_topic(script: dict, facebook_video_id: str) -> None:
             state = json.loads(base64.b64decode(payload.get("content", "")).decode("utf-8"))
             sha = payload.get("sha")
         history = state.setdefault("published", [])
-        if _topic_is_duplicate(script.get("topic", ""), history):
+        if _topic_is_duplicate(str(script.get("title", "")) + " " + str(script.get("topic", "")), history, script.get("source_urls", [])):
             print("PUBLISHED_TOPIC_HISTORY_ALREADY_CONTAINS_TOPIC", script.get("topic"), flush=True)
             return
         history.append({
