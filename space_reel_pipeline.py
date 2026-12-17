@@ -43,9 +43,20 @@ def get_json(url: str, **kwargs):
 def exa_topic(excluded_topics: list[str] | None = None) -> dict:
     key = os.getenv("EXA_AI", "").strip()
     if not key: raise RuntimeError("EXA_AI is missing; Exa is required for current science-topic discovery.")
-    excluded = [str(x).strip() for x in (excluded_topics or []) if str(x).strip()][-80:]
+    excluded = []
+    for item in (excluded_topics or []):
+        if isinstance(item, dict):
+            title = str(item.get("title") or "").strip()
+            topic = str(item.get("topic") or "").strip()
+            urls = [str(x).strip() for x in (item.get("source_urls") or []) if str(x).strip()]
+            descriptor = " | ".join(x for x in [title, topic, *urls[:3]] if x)
+        else:
+            descriptor = str(item).strip()
+        if descriptor:
+            excluded.append(descriptor)
+    excluded = excluded[-80:]
     domains = "physics biology chemistry medicine climate earth science robotics AI materials energy neuroscience mathematics space astronomy"
-    payload = {"query": f"latest important trending science research discoveries across {domains}; prioritize credible recent reporting and primary research; {date.today():%B %Y}. Avoid previously published topics: " + "; ".join(excluded[-30:]), "type": "auto", "numResults": 10, "contents": {"text": {"maxCharacters": 1600}}}
+    payload = {"query": f"latest important trending science research discoveries across {domains}; prioritize credible recent reporting and primary research; {date.today():%B %Y}. Do not repeat these already published stories, titles, or source articles, even with a reworded title: " + "; ".join(excluded[-40:]), "type": "auto", "numResults": 10, "contents": {"text": {"maxCharacters": 1600}}}
     last = None
     for attempt in range(3):
         try:
@@ -94,32 +105,57 @@ def _generate_json(prompt: str, label: str) -> tuple[dict, str]:
 
 
 def _normal_topic(value: str) -> str:
-    stopwords = {"the", "and", "for", "with", "from", "into", "new", "latest", "study", "research", "scientists", "science", "discovery", "breakthrough", "reveals", "finds", "found"}
+    stopwords = {
+        "the", "and", "for", "with", "from", "into", "new", "latest", "study",
+        "research", "scientists", "science", "discovery", "breakthrough", "reveals",
+        "finds", "found", "a", "an", "of", "in", "on", "to", "by", "is", "are",
+        "का", "की", "के", "में", "से", "और", "एक", "नया", "नई", "नए", "द्वारा"
+    }
     words = re.findall(r"[a-z0-9]+|[\u0900-\u097f]+", (value or "").casefold())
     return " ".join(x for x in words if x not in stopwords)
 
 
-def _topic_is_duplicate(topic: str, history: list[dict] | list[str]) -> bool:
-    normalized = _normal_topic(topic)
-    current = set(normalized.split())
-    if not current: return False
+def _topic_is_duplicate(
+    topic: str,
+    history: list[dict] | list[str],
+    title: str = "",
+    source_urls: list[str] | None = None,
+) -> bool:
+    # Topic is often only a broad category (physics, biology, medicine).
+    # Compare the actual story title and source articles instead.
+    candidate_title = _normal_topic(title or topic)
+    candidate_words = set(candidate_title.split())
+    candidate_urls = {str(x).strip().rstrip("/").casefold() for x in (source_urls or []) if str(x).strip()}
     for item in history:
-        old = item if isinstance(item, str) else str(item.get("topic", "") + " " + item.get("title", ""))
-        old_normalized = _normal_topic(old)
-        previous = set(old_normalized.split())
-        shared = len(current & previous)
-        overlap = shared / max(1, min(len(current), len(previous)))
-        # Exact short titles are duplicates; fuzzy matches need at least three
-        # meaningful shared terms to avoid blocking unrelated stories in one field.
-        if normalized == old_normalized or (shared >= 3 and overlap >= 0.75):
-            print("PUBLISHED_TOPIC_DUPLICATE_BLOCKED:", topic, "matches", old, flush=True)
+        if isinstance(item, str):
+            old_title = item
+            old_urls = set()
+        else:
+            old_title = str(item.get("title") or item.get("topic") or "")
+            old_urls = {
+                str(x).strip().rstrip("/").casefold()
+                for x in (item.get("source_urls") or []) if str(x).strip()
+            }
+        shared_urls = candidate_urls & old_urls
+        if shared_urls:
+            print("PUBLISHED_TOPIC_DUPLICATE_SOURCE_BLOCKED:", title or topic, "shared_source_count=", len(shared_urls), flush=True)
+            return True
+        previous_title = _normal_topic(old_title)
+        previous_words = set(previous_title.split())
+        shared = len(candidate_words & previous_words)
+        overlap = shared / max(1, min(len(candidate_words), len(previous_words)))
+        if candidate_title and (candidate_title == previous_title or (shared >= 3 and overlap >= 0.65)):
+            print("PUBLISHED_TOPIC_DUPLICATE_BLOCKED:", title or topic, "matches_published_title:", old_title, flush=True)
             return True
     return False
 
 
 def make_script(research: dict, published_history: list[dict] | None = None) -> dict:
     history = published_history or []
-    excluded = [str(x.get("topic", "")) for x in history if isinstance(x, dict)]
+    excluded = [
+        {"topic": x.get("topic", ""), "title": x.get("title", ""), "source_urls": x.get("source_urls", [])}
+        for x in history if isinstance(x, dict)
+    ]
     prompt = (
         "आप अनुभवी हिंदी विज्ञान पत्रकार और IndicF5-अनुकूल कथावाचक हैं। चैनल केवल अंतरिक्ष नहीं, पूरे विज्ञान क्षेत्र की ताज़ा खबरें कवर करता है: भौतिकी, जीवविज्ञान, चिकित्सा, रसायन, जलवायु, पृथ्वी-विज्ञान, रोबोटिक्स, कृत्रिम बुद्धिमत्ता, ऊर्जा, सामग्री-विज्ञान, गणित और अंतरिक्ष विज्ञान। शोध में सबसे नया, महत्वपूर्ण और दर्शकों के लिए उपयोगी विषय चुनें। "
         "IndicF5 के लिए ऐसी स्वाभाविक हिंदी narration लिखें जिसकी अवधि विषय के अनुसार हो; कोई अधिकतम समय या शब्द-सीमा नहीं है। कम से कम 125 शब्द। कोई अधिकतम शब्द-सीमा नहीं। विषय की जटिलता और जरूरी तथ्यों के अनुसार जितनी narration स्वाभाविक रूप से आवश्यक हो उतनी लिखें; केवल शब्द बढ़ाने के लिए दोहराव न करें। छोटे वाक्य, आमतौर पर 8-14 शब्द; सरल बोलचाल की देवनागरी हिंदी; एक वाक्य में एक विचार। कठिन संयुक्ताक्षर, लंबे अंग्रेज़ी शब्द, अंग्रेज़ी संक्षिप्त रूप, कोष्ठक, स्लैश, इमोजी, बुलेट और दृश्य निर्देश न लिखें। वैज्ञानिक नामों का आसान देवनागरी उच्चारण दें। अंक, तारीख और इकाइयाँ शब्दों में लिखें। अनावश्यक अल्पविराम न लगाएँ। "
@@ -138,7 +174,8 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
             sentences = [x.strip() for x in re.split(r"(?<=[।?!])\s*", obj["narration"]) if x.strip()]
             longest_sentence = max((len(x.split()) for x in sentences), default=0)
             if longest_sentence > 20: raise ValueError(f"IndicF5 sentence too long: {longest_sentence} words; keep each sentence at 8-14 words and never over 20.")
-            if _topic_is_duplicate(obj["topic"], history): raise ValueError("Gemini selected a previously published or near-duplicate topic.")
+            if _topic_is_duplicate(obj["topic"], history, obj.get("title", ""), obj.get("source_urls", [])):
+                raise ValueError("Gemini selected a previously published story, title, or source article. Choose a genuinely different discovery.")
             if not isinstance(obj.get("hashtags"), list): raise ValueError("hashtags must be a JSON array.")
             obj["model_used"] = model
             obj["narration_word_count"] = words
@@ -327,7 +364,7 @@ def record_published_topic(script: dict, facebook_video_id: str) -> None:
             state = json.loads(base64.b64decode(payload.get("content", "")).decode("utf-8"))
             sha = payload.get("sha")
         history = state.setdefault("published", [])
-        if _topic_is_duplicate(script.get("topic", ""), history):
+        if _topic_is_duplicate(script.get("topic", ""), history, script.get("title", ""), script.get("source_urls", [])):
             print("PUBLISHED_TOPIC_HISTORY_ALREADY_CONTAINS_TOPIC", script.get("topic"), flush=True)
             return
         history.append({
@@ -355,7 +392,7 @@ def discover_unique_script(published_history: list[dict] | None = None) -> tuple
     last = None
     for attempt in range(3):
         try:
-            research = exa_topic([str(x.get("topic", "")) for x in history if isinstance(x, dict)])
+            research = exa_topic(history)
             return research, make_script(research, history)
         except Exception as exc:
             last = exc; print("TOPIC_DISCOVERY_RETRY:", attempt + 1, type(exc).__name__, str(exc)[:200], flush=True)
