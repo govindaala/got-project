@@ -544,7 +544,7 @@ def _brave_image_search_all(queries: list[str]) -> list[dict]:
     if not key:
         print("BRAVE_IMAGE_SEARCH_SKIPPED: configure BRAVE_SEARCH_API_KEY to enable search-engine images.", flush=True)
         return []
-    found, seen = [], set()
+    candidates, seen = [], set()
     for query in queries:
         q = re.sub(r"\s+", " ", f"{query} open source Creative Commons CC0 public domain free to use").strip()[:400]
         try:
@@ -554,16 +554,25 @@ def _brave_image_search_all(queries: list[str]) -> list[dict]:
                 image_url, page_url = props.get("url"), item.get("url")
                 if not image_url or not page_url or image_url in seen: continue
                 if Path(urlparse(image_url).path).suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}: continue
-                license_name = _verify_open_license(page_url)
-                if not license_name: continue
                 seen.add(image_url)
-                found.append({"source": "Brave Search (license checked)", "title": str(item.get("title") or "")[:300],
-                              "description": "", "url": image_url, "download_url": image_url,
-                              "source_page_url": page_url, "width": int(props.get("width") or 0),
-                              "height": int(props.get("height") or 0), "license": license_name, "media_type": "image"})
+                candidates.append({"title": str(item.get("title") or "")[:300], "url": image_url,
+                                   "source_page_url": page_url, "width": int(props.get("width") or 0),
+                                   "height": int(props.get("height") or 0)})
         except Exception as exc:
             print("BRAVE_IMAGE_SEARCH_FAILED:", query, type(exc).__name__, str(exc)[:150], flush=True)
-    print("BRAVE_LICENSE_CHECKED_IMAGES:", len(found), flush=True)
+    # Verify source pages concurrently so hundreds of results do not serialize
+    # into hours of network waits. This is concurrency, not an asset-count cap.
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        licenses = list(pool.map(lambda item: _verify_open_license(item["source_page_url"]), candidates))
+    found = []
+    for item, license_name in zip(candidates, licenses):
+        if not license_name: continue
+        found.append({"source": "Brave Search (license checked)", "title": item["title"],
+                      "description": "", "url": item["url"], "download_url": item["url"],
+                      "source_page_url": item["source_page_url"], "width": item["width"],
+                      "height": item["height"], "license": license_name, "media_type": "image"})
+    print("BRAVE_LICENSE_CHECKED_IMAGES:", len(found), "from", len(candidates), "search candidates", flush=True)
     return found
 
 
