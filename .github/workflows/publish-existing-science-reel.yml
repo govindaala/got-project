@@ -47,6 +47,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
+          python -m pip install --disable-pip-version-check requests
           test -n "$FB_TOKEN" || (echo "::error::FB_TOKEN missing in YT_TOKEN_ID" && exit 1)
           python - <<'PY'
           import os, pathlib, requests, json, base64, datetime, time
