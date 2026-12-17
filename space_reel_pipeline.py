@@ -409,7 +409,10 @@ def _relevance(title: str, description: str, queries: list[str]) -> float:
 
 
 def collect_media(topic: str, search_queries: list[str] | None = None, desired_image_count: int = 10, desired_video_count: int = 3) -> list[dict]:
-    """Search source result pages, screenshot them, and crop the screenshots. Never download media files."""
+    """Search pages; crop image-result screenshots and screen-record video-result pages. Never download source media."""
+    import shutil
+    import subprocess
+    import tempfile
     try:
         from playwright.sync_api import sync_playwright
         from PIL import Image
@@ -441,16 +444,13 @@ def collect_media(topic: str, search_queries: list[str] | None = None, desired_i
         ("Internet Archive Images", "https://archive.org/search?query={q}%20AND%20mediatype%3Aimage"),
         ("Internet Archive Videos", "https://archive.org/search?query={q}%20AND%20mediatype%3Amovies"),
     ]
-    capture_dir = OUT / "media" / "search_screenshots"
+    capture_dir = OUT / "media" / "search_captures"
     capture_dir.mkdir(parents=True, exist_ok=True)
     records, source_counts, blocked = [], {}, set()
-    print("SCREENSHOT_ONLY_SEARCH_ORDER:", " -> ".join(name for name, _ in sources), flush=True)
+    print("SCREENSHOT_AND_VIDEO_RECORD_SEARCH_ORDER:", " -> ".join(name for name, _ in sources), flush=True)
 
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
-        page = browser.new_page(viewport={"width": 1440, "height": 1100}, device_scale_factor=1)
-        page.set_default_navigation_timeout(25000)
-        page.set_default_timeout(10000)
         try:
             for query_index, query in enumerate(queries, 1):
                 encoded = requests.utils.quote(query)
@@ -458,58 +458,120 @@ def collect_media(topic: str, search_queries: list[str] | None = None, desired_i
                     if source_name in blocked:
                         continue
                     source_slug = re.sub(r"[^a-z0-9]+", "_", source_name.lower()).strip("_")
+                    url = template.format(q=encoded)
+                    is_video_search = "Videos" in source_name
                     raw_path = capture_dir / f"raw_{query_index:03d}_{source_slug}.png"
                     crop_path = capture_dir / f"search_{query_index:03d}_{source_slug}.jpg"
-                    url = template.format(q=encoded)
+                    video_path = capture_dir / f"record_{query_index:03d}_{source_slug}.mp4"
+                    temp_record_dir = Path(tempfile.mkdtemp(prefix="pw_video_", dir=str(capture_dir))) if is_video_search else None
+                    context = None
                     try:
-                        print("SEARCH_SCREENSHOT_ATTEMPT:", source_name, query[:100], flush=True)
+                        print("SEARCH_CAPTURE_ATTEMPT:", source_name, query[:100], flush=True)
+                        if is_video_search:
+                            # Portrait browser recording gives the editor a usable vertical video scene.
+                            context = browser.new_context(
+                                viewport={"width": 900, "height": 1600},
+                                device_scale_factor=1,
+                                record_video_dir=str(temp_record_dir),
+                                record_video_size={"width": 900, "height": 1600},
+                            )
+                        else:
+                            context = browser.new_context(viewport={"width": 1440, "height": 1100}, device_scale_factor=1)
+                        page = context.new_page()
+                        page.set_default_navigation_timeout(25000)
+                        page.set_default_timeout(10000)
                         response = page.goto(url, wait_until="domcontentloaded", timeout=25000)
-                        page.wait_for_timeout(1100)
+                        page.wait_for_timeout(1800)
                         if response and response.status >= 400:
                             print("SEARCH_SOURCE_HTTP_STATUS:", source_name, response.status, flush=True)
                             if response.status in (403, 429):
                                 blocked.add(source_name)
                             continue
-                        page.screenshot(path=str(raw_path), full_page=False, animations="disabled", timeout=15000)
-                        if not raw_path.is_file() or raw_path.stat().st_size < 8000:
-                            print("SEARCH_SCREENSHOT_EMPTY:", source_name, query[:80], flush=True)
-                            continue
-                        with Image.open(raw_path) as shot:
-                            shot = shot.convert("RGB")
-                            width, height = shot.size
-                            # Remove browser-page navigation bands and crop to the central results area.
-                            left, top = int(width * 0.055), int(height * 0.10)
-                            right, bottom = int(width * 0.945), int(height * 0.94)
-                            cropped = shot.crop((left, top, right, bottom))
-                            cropped.save(crop_path, "JPEG", quality=90, optimize=True)
-                        raw_path.unlink(missing_ok=True)
-                        if not crop_path.is_file() or crop_path.stat().st_size < 8000:
-                            print("SEARCH_CROP_FAILED:", source_name, query[:80], flush=True)
-                            continue
-                        records.append({
-                            "source": source_name,
-                            "title": query,
-                            "description": f"Screenshot of {source_name} search results for: {query}",
-                            "url": url,
-                            "file": str(crop_path.relative_to(ROOT)),
-                            "media_type": "image",
-                            "screenshot": True,
-                            "cropped": True,
-                        })
-                        source_counts[source_name] = source_counts.get(source_name, 0) + 1
-                        print("SEARCH_SCREENSHOT_SAVED:", source_name, crop_path.name, flush=True)
+                        if is_video_search:
+                            # Record the actual rendered video-results page; this is not a source-video download.
+                            page.mouse.wheel(0, 520)
+                            page.wait_for_timeout(4500)
+                            page.mouse.wheel(0, -260)
+                            page.wait_for_timeout(1500)
+                            video_obj = page.video
+                            context.close()
+                            context = None
+                            if not video_obj:
+                                print("VIDEO_SCREEN_RECORD_MISSING:", source_name, flush=True)
+                                continue
+                            recorded_path = Path(video_obj.path())
+                            if not recorded_path.is_file() or recorded_path.stat().st_size < 20000:
+                                print("VIDEO_SCREEN_RECORD_EMPTY:", source_name, flush=True)
+                                continue
+                            # Crop browser chrome/side margins, then normalize to portrait 1080x1920.
+                            subprocess.run([
+                                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(recorded_path),
+                                "-vf", "crop=iw*0.90:ih*0.86:iw*0.05:ih*0.07,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuv420p",
+                                "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "25", "-movflags", "+faststart",
+                                str(video_path)
+                            ], check=True, timeout=90)
+                            recorded_path.unlink(missing_ok=True)
+                            if not video_path.is_file() or video_path.stat().st_size < 20000:
+                                print("VIDEO_SCREEN_RECORD_CONVERT_FAILED:", source_name, flush=True)
+                                continue
+                            records.append({
+                                "source": source_name,
+                                "title": query,
+                                "description": f"Portrait screen recording of {source_name} search results for: {query}; search page capture, not downloaded source footage.",
+                                "url": url,
+                                "file": str(video_path.relative_to(ROOT)),
+                                "media_type": "video",
+                                "screen_recording": True,
+                                "cropped": True,
+                            })
+                            source_counts[source_name] = source_counts.get(source_name, 0) + 1
+                            print("VIDEO_SEARCH_PAGE_RECORDED:", source_name, video_path.name, flush=True)
+                        else:
+                            page.screenshot(path=str(raw_path), full_page=False, animations="disabled", timeout=15000)
+                            if not raw_path.is_file() or raw_path.stat().st_size < 8000:
+                                print("SEARCH_SCREENSHOT_EMPTY:", source_name, query[:80], flush=True)
+                                continue
+                            with Image.open(raw_path) as shot:
+                                shot = shot.convert("RGB")
+                                width, height = shot.size
+                                left, top = int(width * 0.055), int(height * 0.10)
+                                right, bottom = int(width * 0.945), int(height * 0.94)
+                                shot.crop((left, top, right, bottom)).save(crop_path, "JPEG", quality=90, optimize=True)
+                            raw_path.unlink(missing_ok=True)
+                            if not crop_path.is_file() or crop_path.stat().st_size < 8000:
+                                print("SEARCH_CROP_FAILED:", source_name, query[:80], flush=True)
+                                continue
+                            records.append({
+                                "source": source_name,
+                                "title": query,
+                                "description": f"Cropped screenshot of {source_name} image search results for: {query}",
+                                "url": url,
+                                "file": str(crop_path.relative_to(ROOT)),
+                                "media_type": "image",
+                                "screenshot": True,
+                                "cropped": True,
+                            })
+                            source_counts[source_name] = source_counts.get(source_name, 0) + 1
+                            print("SEARCH_SCREENSHOT_SAVED:", source_name, crop_path.name, flush=True)
                     except Exception as exc:
                         raw_path.unlink(missing_ok=True)
                         print("SEARCH_SOURCE_FAILED_CONTINUING:", source_name, type(exc).__name__, str(exc)[:160], flush=True)
+                    finally:
+                        if context is not None:
+                            try: context.close()
+                            except Exception: pass
+                        if temp_record_dir and temp_record_dir.exists():
+                            shutil.rmtree(temp_record_dir, ignore_errors=True)
                 time.sleep(1)
         finally:
             browser.close()
 
-    print("SEARCH_SCREENSHOT_SOURCE_TOTALS:", json.dumps(source_counts, ensure_ascii=False, sort_keys=True), flush=True)
-    print("SEARCH_SCREENSHOT_BLOCKED_SOURCES:", json.dumps(sorted(blocked)), flush=True)
-    print("CROPPED_SEARCH_SCREENSHOTS_TOTAL:", len(records), flush=True)
+    print("SEARCH_CAPTURE_SOURCE_TOTALS:", json.dumps(source_counts, ensure_ascii=False, sort_keys=True), flush=True)
+    print("SEARCH_CAPTURE_BLOCKED_SOURCES:", json.dumps(sorted(blocked)), flush=True)
+    print("CROPPED_SEARCH_SCREENSHOTS_TOTAL:", sum(x["media_type"] == "image" for x in records), flush=True)
+    print("VIDEO_SEARCH_PAGE_RECORDINGS_TOTAL:", sum(x["media_type"] == "video" for x in records), flush=True)
     if not records:
-        raise RuntimeError("No search-result screenshots could be captured from any configured source.")
+        raise RuntimeError("No search screenshots or video-search screen recordings could be captured.")
     return records
 
 def validate_audio(path: Path):
