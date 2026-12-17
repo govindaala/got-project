@@ -553,7 +553,6 @@ def _brave_video_search_all(queries: list[str]) -> list[dict]:
                 for item in results:
                     url = item.get("url", "")
                     if not url or url in seen: continue
-                    if Path(urlparse(url).path).suffix.lower() not in video_exts: continue
                     seen.add(url)
                     found.append({"source": "Brave Video Search", "title": str(item.get("title") or "")[:300],
                         "description": str(item.get("description") or "")[:700], "url": url,
@@ -570,6 +569,25 @@ def _download_record(record: dict, destination: Path) -> dict | None:
     url = record.get("download_url") or record.get("url")
     limit = 120 * 1024 * 1024 if record["media_type"] == "video" else 12 * 1024 * 1024
     last = None
+    if record["media_type"] == "video" and Path(urlparse(url).path).suffix.lower() not in {".mp4", ".webm", ".ogv", ".mov", ".m4v"}:
+        try:
+            import subprocess
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            template = str(destination.with_suffix(".%(ext)s"))
+            subprocess.run(["python", "-m", "yt_dlp", "--no-warnings", "--no-playlist",
+                "-f", "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*/b",
+                "--merge-output-format", "mp4", "-o", template, url], check=True, timeout=240)
+            produced = next((x for x in destination.parent.glob(destination.stem + ".*")
+                             if x.is_file() and x.suffix.lower() in {".mp4", ".webm", ".mkv", ".mov"}), None)
+            if produced and produced.stat().st_size >= 100_000:
+                if produced != destination:
+                    produced.replace(destination)
+                record["file"] = str(destination.relative_to(ROOT))
+                record["downloaded_bytes"] = destination.stat().st_size
+                return record
+        except Exception as exc:
+            print("VIDEO_PAGE_DOWNLOAD_FAILED:", type(exc).__name__, str(exc)[:180], flush=True)
+
     for attempt in range(3):
         try:
             with SESSION.get(url, stream=True, timeout=(20, 120)) as response:
