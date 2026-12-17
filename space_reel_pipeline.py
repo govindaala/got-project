@@ -408,10 +408,9 @@ def _relevance(title: str, description: str, queries: list[str]) -> float:
 def _download_media(url: str, destination: Path, media_type: str, max_bytes: int) -> dict | None:
     """Download and lightly validate a real media file; no browser/search-page captures."""
     import hashlib
-    import mimetypes
-    import tempfile
     destination.parent.mkdir(parents=True, exist_ok=True)
     temp = destination.with_suffix(destination.suffix + ".part")
+    dimensions = None
     try:
         with SESSION.get(url, stream=True, timeout=(20, 90), allow_redirects=True) as response:
             response.raise_for_status()
@@ -434,6 +433,7 @@ def _download_media(url: str, destination: Path, media_type: str, max_bytes: int
             with Image.open(temp) as image:
                 if image.width < 160 or image.height < 120:
                     raise ValueError("image dimensions are too small")
+                dimensions = [image.width, image.height]
                 ext = (image.format or "").lower()
                 ext = {"jpeg": ".jpg", "png": ".png", "webp": ".webp", "gif": ".gif"}.get(ext, "")
                 if not ext:
@@ -454,6 +454,8 @@ def _download_media(url: str, destination: Path, media_type: str, max_bytes: int
             "bytes": total,
             "sha256": digest,
             "media_type": media_type,
+            "width": dimensions[0] if dimensions else None,
+            "height": dimensions[1] if dimensions else None,
             "url": url,
         }
     except Exception as exc:
@@ -529,7 +531,7 @@ def _archive_results(query: str, media_type: str) -> list[dict]:
 
 
 def _openverse_results(query: str) -> list[dict]:
-    payload = get_json("https://api.openverse.org/v1/images/", params={"q": query, "page_size": 30})
+    payload = get_json("https://api.openverse.org/v1/images/", params={"q": query, "page_size": 20})
     return [
         {"url": x.get("url"), "title": x.get("title", ""), "description": x.get("title", "")}
         for x in payload.get("results", []) if x.get("url")
@@ -683,7 +685,7 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
                             "media_type": media_type,
                             "bytes": downloaded["bytes"],
                             "sha256": downloaded["sha256"],
-                            "natural_dimensions": None,
+                            "natural_dimensions": ([downloaded["width"], downloaded["height"]] if downloaded.get("width") and downloaded.get("height") else None),
                             "downloaded_original_media": True,
                         })
                         if media_type == "image":
