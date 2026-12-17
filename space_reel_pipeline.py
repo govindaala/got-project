@@ -26,6 +26,13 @@ def get_json(url: str, **kwargs):
             response = SESSION.get(url, timeout=45, **kwargs)
             response.raise_for_status()
             return response.json()
+        except requests.HTTPError as exc:
+            status = getattr(exc.response, "status_code", None)
+            if status in (403, 429):
+                raise
+            last = exc
+            print("HTTP_GET_RETRY:", attempt + 1, type(exc).__name__, str(exc)[:160], flush=True)
+            if attempt < 2: time.sleep(10)
         except Exception as exc:
             last = exc
             print("HTTP_GET_RETRY:", attempt + 1, type(exc).__name__, str(exc)[:160], flush=True)
@@ -458,6 +465,13 @@ def _download_media(url: str, destination: Path, media_type: str, max_bytes: int
             "height": dimensions[1] if dimensions else None,
             "url": url,
         }
+    except requests.HTTPError as exc:
+        temp.unlink(missing_ok=True)
+        destination.unlink(missing_ok=True)
+        if getattr(exc.response, "status_code", None) in (403, 429):
+            raise
+        print("MEDIA_DOWNLOAD_SKIPPED:", media_type, type(exc).__name__, str(exc)[:140], flush=True)
+        return None
     except Exception as exc:
         temp.unlink(missing_ok=True)
         destination.unlink(missing_ok=True)
