@@ -111,7 +111,7 @@ def _normal_topic(value: str) -> str:
         "finds", "found", "a", "an", "of", "in", "on", "to", "by", "is", "are",
         "का", "की", "के", "में", "से", "और", "एक", "नया", "नई", "नए", "द्वारा"
     }
-    words = re.findall(r"[a-z0-9]+|[\\u0900-\\u097f]+", (value or "").casefold())
+    words = re.findall(r"[a-z0-9]+|[\u0900-\u097f]+", (value or "").casefold())
     return " ".join(x for x in words if x not in stopwords)
 
 
