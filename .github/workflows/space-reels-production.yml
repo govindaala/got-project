@@ -28,7 +28,7 @@ jobs:
       - name: Install research dependencies
         run: |
           set -euo pipefail
-          python -m pip install --disable-pip-version-check google-genai requests yt-dlp playwright
+          python -m pip install --disable-pip-version-check google-genai requests pillow playwright
           python -m playwright install --with-deps chromium
       - name: Discover a new science topic, generate IndicF5 script, create visual storyboard and search media
         id: script
@@ -82,24 +82,16 @@ jobs:
           research,script=p.discover_unique_script(history)
           (p.OUT/'exa_research.json').write_text(json.dumps(research,ensure_ascii=False,indent=2),encoding='utf-8')
           plan=p.make_visual_plan(script,research)
-          media=None
-          for media_attempt in range(3):
-              queries=(plan.get('image_search_queries',[])+plan.get('video_search_queries',[])+plan.get('fallback_search_queries',[]))
-              try:
-                  media=p.collect_media(script['topic'],queries)
-                  break
-              except RuntimeError as exc:
-                  print('MEDIA_KEYWORD_RETRY:',media_attempt+1,str(exc)[:240],flush=True)
-                  if media_attempt==2: raise
-                  plan=p.make_visual_plan(script,research,correction=str(exc)+'; use completely different, broader, alternate English keywords and search for both images and MP4 footage')
-          if media is None: raise RuntimeError('Media collection did not return a validated package.')
+          queries=(plan.get('image_search_queries',[])+plan.get('video_search_queries',[])+plan.get('fallback_search_queries',[]))
+          media=p.collect_media(script['topic'],queries)
+          if not media: raise RuntimeError('No cropped search-result screenshots were captured.')
           script['visual_plan']=plan
           (p.OUT/'visual_plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2),encoding='utf-8')
           (p.OUT/'script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
           (p.OUT/'media_manifest.json').write_text(json.dumps(media,ensure_ascii=False,indent=2),encoding='utf-8')
           print('TOPIC:',script['topic'])
           print('STORYBOARD_COUNTS: images=',sum(x.get('asset_type')=='image' for x in plan['scenes']),'videos=',sum(x.get('asset_type')=='video' for x in plan['scenes']))
-          print('DOWNLOADED_MEDIA_COUNTS: images=',sum(x['media_type']=='image' for x in media),'videos=',sum(x['media_type']=='video' for x in media))
+          print('CROPPED_SEARCH_SCREENSHOTS:',len(media)); print('SCREENSHOT_ONLY_MODE: no media downloads')
           PY
           echo "topic=$(python -c "import json;print(json.load(open('space_reels_output/script.json'))['topic'].replace('%','%25').replace('\n','%0A'))")" >> "$GITHUB_OUTPUT"
       - name: Preserve research and media package
@@ -247,7 +239,7 @@ jobs:
           test -n "$WAV" || (echo "::error::Kaggle completed without narration.wav" && exit 1)
           cp "$WAV" space_reels_output/narration.wav
           cp "$(dirname "$WAV")/audio_manifest.json" space_reels_output/audio_manifest.json
-      - name: Download research media for GitHub-side rendering only
+      - name: Restore screenshot-only research package
         uses: actions/download-artifact@v4
         with:
           name: got-space-reel-source-${{ github.run_number }}
