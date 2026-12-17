@@ -18,6 +18,7 @@ OUT = ROOT / "space_reels_output"
 NASA_SEARCH = "https://images-api.nasa.gov/search"
 NASA_ASSET = "https://images-api.nasa.gov/asset/"
 EXA_SEARCH = "https://api.exa.ai/search"
+BRAVE_IMAGE_SEARCH = "https://api.search.brave.com/res/v1/images/search"
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": "GOT-SpaceReels/1.0 (research and education)"})
 
@@ -358,9 +359,10 @@ def discover_unique_script(published_history: list[dict] | None = None) -> tuple
             if attempt < 2: time.sleep(10)
     raise RuntimeError("Could not discover a new science topic and valid narration after 3 rounds.") from last
 
-def nasa_items(query: str, media_type: str):
-    data = get_json(NASA_SEARCH, params={"q": query, "media_type": media_type, "page_size": 30})
-    return data.get("collection", {}).get("items", [])
+def nasa_items(query: str, media_type: str, page: int = 1):
+    data = get_json(NASA_SEARCH, params={"q": query, "media_type": media_type, "page_size": 100, "page": page})
+    collection = data.get("collection", {})
+    return collection.get("items", []), int(collection.get("metadata", {}).get("total_pages", 1) or 1)
 
 
 def nasa_video_download(item: dict, destination: Path) -> dict | None:
@@ -412,102 +414,166 @@ def _nasa_search_all(queries: list[str]) -> tuple[list[dict], list[dict]]:
     for query in queries:
         for kind, target, seen in [("image", images, seen_i), ("video", videos, seen_v)]:
             try:
-                for item in nasa_items(query, kind):
-                    nasa_id = (item.get("data") or [{}])[0].get("nasa_id")
-                    if nasa_id and nasa_id not in seen:
-                        seen.add(nasa_id); target.append(item)
+                page = 1
+                while True:
+                    items, total_pages = nasa_items(query, kind, page)
+                    for item in items:
+                        nasa_id = (item.get("data") or [{}])[0].get("nasa_id")
+                        if nasa_id and nasa_id not in seen:
+                            seen.add(nasa_id); target.append(item)
+                    if not items or page >= total_pages: break
+                    page += 1
             except Exception as exc:
-                print("NASA_QUERY_FAILED:", query, type(exc).__name__, flush=True)
-        if len(images) >= 20 and len(videos) >= 8:
-            break
+                print("NASA_QUERY_FAILED:", query, type(exc).__name__, str(exc)[:150], flush=True)
+    print("NASA_SEARCH_TOTALS:", len(images), "images;", len(videos), "videos", flush=True)
     return images, videos
 
 
-def _commons_search_all(queries: list[str]) -> list[dict]:
-    found, seen = [], set()
+def _commons_search_all(queries: list[str]) -> tuple[list[dict], list[dict]]:
+    images, videos, seen = [], [], set()
     endpoint = "https://commons.wikimedia.org/w/api.php"
-    for query in queries[:13]:
+    image_exts, video_exts = {".jpg", ".jpeg", ".png", ".webp"}, {".mp4", ".webm", ".ogv", ".ogg", ".mov"}
+    for query in queries:
         try:
-            data = get_json(endpoint, params={
-                "action": "query", "generator": "search",
-                "gsrsearch": query, "gsrnamespace": 6, "gsrlimit": 30,
-                "prop": "imageinfo", "iiprop": "url|size|extmetadata",
-                "iiurlwidth": 1800, "format": "json"
-            })
-            for page in (data.get("query", {}).get("pages", {}) or {}).values():
-                info = (page.get("imageinfo") or [{}])[0]
-                url = info.get("thumburl") or info.get("url")
-                original = info.get("url", "")
-                if not url or not original or original in seen:
-                    continue
-                ext = Path(urlparse(original).path).suffix.lower()
-                if ext not in {".jpg", ".jpeg", ".png", ".webp"}:
-                    continue
-                meta = info.get("extmetadata", {}) or {}
-                license_name = (meta.get("LicenseShortName") or {}).get("value", "")
-                if not license_name:
-                    continue
-                seen.add(original)
-                found.append({
-                    "source": "Wikimedia Commons", "title": page.get("title", ""),
-                    "url": original, "download_url": url, "width": info.get("width", 0),
-                    "height": info.get("height", 0), "license": re.sub("<[^>]+>", "", license_name),
-                    "artist": re.sub("<[^>]+>", "", (meta.get("Artist") or {}).get("value", ""))[:300],
-                    "description": re.sub("<[^>]+>", " ", (meta.get("ImageDescription") or {}).get("value", ""))[:600]
-                })
+            params = {"action": "query", "generator": "search", "gsrsearch": query,
+                      "gsrnamespace": 6, "gsrlimit": 50, "prop": "imageinfo",
+                      "iiprop": "url|size|extmetadata", "iiurlwidth": 2200, "format": "json"}
+            while True:
+                data = get_json(endpoint, params=params)
+                for page in (data.get("query", {}).get("pages", {}) or {}).values():
+                    info = (page.get("imageinfo") or [{}])[0]
+                    original = info.get("url", "")
+                    if not original or original in seen: continue
+                    ext = Path(urlparse(original).path).suffix.lower()
+                    if ext not in image_exts | video_exts: continue
+                    meta = info.get("extmetadata", {}) or {}
+                    license_name = (meta.get("LicenseShortName") or {}).get("value", "")
+                    if not license_name: continue
+                    seen.add(original)
+                    kind = "video" if ext in video_exts else "image"
+                    record = {"source": "Wikimedia Commons", "title": page.get("title", ""),
+                              "url": original, "download_url": original, "width": info.get("width", 0),
+                              "height": info.get("height", 0), "license": re.sub("<[^>]+>", "", license_name),
+                              "artist": re.sub("<[^>]+>", "", (meta.get("Artist") or {}).get("value", ""))[:300],
+                              "description": re.sub("<[^>]+>", " ", (meta.get("ImageDescription") or {}).get("value", ""))[:600],
+                              "media_type": kind}
+                    (videos if kind == "video" else images).append(record)
+                more = data.get("continue")
+                if not more: break
+                params = {**params, **more}
         except Exception as exc:
-            print("WIKIMEDIA_QUERY_FAILED:", query, type(exc).__name__, flush=True)
-    return found
+            print("WIKIMEDIA_QUERY_FAILED:", query, type(exc).__name__, str(exc)[:150], flush=True)
+    print("WIKIMEDIA_TOTALS:", len(images), "images;", len(videos), "videos", flush=True)
+    return images, videos
 
 
 def _archive_search_all(queries: list[str]) -> tuple[list[dict], list[dict]]:
     images, videos, seen = [], [], set()
     endpoint = "https://archive.org/advancedsearch.php"
     for query in queries:
-        try:
-            data = get_json(endpoint, params={
-                "q": f'({query}) AND (mediatype:image OR mediatype:movies)',
-                "fl[]": ["identifier", "title", "description", "mediatype"],
-                "rows": 25, "page": 1, "output": "json"
-            })
-            for doc in data.get("response", {}).get("docs", []):
-                ident = doc.get("identifier")
-                if not ident or ident in seen:
-                    continue
-                seen.add(ident)
-                try:
-                    meta = get_json(f"https://archive.org/metadata/{requests.utils.quote(ident, safe='')}")
-                    md = meta.get("metadata", {}) or {}
-                    rights = str(md.get("licenseurl") or md.get("rights") or "").strip()
-                    if not rights:
-                        continue
-                    files = meta.get("files", []) or []
-                    candidates = []
-                    for file in files:
-                        name = file.get("name", "")
-                        ext = Path(name).suffix.lower()
-                        if ext in {".jpg", ".jpeg", ".png", ".webp", ".mp4"} and not file.get("private"):
-                            candidates.append(file)
-                    for file in candidates:
-                        ext = Path(file["name"]).suffix.lower()
-                        record = {
-                            "source": "Internet Archive", "identifier": ident,
-                            "title": str(doc.get("title", ""))[:300],
-                            "description": str(doc.get("description", ""))[:700],
-                            "url": f"https://archive.org/download/{ident}/{requests.utils.quote(file['name'])}",
-                            "license": rights, "bytes": int(file.get("size", 0) or 0),
-                            "media_type": "video" if ext == ".mp4" else "image"
-                        }
-                        (videos if ext == ".mp4" else images).append(record)
-                        if len(images) >= 30 and len(videos) >= 12:
-                            break
-                except Exception as exc:
-                    print("ARCHIVE_METADATA_FAILED:", ident, type(exc).__name__, flush=True)
-        except Exception as exc:
-            print("ARCHIVE_QUERY_FAILED:", query, type(exc).__name__, flush=True)
-        if len(images) >= 30 and len(videos) >= 12:
-            break
+        page = 1
+        while True:
+            try:
+                data = get_json(endpoint, params={
+                    "q": f'({query}) AND (mediatype:image OR mediatype:movies)',
+                    "fl[]": ["identifier", "title", "description", "mediatype"],
+                    "rows": 100, "page": page, "output": "json"
+                })
+                docs = data.get("response", {}).get("docs", [])
+                for doc in docs:
+                    ident = doc.get("identifier")
+                    if not ident or ident in seen: continue
+                    seen.add(ident)
+                    try:
+                        meta = get_json(f"https://archive.org/metadata/{requests.utils.quote(ident, safe='')}")
+                        md = meta.get("metadata", {}) or {}
+                        rights = str(md.get("licenseurl") or md.get("rights") or "").strip()
+                        if not rights: continue
+                        image_exts, video_exts = {".jpg", ".jpeg", ".png", ".webp"}, {".mp4", ".webm", ".ogv", ".mov"}
+                        for file in (meta.get("files", []) or []):
+                            name = file.get("name", "")
+                            ext = Path(name).suffix.lower()
+                            if ext not in image_exts | video_exts or file.get("private"): continue
+                            kind = "video" if ext in video_exts else "image"
+                            record = {"source": "Internet Archive", "identifier": ident,
+                                      "title": str(doc.get("title", ""))[:300],
+                                      "description": str(doc.get("description", ""))[:700],
+                                      "url": f"https://archive.org/download/{ident}/{requests.utils.quote(name)}",
+                                      "license": rights, "bytes": int(file.get("size", 0) or 0), "media_type": kind}
+                            (videos if kind == "video" else images).append(record)
+                    except Exception as exc:
+                        print("ARCHIVE_METADATA_FAILED:", ident, type(exc).__name__, str(exc)[:130], flush=True)
+                if len(docs) < 100: break
+                page += 1
+            except Exception as exc:
+                print("ARCHIVE_QUERY_FAILED:", query, type(exc).__name__, str(exc)[:150], flush=True)
+                break
+    print("ARCHIVE_TOTALS:", len(images), "images;", len(videos), "videos", flush=True)
     return images, videos
+
+
+def _verify_open_license(page_url: str) -> str | None:
+    """Require an explicit reusable license on the original image page."""
+    if not page_url or not page_url.startswith(("https://", "http://")): return None
+    try:
+        response = SESSION.get(page_url, timeout=(12, 25), allow_redirects=True)
+        response.raise_for_status()
+        page = response.text[:2_000_000].casefold()
+        if any(x in page for x in ("creativecommons.org/licenses/by-nc", "creativecommons.org/licenses/by-nd", "noncommercial", "no derivatives")):
+            return None
+        licenses = [
+            (r"creativecommons\.org/publicdomain/zero/1\.0", "CC0 1.0"),
+            (r"creativecommons\.org/licenses/by/4\.0", "CC BY 4.0"),
+            (r"creativecommons\.org/licenses/by-sa/4\.0", "CC BY-SA 4.0"),
+            (r"creativecommons\.org/licenses/by/3\.0", "CC BY 3.0"),
+            (r"creativecommons\.org/licenses/by-sa/3\.0", "CC BY-SA 3.0"),
+            (r"creativecommons\.org/licenses/by/2\.0", "CC BY 2.0"),
+            (r"creativecommons\.org/licenses/by-sa/2\.0", "CC BY-SA 2.0"),
+        ]
+        for pattern, label in licenses:
+            if re.search(pattern, page): return label
+        if re.search(r"\bpublic domain\b", page) and re.search(r"(rights|license|copyright).{0,120}public domain|public domain.{0,120}(rights|license|copyright)", page):
+            return "Public Domain (source page declaration)"
+    except Exception as exc:
+        print("BRAVE_LICENSE_CHECK_FAILED:", type(exc).__name__, str(exc)[:120], flush=True)
+    return None
+
+
+def _brave_image_search_all(queries: list[str]) -> list[dict]:
+    key = os.getenv("BRAVE_SEARCH_API_KEY", "").strip()
+    if not key:
+        print("BRAVE_IMAGE_SEARCH_SKIPPED: configure BRAVE_SEARCH_API_KEY to enable search-engine images.", flush=True)
+        return []
+    candidates, seen = [], set()
+    for query in queries:
+        q = re.sub(r"\s+", " ", f"{query} open source Creative Commons CC0 public domain free to use").strip()[:400]
+        try:
+            data = get_json(BRAVE_IMAGE_SEARCH, params={"q": q, "count": 200, "country": "ALL", "search_lang": "en", "safesearch": "strict"}, headers={"X-Subscription-Token": key})
+            for item in data.get("results", []):
+                props = item.get("properties") or {}
+                image_url, page_url = props.get("url"), item.get("url")
+                if not image_url or not page_url or image_url in seen: continue
+                if Path(urlparse(image_url).path).suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}: continue
+                seen.add(image_url)
+                candidates.append({"title": str(item.get("title") or "")[:300], "url": image_url,
+                                   "source_page_url": page_url, "width": int(props.get("width") or 0),
+                                   "height": int(props.get("height") or 0)})
+        except Exception as exc:
+            print("BRAVE_IMAGE_SEARCH_FAILED:", query, type(exc).__name__, str(exc)[:150], flush=True)
+    # Verify source pages concurrently so hundreds of results do not serialize
+    # into hours of network waits. This is concurrency, not an asset-count cap.
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        licenses = list(pool.map(lambda item: _verify_open_license(item["source_page_url"]), candidates))
+    found = []
+    for item, license_name in zip(candidates, licenses):
+        if not license_name: continue
+        found.append({"source": "Brave Search (license checked)", "title": item["title"],
+                      "description": "", "url": item["url"], "download_url": item["url"],
+                      "source_page_url": item["source_page_url"], "width": item["width"],
+                      "height": item["height"], "license": license_name, "media_type": "image"})
+    print("BRAVE_LICENSE_CHECKED_IMAGES:", len(found), "from", len(candidates), "search candidates", flush=True)
+    return found
 
 
 def _download_record(record: dict, destination: Path) -> dict | None:
@@ -557,13 +623,15 @@ def collect_media(topic: str, search_queries: list[str] | None = None, desired_i
         if query and query.casefold() not in seen:
             queries.append(query); seen.add(query.casefold())
     queries = queries or [topic]
-    print("PARALLEL_MEDIA_SEARCH: NASA + Wikimedia Commons + Internet Archive", flush=True)
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    print("PARALLEL_MEDIA_SEARCH: Brave Images + NASA + Wikimedia Commons + Internet Archive", flush=True)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        brave_future = pool.submit(_brave_image_search_all, queries)
         nasa_future = pool.submit(_nasa_search_all, queries)
         commons_future = pool.submit(_commons_search_all, queries)
         archive_future = pool.submit(_archive_search_all, queries)
+        brave_images = brave_future.result()
         nasa_images, nasa_videos = nasa_future.result()
-        commons_images = commons_future.result()
+        commons_images, commons_videos = commons_future.result()
         archive_images, archive_videos = archive_future.result()
 
     image_candidates = []
@@ -578,6 +646,8 @@ def collect_media(topic: str, search_queries: list[str] | None = None, desired_i
                 "width": width, "height": height, "license": "NASA media; check third-party credits",
                 "media_type": "image", "nasa_id": data.get("nasa_id")
             })
+    for item in brave_images:
+        image_candidates.append(item)
     for item in commons_images:
         item["media_type"] = "image"; image_candidates.append(item)
     for item in archive_images:
@@ -590,13 +660,12 @@ def collect_media(topic: str, search_queries: list[str] | None = None, desired_i
         record["selection_score"] = round(0.72 * record["relevance_score"] + 0.28 * record["quality_score"], 4)
     image_candidates.sort(key=lambda x: (x["selection_score"], x.get("width", 0) * x.get("height", 0)), reverse=True)
 
-    # Pick the best relevant candidates across all three libraries, avoiding duplicate hashes/URLs.
+    # Keep every relevant candidate; do not cap by storyboard image count.
     chosen, urls = [], set()
     for record in image_candidates:
         if record["url"] in urls: continue
         if record["relevance_score"] < 0.015: continue
         urls.add(record["url"]); chosen.append(record)
-        if len(chosen) >= max(1, int(desired_image_count)): break
 
     video_candidates = []
     for item in nasa_videos:
@@ -606,6 +675,8 @@ def collect_media(topic: str, search_queries: list[str] | None = None, desired_i
             video_candidates.append({"source": "NASA Image and Video Library", "title": data.get("title", ""),
                 "description": data.get("description", ""), "nasa_id": ident, "media_type": "video",
                 "license": "NASA media; check third-party credits"})
+    for item in commons_videos:
+        video_candidates.append(item)
     for item in archive_videos:
         video_candidates.append(item)
     for record in video_candidates:
@@ -620,8 +691,8 @@ def collect_media(topic: str, search_queries: list[str] | None = None, desired_i
         downloaded = _download_record(record, media_dir / f"best_image_{index:02d}{ext}")
         if downloaded: records.append(downloaded)
 
+    # Download every relevant video returned by the configured media libraries.
     for record in video_candidates:
-        if len([x for x in records if x["media_type"] == "video"]) >= max(0, int(desired_video_count)): break
         if record["source"] == "NASA Image and Video Library":
             ident = record.get("nasa_id")
             try:
@@ -636,14 +707,17 @@ def collect_media(topic: str, search_queries: list[str] | None = None, desired_i
             except Exception as exc:
                 print("NASA_VIDEO_MANIFEST_FAILED:", type(exc).__name__, flush=True)
         else:
-            path = media_dir / f"archive_clip_{len(records)+1:02d}.mp4"
+            ext = Path(urlparse(record.get("url", "")).path).suffix.lower() or ".mp4"
+            path = media_dir / f"open_media_clip_{len(records)+1:04d}{ext}"
             got = _download_record(record, path)
             if got: records.append(got)
 
     images = [x for x in records if x["media_type"] == "image"]
     videos = [x for x in records if x["media_type"] == "video"]
-    if not images:
-        raise RuntimeError("Combined media preflight failed: no usable still images were found across NASA, Wikimedia Commons and Internet Archive.")
+    if not images and not videos:
+        raise RuntimeError("No usable, rights-cleared image or video was found across Brave Search, NASA, Wikimedia Commons and Internet Archive.")
+    if not images and videos:
+        print("MEDIA_IMAGE_FALLBACK: using video-only visual package.", flush=True)
     if not videos:
         # Still-image sequences are a valid Reel fallback. Never fail research
         # just because NASA/Archive returned no downloadable MP4 for this topic.
@@ -694,7 +768,12 @@ def render(script: dict, media: list[dict], audio_path: Path):
             if asset: base_sequence.append((ROOT / asset["file"], True))
     else:
         base_sequence = [(p, False) for p in clips] + [(p, True) for p in images]
-    # Append any selected stills not assigned by Gemini so all 10-12 are used.
+    # Include every remaining downloaded video first, even beyond Gemini's planned video scenes.
+    used_video_paths = {str(p.relative_to(ROOT)) for p, is_image in base_sequence if not is_image}
+    for p in clips:
+        if str(p.relative_to(ROOT)) not in used_video_paths:
+            base_sequence.append((p, False))
+    # Then include every remaining downloaded image; all selected media is used.
     used_paths = {str(p.relative_to(ROOT)) for p, is_image in base_sequence if is_image}
     for p in images:
         if str(p.relative_to(ROOT)) not in used_paths:
