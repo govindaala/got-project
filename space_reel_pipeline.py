@@ -213,7 +213,7 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
                 raise ValueError("hashtags must contain 5-8 topic-relevant tags.")
             tags = []
             for tag in obj["hashtags"]:
-                clean = re.sub(r"[^\\w]", "", str(tag).lstrip("#"))
+                clean = re.sub(r"[^\w]", "", str(tag).lstrip("#"))
                 if clean and ("#" + clean) not in tags: tags.append("#" + clean)
             if len(tags) < 5: raise ValueError("At least five valid topic-related hashtags are required.")
             obj["hashtags"] = tags[:8]
@@ -474,6 +474,9 @@ def record_published_topic(script: dict, facebook_video_id: str) -> None:
             "published_at": datetime.now(timezone.utc).isoformat(),
             "facebook_video_id": facebook_video_id,
             "source_urls": script.get("source_urls", []),
+            "science_branch_id": script.get("science_branch_id", ""),
+            "science_branch": script.get("science_branch", ""),
+            "science_subbranch": script.get("science_subbranch", "")
             "science_branch_id": script.get("science_branch_id", ""),
             "science_branch": script.get("science_branch", ""),
             "science_subbranch": script.get("science_subbranch", "")
