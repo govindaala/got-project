@@ -832,7 +832,7 @@ def main():
     plan = make_visual_plan(script, research)
     queries = plan.get("image_search_queries", []) + plan.get("video_search_queries", []) + plan.get("fallback_search_queries", [])
     media = collect_media(script["topic"], queries)
-    if not media: raise RuntimeError("No search-result screenshots were captured.")
+    if not media: raise RuntimeError("No usable original image/video files were downloaded.")
     script["visual_plan"] = plan
     (OUT / "visual_plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
     (OUT / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
