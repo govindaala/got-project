@@ -698,7 +698,8 @@ def collect_media(topic: str, search_queries: list[str] | None = None, desired_i
             except Exception as exc:
                 print("NASA_VIDEO_MANIFEST_FAILED:", type(exc).__name__, flush=True)
         else:
-            path = media_dir / f"archive_clip_{len(records)+1:02d}.mp4"
+            ext = Path(urlparse(record.get("url", "")).path).suffix.lower() or ".mp4"
+            path = media_dir / f"open_media_clip_{len(records)+1:04d}{ext}"
             got = _download_record(record, path)
             if got: records.append(got)
 
