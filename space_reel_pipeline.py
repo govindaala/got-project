@@ -553,7 +553,7 @@ def _brave_browser_search_all(queries: list[str]) -> tuple[list[dict], list[dict
                     try:
                         url = template.format(q=encoded)
                         print("BROWSER_SEARCH_REQUEST:", engine_name, kind, q[:120], flush=True)
-                        response = page.goto(url, wait_until="domcontentloaded", timeout=30000)
+                        response = page.goto(url, wait_until="domcontentloaded", timeout=18000)
                         page.wait_for_timeout(1200)
                         status = response.status if response else 0
                         if status == 429:
