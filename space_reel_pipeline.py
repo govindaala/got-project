@@ -94,34 +94,39 @@ def _generate_json(prompt: str, label: str) -> tuple[dict, str]:
 
 
 def _normal_topic(value: str) -> str:
-    stopwords = {"the", "and", "for", "with", "from", "into", "new", "latest", "study", "research", "scientists", "science", "discovery", "breakthrough", "reveals", "finds", "found"}
+    stopwords = {"the", "and", "for", "with", "from", "into", "new", "latest", "study", "research", "scientists", "science", "discovery", "breakthrough", "reveals", "finds", "found", "का", "की", "के", "में", "और", "एक", "पर", "से", "है", "हैं"}
     words = re.findall(r"[a-z0-9]+|[\u0900-\u097f]+", (value or "").casefold())
     return " ".join(x for x in words if x not in stopwords)
 
 
-def _topic_is_duplicate(topic: str, history: list[dict] | list[str]) -> bool:
+def _topic_is_duplicate(topic: str, history: list[dict] | list[str], source_urls: list[str] | None = None) -> bool:
     normalized = _normal_topic(topic)
     current = set(normalized.split())
     if not current: return False
+    current_urls = set(source_urls or [])
     for item in history:
-        old = item if isinstance(item, str) else str(item.get("topic", "") + " " + item.get("title", ""))
+        if isinstance(item, str):
+            old = item
+            old_urls = set()
+        else:
+            old = str(item.get("title") or item.get("topic") or "")
+            old_urls = set(item.get("source_urls") or [])
         old_normalized = _normal_topic(old)
         previous = set(old_normalized.split())
         shared = len(current & previous)
         overlap = shared / max(1, min(len(current), len(previous)))
-        # Exact short titles are duplicates; fuzzy matches need at least three
-        # meaningful shared terms to avoid blocking unrelated stories in one field.
-        if normalized == old_normalized or (shared >= 3 and overlap >= 0.75):
-            print("PUBLISHED_TOPIC_DUPLICATE_BLOCKED:", topic, "matches", old, flush=True)
+        url_match = bool(current_urls & old_urls)
+        if url_match or normalized == old_normalized or (shared >= 3 and overlap >= 0.72):
+            print("TOPIC_DUPLICATE_BLOCKED:", topic[:180], "matches", old[:180], "url_match=", url_match, flush=True)
             return True
     return False
 
 
 def make_script(research: dict, published_history: list[dict] | None = None) -> dict:
     history = published_history or []
-    excluded = [str(x.get("topic", "")) for x in history if isinstance(x, dict)]
+    excluded = [str(x.get("title") or x.get("topic", "")) for x in history if isinstance(x, dict)]
     prompt = (
-        "आप अनुभवी हिंदी विज्ञान पत्रकार और IndicF5-अनुकूल कथावाचक हैं। चैनल केवल अंतरिक्ष नहीं, पूरे विज्ञान क्षेत्र की ताज़ा खबरें कवर करता है: भौतिकी, जीवविज्ञान, चिकित्सा, रसायन, जलवायु, पृथ्वी-विज्ञान, रोबोटिक्स, कृत्रिम बुद्धिमत्ता, ऊर्जा, सामग्री-विज्ञान, गणित और अंतरिक्ष विज्ञान। शोध में सबसे नया, महत्वपूर्ण और दर्शकों के लिए उपयोगी विषय चुनें। "
+        "आप अनुभवी हिंदी विज्ञान पत्रकार और IndicF5-अनुकूल कथावाचक हैं। हर वीडियो के लिए एक विशिष्ट, सीमित और स्पष्ट वैज्ञानिक खोज/घटना चुनें; केवल physics, biology या space जैसे सामान्य क्षेत्र को topic न बनाएं। उसी खोज को शीर्षक बदलकर दोबारा न लें। चैनल केवल अंतरिक्ष नहीं, पूरे विज्ञान क्षेत्र की ताज़ा खबरें कवर करता है: भौतिकी, जीवविज्ञान, चिकित्सा, रसायन, जलवायु, पृथ्वी-विज्ञान, रोबोटिक्स, कृत्रिम बुद्धिमत्ता, ऊर्जा, सामग्री-विज्ञान, गणित और अंतरिक्ष विज्ञान। शोध में सबसे नया, महत्वपूर्ण और दर्शकों के लिए उपयोगी विषय चुनें। "
         "IndicF5 के लिए ऐसी स्वाभाविक हिंदी narration लिखें जिसकी अवधि विषय के अनुसार हो; कोई अधिकतम समय या शब्द-सीमा नहीं है। कम से कम 125 शब्द। कोई अधिकतम शब्द-सीमा नहीं। विषय की जटिलता और जरूरी तथ्यों के अनुसार जितनी narration स्वाभाविक रूप से आवश्यक हो उतनी लिखें; केवल शब्द बढ़ाने के लिए दोहराव न करें। छोटे वाक्य, आमतौर पर 8-14 शब्द; सरल बोलचाल की देवनागरी हिंदी; एक वाक्य में एक विचार। कठिन संयुक्ताक्षर, लंबे अंग्रेज़ी शब्द, अंग्रेज़ी संक्षिप्त रूप, कोष्ठक, स्लैश, इमोजी, बुलेट और दृश्य निर्देश न लिखें। वैज्ञानिक नामों का आसान देवनागरी उच्चारण दें। अंक, तारीख और इकाइयाँ शब्दों में लिखें। अनावश्यक अल्पविराम न लगाएँ। "
         "स्थापित तथ्य, वैज्ञानिक सिद्धांत, परिकल्पना और शुरुआती/अप्रमाणित शोध को स्पष्ट रूप से अलग करें; hypothesis को सिद्ध तथ्य न बताएं। शोध से बाहर तथ्य न गढ़ें। हुक, सरल व्याख्या और यादगार निष्कर्ष रखें। "
         "पहले प्रकाशित विषयों को दोबारा न चुनें, उसी घटना को नए शब्दों में भी न दोहराएँ। JSON लौटाएँ: topic, title (80 अक्षर तक), narration (कम से कम 125 शब्द; कोई अधिकतम सीमा नहीं), caption, hashtags (5-8), source_notes, source_urls (केवल दिए स्रोत), visual_search_queries (खाली array)। Research: "
@@ -138,7 +143,7 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
             sentences = [x.strip() for x in re.split(r"(?<=[।?!])\s*", obj["narration"]) if x.strip()]
             longest_sentence = max((len(x.split()) for x in sentences), default=0)
             if longest_sentence > 20: raise ValueError(f"IndicF5 sentence too long: {longest_sentence} words; keep each sentence at 8-14 words and never over 20.")
-            if _topic_is_duplicate(obj["topic"], history): raise ValueError("Gemini selected a previously published or near-duplicate topic.")
+            if _topic_is_duplicate(str(obj["title"]) + " " + str(obj["topic"]), history, obj.get("source_urls", [])): raise ValueError("Gemini selected a previously generated, published, or near-duplicate story. Choose a different scientific event and different source article.")
             if not isinstance(obj.get("hashtags"), list): raise ValueError("hashtags must be a JSON array.")
             obj["model_used"] = model
             obj["narration_word_count"] = words
@@ -274,7 +279,10 @@ def load_published_history() -> list[dict]:
         response.raise_for_status()
         import base64
         data = json.loads(base64.b64decode(response.json().get("content", "")).decode("utf-8"))
-        history = data.get("published", []) if isinstance(data, dict) else []
+        if isinstance(data, dict):
+            history = list(data.get("published", [])) + list(data.get("generated", []))
+        else:
+            history = []
 
     # Best-effort first-run/backfill: include Page videos already published
     # outside this workflow so old topics are not accidentally repeated.
@@ -310,6 +318,56 @@ def load_published_history() -> list[dict]:
     return history
 
 
+def record_topic_selection(script: dict) -> None:
+    """Persist every accepted topic before rendering, even when Facebook publishing is disabled."""
+    token = os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN", "")
+    repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got-project")
+    if not token:
+        raise RuntimeError("GITHUB_TOKEN is required to persist generated-topic history.")
+    import base64
+    url = f"https://api.github.com/repos/{repo}/contents/data/published_science_topics.json"
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+    for attempt in range(3):
+        current = requests.get(url, headers=headers, params={"ref": "main"}, timeout=30)
+        if current.status_code == 404:
+            state, sha = {"published": [], "generated": []}, None
+        else:
+            current.raise_for_status()
+            payload = current.json()
+            state = json.loads(base64.b64decode(payload.get("content", "")).decode("utf-8"))
+            sha = payload.get("sha")
+        generated = state.setdefault("generated", [])
+        title = str(script.get("title", "")).strip()
+        source_urls = list(script.get("source_urls", []) or [])
+        if any(_topic_is_duplicate(title, [entry], source_urls) for entry in generated):
+            raise RuntimeError("Selected topic already exists in generated-topic history; rejecting repeat before rendering: " + title[:180])
+        generated.append({
+            "topic": title or str(script.get("topic", "")),
+            "topic_category": str(script.get("topic", "")),
+            "title": title,
+            "selected_at": datetime.now(timezone.utc).isoformat(),
+            "source_urls": source_urls,
+            "status": "generated_not_yet_published",
+        })
+        state["generated"] = generated[-500:]
+        body = {
+            "message": "Record generated science Reel topic before rendering",
+            "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"),
+            "branch": "main",
+        }
+        if sha:
+            body["sha"] = sha
+        saved = requests.put(url, headers=headers, json=body, timeout=30)
+        if saved.status_code in (409, 422) and attempt < 2:
+            print("GENERATED_TOPIC_HISTORY_WRITE_CONFLICT_RETRY:", attempt + 1, flush=True)
+            time.sleep(10)
+            continue
+        saved.raise_for_status()
+        print("GENERATED_TOPIC_HISTORY_SAVED:", title, "source_urls=", len(source_urls), flush=True)
+        return
+    raise RuntimeError("Could not persist generated topic history after 3 attempts.")
+
+
 def record_published_topic(script: dict, facebook_video_id: str) -> None:
     token = os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN", "")
     repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got-project")
@@ -327,7 +385,7 @@ def record_published_topic(script: dict, facebook_video_id: str) -> None:
             state = json.loads(base64.b64decode(payload.get("content", "")).decode("utf-8"))
             sha = payload.get("sha")
         history = state.setdefault("published", [])
-        if _topic_is_duplicate(script.get("topic", ""), history):
+        if _topic_is_duplicate(str(script.get("title", "")) + " " + str(script.get("topic", "")), history, script.get("source_urls", [])):
             print("PUBLISHED_TOPIC_HISTORY_ALREADY_CONTAINS_TOPIC", script.get("topic"), flush=True)
             return
         history.append({
@@ -353,14 +411,19 @@ def record_published_topic(script: dict, facebook_video_id: str) -> None:
 def discover_unique_script(published_history: list[dict] | None = None) -> tuple[dict, dict]:
     history = published_history or []
     last = None
-    for attempt in range(3):
+    excluded = [str(x.get("title") or x.get("topic", "")) for x in history if isinstance(x, dict)]
+    for attempt in range(5):
         try:
-            research = exa_topic([str(x.get("topic", "")) for x in history if isinstance(x, dict)])
-            return research, make_script(research, history)
+            research = exa_topic(excluded)
+            script = make_script(research, history)
+            record_topic_selection(script)
+            return research, script
         except Exception as exc:
-            last = exc; print("TOPIC_DISCOVERY_RETRY:", attempt + 1, type(exc).__name__, str(exc)[:200], flush=True)
-            if attempt < 2: time.sleep(10)
-    raise RuntimeError("Could not discover a new science topic and valid narration after 3 rounds.") from last
+            last = exc
+            print("TOPIC_DISCOVERY_RETRY:", attempt + 1, type(exc).__name__, str(exc)[:220], flush=True)
+            if attempt < 4:
+                time.sleep(10)
+    raise RuntimeError("Could not discover a new, non-duplicate science topic and valid narration after 5 fresh research rounds.") from last
 
 def nasa_items(query: str, media_type: str, page: int = 1):
     data = get_json(NASA_SEARCH, params={"q": query, "media_type": media_type, "page_size": 100, "page": page})
