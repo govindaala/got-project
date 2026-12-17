@@ -450,8 +450,9 @@ def collect_media(topic: str, search_queries: list[str] | None = None, desired_i
                 for source_name, template in sources:
                     if source_name in blocked:
                         continue
-                    raw_path = capture_dir / f"raw_{query_index:03d}_{re.sub(r'[^a-z0-9]+','_',source_name.lower()).strip('_')}.png"
-                    crop_path = capture_dir / f"search_{query_index:03d}_{re.sub(r'[^a-z0-9]+','_',source_name.lower()).strip('_')}.jpg"
+                    source_slug = re.sub(r"[^a-z0-9]+", "_", source_name.lower()).strip("_")
+                    raw_path = capture_dir / f"raw_{query_index:03d}_{source_slug}.png"
+                    crop_path = capture_dir / f"search_{query_index:03d}_{source_slug}.jpg"
                     url = template.format(q=encoded)
                     try:
                         print("SEARCH_SCREENSHOT_ATTEMPT:", source_name, query[:100], flush=True)
