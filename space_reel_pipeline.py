@@ -770,7 +770,7 @@ def _gemini_cookie_list(raw: str) -> list[dict]:
     ]
 
 
-def generate_missing_gemini_images(script: dict, media: list[dict], max_images: int = 8) -> list[dict]:
+def generate_missing_gemini_images(script: dict, media: list[dict], max_images: int = 5) -> list[dict]:
     """Use the signed-in Gemini web app for storyboard scenes lacking a relevant image."""
     raw_cookies = os.getenv("GEMINI_COOKIES", "").strip()
     if not raw_cookies:
@@ -806,84 +806,87 @@ def generate_missing_gemini_images(script: dict, media: list[dict], max_images: 
     output_dir.mkdir(parents=True, exist_ok=True)
     print("GEMINI_WEB_IMAGE_FALLBACK_START:", "missing_scenes=", len(missing), "generation_limit=", max_images, flush=True)
 
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
-        try:
-            context = browser.new_context(viewport={"width": 1440, "height": 1200}, device_scale_factor=1)
-            context.add_cookies(cookies)
-            page = context.new_page()
-            page.goto("https://gemini.google.com/app", wait_until="domcontentloaded", timeout=90000)
-            page.wait_for_timeout(7000)
-            if "accounts.google.com" in page.url or "ServiceLogin" in page.url:
-                raise RuntimeError("Gemini did not accept the supplied session; check that the exported cookies are current.")
-            completed = 0
-            for scene in missing[:max_images]:
-                query = str(scene.get("search_query") or script.get("topic") or "science research").strip()
-                description = str(scene.get("visual_description") or scene.get("narration_excerpt") or query).strip()
-                prompt = (
-                    "Generate one original, highly relevant, photorealistic editorial science image for a Hindi educational vertical video. "
-                    "Visual subject: " + query + ". Scene details: " + description[:700] + ". "
-                    "Make the central scientific subject unmistakable, visually rich, realistic and factually plausible. "
-                    "No text, no labels, no watermark, no logos, no collage, no borders, no UI. "
-                    "Compose for a 9:16 portrait video frame, with the main subject centered and enough visual detail."
-                )
-                before = set(page.locator("img").evaluate_all("(els) => els.map(e => e.currentSrc || e.src).filter(Boolean)"))
-                editor = page.locator("rich-textarea [contenteditable='true']").last
-                if editor.count() == 0:
-                    editor = page.locator("[contenteditable='true']").last
-                if editor.count() == 0:
-                    raise RuntimeError("Could not find Gemini's message composer; the web app layout may have changed.")
-                editor.fill(prompt)
-                editor.press("Enter")
-                chosen = None
-                for poll in range(90):
-                    page.wait_for_timeout(2000)
-                    items = page.locator("img").evaluate_all(
-                        "(els) => els.map((e,i) => ({i,src:e.currentSrc||e.src,alt:e.alt||'',w:e.naturalWidth||0,h:e.naturalHeight||0}))"
+    try:
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
+            try:
+                context = browser.new_context(viewport={"width": 1440, "height": 1200}, device_scale_factor=1)
+                context.add_cookies(cookies)
+                page = context.new_page()
+                page.goto("https://gemini.google.com/app", wait_until="domcontentloaded", timeout=90000)
+                page.wait_for_timeout(7000)
+                if "accounts.google.com" in page.url or "ServiceLogin" in page.url:
+                    raise RuntimeError("Gemini did not accept the supplied session; check that the exported cookies are current.")
+                completed = 0
+                for scene in missing[:max_images]:
+                    query = str(scene.get("search_query") or script.get("topic") or "science research").strip()
+                    description = str(scene.get("visual_description") or scene.get("narration_excerpt") or query).strip()
+                    prompt = (
+                        "Generate one original, highly relevant, photorealistic editorial science image for a Hindi educational vertical video. "
+                        "Visual subject: " + query + ". Scene details: " + description[:700] + ". "
+                        "Make the central scientific subject unmistakable, visually rich, realistic and factually plausible. "
+                        "No text, no labels, no watermark, no logos, no collage, no borders, no UI. "
+                        "Compose for a 9:16 portrait video frame, with the main subject centered and enough visual detail."
                     )
-                    fresh = [x for x in items if x["src"] and x["src"] not in before and x["w"] >= 400 and x["h"] >= 400]
-                    if fresh:
-                        fresh.sort(key=lambda x: (("generated" in x["alt"].lower()) * 10, x["w"] * x["h"]), reverse=True)
-                        chosen = fresh[0]
-                        break
-                if not chosen:
-                    print("GEMINI_IMAGE_SCENE_TIMEOUT:", scene.get("scene_no"), flush=True)
-                    continue
-                destination = output_dir / f"gemini_scene_{int(scene.get('scene_no') or completed+1):03d}.png"
-                page.locator("img").nth(chosen["i"]).screenshot(path=str(destination), timeout=45000)
-                from PIL import Image
-                with Image.open(destination) as image:
-                    image.verify()
-                with Image.open(destination) as image:
-                    width, height = image.size
-                if width < 300 or height < 300:
-                    destination.unlink(missing_ok=True)
-                    print("GEMINI_IMAGE_REJECTED_SMALL:", scene.get("scene_no"), width, height, flush=True)
-                    continue
-                import hashlib
-                digest = hashlib.sha256(destination.read_bytes()).hexdigest()
-                record = {
-                    "source": "Gemini web image generation",
-                    "title": query,
-                    "description": description,
-                    "url": "https://gemini.google.com/app",
-                    "file": str(destination.relative_to(ROOT)),
-                    "media_type": "image",
-                    "bytes": destination.stat().st_size,
-                    "sha256": digest,
-                    "natural_dimensions": [width, height],
-                    "downloaded_original_media": False,
-                    "ai_generated": True,
-                    "scene_no": scene.get("scene_no"),
-                }
-                generated.append(record)
-                scene["gemini_generated_image"] = record["file"]
-                completed += 1
-                print("GEMINI_IMAGE_GENERATED:", scene.get("scene_no"), record["file"], width, height, flush=True)
-                page.wait_for_timeout(8000)
-            context.close()
-        finally:
-            browser.close()
+                    before = set(page.locator("img").evaluate_all("(els) => els.map(e => e.currentSrc || e.src).filter(Boolean)"))
+                    editor = page.locator("rich-textarea [contenteditable='true']").last
+                    if editor.count() == 0:
+                        editor = page.locator("[contenteditable='true']").last
+                    if editor.count() == 0:
+                        raise RuntimeError("Could not find Gemini's message composer; the web app layout may have changed.")
+                    editor.fill(prompt)
+                    editor.press("Enter")
+                    chosen = None
+                    for poll in range(90):
+                        page.wait_for_timeout(2000)
+                        items = page.locator("img").evaluate_all(
+                            "(els) => els.map((e,i) => ({i,src:e.currentSrc||e.src,alt:e.alt||'',w:e.naturalWidth||0,h:e.naturalHeight||0}))"
+                        )
+                        fresh = [x for x in items if x["src"] and x["src"] not in before and x["w"] >= 400 and x["h"] >= 400]
+                        if fresh:
+                            fresh.sort(key=lambda x: (("generated" in x["alt"].lower()) * 10, x["w"] * x["h"]), reverse=True)
+                            chosen = fresh[0]
+                            break
+                    if not chosen:
+                        print("GEMINI_IMAGE_SCENE_TIMEOUT:", scene.get("scene_no"), flush=True)
+                        continue
+                    destination = output_dir / f"gemini_scene_{int(scene.get('scene_no') or completed+1):03d}.png"
+                    page.locator("img").nth(chosen["i"]).screenshot(path=str(destination), timeout=45000)
+                    from PIL import Image
+                    with Image.open(destination) as image:
+                        image.verify()
+                    with Image.open(destination) as image:
+                        width, height = image.size
+                    if width < 300 or height < 300:
+                        destination.unlink(missing_ok=True)
+                        print("GEMINI_IMAGE_REJECTED_SMALL:", scene.get("scene_no"), width, height, flush=True)
+                        continue
+                    import hashlib
+                    digest = hashlib.sha256(destination.read_bytes()).hexdigest()
+                    record = {
+                        "source": "Gemini web image generation",
+                        "title": query,
+                        "description": description,
+                        "url": "https://gemini.google.com/app",
+                        "file": str(destination.relative_to(ROOT)),
+                        "media_type": "image",
+                        "bytes": destination.stat().st_size,
+                        "sha256": digest,
+                        "natural_dimensions": [width, height],
+                        "downloaded_original_media": False,
+                        "ai_generated": True,
+                        "scene_no": scene.get("scene_no"),
+                    }
+                    generated.append(record)
+                    scene["gemini_generated_image"] = record["file"]
+                    completed += 1
+                    print("GEMINI_IMAGE_GENERATED:", scene.get("scene_no"), record["file"], width, height, flush=True)
+                    page.wait_for_timeout(8000)
+                context.close()
+            finally:
+                browser.close()
+        except Exception as exc:
+        print("GEMINI_WEB_IMAGE_FALLBACK_FAILED_CONTINUING:", type(exc).__name__, str(exc)[:180], flush=True)
     print("GEMINI_WEB_IMAGE_FALLBACK_TOTAL:", len(generated), flush=True)
     return generated
 
