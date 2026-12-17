@@ -535,12 +535,16 @@ def _brave_browser_search_all(queries: list[str]) -> tuple[list[dict], list[dict
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
         page = browser.new_page(viewport={"width": 1440, "height": 1100})
-        page.set_default_navigation_timeout(30000)
+        page.set_default_navigation_timeout(18000)
+        # A topic query plus three storyboard queries per engine keeps sequential fallback within the 30-minute research job.
+        # There is no cap on the number of assets collected from those result pages.
+        engine_queries = queries[:4]
+        print("MULTI_ENGINE_QUERY_SET:", len(engine_queries), "queries per engine; all returned assets retained", flush=True)
         for engine_name, image_template, video_template, engine_domains in engines:
             engine_images_before, engine_videos_before = len(images), len(videos)
             engine_blocked = False
             print("BROWSER_SEARCH_ENGINE_START:", engine_name, flush=True)
-            for query in queries:
+            for query in engine_queries:
                 q = re.sub(r"\s+", " ", f"{query} Creative Commons CC0 open source").strip()[:350]
                 encoded = requests.utils.quote(q)
                 for kind, template in (("images", image_template), ("videos", video_template)):
