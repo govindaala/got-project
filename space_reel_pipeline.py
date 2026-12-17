@@ -885,7 +885,7 @@ def generate_missing_gemini_images(script: dict, media: list[dict], max_images: 
                 context.close()
             finally:
                 browser.close()
-        except Exception as exc:
+    except Exception as exc:
         print("GEMINI_WEB_IMAGE_FALLBACK_FAILED_CONTINUING:", type(exc).__name__, str(exc)[:180], flush=True)
     print("GEMINI_WEB_IMAGE_FALLBACK_TOTAL:", len(generated), flush=True)
     return generated
