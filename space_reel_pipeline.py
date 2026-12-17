@@ -477,9 +477,6 @@ def record_published_topic(script: dict, facebook_video_id: str) -> None:
             "science_branch_id": script.get("science_branch_id", ""),
             "science_branch": script.get("science_branch", ""),
             "science_subbranch": script.get("science_subbranch", "")
-            "science_branch_id": script.get("science_branch_id", ""),
-            "science_branch": script.get("science_branch", ""),
-            "science_subbranch": script.get("science_subbranch", "")
         })
         state["published"] = history
         body = {"message": "Record published science Reel topic", "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"), "branch": "main"}
