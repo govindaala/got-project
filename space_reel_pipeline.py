@@ -518,7 +518,7 @@ def _brave_browser_search_all(queries: list[str]) -> tuple[list[dict], list[dict
         browser = playwright.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
         page = browser.new_page(viewport={"width": 1440, "height": 1100})
         for query in queries:
-            q = re.sub(r"\\s+", " ", f"{query} Creative Commons CC0 open source").strip()[:350]
+            q = re.sub(r"\s+", " ", f"{query} Creative Commons CC0 open source").strip()[:350]
             for kind in ("images", "videos"):
                 try:
                     url = f"{BRAVE_WEB_SEARCH}/{kind}?q={requests.utils.quote(q)}"
