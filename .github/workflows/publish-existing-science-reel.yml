@@ -1,0 +1,167 @@
+name: GOT Science Reel — Publish Existing Artifact to Facebook Page
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: GitHub Actions run ID containing the already-rendered Reel artifact
+        required: true
+        type: string
+        default: "49854218863"
+      source_run_number:
+        description: Original production run number (used in artifact name)
+        required: true
+        type: string
+        default: "15"
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: got-space-reel-facebook-publish
+  cancel-in-progress: false
+
+jobs:
+  publish-existing-reel:
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the existing finished Reel (no research or Kaggle)
+        uses: actions/download-artifact@v4
+        with:
+          name: got-space-reel-final-${{ inputs.source_run_number }}
+          path: space_reels_output
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Publish existing Reel with the target Page Access Token
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          FB_PAGE_ID: "300322056968342"
+          GH_HISTORY_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          test -n "$FB_TOKEN" || (echo "::error::FB_TOKEN missing in YT_TOKEN_ID" && exit 1)
+          python - <<'PY'
+          import os, pathlib, requests, json, base64, datetime, time
+          token=os.environ["FB_TOKEN"]
+          page=os.environ["FB_PAGE_ID"]
+          root=pathlib.Path("space_reels_output")
+          video=root/"final_space_reel.mp4"
+          script_path=root/"script.json"
+          if not video.is_file() or video.stat().st_size < 100000:
+              raise SystemExit("Final Reel missing or too small; refusing upload")
+          if not script_path.is_file():
+              raise SystemExit("script.json missing from existing Reel artifact")
+          script=json.loads(script_path.read_text(encoding="utf-8"))
+          base="https://graph.facebook.com/v27.0"
+
+          def graph_get(url, **kwargs):
+              r=requests.get(url, timeout=(20,60), **kwargs)
+              if not r.ok:
+                  try: msg=r.json().get("error",{}).get("message","Meta API error")
+                  except Exception: msg="Meta API HTTP "+str(r.status_code)
+                  raise RuntimeError("Meta Page-token lookup failed: "+msg)
+              return r.json()
+
+          def post(url, **kwargs):
+              r=requests.post(url, timeout=(30,1800), **kwargs)
+              if not r.ok:
+                  try: msg=r.json().get("error",{}).get("message","Meta API error")
+                  except Exception: msg="Meta API HTTP "+str(r.status_code)
+                  raise RuntimeError(msg)
+              return r.json()
+
+          accounts=graph_get(
+              f"{base}/me/accounts",
+              params={"fields":"id,name,access_token,tasks","limit":100,"access_token":token}
+          )
+          matches=[p for p in accounts.get("data",[]) if str(p.get("id","")) == page]
+          if len(matches) != 1:
+              raise RuntimeError(f"Expected exactly one accessible Facebook Page with ID {page}; found {len(matches)}.")
+          target=matches[0]
+          page_token=str(target.get("access_token","")).strip()
+          if not page_token:
+              raise RuntimeError(f"Meta did not return a Page Access Token for target Page {page}.")
+          tasks=target.get("tasks")
+          if isinstance(tasks,list) and tasks and not any(str(t).upper() in {"CREATE_CONTENT","MANAGE"} for t in tasks):
+              raise RuntimeError(f"Target Page {page} token lacks CREATE_CONTENT or MANAGE task: {tasks}")
+          print("FACEBOOK_TARGET_PAGE_CONFIRMED:",target.get("name"),page)
+
+          start=post(f"{base}/{page}/video_reels",data={"upload_phase":"start","access_token":page_token})
+          vid=start.get("video_id")
+          upload_url=start.get("upload_url") or (f"https://rupload.facebook.com/video-upload/v27.0/{vid}" if vid else None)
+          if not vid or not upload_url:
+              raise RuntimeError("Meta did not return Reel upload session")
+          with video.open("rb") as f:
+              response=requests.post(
+                  upload_url, data=f,
+                  headers={"Authorization":"OAuth "+page_token,"offset":"0","file_size":str(video.stat().st_size),"Content-Type":"application/octet-stream"},
+                  timeout=(30,1800)
+              )
+          if not response.ok:
+              raise RuntimeError("Meta video transfer failed HTTP "+str(response.status_code))
+          finish=post(
+              f"{base}/{page}/video_reels",
+              data={
+                  "upload_phase":"finish",
+                  "video_id":vid,
+                  "video_state":"PUBLISHED",
+                  "description":script["caption"]+"\\n\\n"+" ".join(script.get("hashtags",[])),
+                  "access_token":page_token
+              }
+          )
+          print("FACEBOOK_PAGE_REEL_PUBLISHED:",vid)
+          print("META_FINISH_RESPONSE:",json.dumps(finish)[:1000])
+
+          gh=os.environ["GH_HISTORY_TOKEN"]
+          repo=os.environ["GITHUB_REPOSITORY"]
+          url=f"https://api.github.com/repos/{repo}/contents/data/published_science_topics.json"
+          headers={"Authorization":"Bearer "+gh,"Accept":"application/vnd.github+json"}
+          saved=False
+          for attempt in range(3):
+              current=requests.get(url,headers=headers,params={"ref":"main"},timeout=30)
+              if current.status_code == 404:
+                  state={"published":[]}; sha=None
+              else:
+                  current.raise_for_status()
+                  payload=current.json()
+                  state=json.loads(base64.b64decode(payload["content"]).decode("utf-8"))
+                  sha=payload["sha"]
+              history=state.setdefault("published",[])
+              topic=" ".join(script.get("topic","").casefold().split())
+              if any(topic==" ".join(x.get("topic","").casefold().split()) for x in history):
+                  saved=True
+                  print("TOPIC_ALREADY_IN_PUBLISHED_HISTORY")
+                  break
+              history.append({
+                  "topic":script.get("topic",""),
+                  "title":script.get("title",""),
+                  "published_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                  "facebook_video_id":vid,
+                  "source_urls":script.get("source_urls",[])
+              })
+              body={
+                  "message":"Record published science Reel topic",
+                  "content":base64.b64encode(json.dumps(state,ensure_ascii=False,indent=2).encode()).decode(),
+                  "branch":"main"
+              }
+              if sha: body["sha"]=sha
+              update=requests.put(url,headers=headers,json=body,timeout=30)
+              if update.status_code in (409,422) and attempt < 2:
+                  print("TOPIC_HISTORY_WRITE_RETRY:",attempt+1)
+                  time.sleep(10)
+                  continue
+              update.raise_for_status()
+              saved=True
+              break
+          if not saved:
+              raise RuntimeError("Facebook Reel published, but topic history could not be saved; repair history before next publish.")
+          print("PUBLISHED_TOPIC_HISTORY_SAVED:",script.get("topic"))
+          PY
