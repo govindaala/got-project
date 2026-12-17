@@ -340,8 +340,7 @@ def record_topic_selection(script: dict) -> None:
         title = str(script.get("title", "")).strip()
         source_urls = list(script.get("source_urls", []) or [])
         if any(_topic_is_duplicate(title, [entry], source_urls) for entry in generated):
-            print("GENERATED_TOPIC_HISTORY_ALREADY_CONTAINS:", title, flush=True)
-            return
+            raise RuntimeError("Selected topic already exists in generated-topic history; rejecting repeat before rendering: " + title[:180])
         generated.append({
             "topic": title or str(script.get("topic", "")),
             "topic_category": str(script.get("topic", "")),
