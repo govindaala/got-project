@@ -99,11 +99,11 @@ def _normal_topic(value: str) -> str:
     return " ".join(x for x in words if x not in stopwords)
 
 
-def _topic_is_duplicate(topic: str, history: list[dict] | list[str]) -> bool:
+def _topic_is_duplicate(topic: str, history: list[dict] | list[str], source_urls: list[str] | None = None) -> bool:
     normalized = _normal_topic(topic)
     current = set(normalized.split())
     if not current: return False
-    current_urls = set(re.findall(r"https?://[^\s\])]+", topic or "", flags=re.I))
+    current_urls = set(source_urls or [])
     for item in history:
         if isinstance(item, str):
             old = item
