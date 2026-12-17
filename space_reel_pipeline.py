@@ -925,7 +925,12 @@ def render(script: dict, media: list[dict], audio_path: Path):
                 if asset:
                     base_sequence.append((ROOT / asset["file"], False))
                     continue
-            asset = choose_asset([x for x in media if x["media_type"] == "image"], scene, used_images)
+            generated_file = scene.get("gemini_generated_image")
+            asset = next((x for x in media if x.get("file") == generated_file), None) if generated_file else None
+            if asset:
+                used_images.add(asset["file"])
+            else:
+                asset = choose_asset([x for x in media if x["media_type"] == "image"], scene, used_images)
             if asset: base_sequence.append((ROOT / asset["file"], True))
     else:
         base_sequence = [(p, False) for p in clips] + [(p, True) for p in images]
@@ -1009,6 +1014,7 @@ def main():
     research, script = discover_unique_script(history)
     (OUT / "exa_research.json").write_text(json.dumps(research, ensure_ascii=False, indent=2), encoding="utf-8")
     plan = make_visual_plan(script, research)
+    script["visual_plan"] = plan
     queries = plan.get("image_search_queries", []) + plan.get("video_search_queries", []) + plan.get("fallback_search_queries", [])
     media = collect_media(script["topic"], queries)
     generated = generate_missing_gemini_images(script, media)
