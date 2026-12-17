@@ -105,7 +105,7 @@ def _normal_topic(value: str) -> str:
         "space", "astronomy", "energy", "robotics", "mathematics", "materials",
         "artificial", "intelligence"
     }
-    words = re.findall(r"[a-z0-9]+|[\\u0900-\\u097f]+", (value or "").casefold())
+    words = re.findall(r"[a-z0-9]+|[\u0900-\u097f]+", (value or "").casefold())
     return " ".join(x for x in words if x not in stopwords and len(x) > 1)
 
 
