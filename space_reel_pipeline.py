@@ -18,8 +18,7 @@ OUT = ROOT / "space_reels_output"
 NASA_SEARCH = "https://images-api.nasa.gov/search"
 NASA_ASSET = "https://images-api.nasa.gov/asset/"
 EXA_SEARCH = "https://api.exa.ai/search"
-BRAVE_IMAGE_SEARCH = "https://api.search.brave.com/res/v1/images/search"
-BRAVE_VIDEO_SEARCH = "https://api.search.brave.com/res/v1/videos/search"
+BRAVE_WEB_SEARCH = "https://search.brave.com"
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": "GOT-SpaceReels/1.0 (research and education)"})
 
@@ -505,63 +504,82 @@ def _archive_search_all(queries: list[str]) -> tuple[list[dict], list[dict]]:
     return images, videos
 
 
+def _brave_browser_search_all(queries: list[str]) -> tuple[list[dict], list[dict]]:
+    """Search Brave public pages with Chromium; no Search API key required."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception as exc:
+        print("BRAVE_BROWSER_UNAVAILABLE:", type(exc).__name__, str(exc)[:160], flush=True)
+        return [], []
+    images, videos, seen_images, seen_videos = [], [], set(), set()
+    capture_dir = OUT / "media" / "browser_captures"
+    capture_dir.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
+        page = browser.new_page(viewport={"width": 1440, "height": 1100})
+        for query in queries:
+            q = re.sub(r"\\s+", " ", f"{query} Creative Commons CC0 open source").strip()[:350]
+            for kind in ("images", "videos"):
+                try:
+                    url = f"{BRAVE_WEB_SEARCH}/{kind}?q={requests.utils.quote(q)}"
+                    print("BRAVE_BROWSER_SEARCH:", kind, q[:140], flush=True)
+                    response = page.goto(url, wait_until="domcontentloaded", timeout=45000)
+                    page.wait_for_timeout(1800)
+                    if response and response.status >= 400:
+                        print("BRAVE_BROWSER_HTTP_STATUS:", kind, response.status, flush=True)
+                        continue
+                    if kind == "images":
+                        rows = page.locator("img").evaluate_all("""els => els.map(e => ({
+                            src:e.currentSrc || e.src || e.getAttribute('data-src') || '',
+                            alt:e.alt || '', width:e.naturalWidth || 0, height:e.naturalHeight || 0
+                        }))""")
+                        for row in rows:
+                            src = str(row.get("src") or "")
+                            width, height = int(row.get("width") or 0), int(row.get("height") or 0)
+                            if not src.startswith(("http://", "https://")) or width < 500 or height < 350 or src in seen_images:
+                                continue
+                            seen_images.add(src)
+                            item = {"source":"Brave Browser Image Search", "title":str(row.get("alt") or q)[:300],
+                                "description":str(row.get("alt") or q)[:500], "url":src, "download_url":src,
+                                "width":width, "height":height, "license":"Search result", "media_type":"image"}
+                            if width >= 1200 and height >= 700:
+                                try:
+                                    idx = page.locator("img").evaluate_all("(els, target) => els.findIndex(e => (e.currentSrc || e.src) === target)", src)
+                                    if idx >= 0:
+                                        path = capture_dir / f"brave_visible_{len(images)+1:05d}.png"
+                                        page.locator("img").nth(idx).screenshot(path=str(path), timeout=10000)
+                                        if path.is_file() and path.stat().st_size > 20000:
+                                            item["local_capture"] = str(path.relative_to(ROOT))
+                                except Exception as cap_exc:
+                                    print("BRAVE_IMAGE_CAPTURE_SKIPPED:", type(cap_exc).__name__, flush=True)
+                            images.append(item)
+                    else:
+                        rows = page.locator("a[href]").evaluate_all("""els => els.map(a => ({
+                            href:a.href, text:(a.innerText || a.getAttribute('aria-label') || '').trim(),
+                            title:a.title || ''
+                        }))""")
+                        for row in rows:
+                            href = str(row.get("href") or "")
+                            label = " ".join([str(row.get("text") or ""), str(row.get("title") or "")]).strip()
+                            if not href.startswith(("http://","https://")) or "search.brave.com" in href or not label or href in seen_videos:
+                                continue
+                            seen_videos.add(href)
+                            videos.append({"source":"Brave Browser Video Search", "title":label[:300],
+                                "description":label[:700], "url":href, "download_url":href,
+                                "license":"Search result", "media_type":"video"})
+                except Exception as exc:
+                    print("BRAVE_BROWSER_SEARCH_FAILED:", kind, q[:100], type(exc).__name__, str(exc)[:160], flush=True)
+        browser.close()
+    print("BRAVE_BROWSER_SEARCH_TOTALS:", len(images), "images;", len(videos), "video pages", flush=True)
+    return images, videos
+
+
 def _brave_image_search_all(queries: list[str]) -> list[dict]:
-    """Search images using topic + open-license keywords; use result image URLs directly."""
-    key = os.getenv("BRAVE_SEARCH_API_KEY", "").strip()
-    if not key:
-        print("BRAVE_IMAGE_SEARCH_SKIPPED: configure BRAVE_SEARCH_API_KEY.", flush=True)
-        return []
-    found, seen = [], set()
-    for query in queries:
-        q = re.sub(r"\\s+", " ", f"{query} Creative Commons CC0 open source images").strip()[:400]
-        try:
-            data = get_json(BRAVE_IMAGE_SEARCH, params={"q": q, "count": 200, "country": "ALL",
-                "search_lang": "en", "safesearch": "strict"},
-                headers={"X-Subscription-Token": key})
-            for item in data.get("results", []):
-                props = item.get("properties") or {}
-                image_url = props.get("url") or (item.get("thumbnail") or {}).get("src")
-                if not image_url or image_url in seen: continue
-                seen.add(image_url)
-                found.append({"source": "Brave Image Search", "title": str(item.get("title") or "")[:300],
-                    "description": str(item.get("title") or "")[:300], "url": image_url,
-                    "download_url": image_url, "source_page_url": item.get("url", ""),
-                    "width": int(props.get("width") or 0), "height": int(props.get("height") or 0),
-                    "license": "Search result", "media_type": "image"})
-        except Exception as exc:
-            print("BRAVE_IMAGE_SEARCH_FAILED:", query, type(exc).__name__, str(exc)[:150], flush=True)
-    print("BRAVE_IMAGE_SEARCH_TOTAL:", len(found), flush=True)
-    return found
+    return _brave_browser_search_all(queries)[0]
 
 
 def _brave_video_search_all(queries: list[str]) -> list[dict]:
-    """Search video results with open-license terms; use direct video file URLs or yt-dlp."""
-    key = os.getenv("BRAVE_SEARCH_API_KEY", "").strip()
-    if not key:
-        print("BRAVE_VIDEO_SEARCH_SKIPPED: configure BRAVE_SEARCH_API_KEY.", flush=True)
-        return []
-    found, seen = [], set()
-    for query in queries:
-        q = re.sub(r"\\s+", " ", f"{query} Creative Commons CC0 open source video").strip()[:400]
-        for offset in range(10):
-            try:
-                data = get_json(BRAVE_VIDEO_SEARCH, params={"q": q, "count": 50, "offset": offset,
-                    "country": "ALL", "search_lang": "en", "safesearch": "strict"},
-                    headers={"X-Subscription-Token": key})
-                results = data.get("results", [])
-                for item in results:
-                    url = item.get("url", "")
-                    if not url or url in seen: continue
-                    seen.add(url)
-                    found.append({"source": "Brave Video Search", "title": str(item.get("title") or "")[:300],
-                        "description": str(item.get("description") or "")[:700], "url": url,
-                        "download_url": url, "license": "Search result", "media_type": "video"})
-                if len(results) < 50: break
-            except Exception as exc:
-                print("BRAVE_VIDEO_SEARCH_FAILED:", query, type(exc).__name__, str(exc)[:150], flush=True)
-                break
-    print("BRAVE_VIDEO_SEARCH_TOTAL:", len(found), flush=True)
-    return found
+    return _brave_browser_search_all(queries)[1]
 
 
 def _download_record(record: dict, destination: Path) -> dict | None:
@@ -629,15 +647,13 @@ def collect_media(topic: str, search_queries: list[str] | None = None, desired_i
         if query and query.casefold() not in seen:
             queries.append(query); seen.add(query.casefold())
     queries = queries or [topic]
-    print("PARALLEL_MEDIA_SEARCH: Brave Images/Videos + NASA + Wikimedia Commons + Internet Archive", flush=True)
+    print("PARALLEL_MEDIA_SEARCH: Brave browser Images/Videos + NASA + Wikimedia Commons + Internet Archive", flush=True)
     with ThreadPoolExecutor(max_workers=4) as pool:
-        brave_future = pool.submit(_brave_image_search_all, queries)
-        brave_video_future = pool.submit(_brave_video_search_all, queries)
+        brave_future = pool.submit(_brave_browser_search_all, queries)
         nasa_future = pool.submit(_nasa_search_all, queries)
         commons_future = pool.submit(_commons_search_all, queries)
         archive_future = pool.submit(_archive_search_all, queries)
-        brave_images = brave_future.result()
-        brave_videos = brave_video_future.result()
+        brave_images, brave_videos = brave_future.result()
         nasa_images, nasa_videos = nasa_future.result()
         commons_images, commons_videos = commons_future.result()
         archive_images, archive_videos = archive_future.result()
@@ -696,6 +712,13 @@ def collect_media(topic: str, search_queries: list[str] | None = None, desired_i
 
     records = []
     for index, record in enumerate(chosen, 1):
+        if record.get("local_capture"):
+            capture = ROOT / record["local_capture"]
+            if capture.is_file() and capture.stat().st_size > 20_000:
+                record["file"] = record["local_capture"]
+                record["downloaded_bytes"] = capture.stat().st_size
+                records.append(record)
+                continue
         ext = Path(urlparse(record.get("url", "")).path).suffix.lower()
         if ext not in {".jpg", ".jpeg", ".png", ".webp"}: ext = ".jpg"
         downloaded = _download_record(record, media_dir / f"best_image_{index:02d}{ext}")
@@ -725,7 +748,7 @@ def collect_media(topic: str, search_queries: list[str] | None = None, desired_i
     images = [x for x in records if x["media_type"] == "image"]
     videos = [x for x in records if x["media_type"] == "video"]
     if not images and not videos:
-        raise RuntimeError("No usable, rights-cleared image or video was found across Brave Search, NASA, Wikimedia Commons and Internet Archive.")
+        raise RuntimeError("No usable image or video was found across Brave browser search, NASA, Wikimedia Commons and Internet Archive.")
     if not images and videos:
         print("MEDIA_IMAGE_FALLBACK: using video-only visual package.", flush=True)
     if not videos:
