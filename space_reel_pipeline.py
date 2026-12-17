@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Research science topics and build Hindi Reels from cropped search-result screenshots only.
-
-No source images or video files are downloaded; search pages are captured as screenshots.
-"""
+"""Research science topics and build Hindi Reels from downloaded original media files."""
 from __future__ import annotations
 import argparse, json, os, re, sys, time
 from datetime import date, datetime, timezone
@@ -408,170 +405,307 @@ def _relevance(title: str, description: str, queries: list[str]) -> float:
     return max(phrase_scores, default=0.0)
 
 
-def collect_media(topic: str, search_queries: list[str] | None = None, desired_image_count: int = 10, desired_video_count: int = 3) -> list[dict]:
-    """Search pages; crop image-result screenshots and screen-record video-result pages. Never download source media."""
-    import shutil
-    import subprocess
+def _download_media(url: str, destination: Path, media_type: str, max_bytes: int) -> dict | None:
+    """Download and lightly validate a real media file; no browser/search-page captures."""
+    import hashlib
+    import mimetypes
     import tempfile
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    temp = destination.with_suffix(destination.suffix + ".part")
     try:
-        from playwright.sync_api import sync_playwright
-        from PIL import Image
+        with SESSION.get(url, stream=True, timeout=(20, 90), allow_redirects=True) as response:
+            response.raise_for_status()
+            content_type = response.headers.get("Content-Type", "").split(";")[0].lower()
+            total = 0
+            with temp.open("wb") as handle:
+                for chunk in response.iter_content(1024 * 512):
+                    if not chunk:
+                        continue
+                    total += len(chunk)
+                    if total > max_bytes:
+                        raise ValueError(f"media exceeds {max_bytes} byte safety limit")
+                    handle.write(chunk)
+        if total < 8_000:
+            raise ValueError("downloaded media is too small")
+        if media_type == "image":
+            from PIL import Image
+            with Image.open(temp) as image:
+                image.verify()
+            with Image.open(temp) as image:
+                if image.width < 160 or image.height < 120:
+                    raise ValueError("image dimensions are too small")
+                ext = (image.format or "").lower()
+                ext = {"jpeg": ".jpg", "png": ".png", "webp": ".webp", "gif": ".gif"}.get(ext, "")
+                if not ext:
+                    raise ValueError("unsupported image format")
+        else:
+            with temp.open("rb") as handle:
+                head = handle.read(32)
+            if not (b"ftyp" in head or head.startswith(b"\x1aE\xdf\xa3") or head.startswith(b"OggS")):
+                if not content_type.startswith("video/"):
+                    raise ValueError("download is not recognized as a video file")
+            path_ext = Path(urlparse(url).path).suffix.lower()
+            ext = path_ext if path_ext in {".mp4", ".m4v", ".webm", ".ogv", ".mov"} else ".mp4"
+        digest = hashlib.sha256(temp.read_bytes()).hexdigest()
+        destination = destination.with_suffix(ext)
+        temp.replace(destination)
+        return {
+            "file": str(destination.relative_to(ROOT)),
+            "bytes": total,
+            "sha256": digest,
+            "media_type": media_type,
+            "url": url,
+        }
     except Exception as exc:
-        raise RuntimeError("Screenshot dependencies unavailable (Playwright/Pillow): " + str(exc)) from exc
+        temp.unlink(missing_ok=True)
+        destination.unlink(missing_ok=True)
+        print("MEDIA_DOWNLOAD_SKIPPED:", media_type, type(exc).__name__, str(exc)[:140], flush=True)
+        return None
 
+
+def _commons_results(query: str, media_type: str) -> list[dict]:
+    filetype = "bitmap" if media_type == "image" else "video"
+    payload = get_json("https://commons.wikimedia.org/w/api.php", params={
+        "action": "query", "format": "json", "generator": "search",
+        "gsrsearch": f"filetype:{filetype} {query}", "gsrnamespace": 6,
+        "gsrlimit": 30, "prop": "imageinfo", "iiprop": "url|mime|size"
+    })
+    pages = (payload.get("query") or {}).get("pages") or {}
+    output = []
+    for page in pages.values():
+        info = (page.get("imageinfo") or [{}])[0]
+        url = info.get("url")
+        mime = str(info.get("mime", "")).lower()
+        if not url:
+            continue
+        if media_type == "image" and not mime.startswith("image/"):
+            continue
+        if media_type == "video" and not mime.startswith("video/"):
+            continue
+        output.append({"url": url, "title": page.get("title", ""), "description": page.get("title", "")})
+    return output
+
+
+def _archive_results(query: str, media_type: str) -> list[dict]:
+    mediatype = "image" if media_type == "image" else "movies"
+    search = get_json("https://archive.org/advancedsearch.php", params={
+        "q": f'({query}) AND mediatype:{mediatype}',
+        "fl[]": ["identifier", "title"], "rows": 20, "page": 1, "output": "json"
+    })
+    docs = (search.get("response") or {}).get("docs") or []
+    output = []
+    allowed = {".jpg", ".jpeg", ".png", ".webp"} if media_type == "image" else {".mp4", ".m4v", ".webm", ".ogv"}
+    for doc in docs:
+        identifier = str(doc.get("identifier", "")).strip()
+        if not identifier:
+            continue
+        try:
+            metadata = get_json(f"https://archive.org/metadata/{requests.utils.quote(identifier, safe='')}")
+            files = metadata.get("files") or []
+            candidates = []
+            for item in files:
+                name = str(item.get("name", ""))
+                ext = Path(name).suffix.lower()
+                if ext not in allowed or item.get("private") == "true":
+                    continue
+                try:
+                    size = int(item.get("size", 0) or 0)
+                except Exception:
+                    size = 0
+                limit = 30 * 1024 * 1024 if media_type == "image" else 100 * 1024 * 1024
+                if size and size > limit:
+                    continue
+                candidates.append(name)
+            if candidates:
+                name = candidates[0]
+                output.append({
+                    "url": "https://archive.org/download/" + requests.utils.quote(identifier, safe="") + "/" + requests.utils.quote(name, safe="/"),
+                    "title": doc.get("title") or identifier,
+                    "description": doc.get("title") or identifier
+                })
+        except Exception as exc:
+            print("ARCHIVE_ITEM_SKIPPED:", identifier, type(exc).__name__, flush=True)
+    return output
+
+
+def _openverse_results(query: str) -> list[dict]:
+    payload = get_json("https://api.openverse.org/v1/images/", params={"q": query, "page_size": 30})
+    return [
+        {"url": x.get("url"), "title": x.get("title", ""), "description": x.get("title", "")}
+        for x in payload.get("results", []) if x.get("url")
+    ]
+
+
+def _pixabay_results(query: str, media_type: str) -> list[dict]:
+    key = os.getenv("PIXABAY_API_KEY", "").strip()
+    if not key:
+        return []
+    endpoint = "https://pixabay.com/api/" if media_type == "image" else "https://pixabay.com/api/videos/"
+    payload = get_json(endpoint, params={"key": key, "q": query, "per_page": 50, "safesearch": "true"})
+    output = []
+    for item in payload.get("hits", []):
+        if media_type == "image":
+            url = item.get("largeImageURL") or item.get("webformatURL")
+        else:
+            variants = item.get("videos") or {}
+            best = variants.get("large") or variants.get("medium") or variants.get("small") or {}
+            url = best.get("url")
+        if url:
+            output.append({"url": url, "title": item.get("tags", query), "description": item.get("tags", query)})
+    return output
+
+
+def _pexels_results(query: str, media_type: str) -> list[dict]:
+    key = os.getenv("PEXELS_API_KEY", "").strip()
+    if not key:
+        return []
+    if media_type == "image":
+        payload = get_json("https://api.pexels.com/v1/search", params={"query": query, "per_page": 40},
+                           headers={"Authorization": key})
+        return [{"url": (x.get("src") or {}).get("large2x") or (x.get("src") or {}).get("large"),
+                 "title": x.get("alt") or query, "description": x.get("alt") or query}
+                for x in payload.get("photos", []) if (x.get("src") or {}).get("large")]
+    payload = get_json("https://api.pexels.com/videos/search", params={"query": query, "per_page": 30},
+                       headers={"Authorization": key})
+    output = []
+    for item in payload.get("videos", []):
+        files = sorted(item.get("video_files", []), key=lambda x: (x.get("width", 0) * x.get("height", 0)), reverse=True)
+        if files and files[0].get("link"):
+            output.append({"url": files[0]["link"], "title": item.get("url", query), "description": query})
+    return output
+
+
+def _nasa_results(query: str, media_type: str) -> list[dict]:
+    payload = get_json(NASA_SEARCH, params={"q": query, "media_type": media_type, "page_size": 30, "page": 1})
+    items = (payload.get("collection") or {}).get("items") or []
+    output = []
+    allowed = {".jpg", ".jpeg", ".png"} if media_type == "image" else {".mp4"}
+    for item in items:
+        data = (item.get("data") or [{}])[0]
+        nasa_id = data.get("nasa_id")
+        if not nasa_id:
+            continue
+        try:
+            manifest = get_json(NASA_ASSET + requests.utils.quote(nasa_id, safe=""))
+            assets = (manifest.get("collection") or {}).get("items") or []
+            for asset in assets:
+                url = asset.get("href", "")
+                if Path(urlparse(url).path).suffix.lower() in allowed:
+                    output.append({"url": url, "title": data.get("title", query),
+                                   "description": data.get("description", "")})
+                    break
+        except Exception as exc:
+            print("NASA_ASSET_SKIPPED:", nasa_id, type(exc).__name__, flush=True)
+    return output
+
+
+def collect_media(topic: str, search_queries: list[str] | None = None,
+                  desired_image_count: int = 10, desired_video_count: int = 3) -> list[dict]:
+    """Download real topic-matched media files from open/public media libraries."""
     queries, seen = [], set()
     for query in [topic, *(search_queries or [])]:
         query = re.sub(r"\s+", " ", str(query)).strip()
         if query and query.casefold() not in seen:
             queries.append(query)
             seen.add(query.casefold())
-    queries = queries or [topic]
+    if not queries:
+        queries = [topic]
 
-    sources = [
-        ("Brave Images", "https://search.brave.com/images?q={q}"),
-        ("Brave Videos", "https://search.brave.com/videos?q={q}"),
-        ("Bing Images", "https://www.bing.com/images/search?q={q}"),
-        ("Bing Videos", "https://www.bing.com/videos/search?q={q}"),
-        ("Yahoo Images", "https://images.search.yahoo.com/search/images?p={q}"),
-        ("Yahoo Videos", "https://video.search.yahoo.com/search/video?p={q}"),
-        ("DuckDuckGo Images", "https://duckduckgo.com/?q={q}&iax=images&ia=images"),
-        ("DuckDuckGo Videos", "https://duckduckgo.com/?q={q}&iax=videos&ia=videos"),
-        ("Yandex Images", "https://yandex.com/images/search?text={q}"),
-        ("Yandex Videos", "https://yandex.com/video/search?text={q}"),
-        ("NASA", "https://images.nasa.gov/search?q={q}"),
-        ("Wikimedia Commons Images", "https://commons.wikimedia.org/w/index.php?search={q}&title=Special:MediaSearch&type=image"),
-        ("Wikimedia Commons Videos", "https://commons.wikimedia.org/w/index.php?search={q}&title=Special:MediaSearch&type=video"),
-        ("Internet Archive Images", "https://archive.org/search?query={q}%20AND%20mediatype%3Aimage"),
-        ("Internet Archive Videos", "https://archive.org/search?query={q}%20AND%20mediatype%3Amovies"),
-    ]
-    capture_dir = OUT / "media" / "search_captures"
+    topic_text = " ".join(queries).casefold()
+    is_space_topic = any(word in topic_text for word in (
+        "space", "nasa", "astronomy", "astronomical", "planet", "galaxy",
+        "black hole", "solar", "moon", "mars", "satellite", "अंतरिक्ष", "ग्रह", "चंद्र"
+    ))
+    capture_dir = OUT / "media" / "downloads"
     capture_dir.mkdir(parents=True, exist_ok=True)
-    records, source_counts, blocked = [], {}, set()
-    print("SCREENSHOT_AND_VIDEO_RECORD_SEARCH_ORDER:", " -> ".join(name for name, _ in sources), flush=True)
+    records, source_counts, blocked, hashes = [], {}, set(), set()
+    image_total, video_total = 0, 0
+    print("DIRECT_MEDIA_SEARCH_MODE: real files only; no browser screenshots or search-page recordings", flush=True)
 
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
-        try:
-            for query_index, query in enumerate(queries, 1):
-                encoded = requests.utils.quote(query)
-                for source_name, template in sources:
-                    if source_name in blocked:
-                        continue
-                    source_slug = re.sub(r"[^a-z0-9]+", "_", source_name.lower()).strip("_")
-                    url = template.format(q=encoded)
-                    is_video_search = "Videos" in source_name
-                    raw_path = capture_dir / f"raw_{query_index:03d}_{source_slug}.png"
-                    crop_path = capture_dir / f"search_{query_index:03d}_{source_slug}.jpg"
-                    video_path = capture_dir / f"record_{query_index:03d}_{source_slug}.mp4"
-                    temp_record_dir = Path(tempfile.mkdtemp(prefix="pw_video_", dir=str(capture_dir))) if is_video_search else None
-                    context = None
-                    try:
-                        print("SEARCH_CAPTURE_ATTEMPT:", source_name, query[:100], flush=True)
-                        if is_video_search:
-                            # Portrait browser recording gives the editor a usable vertical video scene.
-                            context = browser.new_context(
-                                viewport={"width": 900, "height": 1600},
-                                device_scale_factor=1,
-                                record_video_dir=str(temp_record_dir),
-                                record_video_size={"width": 900, "height": 1600},
-                            )
-                        else:
-                            context = browser.new_context(viewport={"width": 1440, "height": 1100}, device_scale_factor=1)
-                        page = context.new_page()
-                        page.set_default_navigation_timeout(25000)
-                        page.set_default_timeout(10000)
-                        response = page.goto(url, wait_until="domcontentloaded", timeout=25000)
-                        page.wait_for_timeout(1800)
-                        if response and response.status >= 400:
-                            print("SEARCH_SOURCE_HTTP_STATUS:", source_name, response.status, flush=True)
-                            if response.status in (403, 429):
-                                blocked.add(source_name)
+    for query_index, query in enumerate(queries, 1):
+        for media_type in ("image", "video"):
+            if media_type == "image" and image_total >= desired_image_count:
+                continue
+            if media_type == "video" and video_total >= desired_video_count:
+                continue
+            providers = [
+                ("Openverse", _openverse_results if media_type == "image" else None),
+                ("Wikimedia Commons", lambda q, mt=media_type: _commons_results(q, mt)),
+                ("Internet Archive", lambda q, mt=media_type: _archive_results(q, mt)),
+                ("Pixabay", lambda q, mt=media_type: _pixabay_results(q, mt)),
+                ("Pexels", lambda q, mt=media_type: _pexels_results(q, mt)),
+            ]
+            if is_space_topic:
+                providers.append(("NASA Image and Video Library", lambda q, mt=media_type: _nasa_results(q, mt)))
+            for source_name, search_fn in providers:
+                if search_fn is None:
+                    continue
+                if media_type == "image" and image_total >= desired_image_count:
+                    break
+                if media_type == "video" and video_total >= desired_video_count:
+                    break
+                if source_name in blocked:
+                    continue
+                try:
+                    print("MEDIA_SEARCH:", source_name, media_type, query[:110], flush=True)
+                    results = search_fn(query) or []
+                    added_here = 0
+                    for result in results:
+                        if media_type == "image" and image_total >= desired_image_count:
+                            break
+                        if media_type == "video" and video_total >= desired_video_count:
+                            break
+                        url = str(result.get("url", "")).strip()
+                        if not url or url in {x.get("url") for x in records}:
                             continue
-                        if is_video_search:
-                            # Record the actual rendered video-results page; this is not a source-video download.
-                            page.mouse.wheel(0, 520)
-                            page.wait_for_timeout(4500)
-                            page.mouse.wheel(0, -260)
-                            page.wait_for_timeout(1500)
-                            video_obj = page.video
-                            context.close()
-                            context = None
-                            if not video_obj:
-                                print("VIDEO_SCREEN_RECORD_MISSING:", source_name, flush=True)
-                                continue
-                            recorded_path = Path(video_obj.path())
-                            if not recorded_path.is_file() or recorded_path.stat().st_size < 20000:
-                                print("VIDEO_SCREEN_RECORD_EMPTY:", source_name, flush=True)
-                                continue
-                            # Crop browser chrome/side margins, then normalize to portrait 1080x1920.
-                            subprocess.run([
-                                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(recorded_path),
-                                "-vf", "crop=iw*0.90:ih*0.86:iw*0.05:ih*0.07,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuv420p",
-                                "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "25", "-movflags", "+faststart",
-                                str(video_path)
-                            ], check=True, timeout=90)
-                            recorded_path.unlink(missing_ok=True)
-                            if not video_path.is_file() or video_path.stat().st_size < 20000:
-                                print("VIDEO_SCREEN_RECORD_CONVERT_FAILED:", source_name, flush=True)
-                                continue
-                            records.append({
-                                "source": source_name,
-                                "title": query,
-                                "description": f"Portrait screen recording of {source_name} search results for: {query}; search page capture, not downloaded source footage.",
-                                "url": url,
-                                "file": str(video_path.relative_to(ROOT)),
-                                "media_type": "video",
-                                "screen_recording": True,
-                                "cropped": True,
-                            })
-                            source_counts[source_name] = source_counts.get(source_name, 0) + 1
-                            print("VIDEO_SEARCH_PAGE_RECORDED:", source_name, video_path.name, flush=True)
+                        slug = re.sub(r"[^a-z0-9]+", "_", source_name.lower()).strip("_")
+                        ext = Path(urlparse(url).path).suffix.lower()
+                        if media_type == "image":
+                            ext = ext if ext in {".jpg", ".jpeg", ".png", ".webp", ".gif"} else ".jpg"
+                            limit = 30 * 1024 * 1024
                         else:
-                            page.screenshot(path=str(raw_path), full_page=False, animations="disabled", timeout=15000)
-                            if not raw_path.is_file() or raw_path.stat().st_size < 8000:
-                                print("SEARCH_SCREENSHOT_EMPTY:", source_name, query[:80], flush=True)
-                                continue
-                            with Image.open(raw_path) as shot:
-                                shot = shot.convert("RGB")
-                                width, height = shot.size
-                                left, top = int(width * 0.055), int(height * 0.10)
-                                right, bottom = int(width * 0.945), int(height * 0.94)
-                                shot.crop((left, top, right, bottom)).save(crop_path, "JPEG", quality=90, optimize=True)
-                            raw_path.unlink(missing_ok=True)
-                            if not crop_path.is_file() or crop_path.stat().st_size < 8000:
-                                print("SEARCH_CROP_FAILED:", source_name, query[:80], flush=True)
-                                continue
-                            records.append({
-                                "source": source_name,
-                                "title": query,
-                                "description": f"Cropped screenshot of {source_name} image search results for: {query}",
-                                "url": url,
-                                "file": str(crop_path.relative_to(ROOT)),
-                                "media_type": "image",
-                                "screenshot": True,
-                                "cropped": True,
-                            })
-                            source_counts[source_name] = source_counts.get(source_name, 0) + 1
-                            print("SEARCH_SCREENSHOT_SAVED:", source_name, crop_path.name, flush=True)
-                    except Exception as exc:
-                        raw_path.unlink(missing_ok=True)
-                        print("SEARCH_SOURCE_FAILED_CONTINUING:", source_name, type(exc).__name__, str(exc)[:160], flush=True)
-                    finally:
-                        if context is not None:
-                            try: context.close()
-                            except Exception: pass
-                        if temp_record_dir and temp_record_dir.exists():
-                            shutil.rmtree(temp_record_dir, ignore_errors=True)
-                time.sleep(1)
-        finally:
-            browser.close()
+                            ext = ext if ext in {".mp4", ".m4v", ".webm", ".ogv", ".mov"} else ".mp4"
+                            limit = 100 * 1024 * 1024
+                        target = capture_dir / f"{media_type}_{slug}_{query_index:03d}_{len(records)+1:04d}{ext}"
+                        downloaded = _download_media(url, target, media_type, limit)
+                        if not downloaded:
+                            continue
+                        if downloaded["sha256"] in hashes:
+                            Path(downloaded["file"]).unlink(missing_ok=True)
+                            continue
+                        hashes.add(downloaded["sha256"])
+                        records.append({
+                            "source": source_name,
+                            "title": str(result.get("title") or query),
+                            "description": str(result.get("description") or query),
+                            "url": url,
+                            "file": downloaded["file"],
+                            "media_type": media_type,
+                            "bytes": downloaded["bytes"],
+                            "sha256": downloaded["sha256"],
+                            "natural_dimensions": None,
+                            "downloaded_original_media": True,
+                        })
+                        if media_type == "image":
+                            image_total += 1
+                        else:
+                            video_total += 1
+                        added_here += 1
+                        print("MEDIA_FILE_DOWNLOADED:", source_name, media_type, downloaded["file"], downloaded["bytes"], flush=True)
+                    source_counts[source_name] = source_counts.get(source_name, 0) + added_here
+                except Exception as exc:
+                    status = getattr(getattr(exc, "response", None), "status_code", None)
+                    print("MEDIA_SOURCE_FAILED_CONTINUING:", source_name, media_type, status, type(exc).__name__, str(exc)[:160], flush=True)
+                    if status in (403, 429):
+                        blocked.add(source_name)
+        if image_total >= desired_image_count and video_total >= desired_video_count:
+            break
 
-    print("SEARCH_CAPTURE_SOURCE_TOTALS:", json.dumps(source_counts, ensure_ascii=False, sort_keys=True), flush=True)
-    print("SEARCH_CAPTURE_BLOCKED_SOURCES:", json.dumps(sorted(blocked)), flush=True)
-    print("CROPPED_SEARCH_SCREENSHOTS_TOTAL:", sum(x["media_type"] == "image" for x in records), flush=True)
-    print("VIDEO_SEARCH_PAGE_RECORDINGS_TOTAL:", sum(x["media_type"] == "video" for x in records), flush=True)
+    print("MEDIA_SOURCE_TOTALS:", json.dumps(source_counts, ensure_ascii=False, sort_keys=True), flush=True)
+    print("MEDIA_SOURCE_BLOCKED:", json.dumps(sorted(blocked)), flush=True)
+    print("DOWNLOADED_MEDIA_TOTALS:", "images=", image_total, "videos=", video_total, flush=True)
     if not records:
-        raise RuntimeError("No search screenshots or video-search screen recordings could be captured.")
+        raise RuntimeError("No usable original image/video files could be downloaded from the media sources.")
     return records
 
 def validate_audio(path: Path):
@@ -654,17 +788,16 @@ def render(script: dict, media: list[dict], audio_path: Path):
     filters = []
     labels = []
     for i, (_, is_image) in enumerate(sequence):
-        if is_image:
-            # Ken Burns movement keeps still-image scenes visually alive.
-            if i % 3 == 0:
-                motion = "zoompan=z='min(zoom+0.0012,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
-            elif i % 3 == 1:
-                motion = "zoompan=z='if(eq(on,1),1.12,max(1.0,zoom-0.0012))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
-            else:
-                motion = "zoompan=z='min(zoom+0.001,1.10)':x='(iw-iw/zoom)*on/149':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30"
-            filters.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,{motion},setsar=1,format=yuv420p,trim=duration=5,settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
-        else:
-            filters.append(f"[{i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p,trim=duration=5,settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
+        # Keep the complete original photo/video visible without stretching or cropping.
+        # Fill unused portrait space with a softly blurred, cover-scaled copy behind it.
+        filters.append(
+            f"[{i}:v]split=2[bgraw{i}][fgraw{i}];"
+            f"[bgraw{i}]scale=1080:1920:force_original_aspect_ratio=increase,"
+            f"crop=1080:1920,boxblur=24:12[bg{i}];"
+            f"[fgraw{i}]scale=1080:1920:force_original_aspect_ratio=decrease[fg{i}];"
+            f"[bg{i}][fg{i}]overlay=(W-w)/2:(H-h)/2,setsar=1,fps=30,"
+            f"format=yuv420p,trim=duration=5,settb=AVTB,setpts=PTS-STARTPTS[v{i}]"
+        )
         labels.append(f"[v{i}]")
     # CapCut-style transitions between shots; vary subtle effects rather than forcing one cut style.
     transition_names = ["fade", "smoothleft", "dissolve", "wipeleft", "circleopen"]
