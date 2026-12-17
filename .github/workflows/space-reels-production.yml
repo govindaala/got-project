@@ -26,7 +26,9 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install research dependencies
-        run: python -m pip install --disable-pip-version-check google-genai requests yt-dlp playwright
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check google-genai requests yt-dlp playwright
           python -m playwright install --with-deps chromium
       - name: Discover a new science topic, generate IndicF5 script, create visual storyboard and search media
         id: script
