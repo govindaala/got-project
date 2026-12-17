@@ -18,6 +18,7 @@ OUT = ROOT / "space_reels_output"
 NASA_SEARCH = "https://images-api.nasa.gov/search"
 NASA_ASSET = "https://images-api.nasa.gov/asset/"
 EXA_SEARCH = "https://api.exa.ai/search"
+BRAVE_IMAGE_SEARCH = "https://api.search.brave.com/res/v1/images/search"
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": "GOT-SpaceReels/1.0 (research and education)"})
 
@@ -510,6 +511,61 @@ def _archive_search_all(queries: list[str]) -> tuple[list[dict], list[dict]]:
     return images, videos
 
 
+def _verify_open_license(page_url: str) -> str | None:
+    """Require an explicit reusable license on the original image page."""
+    if not page_url or not page_url.startswith(("https://", "http://")): return None
+    try:
+        response = SESSION.get(page_url, timeout=(12, 25), allow_redirects=True)
+        response.raise_for_status()
+        page = response.text[:2_000_000].casefold()
+        if any(x in page for x in ("creativecommons.org/licenses/by-nc", "creativecommons.org/licenses/by-nd", "noncommercial", "no derivatives")):
+            return None
+        licenses = [
+            (r"creativecommons\.org/publicdomain/zero/1\.0", "CC0 1.0"),
+            (r"creativecommons\.org/licenses/by/4\.0", "CC BY 4.0"),
+            (r"creativecommons\.org/licenses/by-sa/4\.0", "CC BY-SA 4.0"),
+            (r"creativecommons\.org/licenses/by/3\.0", "CC BY 3.0"),
+            (r"creativecommons\.org/licenses/by-sa/3\.0", "CC BY-SA 3.0"),
+            (r"creativecommons\.org/licenses/by/2\.0", "CC BY 2.0"),
+            (r"creativecommons\.org/licenses/by-sa/2\.0", "CC BY-SA 2.0"),
+        ]
+        for pattern, label in licenses:
+            if re.search(pattern, page): return label
+        if re.search(r"\bpublic domain\b", page) and re.search(r"(rights|license|copyright).{0,120}public domain|public domain.{0,120}(rights|license|copyright)", page):
+            return "Public Domain (source page declaration)"
+    except Exception as exc:
+        print("BRAVE_LICENSE_CHECK_FAILED:", type(exc).__name__, str(exc)[:120], flush=True)
+    return None
+
+
+def _brave_image_search_all(queries: list[str]) -> list[dict]:
+    key = os.getenv("BRAVE_SEARCH_API_KEY", "").strip()
+    if not key:
+        print("BRAVE_IMAGE_SEARCH_SKIPPED: configure BRAVE_SEARCH_API_KEY to enable search-engine images.", flush=True)
+        return []
+    found, seen = [], set()
+    for query in queries:
+        q = re.sub(r"\s+", " ", f"{query} open source Creative Commons CC0 public domain free to use").strip()[:400]
+        try:
+            data = get_json(BRAVE_IMAGE_SEARCH, params={"q": q, "count": 200, "country": "ALL", "search_lang": "en", "safesearch": "strict"}, headers={"X-Subscription-Token": key})
+            for item in data.get("results", []):
+                props = item.get("properties") or {}
+                image_url, page_url = props.get("url"), item.get("url")
+                if not image_url or not page_url or image_url in seen: continue
+                if Path(urlparse(image_url).path).suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}: continue
+                license_name = _verify_open_license(page_url)
+                if not license_name: continue
+                seen.add(image_url)
+                found.append({"source": "Brave Search (license checked)", "title": str(item.get("title") or "")[:300],
+                              "description": "", "url": image_url, "download_url": image_url,
+                              "source_page_url": page_url, "width": int(props.get("width") or 0),
+                              "height": int(props.get("height") or 0), "license": license_name, "media_type": "image"})
+        except Exception as exc:
+            print("BRAVE_IMAGE_SEARCH_FAILED:", query, type(exc).__name__, str(exc)[:150], flush=True)
+    print("BRAVE_LICENSE_CHECKED_IMAGES:", len(found), flush=True)
+    return found
+
+
 def _download_record(record: dict, destination: Path) -> dict | None:
     url = record.get("download_url") or record.get("url")
     limit = 120 * 1024 * 1024 if record["media_type"] == "video" else 12 * 1024 * 1024
@@ -557,11 +613,13 @@ def collect_media(topic: str, search_queries: list[str] | None = None, desired_i
         if query and query.casefold() not in seen:
             queries.append(query); seen.add(query.casefold())
     queries = queries or [topic]
-    print("PARALLEL_MEDIA_SEARCH: NASA + Wikimedia Commons + Internet Archive", flush=True)
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    print("PARALLEL_MEDIA_SEARCH: Brave Images + NASA + Wikimedia Commons + Internet Archive", flush=True)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        brave_future = pool.submit(_brave_image_search_all, queries)
         nasa_future = pool.submit(_nasa_search_all, queries)
         commons_future = pool.submit(_commons_search_all, queries)
         archive_future = pool.submit(_archive_search_all, queries)
+        brave_images = brave_future.result()
         nasa_images, nasa_videos = nasa_future.result()
         commons_images = commons_future.result()
         archive_images, archive_videos = archive_future.result()
@@ -578,6 +636,8 @@ def collect_media(topic: str, search_queries: list[str] | None = None, desired_i
                 "width": width, "height": height, "license": "NASA media; check third-party credits",
                 "media_type": "image", "nasa_id": data.get("nasa_id")
             })
+    for item in brave_images:
+        image_candidates.append(item)
     for item in commons_images:
         item["media_type"] = "image"; image_candidates.append(item)
     for item in archive_images:
@@ -590,13 +650,12 @@ def collect_media(topic: str, search_queries: list[str] | None = None, desired_i
         record["selection_score"] = round(0.72 * record["relevance_score"] + 0.28 * record["quality_score"], 4)
     image_candidates.sort(key=lambda x: (x["selection_score"], x.get("width", 0) * x.get("height", 0)), reverse=True)
 
-    # Pick the best relevant candidates across all three libraries, avoiding duplicate hashes/URLs.
+    # Keep every relevant candidate; do not cap by storyboard image count.
     chosen, urls = [], set()
     for record in image_candidates:
         if record["url"] in urls: continue
         if record["relevance_score"] < 0.015: continue
         urls.add(record["url"]); chosen.append(record)
-        if len(chosen) >= max(1, int(desired_image_count)): break
 
     video_candidates = []
     for item in nasa_videos:
@@ -620,8 +679,8 @@ def collect_media(topic: str, search_queries: list[str] | None = None, desired_i
         downloaded = _download_record(record, media_dir / f"best_image_{index:02d}{ext}")
         if downloaded: records.append(downloaded)
 
+    # Download every relevant video returned by the configured media libraries.
     for record in video_candidates:
-        if len([x for x in records if x["media_type"] == "video"]) >= max(0, int(desired_video_count)): break
         if record["source"] == "NASA Image and Video Library":
             ident = record.get("nasa_id")
             try:
@@ -694,7 +753,12 @@ def render(script: dict, media: list[dict], audio_path: Path):
             if asset: base_sequence.append((ROOT / asset["file"], True))
     else:
         base_sequence = [(p, False) for p in clips] + [(p, True) for p in images]
-    # Append any selected stills not assigned by Gemini so all 10-12 are used.
+    # Include every remaining downloaded video first, even beyond Gemini's planned video scenes.
+    used_video_paths = {str(p.relative_to(ROOT)) for p, is_image in base_sequence if not is_image}
+    for p in clips:
+        if str(p.relative_to(ROOT)) not in used_video_paths:
+            base_sequence.append((p, False))
+    # Then include every remaining downloaded image; all selected media is used.
     used_paths = {str(p.relative_to(ROOT)) for p, is_image in base_sequence if is_image}
     for p in images:
         if str(p.relative_to(ROOT)) not in used_paths:
