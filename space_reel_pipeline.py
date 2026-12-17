@@ -426,13 +426,20 @@ def collect_media(topic: str, search_queries: list[str] | None = None, desired_i
 
     sources = [
         ("Brave Images", "https://search.brave.com/images?q={q}"),
+        ("Brave Videos", "https://search.brave.com/videos?q={q}"),
         ("Bing Images", "https://www.bing.com/images/search?q={q}"),
+        ("Bing Videos", "https://www.bing.com/videos/search?q={q}"),
         ("Yahoo Images", "https://images.search.yahoo.com/search/images?p={q}"),
+        ("Yahoo Videos", "https://video.search.yahoo.com/search/video?p={q}"),
         ("DuckDuckGo Images", "https://duckduckgo.com/?q={q}&iax=images&ia=images"),
+        ("DuckDuckGo Videos", "https://duckduckgo.com/?q={q}&iax=videos&ia=videos"),
         ("Yandex Images", "https://yandex.com/images/search?text={q}"),
+        ("Yandex Videos", "https://yandex.com/video/search?text={q}"),
         ("NASA", "https://images.nasa.gov/search?q={q}"),
-        ("Wikimedia Commons", "https://commons.wikimedia.org/w/index.php?search={q}&title=Special:MediaSearch&type=image"),
-        ("Internet Archive", "https://archive.org/search?query={q}"),
+        ("Wikimedia Commons Images", "https://commons.wikimedia.org/w/index.php?search={q}&title=Special:MediaSearch&type=image"),
+        ("Wikimedia Commons Videos", "https://commons.wikimedia.org/w/index.php?search={q}&title=Special:MediaSearch&type=video"),
+        ("Internet Archive Images", "https://archive.org/search?query={q}%20AND%20mediatype%3Aimage"),
+        ("Internet Archive Videos", "https://archive.org/search?query={q}%20AND%20mediatype%3Amovies"),
     ]
     capture_dir = OUT / "media" / "search_screenshots"
     capture_dir.mkdir(parents=True, exist_ok=True)
