@@ -143,7 +143,7 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
             sentences = [x.strip() for x in re.split(r"(?<=[।?!])\s*", obj["narration"]) if x.strip()]
             longest_sentence = max((len(x.split()) for x in sentences), default=0)
             if longest_sentence > 20: raise ValueError(f"IndicF5 sentence too long: {longest_sentence} words; keep each sentence at 8-14 words and never over 20.")
-            if _topic_is_duplicate(str(obj["title"]) + " " + str(obj["topic"]), history): raise ValueError("Gemini selected a previously generated, published, or near-duplicate story. Choose a different scientific event and different source article.")
+            if _topic_is_duplicate(str(obj["title"]) + " " + str(obj["topic"]), history, obj.get("source_urls", [])): raise ValueError("Gemini selected a previously generated, published, or near-duplicate story. Choose a different scientific event and different source article.")
             if not isinstance(obj.get("hashtags"), list): raise ValueError("hashtags must be a JSON array.")
             obj["model_used"] = model
             obj["narration_word_count"] = words
@@ -339,7 +339,7 @@ def record_topic_selection(script: dict) -> None:
         generated = state.setdefault("generated", [])
         title = str(script.get("title", "")).strip()
         source_urls = list(script.get("source_urls", []) or [])
-        if any(_topic_is_duplicate(title, [entry]) for entry in generated):
+        if any(_topic_is_duplicate(title, [entry], source_urls) for entry in generated):
             print("GENERATED_TOPIC_HISTORY_ALREADY_CONTAINS:", title, flush=True)
             return
         generated.append({
