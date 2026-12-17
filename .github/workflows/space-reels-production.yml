@@ -17,7 +17,7 @@ jobs:
   research-and-media:
     runs-on: ubuntu-latest
     environment: YT_TOKEN_ID
-    timeout-minutes: 30
+    timeout-minutes: 45
     outputs:
       topic: ${{ steps.script.outputs.topic }}
     steps:
