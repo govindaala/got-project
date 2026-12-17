@@ -61,6 +61,29 @@ jobs:
           if not script_path.is_file():
               raise SystemExit("script.json missing from existing Reel artifact")
           script=json.loads(script_path.read_text(encoding="utf-8"))
+          topic=" ".join(script.get("topic","").casefold().split())
+          if not topic:
+              raise RuntimeError("Existing Reel script has no topic; refusing to publish without duplicate protection.")
+
+          # Idempotency guard: never publish a topic already recorded as published.
+          gh=os.environ["GH_HISTORY_TOKEN"]
+          repo=os.environ["GITHUB_REPOSITORY"]
+          history_url=f"https://api.github.com/repos/{repo}/contents/data/published_science_topics.json"
+          history_headers={"Authorization":"Bearer "+gh,"Accept":"application/vnd.github+json"}
+          existing=requests.get(history_url,headers=history_headers,params={"ref":"main"},timeout=30)
+          if existing.status_code == 404:
+              published_state={"published":[]}
+          else:
+              existing.raise_for_status()
+              published_state=json.loads(base64.b64decode(existing.json()["content"]).decode("utf-8"))
+          already=any(
+              topic==" ".join(item.get("topic","").casefold().split())
+              for item in published_state.get("published",[])
+          )
+          if already:
+              print("DUPLICATE_PUBLISH_BLOCKED: topic already exists in published history:",script.get("topic"))
+              raise SystemExit(0)
+
           base="https://graph.facebook.com/v27.0"
 
           def graph_get(url, **kwargs):
