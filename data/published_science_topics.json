@@ -58,5 +58,18 @@
         "https://www.nature.com/articles/d41586-026-04042-7"
       ]
     }
+  ],
+  "generated": [
+    {
+      "topic": "एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला",
+      "topic_category": "materials-science",
+      "title": "एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला",
+      "selected_at": "2026-12-17T14:30:52.741223+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41563-026-02819-9",
+        "https://physics.cornell.edu/news/chemical-clue-leads-custom-ai-model-new-family-superconductors"
+      ],
+      "status": "generated_not_yet_published"
+    }
   ]
 }
