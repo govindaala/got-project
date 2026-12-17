@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Research science topics and build Hindi Reels from downloaded original media files."""
 from __future__ import annotations
-import argparse, json, os, re, sys, time
+import argparse, json, os, re, sys, time, random
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
@@ -15,6 +15,7 @@ NASA_SEARCH = "https://images-api.nasa.gov/search"
 NASA_ASSET = "https://images-api.nasa.gov/asset/"
 EXA_SEARCH = "https://api.exa.ai/search"
 BRAVE_WEB_SEARCH = "https://search.brave.com"
+SCIENCE_TAXONOMY_PATH = ROOT / "data" / "science_taxonomy.json"
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": "GOT-SpaceReels/1.0 (research and education)"})
 
@@ -40,7 +41,32 @@ def get_json(url: str, **kwargs):
     raise RuntimeError(f"GET failed after 3 attempts: {url}") from last
 
 
-def exa_topic(excluded_topics: list[str] | None = None) -> dict:
+def choose_science_branch(history: list[dict], attempted: set[str] | None = None) -> dict:
+    """Choose a random main branch, avoiding the previous run's branch."""
+    taxonomy = json.loads(SCIENCE_TAXONOMY_PATH.read_text(encoding="utf-8"))
+    branches = taxonomy.get("branches", {})
+    recent = []
+    for item in history:
+        if isinstance(item, dict):
+            branch_id = str(item.get("science_branch_id") or item.get("branch_id") or "")
+            if branch_id: recent.append(branch_id)
+    blocked = set(attempted or set())
+    if recent: blocked.add(recent[-1])
+    eligible = [key for key in branches if key not in blocked]
+    if not eligible:
+        eligible = [key for key in branches if key not in set(attempted or set())]
+    if not eligible:
+        eligible = list(branches)
+    branch_id = random.SystemRandom().choice(eligible)
+    branch = branches[branch_id]
+    subgroups = branch.get("subbranches", {})
+    subgroup_id = random.SystemRandom().choice(list(subgroups))
+    subbranch = random.SystemRandom().choice(subgroups[subgroup_id])
+    return {"science_branch_id": branch_id, "science_branch": branch.get("name_hi", branch_id),
+            "science_subbranch_group": subgroup_id, "science_subbranch": subbranch,
+            "all_subbranches": subgroups}
+
+def exa_topic(excluded_topics: list[str] | None = None, selected_branch: dict | None = None) -> dict:
     key = os.getenv("EXA_AI", "").strip()
     if not key: raise RuntimeError("EXA_AI is missing; Exa is required for current science-topic discovery.")
     excluded = []
@@ -63,7 +89,7 @@ def exa_topic(excluded_topics: list[str] | None = None) -> dict:
             response.raise_for_status()
             results = response.json().get("results", [])
             if not results: raise RuntimeError("Exa returned no current science results.")
-            return {"results": [{"title": x.get("title",""), "url": x.get("url",""), "published_date": x.get("publishedDate"), "text": (x.get("text") or "")[:1600]} for x in results[:10]], "excluded_recent_topics": excluded[-30:]}
+            return {"results": [{"title": x.get("title",""), "url": x.get("url",""), "published_date": x.get("publishedDate"), "text": (x.get("text") or "")[:1600]} for x in results[:10]], "excluded_recent_topics": excluded[-30:], "selected_branch": {k:v for k,v in branch.items() if k != "all_subbranches"}}
         except Exception as exc:
             last = exc; print("EXA_TOPIC_RETRY:", attempt + 1, type(exc).__name__, str(exc)[:180], flush=True)
             if attempt < 2: time.sleep(10)
@@ -164,10 +190,10 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
                  "source_urls": x.get("source_urls", [])}
                 for x in history if isinstance(x, dict)]
     prompt = (
-        "आप अनुभवी हिंदी विज्ञान पत्रकार और IndicF5-अनुकूल कथावाचक हैं। हर वीडियो के लिए एक विशिष्ट, सीमित और स्पष्ट वैज्ञानिक खोज/घटना चुनें; केवल physics, biology या space जैसे सामान्य क्षेत्र को topic न बनाएं। उसी खोज को शीर्षक बदलकर दोबारा न लें। चैनल केवल अंतरिक्ष नहीं, पूरे विज्ञान क्षेत्र की ताज़ा खबरें कवर करता है: भौतिकी, जीवविज्ञान, चिकित्सा, रसायन, जलवायु, पृथ्वी-विज्ञान, रोबोटिक्स, कृत्रिम बुद्धिमत्ता, ऊर्जा, सामग्री-विज्ञान, गणित और अंतरिक्ष विज्ञान। शोध में सबसे नया, महत्वपूर्ण और दर्शकों के लिए उपयोगी विषय चुनें। "
+        "आप अनुभवी हिंदी विज्ञान पत्रकार, SEO संपादक और IndicF5-अनुकूल कथावाचक हैं। निर्धारित विज्ञान शाखा और उपशाखा के भीतर से एक विशिष्ट, सीमित और स्पष्ट वैज्ञानिक खोज/घटना चुनें; केवल physics, biology या space जैसे सामान्य क्षेत्र को topic न बनाएं। उसी खोज को शीर्षक बदलकर दोबारा न लें। चैनल केवल अंतरिक्ष नहीं, पूरे विज्ञान क्षेत्र की ताज़ा खबरें कवर करता है: भौतिकी, जीवविज्ञान, चिकित्सा, रसायन, जलवायु, पृथ्वी-विज्ञान, रोबोटिक्स, कृत्रिम बुद्धिमत्ता, ऊर्जा, सामग्री-विज्ञान, गणित और अंतरिक्ष विज्ञान। शोध में सबसे नया, महत्वपूर्ण और दर्शकों के लिए उपयोगी विषय चुनें। "
         "IndicF5 के लिए ऐसी स्वाभाविक हिंदी narration लिखें जिसकी अवधि विषय के अनुसार हो; कोई अधिकतम समय या शब्द-सीमा नहीं है। कम से कम 125 शब्द। कोई अधिकतम शब्द-सीमा नहीं। विषय की जटिलता और जरूरी तथ्यों के अनुसार जितनी narration स्वाभाविक रूप से आवश्यक हो उतनी लिखें; केवल शब्द बढ़ाने के लिए दोहराव न करें। छोटे वाक्य, आमतौर पर 8-14 शब्द; सरल बोलचाल की देवनागरी हिंदी; एक वाक्य में एक विचार। कठिन संयुक्ताक्षर, लंबे अंग्रेज़ी शब्द, अंग्रेज़ी संक्षिप्त रूप, कोष्ठक, स्लैश, इमोजी, बुलेट और दृश्य निर्देश न लिखें। वैज्ञानिक नामों का आसान देवनागरी उच्चारण दें। अंक, तारीख और इकाइयाँ शब्दों में लिखें। अनावश्यक अल्पविराम न लगाएँ। "
         "स्थापित तथ्य, वैज्ञानिक सिद्धांत, परिकल्पना और शुरुआती/अप्रमाणित शोध को स्पष्ट रूप से अलग करें; hypothesis को सिद्ध तथ्य न बताएं। शोध से बाहर तथ्य न गढ़ें। हुक, सरल व्याख्या और यादगार निष्कर्ष रखें। "
-        "पहले प्रकाशित विषयों को दोबारा न चुनें, उसी घटना को नए शब्दों में भी न दोहराएँ। JSON लौटाएँ: topic, title (80 अक्षर तक), narration (कम से कम 125 शब्द; कोई अधिकतम सीमा नहीं), caption, hashtags (5-8), source_notes, source_urls (केवल दिए स्रोत), visual_search_queries (खाली array)। Research: "
+        "पहले प्रकाशित विषयों को दोबारा न चुनें, उसी घटना को नए शब्दों में भी न दोहराएँ। Facebook Reel के लिए caption SEO-अनुकूल हो: मुख्य वैज्ञानिक कीवर्ड शुरुआती पंक्ति में, खोज/खबर का स्पष्ट लाभ, सरल हिंदी, स्वाभाविक प्रश्न या चर्चा आमंत्रण, अनावश्यक keyword stuffing नहीं। hashtags में 5-8 टैग हों: विषय-विशिष्ट हिंदी/अंग्रेज़ी टैग, शाखा टैग और व्यापक विज्ञान/रील टैग का संतुलन; केवल संबंधित और प्रचलित विज्ञान टैग, असंबंधित वायरल टैग नहीं। caption और hashtags पोस्ट के लिए हों, narration में नहीं। JSON लौटाएँ: topic, title (80 अक्षर तक), narration (कम से कम 125 शब्द; कोई अधिकतम सीमा नहीं), caption, hashtags (5-8), seo_keywords (5-8), source_notes, source_urls (केवल दिए स्रोत), visual_search_queries (खाली array)। Research: "
         + json.dumps(research, ensure_ascii=False) + "\nपहले प्रकाशित विषय: " + json.dumps(excluded[-80:], ensure_ascii=False)
     )
     last = None
