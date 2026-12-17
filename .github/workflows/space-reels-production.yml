@@ -29,12 +29,15 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install --disable-pip-version-check google-genai requests pillow
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
       - name: Discover a new science topic, generate IndicF5 script, create visual storyboard and download real media
         id: script
         env:
           EXA_AI: ${{ secrets.EXA_AI }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.5-flash-lite
+          GEMINI_COOKIES: ${{ secrets.GEMINI_COOKIES }}
           GH_HISTORY_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
@@ -85,14 +88,16 @@ jobs:
           plan=p.make_visual_plan(script,research)
           queries=(plan.get('image_search_queries',[])+plan.get('video_search_queries',[])+plan.get('fallback_search_queries',[]))
           media=p.collect_media(script['topic'],queries)
-          if not media: raise RuntimeError('No usable original media files were downloaded.')
           script['visual_plan']=plan
+          generated=p.generate_missing_gemini_images(script,media)
+          media.extend(generated)
+          if not media: raise RuntimeError('No usable downloaded or Gemini-generated visual assets are available.')
           (p.OUT/'visual_plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2),encoding='utf-8')
           (p.OUT/'script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
           (p.OUT/'media_manifest.json').write_text(json.dumps(media,ensure_ascii=False,indent=2),encoding='utf-8')
           print('TOPIC:',script['topic'])
           print('STORYBOARD_COUNTS: images=',sum(x.get('asset_type')=='image' for x in plan['scenes']),'videos=',sum(x.get('asset_type')=='video' for x in plan['scenes']))
-          print('DOWNLOADED_MEDIA_FILES:',len(media)); print('ORIGINAL_MEDIA_MODE: direct image/video files only')
+          print('DOWNLOADED_AND_GENERATED_MEDIA_FILES:',len(media)); print('GEMINI_GENERATED_IMAGES:',len(generated)); print('ORIGINAL_MEDIA_PLUS_GEMINI_FALLBACK: enabled')
           PY
           echo "topic=$(python -c "import json;print(json.load(open('space_reels_output/script.json'))['topic'].replace('%','%25').replace('\n','%0A'))")" >> "$GITHUB_OUTPUT"
       - name: Preserve research and media package
