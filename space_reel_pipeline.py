@@ -94,32 +94,71 @@ def _generate_json(prompt: str, label: str) -> tuple[dict, str]:
 
 
 def _normal_topic(value: str) -> str:
-    stopwords = {"the", "and", "for", "with", "from", "into", "new", "latest", "study", "research", "scientists", "science", "discovery", "breakthrough", "reveals", "finds", "found"}
+    stopwords = {
+        "the", "and", "for", "with", "from", "into", "new", "latest", "study",
+        "research", "scientists", "science", "discovery", "breakthrough", "reveals",
+        "finds", "found", "how", "what", "why", "this", "that", "में", "का", "की",
+        "के", "और", "एक", "नया", "नई", "ने", "है", "हैं", "से", "पर", "को",
+        "विज्ञान", "अध्ययन", "खोज", "शोध", "भौतिकी", "जीवविज्ञान", "रसायन",
+        "चिकित्सा", "जलवायु", "अंतरिक्ष", "खगोल", "ऊर्जा", "रोबोटिक्स",
+        "गणित", "biology", "physics", "chemistry", "medicine", "climate",
+        "space", "astronomy", "energy", "robotics", "mathematics", "materials",
+        "artificial", "intelligence"
+    }
     words = re.findall(r"[a-z0-9]+|[\u0900-\u097f]+", (value or "").casefold())
-    return " ".join(x for x in words if x not in stopwords)
+    return " ".join(x for x in words if x not in stopwords and len(x) > 1)
 
 
-def _topic_is_duplicate(topic: str, history: list[dict] | list[str]) -> bool:
-    normalized = _normal_topic(topic)
+def _normalized_source_urls(values) -> set[str]:
+    output = set()
+    for value in values or []:
+        try:
+            parsed = urlparse(str(value).strip())
+            if parsed.scheme and parsed.netloc:
+                output.add((parsed.netloc.casefold() + parsed.path.rstrip("/")).casefold())
+        except Exception:
+            continue
+    return output
+
+
+def _topic_is_duplicate(topic: str, history: list[dict] | list[str],
+                        title: str = "", source_urls=None) -> bool:
+    current_text = (str(topic or "") + " " + str(title or "")).strip()
+    normalized = _normal_topic(current_text)
     current = set(normalized.split())
-    if not current: return False
+    current_urls = _normalized_source_urls(source_urls)
+    if not current and not current_urls:
+        return False
     for item in history:
-        old = item if isinstance(item, str) else str(item.get("topic", "") + " " + item.get("title", ""))
-        old_normalized = _normal_topic(old)
+        if isinstance(item, str):
+            old_topic, old_title, old_urls = item, "", []
+        else:
+            old_topic = str(item.get("topic", ""))
+            old_title = str(item.get("title", ""))
+            old_urls = item.get("source_urls", [])
+        old_text = (old_topic + " " + old_title).strip()
+        old_normalized = _normal_topic(old_text)
         previous = set(old_normalized.split())
         shared = len(current & previous)
         overlap = shared / max(1, min(len(current), len(previous)))
-        # Exact short titles are duplicates; fuzzy matches need at least three
-        # meaningful shared terms to avoid blocking unrelated stories in one field.
-        if normalized == old_normalized or (shared >= 3 and overlap >= 0.75):
-            print("PUBLISHED_TOPIC_DUPLICATE_BLOCKED:", topic, "matches", old, flush=True)
+        jaccard = shared / max(1, len(current | previous))
+        shared_urls = current_urls & _normalized_source_urls(old_urls)
+        if (normalized and normalized == old_normalized) or shared_urls or (
+            shared >= 3 and overlap >= 0.70 and jaccard >= 0.45
+        ):
+            print("PUBLISHED_TOPIC_DUPLICATE_BLOCKED:", current_text, "matches", old_text,
+                  "shared_source_urls=", len(shared_urls), flush=True)
             return True
     return False
 
 
 def make_script(research: dict, published_history: list[dict] | None = None) -> dict:
     history = published_history or []
-    excluded = [str(x.get("topic", "")) for x in history if isinstance(x, dict)]
+    excluded = [
+        " | ".join(filter(None, [str(x.get("topic", "")), str(x.get("title", "")),
+                                " ".join(str(u) for u in (x.get("source_urls") or [])[:3])]))
+        for x in history if isinstance(x, dict)
+    ]
     prompt = (
         "आप अनुभवी हिंदी विज्ञान पत्रकार और IndicF5-अनुकूल कथावाचक हैं। चैनल केवल अंतरिक्ष नहीं, पूरे विज्ञान क्षेत्र की ताज़ा खबरें कवर करता है: भौतिकी, जीवविज्ञान, चिकित्सा, रसायन, जलवायु, पृथ्वी-विज्ञान, रोबोटिक्स, कृत्रिम बुद्धिमत्ता, ऊर्जा, सामग्री-विज्ञान, गणित और अंतरिक्ष विज्ञान। शोध में सबसे नया, महत्वपूर्ण और दर्शकों के लिए उपयोगी विषय चुनें। "
         "IndicF5 के लिए ऐसी स्वाभाविक हिंदी narration लिखें जिसकी अवधि विषय के अनुसार हो; कोई अधिकतम समय या शब्द-सीमा नहीं है। कम से कम 125 शब्द। कोई अधिकतम शब्द-सीमा नहीं। विषय की जटिलता और जरूरी तथ्यों के अनुसार जितनी narration स्वाभाविक रूप से आवश्यक हो उतनी लिखें; केवल शब्द बढ़ाने के लिए दोहराव न करें। छोटे वाक्य, आमतौर पर 8-14 शब्द; सरल बोलचाल की देवनागरी हिंदी; एक वाक्य में एक विचार। कठिन संयुक्ताक्षर, लंबे अंग्रेज़ी शब्द, अंग्रेज़ी संक्षिप्त रूप, कोष्ठक, स्लैश, इमोजी, बुलेट और दृश्य निर्देश न लिखें। वैज्ञानिक नामों का आसान देवनागरी उच्चारण दें। अंक, तारीख और इकाइयाँ शब्दों में लिखें। अनावश्यक अल्पविराम न लगाएँ। "
@@ -137,8 +176,10 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
             if words < 125: raise ValueError(f"IndicF5 narration must contain at least 125 words; got {words}. There is no maximum word limit.")
             sentences = [x.strip() for x in re.split(r"(?<=[।?!])\s*", obj["narration"]) if x.strip()]
             longest_sentence = max((len(x.split()) for x in sentences), default=0)
-            if longest_sentence > 20: raise ValueError(f"IndicF5 sentence too long: {longest_sentence} words; keep each sentence at 8-14 words and never over 20.")
-            if _topic_is_duplicate(obj["topic"], history): raise ValueError("Gemini selected a previously published or near-duplicate topic.")
+            # No maximum sentence-length or total-word cap: narration is accepted once it has
+            # at least 125 words. Short sentences remain a writing preference, not a validator.
+            if _topic_is_duplicate(obj["topic"], history, obj.get("title", ""), obj.get("source_urls", [])):
+                raise ValueError("Gemini selected a previously published story, source article, or near-duplicate event.")
             if not isinstance(obj.get("hashtags"), list): raise ValueError("hashtags must be a JSON array.")
             obj["model_used"] = model
             obj["narration_word_count"] = words
@@ -352,15 +393,27 @@ def record_published_topic(script: dict, facebook_video_id: str) -> None:
 
 def discover_unique_script(published_history: list[dict] | None = None) -> tuple[dict, dict]:
     history = published_history or []
+    rejected_candidates = []
     last = None
-    for attempt in range(3):
+    for attempt in range(5):
         try:
-            research = exa_topic([str(x.get("topic", "")) for x in history if isinstance(x, dict)])
+            excluded = [
+                " | ".join(filter(None, [str(x.get("topic", "")), str(x.get("title", "")),
+                                        " ".join(str(u) for u in (x.get("source_urls") or [])[:3])]))
+                for x in history if isinstance(x, dict)
+            ] + rejected_candidates
+            research = exa_topic(excluded)
             return research, make_script(research, history)
         except Exception as exc:
-            last = exc; print("TOPIC_DISCOVERY_RETRY:", attempt + 1, type(exc).__name__, str(exc)[:200], flush=True)
-            if attempt < 2: time.sleep(10)
-    raise RuntimeError("Could not discover a new science topic and valid narration after 3 rounds.") from last
+            last = exc
+            message = str(exc)
+            print("TOPIC_DISCOVERY_RETRY:", attempt + 1, type(exc).__name__, message[:200], flush=True)
+            if "previously published" in message.lower() and "research" in locals():
+                rejected_candidates.extend(
+                    str(x.get("title", "")) for x in research.get("results", []) if x.get("title")
+                )
+            if attempt < 4: time.sleep(10)
+    raise RuntimeError("Could not discover a new science topic and valid narration after 5 rounds.") from last
 
 def nasa_items(query: str, media_type: str, page: int = 1):
     data = get_json(NASA_SEARCH, params={"q": query, "media_type": media_type, "page_size": 100, "page": page})
