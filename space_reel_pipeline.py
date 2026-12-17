@@ -726,12 +726,13 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
 
 
 def _gemini_cookie_list(raw: str) -> list[dict]:
-    """Accept a browser-exported JSON cookie array or a raw Cookie header."""
+    """Parse browser JSON exports, Netscape cookies.txt files, or a Cookie header."""
     import http.cookies
     raw = (raw or "").strip()
     if not raw:
         return []
-    parsed = None
+
+    # Browser extensions commonly export a JSON array (or a wrapper object).
     try:
         parsed = json.loads(raw)
     except Exception:
@@ -761,8 +762,46 @@ def _gemini_cookie_list(raw: str) -> list[dict]:
                 cookie["sameSite"] = same_site.capitalize()
             output.append(cookie)
         return output
+
+    # Netscape cookies.txt: domain, include-subdomains, path, secure,
+    # expiry, name and value are tab-separated. #HttpOnly_ is a domain prefix,
+    # not a comment, and must be retained as the cookie's httpOnly flag.
+    netscape = []
+    for line in raw.splitlines():
+        line = line.strip("\\r")
+        if not line or line.startswith("#") and not line.startswith("#HttpOnly_"):
+            continue
+        http_only = line.startswith("#HttpOnly_")
+        if http_only:
+            line = line[len("#HttpOnly_"):]
+        fields = line.split("\\t")
+        if len(fields) != 7:
+            continue
+        domain, include_subdomains, path, secure, expiry, name, value = fields
+        if not domain or not name:
+            continue
+        cookie = {
+            "name": name, "value": value, "domain": domain,
+            "path": path or "/", "secure": secure.upper() == "TRUE",
+            "httpOnly": http_only,
+        }
+        try:
+            expires = int(expiry)
+            if expires > 0:
+                cookie["expires"] = expires
+        except (TypeError, ValueError):
+            pass
+        netscape.append(cookie)
+    if netscape:
+        return netscape
+
+    # Last fallback: a raw HTTP Cookie header.
+    header = raw.removeprefix("Cookie:").strip()
     jar = http.cookies.SimpleCookie()
-    jar.load(raw.removeprefix("Cookie:").strip())
+    try:
+        jar.load(header)
+    except Exception:
+        return []
     return [
         {"name": name, "value": morsel.value, "domain": ".google.com",
          "path": "/", "secure": True, "httpOnly": False}
