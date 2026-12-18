@@ -283,6 +283,19 @@
         "https://www.nature.com/articles/s44172-026-00832-z"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव",
+      "topic_category": "मुक्त इलेक्ट्रॉन और प्रकाश कणों के बीच क्वांटम उलझाव",
+      "science_branch_id": "interdisciplinary_emerging",
+      "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+      "science_subbranch": "क्वांटम सूचना विज्ञान",
+      "title": "इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव",
+      "selected_at": "2026-12-18T13:45:32.389730+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41567-026-03508-9"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
