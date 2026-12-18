@@ -1,18 +1,7 @@
-name: Facebook and Instagram Token Audit + Profile Live API Probe
+name: Facebook and Instagram Asset and Token Audit
 
 on:
   workflow_dispatch:
-    inputs:
-      profile_live_api_test:
-        description: "Create an UNPUBLISHED Profile Live API test object (no public broadcast or RTMP stream)"
-        required: true
-        default: false
-        type: boolean
-      profile_live_video_id:
-        description: "Existing personal Profile Live Video ID to test read-only comments access (leave blank to skip)"
-        required: false
-        default: ""
-        type: string
 
 permissions:
   contents: read
@@ -21,16 +10,12 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: YT_TOKEN_ID
     steps:
-      - name: Facebook Pages, Instagram and optional Profile Live API audit
+      - name: Facebook Pages, Instagram accounts, permissions and token expiry audit
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
-          PROFILE_LIVE_API_TEST: ${{ inputs.profile_live_api_test }}
-          PROFILE_LIVE_VIDEO_ID: ${{ inputs.profile_live_video_id }}
-          YT_CLIENT_SECRETS_JSON: ${{ secrets.JSON1 }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_TOKEN }}
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
         run: |
           python - <<'PY'
           import json, os, sys, urllib.parse, urllib.request, urllib.error
@@ -38,7 +23,7 @@ jobs:
           TOKEN = os.getenv("FB_TOKEN", "").strip()
           BASE = "https://graph.facebook.com/v27.0"
           if not TOKEN:
-              print("FATAL: FB_TOKEN is empty or unavailable in GitHub Environment YT_TOKEN_ID.")
+              print("FATAL: FB_TOKEN is empty or unavailable in GitHub Actions secrets.")
               sys.exit(1)
 
           def request(path, params=None, token=None):
@@ -73,34 +58,6 @@ jobs:
               if e.get("message"): bits.append(str(e["message"]))
               if e.get("fbtrace_id"): bits.append("fbtrace_id=" + str(e["fbtrace_id"]))
               return " | ".join(bits) or "Unknown API error"
-
-          def post_request(path, params=None, token=None):
-              # POST helper for the explicitly confirmed, UNPUBLISHED Profile Live API probe.
-              q = dict(params or {})
-              q["access_token"] = token or TOKEN
-              body = urllib.parse.urlencode(q).encode("utf-8")
-              req = urllib.request.Request(
-                  BASE + path, data=body,
-                  headers={"Accept": "application/json", "Content-Type": "application/x-www-form-urlencoded"},
-                  method="POST",
-              )
-              try:
-                  with urllib.request.urlopen(req, timeout=35) as response:
-                      return response.status, json.loads(response.read().decode("utf-8"))
-              except urllib.error.HTTPError as exc:
-                  try:
-                      body = json.loads(exc.read().decode("utf-8"))
-                  except Exception:
-                      body = {}
-                  e = body.get("error", {})
-                  return exc.code, {"_error": {
-                      "message": e.get("message", "Meta Graph API request failed"),
-                      "type": e.get("type"), "code": e.get("code"),
-                      "error_subcode": e.get("error_subcode"),
-                      "fbtrace_id": e.get("fbtrace_id")
-                  }}
-              except Exception as exc:
-                  return 0, {"_error": {"message": type(exc).__name__}}
 
           def paged(path, params=None, token=None):
               items, next_url = [], None
@@ -138,10 +95,44 @@ jobs:
                   print("      " + error_text(data))
 
           print("=" * 76)
-          print("META FACEBOOK + INSTAGRAM TOKEN AUDIT | OPTIONAL PROFILE LIVE API PROBE")
-          print("Default mode is read-only. The optional probe creates only an UNPUBLISHED Live Video object; it does not send RTMP or start a public broadcast.")
+          print("META FACEBOOK + INSTAGRAM ASSET & TOKEN AUDIT")
+          print("Read-only audit only. No posts, uploads, edits, deletes, schedules, or Live objects are created.")
           print("=" * 76)
 
+          print("\n[0] FB_TOKEN EXPIRY / DEBUG TOKEN")
+          app_id = os.getenv("META_APP_ID", "").strip()
+          app_secret = os.getenv("META_APP_SECRET", "").strip()
+          if app_id and app_secret:
+              app_access_token = app_id + "|" + app_secret
+              ds, dd = request("/debug_token", {"input_token": TOKEN}, app_access_token)
+              debug = dd.get("data", {}) if ds == 200 else {}
+              if ds == 200 and debug:
+                  from datetime import datetime, timezone
+                  print("Debug token API: PASS")
+                  print("Token valid: {}".format(debug.get("is_valid", "not returned")))
+                  print("Token type: {}".format(debug.get("type", "not returned")))
+                  print("App ID matches configured META_APP_ID: {}".format(str(debug.get("app_id", "")) == app_id))
+                  print("Token user ID: {}".format(debug.get("user_id", "not returned")))
+                  expires_at = int(debug.get("expires_at") or 0)
+                  data_expires = int(debug.get("data_access_expires_at") or 0)
+                  now = int(datetime.now(timezone.utc).timestamp())
+                  if expires_at:
+                      print("Token expires (UTC): " + datetime.fromtimestamp(expires_at, timezone.utc).isoformat())
+                      print("Token expires (runner local time): " + datetime.fromtimestamp(expires_at, timezone.utc).astimezone().isoformat())
+                      print("Days remaining: {:.2f}".format((expires_at-now)/86400))
+                  else:
+                      print("Token expiry: NEVER / NOT RETURNED by Meta (expires_at=0)")
+                  if data_expires:
+                      print("Data access expires (UTC): " + datetime.fromtimestamp(data_expires, timezone.utc).isoformat())
+                      print("Data access days remaining: {:.2f}".format((data_expires-now)/86400))
+                  print("Debug-reported scopes: " + ", ".join(debug.get("scopes", [])))
+                  print("Granular target IDs returned: {}".format(len(debug.get("granular_scopes", []))))
+              else:
+                  print("Debug token API: FAILED — " + error_text(dd))
+          else:
+              print("Token expiry: NOT CHECKED — META_APP_ID and/or META_APP_SECRET GitHub Actions secrets are not configured.")
+              print("Add your Meta App ID as META_APP_ID and App Secret as META_APP_SECRET to enable exact expiry.")
+          
           status, me = request("/me", {"fields":"id,name"})
           if status != 200 or not me.get("id"):
               print("USER TOKEN CHECK: FAILED — " + error_text(me))
@@ -168,70 +159,22 @@ jobs:
               print("PERMISSION LIST FAILED: " + error_text(p))
           granted_set = set(granted)
 
-          print("\n[3] PERSONAL PROFILE LIVE VIDEO API TEST")
-          if os.getenv("PROFILE_LIVE_API_TEST", "false").strip().lower() == "true":
-              print("Explicit confirmation received: attempting POST /me/live_videos with status=UNPUBLISHED.")
-              print("No RTMP stream will be connected; this test must not start a public broadcast.")
-              probe_status, probe_data = post_request(
-                  "/me/live_videos",
-                  {
-                      "title": "GOT Profile Live API Test (Unpublished)",
-                      "description": "Unpublished API capability check only. No public broadcast or RTMP stream is started.",
-                      "status": "UNPUBLISHED",
-                      "stream_type": "REGULAR",
-                  },
-              )
-              if probe_status == 200 and probe_data.get("id"):
-                  print("PROFILE LIVE API CREATE: PASS — Meta accepted the unpublished Profile Live creation request.")
-                  print("Returned Live Video ID: " + str(probe_data["id"]))
-                  print("RTMP ingest details: received/omitted by Meta; values are intentionally not displayed or used.")
-                  print("INTERPRETATION: Profile Live API creation is permitted for this token. This does not yet prove RTMP ingest or a public Live broadcast.")
-              else:
-                  print("PROFILE LIVE API CREATE: FAILED — " + error_text(probe_data))
-                  print("INTERPRETATION: Meta rejected the unpublished Profile Live creation request. Check publish_video permission, Live Video API access, token type, and profile eligibility.")
-          else:
-              print("PROFILE LIVE API CREATE: SKIPPED — set profile_live_api_test=true to run the explicitly confirmed unpublished API probe.")
-
-          print("\n[3B] PERSONAL PROFILE LIVE COMMENTS READ-ONLY API PROBE")
-          live_video_id = os.getenv("PROFILE_LIVE_VIDEO_ID", "").strip()
-          if not live_video_id:
-              print("PROFILE LIVE COMMENTS API: SKIPPED — provide an existing personal Profile Live Video ID in the workflow input.")
-              print("This probe is read-only: GET /{live-video-id}/comments; it does not create, edit, or publish anything.")
-          elif not live_video_id.isdigit():
-              print("PROFILE LIVE COMMENTS API: SKIPPED — the supplied Live Video ID must contain digits only.")
-          else:
-              comments_status, comments_data = request(
-                  "/" + live_video_id + "/comments",
-                  {"fields":"id", "limit":1, "summary":"true"},
-              )
-              if comments_status == 200:
-                  summary = comments_data.get("summary") or {}
-                  total = summary.get("total_count")
-                  returned = len(comments_data.get("data", []))
-                  print("PROFILE LIVE COMMENTS API: PASS — Meta accepted the read-only comments request.")
-                  print("Comments returned in sample: {}".format(returned))
-                  print("Total count reported by Meta: {}".format(total if total is not None else "(not supplied)"))
-                  print("INTERPRETATION: This confirms this token can read the comments edge for this exact Live Video ID; it does not guarantee access to every Profile Live or future Live.")
-              else:
-                  print("PROFILE LIVE COMMENTS API: FAILED — " + error_text(comments_data))
-                  print("INTERPRETATION: Meta rejected this comments request for this Live Video ID/token. Do not assume Profile Live comment ingestion is supported.")
           checks = [
               ("Facebook Page discovery", "pages_show_list"),
               ("Facebook Page engagement/read", "pages_read_engagement"),
               ("Facebook Page publishing", "pages_manage_posts"),
-              ("Facebook personal Profile Live Video publishing", "publish_video"),
               ("Instagram basic/profile access", "instagram_basic"),
               ("Instagram content publishing", "instagram_content_publish"),
               ("Business Portfolio asset discovery", "business_management"),
           ]
-          print("\n[4] REQUIRED SCOPE CHECK")
+          print("\n[3] REQUIRED SCOPE CHECK")
           for label, scope in checks:
               print("  {} [{}]: {}".format(label, scope, "GRANTED" if scope in granted_set else "MISSING"))
 
           # Request Page access tokens internally for per-Page checks. Never print or persist them.
           page_fields = "id,name,category,tasks,access_token,instagram_business_account{id,username,name,media_count}"
           pages, status, pdata = paged("/me/accounts", {"fields":page_fields, "limit":100})
-          print("\n[5] FACEBOOK PAGES")
+          print("\n[4] FACEBOOK PAGES")
           if status != 200:
               print("Page discovery FAILED: " + error_text(pdata))
               print("No Page count can be confirmed from this run.")
@@ -298,7 +241,7 @@ jobs:
                   print("    LINKED INSTAGRAM: NOT RETURNED")
                   print("      Possible explanations: no linked professional IG, personal IG, missing scope, or Meta did not expose the field.")
 
-          print("\n[6] INSTAGRAM ACCOUNTS LINKED TO ACCESSIBLE FACEBOOK PAGES")
+          print("\n[5] INSTAGRAM ACCOUNTS LINKED TO ACCESSIBLE FACEBOOK PAGES")
           print("Unique linked professional Instagram accounts: {}".format(len(ig_by_id)))
           if ig_by_id:
               for n, ig in enumerate(ig_by_id.values(), 1):
@@ -308,7 +251,7 @@ jobs:
           else:
               print("  None returned through the Page-linked Instagram field.")
 
-          print("\n[7] BUSINESS PORTFOLIOS AND INSTAGRAM ASSETS")
+          print("\n[6] BUSINESS PORTFOLIOS AND INSTAGRAM ASSETS")
           business_count = 0
           if "business_management" not in granted_set:
               print("Skipped: business_management scope is missing.")
@@ -341,7 +284,7 @@ jobs:
                                   asset.get("username") or asset.get("name") or "(unknown)",
                                   aid or "(not returned)", asset.get("account_type") or "(not returned)"))
 
-          print("\n[8] PUBLISHING READINESS — WHAT THIS AUDIT CAN CONFIRM")
+          print("\n[7] PUBLISHING READINESS — WHAT THIS AUDIT CAN CONFIRM")
           for scope in ["pages_show_list","pages_read_engagement","pages_manage_posts","publish_video","instagram_basic","instagram_content_publish"]:
               print("  {}: {}".format(scope, "GRANTED" if scope in granted_set else "MISSING"))
           print("  Facebook Pages discovered: {}".format(len(page_ids_seen)))
@@ -351,177 +294,10 @@ jobs:
           print("- Granted scopes above belong to the USER token; they are not separate scopes granted independently to each Page.")
           print("- Page tasks are listed separately for every Page. CREATE_CONTENT is a Page task and does NOT replace pages_manage_posts.")
           print("- Page video endpoint read check only confirms read access. It does NOT prove publishing will succeed.")
-          print("- Profile Live API probe, when explicitly enabled, creates only an UNPUBLISHED Live Video object and does not send RTMP; it confirms API creation permission, not a completed public broadcast.")
           print("- No test post, public Live broadcast, upload, schedule, edit, or delete is attempted.")
           print("- Instagram count covers professional accounts discoverable through linked Pages and Business-owned assets, not ordinary personal Instagram profiles.")
           print("- If an endpoint is denied, the report shows the Meta API error; that is not automatically proof the asset does not exist.")
           print("\nSECURITY")
           print("- FB_TOKEN and Page Access Tokens are never printed.")
           print("- Tokens are used only in memory and are never printed.")
-          print("\n[9] GOOGLE / YOUTUBE OAUTH AUDIT")
-          print("Mode: read-only. Uses JSON1 OAuth client + YT_TOKEN refresh token.")
-          raw_client = os.getenv("YT_CLIENT_SECRETS_JSON", "").strip()
-          raw_refresh = os.getenv("YT_REFRESH_TOKEN", "").strip()
-          try:
-              client_json = json.loads(raw_client) if raw_client else {}
-          except Exception:
-              client_json = {}
-          oauth_client = client_json.get("installed") or client_json.get("web") or {}
-          client_id = oauth_client.get("client_id")
-          client_secret = oauth_client.get("client_secret")
-          token_uri = oauth_client.get("token_uri") or "https://oauth2.googleapis.com/token"
-          print("JSON1 OAuth client JSON: " + ("PRESENT + VALID STRUCTURE" if client_id and client_secret else "MISSING / INVALID"))
-          print("YT_TOKEN refresh token: " + ("PRESENT" if raw_refresh else "MISSING"))
-          google_access_token = None
-          google_scopes = set()
-          if client_id and client_secret and raw_refresh:
-              token_payload = urllib.parse.urlencode({
-                  "client_id": client_id,
-                  "client_secret": client_secret,
-                  "refresh_token": raw_refresh,
-                  "grant_type": "refresh_token",
-              }).encode("utf-8")
-              token_req = urllib.request.Request(
-                  token_uri, data=token_payload,
-                  headers={"Content-Type":"application/x-www-form-urlencoded"},
-                  method="POST",
-              )
-              try:
-                  with urllib.request.urlopen(token_req, timeout=30) as response:
-                      token_result = json.loads(response.read().decode("utf-8"))
-                  google_access_token = token_result.get("access_token")
-                  print("JSON1 + YT_TOKEN refresh: " + ("PASS" if google_access_token else "FAIL — no access token returned"))
-              except urllib.error.HTTPError as exc:
-                  try:
-                      err = json.loads(exc.read().decode("utf-8"))
-                  except Exception:
-                      err = {}
-                  print("JSON1 + YT_TOKEN refresh: FAIL — HTTP {} ({})".format(exc.code, err.get("error", "OAuth error")))
-                  print("Interpretation: refresh token may belong to another OAuth client, be expired/revoked, or have invalid credentials.")
-              except Exception as exc:
-                  print("JSON1 + YT_TOKEN refresh: ERROR — " + type(exc).__name__)
-          else:
-              print("Google OAuth refresh: SKIPPED — both valid JSON1 and YT_TOKEN are required.")
-
-          def google_get(url, access_token):
-              req = urllib.request.Request(url, headers={
-                  "Authorization": "Bearer " + access_token,
-                  "Accept": "application/json",
-              })
-              try:
-                  with urllib.request.urlopen(req, timeout=30) as response:
-                      body = response.read().decode("utf-8")
-                      return response.status, json.loads(body) if body else {}
-              except urllib.error.HTTPError as exc:
-                  try:
-                      body = json.loads(exc.read().decode("utf-8"))
-                  except Exception:
-                      body = {}
-                  err = body.get("error", {})
-                  return exc.code, {"_message": err.get("message", "Google API request failed"),
-                                    "_reason": ",".join(x.get("reason","") for x in err.get("errors",[]) if isinstance(x,dict))}
-              except Exception as exc:
-                  return 0, {"_message": type(exc).__name__}
-
-          def google_probe(label, url, token, success_note):
-              st, data = google_get(url, token)
-              if st == 200:
-                  print("  {}: PASS — {}".format(label, success_note(data)))
-              else:
-                  print("  {}: FAIL — HTTP {} — {}".format(label, st, data.get("_message", "API error")))
-                  if data.get("_reason"):
-                      print("    API reason: " + data["_reason"])
-              return st, data
-
-          if google_access_token:
-              # Ask Google's tokeninfo endpoint for the scopes actually attached to this access token.
-              info_status, info = google_get(
-                  "https://oauth2.googleapis.com/tokeninfo?" +
-                  urllib.parse.urlencode({"access_token": google_access_token}),
-                  google_access_token,
-              )
-              # tokeninfo is a public diagnostic endpoint; some deployments reject Bearer auth,
-              # so retry without Authorization if needed.
-              if info_status != 200:
-                  try:
-                      info_url = "https://oauth2.googleapis.com/tokeninfo?" + urllib.parse.urlencode({"access_token": google_access_token})
-                      with urllib.request.urlopen(info_url, timeout=25) as response:
-                          info = json.loads(response.read().decode("utf-8"))
-                          info_status = response.status
-                  except Exception:
-                      info_status = 0
-              if info_status == 200:
-                  google_scopes = set(str(info.get("scope", "")).split())
-                  print("Google tokeninfo: PASS — actual granted scopes returned.")
-                  print("Google granted scopes:")
-                  for scope in sorted(google_scopes):
-                      print("  - " + scope)
-              else:
-                  print("Google tokeninfo: FAILED — granted scopes could not be retrieved.")
-
-              print("\n[10] YOUTUBE API READ TESTS")
-              yt_base = "https://www.googleapis.com/youtube/v3"
-              channel_status, channel_data = google_probe(
-                  "YouTube channel identity/read",
-                  yt_base + "/channels?part=id%2Csnippet%2CcontentDetails&mine=true",
-                  google_access_token,
-                  lambda d: "authenticated channel records returned: {}".format(len(d.get("items", []))),
-              )
-              google_probe(
-                  "YouTube Live broadcasts list (read-only)",
-                  yt_base + "/liveBroadcasts?part=id%2Cstatus&mine=true&maxResults=5",
-                  google_access_token,
-                  lambda d: "broadcast records visible: {}".format(len(d.get("items", []))),
-              )
-
-              print("\n[11] YOUTUBE ANALYTICS READ TEST")
-              from datetime import date, timedelta
-              end_day = date.today() - timedelta(days=2)
-              start_day = end_day - timedelta(days=27)
-              analytics_url = "https://youtubeanalytics.googleapis.com/v2/reports?" + urllib.parse.urlencode({
-                  "ids":"channel==MINE",
-                  "startDate":start_day.isoformat(),
-                  "endDate":end_day.isoformat(),
-                  "metrics":"views",
-              })
-              google_probe(
-                  "YouTube Analytics reports.query",
-                  analytics_url,
-                  google_access_token,
-                  lambda d: "analytics response received; rows: {}".format(len(d.get("rows", []))),
-              )
-
-              print("\n[12] GOOGLE CLOUD SCOPE / PROJECT VISIBILITY")
-              cloud_scope = "https://www.googleapis.com/auth/cloud-platform"
-              print("  cloud-platform scope: " + ("GRANTED" if cloud_scope in google_scopes else "MISSING"))
-              if cloud_scope in google_scopes:
-                  google_probe(
-                      "Cloud Resource Manager project list (read-only)",
-                      "https://cloudresourcemanager.googleapis.com/v1/projects?pageSize=1",
-                      google_access_token,
-                      lambda d: "projects visible to this identity: {}".format(len(d.get("projects", []))),
-                  )
-              else:
-                  print("  Project-list test: SKIPPED — cloud-platform scope not granted.")
-          else:
-              print("YouTube, Analytics and Cloud API probes: SKIPPED — OAuth refresh did not succeed.")
-
-          print("\n[13] GOOGLE / YOUTUBE SCOPE INTERPRETATION")
-          for scope in [
-              "https://www.googleapis.com/auth/youtube",
-              "https://www.googleapis.com/auth/youtube.force-ssl",
-              "https://www.googleapis.com/auth/youtube.upload",
-              "https://www.googleapis.com/auth/youtube.readonly",
-              "https://www.googleapis.com/auth/yt-analytics.readonly",
-              "https://www.googleapis.com/auth/yt-analytics-monetary.readonly",
-              "https://www.googleapis.com/auth/cloud-platform",
-          ]:
-              print("  {}: {}".format(scope, "GRANTED" if scope in google_scopes else "MISSING"))
-          print("IMPORTANT: OAuth scope presence is not proof that every API operation is enabled or allowed.")
-          print("YouTube upload/write permission is inferred from granted scopes only; no upload or write operation is attempted.")
-          print("Analytics and Cloud endpoint failures may mean API not enabled, account lacks access, or project/IAM configuration is missing.")
-          print("SECURITY: Google access token, refresh token, client secret and Page tokens are never printed or saved.")
-          print("No YouTube video, playlist, live broadcast, comment, or channel setting is created, edited, or deleted.")
-          print("- The optional Profile Live probe is disabled by default and requires explicit workflow-dispatch confirmation.")
-          print("=" * 76)
           PY
