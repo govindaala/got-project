@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Secret-safe diagnostics for the Instagram Reel resumable upload flow."""
-import base64, datetime as dt, hashlib, json, os, pathlib, re, subprocess, time
+import base64, datetime as dt, hashlib, json, os, pathlib, re, struct, subprocess, time
 from urllib.parse import urlsplit
 import requests
 
@@ -87,6 +87,91 @@ def graph_get(session, base, path, token, **params):
     params["access_token"] = token
     return request_checked(session, "GET", base+path, stage="GRAPH_GET "+path,
                            params=params, timeout=(20, 90))
+
+
+def mp4_atom_report(path):
+    data = pathlib.Path(path).read_bytes()
+    atoms = []
+    pos = 0
+    while pos + 8 <= len(data):
+        size = struct.unpack(">I", data[pos:pos+4])[0]
+        kind = data[pos+4:pos+8].decode("latin1")
+        header = 8
+        if size == 1:
+            if pos + 16 > len(data): break
+            size = struct.unpack(">Q", data[pos+8:pos+16])[0]
+            header = 16
+        elif size == 0:
+            size = len(data) - pos
+        if size < header or pos + size > len(data): break
+        atoms.append({"type": kind, "offset": pos, "size": size})
+        pos += size
+        if kind == "mdat": break
+    kinds = [x["type"] for x in atoms]
+    return {
+        "top_level_atoms": atoms[:8],
+        "moov_before_mdat": "moov" in kinds and "mdat" in kinds and kinds.index("moov") < kinds.index("mdat"),
+        "edit_list_atom_present": b"elst" in data,
+    }
+
+
+def normalize_for_instagram(source):
+    global STAGE
+    STAGE = "INSTAGRAM_MEDIA_NORMALIZATION"
+    source = pathlib.Path(source)
+    target = source.parent / "instagram_upload_ready.mp4"
+    source_atoms = mp4_atom_report(source)
+    command = [
+        "ffmpeg", "-hide_banner", "-y", "-i", str(source),
+        "-map", "0:v:0", "-map", "0:a:0?",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+        "-pix_fmt", "yuv420p", "-profile:v", "high", "-level:v", "4.1",
+        "-r", "30", "-fps_mode", "cfr",
+        "-x264-params", "open-gop=0:keyint=60:min-keyint=60:scenecut=0",
+        "-movflags", "+faststart", "-use_editlist", "0",
+    ]
+    has_audio = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=index", "-of", "csv=p=0", str(source)],
+        capture_output=True, text=True, check=True
+    ).stdout.strip()
+    if has_audio:
+        command += ["-c:a", "aac", "-profile:a", "aac_low", "-ar", "48000", "-ac", "2",
+                    "-b:a", "128k", "-af", "apad", "-shortest"]
+    else:
+        command += ["-an"]
+    command.append(str(target))
+    result = subprocess.run(command, capture_output=True, text=True)
+    if result.returncode != 0:
+        raise RuntimeError("FFmpeg Instagram normalization failed: " + result.stderr[-3500:])
+    probe = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries",
+         "format=duration,format_name,bit_rate:stream=codec_type,codec_name,profile,pix_fmt,width,height,r_frame_rate,avg_frame_rate,bit_rate,sample_rate,channels,duration",
+         "-of", "json", str(target)], capture_output=True, text=True, check=True
+    )
+    normalized = json.loads(probe.stdout)
+    video_streams = [x for x in normalized.get("streams", []) if x.get("codec_type") == "video"]
+    audio_streams = [x for x in normalized.get("streams", []) if x.get("codec_type") == "audio"]
+    if len(video_streams) != 1:
+        raise RuntimeError("Normalized MP4 must contain exactly one video stream.")
+    v = video_streams[0]
+    if v.get("codec_name") != "h264" or v.get("pix_fmt") != "yuv420p":
+        raise RuntimeError("Normalized video is not H.264 yuv420p.")
+    if len(audio_streams) > 1:
+        raise RuntimeError("Normalized MP4 contains more than one audio stream.")
+    if audio_streams:
+        a = audio_streams[0]
+        if a.get("codec_name") != "aac" or int(a.get("sample_rate", 0)) != 48000 or int(a.get("channels", 0)) != 2:
+            raise RuntimeError("Normalized audio is not AAC 48 kHz stereo.")
+    atoms = mp4_atom_report(target)
+    if not atoms["moov_before_mdat"]:
+        raise RuntimeError("Normalized MP4 does not have moov before mdat.")
+    if atoms["edit_list_atom_present"]:
+        raise RuntimeError("Normalized MP4 still contains an edit-list atom (elst).")
+    duration = float(normalized.get("format", {}).get("duration", 0) or 0)
+    if not 5 <= duration <= 180:
+        raise RuntimeError("Normalized MP4 duration is outside 5-180 seconds: %.3f" % duration)
+    return target, normalized, {"source_atoms": source_atoms, "normalized_atoms": atoms}
+
 
 def main():
     global STAGE
