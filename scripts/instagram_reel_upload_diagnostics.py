@@ -277,12 +277,35 @@ def main():
     save()
     if not creation_id or parsed.scheme != "https" or parsed.hostname != "rupload.facebook.com" or not parsed.path.startswith("/ig-api-upload/"):
         raise RuntimeError("Meta did not return a valid rupload.facebook.com upload URI.")
-    headers = {"Authorization":"OAuth "+page_token,"offset":"0","file_size":str(size),
-               "Content-Length":str(size),"Content-Type":"application/octet-stream"}
+    # Match Meta's local-Reel binary-upload example: Page Access Token,
+    # OAuth authorization, offset, file_size and application/octet-stream.
+    # Let requests derive Content-Length from this real seekable file handle;
+    # do not send a manually-computed Content-Length alongside a streamed body.
+    headers = {"Authorization":"OAuth "+page_token, "offset":"0",
+               "file_size":str(size), "Content-Type":"application/octet-stream"}
     STAGE = "BINARY_UPLOAD_RUPLOAD"
     with video.open("rb") as stream:
+        stream.seek(0)
+        start_position = stream.tell()
+        actual_size = os.fstat(stream.fileno()).st_size
+        if start_position != 0:
+            raise RuntimeError("Binary upload stream did not start at byte offset 0.")
+        if actual_size != size:
+            raise RuntimeError(f"Binary upload file size changed: expected={size}, actual={actual_size}.")
+        record("BINARY_UPLOAD_REQUEST_PREFLIGHT", "PASS", {
+            "offset":0, "file_size_header":size, "actual_file_size":actual_size,
+            "stream_position_before_send":start_position,
+            "content_length_mode":"requests_auto_from_seekable_file",
+            "manual_content_length_header":False,
+            "content_type":headers["Content-Type"],
+            "authorization_scheme":"OAuth",
+            "token_source":"same Page Access Token used for container creation"
+        })
         uploaded = request_checked(session, "POST", upload_uri, stage="BINARY_UPLOAD_RUPLOAD",
             data=stream, headers=headers, timeout=(30,1800))
+        bytes_consumed = stream.tell()
+    if bytes_consumed != size:
+        raise RuntimeError(f"Binary upload stream position mismatch: expected={size}, consumed={bytes_consumed}.")
     if uploaded.get("success") is not True: raise RuntimeError("Binary upload did not return success=true.")
     record("BINARY_UPLOAD_RESULT","PASS",{"bytes_sent":size,"sha256":digest,"success":True})
     STAGE = "CONTAINER_PROCESSING"
