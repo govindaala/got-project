@@ -296,6 +296,19 @@
         "https://www.nature.com/articles/s41567-026-03508-9"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी",
+      "topic_category": "क्वांटम सेंसिंग एमआरआई द्वारा अल्जाइमर मरीजों में न्यूरॉन फायरिंग की पहचान",
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch": "संज्ञानात्मक तंत्रिका विज्ञान",
+      "title": "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी",
+      "selected_at": "2026-12-18T14:44:36.235214+00:00",
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
