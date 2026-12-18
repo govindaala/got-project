@@ -397,10 +397,9 @@ jobs:
           IG_USERNAME: 'sciencewala479'
         run: |
           set -euo pipefail
-          test -n "$FB_TOKEN" || (echo "::error::FB_TOKEN missing in YT_TOKEN_ID" && exit 1)
           python - <<'PY'
           import os, pathlib, json, time, requests
-          token=os.environ["FB_TOKEN"].strip()
+          token=os.environ.get("FB_TOKEN","").strip()
           ig_access_token=os.environ.get("IG_ACCESS_TOKEN","").strip()
           public_video_url=os.environ.get("IG_PUBLIC_VIDEO_URL","").strip()
           page_id=os.environ["IG_PAGE_ID"]
@@ -495,6 +494,8 @@ jobs:
               return media_id
           failures=[]
           try:
+              if not token:
+                  raise RuntimeError("FB_TOKEN is not configured; skipping Facebook Login route.")
               accounts=graph_get(FB_BASE,"/me/accounts",token,"Meta Page discovery",fields="id,name,access_token,tasks",limit=100)
               pages=[p for p in accounts.get("data",[]) if str(p.get("id",""))==page_id]
               if len(pages)!=1:
