@@ -61,8 +61,9 @@ def record(name, result, detail=None, http_status=None, headers=None):
     save()
 
 def body_of(resp):
-    try: return redact(resp.json())
-    except Exception: return {"raw_response": redact(resp.text)}
+    # Keep the raw response for runtime use (e.g. Page access_token); record() redacts before logging.
+    try: return resp.json()
+    except Exception: return {"raw_response": resp.text}
 
 def request_checked(session, method, url, *, stage, **kwargs):
     global STAGE
