@@ -212,6 +212,20 @@ def main():
                    "h264": v.get("codec_name") == "h264", "audio_present": bool(audios)}})
     if int(v.get("height",0)) <= int(v.get("width",0)): raise RuntimeError("Media is not portrait.")
     if not 5 <= duration <= 180: raise RuntimeError(f"Media duration {duration:.2f}s is outside 5–180s.")
+    normalized_video, normalized_media, atom_report = normalize_for_instagram(video)
+    video = normalized_video
+    size = video.stat().st_size
+    hasher = hashlib.sha256()
+    with video.open("rb") as media_file:
+        for chunk in iter(lambda: media_file.read(1024 * 1024), b""):
+            hasher.update(chunk)
+    digest = hasher.hexdigest()
+    REPORT["upload_file"] = {"name": video.name, "size_bytes": size, "sha256": digest,
+                             "media_probe": normalized_media, "mp4_atoms": atom_report}
+    record("INSTAGRAM_MEDIA_NORMALIZATION", "PASS", {
+        "source_file": REPORT["media_file"], "upload_file": REPORT["upload_file"],
+        "encoding": "H.264 yuv420p, AAC 48kHz stereo when audio exists, 30fps CFR, closed GOP, faststart, no edit lists"
+    })
     script_files = list(pathlib.Path("recovered_reel").rglob("script.json"))
     if len(script_files) != 1: raise RuntimeError(f"Expected exactly one script.json; found {len(script_files)}")
     script = json.loads(script_files[0].read_text(encoding="utf-8"))
