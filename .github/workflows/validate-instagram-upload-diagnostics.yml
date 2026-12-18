@@ -1,6 +1,13 @@
 name: Validate Instagram Reel recovery diagnostics
 
 on:
+  push:
+    branches:
+      - "fix/instagram-upload-diagnostics"
+    paths:
+      - ".github/workflows/instagram-reel-recovery.yml"
+      - ".github/workflows/validate-instagram-upload-diagnostics.yml"
+      - "scripts/instagram_reel_upload_diagnostics.py"
   pull_request:
     paths:
       - ".github/workflows/instagram-reel-recovery.yml"
