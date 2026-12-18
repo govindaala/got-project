@@ -235,6 +235,19 @@
         "https://www.science.org/doi/10.1126/sciadv.aef9880"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल",
+      "topic_category": "कम नाइट्रोजन वाली मिट्टी में पौधों की मदद करने वाला सूक्ष्मजीव नेटवर्क",
+      "science_branch_id": "agriculture_food",
+      "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+      "science_subbranch": "कृषि जैव प्रौद्योगिकी",
+      "title": "नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल",
+      "selected_at": "2026-12-18T08:29:36.992443+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41586-026-11358-x"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
