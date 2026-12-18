@@ -1,0 +1,58 @@
+name: Validate Instagram Reel recovery diagnostics
+
+on:
+  push:
+    branches:
+      - "fix/instagram-upload-diagnostics"
+    paths:
+      - ".github/workflows/instagram-reel-recovery.yml"
+      - ".github/workflows/validate-instagram-upload-diagnostics.yml"
+      - "scripts/instagram_reel_upload_diagnostics.py"
+  pull_request:
+    paths:
+      - ".github/workflows/instagram-reel-recovery.yml"
+      - ".github/workflows/validate-instagram-upload-diagnostics.yml"
+      - "scripts/instagram_reel_upload_diagnostics.py"
+
+permissions:
+  contents: read
+
+jobs:
+  syntax-and-structure:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install validation dependencies
+        run: python -m pip install --disable-pip-version-check pyyaml requests
+
+      - name: Validate Python syntax
+        run: python -m py_compile scripts/instagram_reel_upload_diagnostics.py
+
+      - name: Validate workflow YAML
+        run: |
+          python - <<'PY'
+          import pathlib, yaml
+          path = pathlib.Path(".github/workflows/instagram-reel-recovery.yml")
+          data = yaml.safe_load(path.read_text(encoding="utf-8"))
+          assert isinstance(data, dict), "Workflow YAML root must be a mapping"
+          assert "jobs" in data and "recover-or-list" in data["jobs"], "Recovery job is missing"
+          print("WORKFLOW_YAML_SYNTAX_PASS")
+          PY
+
+      - name: Confirm test-only mode is safe by default
+        run: |
+          python - <<'PY'
+          import pathlib
+          text = pathlib.Path(".github/workflows/instagram-reel-recovery.yml").read_text(encoding="utf-8")
+          assert "default: true" in text[text.index("      test_upload_only:"):text.index("permissions:")]
+          assert "media_publish_called" in pathlib.Path("scripts/instagram_reel_upload_diagnostics.py").read_text(encoding="utf-8")
+          assert "TEST_UPLOAD_ONLY_COMPLETE_NOT_PUBLISHED" in pathlib.Path("scripts/instagram_reel_upload_diagnostics.py").read_text(encoding="utf-8")
+          print("TEST_ONLY_DEFAULT_SAFE_PASS")
+          PY
