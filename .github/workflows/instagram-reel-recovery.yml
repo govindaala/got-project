@@ -1,0 +1,276 @@
+name: GOT Instagram Reel Recovery Worker
+
+on:
+  workflow_dispatch:
+    inputs:
+      artifact_id:
+        description: "Artifact ID from the catalog produced when this field is left blank"
+        required: false
+        type: string
+      confirm_publish:
+        description: "Set true only when ready to publish the selected Reel to @sciencewala479"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: got-instagram-reel-recovery
+  cancel-in-progress: false
+
+jobs:
+  recover-or-list:
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install media validation tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --disable-pip-version-check requests
+
+      - name: List completed Reel artifacts or download the selected artifact
+        id: artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os, json, requests, zipfile, pathlib, io, concurrent.futures
+          repo=os.environ["REPOSITORY"]
+          token=os.environ["GH_TOKEN"]
+          selected=os.environ.get("ARTIFACT_ID","").strip()
+          api="https://api.github.com"
+          headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}
+          session=requests.Session()
+          session.headers.update(headers)
+
+          if not selected:
+              runs_url=f"{api}/repos/{repo}/actions/workflows/space-reels-production.yml/runs"
+              r=session.get(runs_url,params={"per_page":50,"status":"completed"},timeout=30)
+              r.raise_for_status()
+              runs=r.json().get("workflow_runs",[])
+              def get_artifacts(run):
+                  response=session.get(f"{api}/repos/{repo}/actions/runs/{run['id']}/artifacts",params={"per_page":100},timeout=30)
+                  response.raise_for_status()
+                  return run,response.json().get("artifacts",[])
+              found=[]
+              with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+                  for run, artifacts in pool.map(get_artifacts,runs):
+                      for a in artifacts:
+                          name=str(a.get("name",""))
+                          if name.startswith("got-space-reel-final-") and not a.get("expired",False):
+                              found.append({"artifact_id":a["id"],"name":name,"run_id":run["id"],"run_number":run.get("run_number"),"created_at":a.get("created_at"),"size_in_bytes":a.get("size_in_bytes")})
+              found.sort(key=lambda x:(x.get("created_at") or ""),reverse=True)
+              summary=pathlib.Path(os.environ["GITHUB_STEP_SUMMARY"])
+              with summary.open("a",encoding="utf-8") as f:
+                  f.write("# Completed Science Reel artifacts\n\n")
+                  f.write("Found **"+str(len(found))+"** unexpired final Reel artifact(s) in the latest "+str(len(runs))+" completed Science Reel runs.\n\n")
+                  if found:
+                      f.write("| Artifact ID | Run # | Run ID | Artifact | Size (MB) | Created (UTC) |\n|---:|---:|---:|---|---:|---|\n")
+                      for a in found:
+                          f.write(f"| `{a['artifact_id']}` | {a.get('run_number','')} | `{a['run_id']}` | {a['name']} | {a.get('size_in_bytes',0)/1048576:.1f} | {a.get('created_at','')} |\n")
+                      f.write("\n**Next:** Run this worker again, enter the chosen Artifact ID, and set Confirm publish to true.\n")
+                  else:
+                      f.write("No unexpired `got-space-reel-final-*` artifacts were found. Older artifacts may have expired.\n")
+              print("ARTIFACT_CATALOG_COUNT:",len(found))
+              for item in found: print("REEL_ARTIFACT:",json.dumps(item,ensure_ascii=False))
+              with open(os.environ["GITHUB_OUTPUT"],"a") as out: out.write("found=false\n")
+              raise SystemExit(0)
+
+          if not selected.isdigit():
+              raise SystemExit("ARTIFACT_ID must be a numeric GitHub artifact ID.")
+          meta=session.get(f"{api}/repos/{repo}/actions/artifacts/{selected}",timeout=30)
+          meta.raise_for_status()
+          artifact=meta.json()
+          if artifact.get("expired"): raise SystemExit("Selected artifact has expired.")
+          if not str(artifact.get("name","")).startswith("got-space-reel-final-"):
+              raise SystemExit("Selected artifact is not a completed Science Reel final artifact.")
+          run_id=str((artifact.get("workflow_run") or {}).get("id",""))
+          if not run_id: raise SystemExit("Artifact metadata does not contain its source workflow run.")
+          print("SELECTED_REEL_ARTIFACT:",artifact["name"],"ID:",selected,"SOURCE_RUN_ID:",run_id)
+          ledger_path=pathlib.Path("data/instagram_recovery_published.json")
+          ledger={"published":[]}
+          if ledger_path.exists():
+              ledger=json.loads(ledger_path.read_text(encoding="utf-8"))
+          if any(str(x.get("artifact_id"))==selected for x in ledger.get("published",[])):
+              raise SystemExit("DUPLICATE_GUARD: this artifact ID is already recorded as published to Instagram.")
+          download=session.get(f"{api}/repos/{repo}/actions/artifacts/{selected}/zip",timeout=(30,600))
+          download.raise_for_status()
+          root=pathlib.Path("recovered_reel")
+          root.mkdir(exist_ok=True)
+          with zipfile.ZipFile(io.BytesIO(download.content)) as z:
+              for member in z.infolist():
+                  target=(root/member.filename).resolve()
+                  if root.resolve() not in target.parents and target != root.resolve():
+                      raise SystemExit("Unsafe path in artifact ZIP; extraction refused.")
+                  if member.is_dir(): target.mkdir(parents=True,exist_ok=True)
+                  else:
+                      target.parent.mkdir(parents=True,exist_ok=True)
+                      target.write_bytes(z.read(member))
+          videos=list(root.rglob("final_space_reel.mp4"))
+          if len(videos)!=1: raise SystemExit(f"Expected exactly one final_space_reel.mp4, found {len(videos)}.")
+          video=videos[0]
+          if video.stat().st_size<100000: raise SystemExit("Selected Reel is missing or smaller than 100 KB.")
+          scripts=list(root.rglob("script.json"))
+          script={}
+          if len(scripts)==1:
+              script=json.loads(scripts[0].read_text(encoding="utf-8"))
+          elif len(scripts)>1:
+              raise SystemExit("Artifact contains multiple script.json files; refusing ambiguous caption selection.")
+          if not str(script.get("caption","")).strip():
+              raise SystemExit("Artifact script.json has no caption; refusing to publish a Reel without its caption.")
+          out=pathlib.Path(os.environ["GITHUB_OUTPUT"])
+          with out.open("a") as f:
+              f.write("found=true\n")
+              f.write("artifact_id="+selected+"\n")
+              f.write("source_run_id="+run_id+"\n")
+              f.write("video_path="+str(video)+"\n")
+          print("REEL_ARTIFACT_DOWNLOAD_PASS:",artifact["name"],"bytes=",video.stat().st_size)
+          print("REEL_TOPIC:",script.get("topic","not available"))
+          PY
+
+      - name: Validate selected Reel file
+        if: ${{ steps.artifact.outputs.found == 'true' }}
+        id: validate
+        run: |
+          set -euo pipefail
+          VIDEO="${{ steps.artifact.outputs.video_path }}"
+          test -s "$VIDEO"
+          ffprobe -v error -show_entries format=duration:stream=codec_type,width,height,codec_name -of json "$VIDEO" > reel_probe.json
+          python - <<'PY'
+          import json,pathlib
+          data=json.loads(pathlib.Path("reel_probe.json").read_text())
+          streams=data.get("streams",[])
+          video=[s for s in streams if s.get("codec_type")=="video"]
+          if len(video)!=1: raise SystemExit(f"Expected one video stream, found {len(video)}")
+          v=video[0]; w=int(v.get("width",0)); h=int(v.get("height",0))
+          duration=float(data.get("format",{}).get("duration",0))
+          if not w or not h or h<=w: raise SystemExit(f"Reel must be portrait; got {w}x{h}")
+          if duration<5 or duration>180: raise SystemExit(f"Unexpected Reel duration: {duration:.2f}s")
+          print(f"INSTAGRAM_REEL_MEDIA_PREFLIGHT: PASS; {w}x{h}; {duration:.2f}s; codec={v.get('codec_name')}")
+          PY
+
+      - name: Stop after validation when publish confirmation is off
+        if: ${{ steps.artifact.outputs.found == 'true' && inputs.confirm_publish != true }}
+        run: |
+          echo "REEL_VALIDATED_NOT_PUBLISHED: Set Confirm publish=true on a new run with the same Artifact ID to publish."
+
+      - name: Publish selected Reel to Instagram @sciencewala479 using FB_TOKEN only
+        if: ${{ steps.artifact.outputs.found == 'true' && inputs.confirm_publish == true }}
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          ARTIFACT_ID: ${{ steps.artifact.outputs.artifact_id }}
+          SOURCE_RUN_ID: ${{ steps.artifact.outputs.source_run_id }}
+          VIDEO_PATH: ${{ steps.artifact.outputs.video_path }}
+          IG_PAGE_ID: '116287034717040'
+          IG_USER_ID: '17841440365887391'
+          IG_USERNAME: 'sciencewala479'
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os,json,time,requests,pathlib,base64,datetime
+          token=os.environ.get("FB_TOKEN","").strip()
+          if not token: raise SystemExit("FB_TOKEN is missing in YT_TOKEN_ID environment.")
+          repo=os.environ["REPOSITORY"]; artifact_id=os.environ["ARTIFACT_ID"]
+          page_id=os.environ["IG_PAGE_ID"]; ig_id=os.environ["IG_USER_ID"]
+          username=os.environ["IG_USERNAME"].lower()
+          video=pathlib.Path(os.environ["VIDEO_PATH"])
+          script_files=list(pathlib.Path("recovered_reel").rglob("script.json"))
+          if len(script_files)!=1: raise SystemExit("Could not identify exactly one script.json for caption.")
+          script=json.loads(script_files[0].read_text(encoding="utf-8"))
+          caption=(str(script.get("caption","")).strip()+"\n\n"+" ".join(script.get("hashtags",[]))).strip()
+          if not caption or len(caption)>2200: raise SystemExit(f"Instagram caption invalid; length={len(caption)}")
+          base="https://graph.facebook.com/v27.0"
+          s=requests.Session()
+          def checked(resp,label):
+              try: body=resp.json()
+              except Exception: body={"response":resp.text[:1000]}
+              if not resp.ok or body.get("error") or body.get("success") is False:
+                  raise RuntimeError(f"{label}: HTTP {resp.status_code}: "+json.dumps(body,ensure_ascii=False)[:1800])
+              return body
+          def get(path,access_token,**params):
+              params["access_token"]=access_token
+              return checked(s.get(base+path,params=params,timeout=(20,90)),path)
+          accounts=get("/me/accounts",token,fields="id,name,access_token,tasks",limit=100)
+          pages=[p for p in accounts.get("data",[]) if str(p.get("id",""))==page_id]
+          if len(pages)!=1: raise SystemExit(f"Expected exactly one Page {page_id}; found {len(pages)}")
+          page=pages[0]; page_token=str(page.get("access_token","")).strip()
+          if not page_token: raise SystemExit("Meta returned no Page Access Token.")
+          tasks=page.get("tasks") or []
+          if tasks and not any(str(x).upper() in {"CREATE_CONTENT","MANAGE"} for x in tasks):
+              raise SystemExit("Target Page token lacks CREATE_CONTENT/MANAGE task: "+str(tasks))
+          linked=None
+          for edge in ("instagram_business_account","connected_instagram_account"):
+              try:
+                  result=get("/"+page_id,page_token,fields=f"{edge}{{id,username}}")
+                  account=result.get(edge) or {}
+                  if str(account.get("id",""))==ig_id and str(account.get("username","")).lower()==username:
+                      linked=account; print("INSTAGRAM_LINK_CONFIRMED:",edge); break
+              except Exception as exc:
+                  print("INSTAGRAM_LINK_EDGE_WARNING:",edge,str(exc)[:500])
+          if linked is None: raise SystemExit("Configured Page is not exposing the expected linked Instagram account @"+username)
+          details=get("/"+ig_id,page_token,fields="id,username,account_type")
+          print("INSTAGRAM_TARGET_CONFIRMED:",details.get("username"),details.get("account_type","not returned"),ig_id)
+          size=video.stat().st_size
+          start=checked(s.post(base+"/"+ig_id+"/media",data={
+              "media_type":"REELS","caption":caption,"share_to_feed":"true","upload_type":"resumable","access_token":page_token
+          },timeout=(30,120)),"Instagram resumable container creation")
+          creation_id=str(start.get("id","")).strip(); upload_uri=str(start.get("uri","")).strip()
+          if not creation_id or not upload_uri.startswith("https://rupload.facebook.com/ig-api-upload/"):
+              raise SystemExit("Meta did not return a valid Instagram resumable upload session.")
+          headers={"Authorization":"OAuth "+page_token,"offset":"0","file_size":str(size),"Content-Length":str(size),"Content-Type":"application/octet-stream"}
+          with video.open("rb") as stream:
+              uploaded=checked(s.post(upload_uri,data=stream,headers=headers,timeout=(30,1800)),"Instagram Reel binary upload")
+          if uploaded.get("success") is not True: raise SystemExit("Instagram binary upload did not return success=true.")
+          print("INSTAGRAM_BINARY_UPLOAD_PASS:",size,"bytes")
+          status="UNKNOWN"
+          for attempt in range(1,31):
+              state=get("/"+creation_id,page_token,fields="status_code,status")
+              status=str(state.get("status_code","UNKNOWN")).upper()
+              print(f"INSTAGRAM_CONTAINER_STATUS {attempt}/30:",status,state.get("status",""))
+              if status=="FINISHED": break
+              if status in {"ERROR","EXPIRED"}: raise SystemExit("Instagram container "+status+": "+str(state.get("status","")))
+              if attempt<30: time.sleep(10)
+          if status!="FINISHED": raise SystemExit("Instagram container did not reach FINISHED within five minutes.")
+          published=checked(s.post(base+"/"+ig_id+"/media_publish",data={"creation_id":creation_id,"access_token":page_token},timeout=(30,120)),"Instagram media_publish")
+          media_id=str(published.get("id","")).strip()
+          if not media_id: raise SystemExit("Instagram publish response did not contain a media ID.")
+          print("INSTAGRAM_REEL_PUBLISHED:",media_id)
+
+          # Persist an artifact-ID ledger so the same archived Reel cannot be published twice by this worker.
+          ledger_url=f"https://api.github.com/repos/{repo}/contents/data/instagram_recovery_published.json"
+          gh_headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}
+          for attempt in range(3):
+              current=requests.get(ledger_url,headers=gh_headers,params={"ref":"main"},timeout=30)
+              if current.status_code==404: ledger={"published":[]}; sha=None
+              else:
+                  current.raise_for_status(); obj=current.json()
+                  ledger=json.loads(base64.b64decode(obj["content"]).decode("utf-8")); sha=obj["sha"]
+              entries=ledger.setdefault("published",[])
+              if any(str(x.get("artifact_id"))==artifact_id for x in entries):
+                  print("INSTAGRAM_LEDGER_ALREADY_CONTAINS_ARTIFACT:",artifact_id); break
+              entries.append({"artifact_id":artifact_id,"source_run_id":os.environ["SOURCE_RUN_ID"],"instagram_media_id":media_id,"username":username,"topic":script.get("topic",""),"published_at":datetime.datetime.now(datetime.timezone.utc).isoformat()})
+              body={"message":"Record recovered Instagram Reel publication","content":base64.b64encode(json.dumps(ledger,ensure_ascii=False,indent=2).encode()).decode(),"branch":"main"}
+              if sha: body["sha"]=sha
+              update=requests.put(ledger_url,headers=gh_headers,json=body,timeout=30)
+              if update.status_code in (409,422) and attempt<2:
+                  time.sleep(5); continue
+              update.raise_for_status()
+              print("INSTAGRAM_RECOVERY_LEDGER_SAVED:",artifact_id)
+              break
+          else:
+              raise SystemExit("Instagram Reel was published, but the duplicate-prevention ledger could not be saved. Do not retry this artifact until ledger is repaired.")
+          PY
