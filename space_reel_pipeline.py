@@ -104,18 +104,22 @@ def _gemini_client():
 
 
 def _gemini_models() -> list[str]:
-    models = []
-    for candidate in [os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"), "gemini-3.5-flash-lite", "gemini-3.5-flash"]:
-        candidate = candidate.strip()
-        if candidate and candidate not in models: models.append(candidate)
-    return models
+    """Use the requested fixed Gemini fallback order for Hindi script generation."""
+    return [
+        "gemini-3.7-flash",
+        "gemini-3.6-flash",
+        "gemini-3.5-flash",
+        "gemini-3.5-flash-lite",
+    ]
 
 
 def _generate_json(prompt: str, label: str) -> tuple[dict, str]:
     client = _gemini_client()
     last = None
     for model in _gemini_models():
-        for attempt in range(3):
+        # Give the primary 3.7 model three chances; move quickly through fallbacks.
+        max_attempts = 3 if model == "gemini-3.7-flash" else 1
+        for attempt in range(max_attempts):
             try:
                 result = client.models.generate_content(model=model, contents=prompt, config=types.GenerateContentConfig(response_mime_type="application/json"))
                 raw = (result.text or "").strip()
@@ -124,9 +128,11 @@ def _generate_json(prompt: str, label: str) -> tuple[dict, str]:
             except Exception as exc:
                 last = exc
                 status = getattr(exc, "code", None) or getattr(exc, "status_code", None)
-                print(f"GEMINI_{label}_FAILED:", model, "attempt", attempt + 1, "status", status, type(exc).__name__, str(exc)[:180], flush=True)
-                if attempt < 2: time.sleep(10)
-                else: break
+                print(f"GEMINI_{label}_FAILED:", model, "attempt", attempt + 1, "of", max_attempts, "status", status, type(exc).__name__, str(exc)[:180], flush=True)
+                if attempt + 1 < max_attempts:
+                    time.sleep(10)
+                else:
+                    print(f"GEMINI_{label}_FALLBACK:", model, "-> next model", flush=True)
     raise RuntimeError(f"Gemini {label} failed on all configured fallback models.") from last
 
 
@@ -347,8 +353,7 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
 
 def load_published_history() -> list[dict]:
     token = os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN", "")
-    repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got-project")
-    if not token: raise RuntimeError("GITHUB_TOKEN is required to read published-topic history.")
+    repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got-project")    if not token: raise RuntimeError("GITHUB_TOKEN is required to read published-topic history.")
     url = f"https://api.github.com/repos/{repo}/contents/data/published_science_topics.json"
     response = requests.get(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}, params={"ref": "main"}, timeout=30)
     if response.status_code == 404:
@@ -697,8 +702,7 @@ def _archive_results(query: str, media_type: str) -> list[dict]:
                     "description": doc.get("title") or identifier
                 })
         except Exception as exc:
-            print("ARCHIVE_ITEM_SKIPPED:", identifier, type(exc).__name__, flush=True)
-    return output
+            print("ARCHIVE_ITEM_SKIPPED:", identifier, type(exc).__name__, flush=True)    return output
 
 
 def _openverse_results(query: str) -> list[dict]:
@@ -1047,8 +1051,7 @@ def generate_missing_gemini_images(script: dict, media: list[dict], max_images: 
                         print("GEMINI_IMAGE_SCENE_TIMEOUT:", scene.get("scene_no"), flush=True)
                         continue
                     destination = output_dir / f"gemini_scene_{int(scene.get('scene_no') or completed+1):03d}.png"
-                    page.locator("img").nth(chosen["i"]).screenshot(path=str(destination), timeout=45000)
-                    from PIL import Image
+                    page.locator("img").nth(chosen["i"]).screenshot(path=str(destination), timeout=45000)                    from PIL import Image
                     with Image.open(destination) as image:
                         image.verify()
                     with Image.open(destination) as image:
