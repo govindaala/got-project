@@ -111,6 +111,16 @@
         "https://www.nature.com/articles/s41467-026-80731-1"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता",
+      "topic_category": "materials-science-ai-world-model",
+      "title": "एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता",
+      "selected_at": "2026-12-18T00:46:10.529671+00:00",
+      "source_urls": [
+        "https://arxiv.org/abs/2612.24987"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
