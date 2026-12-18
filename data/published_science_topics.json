@@ -121,6 +121,19 @@
         "https://arxiv.org/abs/2612.24987"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर",
+      "topic_category": "जैविक पेसमेकर और हृदय रोग उपचार",
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch": "हृदय विज्ञान",
+      "title": "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर",
+      "selected_at": "2026-12-18T01:35:37.041447+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41467-026-79370-3"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
