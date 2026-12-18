@@ -165,6 +165,19 @@
         "https://www.nature.com/articles/s41586-026-11386-7"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क",
+      "topic_category": "स्मार्ट ग्रिड स्थिरता के लिए ग्राफ न्यूरल नेटवर्क",
+      "science_branch_id": "engineering_technology",
+      "science_branch": "अभियांत्रिकी एवं प्रौद्योगिकी",
+      "science_subbranch": "स्मार्ट ग्रिड",
+      "title": "स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क",
+      "selected_at": "2026-12-18T04:44:06.929691+00:00",
+      "source_urls": [
+        "https://link.springer.com/article/10.1007/s42835-026-03023-0"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
