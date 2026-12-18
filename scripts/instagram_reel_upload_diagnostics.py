@@ -24,6 +24,7 @@ def redact(value):
         return [redact(v) for v in value]
     if isinstance(value, str):
         value = re.sub(r"(?i)(access_token|authorization|client_secret|appsecret_proof)=([^&\s]+)", r"\1=[REDACTED]", value)
+        value = re.sub(r"(https?://[^\s\"']+)\?[^\s\"']*", r"\1?[QUERY_REDACTED]", value)
         return value[:6000]
     return value
 
