@@ -1,0 +1,60 @@
+name: Science Reel PR Validation
+on:
+  pull_request:
+    paths:
+      - "space_reel_pipeline.py"
+      - "notebooks/space_reel_indicf5.ipynb"
+      - ".github/workflows/space-reels-production.yml"
+      - ".github/workflows/science-reel-pr-validation.yml"
+      - "tests/**"
+permissions:
+  contents: read
+jobs:
+  validate-science-reel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install validation dependencies
+        run: python -m pip install --disable-pip-version-check requests google-genai pyyaml
+      - name: Compile production Python
+        run: python -m py_compile space_reel_pipeline.py
+      - name: Validate notebook JSON and every Python cell
+        run: |
+          python - <<'PY'
+          import ast, json, pathlib
+          path=pathlib.Path("notebooks/space_reel_indicf5.ipynb")
+          notebook=json.loads(path.read_text(encoding="utf-8"))
+          if notebook.get("nbformat") != 4:
+              raise SystemExit("Unexpected notebook format")
+          cells=[c for c in notebook.get("cells",[]) if c.get("cell_type")=="code"]
+          if not cells:
+              raise SystemExit("No Python code cells found")
+          for index,cell in enumerate(cells,1):
+              ast.parse("".join(cell.get("source",[])),filename=f"{path}:cell-{index}")
+          print("NOTEBOOK_JSON_AND_ALL_PYTHON_CELLS: PASS; cells=",len(cells))
+          PY
+      - name: Validate workflow YAML and embedded Python
+        run: |
+          python - <<'PY'
+          import ast, pathlib, re, yaml
+          path=pathlib.Path(".github/workflows/space-reels-production.yml")
+          data=yaml.safe_load(path.read_text(encoding="utf-8"))
+          jobs=data.get("jobs",{})
+          if "publish-instagram-sciencewala" not in jobs:
+              raise SystemExit("Instagram publishing job is missing")
+          if "research-and-media" not in jobs:
+              raise SystemExit("Research job is missing")
+          checked=0
+          for job_name,job in jobs.items():
+              for step_no,step in enumerate(job.get("steps",[]),1):
+                  run=step.get("run","")
+                  for match in re.finditer(r"python\s+-\s+<<'PY'\s*\n(.*?)\nPY(?:\s|$)",run,re.S):
+                      ast.parse(match.group(1),filename=f"{path}:{job_name}:step-{step_no}")
+                      checked+=1
+          print("WORKFLOW_YAML_AND_EMBEDDED_PYTHON: PASS; embedded_scripts=",checked)
+          PY
+      - name: Run IndicF5 speech preparation unit tests
+        run: python -m unittest discover -s tests -v
