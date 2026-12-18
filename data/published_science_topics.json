@@ -270,6 +270,19 @@
         "https://www.nature.com/articles/s41467-026-80038-1"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट",
+      "topic_category": "पवन टरबाइन बेयरिंग और विद्युत सुरक्षा तकनीक",
+      "science_branch_id": "engineering_technology",
+      "science_branch": "अभियांत्रिकी एवं प्रौद्योगिकी",
+      "science_subbranch": "पवन ऊर्जा",
+      "title": "पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट",
+      "selected_at": "2026-12-18T11:55:44.222143+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s44172-026-00832-z"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
