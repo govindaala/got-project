@@ -10,6 +10,8 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    environment:
+      name: YT_TOKEN_ID
     steps:
       - name: Facebook Pages, Instagram accounts, permissions and token expiry audit
         env:
