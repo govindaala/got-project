@@ -125,7 +125,8 @@ def normalize_for_instagram(source):
         "ffmpeg", "-hide_banner", "-y", "-i", str(source),
         "-map", "0:v:0", "-map", "0:a:0?",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
-        "-pix_fmt", "yuv420p", "-profile:v", "high", "-level:v", "4.1",
+        "-vf", "scale=in_range=full:out_range=tv,format=yuv420p",
+        "-pix_fmt", "yuv420p", "-color_range", "tv", "-profile:v", "high", "-level:v", "4.1",
         "-r", "30", "-fps_mode", "cfr",
         "-x264-params", "open-gop=0:keyint=60:min-keyint=60:scenecut=0",
         "-movflags", "+faststart", "-use_editlist", "0",
@@ -155,7 +156,9 @@ def normalize_for_instagram(source):
         raise RuntimeError("Normalized MP4 must contain exactly one video stream.")
     v = video_streams[0]
     if v.get("codec_name") != "h264" or v.get("pix_fmt") != "yuv420p":
-        raise RuntimeError("Normalized video is not H.264 yuv420p.")
+        raise RuntimeError("Normalized video is not H.264 yuv420p: codec=%s pix_fmt=%s" % (v.get("codec_name"), v.get("pix_fmt")))
+    if str(v.get("color_range", "")).lower() not in {"tv", "mpeg", "unknown", ""}:
+        raise RuntimeError("Normalized video must use limited/TV range; got color_range=%s" % v.get("color_range"))
     if len(audio_streams) > 1:
         raise RuntimeError("Normalized MP4 contains more than one audio stream.")
     if audio_streams:
