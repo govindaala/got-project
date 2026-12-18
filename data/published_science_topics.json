@@ -178,6 +178,19 @@
         "https://link.springer.com/article/10.1007/s42835-026-03023-0"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "समुद्र के भीतर कंक्रीट छापने की नई तकनीक",
+      "topic_category": "underwater 3d concrete printing",
+      "science_branch_id": "interdisciplinary_emerging",
+      "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+      "science_subbranch": "भू-अभियांत्रिकी",
+      "title": "समुद्र के भीतर कंक्रीट छापने की नई तकनीक",
+      "selected_at": "2026-12-18T05:40:42.531716+00:00",
+      "source_urls": [
+        "https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
