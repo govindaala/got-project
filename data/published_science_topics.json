@@ -200,6 +200,19 @@
         "https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "गेहूं प्रजनन में नई वैज्ञानिक सफलता",
+      "topic_category": "गेहूं प्रजनन में बेबी बूम जीन से बिना निषेचन बीज निर्माण",
+      "science_branch_id": "agriculture_food",
+      "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+      "science_subbranch": "बीज विज्ञान",
+      "title": "गेहूं प्रजनन में नई वैज्ञानिक सफलता",
+      "selected_at": "2026-12-18T07:10:28.570968+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41477-026-02477-4"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
