@@ -32,18 +32,19 @@ jobs:
   animate-3d:
     runs-on: ubuntu-latest
     environment: YT_TOKEN_ID
-    timeout-minutes: 120
+    timeout-minutes: 360
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY || secrets.GROK_API_KEY || secrets.GROK_AI }}
+      GROQ_MODEL: "openai/gpt-oss-120b"
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-      META_AI_API_KEY: ${{ secrets.META_AI || secrets.META_AI_API_KEY || secrets.META_AI_KEY || secrets.MODEL_API_KEY }}
-      META_AI_MODEL: "muse-ember-1.1"
-      META_SCENE_REVIEW_ATTEMPTS: "5"
+      NVIDIA_MODEL: "nvidia/nemotron-3.5-super-vl-120b-a12b"
+      Z_AI_API: ${{ secrets.Z_AI_API || secrets.ZAI_API_KEY || secrets.Z_AI_API_KEY }}
+      ZAI_MODEL: "glm-4.7-flash"
       FB_TOKEN: ${{ secrets.FB_TOKEN }}
       FB_PAGE_NAME: "पूजा माटी की"
       FB_GRAPH_API_VERSION: "v27.0"
       GEMINI_MODEL: "gemini-3.5-flash-lite"
-      NVIDIA_CODING_MODEL: "nvidia/nemotron-3.5-bolt-e4b"
       STORY_TOPIC: ${{ inputs.topic }}
       VIDEO_ORIENTATION: ${{ inputs.orientation }}
       TTS_VOICE: ${{ inputs.voice }}
@@ -93,18 +94,27 @@ jobs:
 
       - name: Check existing free-tier AI provider keys
         run: |
-          if [ -z "${GEMINI_API_KEY:-}" ] && [ -z "${NVIDIA_API_KEY:-}" ]; then
-            echo "::error title=No AI provider key::Add GEMINI_API_KEY or NVIDIA_API_KEY to the YT_TOKEN_ID environment."
+          if [ -z "${Z_AI_API:-}" ]; then
+            echo "::error title=Z.AI code generator key missing::Add Z_AI_API to the YT_TOKEN_ID environment."
             exit 1
           fi
-          if [ -z "${META_AI_API_KEY:-}" ]; then
-            echo "::error title=Meta visual reviewer key missing::Add the META_AI secret to the YT_TOKEN_ID environment."
+          if [ -z "${GEMINI_API_KEY:-}" ]; then
+            echo "::error title=Gemini advisory key missing::Add GEMINI_API_KEY to the YT_TOKEN_ID environment."
             exit 1
           fi
-          echo "Meta Muse Ember 1.1 is mandatory for visual approval of every scene."
-          echo "Only Meta-approved scenes can enter the final video."
-          [ -n "${GEMINI_API_KEY:-}" ] && echo "Gemini configured" || echo "Gemini key absent"
-          [ -n "${NVIDIA_API_KEY:-}" ] && echo "NVIDIA configured" || echo "NVIDIA key absent"
+          if [ -z "${NVIDIA_API_KEY:-}" ]; then
+            echo "::error title=NVIDIA final reviewer key missing::Add NVIDIA_API_KEY to the YT_TOKEN_ID environment."
+            exit 1
+          fi
+          echo "Z.AI GLM-4.7-Flash generates the story and all scene code."
+          echo "Gemini provides non-binding visual/code scene-review advice only."
+          if [ -n "${GROQ_API_KEY:-}" ]; then
+            echo "Groq GPT-OSS 120B provides additional non-binding text/code review."
+          else
+            echo "::warning::GROQ_API_KEY (or GROK_API_KEY) is absent; Groq advisory review will be skipped."
+          fi
+          echo "NVIDIA Nemotron 3.5 Super VL makes the final scene approval decision."
+          echo "Scene revision cycles are unlimited in code; GitHub hosted-runner maximum is 6 hours."
           [ -n "${FB_TOKEN:-}" ] && echo "Facebook publishing token configured" || echo "::warning::FB_TOKEN is absent; video generation will finish without Facebook publishing."
 
       - name: Generate 3D story, render WebGL2 scenes, then add Hindi voice
@@ -126,7 +136,9 @@ jobs:
             build/html/threejs/**/*.jpg
             build/html/threejs/**/*.png
             build/html/threejs/**/*.txt
-            build/html/threejs/**/meta_review_attempt_*.json
+            build/html/threejs/**/gemini_advisory_attempt_*.json
+            build/html/threejs/**/groq_advisory_attempt_*.json
+            build/html/threejs/**/nvidia_final_review_attempt_*.json
             build/html/threejs/**/module_validation_failure_*.json
             build/clips/*.mp4
             build/audio/*

@@ -16,7 +16,10 @@ REQUIRED MODULE CONTRACT:
 - Put the root origin at the character's feet. Character height should be approximately 2.0 world units. Face the character toward negative Z by default.
 - Use reasonable geometry/material counts; avoid excessive polygons and expensive real-time shadows.
 - Add eyes, brows, nose, mouth, hair/headwear and clothing details as distinct meshes where practical. Avoid text and emoji.
-- Do not use Math.random for character appearance. Character geometry and colors must be deterministic.
+- Do not use Math.random, random(), crypto randomness, seeded pseudo-random helpers, or any random source anywhere. Use fixed explicit coordinates and deterministic loops only.
+- Translate every concrete bible feature into visible geometry. For example: hats need a crown AND a broad brim; beards need a visible beard mesh; aprons need a distinct front garment; belt accessories need a visible attached mesh. Do not omit details because another garment overlaps them.
+- If a character is a non-human entity (tree, animal, spirit, vehicle, etc.), model that entity as its own recognizable THREE.Group rather than a humanoid substitute. Include its defining silhouette, face/features, materials, signature details and animation-ready rig references.
+- Before returning, mentally audit each bible field (face, hair/headwear, body, clothing, palette, signature_details) and ensure each is represented by visible meshes.
 - Support 1 to 5 characters. If a bible entry is sparse, create a coherent generic stylized character rather than failing.
 - Add userData.characterName and userData.rig on each root group.
 - Do not mutate the input bible.
