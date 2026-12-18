@@ -6,7 +6,7 @@ import requests
 
 OUT = pathlib.Path("diagnostics/instagram-upload-diagnostics.json")
 OUT.parent.mkdir(parents=True, exist_ok=True)
-SUMMARY = pathlib.Path(os.environ.get("GITHUB_STEP_SUMMARY", "diagnostics/summary.md"))
+SUMMARY = pathlib.Path("diagnostics/summary.md")
 STAGE = "initialization"
 REPORT = {
     "workflow": "instagram-reel-recovery",
@@ -44,7 +44,12 @@ def save():
         lines.append(f"| {item.get('name')} | {item.get('result')} | {item.get('http_status', '')} | {detail[:900]} |")
     if REPORT.get("failure"):
         lines += ["", "## Failure", "", json.dumps(REPORT["failure"], ensure_ascii=False, indent=2)]
-    SUMMARY.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    summary_text = "\n".join(lines) + "\n"
+    SUMMARY.write_text(summary_text, encoding="utf-8")
+    github_summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if github_summary:
+        with open(github_summary, "a", encoding="utf-8") as summary_file:
+            summary_file.write(summary_text)
 
 def record(name, result, detail=None, http_status=None, headers=None):
     item = {"name": name, "result": result, "at_utc": dt.datetime.now(dt.timezone.utc).isoformat()}
@@ -83,6 +88,7 @@ def graph_get(session, base, path, token, **params):
 
 def main():
     global STAGE
+    STAGE = "TOKEN_AND_PAGE_RESOLUTION"
     token = os.environ.get("FB_TOKEN", "").strip()
     if not token: raise RuntimeError("FB_TOKEN is missing in GitHub Environment YT_TOKEN_ID.")
     repo, artifact_id = os.environ["REPOSITORY"], os.environ["ARTIFACT_ID"]
@@ -92,9 +98,14 @@ def main():
     test_only = os.getenv("TEST_UPLOAD_ONLY", "true").lower() == "true"
     if not video.is_file(): raise RuntimeError(f"Video file not found: {video}")
     size = video.stat().st_size
-    digest = hashlib.sha256(video.read_bytes()).hexdigest()
+    hasher = hashlib.sha256()
+    with video.open("rb") as media_file:
+        for chunk in iter(lambda: media_file.read(1024 * 1024), b""):
+            hasher.update(chunk)
+    digest = hasher.hexdigest()
     REPORT["media_file"] = {"name": video.name, "size_bytes": size, "sha256": digest}
     if size < 100000: raise RuntimeError(f"Video is too small: {size} bytes")
+    STAGE = "LOCAL_MEDIA_PREFLIGHT"
     probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
         "format=duration,format_name,bit_rate:stream=index,codec_type,codec_name,profile,pix_fmt,width,height,r_frame_rate,avg_frame_rate,bit_rate,sample_rate,channels",
         "-of", "json", str(video)], capture_output=True, text=True, check=True)
@@ -134,6 +145,7 @@ def main():
         "tasks":tasks, "page_token_returned":bool(page_token)})
     if tasks and not any(str(x).upper() in {"CREATE_CONTENT","MANAGE"} for x in tasks):
         raise RuntimeError("Page token lacks CREATE_CONTENT/MANAGE task: "+str(tasks))
+    STAGE = "PAGE_INSTAGRAM_LINK"
     linked, edge_errors = None, []
     for edge in ("instagram_business_account","connected_instagram_account"):
         try:
@@ -150,6 +162,7 @@ def main():
         raise RuntimeError(f"Facebook Page does not expose expected linked account @{username}")
     details = graph_get(session, base, "/"+ig_id, page_token, fields="id,username")
     record("INSTAGRAM_IDENTITY", "PASS", {"id":details.get("id"),"username":details.get("username")})
+    STAGE = "CREATE_RESUMABLE_CONTAINER"
     start = request_checked(session, "POST", base+"/"+ig_id+"/media", stage="CREATE_RESUMABLE_CONTAINER",
         data={"media_type":"REELS","caption":caption,"share_to_feed":"true",
               "upload_type":"resumable","access_token":page_token}, timeout=(30,120))
@@ -162,11 +175,13 @@ def main():
         raise RuntimeError("Meta did not return a valid rupload.facebook.com upload URI.")
     headers = {"Authorization":"OAuth "+page_token,"offset":"0","file_size":str(size),
                "Content-Length":str(size),"Content-Type":"application/octet-stream"}
+    STAGE = "BINARY_UPLOAD_RUPLOAD"
     with video.open("rb") as stream:
         uploaded = request_checked(session, "POST", upload_uri, stage="BINARY_UPLOAD_RUPLOAD",
             data=stream, headers=headers, timeout=(30,1800))
     if uploaded.get("success") is not True: raise RuntimeError("Binary upload did not return success=true.")
     record("BINARY_UPLOAD_RESULT","PASS",{"bytes_sent":size,"sha256":digest,"success":True})
+    STAGE = "CONTAINER_PROCESSING"
     status = "UNKNOWN"
     for attempt in range(1,31):
         state = graph_get(session, base, "/"+creation_id, page_token, fields="status_code,status")
@@ -182,11 +197,13 @@ def main():
                "media_publish_called":False,"reel_published":False})
         print("TEST_UPLOAD_ONLY_COMPLETE_NOT_PUBLISHED")
         return
+    STAGE = "MEDIA_PUBLISH"
     published = request_checked(session,"POST",base+"/"+ig_id+"/media_publish",stage="MEDIA_PUBLISH",
         data={"creation_id":creation_id,"access_token":page_token},timeout=(30,120))
     media_id = str(published.get("id","")).strip()
     if not media_id: raise RuntimeError("media_publish response had no media ID.")
     record("INSTAGRAM_MEDIA_PUBLISH","PASS",{"media_id":media_id})
+    STAGE = "DUPLICATE_LEDGER"
     ledger_url = f"https://api.github.com/repos/{repo}/contents/data/instagram_recovery_published.json"
     gh_headers = {"Authorization":"Bearer "+os.environ["GH_TOKEN"],
         "Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}
