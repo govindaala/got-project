@@ -115,25 +115,47 @@ def _gemini_models() -> list[str]:
 
 def _generate_json(prompt: str, label: str) -> tuple[dict, str]:
     client = _gemini_client()
+    models = _gemini_models()
+    cycle = 0
     last = None
-    for model in _gemini_models():
-        # Give the primary 3.7 model three chances; move quickly through fallbacks.
-        max_attempts = 3 if model == "gemini-3.7-flash" else 1
-        for attempt in range(max_attempts):
-            try:
-                result = client.models.generate_content(model=model, contents=prompt, config=types.GenerateContentConfig(response_mime_type="application/json"))
-                raw = (result.text or "").strip()
-                if not raw: raise ValueError("Gemini returned an empty response.")
-                return json.loads(raw), model
-            except Exception as exc:
-                last = exc
-                status = getattr(exc, "code", None) or getattr(exc, "status_code", None)
-                print(f"GEMINI_{label}_FAILED:", model, "attempt", attempt + 1, "of", max_attempts, "status", status, type(exc).__name__, str(exc)[:180], flush=True)
-                if attempt + 1 < max_attempts:
+
+    # Keep cycling through every configured model until one returns valid JSON.
+    # Each model receives exactly three attempts per cycle; retries are fixed at 10s.
+    while True:
+        cycle += 1
+        print(f"GEMINI_{label}_FALLBACK_CYCLE_START:", cycle, flush=True)
+        for model in models:
+            for attempt in range(1, 4):
+                try:
+                    result = client.models.generate_content(
+                        model=model,
+                        contents=prompt,
+                        config=types.GenerateContentConfig(response_mime_type="application/json"),
+                    )
+                    raw = (result.text or "").strip()
+                    if not raw:
+                        raise ValueError("Gemini returned an empty response.")
+                    parsed = json.loads(raw)
+                    if not isinstance(parsed, dict):
+                        raise ValueError("Gemini response JSON must be an object.")
+                    print(f"GEMINI_{label}_SUCCESS:", model, "cycle", cycle, "attempt", attempt, flush=True)
+                    return parsed, model
+                except Exception as exc:
+                    last = exc
+                    status = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+                    print(
+                        f"GEMINI_{label}_FAILED:",
+                        model,
+                        "cycle", cycle,
+                        "attempt", attempt, "of 3",
+                        "status", status,
+                        type(exc).__name__,
+                        str(exc)[:180],
+                        flush=True,
+                    )
+                    # Fixed wait between every attempt, including model switches and cycles.
                     time.sleep(10)
-                else:
-                    print(f"GEMINI_{label}_FALLBACK:", model, "-> next model", flush=True)
-    raise RuntimeError(f"Gemini {label} failed on all configured fallback models.") from last
+        print(f"GEMINI_{label}_ALL_MODELS_FAILED_RESTARTING:", "cycle", cycle, flush=True)
 
 
 def _normal_topic(value: str) -> str:
