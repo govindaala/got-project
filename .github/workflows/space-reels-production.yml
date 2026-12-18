@@ -84,9 +84,21 @@ jobs:
           history=p.load_published_history()
           print('PUBLISHED_TOPIC_HISTORY_COUNT:',len(history))
           research,script=p.discover_unique_script(history)
+          print("EXA_RESEARCH_FULL_JSON_BEGIN", flush=True)
+          print(json.dumps(research, ensure_ascii=False, indent=2), flush=True)
+          print("EXA_RESEARCH_FULL_JSON_END", flush=True)
+          print("GEMINI_FULL_SCRIPT_JSON_BEGIN", flush=True)
+          print(json.dumps(script, ensure_ascii=False, indent=2), flush=True)
+          print("GEMINI_FULL_SCRIPT_JSON_END", flush=True)
+          print("GEMINI_NARRATION_BEGIN", flush=True)
+          print(str(script.get("narration", "")), flush=True)
+          print("GEMINI_NARRATION_END", flush=True)
           (p.OUT/'exa_research.json').write_text(json.dumps(research,ensure_ascii=False,indent=2),encoding='utf-8')
           plan=p.make_visual_plan(script,research)
           queries=(plan.get('image_search_queries',[])+plan.get('video_search_queries',[])+plan.get('fallback_search_queries',[]))
+          print("MEDIA_SEARCH_QUERIES_JSON_BEGIN", flush=True)
+          print(json.dumps(queries, ensure_ascii=False, indent=2), flush=True)
+          print("MEDIA_SEARCH_QUERIES_JSON_END", flush=True)
           media=p.collect_media(script['topic'],queries)
           script['visual_plan']=plan
           generated=p.generate_missing_gemini_images(script,media)
@@ -368,16 +380,18 @@ jobs:
     if: ${{ inputs.publish == true }}
     runs-on: ubuntu-latest
     environment: YT_TOKEN_ID
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: got-space-reel-final-${{ github.run_number }}
-          path: space_reels_output
-      - name: Publish the same Reel to Instagram @sciencewala479
+          path: space_reel_output
+      - name: Publish the same Reel to Instagram @sciencewala479 (Creator or Business)
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_PUBLIC_VIDEO_URL: ${{ secrets.IG_PUBLIC_VIDEO_URL }}
           IG_PAGE_ID: '116287034717040'
           IG_USER_ID: '17841440365887391'
           IG_USERNAME: 'sciencewala479'
@@ -386,94 +400,161 @@ jobs:
           test -n "$FB_TOKEN" || (echo "::error::FB_TOKEN missing in YT_TOKEN_ID" && exit 1)
           python - <<'PY'
           import os, pathlib, json, time, requests
-          token=os.environ["FB_TOKEN"]
+          token=os.environ["FB_TOKEN"].strip()
+          ig_access_token=os.environ.get("IG_ACCESS_TOKEN","").strip()
+          public_video_url=os.environ.get("IG_PUBLIC_VIDEO_URL","").strip()
           page_id=os.environ["IG_PAGE_ID"]
           ig_id=os.environ["IG_USER_ID"]
-          expected_username=os.environ["IG_USERNAME"]
-          root=pathlib.Path("space_reels_output")
+          expected_username=os.environ["IG_USERNAME"].lower()
+          root=pathlib.Path("space_reel_output")
           video=root/"final_space_reel.mp4"
           script=json.loads((root/"script.json").read_text(encoding="utf-8"))
           if not video.is_file() or video.stat().st_size < 100000:
               raise SystemExit("Final Reel missing or too small; Instagram upload refused.")
-          caption=(str(script.get("caption","")).strip()+"\\n\\n"+" ".join(script.get("hashtags",[]))).strip()
+          caption=(str(script.get("caption","")).strip()+"\n\n"+" ".join(script.get("hashtags",[]))).strip()
           if not caption:
               raise SystemExit("Instagram caption is empty; refusing to publish.")
-          if len(caption) > 2200:
-              raise SystemExit(f"Instagram caption exceeds 2200 characters ({len(caption)}); refusing silent truncation.")
-          base="https://graph.facebook.com/v27.0"
+          if len(caption)>2200:
+              raise SystemExit(f"Instagram caption exceeds 2200 characters ({len(caption)}).")
+          FB_BASE="https://graph.facebook.com/v27.0"
+          IG_BASE="https://graph.instagram.com/v27.0"
           session=requests.Session()
-          def checked(response, label):
-              if not response.ok:
+          def response_json(response,label):
+              try:
+                  payload=response.json()
+              except Exception:
+                  payload={"raw_response":response.text[:1500]}
+              debug=payload.get("debug_info") if isinstance(payload,dict) else None
+              api_error=payload.get("error") if isinstance(payload,dict) else None
+              if not response.ok or debug or (isinstance(payload,dict) and payload.get("success") is False):
+                  detail=debug or api_error or payload
+                  print("INSTAGRAM_API_FAILURE_DETAIL:",label,"HTTP",response.status_code,
+                        json.dumps(detail,ensure_ascii=False)[:2500],flush=True)
+                  raise RuntimeError(f"{label} failed HTTP {response.status_code}: {json.dumps(detail,ensure_ascii=False)[:1200]}")
+              return payload
+          def graph_get(base,url,token_value,label,**params):
+              params["access_token"]=token_value
+              return response_json(session.get(base+url,params=params,timeout=(20,60)),label)
+          def create_fb_container(page_token, use_resumable=True):
+              data={"media_type":"REELS","caption":caption,"share_to_feed":"true","access_token":page_token}
+              if use_resumable:
+                  data["upload_type"]="resumable"
+              else:
+                  if not public_video_url:
+                      raise RuntimeError("URL upload fallback unavailable: IG_PUBLIC_VIDEO_URL is not configured.")
+                  data["video_url"]=public_video_url
+              result=response_json(session.post(f"{FB_BASE}/{ig_id}/media",data=data,timeout=(30,120)),
+                                   "Instagram Facebook-Login container creation")
+              creation_id=str(result.get("id","")).strip()
+              if not creation_id:
+                  raise RuntimeError("Meta returned no Instagram media container ID.")
+              return creation_id, str(result.get("uri","")).strip()
+          def upload_binary(page_token):
+              size=video.stat().st_size
+              errors=[]
+              for mode in ("stream","bytes"):
+                  creation_id,upload_uri=create_fb_container(page_token,True)
+                  if not upload_uri.startswith("https://rupload.facebook.com/ig-api-upload/"):
+                      raise RuntimeError("Meta returned an unexpected resumable upload host.")
+                  headers={"Authorization":"OAuth "+page_token,"offset":"0","file_size":str(size),"Content-Length":str(size)}
                   try:
-                      err=response.json().get("error",{})
-                      detail=err.get("message") or response.text[:1000]
-                      code=err.get("code")
-                  except Exception:
-                      detail=response.text[:1000]; code=None
-                  raise RuntimeError(f"{label} failed HTTP {response.status_code} (code={code}): {detail}")
-              return response.json()
-          # Resolve the Page that owns @sciencewala479, not the separate
-          # Facebook publishing target Page 'पूजा माटी की'.
-          accounts=checked(session.get(base+"/me/accounts",params={
-              "fields":"id,name,access_token,tasks","limit":100,"access_token":token
-          },timeout=(20,60)),"Meta Page discovery")
-          matches=[p for p in accounts.get("data",[]) if str(p.get("id"))==page_id]
-          if len(matches)!=1:
-              raise RuntimeError(f"Expected exactly one Page {page_id} linked to @{expected_username}; found {len(matches)}.")
-          page=matches[0]
-          page_token=str(page.get("access_token","")).strip()
-          if not page_token:
-              raise RuntimeError("Meta did not return the Page Access Token for the Instagram-linked Page.")
-          tasks=page.get("tasks") or []
-          if tasks and not any(str(t).upper() in {"CREATE_CONTENT","MANAGE"} for t in tasks):
-              raise RuntimeError(f"Instagram-linked Page lacks CREATE_CONTENT/MANAGE task: {tasks}")
-          linked=checked(session.get(f"{base}/{page_id}",params={
-              "fields":"instagram_business_account{id,username}","access_token":page_token
-          },timeout=(20,60)),"Instagram account/Page link verification")
-          ig=linked.get("instagram_business_account") or {}
-          if str(ig.get("id","")) != ig_id or str(ig.get("username","")).lower() != expected_username.lower():
-              raise RuntimeError(f"Wrong Instagram account linked to Page {page_id}: returned {ig}; expected @{expected_username} ({ig_id}).")
-          print("INSTAGRAM_TARGET_CONFIRMED:", "@"+expected_username, ig_id, "| linked Page:", page.get("name"), page_id)
-          # Facebook Login resumable upload: no public video hosting is needed.
-          container=checked(session.post(f"{base}/{ig_id}/media",data={
-              "media_type":"REELS","upload_type":"resumable","caption":caption,
-              "share_to_feed":"true","access_token":page_token
-          },timeout=(30,120)),"Instagram Reel container creation")
-          creation_id=str(container.get("id","")).strip()
-          upload_uri=str(container.get("uri","")).strip()
-          if not creation_id or not upload_uri or not upload_uri.startswith("https://rupload.facebook.com/ig-api-upload/"):
-              raise RuntimeError("Meta did not return a valid resumable Instagram upload container/URI.")
-          with video.open("rb") as stream:
-              uploaded=session.post(upload_uri,data=stream,headers={
-                  "Authorization":"OAuth "+page_token,
-                  "offset":"0",
-                  "file_size":str(video.stat().st_size),
-                  "Content-Type":"application/octet-stream"
-              },timeout=(30,1800))
-          checked(uploaded,"Instagram Reel binary upload")
-          print("INSTAGRAM_REEL_BINARY_UPLOAD: PASS")
-          # Wait for Meta processing; do not publish until the container is FINISHED.
-          status="UNKNOWN"
-          for attempt in range(1,31):
-              state=checked(session.get(f"{base}/{creation_id}",params={
-                  "fields":"status_code,status","access_token":page_token
-              },timeout=(20,60)),"Instagram container status")
-              status=str(state.get("status_code","UNKNOWN")).upper()
-              print(f"INSTAGRAM_CONTAINER_STATUS {attempt}/30:",status,state.get("status",""))
-              if status=="FINISHED":
-                  break
-              if status in {"ERROR","EXPIRED"}:
-                  raise RuntimeError(f"Instagram container processing ended with {status}: {state.get('status','')}")
-              if attempt < 30:
-                  time.sleep(10)
-          if status!="FINISHED":
-              raise RuntimeError(f"Instagram Reel container did not reach FINISHED within 5 minutes; last status={status}.")
-          published=checked(session.post(f"{base}/{ig_id}/media_publish",data={
-              "creation_id":creation_id,"access_token":page_token
-          },timeout=(30,120)),"Instagram Reel publish")
-          media_id=str(published.get("id","")).strip()
-          if not media_id:
-              raise RuntimeError("Meta accepted media_publish without returning an Instagram media ID.")
-          print("INSTAGRAM_REEL_PUBLISHED:", media_id)
-          print("INSTAGRAM_REEL_CAPTION_MATCHES_FACEBOOK:", "YES")
+                      if mode=="stream":
+                          headers["Content-Type"]="application/octet-stream"
+                          with video.open("rb") as source:
+                              response=session.post(upload_uri,data=source,headers=headers,timeout=(30,1800))
+                      else:
+                          response=session.post(upload_uri,data=video.read_bytes(),headers=headers,timeout=(30,1800))
+                      payload=response_json(response,"Instagram Reel binary upload ("+mode+")")
+                      if payload.get("success") is not True:
+                          raise RuntimeError("Meta binary upload response did not contain success=true: "+json.dumps(payload,ensure_ascii=False)[:1200])
+                      print("INSTAGRAM_REEL_BINARY_UPLOAD_PASS:",mode,"bytes=",size,flush=True)
+                      return creation_id
+                  except Exception as exc:
+                      errors.append(f"{mode}: {type(exc).__name__}: {str(exc)[:700]}")
+                      print("INSTAGRAM_BINARY_UPLOAD_ATTEMPT_FAILED:",mode,errors[-1],flush=True)
+              raise RuntimeError("Both binary transfer variants failed: "+" | ".join(errors))
+          def wait_and_publish(base,access_token,creation_id,label):
+              status="UNKNOWN"
+              for attempt in range(1,31):
+                  state=graph_get(base,f"/{creation_id}",access_token,label+" container status",fields="status_code,status")
+                  status=str(state.get("status_code","UNKNOWN")).upper()
+                  print(f"{label}_CONTAINER_STATUS {attempt}/30:",status,state.get("status",""),flush=True)
+                  if status=="FINISHED":
+                      break
+                  if status in {"ERROR","EXPIRED"}:
+                      raise RuntimeError(f"{label} container ended with {status}: {state.get('status','')}")
+                  if attempt<30: time.sleep(10)
+              if status!="FINISHED":
+                  raise RuntimeError(f"{label} container did not reach FINISHED in 5 minutes; last status={status}")
+              published=response_json(session.post(f"{base}/{ig_id}/media_publish",
+                  data={"creation_id":creation_id,"access_token":access_token},timeout=(30,120)),
+                  label+" Reel publish")
+              media_id=str(published.get("id","")).strip()
+              if not media_id: raise RuntimeError(label+" publish returned no Instagram media ID.")
+              print("INSTAGRAM_REEL_PUBLISHED:",media_id,"via",label,flush=True)
+              return media_id
+          failures=[]
+          try:
+              accounts=graph_get(FB_BASE,"/me/accounts",token,"Meta Page discovery",fields="id,name,access_token,tasks",limit=100)
+              pages=[p for p in accounts.get("data",[]) if str(p.get("id",""))==page_id]
+              if len(pages)!=1:
+                  raise RuntimeError(f"Expected one Instagram-linked Page {page_id}; found {len(pages)}.")
+              page=pages[0]
+              page_token=str(page.get("access_token","")).strip()
+              if not page_token: raise RuntimeError("Meta returned no Page Access Token.")
+              tasks=page.get("tasks") or []
+              if tasks and not any(str(x).upper() in {"CREATE_CONTENT","MANAGE"} for x in tasks):
+                  raise RuntimeError("Instagram-linked Page lacks CREATE_CONTENT/MANAGE task: "+str(tasks))
+              linked=None
+              for edge in ("instagram_business_account","connected_instagram_account"):
+                  try:
+                      candidate=graph_get(FB_BASE,f"/{page_id}",page_token,"Instagram Page link lookup",fields=f"{edge}{{id,username}}")
+                      obj=candidate.get(edge) or {}
+                      if str(obj.get("id",""))==ig_id and str(obj.get("username","")).lower()==expected_username:
+                          linked=obj
+                          print("INSTAGRAM_LINK_EDGE_CONFIRMED:",edge,flush=True)
+                          break
+                      print("INSTAGRAM_LINK_EDGE_NOT_TARGET:",edge,json.dumps(obj,ensure_ascii=False),flush=True)
+                  except Exception as exc:
+                      failures.append("Page edge "+edge+": "+str(exc)[:500])
+              if linked is None:
+                  raise RuntimeError("Neither instagram_business_account nor connected_instagram_account exposed the configured Creator/Business account.")
+              try:
+                  details=graph_get(FB_BASE,f"/{ig_id}",page_token,"Instagram account type lookup",fields="id,username,account_type")
+                  print("INSTAGRAM_ACCOUNT_TYPE:",details.get("account_type","not returned"),"| username:",details.get("username",""),flush=True)
+              except Exception as exc:
+                  print("INSTAGRAM_ACCOUNT_TYPE_LOOKUP_WARNING:",str(exc)[:400],flush=True)
+              print("INSTAGRAM_TARGET_CONFIRMED:", "@"+expected_username,ig_id,"Page:",page.get("name"),page_id,flush=True)
+              try:
+                  creation_id=upload_binary(page_token)
+              except Exception as binary_error:
+                  failures.append("Facebook Login binary upload: "+str(binary_error)[:1000])
+                  print("INSTAGRAM_BINARY_UPLOAD_FAILED; CHECKING_PUBLIC_URL_FALLBACK:",str(binary_error)[:1000],flush=True)
+                  if not public_video_url:
+                      raise RuntimeError("Binary upload failed and IG_PUBLIC_VIDEO_URL is not configured for URL fallback.") from binary_error
+                  creation_id,_=create_fb_container(page_token,False)
+                  print("INSTAGRAM_URL_UPLOAD_CONTAINER_CREATED: Facebook Login video_url fallback",flush=True)
+              return wait_and_publish(FB_BASE,page_token,creation_id,"FACEBOOK_LOGIN")
+          except Exception as exc:
+              failures.append("Facebook Login route: "+str(exc)[:1200])
+              print("INSTAGRAM_FACEBOOK_LOGIN_ROUTE_FAILED:",str(exc)[:1200],flush=True)
+          if ig_access_token and public_video_url:
+              try:
+                  me=graph_get(IG_BASE,"/me",ig_access_token,"Instagram Login identity",fields="id,username,account_type")
+                  if str(me.get("id",""))!=ig_id or str(me.get("username","")).lower()!=expected_username:
+                      raise RuntimeError("IG_ACCESS_TOKEN belongs to a different Instagram account: "+json.dumps(me,ensure_ascii=False))
+                  print("INSTAGRAM_LOGIN_ACCOUNT_TYPE:",me.get("account_type","not returned"),flush=True)
+                  created=response_json(session.post(f"{IG_BASE}/{ig_id}/media",data={
+                      "media_type":"REELS","video_url":public_video_url,"caption":caption,
+                      "share_to_feed":"true","access_token":ig_access_token
+                  },timeout=(30,120)),"Instagram Login video_url container creation")
+                  creation_id=str(created.get("id","")).strip()
+                  if not creation_id: raise RuntimeError("Instagram Login returned no container ID.")
+                  return wait_and_publish(IG_BASE,ig_access_token,creation_id,"INSTAGRAM_LOGIN")
+              except Exception as exc:
+                  failures.append("Instagram Login route: "+str(exc)[:1200])
+                  print("INSTAGRAM_LOGIN_ROUTE_FAILED:",str(exc)[:1200],flush=True)
+          else:
+              print("INSTAGRAM_LOGIN_FALLBACK_SKIPPED: requires both IG_ACCESS_TOKEN and a public IG_PUBLIC_VIDEO_URL for this exact Reel.",flush=True)
+          raise RuntimeError("All supported Instagram publishing routes failed. "+" || ".join(failures))
           PY
