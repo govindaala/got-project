@@ -726,7 +726,8 @@ def _archive_results(query: str, media_type: str) -> list[dict]:
                     "description": doc.get("title") or identifier
                 })
         except Exception as exc:
-            print("ARCHIVE_ITEM_SKIPPED:", identifier, type(exc).__name__, flush=True)    return output
+            print("ARCHIVE_ITEM_SKIPPED:", identifier, type(exc).__name__, flush=True)
+    return output
 
 
 def _openverse_results(query: str) -> list[dict]:
