@@ -222,8 +222,8 @@ jobs:
               except Exception as exc:
                   print("INSTAGRAM_LINK_EDGE_WARNING:",edge,str(exc)[:500])
           if linked is None: raise SystemExit("Configured Page is not exposing the expected linked Instagram account @"+username)
-          details=get("/"+ig_id,page_token,fields="id,username,account_type")
-          print("INSTAGRAM_TARGET_CONFIRMED:",details.get("username"),details.get("account_type","not returned"),ig_id)
+          details=get("/"+ig_id,page_token,fields="id,username")
+          print("INSTAGRAM_TARGET_CONFIRMED:",details.get("username"),ig_id)
           size=video.stat().st_size
           start=checked(s.post(base+"/"+ig_id+"/media",data={
               "media_type":"REELS","caption":caption,"share_to_feed":"true","upload_type":"resumable","access_token":page_token
