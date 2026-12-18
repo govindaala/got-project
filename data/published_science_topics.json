@@ -66,6 +66,15 @@
       "source_urls": [
         "https://www.nature.com/news"
       ]
+    },
+    {
+      "topic": "seawater-electrolysis-hydrogen",
+      "title": "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक",
+      "published_at": "2026-12-17T16:26:46.916701+00:00",
+      "facebook_video_id": "1719929002908134",
+      "source_urls": [
+        "https://www.nature.com/articles/s41467-026-80731-1"
+      ]
     }
   ],
   "generated": [
@@ -87,6 +96,29 @@
       "selected_at": "2026-12-17T15:04:36.792856+00:00",
       "source_urls": [
         "https://www.nature.com/news"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक",
+      "topic_category": "seawater-electrolysis-hydrogen",
+      "science_branch_id": "engineering_technology",
+      "science_branch": "अभियांत्रिकी एवं प्रौद्योगिकी",
+      "science_subbranch": "हाइड्रोजन ऊर्जा",
+      "title": "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक",
+      "selected_at": "2026-12-17T16:07:54.653123+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41467-026-80731-1"
+      ],
+      "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता",
+      "topic_category": "materials-science-ai-world-model",
+      "title": "एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता",
+      "selected_at": "2026-12-18T00:46:10.529671+00:00",
+      "source_urls": [
+        "https://arxiv.org/abs/2612.24987"
       ],
       "status": "generated_not_yet_published"
     }
