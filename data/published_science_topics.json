@@ -213,6 +213,19 @@
         "https://www.nature.com/articles/s41477-026-02477-4"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन",
+      "topic_category": "क्वांटम ऊष्मागतिकी और चक्रीय क्वांटम इंजन",
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch": "ऊष्मागतिकी",
+      "title": "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन",
+      "selected_at": "2026-12-18T07:38:09.627232+00:00",
+      "source_urls": [
+        "https://www.science.org/doi/10.1126/sciadv.aef9880"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
