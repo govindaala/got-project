@@ -104,30 +104,58 @@ def _gemini_client():
 
 
 def _gemini_models() -> list[str]:
-    models = []
-    for candidate in [os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"), "gemini-3.5-flash-lite", "gemini-3.5-flash"]:
-        candidate = candidate.strip()
-        if candidate and candidate not in models: models.append(candidate)
-    return models
+    """Use the requested fixed Gemini fallback order for Hindi script generation."""
+    return [
+        "gemini-3.7-flash",
+        "gemini-3.6-flash",
+        "gemini-3.5-flash",
+        "gemini-3.5-flash-lite",
+    ]
 
 
 def _generate_json(prompt: str, label: str) -> tuple[dict, str]:
     client = _gemini_client()
+    models = _gemini_models()
+    cycle = 0
     last = None
-    for model in _gemini_models():
-        for attempt in range(3):
-            try:
-                result = client.models.generate_content(model=model, contents=prompt, config=types.GenerateContentConfig(response_mime_type="application/json"))
-                raw = (result.text or "").strip()
-                if not raw: raise ValueError("Gemini returned an empty response.")
-                return json.loads(raw), model
-            except Exception as exc:
-                last = exc
-                status = getattr(exc, "code", None) or getattr(exc, "status_code", None)
-                print(f"GEMINI_{label}_FAILED:", model, "attempt", attempt + 1, "status", status, type(exc).__name__, str(exc)[:180], flush=True)
-                if attempt < 2: time.sleep(10)
-                else: break
-    raise RuntimeError(f"Gemini {label} failed on all configured fallback models.") from last
+
+    # Keep cycling through every configured model until one returns valid JSON.
+    # Each model receives exactly three attempts per cycle; retries are fixed at 10s.
+    while True:
+        cycle += 1
+        print(f"GEMINI_{label}_FALLBACK_CYCLE_START:", cycle, flush=True)
+        for model in models:
+            for attempt in range(1, 4):
+                try:
+                    result = client.models.generate_content(
+                        model=model,
+                        contents=prompt,
+                        config=types.GenerateContentConfig(response_mime_type="application/json"),
+                    )
+                    raw = (result.text or "").strip()
+                    if not raw:
+                        raise ValueError("Gemini returned an empty response.")
+                    parsed = json.loads(raw)
+                    if not isinstance(parsed, dict):
+                        raise ValueError("Gemini response JSON must be an object.")
+                    print(f"GEMINI_{label}_SUCCESS:", model, "cycle", cycle, "attempt", attempt, flush=True)
+                    return parsed, model
+                except Exception as exc:
+                    last = exc
+                    status = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+                    print(
+                        f"GEMINI_{label}_FAILED:",
+                        model,
+                        "cycle", cycle,
+                        "attempt", attempt, "of 3",
+                        "status", status,
+                        type(exc).__name__,
+                        str(exc)[:180],
+                        flush=True,
+                    )
+                    # Fixed wait between every attempt, including model switches and cycles.
+                    time.sleep(10)
+        print(f"GEMINI_{label}_ALL_MODELS_FAILED_RESTARTING:", "cycle", cycle, flush=True)
 
 
 def _normal_topic(value: str) -> str:
@@ -347,8 +375,7 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
 
 def load_published_history() -> list[dict]:
     token = os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN", "")
-    repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got-project")
-    if not token: raise RuntimeError("GITHUB_TOKEN is required to read published-topic history.")
+    repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got-project")    if not token: raise RuntimeError("GITHUB_TOKEN is required to read published-topic history.")
     url = f"https://api.github.com/repos/{repo}/contents/data/published_science_topics.json"
     response = requests.get(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}, params={"ref": "main"}, timeout=30)
     if response.status_code == 404:
@@ -697,8 +724,7 @@ def _archive_results(query: str, media_type: str) -> list[dict]:
                     "description": doc.get("title") or identifier
                 })
         except Exception as exc:
-            print("ARCHIVE_ITEM_SKIPPED:", identifier, type(exc).__name__, flush=True)
-    return output
+            print("ARCHIVE_ITEM_SKIPPED:", identifier, type(exc).__name__, flush=True)    return output
 
 
 def _openverse_results(query: str) -> list[dict]:
@@ -1047,8 +1073,7 @@ def generate_missing_gemini_images(script: dict, media: list[dict], max_images: 
                         print("GEMINI_IMAGE_SCENE_TIMEOUT:", scene.get("scene_no"), flush=True)
                         continue
                     destination = output_dir / f"gemini_scene_{int(scene.get('scene_no') or completed+1):03d}.png"
-                    page.locator("img").nth(chosen["i"]).screenshot(path=str(destination), timeout=45000)
-                    from PIL import Image
+                    page.locator("img").nth(chosen["i"]).screenshot(path=str(destination), timeout=45000)                    from PIL import Image
                     with Image.open(destination) as image:
                         image.verify()
                     with Image.open(destination) as image:
