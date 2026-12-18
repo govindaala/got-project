@@ -451,18 +451,40 @@ jobs:
           def upload_binary(page_token):
               size=video.stat().st_size
               errors=[]
+              # Match Meta's documented local binary-upload shape. Do not manually
+              # set Content-Length: requests derives it from the seekable file or bytes body.
+              session.headers.update({"User-Agent":"Postman/FacebookCollection"})
               for mode in ("stream","bytes"):
                   creation_id,upload_uri=create_fb_container(page_token,True)
                   if not upload_uri.startswith("https://rupload.facebook.com/ig-api-upload/"):
                       raise RuntimeError("Meta returned an unexpected resumable upload host.")
-                  headers={"Authorization":"OAuth "+page_token,"offset":"0","file_size":str(size),"Content-Length":str(size)}
+                  headers={"Authorization":"OAuth "+page_token,"offset":"0",
+                           "file_size":str(size),"Content-Type":"application/octet-stream"}
+                  started=time.monotonic()
                   try:
                       if mode=="stream":
-                          headers["Content-Type"]="application/octet-stream"
                           with video.open("rb") as source:
+                              source.seek(0)
+                              if source.tell()!=0 or os.fstat(source.fileno()).st_size!=size:
+                                  raise RuntimeError("Upload stream preflight failed: offset or file size mismatch.")
                               response=session.post(upload_uri,data=source,headers=headers,timeout=(30,1800))
+                              consumed=source.tell()
                       else:
-                          response=session.post(upload_uri,data=video.read_bytes(),headers=headers,timeout=(30,1800))
+                          body=video.read_bytes()
+                          if len(body)!=size:
+                              raise RuntimeError(f"Upload bytes length mismatch: expected={size}, actual={len(body)}")
+                          response=session.post(upload_uri,data=body,headers=headers,timeout=(30,1800))
+                          consumed=len(body)
+                      elapsed=round(time.monotonic()-started,3)
+                      print("INSTAGRAM_BINARY_TRANSFER_RESPONSE:",json.dumps({
+                          "mode":mode,"http_status":response.status_code,"elapsed_seconds":elapsed,
+                          "expected_bytes":size,"body_bytes_consumed":consumed,
+                          "manual_content_length":False,"content_type":headers["Content-Type"],
+                          "user_agent":"Postman/FacebookCollection",
+                          "fb_trace_id":response.headers.get("x-fb-trace-id"),
+                          "response_headers":{k:v for k,v in response.headers.items()
+                              if k.lower() in {"content-type","x-fb-trace-id","x-fb-rev","x-fb-debug"}},
+                      },ensure_ascii=False),flush=True)
                       payload=response_json(response,"Instagram Reel binary upload ("+mode+")")
                       if payload.get("success") is not True:
                           raise RuntimeError("Meta binary upload response did not contain success=true: "+json.dumps(payload,ensure_ascii=False)[:1200])
