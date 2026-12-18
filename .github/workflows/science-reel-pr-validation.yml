@@ -1,5 +1,8 @@
 name: Science Reel PR Validation
 on:
+  push:
+    branches:
+      - "fix/science-reel-instagram-creator-speech-logs"
   pull_request:
     paths:
       - "space_reel_pipeline.py"
