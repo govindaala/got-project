@@ -248,6 +248,19 @@
         "https://www.nature.com/articles/s41586-026-11358-x"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन",
+      "topic_category": "रीढ़ की हड्डी की चोट में सेल्यूलर रीप्रोग्रामिंग और न्यूरॉन पुनर्जनन",
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch": "पुनर्योजी चिकित्सा",
+      "title": "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन",
+      "selected_at": "2026-12-18T08:37:56.638963+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41467-026-80038-1"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
