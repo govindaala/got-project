@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Research science topics and build Hindi Reels from downloaded original media files."""
 from __future__ import annotations
-import argparse, json, os, re, sys, time
+import argparse, json, os, re, sys, time, random
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
@@ -15,6 +15,7 @@ NASA_SEARCH = "https://images-api.nasa.gov/search"
 NASA_ASSET = "https://images-api.nasa.gov/asset/"
 EXA_SEARCH = "https://api.exa.ai/search"
 BRAVE_WEB_SEARCH = "https://search.brave.com"
+SCIENCE_TAXONOMY_PATH = ROOT / "data" / "science_taxonomy.json"
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": "GOT-SpaceReels/1.0 (research and education)"})
 
@@ -40,7 +41,32 @@ def get_json(url: str, **kwargs):
     raise RuntimeError(f"GET failed after 3 attempts: {url}") from last
 
 
-def exa_topic(excluded_topics: list[str] | None = None) -> dict:
+def choose_science_branch(history: list[dict], attempted: set[str] | None = None) -> dict:
+    """Choose a random main branch, avoiding the previous run's branch."""
+    taxonomy = json.loads(SCIENCE_TAXONOMY_PATH.read_text(encoding="utf-8"))
+    branches = taxonomy.get("branches", {})
+    recent = []
+    for item in history:
+        if isinstance(item, dict):
+            branch_id = str(item.get("science_branch_id") or item.get("branch_id") or "")
+            if branch_id: recent.append(branch_id)
+    blocked = set(attempted or set())
+    if recent: blocked.add(recent[-1])
+    eligible = [key for key in branches if key not in blocked]
+    if not eligible:
+        eligible = [key for key in branches if key not in set(attempted or set())]
+    if not eligible:
+        eligible = list(branches)
+    branch_id = random.SystemRandom().choice(eligible)
+    branch = branches[branch_id]
+    subgroups = branch.get("subbranches", {})
+    subgroup_id = random.SystemRandom().choice(list(subgroups))
+    subbranch = random.SystemRandom().choice(subgroups[subgroup_id])
+    return {"science_branch_id": branch_id, "science_branch": branch.get("name_hi", branch_id),
+            "science_subbranch_group": subgroup_id, "science_subbranch": subbranch,
+            "all_subbranches": subgroups}
+
+def exa_topic(excluded_topics: list[str] | None = None, selected_branch: dict | None = None) -> dict:
     key = os.getenv("EXA_AI", "").strip()
     if not key: raise RuntimeError("EXA_AI is missing; Exa is required for current science-topic discovery.")
     excluded = []
@@ -54,8 +80,9 @@ def exa_topic(excluded_topics: list[str] | None = None) -> dict:
             descriptor = str(item).strip()
         if descriptor: excluded.append(descriptor)
     excluded = excluded[-80:]
-    domains = "physics biology chemistry medicine climate earth science robotics AI materials energy neuroscience mathematics space astronomy"
-    payload = {"query": f"latest important trending science research discoveries across {domains}; prioritize credible recent reporting and primary research; {date.today():%B %Y}. Do not repeat previously published stories, titles, or source articles, even with reworded titles: " + "; ".join(excluded[-30:]), "type": "auto", "numResults": 10, "contents": {"text": {"maxCharacters": 1600}}}
+    branch = selected_branch or {}
+    focus = f"{branch.get('science_branch', 'science')} / {branch.get('science_subbranch', 'new research')}"
+    payload = {"query": f"latest important trending scientific discoveries and primary research specifically in {focus}; prioritize credible recent reporting; {date.today():%B %Y}. Do not repeat previously published stories, titles, or source articles, even with reworded titles: " + "; ".join(excluded[-30:]), "type": "auto", "numResults": 10, "contents": {"text": {"maxCharacters": 1600}}}
     last = None
     for attempt in range(3):
         try:
@@ -63,7 +90,7 @@ def exa_topic(excluded_topics: list[str] | None = None) -> dict:
             response.raise_for_status()
             results = response.json().get("results", [])
             if not results: raise RuntimeError("Exa returned no current science results.")
-            return {"results": [{"title": x.get("title",""), "url": x.get("url",""), "published_date": x.get("publishedDate"), "text": (x.get("text") or "")[:1600]} for x in results[:10]], "excluded_recent_topics": excluded[-30:]}
+            return {"results": [{"title": x.get("title",""), "url": x.get("url",""), "published_date": x.get("publishedDate"), "text": (x.get("text") or "")[:1600]} for x in results[:10]], "excluded_recent_topics": excluded[-30:], "selected_branch": {k:v for k,v in branch.items() if k != "all_subbranches"}}
         except Exception as exc:
             last = exc; print("EXA_TOPIC_RETRY:", attempt + 1, type(exc).__name__, str(exc)[:180], flush=True)
             if attempt < 2: time.sleep(10)
@@ -164,10 +191,10 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
                  "source_urls": x.get("source_urls", [])}
                 for x in history if isinstance(x, dict)]
     prompt = (
-        "आप अनुभवी हिंदी विज्ञान पत्रकार और IndicF5-अनुकूल कथावाचक हैं। हर वीडियो के लिए एक विशिष्ट, सीमित और स्पष्ट वैज्ञानिक खोज/घटना चुनें; केवल physics, biology या space जैसे सामान्य क्षेत्र को topic न बनाएं। उसी खोज को शीर्षक बदलकर दोबारा न लें। चैनल केवल अंतरिक्ष नहीं, पूरे विज्ञान क्षेत्र की ताज़ा खबरें कवर करता है: भौतिकी, जीवविज्ञान, चिकित्सा, रसायन, जलवायु, पृथ्वी-विज्ञान, रोबोटिक्स, कृत्रिम बुद्धिमत्ता, ऊर्जा, सामग्री-विज्ञान, गणित और अंतरिक्ष विज्ञान। शोध में सबसे नया, महत्वपूर्ण और दर्शकों के लिए उपयोगी विषय चुनें। "
-        "IndicF5 के लिए ऐसी स्वाभाविक हिंदी narration लिखें जिसकी अवधि विषय के अनुसार हो; कोई अधिकतम समय या शब्द-सीमा नहीं है। कम से कम 125 शब्द। कोई अधिकतम शब्द-सीमा नहीं। विषय की जटिलता और जरूरी तथ्यों के अनुसार जितनी narration स्वाभाविक रूप से आवश्यक हो उतनी लिखें; केवल शब्द बढ़ाने के लिए दोहराव न करें। छोटे वाक्य, आमतौर पर 8-14 शब्द; सरल बोलचाल की देवनागरी हिंदी; एक वाक्य में एक विचार। कठिन संयुक्ताक्षर, लंबे अंग्रेज़ी शब्द, अंग्रेज़ी संक्षिप्त रूप, कोष्ठक, स्लैश, इमोजी, बुलेट और दृश्य निर्देश न लिखें। वैज्ञानिक नामों का आसान देवनागरी उच्चारण दें। अंक, तारीख और इकाइयाँ शब्दों में लिखें। अनावश्यक अल्पविराम न लगाएँ। "
+        "आप अनुभवी हिंदी विज्ञान पत्रकार, SEO संपादक और IndicF5-अनुकूल कथावाचक हैं। निर्धारित विज्ञान शाखा और उपशाखा के भीतर से एक विशिष्ट, सीमित और स्पष्ट वैज्ञानिक खोज/घटना चुनें; केवल physics, biology या space जैसे सामान्य क्षेत्र को topic न बनाएं। उसी खोज को शीर्षक बदलकर दोबारा न लें। चैनल केवल अंतरिक्ष नहीं, पूरे विज्ञान क्षेत्र की ताज़ा खबरें कवर करता है: भौतिकी, जीवविज्ञान, चिकित्सा, रसायन, जलवायु, पृथ्वी-विज्ञान, रोबोटिक्स, कृत्रिम बुद्धिमत्ता, ऊर्जा, सामग्री-विज्ञान, गणित और अंतरिक्ष विज्ञान। शोध में सबसे नया, महत्वपूर्ण और दर्शकों के लिए उपयोगी विषय चुनें। "
+        "IndicF5 के लिए ऐसी स्वाभाविक हिंदी narration लिखें जिसकी अवधि विषय के अनुसार हो; कोई अधिकतम समय या शब्द-सीमा नहीं है। कम से कम 200 शब्द। कोई अधिकतम शब्द-सीमा नहीं। विषय की जटिलता और जरूरी तथ्यों के अनुसार जितनी narration स्वाभाविक रूप से आवश्यक हो उतनी लिखें; केवल शब्द बढ़ाने के लिए दोहराव न करें। छोटे वाक्य, आमतौर पर 8-14 शब्द; सरल बोलचाल की देवनागरी हिंदी; एक वाक्य में एक विचार। कठिन संयुक्ताक्षर, लंबे अंग्रेज़ी शब्द, अंग्रेज़ी संक्षिप्त रूप, कोष्ठक, स्लैश, इमोजी, बुलेट और दृश्य निर्देश न लिखें। वैज्ञानिक नामों का आसान देवनागरी उच्चारण दें। अंक, तारीख और इकाइयाँ शब्दों में लिखें। अनावश्यक अल्पविराम न लगाएँ। "
         "स्थापित तथ्य, वैज्ञानिक सिद्धांत, परिकल्पना और शुरुआती/अप्रमाणित शोध को स्पष्ट रूप से अलग करें; hypothesis को सिद्ध तथ्य न बताएं। शोध से बाहर तथ्य न गढ़ें। हुक, सरल व्याख्या और यादगार निष्कर्ष रखें। "
-        "पहले प्रकाशित विषयों को दोबारा न चुनें, उसी घटना को नए शब्दों में भी न दोहराएँ। JSON लौटाएँ: topic, title (80 अक्षर तक), narration (कम से कम 125 शब्द; कोई अधिकतम सीमा नहीं), caption, hashtags (5-8), source_notes, source_urls (केवल दिए स्रोत), visual_search_queries (खाली array)। Research: "
+        "पहले प्रकाशित विषयों को दोबारा न चुनें, उसी घटना को नए शब्दों में भी न दोहराएँ। Facebook Reel के लिए caption SEO-अनुकूल हो: मुख्य वैज्ञानिक कीवर्ड शुरुआती पंक्ति में, खोज/खबर का स्पष्ट लाभ, सरल हिंदी, स्वाभाविक प्रश्न या चर्चा आमंत्रण, अनावश्यक keyword stuffing नहीं। hashtags में 5-8 टैग हों: विषय-विशिष्ट हिंदी/अंग्रेज़ी टैग, शाखा टैग और व्यापक विज्ञान/रील टैग का संतुलन; केवल संबंधित और प्रचलित विज्ञान टैग, असंबंधित वायरल टैग नहीं। caption और hashtags पोस्ट के लिए हों, narration में नहीं। JSON लौटाएँ: topic, title (80 अक्षर तक), narration (कम से कम 200 शब्द; कोई अधिकतम सीमा नहीं), caption, hashtags (5-8), seo_keywords (5-8), source_notes, source_urls (केवल दिए स्रोत), visual_search_queries (खाली array)। Research: "
         + json.dumps(research, ensure_ascii=False) + "\nपहले प्रकाशित विषय: " + json.dumps(excluded[-80:], ensure_ascii=False)
     )
     last = None
@@ -177,12 +204,25 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
             if any(not str(obj.get(k, "")).strip() for k in ("topic", "title", "narration", "caption")):
                 raise ValueError("Gemini script JSON is missing required fields.")
             words = len(obj["narration"].split())
-            if words < 125: raise ValueError(f"IndicF5 narration must contain at least 125 words; got {words}. There is no maximum word limit.")
+            if words < 200: raise ValueError(f"IndicF5 narration must contain at least 200 words; got {words}. There is no maximum word limit.")
             sentences = [x.strip() for x in re.split(r"(?<=[।?!])\s*", obj["narration"]) if x.strip()]
             longest_sentence = max((len(x.split()) for x in sentences), default=0)
             # No sentence-length ceiling: short sentences are a narration style preference only.
             if _topic_is_duplicate(obj["topic"], history, obj.get("title", ""), obj.get("source_urls", [])): raise ValueError("Gemini selected a previously generated, published, or near-duplicate story. Choose a different scientific event and different source article.")
-            if not isinstance(obj.get("hashtags"), list): raise ValueError("hashtags must be a JSON array.")
+            if not isinstance(obj.get("hashtags"), list) or not 5 <= len(obj["hashtags"]) <= 8:
+                raise ValueError("hashtags must contain 5-8 topic-relevant tags.")
+            tags = []
+            for tag in obj["hashtags"]:
+                clean = re.sub(r"[^\w]", "", str(tag).lstrip("#"))
+                if clean and ("#" + clean) not in tags: tags.append("#" + clean)
+            if len(tags) < 5: raise ValueError("At least five valid topic-related hashtags are required.")
+            obj["hashtags"] = tags[:8]
+            keywords = obj.get("seo_keywords", [])
+            obj["seo_keywords"] = [str(x).strip() for x in keywords if str(x).strip()][:8] if isinstance(keywords, list) else []
+            branch = research.get("selected_branch", {})
+            obj["science_branch_id"] = branch.get("science_branch_id", "")
+            obj["science_branch"] = branch.get("science_branch", "")
+            obj["science_subbranch"] = branch.get("science_subbranch", "")
             obj["model_used"] = model
             obj["narration_word_count"] = words
             obj["tts_style"] = "Hindi conversational; short 8-14 word sentences; simple Devanagari pronunciation; numbers written as words"
@@ -190,7 +230,7 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
             return obj
         except Exception as exc:
             last = exc; print("SCRIPT_VALIDATION_RETRY:", correction + 1, type(exc).__name__, str(exc)[:200], flush=True)
-            prompt += "\nपिछला उत्तर स्वीकार नहीं हुआ: " + str(exc)[:240] + ". उसी शोध से सही JSON और कम से कम 125 शब्द की आसान IndicF5 narration फिर से दें। कोई अधिकतम शब्द-सीमा नहीं है।"
+            prompt += "\nपिछला उत्तर स्वीकार नहीं हुआ: " + str(exc)[:240] + ". उसी शोध से सही JSON और कम से कम 200 शब्द की आसान IndicF5 narration फिर से दें। कोई अधिकतम शब्द-सीमा नहीं है।"
             if correction < 2: time.sleep(10)
     raise RuntimeError("Gemini could not produce a valid, non-duplicate IndicF5 script after 3 correction attempts.") from last
 
@@ -382,6 +422,9 @@ def record_topic_selection(script: dict) -> None:
         generated.append({
             "topic": title or str(script.get("topic", "")),
             "topic_category": str(script.get("topic", "")),
+            "science_branch_id": script.get("science_branch_id", ""),
+            "science_branch": script.get("science_branch", ""),
+            "science_subbranch": script.get("science_subbranch", ""),
             "title": title,
             "selected_at": datetime.now(timezone.utc).isoformat(),
             "source_urls": source_urls,
@@ -430,7 +473,10 @@ def record_published_topic(script: dict, facebook_video_id: str) -> None:
             "topic": script.get("topic", ""), "title": script.get("title", ""),
             "published_at": datetime.now(timezone.utc).isoformat(),
             "facebook_video_id": facebook_video_id,
-            "source_urls": script.get("source_urls", [])
+            "source_urls": script.get("source_urls", []),
+            "science_branch_id": script.get("science_branch_id", ""),
+            "science_branch": script.get("science_branch", ""),
+            "science_subbranch": script.get("science_subbranch", "")
         })
         state["published"] = history
         body = {"message": "Record published science Reel topic", "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"), "branch": "main"}
@@ -450,12 +496,16 @@ def discover_unique_script(published_history: list[dict] | None = None) -> tuple
     history = published_history or []
     last = None
     rejected_candidates = []
+    attempted_branches = set()
     for attempt in range(5):
         try:
             excluded = [{"topic": x.get("topic", ""), "title": x.get("title", ""),
                          "source_urls": x.get("source_urls", [])}
                         for x in history if isinstance(x, dict)] + rejected_candidates
-            research = exa_topic(excluded)
+            selected_branch = choose_science_branch(history, attempted_branches)
+            attempted_branches.add(selected_branch["science_branch_id"])
+            print("SCIENCE_BRANCH_SELECTED:", selected_branch["science_branch"], "/", selected_branch["science_subbranch"], flush=True)
+            research = exa_topic(excluded, selected_branch)
             script = make_script(research, history)
             record_topic_selection(script)
             return research, script
