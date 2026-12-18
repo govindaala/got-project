@@ -375,7 +375,9 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
 
 def load_published_history() -> list[dict]:
     token = os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN", "")
-    repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got-project")    if not token: raise RuntimeError("GITHUB_TOKEN is required to read published-topic history.")
+    repo = os.getenv("GITHUB_REPOSITORY", "govindaala/got-project")
+    if not token:
+        raise RuntimeError("GITHUB_TOKEN is required to read published-topic history.")
     url = f"https://api.github.com/repos/{repo}/contents/data/published_science_topics.json"
     response = requests.get(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}, params={"ref": "main"}, timeout=30)
     if response.status_code == 404:
@@ -1073,7 +1075,8 @@ def generate_missing_gemini_images(script: dict, media: list[dict], max_images: 
                         print("GEMINI_IMAGE_SCENE_TIMEOUT:", scene.get("scene_no"), flush=True)
                         continue
                     destination = output_dir / f"gemini_scene_{int(scene.get('scene_no') or completed+1):03d}.png"
-                    page.locator("img").nth(chosen["i"]).screenshot(path=str(destination), timeout=45000)                    from PIL import Image
+                    page.locator("img").nth(chosen["i"]).screenshot(path=str(destination), timeout=45000)
+                    from PIL import Image
                     with Image.open(destination) as image:
                         image.verify()
                     with Image.open(destination) as image:
