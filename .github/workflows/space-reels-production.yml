@@ -493,6 +493,7 @@ jobs:
               print("INSTAGRAM_REEL_PUBLISHED:",media_id,"via",label,flush=True)
               return media_id
           failures=[]
+          published_id=None
           try:
               if not token:
                   raise RuntimeError("FB_TOKEN is not configured; skipping Facebook Login route.")
@@ -535,7 +536,7 @@ jobs:
                       raise RuntimeError("Binary upload failed and IG_PUBLIC_VIDEO_URL is not configured for URL fallback.") from binary_error
                   creation_id,_=create_fb_container(page_token,False)
                   print("INSTAGRAM_URL_UPLOAD_CONTAINER_CREATED: Facebook Login video_url fallback",flush=True)
-              return wait_and_publish(FB_BASE,page_token,creation_id,"FACEBOOK_LOGIN")
+              published_id=wait_and_publish(FB_BASE,page_token,creation_id,"FACEBOOK_LOGIN")
           except Exception as exc:
               failures.append("Facebook Login route: "+str(exc)[:1200])
               print("INSTAGRAM_FACEBOOK_LOGIN_ROUTE_FAILED:",str(exc)[:1200],flush=True)
@@ -551,11 +552,13 @@ jobs:
                   },timeout=(30,120)),"Instagram Login video_url container creation")
                   creation_id=str(created.get("id","")).strip()
                   if not creation_id: raise RuntimeError("Instagram Login returned no container ID.")
-                  return wait_and_publish(IG_BASE,ig_access_token,creation_id,"INSTAGRAM_LOGIN")
+                  published_id=wait_and_publish(IG_BASE,ig_access_token,creation_id,"INSTAGRAM_LOGIN")
               except Exception as exc:
                   failures.append("Instagram Login route: "+str(exc)[:1200])
                   print("INSTAGRAM_LOGIN_ROUTE_FAILED:",str(exc)[:1200],flush=True)
           else:
               print("INSTAGRAM_LOGIN_FALLBACK_SKIPPED: requires both IG_ACCESS_TOKEN and a public IG_PUBLIC_VIDEO_URL for this exact Reel.",flush=True)
-          raise RuntimeError("All supported Instagram publishing routes failed. "+" || ".join(failures))
+          if not published_id:
+              raise RuntimeError("All supported Instagram publishing routes failed. "+" || ".join(failures))
+          print("INSTAGRAM_PUBLISH_COMPLETE:",published_id,flush=True)
           PY
