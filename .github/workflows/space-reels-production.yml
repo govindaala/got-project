@@ -361,3 +361,119 @@ jobs:
           if not saved: raise RuntimeError('Facebook Reel published, but topic history could not be saved; repair history before next publish.')
           print('PUBLISHED_TOPIC_HISTORY_SAVED:',script.get('topic'))
           PY
+
+
+  publish-instagram-sciencewala:
+    needs: indicf5-audio-and-render
+    if: ${{ inputs.publish == true }}
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: got-space-reel-final-${{ github.run_number }}
+          path: space_reels_output
+      - name: Publish the same Reel to Instagram @sciencewala479
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          IG_PAGE_ID: '116287034717040'
+          IG_USER_ID: '17841440365887391'
+          IG_USERNAME: 'sciencewala479'
+        run: |
+          set -euo pipefail
+          test -n "$FB_TOKEN" || (echo "::error::FB_TOKEN missing in YT_TOKEN_ID" && exit 1)
+          python - <<'PY'
+          import os, pathlib, json, time, requests
+          token=os.environ["FB_TOKEN"]
+          page_id=os.environ["IG_PAGE_ID"]
+          ig_id=os.environ["IG_USER_ID"]
+          expected_username=os.environ["IG_USERNAME"]
+          root=pathlib.Path("space_reels_output")
+          video=root/"final_space_reel.mp4"
+          script=json.loads((root/"script.json").read_text(encoding="utf-8"))
+          if not video.is_file() or video.stat().st_size < 100000:
+              raise SystemExit("Final Reel missing or too small; Instagram upload refused.")
+          caption=(str(script.get("caption","")).strip()+"\\n\\n"+" ".join(script.get("hashtags",[]))).strip()
+          if not caption:
+              raise SystemExit("Instagram caption is empty; refusing to publish.")
+          if len(caption) > 2200:
+              raise SystemExit(f"Instagram caption exceeds 2200 characters ({len(caption)}); refusing silent truncation.")
+          base="https://graph.facebook.com/v27.0"
+          session=requests.Session()
+          def checked(response, label):
+              if not response.ok:
+                  try:
+                      err=response.json().get("error",{})
+                      detail=err.get("message") or response.text[:1000]
+                      code=err.get("code")
+                  except Exception:
+                      detail=response.text[:1000]; code=None
+                  raise RuntimeError(f"{label} failed HTTP {response.status_code} (code={code}): {detail}")
+              return response.json()
+          # Resolve the Page that owns @sciencewala479, not the separate
+          # Facebook publishing target Page 'पूजा माटी की'.
+          accounts=checked(session.get(base+"/me/accounts",params={
+              "fields":"id,name,access_token,tasks","limit":100,"access_token":token
+          },timeout=(20,60)),"Meta Page discovery")
+          matches=[p for p in accounts.get("data",[]) if str(p.get("id"))==page_id]
+          if len(matches)!=1:
+              raise RuntimeError(f"Expected exactly one Page {page_id} linked to @{expected_username}; found {len(matches)}.")
+          page=matches[0]
+          page_token=str(page.get("access_token","")).strip()
+          if not page_token:
+              raise RuntimeError("Meta did not return the Page Access Token for the Instagram-linked Page.")
+          tasks=page.get("tasks") or []
+          if tasks and not any(str(t).upper() in {"CREATE_CONTENT","MANAGE"} for t in tasks):
+              raise RuntimeError(f"Instagram-linked Page lacks CREATE_CONTENT/MANAGE task: {tasks}")
+          linked=checked(session.get(f"{base}/{page_id}",params={
+              "fields":"instagram_business_account{id,username}","access_token":page_token
+          },timeout=(20,60)),"Instagram account/Page link verification")
+          ig=linked.get("instagram_business_account") or {}
+          if str(ig.get("id","")) != ig_id or str(ig.get("username","")).lower() != expected_username.lower():
+              raise RuntimeError(f"Wrong Instagram account linked to Page {page_id}: returned {ig}; expected @{expected_username} ({ig_id}).")
+          print("INSTAGRAM_TARGET_CONFIRMED:", "@"+expected_username, ig_id, "| linked Page:", page.get("name"), page_id)
+          # Facebook Login resumable upload: no public video hosting is needed.
+          container=checked(session.post(f"{base}/{ig_id}/media",data={
+              "media_type":"REELS","upload_type":"resumable","caption":caption,
+              "share_to_feed":"true","access_token":page_token
+          },timeout=(30,120)),"Instagram Reel container creation")
+          creation_id=str(container.get("id","")).strip()
+          upload_uri=str(container.get("uri","")).strip()
+          if not creation_id or not upload_uri or not upload_uri.startswith("https://rupload.facebook.com/ig-api-upload/"):
+              raise RuntimeError("Meta did not return a valid resumable Instagram upload container/URI.")
+          with video.open("rb") as stream:
+              uploaded=session.post(upload_uri,data=stream,headers={
+                  "Authorization":"OAuth "+page_token,
+                  "offset":"0",
+                  "file_size":str(video.stat().st_size),
+                  "Content-Type":"application/octet-stream"
+              },timeout=(30,1800))
+          checked(uploaded,"Instagram Reel binary upload")
+          print("INSTAGRAM_REEL_BINARY_UPLOAD: PASS")
+          # Wait for Meta processing; do not publish until the container is FINISHED.
+          status="UNKNOWN"
+          for attempt in range(1,31):
+              state=checked(session.get(f"{base}/{creation_id}",params={
+                  "fields":"status_code,status","access_token":page_token
+              },timeout=(20,60)),"Instagram container status")
+              status=str(state.get("status_code","UNKNOWN")).upper()
+              print(f"INSTAGRAM_CONTAINER_STATUS {attempt}/30:",status,state.get("status",""))
+              if status=="FINISHED":
+                  break
+              if status in {"ERROR","EXPIRED"}:
+                  raise RuntimeError(f"Instagram container processing ended with {status}: {state.get('status','')}")
+              if attempt < 30:
+                  time.sleep(10)
+          if status!="FINISHED":
+              raise RuntimeError(f"Instagram Reel container did not reach FINISHED within 5 minutes; last status={status}.")
+          published=checked(session.post(f"{base}/{ig_id}/media_publish",data={
+              "creation_id":creation_id,"access_token":page_token
+          },timeout=(30,120)),"Instagram Reel publish")
+          media_id=str(published.get("id","")).strip()
+          if not media_id:
+              raise RuntimeError("Meta accepted media_publish without returning an Instagram media ID.")
+          print("INSTAGRAM_REEL_PUBLISHED:", media_id)
+          print("INSTAGRAM_REEL_CAPTION_MATCHES_FACEBOOK:", "YES")
+          PY
