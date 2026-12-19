@@ -5,7 +5,7 @@ import json, os, re
 from pathlib import Path
 from google import genai
 from google.genai import types
-import space_reel_chatterbox_pipeline as base
+import z_image_base_pipeline as base
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "z_image_output"
