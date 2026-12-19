@@ -145,12 +145,18 @@ jobs:
             if ! echo "$STATUS" | grep -Eqi 'QUEUED|RUNNING'; then exit "$PUSH_CODE"; fi
           fi
           complete=0
-          for attempt in $(seq 1 180); do
+          # Allow up to five hours, including Kaggle queue time. Stream notebook logs
+          # every five minutes so a slow model load/offload is distinguishable from a hang.
+          for attempt in $(seq 1 300); do
             status="$(kaggle kernels status "$KERNEL" 2>&1 || true)"; echo "KAGGLE_STATUS $attempt: $status"
             if echo "$status" | grep -Eqi 'COMPLETE'; then complete=1; break; fi
             if echo "$status" | grep -Eqi 'ERROR|CANCEL'; then kaggle kernels logs "$KERNEL" 2>&1 | tail -n 250 || true; exit 1; fi
-            [ "$attempt" -lt 180 ] || { echo "::error::Kaggle job timed out"; exit 1; }
-            sleep 30
+            if [ $((attempt % 5)) -eq 0 ]; then
+              echo "KAGGLE_NOTEBOOK_LOG_TAIL attempt=$attempt"
+              kaggle kernels logs "$KERNEL" 2>&1 | tail -n 100 || true
+            fi
+            [ "$attempt" -lt 300 ] || { echo "::error::Kaggle job timed out after 5 hours"; kaggle kernels logs "$KERNEL" 2>&1 | tail -n 250 || true; exit 1; }
+            sleep 60
           done
           test "$complete" -eq 1
           mkdir -p kaggle-output
