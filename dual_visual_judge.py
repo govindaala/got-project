@@ -83,3 +83,49 @@ def judge_scene_assets(script,media,output_dir):
             scene['selected_media_file']=''
             print('DUAL_VISION_NO_CONSENSUS',scene.get('scene_no'),'gemini=',gr,'nvidia=',nr,flush=True)
     return media
+
+
+def create_stat_card(scene, destination):
+    """Create a clean illustrative fallback when the two vision models do not agree."""
+    from PIL import Image, ImageDraw, ImageFont
+    destination = Path(destination)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    image = Image.new("RGB", (1080, 1920), (9, 18, 34))
+    draw = ImageDraw.Draw(image)
+    for x in range(0, 1080, 120):
+        draw.line((x, 0, x, 1920), fill=(20, 39, 58), width=2)
+    for y in range(0, 1920, 120):
+        draw.line((0, y, 1080, y), fill=(20, 39, 58), width=2)
+    draw.rounded_rectangle((70, 520, 1010, 1390), radius=38, fill=(18, 35, 54), outline=(55, 112, 145), width=4)
+    font_path = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf"
+    bold_path = "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf"
+    def font(size, bold=False):
+        path = bold_path if bold else font_path
+        try:
+            return ImageFont.truetype(path, size=size)
+        except Exception:
+            return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", size=size)
+    draw.rounded_rectangle((112, 585, 968, 705), radius=20, fill=(255, 214, 0))
+    draw.text((540, 645), "SCIENCE EXPLAINED", font=font(48, True), fill=(10, 18, 30), anchor="mm")
+    title = str(scene.get("overlay_title") or scene.get("search_query") or "वैज्ञानिक जानकारी")
+    body = str(scene.get("narration_excerpt") or scene.get("visual_description") or "")
+    def wrap(value, face, width, limit):
+        lines, current = [], ""
+        for word in value.split():
+            trial = (current + " " + word).strip()
+            if draw.textbbox((0, 0), trial, font=face)[2] <= width:
+                current = trial
+            else:
+                if current: lines.append(current)
+                current = word
+            if len(lines) >= limit: break
+        if current and len(lines) < limit: lines.append(current)
+        return lines
+    tf, bf = font(54, True), font(40)
+    for i, line in enumerate(wrap(title, tf, 820, 3)):
+        draw.text((540, 820 + i * 75), line, font=tf, fill=(255, 255, 255), anchor="mm")
+    for i, line in enumerate(wrap(body, bf, 820, 6)):
+        draw.text((540, 1060 + i * 58), line, font=bf, fill=(215, 226, 238), anchor="mm")
+    draw.text((540, 1460), "दृश्यात्मक व्याख्या • सत्यापित फुटेज उपलब्ध नहीं", font=font(28), fill=(145, 174, 195), anchor="mm")
+    image.save(destination, format="PNG", optimize=True)
+    return destination
