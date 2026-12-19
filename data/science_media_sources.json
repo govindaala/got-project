@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Science media source registry. Active means a direct API adapter is present in space_reel_pipeline.py; website_fallback means listed for future page/API-specific retrieval and is not represented as an active API adapter.",
+  "description": "50 registered source domains are queried through Exa for scene-specific article pages; direct API adapters are active where status is active. Some sites may block automated access, require credentials, or expose only licensed material.",
   "sources": [
     {
       "name": "NASA Image and Video Library",
@@ -11,77 +11,77 @@
     },
     {
       "name": "NASA Scientific Visualization Studio",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "space",
       "domain": "svs.gsfc.nasa.gov"
     },
     {
       "name": "ESA Multimedia",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "space",
       "domain": "esa.int"
     },
     {
       "name": "JPL Image Library",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "space",
       "domain": "jpl.nasa.gov"
     },
     {
       "name": "Hubble / STScI",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "space",
       "domain": "hubblesite.org"
     },
     {
       "name": "ESO",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "space",
       "domain": "eso.org"
     },
     {
       "name": "NOAA Photo Library",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "earth",
       "domain": "noaa.gov"
     },
     {
       "name": "NOAA Ocean Exploration",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "earth",
       "domain": "oceanexplorer.noaa.gov"
     },
     {
       "name": "USGS Multimedia Gallery",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "earth",
       "domain": "usgs.gov"
     },
     {
       "name": "Copernicus Data Space",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "account_or_api",
       "category": "earth",
       "domain": "dataspace.copernicus.eu"
     },
     {
       "name": "NASA Earth Observatory",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "earth",
       "domain": "earthobservatory.nasa.gov"
     },
     {
       "name": "UNEP",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "earth",
       "domain": "unep.org"
@@ -158,147 +158,147 @@
     },
     {
       "name": "CDC Public Health Image Library",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "medicine",
       "domain": "cdc.gov"
     },
     {
       "name": "NCI Visuals Online",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "medicine",
       "domain": "visualsonline.cancer.gov"
     },
     {
       "name": "NIH Image Gallery",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "medicine",
       "domain": "nih.gov"
     },
     {
       "name": "Wellcome Collection",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "medicine",
       "domain": "wellcomecollection.org"
     },
     {
       "name": "EMBL Image Library",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "biology",
       "domain": "embl.org"
     },
     {
       "name": "BioImages",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "biology",
       "domain": "bioimages.org.uk"
     },
     {
       "name": "BioIcons",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "biology",
       "domain": "bioicons.com"
     },
     {
       "name": "Natural History Museum Collections",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "biology",
       "domain": "nhm.ac.uk"
     },
     {
       "name": "USDA ARS Image Gallery",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "agriculture",
       "domain": "ars.usda.gov"
     },
     {
       "name": "FAO Digital Media Hub",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "agriculture",
       "domain": "fao.org"
     },
     {
       "name": "CGIAR multimedia",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "agriculture",
       "domain": "cgiar.org"
     },
     {
       "name": "National Agricultural Library",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "agriculture",
       "domain": "nal.usda.gov"
     },
     {
       "name": "CERN",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "physics",
       "domain": "home.cern"
     },
     {
       "name": "Fermilab",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "physics",
       "domain": "fnal.gov"
     },
     {
       "name": "NIST",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "physics",
       "domain": "nist.gov"
     },
     {
       "name": "NSF Multimedia",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "science",
       "domain": "nsf.gov"
     },
     {
       "name": "US Department of Energy",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "energy",
       "domain": "energy.gov"
     },
     {
       "name": "Materials Project",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "account_or_api",
       "category": "materials",
       "domain": "materialsproject.org"
     },
     {
       "name": "PubChem / NCBI",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "chemistry",
       "domain": "pubchem.ncbi.nlm.nih.gov"
     },
     {
       "name": "NOAA Science on a Sphere",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "earth",
       "domain": "sos.noaa.gov"
     },
     {
       "name": "ViewSpace",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "space",
       "domain": "viewspace.org"
@@ -312,35 +312,35 @@
     },
     {
       "name": "OpenStax",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "education",
       "domain": "openstax.org"
     },
     {
       "name": "Zenodo",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "account_or_api",
       "category": "research",
       "domain": "zenodo.org"
     },
     {
       "name": "National Archives",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "none",
       "category": "history",
       "domain": "archives.gov"
     },
     {
       "name": "Science Photo Library",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "license_or_paid",
       "category": "general",
       "domain": "sciencephoto.com"
     },
     {
       "name": "Getty / editorial media",
-      "status": "website_fallback",
+      "status": "exa_domain_search",
       "credential": "license_or_paid",
       "category": "general",
       "domain": "gettyimages.com"
