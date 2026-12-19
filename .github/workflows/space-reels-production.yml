@@ -271,8 +271,10 @@ jobs:
       - name: Render and validate final vertical Reel
         run: |
           set -euo pipefail
-          python -m pip install --disable-pip-version-check google-genai requests
-          python -m py_compile space_reel_pipeline.py
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core
+          python -m pip install --disable-pip-version-check google-genai requests pillow
+          python -m py_compile space_reel_pipeline.py dual_visual_judge.py
           python - <<'PY'
           import json,pathlib
           import space_reel_pipeline as p
