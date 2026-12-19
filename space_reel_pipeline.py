@@ -1392,18 +1392,7 @@ def render(script: dict, media: list[dict], audio_path: Path):
             if asset: base_sequence.append((ROOT / asset["file"], True))
     else:
         base_sequence = [(p, False) for p in clips] + [(p, True) for p in images]
-    # Include every remaining downloaded video first, even beyond Gemini's planned video scenes.
-    used_video_paths = {str(p.relative_to(ROOT)) for p, is_image in base_sequence if not is_image}
-    for p in clips:
-        if str(p.relative_to(ROOT)) not in used_video_paths:
-            base_sequence.append((p, False))
-    # Then include every remaining downloaded image; all selected media is used.
-    used_paths = {str(p.relative_to(ROOT)) for p, is_image in base_sequence if is_image}
-    for p in images:
-        if str(p.relative_to(ROOT)) not in used_paths:
-            base_sequence.append((p, True))
-    if not base_sequence:
-        raise RuntimeError("No validated visual assets are available for rendering.")
+    # When a storyboard exists, only its scene-matched assets are rendered; do not append unrelated leftovers.
     if not base_sequence:
         raise RuntimeError("No validated visual assets are available for rendering.")
     # Extend the visual timeline to cover the complete narration. Reuse available
