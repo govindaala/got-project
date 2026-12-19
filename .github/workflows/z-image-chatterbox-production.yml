@@ -210,7 +210,7 @@ jobs:
               scene=int(item['scene_no']); shot=str(item['shot_id'])
               dest=p.OUT/'media'/'z_image'/f"scene_{scene:03d}_{shot}.png"
               dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(source,dest)
-              assets.append({'file':str(dest.relative_to(p.ROOT)),'media_type':'image','scene_no':scene,'shot_id':shot,'title':item.get('visual_description','FLUX.2 Klein generated shot'),'description':item.get('image_prompt',''),'url':'https://huggingface.co/Tongyi-MAI/FLUX.2 Klein-Turbo','ai_generated':True,'bytes':dest.stat().st_size})
+              assets.append({'file':str(dest.relative_to(p.ROOT)),'media_type':'image','scene_no':scene,'shot_id':shot,'title':item.get('visual_description','FLUX.2 Klein generated shot'),'description':item.get('image_prompt',''),'url':'https://huggingface.co/black-forest-labs/FLUX.2-klein-4B','ai_generated':True,'bytes':dest.stat().st_size})
           audio_files=list(kag.rglob('narration.wav'))
           audio=p.OUT/'narration.wav'; audio.parent.mkdir(parents=True,exist_ok=True)
           if audio_files:
