@@ -6,301 +6,351 @@
       "name": "NASA Image and Video Library",
       "status": "active",
       "credential": "none",
-      "category": "space"
+      "category": "space",
+      "domain": "images.nasa.gov"
     },
     {
       "name": "NASA Scientific Visualization Studio",
       "status": "website_fallback",
       "credential": "none",
-      "category": "space"
+      "category": "space",
+      "domain": "svs.gsfc.nasa.gov"
     },
     {
       "name": "ESA Multimedia",
       "status": "website_fallback",
       "credential": "none",
-      "category": "space"
+      "category": "space",
+      "domain": "esa.int"
     },
     {
       "name": "JPL Image Library",
       "status": "website_fallback",
       "credential": "none",
-      "category": "space"
+      "category": "space",
+      "domain": "jpl.nasa.gov"
     },
     {
       "name": "Hubble / STScI",
       "status": "website_fallback",
       "credential": "none",
-      "category": "space"
+      "category": "space",
+      "domain": "hubblesite.org"
     },
     {
       "name": "ESO",
       "status": "website_fallback",
       "credential": "none",
-      "category": "space"
+      "category": "space",
+      "domain": "eso.org"
     },
     {
       "name": "NOAA Photo Library",
       "status": "website_fallback",
       "credential": "none",
-      "category": "earth"
+      "category": "earth",
+      "domain": "noaa.gov"
     },
     {
       "name": "NOAA Ocean Exploration",
       "status": "website_fallback",
       "credential": "none",
-      "category": "earth"
+      "category": "earth",
+      "domain": "oceanexplorer.noaa.gov"
     },
     {
       "name": "USGS Multimedia Gallery",
       "status": "website_fallback",
       "credential": "none",
-      "category": "earth"
+      "category": "earth",
+      "domain": "usgs.gov"
     },
     {
       "name": "Copernicus Data Space",
       "status": "website_fallback",
       "credential": "account_or_api",
-      "category": "earth"
+      "category": "earth",
+      "domain": "dataspace.copernicus.eu"
     },
     {
       "name": "NASA Earth Observatory",
       "status": "website_fallback",
       "credential": "none",
-      "category": "earth"
+      "category": "earth",
+      "domain": "earthobservatory.nasa.gov"
     },
     {
       "name": "UNEP",
       "status": "website_fallback",
       "credential": "none",
-      "category": "earth"
+      "category": "earth",
+      "domain": "unep.org"
     },
     {
       "name": "Smithsonian Open Access",
       "status": "active",
       "credential": "SMITHSONIAN_API_KEY",
-      "category": "general"
+      "category": "general",
+      "domain": "si.edu"
     },
     {
       "name": "Library of Congress",
       "status": "active",
       "credential": "none",
-      "category": "general"
+      "category": "general",
+      "domain": "loc.gov"
     },
     {
       "name": "Europeana",
       "status": "active",
       "credential": "EUROPEANA_API_KEY",
-      "category": "general"
+      "category": "general",
+      "domain": "europeana.eu"
     },
     {
       "name": "Internet Archive",
       "status": "active",
       "credential": "none",
-      "category": "general"
+      "category": "general",
+      "domain": "archive.org"
     },
     {
       "name": "Wikimedia Commons",
       "status": "active",
       "credential": "none",
-      "category": "general"
+      "category": "general",
+      "domain": "commons.wikimedia.org"
     },
     {
       "name": "Openverse",
       "status": "active",
       "credential": "none",
-      "category": "general"
+      "category": "general",
+      "domain": "openverse.org"
     },
     {
       "name": "Pixabay",
       "status": "active",
       "credential": "PIXABAY_API_KEY",
-      "category": "general"
+      "category": "general",
+      "domain": "pixabay.com"
     },
     {
       "name": "Pexels",
       "status": "active",
       "credential": "PEXELS_API_KEY",
-      "category": "general"
+      "category": "general",
+      "domain": "pexels.com"
     },
     {
       "name": "GBIF",
       "status": "active",
       "credential": "none",
-      "category": "biology"
+      "category": "biology",
+      "domain": "gbif.org"
     },
     {
       "name": "NLM Open-i",
       "status": "active",
       "credential": "none",
-      "category": "medicine"
+      "category": "medicine",
+      "domain": "openi.nlm.nih.gov"
     },
     {
       "name": "CDC Public Health Image Library",
       "status": "website_fallback",
       "credential": "none",
-      "category": "medicine"
+      "category": "medicine",
+      "domain": "cdc.gov"
     },
     {
       "name": "NCI Visuals Online",
       "status": "website_fallback",
       "credential": "none",
-      "category": "medicine"
+      "category": "medicine",
+      "domain": "visualsonline.cancer.gov"
     },
     {
       "name": "NIH Image Gallery",
       "status": "website_fallback",
       "credential": "none",
-      "category": "medicine"
+      "category": "medicine",
+      "domain": "nih.gov"
     },
     {
       "name": "Wellcome Collection",
       "status": "website_fallback",
       "credential": "none",
-      "category": "medicine"
+      "category": "medicine",
+      "domain": "wellcomecollection.org"
     },
     {
       "name": "EMBL Image Library",
       "status": "website_fallback",
       "credential": "none",
-      "category": "biology"
+      "category": "biology",
+      "domain": "embl.org"
     },
     {
       "name": "BioImages",
       "status": "website_fallback",
       "credential": "none",
-      "category": "biology"
+      "category": "biology",
+      "domain": "bioimages.org.uk"
     },
     {
       "name": "BioIcons",
       "status": "website_fallback",
       "credential": "none",
-      "category": "biology"
+      "category": "biology",
+      "domain": "bioicons.com"
     },
     {
       "name": "Natural History Museum Collections",
       "status": "website_fallback",
       "credential": "none",
-      "category": "biology"
+      "category": "biology",
+      "domain": "nhm.ac.uk"
     },
     {
       "name": "USDA ARS Image Gallery",
       "status": "website_fallback",
       "credential": "none",
-      "category": "agriculture"
+      "category": "agriculture",
+      "domain": "ars.usda.gov"
     },
     {
       "name": "FAO Digital Media Hub",
       "status": "website_fallback",
       "credential": "none",
-      "category": "agriculture"
+      "category": "agriculture",
+      "domain": "fao.org"
     },
     {
       "name": "CGIAR multimedia",
       "status": "website_fallback",
       "credential": "none",
-      "category": "agriculture"
+      "category": "agriculture",
+      "domain": "cgiar.org"
     },
     {
       "name": "National Agricultural Library",
       "status": "website_fallback",
       "credential": "none",
-      "category": "agriculture"
+      "category": "agriculture",
+      "domain": "nal.usda.gov"
     },
     {
       "name": "CERN",
       "status": "website_fallback",
       "credential": "none",
-      "category": "physics"
+      "category": "physics",
+      "domain": "home.cern"
     },
     {
       "name": "Fermilab",
       "status": "website_fallback",
       "credential": "none",
-      "category": "physics"
+      "category": "physics",
+      "domain": "fnal.gov"
     },
     {
       "name": "NIST",
       "status": "website_fallback",
       "credential": "none",
-      "category": "physics"
+      "category": "physics",
+      "domain": "nist.gov"
     },
     {
       "name": "NSF Multimedia",
       "status": "website_fallback",
       "credential": "none",
-      "category": "science"
+      "category": "science",
+      "domain": "nsf.gov"
     },
     {
       "name": "US Department of Energy",
       "status": "website_fallback",
       "credential": "none",
-      "category": "energy"
+      "category": "energy",
+      "domain": "energy.gov"
     },
     {
       "name": "Materials Project",
       "status": "website_fallback",
       "credential": "account_or_api",
-      "category": "materials"
+      "category": "materials",
+      "domain": "materialsproject.org"
     },
     {
       "name": "PubChem / NCBI",
       "status": "website_fallback",
       "credential": "none",
-      "category": "chemistry"
+      "category": "chemistry",
+      "domain": "pubchem.ncbi.nlm.nih.gov"
     },
     {
       "name": "NOAA Science on a Sphere",
       "status": "website_fallback",
       "credential": "none",
-      "category": "earth"
+      "category": "earth",
+      "domain": "sos.noaa.gov"
     },
     {
       "name": "ViewSpace",
       "status": "website_fallback",
       "credential": "none",
-      "category": "space"
+      "category": "space",
+      "domain": "viewspace.org"
     },
     {
       "name": "NASA Image and Video API",
       "status": "active",
       "credential": "none",
-      "category": "space"
+      "category": "space",
+      "domain": "images.nasa.gov"
     },
     {
       "name": "OpenStax",
       "status": "website_fallback",
       "credential": "none",
-      "category": "education"
+      "category": "education",
+      "domain": "openstax.org"
     },
     {
       "name": "Zenodo",
       "status": "website_fallback",
       "credential": "account_or_api",
-      "category": "research"
+      "category": "research",
+      "domain": "zenodo.org"
     },
     {
       "name": "National Archives",
       "status": "website_fallback",
       "credential": "none",
-      "category": "history"
+      "category": "history",
+      "domain": "archives.gov"
     },
     {
       "name": "Science Photo Library",
       "status": "website_fallback",
       "credential": "license_or_paid",
-      "category": "general"
+      "category": "general",
+      "domain": "sciencephoto.com"
     },
     {
       "name": "Getty / editorial media",
       "status": "website_fallback",
       "credential": "license_or_paid",
-      "category": "general"
+      "category": "general",
+      "domain": "gettyimages.com"
     },
     {
       "name": "Wikimedia Commons video",
       "status": "active",
       "credential": "none",
-      "category": "general"
+      "category": "general",
+      "domain": "commons.wikimedia.org"
     }
   ]
 }
