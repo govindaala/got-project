@@ -41,7 +41,7 @@ jobs:
           GH_HISTORY_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
-          FB_PAGE_ID: '300322056968342'
+          FB_PAGE_ID: '116287034717040'
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: |
@@ -299,7 +299,7 @@ jobs:
       - name: Publish native Facebook Page Reel
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
-          FB_PAGE_ID: '300322056968342'
+          FB_PAGE_ID: '116287034717040'
           GH_HISTORY_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
