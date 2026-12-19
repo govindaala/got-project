@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install validation dependencies
-        run: python -m pip install --disable-pip-version-check pyyaml
+        run: python -m pip install --disable-pip-version-check pyyaml requests google-genai
       - name: Compile production Python
         run: python -m py_compile space_reel_pipeline.py
       - name: Validate notebook JSON and every Python cell

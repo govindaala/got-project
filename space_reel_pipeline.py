@@ -267,116 +267,123 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
 
 
 def _fallback_visual_plan(script: dict, research: dict) -> dict:
-    """Build a valid usable storyboard locally when Gemini is unavailable or malformed."""
+    """Create a useful, shot-level fallback storyboard without model access."""
     narration = str(script.get("narration", "")).strip()
-    sentences = [s.strip() for s in re.split(r"(?<=[।?!])\\s*", narration) if s.strip()]
+    sentences = [x.strip() for x in re.split(r"(?<=[।?!])\\s*", narration) if x.strip()]
     if not sentences:
         sentences = [narration or str(script.get("title", "Science discovery"))]
     topic = str(script.get("topic") or script.get("title") or "science research").strip()
-    source_titles = [str(x.get("title", "")).strip() for x in research.get("results", []) if isinstance(x, dict) and x.get("title")]
-    base = source_titles[0] if source_titles else topic
-    # Fallback is generated only after the approved script exists. Choose scene count
-    # from narration length; do not impose a prebuilt 15-scene storyboard.
-    scene_count = max(5, min(30, (len(sentences) + 2) // 3))
-    chunks = []
-    for i in range(scene_count):
-        start = round(i * len(sentences) / scene_count)
-        end = round((i + 1) * len(sentences) / scene_count)
-        excerpt = " ".join(sentences[start:end]).strip()
-        if not excerpt:
-            excerpt = sentences[min(start, len(sentences)-1)]
-        chunks.append(excerpt)
-    scenes, image_queries, video_queries = [], [], []
-    for i, excerpt in enumerate(chunks):
-        # Keep a small number of motion scenes while allowing Gemini's plan to
-        # remain authoritative whenever Gemini is available.
-        video_slots = max(1, min(5, round(scene_count * 0.20)))
-        asset_type = "video" if i < video_slots else "image"
-        # Prefer source-specific English titles when available; use narration excerpts
-        # only as a secondary clue so the fallback still targets the actual discovery.
-        query_seed = base if base.casefold() != topic.casefold() else topic
-        query = f"{query_seed} {topic} scientific research visual scene {i+1}"
-        alternates = [f"{query_seed} science illustration scene {i+1}", f"{query_seed} experiment laboratory research visual"]
-        scene = {
-            "scene_no": i + 1, "narration_excerpt": excerpt,
-            "asset_type": asset_type, "search_query": query,
-            "alternate_search_queries": alternates,
-            "visual_description": f"Relevant science visual illustrating: {excerpt[:240]}",
-            "illustrative": True, "duration_seconds": 6
-        }
-        scenes.append(scene)
-        if asset_type == "video": video_queries.append(query)
-        else: image_queries.append(query)
-    fallback_queries = list(dict.fromkeys(
-        [f"{topic} scientific research photographs", f"{base} research laboratory",
-         f"{topic} scientific illustration", f"{topic} experiment footage",
-         f"{topic} microscopy or data visualization", f"{base} university research",
-         f"{topic} educational animation", f"{topic} scientific equipment"]
-    ))
-    return {
-        "scenes": scenes, "image_search_queries": image_queries,
-        "video_search_queries": video_queries, "fallback_search_queries": fallback_queries,
-        "model_used": "local_storyboard_fallback",
-        "fallback_reason": "Gemini storyboard unavailable or returned invalid JSON structure"
-    }
+    title = next((str(x.get("title","")).strip() for x in research.get("results",[]) if isinstance(x,dict) and x.get("title")), topic)
+    count = max(5, min(30, (len(sentences)+2)//3))
+    scenes=[]
+    for i in range(count):
+        a=round(i*len(sentences)/count); b=round((i+1)*len(sentences)/count)
+        excerpt=" ".join(sentences[a:b]).strip() or sentences[min(a,len(sentences)-1)]
+        kind="video" if i < max(1,min(5,round(count*.2))) else "image"
+        query=f"{topic} {title} scientific research"
+        scenes.append({
+            "scene_no":i+1,"narration_excerpt":excerpt,"asset_type":kind,
+            "visual_description":f"Science visual directly illustrating: {excerpt[:220]}",
+            "duration_seconds":6,"illustrative":True,
+            "shots":[{
+                "shot_id":f"{i+1:02d}A","script_text":excerpt,"duration_seconds":6,
+                "asset_type":kind,"visual_description":f"Clear, literal visual for {excerpt[:180]}",
+                "search_queries":[query, f"{topic} laboratory research visual", f"{topic} scientific illustration"],
+                "preferred_sources":["Wikimedia Commons","Openverse","Pexels","Pixabay","NIH"],
+                "fallback_queries":[f"{topic} educational animation",f"{topic} microscopy"],
+                "motion":"slow_zoom_in" if kind=="image" else "steady_motion",
+                "overlay_text":""
+            }]
+        })
+    return {"scenes":scenes,"image_search_queries":[x["shots"][0]["search_queries"][0] for x in scenes if x["asset_type"]=="image"],
+            "video_search_queries":[x["shots"][0]["search_queries"][0] for x in scenes if x["asset_type"]=="video"],
+            "fallback_search_queries":[f"{topic} scientific research photographs",f"{topic} laboratory",f"{topic} scientific illustration"],
+            "model_used":"local_storyboard_fallback","fallback_reason":"Gemini storyboard unavailable or invalid"}
+
+
+def _normalize_visual_plan(plan: dict) -> dict:
+    """Normalize Gemini's scene/shot JSON into a stable machine-readable schema."""
+    normalized=[]
+    for scene_index, raw in enumerate(plan.get("scenes",[]),1):
+        if not isinstance(raw,dict): continue
+        scene=dict(raw); scene_no=int(scene.get("scene_no") or scene_index)
+        raw_shots=scene.get("shots")
+        if not isinstance(raw_shots,list) or not raw_shots:
+            raw_shots=[{
+                "shot_id":f"{scene_no:02d}A","script_text":scene.get("narration_excerpt",""),
+                "duration_seconds":scene.get("duration_seconds",5),"asset_type":scene.get("asset_type","image"),
+                "visual_description":scene.get("visual_description",""),
+                "search_queries":[scene.get("search_query","")]+list(scene.get("alternate_search_queries") or []),
+                "preferred_sources":scene.get("preferred_sources",[]),
+                "fallback_queries":scene.get("fallback_search_queries",[]),
+                "motion":scene.get("motion","slow_zoom_in"),"overlay_text":scene.get("overlay_text","")
+            }]
+        shots=[]
+        for shot_index, raw_shot in enumerate(raw_shots,1):
+            if not isinstance(raw_shot,dict): continue
+            shot=dict(raw_shot); kind=str(shot.get("asset_type") or scene.get("asset_type") or "image").lower()
+            if kind not in {"image","video"}: kind="image"
+            queries=shot.get("search_queries")
+            if not isinstance(queries,list): queries=[shot.get("search_query","")]+list(shot.get("alternate_search_queries") or [])
+            queries=list(dict.fromkeys(str(q).strip() for q in queries if str(q).strip()))
+            if not queries:
+                raise ValueError(f"Scene {scene_no} shot {shot_index} has no search query.")
+            shot.update({"shot_id":str(shot.get("shot_id") or f"{scene_no:02d}{chr(64+shot_index)}"),
+                         "asset_type":kind,"search_queries":queries[:6],
+                         "duration_seconds":max(1.0,min(20.0,float(shot.get("duration_seconds") or 5))),
+                         "visual_description":str(shot.get("visual_description") or scene.get("visual_description") or ""),
+                         "preferred_sources":shot.get("preferred_sources") if isinstance(shot.get("preferred_sources"),list) else [],
+                         "fallback_queries":shot.get("fallback_queries") if isinstance(shot.get("fallback_queries"),list) else [],
+                         "motion":str(shot.get("motion") or "slow_zoom_in"),
+                         "overlay_text":str(shot.get("overlay_text") or "")})
+            shots.append(shot)
+        if not shots: continue
+        scene.update({"scene_no":scene_no,"shots":shots,
+                      "asset_type":shots[0]["asset_type"],
+                      "search_query":shots[0]["search_queries"][0],
+                      "alternate_search_queries":shots[0]["search_queries"][1:]})
+        normalized.append(scene)
+    if not normalized: raise ValueError("Storyboard has no valid scenes or shots.")
+    plan["scenes"]=normalized
+    plan["image_search_queries"]=[q for sc in normalized for sh in sc["shots"] if sh["asset_type"]=="image" for q in sh["search_queries"][:1]]
+    plan["video_search_queries"]=[q for sc in normalized for sh in sc["shots"] if sh["asset_type"]=="video" for q in sh["search_queries"][:1]]
+    plan.setdefault("fallback_search_queries",[])
+    return plan
 
 
 def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict:
     prompt = (
-        "आप अनुभवी science-Reel video editor और visual researcher हैं। स्वीकृत हिंदी narration बदले बिना vertical 9:16 का दृश्य storyboard, जिसकी अवधि पूरी narration को कवर करे बनाइए। विषय की जटिलता, narration की लंबाई, दृश्य बदलाव और दर्शकों की समझ के अनुसार स्वयं तय करें कि कितने still-image scenes और कितने video-clip scenes चाहिए। इमेज या वीडियो की कोई पूर्व-निर्धारित संख्या नहीं है; 8, 12, 15 या जितनी संख्या कहानी के लिए उचित हो चुनें। शुरुआत में जरूरत के अनुसार छोटे video shots रखें और narration के महत्वपूर्ण हिस्सों में images तथा clips का संतुलित उपयोग करें। हर दृश्य narration के उसी हिस्से से जुड़ा हो; असंबंधित space imagery न डालें। जहाँ खबर/शोध के स्रोतों को दर्शकों के सामने प्रमाण के रूप में दिखाना उपयोगी हो, वहाँ उपयुक्त scene में article_screenshot_collage=true दें; अन्य scenes में false रखें। यह collage केवल 2–3 उन्हीं मूल article webpages के screenshots से बनेगा जिनका उपयोग research में हुआ है। वास्तविक फुटेज/तस्वीर न मिले तो साफ तौर पर illustrative/animation/concept-art दृश्य सुझाएँ; कल्पनात्मक चित्र को वास्तविक वैज्ञानिक फोटो या प्रमाण न बताएं। "
-        "हर scene में scene_no, narration_excerpt, asset_type (image/video), search_query, alternate_search_queries, visual_description, illustrative, duration_seconds और article_screenshot_collage (true/false) दें। image_search_queries में हर image scene का एक सटीक English keyword query और video_search_queries में हर video scene का एक query दें; इन arrays की संख्या scenes की चुनी हुई संख्या से मेल खानी चाहिए। fallback_search_queries कम से कम 8 दें। scenes की संख्या आप स्वयं तय करें; कोई fixed minimum/maximum नहीं। JSON object लौटाएँ। Approved script: "
-        + json.dumps(script, ensure_ascii=False) + "\nResearch: " + json.dumps(research, ensure_ascii=False)
-        + (("\nपहली media खोज में पर्याप्त matching assets नहीं मिले। keywords व्यापक और अलग बनाएं: " + correction) if correction else "")
+        "आप science Reel के visual director और media researcher हैं। स्वीकृत हिंदी narration बदले बिना 9:16 वीडियो का machine-readable storyboard बनाएं। "
+        "हर scene को जरूरत के अनुसार 1-4 छोटे shots में बाँटें। हर scene में scene_no, narration_excerpt, shots और article_screenshot_collage दें। "
+        "हर shot में ये अनिवार्य fields हों: shot_id, script_text (नरेशन का संबंधित अंश), duration_seconds, asset_type (image/video), "
+        "visual_description (फ्रेम में वास्तव में क्या दिखना चाहिए), search_queries (2-4 छोटे और अलग English queries; प्रत्येक 2-6 शब्द), "
+        "preferred_sources (उपयुक्त स्रोत नाम), fallback_queries (कम से कम 2), motion (slow_zoom_in/slow_pan/steady_motion/parallax), overlay_text. "
+        "एक scene के shots अलग-अलग दृश्य/कैमरा एंगल दिखाएँ; केवल एक query को शब्द बदलकर दोहराएँ नहीं। पहले सबसे सटीक वास्तविक फोटो/वीडियो खोजें; "
+        "माइक्रोस्कोपी, उपकरण और शोध परिणामों के लिए NIH, Wikimedia Commons, Openverse, विश्वविद्यालय/शोध संस्थान को प्राथमिकता दें; "
+        "सामान्य लैब फुटेज के लिए Pexels/Pixabay भी लें। शोध का वास्तविक प्रमाण न मिले तो illustrative=true रखें और concept art को वास्तविक फोटो न बताएं। "
+        "किसी वेबसाइट का नाम preferred_sources में होना डाउनलोड/लाइसेंस की गारंटी नहीं है। हर shot की अवधि narration timing के अनुरूप हो। "
+        "article_screenshot_collage केवल तभी true हो जब शोध के मूल लेख को दृश्य प्रमाण के रूप में दिखाना जरूरी हो। "
+        "JSON object लौटाएँ; कोई markdown fence नहीं। Approved script: "+json.dumps(script,ensure_ascii=False)+
+        "\nResearch: "+json.dumps(research,ensure_ascii=False)+
+        (("\nपहली खोज में कम matching media मिले; queries अधिक विशिष्ट और वैकल्पिक बनाएं: "+correction) if correction else "")
     )
-    last = None
+    last=None
     for attempt in range(3):
         try:
-            raw_plan, model = _generate_json(prompt, "VISUAL_PLAN")
-            # Some Gemini responses are a bare scene array instead of the requested object.
-            if isinstance(raw_plan, list):
-                raw_plan = {"scenes": raw_plan}
-            if not isinstance(raw_plan, dict):
-                raise ValueError(f"Storyboard JSON must be an object or scene array, got {type(raw_plan).__name__}.")
-            plan = raw_plan
-            scenes = plan.get("scenes", [])
-            if not isinstance(scenes, list):
-                raise ValueError("Storyboard scenes must be an array.")
-            scenes = [x for x in scenes if isinstance(x, dict)]
-            plan["scenes"] = scenes
-            # The scene list is authoritative: derive one query per scene so
-            # missing or malformed summary arrays cannot invalidate Gemini's plan.
-            images = [x.get("search_query", "") for x in scenes if x.get("asset_type") == "image"]
-            videos = [x.get("search_query", "") for x in scenes if x.get("asset_type") == "video"]
-            images = [str(x).strip() for x in images if str(x).strip()]
-            videos = [str(x).strip() for x in videos if str(x).strip()]
-            image_scenes = sum(x.get("asset_type") == "image" for x in scenes)
-            video_scenes = sum(x.get("asset_type") == "video" for x in scenes)
-            if not scenes:
-                raise ValueError("Storyboard must contain at least one scene.")
-            if image_scenes < 1:
-                raise ValueError("Storyboard must include at least one image scene.")
-            if len(images) != image_scenes:
-                raise ValueError(f"Image query count ({len(images)}) must match Gemini's image scene count ({image_scenes}).")
-            if len(videos) != video_scenes:
-                raise ValueError(f"Video query count ({len(videos)}) must match Gemini's video scene count ({video_scenes}).")
-            plan["image_search_queries"] = images
-            plan["video_search_queries"] = videos
-            if not isinstance(plan.get("fallback_search_queries"), list):
-                plan["fallback_search_queries"] = []
-            plan["model_used"] = model
+            raw,model=_generate_json(prompt,"VISUAL_PLAN")
+            if isinstance(raw,list): raw={"scenes":raw}
+            if not isinstance(raw,dict): raise ValueError("Storyboard must be a JSON object.")
+            plan=_normalize_visual_plan(raw)
+            plan["model_used"]=model
             return plan
         except Exception as exc:
-            last = exc
-            print("VISUAL_PLAN_VALIDATION_RETRY:", attempt + 1, type(exc).__name__, str(exc)[:180], flush=True)
-            # _generate_json already exhausted all model fallbacks with fixed waits.
-            # Do not repeat the same provider outage three more times.
-            if isinstance(exc, RuntimeError) and "failed on all configured fallback models" in str(exc):
-                break
-            prompt += "\nStoryboard त्रुटि: " + str(exc)[:200] + ". JSON object में सही गिनतियाँ और scenes array दें।"
-            if attempt < 2: time.sleep(10)
-    print("VISUAL_PLAN_LOCAL_FALLBACK_ACTIVATED:", type(last).__name__ if last else "unknown", str(last)[:200] if last else "", flush=True)
-    return _fallback_visual_plan(script, research)
-
+            last=exc
+            print("VISUAL_PLAN_VALIDATION_RETRY:",attempt+1,type(exc).__name__,str(exc)[:180],flush=True)
+            if isinstance(exc,RuntimeError) and "failed on all configured fallback models" in str(exc): break
+            prompt+="\\nSchema correction: every scene needs shots; every shot needs 2-4 short search_queries and required fields."
+            if attempt<2: time.sleep(10)
+    print("VISUAL_PLAN_LOCAL_FALLBACK_ACTIVATED:",type(last).__name__ if last else "unknown",str(last)[:180] if last else "",flush=True)
+    return _fallback_visual_plan(script,research)
 
 
 
@@ -1152,24 +1159,38 @@ def _exa_source_images(query: str, media_type: str) -> list[dict]:
         return []
 
 def collect_media_for_scenes(script: dict, research: dict) -> list[dict]:
+    """Search independently for each shot; preserve exact scene/shot provenance."""
     plan=script.get("visual_plan") or {}; scenes=plan.get("scenes") or []
     article_urls=[x.get("url","") for x in research.get("results",[]) if isinstance(x,dict) and x.get("url")]
     merged=[]; hashes=set(); urls=set(); article_urls_searched=False
-    for index,scene in enumerate(scenes,1):
-        kind=scene.get("asset_type")
-        if kind not in {"image","video"}: continue
-        queries=[str(q).strip() for q in [scene.get("search_query",""),*(scene.get("alternate_search_queries") or [])] if str(q).strip()]
-        if not queries: continue
-        use_article_urls=article_urls if kind=="image" and not article_urls_searched else []
-        if use_article_urls: article_urls_searched=True
-        found=collect_media(queries[0],queries[1:],desired_image_count=3 if kind=="image" else 0,desired_video_count=2 if kind=="video" else 0,article_urls=use_article_urls,file_prefix=f"scene_{int(scene.get('scene_no') or index):03d}")
-        for item in found:
-            digest=item.get("sha256",""); url=item.get("url","")
-            if (digest and digest in hashes) or (url and url in urls): continue
-            if digest: hashes.add(digest)
-            if url: urls.add(url)
-            item["scene_no"]=scene.get("scene_no",index); item["scene_search_query"]=queries[0]; merged.append(item)
-        print("PER_SCENE_MEDIA_SEARCH_DONE:",scene.get("scene_no",index),"assets=",len(found),flush=True)
+    for scene_index,scene in enumerate(scenes,1):
+        scene_no=int(scene.get("scene_no") or scene_index)
+        shots=scene.get("shots") if isinstance(scene.get("shots"),list) else []
+        if not shots:
+            shots=[{"shot_id":f"{scene_no:02d}A","asset_type":scene.get("asset_type","image"),
+                    "search_queries":[scene.get("search_query","")]+list(scene.get("alternate_search_queries") or [])}]
+        for shot_index,shot in enumerate(shots,1):
+            kind=shot.get("asset_type","image")
+            if kind not in {"image","video"}: continue
+            queries=list(dict.fromkeys(str(q).strip() for q in shot.get("search_queries",[]) if str(q).strip()))
+            if not queries: continue
+            use_articles=article_urls if kind=="image" and not article_urls_searched else []
+            if use_articles: article_urls_searched=True
+            shot_id=str(shot.get("shot_id") or f"{scene_no:02d}{chr(64+shot_index)}")
+            found=collect_media(queries[0],queries[1:],desired_image_count=2 if kind=="image" else 0,
+                desired_video_count=2 if kind=="video" else 0,article_urls=use_articles,
+                file_prefix=f"scene_{scene_no:03d}_shot_{shot_index:02d}")
+            accepted=0
+            for item in found:
+                digest=item.get("sha256",""); url=item.get("url","")
+                if (digest and digest in hashes) or (url and url in urls): continue
+                if digest: hashes.add(digest)
+                if url: urls.add(url)
+                item["scene_no"]=scene_no; item["shot_id"]=shot_id
+                item["scene_search_query"]=queries[0]
+                item["shot_search_queries"]=queries
+                merged.append(item); accepted+=1
+            print("PER_SHOT_MEDIA_SEARCH_DONE:",scene_no,shot_id,"candidates=",len(found),"unique_assets=",accepted,flush=True)
     return merged
 
 def capture_article_screenshot_collage(article_urls: list[str], destination: Path) -> dict | None:
@@ -1421,121 +1442,65 @@ def validate_audio(path: Path):
 
 
 def render(script: dict, media: list[dict], audio_path: Path):
-    import subprocess
+    import subprocess, math
     validate_audio(audio_path)
-    target = OUT / "final_space_reel.mp4"
-    clips = [ROOT / x["file"] for x in media if x["media_type"] == "video"]
-    images = [ROOT / x["file"] for x in media if x["media_type"] == "image"]
-    # Follow Gemini's storyboard scene order. Each scene receives the best
-    # matching downloaded asset; a missing MP4 scene is filled with a still.
-    plan_scenes = (script.get("visual_plan") or {}).get("scenes", [])
-    base_sequence = []
-    used_images, used_videos = set(), set()
-    def choose_asset(candidates, scene, used):
-        query_list = [scene.get("search_query", "")] + list(scene.get("alternate_search_queries", []) or [])
-        scene_no = scene.get("scene_no")
-        scene_candidates = [x for x in candidates if x.get("scene_no") == scene_no]
-        available = [x for x in scene_candidates if x["file"] not in used]
-        if not available: available = scene_candidates
-        if not available: return None
-        best = max(available, key=lambda x: _relevance(x.get("title", ""), x.get("description", ""), query_list))
-        used.add(best["file"])
-        return best
-    if plan_scenes:
-        for scene in plan_scenes:
-            kind = scene.get("asset_type")
-            collage_file = str(scene.get("article_collage_file") or "").strip()
-            if collage_file and (ROOT / collage_file).is_file():
-                base_sequence.append((ROOT / collage_file, True))
-                continue
-            if kind == "video":
-                asset = choose_asset([x for x in media if x["media_type"] == "video"], scene, used_videos)
-                if asset:
-                    base_sequence.append((ROOT / asset["file"], False))
-                    continue
+    target=OUT/"final_space_reel.mp4"
+    plan_scenes=(script.get("visual_plan") or {}).get("scenes",[])
+    units=[]
+    for scene_index,scene in enumerate(plan_scenes,1):
+        scene_no=int(scene.get("scene_no") or scene_index)
+        shots=scene.get("shots") if isinstance(scene.get("shots"),list) else [scene]
+        for shot_index,shot in enumerate(shots,1):
+            shot_id=str(shot.get("shot_id") or f"{scene_no:02d}{chr(64+shot_index)}")
+            kind=shot.get("asset_type") or scene.get("asset_type","image")
+            queries=shot.get("search_queries") or [shot.get("search_query") or scene.get("search_query","")]
+            candidates=[x for x in media if int(x.get("scene_no") or -1)==scene_no and str(x.get("shot_id") or "")==shot_id and x.get("media_type")==kind]
+            if not candidates:
+                candidates=[x for x in media if int(x.get("scene_no") or -1)==scene_no and x.get("media_type")==kind]
+            selected=None
+            if candidates:
+                selected=max(candidates,key=lambda x:_relevance(x.get("title",""),x.get("description",""),queries))
+            if selected:
+                units.append((ROOT/selected["file"],kind=="image",float(shot.get("duration_seconds") or 5),shot))
+            else:
                 from dual_visual_judge import create_stat_card
-                card_path=create_stat_card(scene,OUT/"media"/"stat_cards"/f"scene_{int(scene.get('scene_no') or 0):03d}_video_fallback.png")
-                base_sequence.append((card_path,True))
-                continue
-            selected_file = str(scene.get("selected_media_file") or "").strip()
-            if selected_file:
-                asset = next((x for x in media if x.get("file") == selected_file), None)
-                if asset:
-                    used_images.add(asset["file"])
-                    base_sequence.append((ROOT / asset["file"], True))
-                    continue
-            generated_file = scene.get("gemini_generated_image")
-            asset = next((x for x in media if x.get("file") == generated_file), None) if generated_file else None
-            if asset:
-                used_images.add(asset["file"])
-                base_sequence.append((ROOT / asset["file"], True))
-                continue
-            if scene.get("visual_selection_status") in {"stat_card_no_dual_consensus", "stat_card_no_scene_media"}:
-                from dual_visual_judge import create_stat_card
-                card_path = create_stat_card(scene, OUT / "media" / "stat_cards" / f"scene_{int(scene.get('scene_no') or 0):03d}.png")
-                base_sequence.append((card_path, True))
-                continue
-            asset = choose_asset([x for x in media if x["media_type"] == "image"], scene, used_images)
-            if asset: base_sequence.append((ROOT / asset["file"], True))
-    else:
-        base_sequence = [(p, False) for p in clips] + [(p, True) for p in images]
-    # When a storyboard exists, only its scene-matched assets are rendered; do not append unrelated leftovers.
-    if not base_sequence:
-        raise RuntimeError("No validated visual assets are available for rendering.")
-    # Extend the visual timeline to cover the complete narration. Reuse available
-    # relevant assets in a shuffled deterministic order instead of truncating audio.
-    audio_info = json.loads(subprocess.check_output(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(audio_path)], text=True
-    ))
-    audio_duration = float(audio_info["format"]["duration"])
-    shot_duration, transition_duration = 5.0, 0.6
-    count_needed = max(1, int(__import__("math").ceil((audio_duration - shot_duration) / (shot_duration - transition_duration))) + 1)
-    sequence = []
-    while len(sequence) < count_needed:
-        cycle = base_sequence if len(sequence) % 2 == 0 else list(reversed(base_sequence))
-        sequence.extend(cycle)
-    sequence = sequence[:count_needed]
-    inputs = []
-    for p, is_image in sequence:
-        if is_image:
-            inputs += ["-loop", "1", "-framerate", "30", "-i", str(p)]
-        else:
-            inputs += ["-stream_loop", "-1", "-i", str(p)]
-    inputs += ["-i", str(audio_path)]
-    count = len(sequence)
-    filters = []
-    labels = []
-    for i, (_, is_image) in enumerate(sequence):
-        # Keep the complete original photo/video visible without stretching or cropping.
-        # Fill unused portrait space with a softly blurred, cover-scaled copy behind it.
-        filters.append(
-            f"[{i}:v]split=2[bgraw{i}][fgraw{i}];"
-            f"[bgraw{i}]scale=1080:1920:force_original_aspect_ratio=increase,"
-            f"crop=1080:1920,boxblur=24:12[bg{i}];"
-            f"[fgraw{i}]scale=1080:1920:force_original_aspect_ratio=decrease[fg{i}];"
-            f"[bg{i}][fg{i}]overlay=(W-w)/2:(H-h)/2,setsar=1,fps=30,"
-            f"format=yuv420p,trim=duration=5,settb=AVTB,setpts=PTS-STARTPTS[v{i}]"
-        )
+                card=create_stat_card({**scene,**shot,"scene_no":scene_no},OUT/"media"/"stat_cards"/f"scene_{scene_no:03d}_shot_{shot_index:02d}_fallback.png")
+                units.append((card,True,float(shot.get("duration_seconds") or 5),shot))
+    if not units:
+        units=[(ROOT/x["file"],x.get("media_type")=="image",5.0,{}) for x in media if x.get("media_type") in {"image","video"}]
+    if not units: raise RuntimeError("No validated visual assets are available for rendering.")
+    audio_info=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","json",str(audio_path)],text=True))
+    audio_duration=float(audio_info["format"]["duration"])
+    transition=.45
+    sequence=[]; timeline=0.0; cursor=0
+    while timeline < audio_duration and len(sequence)<500:
+        path,is_image,duration,shot=units[cursor%len(units)]
+        duration=max(2.0,min(20.0,duration))
+        sequence.append((path,is_image,duration,shot))
+        timeline+=duration-transition if sequence else duration
+        cursor+=1
+    inputs=[]
+    for path,is_image,_,_ in sequence:
+        inputs += (["-loop","1","-framerate","30","-i",str(path)] if is_image else ["-stream_loop","-1","-i",str(path)])
+    inputs += ["-i",str(audio_path)]
+    filters=[]; labels=[]
+    for i,(_,_,duration,shot) in enumerate(sequence):
+        filters.append(f"[{i}:v]split=2[bgraw{i}][fgraw{i}];[bgraw{i}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:12[bg{i}];[fgraw{i}]scale=1080:1920:force_original_aspect_ratio=decrease[fg{i}];[bg{i}][fg{i}]overlay=(W-w)/2:(H-h)/2,setsar=1,fps=30,format=yuv420p,trim=duration={duration:.3f},settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
         labels.append(f"[v{i}]")
-    # CapCut-style transitions between shots; vary subtle effects rather than forcing one cut style.
-    transition_names = ["fade", "smoothleft", "dissolve", "wipeleft", "circleopen"]
-    current = labels[0]
-    for i in range(1, count):
-        next_label = f"[vx{i}]"
-        transition = transition_names[(i - 1) % len(transition_names)]
-        offset = i * (shot_duration - transition_duration)
-        filters.append(f"{current}{labels[i]}xfade=transition={transition}:duration={transition_duration}:offset={offset:.3f}{next_label}")
-        current = next_label
+    current=labels[0]; offset=sequence[0][2]
+    transitions=["fade","smoothleft","dissolve","wipeleft","circleopen"]
+    for i in range(1,len(sequence)):
+        nxt=f"[vx{i}]"; filters.append(f"{current}{labels[i]}xfade=transition={transitions[(i-1)%len(transitions)]}:duration={transition}:offset={max(0.1,offset-transition):.3f}{nxt}")
+        current=nxt; offset+=sequence[i][2]-transition
     filters.append(f"{current}format=yuv420p[vout]")
-    command = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *inputs,
-        "-filter_complex", ";".join(filters), "-map", "[vout]", "-map", f"{count}:a:0",
-        "-shortest", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
-        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(target)]
-    subprocess.run(command, check=True)
-    probe = json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(target)],text=True))
-    v = next(x for x in probe["streams"] if x["codec_type"] == "video")
-    if (v.get("width"),v.get("height")) != (1080,1920):
-        raise RuntimeError("Rendered Reel is not 1080x1920.")
+    command=["ffmpeg","-y","-hide_banner","-loglevel","error",*inputs,"-filter_complex",";".join(filters),
+             "-map","[vout]","-map",f"{len(sequence)}:a:0","-shortest","-c:v","libx264","-preset","veryfast",
+             "-crf","23","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-movflags","+faststart",str(target)]
+    subprocess.run(command,check=True)
+    probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(target)],text=True))
+    video=next(x for x in probe["streams"] if x["codec_type"]=="video")
+    if (video.get("width"),video.get("height"))!=(1080,1920): raise RuntimeError("Rendered Reel is not 1080x1920.")
+    print("SHOT_LEVEL_RENDER_COMPLETE: shots=",len(sequence),"audio_seconds=",round(audio_duration,2),flush=True)
     return target
 
 
@@ -1550,7 +1515,7 @@ def main():
     plan = make_visual_plan(script, research)
     script["visual_plan"] = plan
     queries = plan.get("image_search_queries", []) + plan.get("video_search_queries", []) + plan.get("fallback_search_queries", [])
-    media = collect_media(script["topic"], queries)
+    media = collect_media_for_scenes(script, research)
     generated = generate_missing_gemini_images(script, media)
     media.extend(generated)
     if not media: raise RuntimeError("No usable downloaded or Gemini-generated visual assets are available.")
