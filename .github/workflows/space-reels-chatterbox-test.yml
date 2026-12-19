@@ -1,0 +1,391 @@
+name: GOT Science Reel — Chatterbox Test Production (Exa + Gemini + Chatterbox + Facebook Page)
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the Chatterbox test Reel to the configured Facebook Page (required for this comparison run)
+        required: true
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: got-space-reel-chatterbox-test-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  research-and-media:
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 45
+    outputs:
+      topic: ${{ steps.script.outputs.topic }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install research dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core
+          python -m pip install --disable-pip-version-check google-genai requests pillow
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Discover a new science topic, generate Chatterbox script, create visual storyboard and download real media
+        id: script
+        env:
+          EXA_AI: ${{ secrets.EXA_AI }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          GEMINI_COOKIES: ${{ secrets.GEMINI_COOKIES }}
+          GH_HISTORY_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          FB_PAGE_ID: '300322056968342'
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          SMITHSONIAN_API_KEY: ${{ secrets.SMITHSONIAN_API_KEY }}
+          EUROPEANA_API_KEY: ${{ secrets.EUROPEANA_API_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$EXA_AI" || (echo "::error::EXA_AI missing in YT_TOKEN_ID" && exit 1)
+          test -n "$GEMINI_API_KEY" || (echo "::error::GEMINI_API_KEY missing in YT_TOKEN_ID" && exit 1)
+          test -n "$NVIDIA_API_KEY" || (echo "::error::NVIDIA_API_KEY missing in YT_TOKEN_ID" && exit 1)
+          python -m py_compile space_reel_chatterbox_pipeline.py dual_visual_judge.py
+          python - <<'PY'
+          import json
+          import space_reel_chatterbox_pipeline as p
+          registry=json.load(open('data/science_media_sources.json',encoding='utf-8'))
+          assert len(registry.get('sources',[])) == 50, 'Expected 50 registered science media sources'
+          assert all(x.get('domain') for x in registry['sources']), 'Every registered source must have a domain'
+          assert hasattr(p,'collect_media_for_scenes') and hasattr(p,'capture_article_screenshot_collage')
+          calls=[]
+          def fake_collect(topic,queries,**kwargs):
+              calls.append(kwargs)
+              return [{'url':'https://example.test/'+str(len(calls)), 'file':'space_reels_output/media/test_'+str(len(calls))+'.jpg','sha256':str(len(calls)),'media_type':'image' if kwargs['desired_image_count'] else 'video'}]
+          p.collect_media=fake_collect
+          sample={'topic':'test','visual_plan':{'scenes':[{'scene_no':1,'asset_type':'video','search_query':'test clip'},{'scene_no':2,'asset_type':'image','search_query':'test image'}]}}
+          research={'results':[{'url':'https://example.test/article'}]}
+          result=p.collect_media_for_scenes(sample,research)
+          assert len(calls)==2 and calls[0]['file_prefix']=='scene_001_shot_01' and calls[1]['file_prefix']=='scene_002_shot_01'
+          assert calls[0]['desired_video_count']==2 and calls[1]['desired_image_count']==2
+          assert calls[1]['article_urls']==['https://example.test/article']
+          assert len(result)==2
+          print('SCIENCE_MEDIA_PREFLIGHT_PASS: 50 domains, shot-isolated searches, unique file prefixes, article URL routing')
+          PY
+          # No storyboard is generated during preflight. Gemini creates the
+          # actual scene plan only after the approved script has been produced.
+          echo "STORYBOARD_PREFLIGHT: PASS; preflight only; production storyboard is generated from approved script"
+          # Validate the Kaggle notebook JSON and Python cell syntax before Exa/Gemini or media APIs are called.
+          python - <<'PY'
+          import ast, json
+          notebook=json.load(open('notebooks/space_reel_chatterbox.ipynb',encoding='utf-8'))
+          code_cells=[c for c in notebook.get('cells',[]) if c.get('cell_type')=='code']
+          if not code_cells: raise SystemExit('NOTEBOOK_PREFLIGHT_FAILED: no code cells')
+          for index,cell in enumerate(code_cells,1):
+              ast.parse(''.join(cell.get('source',[])),filename=f'Chatterbox notebook cell {index}')
+          print('NOTEBOOK_JSON_AND_PYTHON_PREFLIGHT: PASS; code_cells=',len(code_cells))
+          PY
+          python - <<'PY'
+          import space_reel_chatterbox_pipeline as p, json
+          p.OUT.mkdir(exist_ok=True)
+          history=p.load_published_history()
+          print('PUBLISHED_TOPIC_HISTORY_COUNT:',len(history))
+          research,script=p.discover_unique_script(history)
+          print("EXA_RESEARCH_FULL_JSON_BEGIN", flush=True)
+          print(json.dumps(research, ensure_ascii=False, indent=2), flush=True)
+          print("EXA_RESEARCH_FULL_JSON_END", flush=True)
+          print("GEMINI_FULL_SCRIPT_JSON_BEGIN", flush=True)
+          print(json.dumps(script, ensure_ascii=False, indent=2), flush=True)
+          print("GEMINI_FULL_SCRIPT_JSON_END", flush=True)
+          print("GEMINI_NARRATION_BEGIN", flush=True)
+          print(str(script.get("narration", "")), flush=True)
+          print("GEMINI_NARRATION_END", flush=True)
+          (p.OUT/'exa_research.json').write_text(json.dumps(research,ensure_ascii=False,indent=2),encoding='utf-8')
+          plan=p.make_visual_plan(script,research)
+          queries=([q for scene in plan.get('scenes',[]) for q in ([scene.get('search_query','')]+list(scene.get('alternate_search_queries',[]) or [])) if q]+plan.get('image_search_queries',[])+plan.get('video_search_queries',[])+plan.get('fallback_search_queries',[]))
+          print("MEDIA_SEARCH_QUERIES_JSON_BEGIN", flush=True)
+          print(json.dumps(queries, ensure_ascii=False, indent=2), flush=True)
+          print("MEDIA_SEARCH_QUERIES_JSON_END", flush=True)
+          script['visual_plan']=plan
+          # Search capacity scales with the number of script-derived scenes.
+          image_scenes=sum(x.get('asset_type')=='image' for x in plan.get('scenes',[]))
+          video_scenes=sum(x.get('asset_type')=='video' for x in plan.get('scenes',[]))
+          research_article_urls=[x.get('url','') for x in research.get('results',[]) if isinstance(x,dict) and x.get('url')]
+          media=p.collect_media_for_scenes(script,research)
+          print('RESEARCH_ARTICLE_IMAGE_MEDIA_COUNT:',sum(x.get('source')=='Research article page' for x in media),flush=True)
+          from dual_visual_judge import judge_scene_assets
+          judge_scene_assets(script,media,p.OUT/'media'/'stat_cards')
+          # Gemini decides whether an evidence collage belongs in a scene; capture only when requested.
+          collage_scenes=[x for x in plan.get('scenes',[]) if x.get('article_screenshot_collage') is True]
+          if collage_scenes:
+              collage=p.capture_article_screenshot_collage(research_article_urls,p.OUT/'media'/'article_screenshot_collage.jpg')
+              if collage:
+                  media.append(collage)
+                  collage_scenes[0]['article_collage_file']=collage['file']
+                  print('ARTICLE_SCREENSHOT_COLLAGE_ASSIGNED_TO_SCENE:',collage_scenes[0].get('scene_no'),flush=True)
+          generated=p.generate_missing_gemini_images(script,media)
+          media.extend(generated)
+          if not media: raise RuntimeError('No usable downloaded or Gemini-generated visual assets are available.')
+          (p.OUT/'visual_plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2),encoding='utf-8')
+          (p.OUT/'script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
+          (p.OUT/'media_manifest.json').write_text(json.dumps(media,ensure_ascii=False,indent=2),encoding='utf-8')
+          print('TOPIC:',script['topic'])
+          print('STORYBOARD_COUNTS: images=',sum(x.get('asset_type')=='image' for x in plan['scenes']),'videos=',sum(x.get('asset_type')=='video' for x in plan['scenes']))
+          print('DOWNLOADED_AND_GENERATED_MEDIA_FILES:',len(media)); print('GEMINI_GENERATED_IMAGES:',len(generated)); print('ORIGINAL_MEDIA_PLUS_GEMINI_FALLBACK: enabled')
+          PY
+          echo "topic=$(python -c "import json;print(json.load(open('space_reels_output/script.json'))['topic'].replace('%','%25').replace('\n','%0A'))")" >> "$GITHUB_OUTPUT"
+      - name: Preserve research and media package
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-space-reel-source-${{ github.run_number }}
+          path: space_reels_output/
+          retention-days: 14
+      - name: Preserve lightweight Chatterbox script input
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-space-reel-script-${{ github.run_number }}
+          path: space_reels_output/script.json
+          retention-days: 1
+  chatterbox-audio-and-render:
+    needs: research-and-media
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download script only for Chatterbox input
+        uses: actions/download-artifact@v4
+        with:
+          name: got-space-reel-script-${{ github.run_number }}
+          path: space_reels_output
+      - name: Install FFmpeg before reference-audio extraction
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+      - name: Configure Kaggle API
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
+        run: |
+          set -euo pipefail
+          test -n "$KAGGLE_USERNAME" || (echo "::error::KAGGLE_USERNAME missing" && exit 1)
+          test -n "$KAGGLE_CREDENTIAL" || (echo "::error::KAGGLE_KEY1 missing" && exit 1)
+          python -m pip install --disable-pip-version-check kaggle
+          mkdir -p "$HOME/.kaggle"
+          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then
+            printf '%s' "$KAGGLE_CREDENTIAL" > "$HOME/.kaggle/access_token"; chmod 600 "$HOME/.kaggle/access_token"
+            export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"
+          else
+            python - <<'PY'
+          import json,os
+          p=os.path.expanduser('~/.kaggle/kaggle.json')
+          json.dump({'username':os.environ['KAGGLE_USERNAME'],'key':os.environ['KAGGLE_CREDENTIAL']},open(p,'w'));os.chmod(p,0o600)
+          PY
+            export KAGGLE_KEY="$KAGGLE_CREDENTIAL"
+          fi
+          kaggle quota
+      - name: Prepare 12-second known-good reference and private Kaggle input dataset
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
+        run: |
+          set -euo pipefail
+          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
+          mkdir -p kaggle-input
+          ffmpeg -y -hide_banner -loglevel error -i aavaj.mp3 -ss 0 -t 12 -ac 1 -ar 24000 kaggle-input/voice_reference.wav
+          cp space_reels_output/script.json kaggle-input/script.json
+          python - <<'PY'
+          import json,os
+          json.dump({'title':'GOT Science Reel Chatterbox Input','id':os.environ['KAGGLE_USERNAME']+'/got-space-reel-chatterbox-input','licenses':[{'name':'other'}],'isPrivate':True},open('kaggle-input/dataset-metadata.json','w'))
+          PY
+          python - <<'PY'
+          import pathlib
+          root=pathlib.Path('kaggle-input')
+          expected={'dataset-metadata.json','script.json','voice_reference.wav'}
+          actual={p.name for p in root.iterdir() if p.is_file()}
+          if actual != expected:
+              raise SystemExit(f'KAGGLE_INPUT_ALLOWLIST_FAILED: expected {sorted(expected)}, got {sorted(actual)}')
+          total=sum(p.stat().st_size for p in root.iterdir() if p.is_file())
+          print('KAGGLE_INPUT_ALLOWLIST_PASS:', sorted(actual), 'bytes=', total)
+          if total > 5*1024*1024:
+              raise SystemExit(f'KAGGLE_INPUT_TOO_LARGE: {total} bytes; expected under 5 MiB')
+          PY
+          DATASET="$KAGGLE_USERNAME/got-space-reel-chatterbox-input"
+          if kaggle datasets status "$DATASET" >/dev/null 2>&1; then kaggle datasets version -p kaggle-input -m "Space Reel run ${{ github.run_number }}" --dir-mode zip; else kaggle datasets create -p kaggle-input -r zip; fi
+      - name: Push Chatterbox notebook to Kaggle GPU and wait
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
+        run: |
+          set -euo pipefail
+          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
+          mkdir -p kaggle-kernel
+          cp notebooks/space_reel_chatterbox.ipynb kaggle-kernel/notebook.ipynb
+          python - <<'PY'
+          import json,os
+          json.dump({'id':os.environ['KAGGLE_USERNAME']+'/got-science-reel-chatterbox','title':'GOT Science Reel Chatterbox','code_file':'notebook.ipynb','language':'python','kernel_type':'notebook','is_private':True,'enable_gpu':True,'enable_internet':True,'dataset_sources':[os.environ['KAGGLE_USERNAME']+'/got-space-reel-chatterbox-input'],'competition_sources':[],'kernel_sources':[]},open('kaggle-kernel/kernel-metadata.json','w'))
+          PY
+          KERNEL="$KAGGLE_USERNAME/got-science-reel-chatterbox"
+          # Kaggle may return a malformed response after accepting a kernel push.
+          # Check remote state before treating the CLI response as a hard failure.
+          set +e
+          PUSH_OUTPUT="$(kaggle kernels push -p kaggle-kernel 2>&1)"
+          PUSH_CODE=$?
+          set -e
+          printf '%s\n' "$PUSH_OUTPUT"
+          if [ "$PUSH_CODE" -ne 0 ]; then
+            STATUS_AFTER_PUSH="$(kaggle kernels status "$KERNEL" 2>&1 || true)"
+            echo "KAGGLE_STATUS_AFTER_PUSH_WARNING: $STATUS_AFTER_PUSH"
+            if ! echo "$STATUS_AFTER_PUSH" | grep -Eqi 'QUEUED|RUNNING'; then
+              echo "::error::Kaggle push failed and remote kernel is not queued/running; refusing to waste GPU time."
+              exit "$PUSH_CODE"
+            fi
+            echo "KAGGLE_PUSH_ACCEPTED_DESPITE_CLI_RESPONSE_ERROR"
+          fi
+          complete=0
+          for attempt in $(seq 1 180); do
+            status="$(kaggle kernels status "$KERNEL" 2>&1 || true)"
+            echo "KAGGLE_STATUS_CHECK $attempt: $status"
+            if echo "$status" | grep -Eqi 'COMPLETE'; then complete=1; break; fi
+            if echo "$status" | grep -Eqi 'ERROR|CANCEL'; then kaggle kernels logs "$KERNEL" 2>&1 | tail -n 240 || true; exit 1; fi
+            if [ "$attempt" -eq 180 ]; then echo "::error::Kaggle Chatterbox timed out"; exit 1; fi
+            sleep 30
+          done
+          test "$complete" -eq 1
+          mkdir -p kaggle-output
+          kaggle kernels output "$KERNEL" -p kaggle-output
+          WAV="$(find kaggle-output -type f -name narration.wav -print -quit)"
+          test -n "$WAV" || (echo "::error::Kaggle completed without narration.wav" && exit 1)
+          cp "$WAV" space_reels_output/narration.wav
+          cp "$(dirname "$WAV")/audio_manifest.json" space_reels_output/audio_manifest.json
+          SRT="$(dirname "$WAV")/narration.srt"
+          test -s "$SRT" || (echo "::error::Chatterbox notebook did not return timestamped Hindi transcription narration.srt" && exit 1)
+          cp "$SRT" space_reels_output/narration.srt
+          echo "CHATTERBOX_TRANSCRIPTION_ARTIFACT_READY: space_reels_output/narration.srt"
+      - name: Restore downloaded original-media package
+        uses: actions/download-artifact@v4
+        with:
+          name: got-space-reel-source-${{ github.run_number }}
+          path: space_reels_output
+      - name: Render and validate final vertical Reel
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core
+          python -m pip install --disable-pip-version-check google-genai requests pillow
+          python -m py_compile space_reel_chatterbox_pipeline.py dual_visual_judge.py
+          python - <<'PY'
+          import json,pathlib
+          import space_reel_chatterbox_pipeline as p
+          root=pathlib.Path('space_reels_output')
+          script=json.loads((root/'script.json').read_text(encoding='utf-8'))
+          media=json.loads((root/'media_manifest.json').read_text(encoding='utf-8'))
+          # Rewrite paths from downloaded artifact relative to repository root.
+          for item in media: item['file']=str(rootlib:=pathlib.Path(item['file']))
+          out=p.render(script,media,root/'narration.wav')
+          print('FINAL_REEL:',out)
+          PY
+      - name: Upload finished Reel and supporting assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-space-reel-final-${{ github.run_number }}
+          path: space_reels_output/
+          retention-days: 30
+  publish-facebook-page:
+    needs: chatterbox-audio-and-render
+    if: ${{ inputs.publish == true }}
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: got-space-reel-final-${{ github.run_number }}
+          path: space_reels_output
+      - name: Publish native Facebook Page Reel
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          FB_PAGE_ID: '300322056968342'
+          GH_HISTORY_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          test -n "$FB_TOKEN" || (echo "::error::FB_TOKEN missing in YT_TOKEN_ID" && exit 1)
+          python - <<'PY'
+          import os,pathlib,requests,json
+          token=os.environ['FB_TOKEN']; page=os.environ['FB_PAGE_ID']; root=pathlib.Path('space_reels_output')
+          video=root/'final_space_reel.mp4'
+          if not video.is_file() or video.stat().st_size<100000: raise SystemExit('Final Reel missing or too small; refusing upload')
+          base='https://graph.facebook.com/v27.0'
+          def graph_get(url,**kwargs):
+              r=requests.get(url,timeout=(20,60),**kwargs)
+              if not r.ok:
+                  try: msg=r.json().get('error',{}).get('message','Meta API error')
+                  except Exception: msg='Meta API HTTP '+str(r.status_code)
+                  raise RuntimeError('Meta Page-token lookup failed: '+msg)
+              return r.json()
+          def post(url,**kwargs):
+              r=requests.post(url,timeout=(30,1800),**kwargs)
+              if not r.ok:
+                  try: msg=r.json().get('error',{}).get('message','Meta API error')
+                  except Exception: msg='Meta API HTTP '+str(r.status_code)
+                  raise RuntimeError(msg)
+              return r.json()
+          # Resolve the configured Page and use its Page Access Token for all Reel phases.
+          accounts=graph_get(f'{base}/me/accounts',params={'fields':'id,name,access_token,tasks','limit':100,'access_token':token})
+          matches=[p for p in accounts.get('data',[]) if str(p.get('id',''))==page]
+          if len(matches)!=1: raise RuntimeError(f'Expected exactly one accessible Facebook Page with ID {page}; found {len(matches)}.')
+          target=matches[0]
+          page_token=str(target.get('access_token','')).strip()
+          if not page_token: raise RuntimeError(f'Meta did not return a Page Access Token for target Page {page}.')
+          tasks=target.get('tasks')
+          if isinstance(tasks,list) and tasks and not any(str(t).upper() in {'CREATE_CONTENT','MANAGE'} for t in tasks):
+              raise RuntimeError(f'Target Page {page} token lacks CREATE_CONTENT or MANAGE task: {tasks}')
+          print('FACEBOOK_TARGET_PAGE_CONFIRMED:',target.get('name'),page)
+          start=post(f'{base}/{page}/video_reels',data={'upload_phase':'start','access_token':page_token})
+          vid=start.get('video_id'); upload_url=start.get('upload_url') or (f'https://rupload.facebook.com/video-upload/v27.0/{vid}' if vid else None)
+          if not vid or not upload_url: raise RuntimeError('Meta did not return Reel upload session')
+          with video.open('rb') as f:
+              response=requests.post(upload_url,data=f,headers={'Authorization':'OAuth '+page_token,'offset':'0','file_size':str(video.stat().st_size),'Content-Type':'application/octet-stream'},timeout=(30,1800))
+          if not response.ok: raise RuntimeError('Meta video transfer failed HTTP '+str(response.status_code))
+          script=json.loads((root/'script.json').read_text(encoding='utf-8'))
+          finish=post(f'{base}/{page}/video_reels',data={'upload_phase':'finish','video_id':vid,'video_state':'PUBLISHED','description':script['caption']+'\\n\\n'+' '.join(script.get('hashtags',[])),'access_token':page_token})
+          print('FACEBOOK_PAGE_REEL_PUBLISHED:',vid)
+          print('META_FINISH_RESPONSE:',json.dumps(finish)[:1000])
+          # Persist topic only after Meta confirms publication.
+          import base64,datetime,time
+          gh=os.environ['GH_HISTORY_TOKEN']; repo=os.environ['GITHUB_REPOSITORY']
+          url=f'https://api.github.com/repos/{repo}/contents/data/published_science_topics.json'
+          headers={'Authorization':'Bearer '+gh,'Accept':'application/vnd.github+json'}
+          saved=False
+          for attempt in range(3):
+              current=requests.get(url,headers=headers,params={'ref':'main'},timeout=30)
+              if current.status_code==404: state={'published':[]}; sha=None
+              else:
+                  current.raise_for_status(); payload=current.json()
+                  state=json.loads(base64.b64decode(payload['content']).decode('utf-8')); sha=payload['sha']
+              history=state.setdefault('published',[])
+              topic=' '.join(script.get('topic','').casefold().split())
+              if any(topic==' '.join(x.get('topic','').casefold().split()) for x in history):
+                  saved=True; print('TOPIC_ALREADY_IN_PUBLISHED_HISTORY'); break
+              history.append({'topic':script.get('topic',''),'title':script.get('title',''),'published_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'facebook_video_id':vid,'source_urls':script.get('source_urls',[])})
+              state['published']=history
+              body={'message':'Record published science Reel topic','content':base64.b64encode(json.dumps(state,ensure_ascii=False,indent=2).encode()).decode(),'branch':'main'}
+              if sha: body['sha']=sha
+              update=requests.put(url,headers=headers,json=body,timeout=30)
+              if update.status_code in (409,422) and attempt<2:
+                  print('TOPIC_HISTORY_WRITE_RETRY:',attempt+1); time.sleep(10); continue
+              update.raise_for_status(); saved=True; break
+          if not saved: raise RuntimeError('Facebook Reel published, but topic history could not be saved; repair history before next publish.')
+          print('PUBLISHED_TOPIC_HISTORY_SAVED:',script.get('topic'))
+          PY
+
+
