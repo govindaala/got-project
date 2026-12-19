@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Full GOT script/storyboard with Z-Image prompts; no media search."""
+"""Full GOT script/storyboard with FLUX.2 Klein prompts; no media search."""
 import json,os
 from pathlib import Path
 import z_image_base_pipeline as base
