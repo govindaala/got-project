@@ -927,6 +927,84 @@ def _screenshot_public_page_image(page_url: str, image_url: str, destination: Pa
         return None
 
 
+
+def _browser_image_search_screenshots(query: str, output_dir: Path, max_images: int = 2) -> list[dict]:
+    """Capture image thumbnails visibly rendered by ordinary browser image-search pages."""
+    import hashlib
+    import io
+    from urllib.parse import quote
+    from PIL import Image
+    from playwright.sync_api import sync_playwright
+
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    captured = []
+    search_pages = [
+        ("Bing Images", "https://www.bing.com/images/search?q=" + quote(query)),
+        ("Google Images", "https://www.google.com/search?tbm=isch&q=" + quote(query)),
+    ]
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
+            try:
+                context = browser.new_context(viewport={"width": 1440, "height": 1100}, device_scale_factor=1)
+                for engine, search_url in search_pages:
+                    if len(captured) >= max_images:
+                        break
+                    page = context.new_page()
+                    try:
+                        page.goto(search_url, wait_until="domcontentloaded", timeout=35000)
+                        page.wait_for_timeout(1800)
+                        imgs = page.locator("img").all()
+                        for index, locator in enumerate(imgs):
+                            if len(captured) >= max_images:
+                                break
+                            try:
+                                meta = locator.evaluate("(el) => ({src: el.currentSrc || el.src || '', alt: el.alt || '', w: el.naturalWidth || 0, h: el.naturalHeight || 0, visible: !!(el.offsetWidth || el.offsetHeight)})")
+                                src = str(meta.get("src") or "")
+                                if not meta.get("visible") or meta.get("w", 0) < 180 or meta.get("h", 0) < 140:
+                                    continue
+                                if any(x in src.lower() for x in ("logo", "favicon", "avatar", "sprite", "icon")):
+                                    continue
+                                raw = locator.screenshot(type="jpeg", quality=90, timeout=12000)
+                                with Image.open(io.BytesIO(raw)) as im:
+                                    im = im.convert("RGB")
+                                    if im.width < 160 or im.height < 120:
+                                        continue
+                                    destination = output_dir / f"browser_search_{len(captured)+1:02d}.jpg"
+                                    im.save(destination, format="JPEG", quality=90, optimize=True)
+                                payload = destination.read_bytes()
+                                if len(payload) < 7000:
+                                    destination.unlink(missing_ok=True)
+                                    continue
+                                captured.append({
+                                    "source": engine + " visible image result screenshot",
+                                    "title": str(meta.get("alt") or query)[:220],
+                                    "description": query,
+                                    "url": src,
+                                    "page_url": page.url,
+                                    "file": str(destination),
+                                    "media_type": "image",
+                                    "bytes": len(payload),
+                                    "sha256": hashlib.sha256(payload).hexdigest(),
+                                    "natural_dimensions": [im.width, im.height],
+                                    "downloaded_original_media": False,
+                                    "captured_from_browser_search": True,
+                                })
+                                print("BROWSER_IMAGE_SEARCH_SCREENSHOT_CAPTURED:", engine, query[:100], destination, len(payload), flush=True)
+                            except Exception:
+                                continue
+                    except Exception as exc:
+                        print("BROWSER_IMAGE_SEARCH_ENGINE_FAILED:", engine, type(exc).__name__, str(exc)[:140], flush=True)
+                    finally:
+                        page.close()
+                context.close()
+            finally:
+                browser.close()
+    except Exception as exc:
+        print("BROWSER_IMAGE_SEARCH_SCREENSHOT_FAILED:", type(exc).__name__, str(exc)[:160], flush=True)
+    return captured
+
 def collect_media(topic: str, search_queries: list[str] | None = None,
                   desired_image_count: int = 10, desired_video_count: int = 3,
                   article_urls: list[str] | None = None, file_prefix: str = "") -> list[dict]:
@@ -1075,6 +1153,24 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
                     print("MEDIA_SOURCE_FAILED_CONTINUING:", source_name, media_type, status, type(exc).__name__, str(exc)[:160], flush=True)
                     if status in (403, 429):
                         blocked.add(source_name)
+        if media_type == "image" and image_total < desired_image_count:
+            remaining = max(0, desired_image_count - image_total)
+            if remaining:
+                browser_items = _browser_image_search_screenshots(
+                    query, capture_dir / f"{file_prefix_text}browser_search_{query_index:03d}", max_images=min(2, remaining)
+                )
+                for item in browser_items:
+                    digest = item.get("sha256", "")
+                    if digest and digest in hashes:
+                        Path(item["file"]).unlink(missing_ok=True)
+                        continue
+                    if digest:
+                        hashes.add(digest)
+                    item["file"] = str(Path(item["file"]).relative_to(ROOT))
+                    records.append(item)
+                    image_total += 1
+                    print("MEDIA_FILE_DOWNLOADED:", item["source"], "image screenshot", item["file"], item["bytes"], flush=True)
+
         if image_total >= desired_image_count and video_total >= desired_video_count:
             break
 
@@ -1463,8 +1559,14 @@ def render(script: dict, media: list[dict], audio_path: Path):
             if selected:
                 units.append((ROOT/selected["file"],kind=="image",float(shot.get("duration_seconds") or 5),shot))
             else:
-                from dual_visual_judge import create_stat_card
-                card=create_stat_card({**scene,**shot,"scene_no":scene_no},OUT/"media"/"stat_cards"/f"scene_{scene_no:03d}_shot_{shot_index:02d}_fallback.png")
+                # Never put generated text cards on screen; narration transcription is the only text layer.
+                from PIL import Image
+                fallback_dir = OUT / "media" / "visual_fallbacks"
+                fallback_dir.mkdir(parents=True, exist_ok=True)
+                card = fallback_dir / f"scene_{scene_no:03d}_shot_{shot_index:02d}_blank.png"
+                if not card.exists():
+                    Image.new("RGB", (1080, 1920), (12, 18, 28)).save(card)
+                print("TEXT_STAT_CARD_REMOVED_TRANSCRIPTION_ONLY:", scene_no, shot_id, flush=True)
                 units.append((card,True,float(shot.get("duration_seconds") or 5),shot))
     if not units:
         units=[(ROOT/x["file"],x.get("media_type")=="image",5.0,{}) for x in media if x.get("media_type") in {"image","video"}]
@@ -1492,7 +1594,16 @@ def render(script: dict, media: list[dict], audio_path: Path):
     for i in range(1,len(sequence)):
         nxt=f"[vx{i}]"; filters.append(f"{current}{labels[i]}xfade=transition={transitions[(i-1)%len(transitions)]}:duration={transition}:offset={max(0.1,offset-transition):.3f}{nxt}")
         current=nxt; offset+=sequence[i][2]-transition
-    filters.append(f"{current}format=yuv420p[vout]")
+    subtitle_path = audio_path.with_suffix(".srt")
+    if subtitle_path.is_file():
+        subtitle_file = str(subtitle_path.resolve()).replace("\\", "\\\\").replace(":", "\\:")
+        subtitle_style = "FontName=Noto Sans Devanagari,FontSize=20,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101010,BorderStyle=1,Outline=2,Shadow=1,Alignment=2,MarginV=170"
+        filters.append(f"{current}subtitles=filename='{subtitle_file}':force_style='{subtitle_style}',format=yuv420p[vout]")
+        print("TRANSCRIPTION_SUBTITLES_BURNED_IN:", subtitle_path, flush=True)
+    else:
+        filters.append(f"{current}format=yuv420p[vout]")
+        print("TRANSCRIPTION_SUBTITLES_MISSING: rendered without text overlay", flush=True)
+    print("SHOT_OVERLAY_TEXT_DISABLED: narration transcription is the only permitted text layer", flush=True)
     command=["ffmpeg","-y","-hide_banner","-loglevel","error",*inputs,"-filter_complex",";".join(filters),
              "-map","[vout]","-map",f"{len(sequence)}:a:0","-shortest","-c:v","libx264","-preset","veryfast",
              "-crf","23","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-movflags","+faststart",str(target)]
