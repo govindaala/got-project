@@ -235,7 +235,7 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
             words = len(obj["narration"].split())
             if words < 200: raise ValueError(f"IndicF5 narration must contain at least 200 words; got {words}. There is no maximum word limit.")
             sentences = [x.strip() for x in re.split(r"(?<=[।?!])\s*", obj["narration"]) if x.strip()]
-            if not sentences or not re.search(r"[?？]\\s*$", sentences[0]):
+            if not sentences or not re.search(r"[?？]\s*$", sentences[0]):
                 raise ValueError("Narration must begin with a clear, topic-specific question ending in ?; answer it later in the narration.")
             longest_sentence = max((len(x.split()) for x in sentences), default=0)
             # No sentence-length ceiling: short sentences are a narration style preference only.
