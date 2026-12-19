@@ -1261,7 +1261,11 @@ def generate_missing_gemini_images(script: dict, media: list[dict], max_images: 
                         "Generate one original, highly relevant, photorealistic editorial science image for a Hindi educational vertical video. "
                         "Visual subject: " + query + ". Scene details: " + description[:700] + ". "
                         "Make the central scientific subject unmistakable, visually rich, realistic and factually plausible. "
-                        "No text, no labels, no watermark, no logos, no collage, no borders, no UI. "
+                        "Create a true edge-to-edge full-bleed 9:16 image, not a poster, card, slide, screenshot, or framed illustration. "
+                        "Absolutely no text, letters, numbers, captions, title, header, top banner, top strip, footer, watermark, logo, UI, "
+                        "border, outline, frame, picture frame, rectangular box, inset panel, rounded card, white margin, black margin, "
+                        "split-screen, collage, or decorative corner marks. Do not place any separate object or graphic bar at the top. "
+                        "The scientific scene itself must fill the entire canvas naturally from edge to edge, with no visible enclosing box. "
                         "Compose for a 9:16 portrait video frame, with the main subject centered and enough visual detail."
                     )
                     before = set(page.locator("img").evaluate_all("(els) => els.map(e => e.currentSrc || e.src).filter(Boolean)"))
