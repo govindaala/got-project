@@ -406,6 +406,19 @@
         "https://www.science.org/doi/full/10.1126/sciadv.aeh4397"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज",
+      "topic_category": "पौधों की गंध से कीटों के दिमाग पर असर और जैविक कीट नियंत्रण",
+      "science_branch_id": "agriculture_food",
+      "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+      "science_subbranch": "कीट विज्ञान",
+      "title": "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज",
+      "selected_at": "2026-12-19T03:55:55.370053+00:00",
+      "source_urls": [
+        "https://www.pnas.org/doi/full/10.1073/pnas.2615680124"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
