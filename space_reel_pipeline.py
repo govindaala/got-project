@@ -859,7 +859,7 @@ def _article_page_images(article_urls: list[str] | None) -> list[dict]:
 
 def collect_media(topic: str, search_queries: list[str] | None = None,
                   desired_image_count: int = 10, desired_video_count: int = 3,
-                  article_urls: list[str] | None = None) -> list[dict]:
+                  article_urls: list[str] | None = None, file_prefix: str = "") -> list[dict]:
     """Download real topic-matched media files from open/public media libraries."""
     queries, seen = [], set()
     for query in [topic, *(search_queries or [])]:
@@ -877,6 +877,8 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
     ))
     capture_dir = OUT / "media" / "downloads"
     capture_dir.mkdir(parents=True, exist_ok=True)
+    safe_prefix = re.sub(r"[^a-zA-Z0-9_-]+", "_", str(file_prefix)).strip("_")
+    file_prefix_text = (safe_prefix + "_") if safe_prefix else ""
     records, source_counts, blocked, hashes = [], {}, set(), set()
     image_total, video_total = 0, 0
     print("DIRECT_MEDIA_SEARCH_MODE: real files only; no browser screenshots or search-page recordings", flush=True)
@@ -886,7 +888,7 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
         if image_total >= desired_image_count: break
         url=item["url"]
         if url in {x.get("url") for x in records}: continue
-        target=capture_dir / f"image_research_article_{len(records)+1:04d}.jpg"
+        target=capture_dir / f"{file_prefix_text}image_research_article_{len(records)+1:04d}.jpg"
         try:
             downloaded=_download_media(url,target,"image",30*1024*1024)
             if not downloaded: continue
@@ -951,7 +953,7 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
                         else:
                             ext = ext if ext in {".mp4", ".m4v", ".webm", ".ogv", ".mov"} else ".mp4"
                             limit = 100 * 1024 * 1024
-                        target = capture_dir / f"{media_type}_{slug}_{query_index:03d}_{len(records)+1:04d}{ext}"
+                        target = capture_dir / f"{file_prefix_text}{media_type}_{slug}_{query_index:03d}_{len(records)+1:04d}{ext}"
                         downloaded = _download_media(url, target, media_type, limit)
                         if not downloaded:
                             continue
@@ -1077,7 +1079,7 @@ def collect_media_for_scenes(script: dict, research: dict) -> list[dict]:
         if not queries: continue
         use_article_urls=article_urls if kind=="image" and not article_urls_searched else []
         if use_article_urls: article_urls_searched=True
-        found=collect_media(queries[0],queries[1:],desired_image_count=3 if kind=="image" else 0,desired_video_count=2 if kind=="video" else 0,article_urls=use_article_urls)
+        found=collect_media(queries[0],queries[1:],desired_image_count=3 if kind=="image" else 0,desired_video_count=2 if kind=="video" else 0,article_urls=use_article_urls,file_prefix=f"scene_{int(scene.get('scene_no') or index):03d}")
         for item in found:
             digest=item.get("sha256",""); url=item.get("url","")
             if (digest and digest in hashes) or (url and url in urls): continue
