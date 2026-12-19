@@ -1515,7 +1515,7 @@ def main():
     plan = make_visual_plan(script, research)
     script["visual_plan"] = plan
     queries = plan.get("image_search_queries", []) + plan.get("video_search_queries", []) + plan.get("fallback_search_queries", [])
-    media = collect_media(script["topic"], queries)
+    media = collect_media_for_scenes(script, research)
     generated = generate_missing_gemini_images(script, media)
     media.extend(generated)
     if not media: raise RuntimeError("No usable downloaded or Gemini-generated visual assets are available.")
