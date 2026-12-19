@@ -38,7 +38,7 @@ def build():
  for scene in scenes:
   for shot in scene.get("shots",[]):
    jobs.append({"scene_no":int(scene.get("scene_no")),"shot_id":str(shot["shot_id"]),"image_prompt":shot["image_prompt"],"visual_description":shot.get("visual_description",""),"duration_seconds":float(shot.get("duration_seconds") or 6),"motion":shot.get("motion","slow_zoom_in")})
- package={"script":script,"research":research,"visual_plan":plan,"jobs":jobs,"settings":{"enable_chatterbox":os.getenv("CHATTERBOX_ENABLED","true").lower()=="true"}}
+ package={"script":script,"research":research,"visual_plan":plan,"jobs":jobs,"settings":{"enable_chatterbox":os.getenv("CHATTERBOX_ENABLED","false").lower()=="true"}}
  (OUT/"production_input.json").write_text(json.dumps(package,ensure_ascii=False,indent=2),encoding="utf-8")
  (OUT/"script.json").write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding="utf-8")
  print("FULL_SYSTEM_READY scenes=",len(scenes),"shots=",len(jobs),flush=True)
