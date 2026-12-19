@@ -98,6 +98,25 @@ jobs:
         with:
           name: got-z-image-input-${{ github.run_number }}
           path: kaggle-input
+      - name: Validate notebook JSON and Python syntax before spending Kaggle GPU time
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import ast,json,pathlib
+          notebook=json.loads(pathlib.Path('notebooks/z_image_chatterbox_production.ipynb').read_text(encoding='utf-8'))
+          cells=[c for c in notebook.get('cells',[]) if c.get('cell_type')=='code']
+          if not cells: raise SystemExit('NOTEBOOK_PREFLIGHT_FAILED: no code cells')
+          for i,cell in enumerate(cells,1):
+              ast.parse(''.join(cell.get('source',[])),filename=f'Z-Image Kaggle cell {i}')
+          package=json.loads(pathlib.Path('kaggle-input/production_input.json').read_text(encoding='utf-8'))
+          scenes=package.get('storyboard',{}).get('scenes',[])
+          if not scenes: raise SystemExit('STORYBOARD_PREFLIGHT_FAILED: no scenes')
+          for i,scene in enumerate(scenes,1):
+              if not scene.get('image_prompt') or len(scene['image_prompt'])<120:
+                  raise SystemExit(f'STORYBOARD_PREFLIGHT_FAILED: scene {i} prompt is missing/too short')
+          print('NOTEBOOK_AST_PREFLIGHT_PASS:',len(cells),'code cells')
+          print('STORYBOARD_PREFLIGHT_PASS:',len(scenes),'scenes; prompt lengths=',[len(x['image_prompt']) for x in scenes])
+          PY
       - name: Configure Kaggle API
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
