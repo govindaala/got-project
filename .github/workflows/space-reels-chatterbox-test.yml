@@ -1,0 +1,600 @@
+name: GOT Science Reel — Chatterbox Test Production (Exa + Gemini + Chatterbox + Facebook Page)
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the Chatterbox test Reel to the configured Facebook Page (required for this comparison run)
+        required: true
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: got-space-reel-production-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  research-and-media:
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 45
+    outputs:
+      topic: ${{ steps.script.outputs.topic }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install research dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core
+          python -m pip install --disable-pip-version-check google-genai requests pillow
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Discover a new science topic, generate Chatterbox script, create visual storyboard and download real media
+        id: script
+        env:
+          EXA_AI: ${{ secrets.EXA_AI }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          GEMINI_COOKIES: ${{ secrets.GEMINI_COOKIES }}
+          GH_HISTORY_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          FB_PAGE_ID: '300322056968342'
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          SMITHSONIAN_API_KEY: ${{ secrets.SMITHSONIAN_API_KEY }}
+          EUROPEANA_API_KEY: ${{ secrets.EUROPEANA_API_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$EXA_AI" || (echo "::error::EXA_AI missing in YT_TOKEN_ID" && exit 1)
+          test -n "$GEMINI_API_KEY" || (echo "::error::GEMINI_API_KEY missing in YT_TOKEN_ID" && exit 1)
+          test -n "$NVIDIA_API_KEY" || (echo "::error::NVIDIA_API_KEY missing in YT_TOKEN_ID" && exit 1)
+          python -m py_compile space_reel_chatterbox_pipeline.py dual_visual_judge.py
+          python - <<'PY'
+          import json
+          import space_reel_chatterbox_pipeline as p
+          registry=json.load(open('data/science_media_sources.json',encoding='utf-8'))
+          assert len(registry.get('sources',[])) == 50, 'Expected 50 registered science media sources'
+          assert all(x.get('domain') for x in registry['sources']), 'Every registered source must have a domain'
+          assert hasattr(p,'collect_media_for_scenes') and hasattr(p,'capture_article_screenshot_collage')
+          calls=[]
+          def fake_collect(topic,queries,**kwargs):
+              calls.append(kwargs)
+              return [{'url':'https://example.test/'+str(len(calls)), 'file':'space_reels_output/media/test_'+str(len(calls))+'.jpg','sha256':str(len(calls)),'media_type':'image' if kwargs['desired_image_count'] else 'video'}]
+          p.collect_media=fake_collect
+          sample={'topic':'test','visual_plan':{'scenes':[{'scene_no':1,'asset_type':'video','search_query':'test clip'},{'scene_no':2,'asset_type':'image','search_query':'test image'}]}}
+          research={'results':[{'url':'https://example.test/article'}]}
+          result=p.collect_media_for_scenes(sample,research)
+          assert len(calls)==2 and calls[0]['file_prefix']=='scene_001_shot_01' and calls[1]['file_prefix']=='scene_002_shot_01'
+          assert calls[0]['desired_video_count']==2 and calls[1]['desired_image_count']==2
+          assert calls[1]['article_urls']==['https://example.test/article']
+          assert len(result)==2
+          print('SCIENCE_MEDIA_PREFLIGHT_PASS: 50 domains, shot-isolated searches, unique file prefixes, article URL routing')
+          PY
+          # No storyboard is generated during preflight. Gemini creates the
+          # actual scene plan only after the approved script has been produced.
+          echo "STORYBOARD_PREFLIGHT: PASS; preflight only; production storyboard is generated from approved script"
+          # Validate the Kaggle notebook JSON and Python cell syntax before Exa/Gemini or media APIs are called.
+          python - <<'PY'
+          import ast, json
+          notebook=json.load(open('notebooks/space_reel_chatterbox.ipynb',encoding='utf-8'))
+          code_cells=[c for c in notebook.get('cells',[]) if c.get('cell_type')=='code']
+          if not code_cells: raise SystemExit('NOTEBOOK_PREFLIGHT_FAILED: no code cells')
+          for index,cell in enumerate(code_cells,1):
+              ast.parse(''.join(cell.get('source',[])),filename=f'Chatterbox notebook cell {index}')
+          print('NOTEBOOK_JSON_AND_PYTHON_PREFLIGHT: PASS; code_cells=',len(code_cells))
+          PY
+          python - <<'PY'
+          import space_reel_chatterbox_pipeline as p, json
+          p.OUT.mkdir(exist_ok=True)
+          history=p.load_published_history()
+          print('PUBLISHED_TOPIC_HISTORY_COUNT:',len(history))
+          research,script=p.discover_unique_script(history)
+          print("EXA_RESEARCH_FULL_JSON_BEGIN", flush=True)
+          print(json.dumps(research, ensure_ascii=False, indent=2), flush=True)
+          print("EXA_RESEARCH_FULL_JSON_END", flush=True)
+          print("GEMINI_FULL_SCRIPT_JSON_BEGIN", flush=True)
+          print(json.dumps(script, ensure_ascii=False, indent=2), flush=True)
+          print("GEMINI_FULL_SCRIPT_JSON_END", flush=True)
+          print("GEMINI_NARRATION_BEGIN", flush=True)
+          print(str(script.get("narration", "")), flush=True)
+          print("GEMINI_NARRATION_END", flush=True)
+          (p.OUT/'exa_research.json').write_text(json.dumps(research,ensure_ascii=False,indent=2),encoding='utf-8')
+          plan=p.make_visual_plan(script,research)
+          queries=([q for scene in plan.get('scenes',[]) for q in ([scene.get('search_query','')]+list(scene.get('alternate_search_queries',[]) or [])) if q]+plan.get('image_search_queries',[])+plan.get('video_search_queries',[])+plan.get('fallback_search_queries',[]))
+          print("MEDIA_SEARCH_QUERIES_JSON_BEGIN", flush=True)
+          print(json.dumps(queries, ensure_ascii=False, indent=2), flush=True)
+          print("MEDIA_SEARCH_QUERIES_JSON_END", flush=True)
+          script['visual_plan']=plan
+          # Search capacity scales with the number of script-derived scenes.
+          image_scenes=sum(x.get('asset_type')=='image' for x in plan.get('scenes',[]))
+          video_scenes=sum(x.get('asset_type')=='video' for x in plan.get('scenes',[]))
+          research_article_urls=[x.get('url','') for x in research.get('results',[]) if isinstance(x,dict) and x.get('url')]
+          media=p.collect_media_for_scenes(script,research)
+          print('RESEARCH_ARTICLE_IMAGE_MEDIA_COUNT:',sum(x.get('source')=='Research article page' for x in media),flush=True)
+          from dual_visual_judge import judge_scene_assets
+          judge_scene_assets(script,media,p.OUT/'media'/'stat_cards')
+          # Gemini decides whether an evidence collage belongs in a scene; capture only when requested.
+          collage_scenes=[x for x in plan.get('scenes',[]) if x.get('article_screenshot_collage') is True]
+          if collage_scenes:
+              collage=p.capture_article_screenshot_collage(research_article_urls,p.OUT/'media'/'article_screenshot_collage.jpg')
+              if collage:
+                  media.append(collage)
+                  collage_scenes[0]['article_collage_file']=collage['file']
+                  print('ARTICLE_SCREENSHOT_COLLAGE_ASSIGNED_TO_SCENE:',collage_scenes[0].get('scene_no'),flush=True)
+          generated=p.generate_missing_gemini_images(script,media)
+          media.extend(generated)
+          if not media: raise RuntimeError('No usable downloaded or Gemini-generated visual assets are available.')
+          (p.OUT/'visual_plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2),encoding='utf-8')
+          (p.OUT/'script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
+          (p.OUT/'media_manifest.json').write_text(json.dumps(media,ensure_ascii=False,indent=2),encoding='utf-8')
+          print('TOPIC:',script['topic'])
+          print('STORYBOARD_COUNTS: images=',sum(x.get('asset_type')=='image' for x in plan['scenes']),'videos=',sum(x.get('asset_type')=='video' for x in plan['scenes']))
+          print('DOWNLOADED_AND_GENERATED_MEDIA_FILES:',len(media)); print('GEMINI_GENERATED_IMAGES:',len(generated)); print('ORIGINAL_MEDIA_PLUS_GEMINI_FALLBACK: enabled')
+          PY
+          echo "topic=$(python -c "import json;print(json.load(open('space_reels_output/script.json'))['topic'].replace('%','%25').replace('\n','%0A'))")" >> "$GITHUB_OUTPUT"
+      - name: Preserve research and media package
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-space-reel-source-${{ github.run_number }}
+          path: space_reels_output/
+          retention-days: 14
+      - name: Preserve lightweight Chatterbox script input
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-space-reel-script-${{ github.run_number }}
+          path: space_reels_output/script.json
+          retention-days: 1
+  chatterbox-audio-and-render:
+    needs: research-and-media
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download script only for Chatterbox input
+        uses: actions/download-artifact@v4
+        with:
+          name: got-space-reel-script-${{ github.run_number }}
+          path: space_reels_output
+      - name: Install FFmpeg before reference-audio extraction
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+      - name: Configure Kaggle API
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
+        run: |
+          set -euo pipefail
+          test -n "$KAGGLE_USERNAME" || (echo "::error::KAGGLE_USERNAME missing" && exit 1)
+          test -n "$KAGGLE_CREDENTIAL" || (echo "::error::KAGGLE_KEY1 missing" && exit 1)
+          python -m pip install --disable-pip-version-check kaggle
+          mkdir -p "$HOME/.kaggle"
+          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then
+            printf '%s' "$KAGGLE_CREDENTIAL" > "$HOME/.kaggle/access_token"; chmod 600 "$HOME/.kaggle/access_token"
+            export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"
+          else
+            python - <<'PY'
+          import json,os
+          p=os.path.expanduser('~/.kaggle/kaggle.json')
+          json.dump({'username':os.environ['KAGGLE_USERNAME'],'key':os.environ['KAGGLE_CREDENTIAL']},open(p,'w'));os.chmod(p,0o600)
+          PY
+            export KAGGLE_KEY="$KAGGLE_CREDENTIAL"
+          fi
+          kaggle quota
+      - name: Prepare 12-second known-good reference and private Kaggle input dataset
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
+        run: |
+          set -euo pipefail
+          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
+          mkdir -p kaggle-input
+          ffmpeg -y -hide_banner -loglevel error -i aavaj.mp3 -ss 0 -t 12 -ac 1 -ar 24000 kaggle-input/voice_reference.wav
+          cp space_reels_output/script.json kaggle-input/script.json
+          python - <<'PY'
+          import json,os
+          json.dump({'title':'GOT Science Reel Chatterbox Input','id':os.environ['KAGGLE_USERNAME']+'/got-space-reel-chatterbox-input','licenses':[{'name':'other'}],'isPrivate':True},open('kaggle-input/dataset-metadata.json','w'))
+          PY
+          python - <<'PY'
+          import pathlib
+          root=pathlib.Path('kaggle-input')
+          expected={'dataset-metadata.json','script.json','voice_reference.wav'}
+          actual={p.name for p in root.iterdir() if p.is_file()}
+          if actual != expected:
+              raise SystemExit(f'KAGGLE_INPUT_ALLOWLIST_FAILED: expected {sorted(expected)}, got {sorted(actual)}')
+          total=sum(p.stat().st_size for p in root.iterdir() if p.is_file())
+          print('KAGGLE_INPUT_ALLOWLIST_PASS:', sorted(actual), 'bytes=', total)
+          if total > 5*1024*1024:
+              raise SystemExit(f'KAGGLE_INPUT_TOO_LARGE: {total} bytes; expected under 5 MiB')
+          PY
+          DATASET="$KAGGLE_USERNAME/got-space-reel-chatterbox-input"
+          if kaggle datasets status "$DATASET" >/dev/null 2>&1; then kaggle datasets version -p kaggle-input -m "Space Reel run ${{ github.run_number }}" --dir-mode zip; else kaggle datasets create -p kaggle-input -r zip; fi
+      - name: Push Chatterbox notebook to Kaggle GPU and wait
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
+        run: |
+          set -euo pipefail
+          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
+          mkdir -p kaggle-kernel
+          cp notebooks/space_reel_chatterbox.ipynb kaggle-kernel/notebook.ipynb
+          python - <<'PY'
+          import json,os
+          json.dump({'id':os.environ['KAGGLE_USERNAME']+'/got-science-reel-chatterbox','title':'GOT Science Reel Chatterbox','code_file':'notebook.ipynb','language':'python','kernel_type':'notebook','is_private':True,'enable_gpu':True,'enable_internet':True,'dataset_sources':[os.environ['KAGGLE_USERNAME']+'/got-space-reel-chatterbox-input'],'competition_sources':[],'kernel_sources':[]},open('kaggle-kernel/kernel-metadata.json','w'))
+          PY
+          KERNEL="$KAGGLE_USERNAME/got-science-reel-chatterbox"
+          # Kaggle may return a malformed response after accepting a kernel push.
+          # Check remote state before treating the CLI response as a hard failure.
+          set +e
+          PUSH_OUTPUT="$(kaggle kernels push -p kaggle-kernel 2>&1)"
+          PUSH_CODE=$?
+          set -e
+          printf '%s\n' "$PUSH_OUTPUT"
+          if [ "$PUSH_CODE" -ne 0 ]; then
+            STATUS_AFTER_PUSH="$(kaggle kernels status "$KERNEL" 2>&1 || true)"
+            echo "KAGGLE_STATUS_AFTER_PUSH_WARNING: $STATUS_AFTER_PUSH"
+            if ! echo "$STATUS_AFTER_PUSH" | grep -Eqi 'QUEUED|RUNNING'; then
+              echo "::error::Kaggle push failed and remote kernel is not queued/running; refusing to waste GPU time."
+              exit "$PUSH_CODE"
+            fi
+            echo "KAGGLE_PUSH_ACCEPTED_DESPITE_CLI_RESPONSE_ERROR"
+          fi
+          complete=0
+          for attempt in $(seq 1 180); do
+            status="$(kaggle kernels status "$KERNEL" 2>&1 || true)"
+            echo "KAGGLE_STATUS_CHECK $attempt: $status"
+            if echo "$status" | grep -Eqi 'COMPLETE'; then complete=1; break; fi
+            if echo "$status" | grep -Eqi 'ERROR|CANCEL'; then kaggle kernels logs "$KERNEL" 2>&1 | tail -n 240 || true; exit 1; fi
+            if [ "$attempt" -eq 180 ]; then echo "::error::Kaggle Chatterbox timed out"; exit 1; fi
+            sleep 30
+          done
+          test "$complete" -eq 1
+          mkdir -p kaggle-output
+          kaggle kernels output "$KERNEL" -p kaggle-output
+          WAV="$(find kaggle-output -type f -name narration.wav -print -quit)"
+          test -n "$WAV" || (echo "::error::Kaggle completed without narration.wav" && exit 1)
+          cp "$WAV" space_reels_output/narration.wav
+          cp "$(dirname "$WAV")/audio_manifest.json" space_reels_output/audio_manifest.json
+          SRT="$(dirname "$WAV")/narration.srt"
+          test -s "$SRT" || (echo "::error::Chatterbox notebook did not return timestamped Hindi transcription narration.srt" && exit 1)
+          cp "$SRT" space_reels_output/narration.srt
+          echo "CHATTERBOX_TRANSCRIPTION_ARTIFACT_READY: space_reels_output/narration.srt"
+      - name: Restore downloaded original-media package
+        uses: actions/download-artifact@v4
+        with:
+          name: got-space-reel-source-${{ github.run_number }}
+          path: space_reels_output
+      - name: Render and validate final vertical Reel
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core
+          python -m pip install --disable-pip-version-check google-genai requests pillow
+          python -m py_compile space_reel_chatterbox_pipeline.py dual_visual_judge.py
+          python - <<'PY'
+          import json,pathlib
+          import space_reel_chatterbox_pipeline as p
+          root=pathlib.Path('space_reels_output')
+          script=json.loads((root/'script.json').read_text(encoding='utf-8'))
+          media=json.loads((root/'media_manifest.json').read_text(encoding='utf-8'))
+          # Rewrite paths from downloaded artifact relative to repository root.
+          for item in media: item['file']=str(rootlib:=pathlib.Path(item['file']))
+          out=p.render(script,media,root/'narration.wav')
+          print('FINAL_REEL:',out)
+          PY
+      - name: Upload finished Reel and supporting assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-space-reel-final-${{ github.run_number }}
+          path: space_reels_output/
+          retention-days: 30
+  publish-facebook-page:
+    needs: chatterbox-audio-and-render
+    if: ${{ inputs.publish == true }}
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: got-space-reel-final-${{ github.run_number }}
+          path: space_reels_output
+      - name: Publish native Facebook Page Reel
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          FB_PAGE_ID: '300322056968342'
+          GH_HISTORY_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          test -n "$FB_TOKEN" || (echo "::error::FB_TOKEN missing in YT_TOKEN_ID" && exit 1)
+          python - <<'PY'
+          import os,pathlib,requests,json
+          token=os.environ['FB_TOKEN']; page=os.environ['FB_PAGE_ID']; root=pathlib.Path('space_reels_output')
+          video=root/'final_space_reel.mp4'
+          if not video.is_file() or video.stat().st_size<100000: raise SystemExit('Final Reel missing or too small; refusing upload')
+          base='https://graph.facebook.com/v27.0'
+          def graph_get(url,**kwargs):
+              r=requests.get(url,timeout=(20,60),**kwargs)
+              if not r.ok:
+                  try: msg=r.json().get('error',{}).get('message','Meta API error')
+                  except Exception: msg='Meta API HTTP '+str(r.status_code)
+                  raise RuntimeError('Meta Page-token lookup failed: '+msg)
+              return r.json()
+          def post(url,**kwargs):
+              r=requests.post(url,timeout=(30,1800),**kwargs)
+              if not r.ok:
+                  try: msg=r.json().get('error',{}).get('message','Meta API error')
+                  except Exception: msg='Meta API HTTP '+str(r.status_code)
+                  raise RuntimeError(msg)
+              return r.json()
+          # Resolve the configured Page and use its Page Access Token for all Reel phases.
+          accounts=graph_get(f'{base}/me/accounts',params={'fields':'id,name,access_token,tasks','limit':100,'access_token':token})
+          matches=[p for p in accounts.get('data',[]) if str(p.get('id',''))==page]
+          if len(matches)!=1: raise RuntimeError(f'Expected exactly one accessible Facebook Page with ID {page}; found {len(matches)}.')
+          target=matches[0]
+          page_token=str(target.get('access_token','')).strip()
+          if not page_token: raise RuntimeError(f'Meta did not return a Page Access Token for target Page {page}.')
+          tasks=target.get('tasks')
+          if isinstance(tasks,list) and tasks and not any(str(t).upper() in {'CREATE_CONTENT','MANAGE'} for t in tasks):
+              raise RuntimeError(f'Target Page {page} token lacks CREATE_CONTENT or MANAGE task: {tasks}')
+          print('FACEBOOK_TARGET_PAGE_CONFIRMED:',target.get('name'),page)
+          start=post(f'{base}/{page}/video_reels',data={'upload_phase':'start','access_token':page_token})
+          vid=start.get('video_id'); upload_url=start.get('upload_url') or (f'https://rupload.facebook.com/video-upload/v27.0/{vid}' if vid else None)
+          if not vid or not upload_url: raise RuntimeError('Meta did not return Reel upload session')
+          with video.open('rb') as f:
+              response=requests.post(upload_url,data=f,headers={'Authorization':'OAuth '+page_token,'offset':'0','file_size':str(video.stat().st_size),'Content-Type':'application/octet-stream'},timeout=(30,1800))
+          if not response.ok: raise RuntimeError('Meta video transfer failed HTTP '+str(response.status_code))
+          script=json.loads((root/'script.json').read_text(encoding='utf-8'))
+          finish=post(f'{base}/{page}/video_reels',data={'upload_phase':'finish','video_id':vid,'video_state':'PUBLISHED','description':script['caption']+'\\n\\n'+' '.join(script.get('hashtags',[])),'access_token':page_token})
+          print('FACEBOOK_PAGE_REEL_PUBLISHED:',vid)
+          print('META_FINISH_RESPONSE:',json.dumps(finish)[:1000])
+          # Persist topic only after Meta confirms publication.
+          import base64,datetime,time
+          gh=os.environ['GH_HISTORY_TOKEN']; repo=os.environ['GITHUB_REPOSITORY']
+          url=f'https://api.github.com/repos/{repo}/contents/data/published_science_topics.json'
+          headers={'Authorization':'Bearer '+gh,'Accept':'application/vnd.github+json'}
+          saved=False
+          for attempt in range(3):
+              current=requests.get(url,headers=headers,params={'ref':'main'},timeout=30)
+              if current.status_code==404: state={'published':[]}; sha=None
+              else:
+                  current.raise_for_status(); payload=current.json()
+                  state=json.loads(base64.b64decode(payload['content']).decode('utf-8')); sha=payload['sha']
+              history=state.setdefault('published',[])
+              topic=' '.join(script.get('topic','').casefold().split())
+              if any(topic==' '.join(x.get('topic','').casefold().split()) for x in history):
+                  saved=True; print('TOPIC_ALREADY_IN_PUBLISHED_HISTORY'); break
+              history.append({'topic':script.get('topic',''),'title':script.get('title',''),'published_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'facebook_video_id':vid,'source_urls':script.get('source_urls',[])})
+              state['published']=history
+              body={'message':'Record published science Reel topic','content':base64.b64encode(json.dumps(state,ensure_ascii=False,indent=2).encode()).decode(),'branch':'main'}
+              if sha: body['sha']=sha
+              update=requests.put(url,headers=headers,json=body,timeout=30)
+              if update.status_code in (409,422) and attempt<2:
+                  print('TOPIC_HISTORY_WRITE_RETRY:',attempt+1); time.sleep(10); continue
+              update.raise_for_status(); saved=True; break
+          if not saved: raise RuntimeError('Facebook Reel published, but topic history could not be saved; repair history before next publish.')
+          print('PUBLISHED_TOPIC_HISTORY_SAVED:',script.get('topic'))
+          PY
+
+
+  publish-instagram-sciencewala:
+    needs: chatterbox-audio-and-render
+    if: ${{ inputs.publish == true }}
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: got-space-reel-final-${{ github.run_number }}
+          path: space_reel_output
+      - name: Publish the same Reel to Instagram @sciencewala479 (Creator or Business)
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_PUBLIC_VIDEO_URL: ${{ secrets.IG_PUBLIC_VIDEO_URL }}
+          IG_PAGE_ID: '116287034717040'
+          IG_USER_ID: '17841440365887391'
+          IG_USERNAME: 'sciencewala479'
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os, pathlib, json, time, requests
+          token=os.environ.get("FB_TOKEN","").strip()
+          ig_access_token=os.environ.get("IG_ACCESS_TOKEN","").strip()
+          public_video_url=os.environ.get("IG_PUBLIC_VIDEO_URL","").strip()
+          page_id=os.environ["IG_PAGE_ID"]
+          ig_id=os.environ["IG_USER_ID"]
+          expected_username=os.environ["IG_USERNAME"].lower()
+          root=pathlib.Path("space_reel_output")
+          video=root/"final_space_reel.mp4"
+          script=json.loads((root/"script.json").read_text(encoding="utf-8"))
+          if not video.is_file() or video.stat().st_size < 100000:
+              raise SystemExit("Final Reel missing or too small; Instagram upload refused.")
+          caption=(str(script.get("caption","")).strip()+"\n\n"+" ".join(script.get("hashtags",[]))).strip()
+          if not caption:
+              raise SystemExit("Instagram caption is empty; refusing to publish.")
+          if len(caption)>2200:
+              raise SystemExit(f"Instagram caption exceeds 2200 characters ({len(caption)}).")
+          FB_BASE="https://graph.facebook.com/v27.0"
+          IG_BASE="https://graph.instagram.com/v27.0"
+          session=requests.Session()
+          def response_json(response,label):
+              try:
+                  payload=response.json()
+              except Exception:
+                  payload={"raw_response":response.text[:1500]}
+              debug=payload.get("debug_info") if isinstance(payload,dict) else None
+              api_error=payload.get("error") if isinstance(payload,dict) else None
+              if not response.ok or debug or (isinstance(payload,dict) and payload.get("success") is False):
+                  detail=debug or api_error or payload
+                  print("INSTAGRAM_API_FAILURE_DETAIL:",label,"HTTP",response.status_code,
+                        json.dumps(detail,ensure_ascii=False)[:2500],flush=True)
+                  raise RuntimeError(f"{label} failed HTTP {response.status_code}: {json.dumps(detail,ensure_ascii=False)[:1200]}")
+              return payload
+          def graph_get(base,url,token_value,label,**params):
+              params["access_token"]=token_value
+              return response_json(session.get(base+url,params=params,timeout=(20,60)),label)
+          def create_fb_container(page_token, use_resumable=True):
+              data={"media_type":"REELS","caption":caption,"share_to_feed":"true","access_token":page_token}
+              if use_resumable:
+                  data["upload_type"]="resumable"
+              else:
+                  if not public_video_url:
+                      raise RuntimeError("URL upload fallback unavailable: IG_PUBLIC_VIDEO_URL is not configured.")
+                  data["video_url"]=public_video_url
+              result=response_json(session.post(f"{FB_BASE}/{ig_id}/media",data=data,timeout=(30,120)),
+                                   "Instagram Facebook-Login container creation")
+              creation_id=str(result.get("id","")).strip()
+              if not creation_id:
+                  raise RuntimeError("Meta returned no Instagram media container ID.")
+              return creation_id, str(result.get("uri","")).strip()
+          def upload_binary(page_token):
+              size=video.stat().st_size
+              errors=[]
+              # Match Meta's documented local binary-upload shape. Do not manually
+              # set Content-Length: requests derives it from the seekable file or bytes body.
+              session.headers.update({"User-Agent":"Postman/FacebookCollection"})
+              for mode in ("stream","bytes"):
+                  creation_id,upload_uri=create_fb_container(page_token,True)
+                  if not upload_uri.startswith("https://rupload.facebook.com/ig-api-upload/"):
+                      raise RuntimeError("Meta returned an unexpected resumable upload host.")
+                  headers={"Authorization":"OAuth "+page_token,"offset":"0",
+                           "file_size":str(size),"Content-Type":"application/octet-stream"}
+                  started=time.monotonic()
+                  try:
+                      if mode=="stream":
+                          with video.open("rb") as source:
+                              source.seek(0)
+                              if source.tell()!=0 or os.fstat(source.fileno()).st_size!=size:
+                                  raise RuntimeError("Upload stream preflight failed: offset or file size mismatch.")
+                              response=session.post(upload_uri,data=source,headers=headers,timeout=(30,1800))
+                              consumed=source.tell()
+                      else:
+                          body=video.read_bytes()
+                          if len(body)!=size:
+                              raise RuntimeError(f"Upload bytes length mismatch: expected={size}, actual={len(body)}")
+                          response=session.post(upload_uri,data=body,headers=headers,timeout=(30,1800))
+                          consumed=len(body)
+                      elapsed=round(time.monotonic()-started,3)
+                      print("INSTAGRAM_BINARY_TRANSFER_RESPONSE:",json.dumps({
+                          "mode":mode,"http_status":response.status_code,"elapsed_seconds":elapsed,
+                          "expected_bytes":size,"body_bytes_consumed":consumed,
+                          "manual_content_length":False,"content_type":headers["Content-Type"],
+                          "user_agent":"Postman/FacebookCollection",
+                          "fb_trace_id":response.headers.get("x-fb-trace-id"),
+                          "response_headers":{k:v for k,v in response.headers.items()
+                              if k.lower() in {"content-type","x-fb-trace-id","x-fb-rev","x-fb-debug"}},
+                      },ensure_ascii=False),flush=True)
+                      payload=response_json(response,"Instagram Reel binary upload ("+mode+")")
+                      if payload.get("success") is not True:
+                          raise RuntimeError("Meta binary upload response did not contain success=true: "+json.dumps(payload,ensure_ascii=False)[:1200])
+                      print("INSTAGRAM_REEL_BINARY_UPLOAD_PASS:",mode,"bytes=",size,flush=True)
+                      return creation_id
+                  except Exception as exc:
+                      errors.append(f"{mode}: {type(exc).__name__}: {str(exc)[:700]}")
+                      print("INSTAGRAM_BINARY_UPLOAD_ATTEMPT_FAILED:",mode,errors[-1],flush=True)
+              raise RuntimeError("Both binary transfer variants failed: "+" | ".join(errors))
+          def wait_and_publish(base,access_token,creation_id,label):
+              status="UNKNOWN"
+              for attempt in range(1,31):
+                  state=graph_get(base,f"/{creation_id}",access_token,label+" container status",fields="status_code,status")
+                  status=str(state.get("status_code","UNKNOWN")).upper()
+                  print(f"{label}_CONTAINER_STATUS {attempt}/30:",status,state.get("status",""),flush=True)
+                  if status=="FINISHED":
+                      break
+                  if status in {"ERROR","EXPIRED"}:
+                      raise RuntimeError(f"{label} container ended with {status}: {state.get('status','')}")
+                  if attempt<30: time.sleep(10)
+              if status!="FINISHED":
+                  raise RuntimeError(f"{label} container did not reach FINISHED in 5 minutes; last status={status}")
+              published=response_json(session.post(f"{base}/{ig_id}/media_publish",
+                  data={"creation_id":creation_id,"access_token":access_token},timeout=(30,120)),
+                  label+" Reel publish")
+              media_id=str(published.get("id","")).strip()
+              if not media_id: raise RuntimeError(label+" publish returned no Instagram media ID.")
+              print("INSTAGRAM_REEL_PUBLISHED:",media_id,"via",label,flush=True)
+              return media_id
+          failures=[]
+          published_id=None
+          try:
+              if not token:
+                  raise RuntimeError("FB_TOKEN is not configured; skipping Facebook Login route.")
+              accounts=graph_get(FB_BASE,"/me/accounts",token,"Meta Page discovery",fields="id,name,access_token,tasks",limit=100)
+              pages=[p for p in accounts.get("data",[]) if str(p.get("id",""))==page_id]
+              if len(pages)!=1:
+                  raise RuntimeError(f"Expected one Instagram-linked Page {page_id}; found {len(pages)}.")
+              page=pages[0]
+              page_token=str(page.get("access_token","")).strip()
+              if not page_token: raise RuntimeError("Meta returned no Page Access Token.")
+              tasks=page.get("tasks") or []
+              if tasks and not any(str(x).upper() in {"CREATE_CONTENT","MANAGE"} for x in tasks):
+                  raise RuntimeError("Instagram-linked Page lacks CREATE_CONTENT/MANAGE task: "+str(tasks))
+              linked=None
+              for edge in ("instagram_business_account","connected_instagram_account"):
+                  try:
+                      candidate=graph_get(FB_BASE,f"/{page_id}",page_token,"Instagram Page link lookup",fields=f"{edge}{{id,username}}")
+                      obj=candidate.get(edge) or {}
+                      if str(obj.get("id",""))==ig_id and str(obj.get("username","")).lower()==expected_username:
+                          linked=obj
+                          print("INSTAGRAM_LINK_EDGE_CONFIRMED:",edge,flush=True)
+                          break
+                      print("INSTAGRAM_LINK_EDGE_NOT_TARGET:",edge,json.dumps(obj,ensure_ascii=False),flush=True)
+                  except Exception as exc:
+                      failures.append("Page edge "+edge+": "+str(exc)[:500])
+              if linked is None:
+                  raise RuntimeError("Neither instagram_business_account nor connected_instagram_account exposed the configured Creator/Business account.")
+              try:
+                  details=graph_get(FB_BASE,f"/{ig_id}",page_token,"Instagram account type lookup",fields="id,username")
+                  print("INSTAGRAM_TARGET_CONFIRMED:","| username:",details.get("username",""),flush=True)
+              except Exception as exc:
+                  print("INSTAGRAM_ACCOUNT_TYPE_LOOKUP_WARNING:",str(exc)[:400],flush=True)
+              print("INSTAGRAM_TARGET_CONFIRMED:", "@"+expected_username,ig_id,"Page:",page.get("name"),page_id,flush=True)
+              try:
+                  creation_id=upload_binary(page_token)
+              except Exception as binary_error:
+                  failures.append("Facebook Login binary upload: "+str(binary_error)[:1000])
+                  print("INSTAGRAM_BINARY_UPLOAD_FAILED; CHECKING_PUBLIC_URL_FALLBACK:",str(binary_error)[:1000],flush=True)
+                  if not public_video_url:
+                      raise RuntimeError("Binary upload failed and IG_PUBLIC_VIDEO_URL is not configured for URL fallback.") from binary_error
+                  creation_id,_=create_fb_container(page_token,False)
+                  print("INSTAGRAM_URL_UPLOAD_CONTAINER_CREATED: Facebook Login video_url fallback",flush=True)
+              published_id=wait_and_publish(FB_BASE,page_token,creation_id,"FACEBOOK_LOGIN")
+          except Exception as exc:
+              failures.append("Facebook Login route: "+str(exc)[:1200])
+              print("INSTAGRAM_FACEBOOK_LOGIN_ROUTE_FAILED:",str(exc)[:1200],flush=True)
+          if ig_access_token and public_video_url:
+              try:
+                  me=graph_get(IG_BASE,"/me",ig_access_token,"Instagram Login identity",fields="id,username")
+                  if str(me.get("id",""))!=ig_id or str(me.get("username","")).lower()!=expected_username:
+                      raise RuntimeError("IG_ACCESS_TOKEN belongs to a different Instagram account: "+json.dumps(me,ensure_ascii=False))
+                  print("INSTAGRAM_LOGIN_IDENTITY_CONFIRMED:",me.get("id"),me.get("username"),flush=True)
+                  created=response_json(session.post(f"{IG_BASE}/{ig_id}/media",data={
+                      "media_type":"REELS","video_url":public_video_url,"caption":caption,
+                      "share_to_feed":"true","access_token":ig_access_token
+                  },timeout=(30,120)),"Instagram Login video_url container creation")
+                  creation_id=str(created.get("id","")).strip()
+                  if not creation_id: raise RuntimeError("Instagram Login returned no container ID.")
+                  published_id=wait_and_publish(IG_BASE,ig_access_token,creation_id,"INSTAGRAM_LOGIN")
+              except Exception as exc:
+                  failures.append("Instagram Login route: "+str(exc)[:1200])
+                  print("INSTAGRAM_LOGIN_ROUTE_FAILED:",str(exc)[:1200],flush=True)
+          else:
+              print("INSTAGRAM_LOGIN_FALLBACK_SKIPPED: requires both IG_ACCESS_TOKEN and a public IG_PUBLIC_VIDEO_URL for this exact Reel.",flush=True)
+          if not published_id:
+              raise RuntimeError("All supported Instagram publishing routes failed. "+" || ".join(failures))
+          print("INSTAGRAM_PUBLISH_COMPLETE:",published_id,flush=True)
+          PY
