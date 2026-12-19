@@ -829,9 +829,13 @@ def _article_page_images(article_urls: list[str] | None) -> list[dict]:
             if srcset:
                 candidates=[]
                 for part in srcset.split(","):
-                    url=part.strip().split(" ")[0]
-                    if url: candidates.append(url)
-                if candidates: raw=max(candidates,key=lambda x: 1 if x else 0)
+                    pieces=part.strip().split()
+                    if not pieces: continue
+                    descriptor=pieces[1] if len(pieces)>1 else "1x"
+                    match=re.match(r"([0-9.]+)(w|x)$",descriptor)
+                    score=float(match.group(1))*(1 if match.group(2)=="w" else 1000) if match else 1
+                    candidates.append((score,pieces[0]))
+                if candidates: raw=max(candidates,key=lambda x:x[0])[1]
             if raw: self.items.append((raw, a.get("alt") or a.get("title") or ""))
     output=[]; seen=set()
     for page_url in list(dict.fromkeys(str(x).strip() for x in (article_urls or []) if str(x).startswith(("http://","https://"))))[:20]:
@@ -881,7 +885,7 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
     file_prefix_text = (safe_prefix + "_") if safe_prefix else ""
     records, source_counts, blocked, hashes = [], {}, set(), set()
     image_total, video_total = 0, 0
-    print("DIRECT_MEDIA_SEARCH_MODE: real files only; no browser screenshots or search-page recordings", flush=True)
+    print("DIRECT_MEDIA_SEARCH_MODE: original media files; browser screenshots only for Gemini-requested source-page evidence collages", flush=True)
     # Images embedded in the exact research articles are first-class candidates.
     article_images = _article_page_images(article_urls)
     for item in article_images:
@@ -1225,7 +1229,7 @@ def generate_missing_gemini_images(script: dict, media: list[dict], max_images: 
         if scene.get("asset_type") != "image":
             continue
         queries = [str(scene.get("search_query", ""))] + [str(x) for x in (scene.get("alternate_search_queries") or [])]
-        candidates = [x for x in media if x.get("media_type") == "image"]
+        candidates = [x for x in media if x.get("media_type") == "image" and x.get("scene_no") == scene.get("scene_no")]
         best_score = max((_relevance(x.get("title", ""), x.get("description", ""), queries) for x in candidates), default=0.0)
         if best_score < 0.18:
             missing.append(scene)
