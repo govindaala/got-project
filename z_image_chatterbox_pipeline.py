@@ -54,11 +54,11 @@ def create_package(topic: str = "", duration_seconds: int = 60, scene_count: int
 lens/look, lighting, atmosphere, realistic material/texture, color grade और documentary-cinematic visual quality बताएं।
 फोटो-रियलिस्टिक सिनेमैटिक still image; believable physics/anatomy; natural details; strong composition.
 एक ही recurring व्यक्ति/स्थान हो तो उसकी appearance और कपड़ों की continuity हर दृश्य में बनाए रखें।
-हर दृश्य अलग meaningful shot हो; एक ही तस्वीर के मामूली variations न बनाएं।
+हर दृश्य अलग meaningful shot हो; एक ही तस्वीर के मामूली variations न बनाएं। हर image_prompt लगभग 80 से 120 अंग्रेज़ी शब्दों का हो और ठोस दृश्य विवरण दे। पूरे वीडियो के recurring characters, कपड़े, उम्र, चेहरे, props और color palette के लिए continuity_guide बनाएं; जहाँ पात्र दोबारा आएँ, उसी पहचान को दोहराएँ।
 Image के भीतर कोई text, caption, logo, watermark, UI या अक्षर न बनवाएं।
 भ्रामक दृश्य न बनाएं: वैज्ञानिक तथ्य या समाचार के लिए illustrative reconstruction हो तो prompt में editorial illustration/reconstruction का संकेत दें।
 JSON schema:
-{{"visual_style":"...","aspect_ratio":"9:16","total_duration_seconds":{duration_seconds},
+{{"visual_style":"...","continuity_guide":"recurring character and visual continuity details","aspect_ratio":"9:16","total_duration_seconds":{duration_seconds},
 "scenes":[{{"scene_no":1,"duration_seconds":6,"narration_segment":"...","image_prompt":"...","camera_motion":"slow push-in","transition":"crossfade"}}]}}
 duration_seconds का कुल योग लगभग {duration_seconds} हो; सभी fields अनिवार्य हों; scene_count ठीक {scene_count} हो।
 SCRIPT:
