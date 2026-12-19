@@ -12,7 +12,6 @@ on:
       - "space_reel_chatterbox_pipeline.py"
       - "notebooks/space_reel_chatterbox.ipynb"
       - ".github/workflows/space-reels-chatterbox-test.yml"
-      - ".github/workflows/chatterbox-pr-validation.yml"
       - ".github/workflows/science-reel-pr-validation.yml"
       - "tests/**"
 permissions:
