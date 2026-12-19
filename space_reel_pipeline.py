@@ -324,7 +324,7 @@ def _fallback_visual_plan(script: dict, research: dict) -> dict:
 def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict:
     prompt = (
         "आप अनुभवी science-Reel video editor और visual researcher हैं। स्वीकृत हिंदी narration बदले बिना vertical 9:16 का दृश्य storyboard, जिसकी अवधि पूरी narration को कवर करे बनाइए। विषय की जटिलता, narration की लंबाई, दृश्य बदलाव और दर्शकों की समझ के अनुसार स्वयं तय करें कि कितने still-image scenes और कितने video-clip scenes चाहिए। इमेज या वीडियो की कोई पूर्व-निर्धारित संख्या नहीं है; 8, 12, 15 या जितनी संख्या कहानी के लिए उचित हो चुनें। शुरुआत में जरूरत के अनुसार छोटे video shots रखें और narration के महत्वपूर्ण हिस्सों में images तथा clips का संतुलित उपयोग करें। हर दृश्य narration के उसी हिस्से से जुड़ा हो; असंबंधित space imagery न डालें। जहाँ खबर/शोध के स्रोतों को दर्शकों के सामने प्रमाण के रूप में दिखाना उपयोगी हो, वहाँ उपयुक्त scene में article_screenshot_collage=true दें; अन्य scenes में false रखें। यह collage केवल 2–3 उन्हीं मूल article webpages के screenshots से बनेगा जिनका उपयोग research में हुआ है। वास्तविक फुटेज/तस्वीर न मिले तो साफ तौर पर illustrative/animation/concept-art दृश्य सुझाएँ; कल्पनात्मक चित्र को वास्तविक वैज्ञानिक फोटो या प्रमाण न बताएं। "
-        "हर scene में scene_no, narration_excerpt, asset_type (image/video), search_query, alternate_search_queries, visual_description, illustrative, duration_seconds दें। image_search_queries में हर image scene का एक सटीक English keyword query और video_search_queries में हर video scene का एक query दें; इन arrays की संख्या scenes की चुनी हुई संख्या से मेल खानी चाहिए। fallback_search_queries कम से कम 8 दें। scenes की संख्या आप स्वयं तय करें; कोई fixed minimum/maximum नहीं। JSON object लौटाएँ। Approved script: "
+        "हर scene में scene_no, narration_excerpt, asset_type (image/video), search_query, alternate_search_queries, visual_description, illustrative, duration_seconds और article_screenshot_collage (true/false) दें। image_search_queries में हर image scene का एक सटीक English keyword query और video_search_queries में हर video scene का एक query दें; इन arrays की संख्या scenes की चुनी हुई संख्या से मेल खानी चाहिए। fallback_search_queries कम से कम 8 दें। scenes की संख्या आप स्वयं तय करें; कोई fixed minimum/maximum नहीं। JSON object लौटाएँ। Approved script: "
         + json.dumps(script, ensure_ascii=False) + "\nResearch: " + json.dumps(research, ensure_ascii=False)
         + (("\nपहली media खोज में पर्याप्त matching assets नहीं मिले। keywords व्यापक और अलग बनाएं: " + correction) if correction else "")
     )
@@ -910,12 +910,12 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
             if media_type == "video" and video_total >= desired_video_count:
                 continue
             providers = [
+                ("Science source websites (Exa)", lambda q, mt=media_type: _exa_source_images(q, mt)),
                 ("Openverse", _openverse_results if media_type == "image" else None),
                 ("Wikimedia Commons", lambda q, mt=media_type: _commons_results(q, mt)),
                 ("Internet Archive", lambda q, mt=media_type: _archive_results(q, mt)),
                 ("Pixabay", lambda q, mt=media_type: _pixabay_results(q, mt)),
                 ("Pexels", lambda q, mt=media_type: _pexels_results(q, mt)),
-                ("Science source websites (Exa)", lambda q, mt=media_type: _exa_source_images(q, mt)),
                 ("Library of Congress", lambda q, mt=media_type: _loc_results(q, mt)),
                 ("GBIF biodiversity media", lambda q, mt=media_type: _gbif_results(q, mt)),
                 ("NLM Open-i", lambda q, mt=media_type: _openi_results(q, mt)),
@@ -1103,7 +1103,7 @@ def capture_article_screenshot_collage(article_urls: list[str], destination: Pat
                 try:
                     page=browser.new_page(viewport={"width":1280,"height":760})
                     page.goto(url,wait_until="domcontentloaded",timeout=25000); page.wait_for_timeout(1000)
-                    shots.append((page.screenshot(type="jpeg",quality=78),page.title()[:100],urlparse(page.url).netloc)); page.close()
+                    shots.append((page.screenshot(type="jpeg",quality=78),str(page.title() or "")[:100],urlparse(page.url).netloc)); page.close()
                 except Exception as exc: print("ARTICLE_SCREENSHOT_FAILED:",type(exc).__name__,str(exc)[:120],flush=True)
             browser.close()
         if len(shots)<2: return None
