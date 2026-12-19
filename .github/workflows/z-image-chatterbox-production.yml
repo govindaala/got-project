@@ -61,7 +61,7 @@ jobs:
           set -euo pipefail
           test -n "$EXA_AI" || (echo "::error::EXA_AI missing in YT_TOKEN_ID" && exit 1)
           test -n "$GEMINI_API_KEY" || (echo "::error::GEMINI_API_KEY missing in YT_TOKEN_ID" && exit 1)
-          python -m py_compile space_reel_chatterbox_pipeline.py z_image_chatterbox_pipeline.py
+          python -m py_compile z_image_base_pipeline.py z_image_chatterbox_pipeline.py
           python - <<'PY'
           import os
           from z_image_chatterbox_pipeline import create_package
