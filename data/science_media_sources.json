@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "description": "Science media source registry. Active means a direct API adapter is present in space_reel_pipeline.py; website_fallback means listed for future page/API-specific retrieval and is not represented as an active API adapter.",
+  "sources": [
+    {
+      "name": "NASA Image and Video Library",
+      "status": "active",
+      "credential": "none",
+      "category": "space"
+    },
+    {
+      "name": "NASA Scientific Visualization Studio",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "space"
+    },
+    {
+      "name": "ESA Multimedia",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "space"
+    },
+    {
+      "name": "JPL Image Library",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "space"
+    },
+    {
+      "name": "Hubble / STScI",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "space"
+    },
+    {
+      "name": "ESO",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "space"
+    },
+    {
+      "name": "NOAA Photo Library",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "earth"
+    },
+    {
+      "name": "NOAA Ocean Exploration",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "earth"
+    },
+    {
+      "name": "USGS Multimedia Gallery",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "earth"
+    },
+    {
+      "name": "Copernicus Data Space",
+      "status": "website_fallback",
+      "credential": "account_or_api",
+      "category": "earth"
+    },
+    {
+      "name": "NASA Earth Observatory",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "earth"
+    },
+    {
+      "name": "UNEP",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "earth"
+    },
+    {
+      "name": "Smithsonian Open Access",
+      "status": "active",
+      "credential": "SMITHSONIAN_API_KEY",
+      "category": "general"
+    },
+    {
+      "name": "Library of Congress",
+      "status": "active",
+      "credential": "none",
+      "category": "general"
+    },
+    {
+      "name": "Europeana",
+      "status": "active",
+      "credential": "EUROPEANA_API_KEY",
+      "category": "general"
+    },
+    {
+      "name": "Internet Archive",
+      "status": "active",
+      "credential": "none",
+      "category": "general"
+    },
+    {
+      "name": "Wikimedia Commons",
+      "status": "active",
+      "credential": "none",
+      "category": "general"
+    },
+    {
+      "name": "Openverse",
+      "status": "active",
+      "credential": "none",
+      "category": "general"
+    },
+    {
+      "name": "Pixabay",
+      "status": "active",
+      "credential": "PIXABAY_API_KEY",
+      "category": "general"
+    },
+    {
+      "name": "Pexels",
+      "status": "active",
+      "credential": "PEXELS_API_KEY",
+      "category": "general"
+    },
+    {
+      "name": "GBIF",
+      "status": "active",
+      "credential": "none",
+      "category": "biology"
+    },
+    {
+      "name": "NLM Open-i",
+      "status": "active",
+      "credential": "none",
+      "category": "medicine"
+    },
+    {
+      "name": "CDC Public Health Image Library",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "medicine"
+    },
+    {
+      "name": "NCI Visuals Online",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "medicine"
+    },
+    {
+      "name": "NIH Image Gallery",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "medicine"
+    },
+    {
+      "name": "Wellcome Collection",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "medicine"
+    },
+    {
+      "name": "EMBL Image Library",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "biology"
+    },
+    {
+      "name": "BioImages",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "biology"
+    },
+    {
+      "name": "BioIcons",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "biology"
+    },
+    {
+      "name": "Natural History Museum Collections",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "biology"
+    },
+    {
+      "name": "USDA ARS Image Gallery",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "agriculture"
+    },
+    {
+      "name": "FAO Digital Media Hub",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "agriculture"
+    },
+    {
+      "name": "CGIAR multimedia",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "agriculture"
+    },
+    {
+      "name": "National Agricultural Library",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "agriculture"
+    },
+    {
+      "name": "CERN",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "physics"
+    },
+    {
+      "name": "Fermilab",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "physics"
+    },
+    {
+      "name": "NIST",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "physics"
+    },
+    {
+      "name": "NSF Multimedia",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "science"
+    },
+    {
+      "name": "US Department of Energy",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "energy"
+    },
+    {
+      "name": "Materials Project",
+      "status": "website_fallback",
+      "credential": "account_or_api",
+      "category": "materials"
+    },
+    {
+      "name": "PubChem / NCBI",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "chemistry"
+    },
+    {
+      "name": "NOAA Science on a Sphere",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "earth"
+    },
+    {
+      "name": "ViewSpace",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "space"
+    },
+    {
+      "name": "NASA Image and Video API",
+      "status": "active",
+      "credential": "none",
+      "category": "space"
+    },
+    {
+      "name": "OpenStax",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "education"
+    },
+    {
+      "name": "Zenodo",
+      "status": "website_fallback",
+      "credential": "account_or_api",
+      "category": "research"
+    },
+    {
+      "name": "National Archives",
+      "status": "website_fallback",
+      "credential": "none",
+      "category": "history"
+    },
+    {
+      "name": "Science Photo Library",
+      "status": "website_fallback",
+      "credential": "license_or_paid",
+      "category": "general"
+    },
+    {
+      "name": "Getty / editorial media",
+      "status": "website_fallback",
+      "credential": "license_or_paid",
+      "category": "general"
+    },
+    {
+      "name": "Wikimedia Commons video",
+      "status": "active",
+      "credential": "none",
+      "category": "general"
+    }
+  ]
+}
