@@ -1069,13 +1069,15 @@ def _exa_source_images(query: str, media_type: str) -> list[dict]:
 def collect_media_for_scenes(script: dict, research: dict) -> list[dict]:
     plan=script.get("visual_plan") or {}; scenes=plan.get("scenes") or []
     article_urls=[x.get("url","") for x in research.get("results",[]) if isinstance(x,dict) and x.get("url")]
-    merged=[]; hashes=set(); urls=set()
+    merged=[]; hashes=set(); urls=set(); article_urls_searched=False
     for index,scene in enumerate(scenes,1):
         kind=scene.get("asset_type")
         if kind not in {"image","video"}: continue
         queries=[str(q).strip() for q in [scene.get("search_query",""),*(scene.get("alternate_search_queries") or [])] if str(q).strip()]
         if not queries: continue
-        found=collect_media(queries[0],queries[1:],desired_image_count=3 if kind=="image" else 0,desired_video_count=2 if kind=="video" else 0,article_urls=article_urls if index==1 else [])
+        use_article_urls=article_urls if kind=="image" and not article_urls_searched else []
+        if use_article_urls: article_urls_searched=True
+        found=collect_media(queries[0],queries[1:],desired_image_count=3 if kind=="image" else 0,desired_video_count=2 if kind=="video" else 0,article_urls=use_article_urls)
         for item in found:
             digest=item.get("sha256",""); url=item.get("url","")
             if (digest and digest in hashes) or (url and url in urls): continue
@@ -1362,6 +1364,10 @@ def render(script: dict, media: list[dict], audio_path: Path):
                 if asset:
                     base_sequence.append((ROOT / asset["file"], False))
                     continue
+                from dual_visual_judge import create_stat_card
+                card_path=create_stat_card(scene,OUT/"media"/"stat_cards"/f"scene_{int(scene.get('scene_no') or 0):03d}_video_fallback.png")
+                base_sequence.append((card_path,True))
+                continue
             selected_file = str(scene.get("selected_media_file") or "").strip()
             if selected_file:
                 asset = next((x for x in media if x.get("file") == selected_file), None)
