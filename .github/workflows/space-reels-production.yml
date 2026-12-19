@@ -55,6 +55,27 @@ jobs:
           test -n "$GEMINI_API_KEY" || (echo "::error::GEMINI_API_KEY missing in YT_TOKEN_ID" && exit 1)
           test -n "$NVIDIA_API_KEY" || (echo "::error::NVIDIA_API_KEY missing in YT_TOKEN_ID" && exit 1)
           python -m py_compile space_reel_pipeline.py dual_visual_judge.py
+          python - <<'PY'
+          import json
+          import space_reel_pipeline as p
+          registry=json.load(open('data/science_media_sources.json',encoding='utf-8'))
+          assert len(registry.get('sources',[])) == 50, 'Expected 50 registered science media sources'
+          assert all(x.get('domain') for x in registry['sources']), 'Every registered source must have a domain'
+          assert hasattr(p,'collect_media_for_scenes') and hasattr(p,'capture_article_screenshot_collage')
+          calls=[]
+          def fake_collect(topic,queries,**kwargs):
+              calls.append(kwargs)
+              return [{'url':'https://example.test/'+str(len(calls)), 'file':'space_reels_output/media/test_'+str(len(calls))+'.jpg','sha256':str(len(calls)),'media_type':'image' if kwargs['desired_image_count'] else 'video'}]
+          p.collect_media=fake_collect
+          sample={'topic':'test','visual_plan':{'scenes':[{'scene_no':1,'asset_type':'video','search_query':'test clip'},{'scene_no':2,'asset_type':'image','search_query':'test image'}]}}
+          research={'results':[{'url':'https://example.test/article'}]}
+          result=p.collect_media_for_scenes(sample,research)
+          assert len(calls)==2 and calls[0]['file_prefix']=='scene_001' and calls[1]['file_prefix']=='scene_002'
+          assert calls[0]['desired_video_count']==2 and calls[1]['desired_image_count']==3
+          assert calls[1]['article_urls']==['https://example.test/article']
+          assert len(result)==2
+          print('SCIENCE_MEDIA_PREFLIGHT_PASS: 50 domains, scene-isolated searches, unique file prefixes, article URL routing')
+          PY
           # No storyboard is generated during preflight. Gemini creates the
           # actual scene plan only after the approved script has been produced.
           echo "STORYBOARD_PREFLIGHT: PASS; preflight only; production storyboard is generated from approved script"
