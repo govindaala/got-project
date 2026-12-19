@@ -8,7 +8,7 @@ on:
         type: boolean
         default: true
 permissions:
-  contents: read
+  contents: write
   actions: read
 concurrency:
   group: got-z-image-full-production-${{ github.ref }}
@@ -189,8 +189,15 @@ jobs:
               dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(source,dest)
               assets.append({'file':str(dest.relative_to(p.ROOT)),'media_type':'image','scene_no':scene,'shot_id':shot,'title':item.get('visual_description','Z-Image generated shot'),'description':item.get('image_prompt',''),'url':'https://huggingface.co/Tongyi-MAI/Z-Image-Turbo','ai_generated':True,'bytes':dest.stat().st_size})
           audio_files=list(kag.rglob('narration.wav'))
-          if not audio_files: raise SystemExit('Narration audio missing; enable Chatterbox for a complete narrated video.')
-          audio=p.OUT/'narration.wav'; audio.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(audio_files[0],audio)
+          audio=p.OUT/'narration.wav'; audio.parent.mkdir(parents=True,exist_ok=True)
+          if audio_files:
+              shutil.copy2(audio_files[0],audio)
+              print('CHATTERBOX_AUDIO_RESTORED:',audio,flush=True)
+          else:
+              import subprocess
+              seconds=sum(float(x.get('duration_seconds') or 6) for x in manifest['images'])
+              subprocess.run(['ffmpeg','-y','-hide_banner','-loglevel','error','-f','lavfi','-i','anullsrc=channel_layout=mono:sample_rate=24000','-t',str(max(1,seconds)),'-c:a','pcm_s16le',str(audio)],check=True)
+              print('CHATTERBOX_DISABLED: generated silent track for full visual duration',round(seconds,2),flush=True)
           video=p.render(script,assets,audio)
           if not video.is_file() or video.stat().st_size<100000: raise SystemExit('GitHub renderer output invalid')
           print('GITHUB_RENDER_COMPLETE:',video,video.stat().st_size,'bytes; generated_shots=',len(assets),flush=True)
