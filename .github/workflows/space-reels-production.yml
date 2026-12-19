@@ -562,7 +562,8 @@ jobs:
           except Exception as exc:
               failures.append("Facebook Login route: "+str(exc)[:1200])
               print("INSTAGRAM_FACEBOOK_LOGIN_ROUTE_FAILED:",str(exc)[:1200],flush=True)
-          if ig_access_token and public_video_url:
+          # Use Instagram Login only as a fallback; never publish the same Reel twice.
+          if not published_id and ig_access_token and public_video_url:
               try:
                   me=graph_get(IG_BASE,"/me",ig_access_token,"Instagram Login identity",fields="id,username")
                   if str(me.get("id",""))!=ig_id or str(me.get("username","")).lower()!=expected_username:
