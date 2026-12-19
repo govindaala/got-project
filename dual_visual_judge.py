@@ -57,10 +57,16 @@ def judge_scene_assets(script,media,output_dir):
     from PIL import Image,ImageDraw,ImageFont
     g=os.getenv('GEMINI_API_KEY','').strip(); n=os.getenv('NVIDIA_API_KEY','').strip()
     if not g or not n: raise RuntimeError('Both GEMINI_API_KEY and NVIDIA_API_KEY are required for dual vision judging')
-    scenes=(script.get('visual_plan') or {}).get('scenes',[]); images=[x for x in media if x.get('media_type')=='image' and x.get('file')]
+    scenes=(script.get('visual_plan') or {}).get('scenes',[]); all_images=[x for x in media if x.get('media_type')=='image' and x.get('file')]
     output_dir.mkdir(parents=True,exist_ok=True)
     for scene in scenes:
         if scene.get('asset_type')!='image': continue
+        images=[x for x in all_images if x.get('scene_no')==scene.get('scene_no')]
+        if not images:
+            scene['visual_selection_status']='stat_card_no_scene_media'
+            scene['selected_media_file']=''
+            print('SCENE_MEDIA_SHORTAGE_STAT_CARD:',scene.get('scene_no'),flush=True)
+            continue
         terms=set(re.findall(r'[a-z0-9]{3,}',str(scene.get('search_query','')).lower()))
         ranked=sorted(images,key=lambda x:len(terms & set(re.findall(r'[a-z0-9]{3,}',(str(x.get('title',''))+' '+str(x.get('description',''))).lower()))),reverse=True)[:5]
         candidates=[]; raws=[]
