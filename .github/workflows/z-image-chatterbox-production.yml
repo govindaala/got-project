@@ -1,122 +1,70 @@
-name: GOT Z-Image Turbo + Chatterbox — Separate Production
+name: GOT Z-Image Turbo — Full Existing Production (GitHub Render)
 on:
   workflow_dispatch:
     inputs:
-      topic:
-        description: Optional topic; leave blank to let Exa/Gemini discover a fresh science story
-        required: false
-        type: string
-        default: ""
-      duration:
-        description: Target video duration in seconds
-        required: true
-        type: choice
-        options: ["30", "45", "60", "90", "120"]
-        default: "60"
-      scenes:
-        description: Number of cinematic scene images
-        required: true
-        type: choice
-        options: ["6", "8", "10", "12", "15"]
-        default: "10"
       chatterbox:
-        description: Generate Hindi narration on Kaggle too (adds GPU time)
+        description: Generate Hindi narration with Chatterbox on Kaggle GPU
         required: true
         type: boolean
-        default: false
+        default: true
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: got-z-image-chatterbox-production-${{ github.ref }}
+  group: got-z-image-full-production-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   prepare-storyboard:
     runs-on: ubuntu-latest
     environment: YT_TOKEN_ID
-    timeout-minutes: 45
-    outputs:
-      topic: ${{ steps.package.outputs.topic }}
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-      - name: Install script and research dependencies
-        run: |
-          set -euo pipefail
-          python -m pip install --disable-pip-version-check google-genai requests
-      - name: Generate research, Hindi script and detailed cinematic prompts
-        id: package
+          python-version: '3.11'
+      - name: Install existing research dependencies
+        run: python -m pip install --disable-pip-version-check google-genai requests pillow
+      - name: Run full Exa and Gemini script/storyboard; replace media search with Z-Image prompts
         env:
           EXA_AI: ${{ secrets.EXA_AI }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GH_HISTORY_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          USER_TOPIC: ${{ inputs.topic }}
-          VIDEO_DURATION: ${{ inputs.duration }}
-          SCENE_COUNT: ${{ inputs.scenes }}
           CHATTERBOX_ENABLED: ${{ inputs.chatterbox }}
         run: |
           set -euo pipefail
           test -n "$EXA_AI" || (echo "::error::EXA_AI missing in YT_TOKEN_ID" && exit 1)
           test -n "$GEMINI_API_KEY" || (echo "::error::GEMINI_API_KEY missing in YT_TOKEN_ID" && exit 1)
-          python -m py_compile z_image_base_pipeline.py z_image_chatterbox_pipeline.py
+          python -m py_compile z_image_base_pipeline.py z_image_full_pipeline.py
           python - <<'PY'
-          import os
-          from z_image_chatterbox_pipeline import create_package
-          path=create_package(
-              topic=os.environ.get("USER_TOPIC",""),
-              duration_seconds=int(os.environ["VIDEO_DURATION"]),
-              scene_count=int(os.environ["SCENE_COUNT"]),
-              enable_chatterbox=os.environ.get("CHATTERBOX_ENABLED","false").lower()=="true"
-          )
-          print("PRODUCTION_INPUT:",path)
           import json
-          package=json.loads(path.read_text(encoding="utf-8"))
-          print("TOPIC:",package["script"]["topic"])
-          print("SCENE_COUNT:",len(package["storyboard"]["scenes"]))
-          print("PROMPT_LENGTHS:",[len(x["image_prompt"]) for x in package["storyboard"]["scenes"]])
-          with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as f:
-              f.write("topic="+str(package["script"]["topic"]).replace("%","%25").replace("\n","%0A")+"\n")
+          import z_image_full_pipeline as p
+          path=p.build()
+          pkg=json.loads(path.read_text(encoding='utf-8'))
+          jobs=pkg['jobs']
+          if not jobs: raise SystemExit('No storyboard shots')
+          if any(len(x.get('image_prompt',''))<350 for x in jobs): raise SystemExit('A detailed Z-Image prompt is missing')
+          print('FULL_STORYBOARD_READY scenes=',len(pkg['visual_plan']['scenes']),'shots=',len(jobs))
           PY
-      - name: Upload Kaggle input package
+      - name: Upload full script and storyboard package
         uses: actions/upload-artifact@v4
         with:
           name: got-z-image-input-${{ github.run_number }}
-          path: z_image_output/production_input.json
+          path: z_image_output/
           retention-days: 1
-  kaggle-image-generation-and-render:
+  kaggle-image-generation:
     needs: prepare-storyboard
     runs-on: ubuntu-latest
     environment: YT_TOKEN_ID
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
-      - name: Download storyboard package
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
           name: got-z-image-input-${{ github.run_number }}
           path: kaggle-input
-      - name: Validate notebook JSON and Python syntax before spending Kaggle GPU time
-        run: |
-          set -euo pipefail
-          python - <<'PY'
-          import ast,json,pathlib
-          notebook=json.loads(pathlib.Path('notebooks/z_image_chatterbox_production.ipynb').read_text(encoding='utf-8'))
-          cells=[c for c in notebook.get('cells',[]) if c.get('cell_type')=='code']
-          if not cells: raise SystemExit('NOTEBOOK_PREFLIGHT_FAILED: no code cells')
-          for i,cell in enumerate(cells,1):
-              ast.parse(''.join(cell.get('source',[])),filename=f'Z-Image Kaggle cell {i}')
-          package=json.loads(pathlib.Path('kaggle-input/production_input.json').read_text(encoding='utf-8'))
-          scenes=package.get('storyboard',{}).get('scenes',[])
-          if not scenes: raise SystemExit('STORYBOARD_PREFLIGHT_FAILED: no scenes')
-          for i,scene in enumerate(scenes,1):
-              if not scene.get('image_prompt') or len(scene['image_prompt'])<250:
-                  raise SystemExit(f'STORYBOARD_PREFLIGHT_FAILED: scene {i} prompt is missing/too short')
-          print('NOTEBOOK_AST_PREFLIGHT_PASS:',len(cells),'code cells')
-          print('STORYBOARD_PREFLIGHT_PASS:',len(scenes),'scenes; prompt lengths=',[len(x['image_prompt']) for x in scenes])
-          PY
       - name: Configure Kaggle API
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
@@ -128,47 +76,37 @@ jobs:
           python -m pip install --disable-pip-version-check kaggle
           mkdir -p "$HOME/.kaggle"
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then
-            printf '%s' "$KAGGLE_CREDENTIAL" > "$HOME/.kaggle/access_token"
-            chmod 600 "$HOME/.kaggle/access_token"
+            printf '%s' "$KAGGLE_CREDENTIAL" > "$HOME/.kaggle/access_token"; chmod 600 "$HOME/.kaggle/access_token"
             export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"
           else
             python - <<'PY'
           import json,os
           p=os.path.expanduser('~/.kaggle/kaggle.json')
-          json.dump({'username':os.environ['KAGGLE_USERNAME'],'key':os.environ['KAGGLE_CREDENTIAL']},open(p,'w'))
+          with open(p,'w') as f: json.dump({'username':os.environ['KAGGLE_USERNAME'],'key':os.environ['KAGGLE_CREDENTIAL']},f)
           os.chmod(p,0o600)
           PY
             export KAGGLE_KEY="$KAGGLE_CREDENTIAL"
           fi
           kaggle quota
-      - name: Create or version private Kaggle input dataset
+      - name: Prepare reference voice and private Kaggle input dataset
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
         run: |
           set -euo pipefail
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
-          sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
           ffmpeg -y -hide_banner -loglevel error -i aavaj.mp3 -ss 0 -t 12 -ac 1 -ar 24000 kaggle-input/voice_reference.wav
           python - <<'PY'
           import json,os,pathlib
           root=pathlib.Path('kaggle-input')
-          files={p.name for p in root.iterdir() if p.is_file()}
-          expected={'production_input.json','voice_reference.wav'}
-          if files!=expected:
-              raise SystemExit(f'KAGGLE_INPUT_ALLOWLIST_FAILED: expected {sorted(expected)}, got {sorted(files)}')
-          meta={'title':'GOT Z Image Production Input','id':os.environ['KAGGLE_USERNAME']+'/got-z-image-input','licenses':[{'name':'other'}],'isPrivate':True}
+          meta={'title':'GOT Z Image Full Production Input','id':os.environ['KAGGLE_USERNAME']+'/got-z-image-input','licenses':[{'name':'other'}],'isPrivate':True}
           (root/'dataset-metadata.json').write_text(json.dumps(meta),encoding='utf-8')
-          print('INPUT_FILES:',[p.name for p in root.iterdir()])
+          print('KAGGLE_INPUT_FILES:',[p.name for p in root.iterdir()])
           PY
           DATASET="$KAGGLE_USERNAME/got-z-image-input"
-          if kaggle datasets status "$DATASET" >/dev/null 2>&1; then
-            kaggle datasets version -p kaggle-input -m "Z-Image production run ${{ github.run_number }}" --dir-mode zip
-          else
-            kaggle datasets create -p kaggle-input -r zip
-          fi
-      - name: Push Z-Image Turbo + render notebook to private Kaggle GPU
+          if kaggle datasets status "$DATASET" >/dev/null 2>&1; then kaggle datasets version -p kaggle-input -m "GOT Z-Image run ${{ github.run_number }}" --dir-mode zip; else kaggle datasets create -p kaggle-input -r zip; fi
+      - name: Push Z-Image generation notebook to Kaggle GPU
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
@@ -179,50 +117,92 @@ jobs:
           cp notebooks/z_image_chatterbox_production.ipynb kaggle-kernel/notebook.ipynb
           python - <<'PY'
           import json,os
-          data={'id':os.environ['KAGGLE_USERNAME']+'/got-z-image-chatterbox-production',
-                'title':'GOT Z-Image Turbo Chatterbox Production','code_file':'notebook.ipynb',
-                'language':'python','kernel_type':'notebook','is_private':True,
-                'enable_gpu':True,'enable_internet':True,
-                'dataset_sources':[os.environ['KAGGLE_USERNAME']+'/got-z-image-input'],
-                'competition_sources':[],'kernel_sources':[]}
+          data={'id':os.environ['KAGGLE_USERNAME']+'/got-z-image-chatterbox-production','title':'GOT Z Image Turbo Full Production','code_file':'notebook.ipynb','language':'python','kernel_type':'notebook','is_private':True,'enable_gpu':True,'enable_internet':True,'dataset_sources':[os.environ['KAGGLE_USERNAME']+'/got-z-image-input'],'competition_sources':[],'kernel_sources':[]}
           json.dump(data,open('kaggle-kernel/kernel-metadata.json','w'))
           PY
           KERNEL="$KAGGLE_USERNAME/got-z-image-chatterbox-production"
-          set +e
-          PUSH_OUTPUT="$(kaggle kernels push -p kaggle-kernel 2>&1)"
-          PUSH_CODE=$?
-          set -e
+          set +e; PUSH_OUTPUT="$(kaggle kernels push -p kaggle-kernel 2>&1)"; PUSH_CODE=$?; set -e
           printf '%s\n' "$PUSH_OUTPUT"
           if [ "$PUSH_CODE" -ne 0 ]; then
-            STATUS_AFTER_PUSH="$(kaggle kernels status "$KERNEL" 2>&1 || true)"
-            echo "KAGGLE_STATUS_AFTER_PUSH_WARNING: $STATUS_AFTER_PUSH"
-            if ! echo "$STATUS_AFTER_PUSH" | grep -Eqi 'QUEUED|RUNNING'; then
-              echo "::error::Kaggle push failed and remote kernel is not queued/running."
-              exit "$PUSH_CODE"
-            fi
+            STATUS="$(kaggle kernels status "$KERNEL" 2>&1 || true)"; echo "$STATUS"
+            if ! echo "$STATUS" | grep -Eqi 'QUEUED|RUNNING'; then exit "$PUSH_CODE"; fi
           fi
           complete=0
           for attempt in $(seq 1 180); do
-            status="$(kaggle kernels status "$KERNEL" 2>&1 || true)"
-            echo "KAGGLE_STATUS_CHECK $attempt: $status"
+            status="$(kaggle kernels status "$KERNEL" 2>&1 || true)"; echo "KAGGLE_STATUS $attempt: $status"
             if echo "$status" | grep -Eqi 'COMPLETE'; then complete=1; break; fi
-            if echo "$status" | grep -Eqi 'ERROR|CANCEL'; then
-              kaggle kernels logs "$KERNEL" 2>&1 | tail -n 260 || true
-              exit 1
-            fi
-            if [ "$attempt" -eq 180 ]; then echo "::error::Kaggle GPU job timed out"; exit 1; fi
+            if echo "$status" | grep -Eqi 'ERROR|CANCEL'; then kaggle kernels logs "$KERNEL" 2>&1 | tail -n 250 || true; exit 1; fi
+            [ "$attempt" -lt 180 ] || { echo "::error::Kaggle job timed out"; exit 1; }
             sleep 30
           done
           test "$complete" -eq 1
           mkdir -p kaggle-output
           kaggle kernels output "$KERNEL" -p kaggle-output
-          VIDEO="$(find kaggle-output -type f -name final_z_image_reel.mp4 -print -quit)"
-          test -n "$VIDEO" || (echo "::error::Kaggle completed without final_z_image_reel.mp4" && exit 1)
-          test "$(stat -c%s "$VIDEO")" -gt 100000 || (echo "::error::Final video is unexpectedly small" && exit 1)
-          echo "KAGGLE_VIDEO_DOWNLOADED: $VIDEO"
-      - name: Preserve generated images, scene manifest and final video
+          test -n "$(find kaggle-output -type f -name z_image_manifest.json -print -quit)"
+          if [ "${{ inputs.chatterbox }}" = "true" ]; then test -n "$(find kaggle-output -type f -name narration.wav -print -quit)"; fi
+      - name: Upload generated images and optional narration
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-z-image-assets-${{ github.run_number }}
+          path: kaggle-output/
+          retention-days: 1
+  render-on-github:
+    needs: [prepare-storyboard, kaggle-image-generation]
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: got-z-image-input-${{ github.run_number }}
+          path: z_image_output
+      - uses: actions/download-artifact@v4
+        with:
+          name: got-z-image-assets-${{ github.run_number }}
+          path: kaggle-output
+      - name: Install GitHub FFmpeg and rendering dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg fonts-noto-core
+          python -m pip install --disable-pip-version-check pillow requests google-genai
+      - name: Assemble generated shots and render the full video on GitHub
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,pathlib,shutil
+          import z_image_base_pipeline as p
+          root=pathlib.Path('z_image_output'); kag=pathlib.Path('kaggle-output')
+          mf=list(kag.rglob('z_image_manifest.json'))
+          if not mf: raise SystemExit('Kaggle image manifest missing')
+          manifest=json.loads(mf[0].read_text(encoding='utf-8'))
+          script=json.loads((root/'script.json').read_text(encoding='utf-8'))
+          assets=[]
+          for item in manifest['images']:
+              source=pathlib.Path(item['file'])
+              if not source.exists():
+                  found=list(kag.rglob(source.name))
+                  if not found: raise SystemExit('Generated image missing: '+source.name)
+                  source=found[0]
+              scene=int(item['scene_no']); shot=str(item['shot_id'])
+              dest=p.OUT/'media'/'z_image'/f"scene_{scene:03d}_{shot}.png"
+              dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(source,dest)
+              assets.append({'file':str(dest.relative_to(p.ROOT)),'media_type':'image','scene_no':scene,'shot_id':shot,'title':item.get('visual_description','Z-Image generated shot'),'description':item.get('image_prompt',''),'url':'https://huggingface.co/Tongyi-MAI/Z-Image-Turbo','ai_generated':True,'bytes':dest.stat().st_size})
+          audio_files=list(kag.rglob('narration.wav'))
+          if not audio_files: raise SystemExit('Narration audio missing; enable Chatterbox for a complete narrated video.')
+          audio=p.OUT/'narration.wav'; audio.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(audio_files[0],audio)
+          video=p.render(script,assets,audio)
+          if not video.is_file() or video.stat().st_size<100000: raise SystemExit('GitHub renderer output invalid')
+          print('GITHUB_RENDER_COMPLETE:',video,video.stat().st_size,'bytes; generated_shots=',len(assets),flush=True)
+          (p.OUT/'z_image_media_manifest.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2),encoding='utf-8')
+          PY
+      - name: Preserve final video and generated images
         uses: actions/upload-artifact@v4
         with:
           name: got-z-image-final-${{ github.run_number }}
-          path: kaggle-output/
+          path: |
+            space_reels_output/final_space_reel.mp4
+            space_reels_output/media/z_image/
+            space_reels_output/z_image_media_manifest.json
+            z_image_output/script.json
           retention-days: 30
