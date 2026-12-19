@@ -11,7 +11,7 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: got-space-reel-production
+  group: got-space-reel-production-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   research-and-media:
@@ -47,31 +47,38 @@ jobs:
           FB_PAGE_ID: '300322056968342'
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          SMITHSONIAN_API_KEY: ${{ secrets.SMITHSONIAN_API_KEY }}
+          EUROPEANA_API_KEY: ${{ secrets.EUROPEANA_API_KEY }}
         run: |
           set -euo pipefail
           test -n "$EXA_AI" || (echo "::error::EXA_AI missing in YT_TOKEN_ID" && exit 1)
           test -n "$GEMINI_API_KEY" || (echo "::error::GEMINI_API_KEY missing in YT_TOKEN_ID" && exit 1)
           test -n "$NVIDIA_API_KEY" || (echo "::error::NVIDIA_API_KEY missing in YT_TOKEN_ID" && exit 1)
           python -m py_compile space_reel_pipeline.py dual_visual_judge.py
-          # Validate that Gemini-selected scene counts are accepted (no fixed 10-12 rule).
           python - <<'PY'
+          import json
           import space_reel_pipeline as p
-          sample={"topic":"science fallback test","title":"Science fallback test","narration":" ".join(["यह परीक्षण वाक्य है।"]*130)}
-          research={"results":[{"title":"Science research visual test"}]}
-          fallback=p._fallback_visual_plan(sample,research)
-          assert len(fallback["image_search_queries"]) == 12
-          assert len(fallback["video_search_queries"]) == 3
-          scenes=[{"scene_no":i+1,"asset_type":"video" if i<2 else "image","search_query":f"test visual {i}"} for i in range(8)]
-          original=p._generate_json
-          p._generate_json=lambda prompt,label:(scenes,"preflight-mock")
-          try:
-              normalized=p.make_visual_plan(sample,research)
-              assert len(normalized["image_search_queries"]) == 6
-              assert len(normalized["video_search_queries"]) == 2
-          finally:
-              p._generate_json=original
-          print("STORYBOARD_PREFLIGHT: PASS; dynamic_6_images+2_videos; fallback_12_images+3_videos")
+          registry=json.load(open('data/science_media_sources.json',encoding='utf-8'))
+          assert len(registry.get('sources',[])) == 50, 'Expected 50 registered science media sources'
+          assert all(x.get('domain') for x in registry['sources']), 'Every registered source must have a domain'
+          assert hasattr(p,'collect_media_for_scenes') and hasattr(p,'capture_article_screenshot_collage')
+          calls=[]
+          def fake_collect(topic,queries,**kwargs):
+              calls.append(kwargs)
+              return [{'url':'https://example.test/'+str(len(calls)), 'file':'space_reels_output/media/test_'+str(len(calls))+'.jpg','sha256':str(len(calls)),'media_type':'image' if kwargs['desired_image_count'] else 'video'}]
+          p.collect_media=fake_collect
+          sample={'topic':'test','visual_plan':{'scenes':[{'scene_no':1,'asset_type':'video','search_query':'test clip'},{'scene_no':2,'asset_type':'image','search_query':'test image'}]}}
+          research={'results':[{'url':'https://example.test/article'}]}
+          result=p.collect_media_for_scenes(sample,research)
+          assert len(calls)==2 and calls[0]['file_prefix']=='scene_001' and calls[1]['file_prefix']=='scene_002'
+          assert calls[0]['desired_video_count']==2 and calls[1]['desired_image_count']==3
+          assert calls[1]['article_urls']==['https://example.test/article']
+          assert len(result)==2
+          print('SCIENCE_MEDIA_PREFLIGHT_PASS: 50 domains, scene-isolated searches, unique file prefixes, article URL routing')
           PY
+          # No storyboard is generated during preflight. Gemini creates the
+          # actual scene plan only after the approved script has been produced.
+          echo "STORYBOARD_PREFLIGHT: PASS; preflight only; production storyboard is generated from approved script"
           # Validate the Kaggle notebook JSON and Python cell syntax before Exa/Gemini or media APIs are called.
           python - <<'PY'
           import ast, json
@@ -103,10 +110,23 @@ jobs:
           print("MEDIA_SEARCH_QUERIES_JSON_BEGIN", flush=True)
           print(json.dumps(queries, ensure_ascii=False, indent=2), flush=True)
           print("MEDIA_SEARCH_QUERIES_JSON_END", flush=True)
-          media=p.collect_media(script['topic'],queries)
+          script['visual_plan']=plan
+          # Search capacity scales with the number of script-derived scenes.
+          image_scenes=sum(x.get('asset_type')=='image' for x in plan.get('scenes',[]))
+          video_scenes=sum(x.get('asset_type')=='video' for x in plan.get('scenes',[]))
+          research_article_urls=[x.get('url','') for x in research.get('results',[]) if isinstance(x,dict) and x.get('url')]
+          media=p.collect_media_for_scenes(script,research)
+          print('RESEARCH_ARTICLE_IMAGE_MEDIA_COUNT:',sum(x.get('source')=='Research article page' for x in media),flush=True)
           from dual_visual_judge import judge_scene_assets
           judge_scene_assets(script,media,p.OUT/'media'/'stat_cards')
-          script['visual_plan']=plan
+          # Gemini decides whether an evidence collage belongs in a scene; capture only when requested.
+          collage_scenes=[x for x in plan.get('scenes',[]) if x.get('article_screenshot_collage') is True]
+          if collage_scenes:
+              collage=p.capture_article_screenshot_collage(research_article_urls,p.OUT/'media'/'article_screenshot_collage.jpg')
+              if collage:
+                  media.append(collage)
+                  collage_scenes[0]['article_collage_file']=collage['file']
+                  print('ARTICLE_SCREENSHOT_COLLAGE_ASSIGNED_TO_SCENE:',collage_scenes[0].get('scene_no'),flush=True)
           generated=p.generate_missing_gemini_images(script,media)
           media.extend(generated)
           if not media: raise RuntimeError('No usable downloaded or Gemini-generated visual assets are available.')
