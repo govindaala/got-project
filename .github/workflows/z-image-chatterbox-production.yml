@@ -112,7 +112,7 @@ jobs:
           scenes=package.get('storyboard',{}).get('scenes',[])
           if not scenes: raise SystemExit('STORYBOARD_PREFLIGHT_FAILED: no scenes')
           for i,scene in enumerate(scenes,1):
-              if not scene.get('image_prompt') or len(scene['image_prompt'])<120:
+              if not scene.get('image_prompt') or len(scene['image_prompt'])<250:
                   raise SystemExit(f'STORYBOARD_PREFLIGHT_FAILED: scene {i} prompt is missing/too short')
           print('NOTEBOOK_AST_PREFLIGHT_PASS:',len(cells),'code cells')
           print('STORYBOARD_PREFLIGHT_PASS:',len(scenes),'scenes; prompt lengths=',[len(x['image_prompt']) for x in scenes])
