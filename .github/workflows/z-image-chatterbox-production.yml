@@ -6,7 +6,7 @@ on:
         description: Generate Hindi narration with Chatterbox on Kaggle GPU
         required: true
         type: boolean
-        default: true
+        default: false
 permissions:
   contents: write
   actions: read
