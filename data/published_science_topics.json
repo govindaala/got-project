@@ -533,6 +533,19 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC13850554/"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध",
+      "topic_category": "विभिन्न फसलों के संयोजन से मुख्य खाद्य फसलों की पैदावार में वृद्धि",
+      "science_branch_id": "agriculture_food",
+      "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+      "science_subbranch": "कृषि विज्ञान",
+      "title": "खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध",
+      "selected_at": "2026-12-19T10:16:55.852758+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41467-026-80236-x"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
