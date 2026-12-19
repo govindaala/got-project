@@ -28,6 +28,8 @@ jobs:
       - name: Install research dependencies
         run: |
           set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core
           python -m pip install --disable-pip-version-check google-genai requests pillow
           python -m pip install --disable-pip-version-check playwright
           python -m playwright install --with-deps chromium
@@ -36,6 +38,7 @@ jobs:
         env:
           EXA_AI: ${{ secrets.EXA_AI }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           GEMINI_MODEL: gemini-3.5-flash-lite
           GEMINI_COOKIES: ${{ secrets.GEMINI_COOKIES }}
           GH_HISTORY_TOKEN: ${{ github.token }}
@@ -48,7 +51,8 @@ jobs:
           set -euo pipefail
           test -n "$EXA_AI" || (echo "::error::EXA_AI missing in YT_TOKEN_ID" && exit 1)
           test -n "$GEMINI_API_KEY" || (echo "::error::GEMINI_API_KEY missing in YT_TOKEN_ID" && exit 1)
-          python -m py_compile space_reel_pipeline.py
+          test -n "$NVIDIA_API_KEY" || (echo "::error::NVIDIA_API_KEY missing in YT_TOKEN_ID" && exit 1)
+          python -m py_compile space_reel_pipeline.py dual_visual_judge.py
           # Validate that Gemini-selected scene counts are accepted (no fixed 10-12 rule).
           python - <<'PY'
           import space_reel_pipeline as p
@@ -95,11 +99,13 @@ jobs:
           print("GEMINI_NARRATION_END", flush=True)
           (p.OUT/'exa_research.json').write_text(json.dumps(research,ensure_ascii=False,indent=2),encoding='utf-8')
           plan=p.make_visual_plan(script,research)
-          queries=(plan.get('image_search_queries',[])+plan.get('video_search_queries',[])+plan.get('fallback_search_queries',[]))
+          queries=([q for scene in plan.get('scenes',[]) for q in ([scene.get('search_query','')]+list(scene.get('alternate_search_queries',[]) or [])) if q]+plan.get('image_search_queries',[])+plan.get('video_search_queries',[])+plan.get('fallback_search_queries',[]))
           print("MEDIA_SEARCH_QUERIES_JSON_BEGIN", flush=True)
           print(json.dumps(queries, ensure_ascii=False, indent=2), flush=True)
           print("MEDIA_SEARCH_QUERIES_JSON_END", flush=True)
           media=p.collect_media(script['topic'],queries)
+          from dual_visual_judge import judge_scene_assets
+          judge_scene_assets(script,media,p.OUT/'media'/'stat_cards')
           script['visual_plan']=plan
           generated=p.generate_missing_gemini_images(script,media)
           media.extend(generated)
