@@ -28,7 +28,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: got-z-image-chatterbox-production-\${{ github.ref }}
+  group: got-z-image-chatterbox-production-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   prepare-storyboard:
@@ -36,7 +36,7 @@ jobs:
     environment: YT_TOKEN_ID
     timeout-minutes: 45
     outputs:
-      topic: \${{ steps.package.outputs.topic }}
+      topic: ${{ steps.package.outputs.topic }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -49,14 +49,14 @@ jobs:
       - name: Generate research, Hindi script and detailed cinematic prompts
         id: package
         env:
-          EXA_AI: \${{ secrets.EXA_AI }}
-          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
-          GH_HISTORY_TOKEN: \${{ github.token }}
-          GITHUB_REPOSITORY: \${{ github.repository }}
-          USER_TOPIC: \${{ inputs.topic }}
-          VIDEO_DURATION: \${{ inputs.duration }}
-          SCENE_COUNT: \${{ inputs.scenes }}
-          CHATTERBOX_ENABLED: \${{ inputs.chatterbox }}
+          EXA_AI: ${{ secrets.EXA_AI }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GH_HISTORY_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          USER_TOPIC: ${{ inputs.topic }}
+          VIDEO_DURATION: ${{ inputs.duration }}
+          SCENE_COUNT: ${{ inputs.scenes }}
+          CHATTERBOX_ENABLED: ${{ inputs.chatterbox }}
         run: |
           set -euo pipefail
           test -n "$EXA_AI" || (echo "::error::EXA_AI missing in YT_TOKEN_ID" && exit 1)
@@ -83,7 +83,7 @@ jobs:
       - name: Upload Kaggle input package
         uses: actions/upload-artifact@v4
         with:
-          name: got-z-image-input-\${{ github.run_number }}
+          name: got-z-image-input-${{ github.run_number }}
           path: z_image_output/production_input.json
           retention-days: 1
   kaggle-image-generation-and-render:
@@ -96,12 +96,12 @@ jobs:
       - name: Download storyboard package
         uses: actions/download-artifact@v4
         with:
-          name: got-z-image-input-\${{ github.run_number }}
+          name: got-z-image-input-${{ github.run_number }}
           path: kaggle-input
       - name: Configure Kaggle API
         env:
-          KAGGLE_USERNAME: \${{ secrets.KAGGLE_USERNAME }}
-          KAGGLE_CREDENTIAL: \${{ secrets.KAGGLE_KEY1 }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
         run: |
           set -euo pipefail
           test -n "$KAGGLE_USERNAME" || (echo "::error::KAGGLE_USERNAME missing" && exit 1)
@@ -124,8 +124,8 @@ jobs:
           kaggle quota
       - name: Create or version private Kaggle input dataset
         env:
-          KAGGLE_USERNAME: \${{ secrets.KAGGLE_USERNAME }}
-          KAGGLE_CREDENTIAL: \${{ secrets.KAGGLE_KEY1 }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
         run: |
           set -euo pipefail
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
@@ -145,14 +145,14 @@ jobs:
           PY
           DATASET="$KAGGLE_USERNAME/got-z-image-input"
           if kaggle datasets status "$DATASET" >/dev/null 2>&1; then
-            kaggle datasets version -p kaggle-input -m "Z-Image production run \${{ github.run_number }}" --dir-mode zip
+            kaggle datasets version -p kaggle-input -m "Z-Image production run ${{ github.run_number }}" --dir-mode zip
           else
             kaggle datasets create -p kaggle-input -r zip
           fi
       - name: Push Z-Image Turbo + render notebook to private Kaggle GPU
         env:
-          KAGGLE_USERNAME: \${{ secrets.KAGGLE_USERNAME }}
-          KAGGLE_CREDENTIAL: \${{ secrets.KAGGLE_KEY1 }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
         run: |
           set -euo pipefail
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
@@ -204,6 +204,6 @@ jobs:
       - name: Preserve generated images, scene manifest and final video
         uses: actions/upload-artifact@v4
         with:
-          name: got-z-image-final-\${{ github.run_number }}
+          name: got-z-image-final-${{ github.run_number }}
           path: kaggle-output/
           retention-days: 30
