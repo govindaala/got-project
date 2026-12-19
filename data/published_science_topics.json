@@ -450,6 +450,19 @@
         "https://www.nature.com/articles/s41559-026-03253-5"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट",
+      "topic_category": "3D बायोलॉजिकल न्यूरल सर्किट और जैविक कंप्यूटिंग",
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch": "तंत्रिका विज्ञान",
+      "title": "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट",
+      "selected_at": "2026-12-19T05:54:22.874530+00:00",
+      "source_urls": [
+        "https://www.science.org/doi/full/10.1126/sciadv.ael0460"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
