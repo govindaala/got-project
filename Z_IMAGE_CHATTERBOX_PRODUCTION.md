@@ -1,6 +1,6 @@
 # GOT Z-Image Turbo + optional Chatterbox production
 
-This is an isolated production copy. It does not replace or edit the existing Space Reel, IndicF5, or Chatterbox workflows.
+This is an isolated production copy, including a separate copy of the existing science-reel research/script engine in `z_image_base_pipeline.py`. It does not replace or edit the existing Space Reel, IndicF5, or Chatterbox workflows.
 
 ## Workflow
 Run **GOT Z-Image Turbo + Chatterbox — Separate Production** from the `z-image-chatterbox-production` branch.
@@ -8,7 +8,7 @@ Run **GOT Z-Image Turbo + Chatterbox — Separate Production** from the `z-image
 1. Exa researches the selected science topic (or discovers a fresh one).
 2. Gemini creates the Hindi narration and then converts the complete narration into a scene-by-scene storyboard. It writes a detailed English image prompt for every scene, including subject, action, environment, composition, camera angle, lighting, atmosphere, textures, and cinematic treatment.
 3. GitHub Actions transfers only the compact JSON package and a 12-second voice reference to a private Kaggle input dataset.
-4. Kaggle GPU loads `Tongyi-MAI/Z-Image-Turbo`, generates each scene image, unloads the image model, and renders the complete vertical MP4 with FFmpeg on Kaggle.
+4. Kaggle GPU loads `Tongyi-MAI/Z-Image-Turbo`, generates each scene image, unloads the image model, and renders the complete vertical MP4 with per-shot zoom/pan motion and fade transitions using FFmpeg on Kaggle.
 5. If the workflow input `chatterbox` is enabled, Kaggle generates Hindi narration using the pinned Hindi Chatterbox loader and the repository's first 12 seconds of `aavaj.mp3`. It muxes the narration into the video. The default is OFF to keep the first image/render test faster.
 6. GitHub Actions downloads the finished video and scene images as a workflow artifact. No Facebook/Instagram publishing exists in this workflow.
 
