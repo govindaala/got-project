@@ -913,6 +913,7 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
                 ("Internet Archive", lambda q, mt=media_type: _archive_results(q, mt)),
                 ("Pixabay", lambda q, mt=media_type: _pixabay_results(q, mt)),
                 ("Pexels", lambda q, mt=media_type: _pexels_results(q, mt)),
+                ("Science source websites (Exa)", lambda q, mt=media_type: _exa_source_images(q, mt)),
                 ("Library of Congress", lambda q, mt=media_type: _loc_results(q, mt)),
                 ("GBIF biodiversity media", lambda q, mt=media_type: _gbif_results(q, mt)),
                 ("NLM Open-i", lambda q, mt=media_type: _openi_results(q, mt)),
@@ -1046,6 +1047,25 @@ def _europeana_results(query: str, media_type: str) -> list[dict]:
         if url.startswith("http"): out.append({"url":url,"title":(item.get("title") or [query])[0],"description":(item.get("dcDescription") or [query])[0],"page_url":item.get("guid","")})
     return out
 
+def _exa_source_images(query: str, media_type: str) -> list[dict]:
+    """Search all registered science-source domains through Exa, then extract page images."""
+    if media_type != "image": return []
+    key=os.getenv("EXA_AI","").strip()
+    if not key: return []
+    try:
+        registry=json.loads(SCIENCE_TAXONOMY_PATH.with_name("science_media_sources.json").read_text(encoding="utf-8"))
+        domains=list(dict.fromkeys(x.get("domain","") for x in registry.get("sources",[]) if x.get("domain")))
+        payload=SESSION.post(EXA_SEARCH,json={"query":query,"type":"auto","numResults":12,"includeDomains":domains,"contents":{"text":{"maxCharacters":500}}},headers={"x-api-key":key,"Content-Type":"application/json"},timeout=55)
+        payload.raise_for_status()
+        pages=[x.get("url","") for x in payload.json().get("results",[]) if x.get("url","").startswith("http")][:12]
+        images=_article_page_images(pages)
+        for item in images: item["source"]="Science source websites via Exa"
+        print("EXA_SOURCE_DOMAIN_SEARCH:",len(domains),"domains; pages=",len(pages),"images=",len(images),flush=True)
+        return images
+    except Exception as exc:
+        print("EXA_SOURCE_DOMAIN_SEARCH_FAILED:",type(exc).__name__,str(exc)[:160],flush=True)
+        return []
+
 def collect_media_for_scenes(script: dict, research: dict) -> list[dict]:
     plan=script.get("visual_plan") or {}; scenes=plan.get("scenes") or []
     article_urls=[x.get("url","") for x in research.get("results",[]) if isinstance(x,dict) and x.get("url")]
@@ -1055,7 +1075,7 @@ def collect_media_for_scenes(script: dict, research: dict) -> list[dict]:
         if kind not in {"image","video"}: continue
         queries=[str(q).strip() for q in [scene.get("search_query",""),*(scene.get("alternate_search_queries") or [])] if str(q).strip()]
         if not queries: continue
-        found=collect_media(str(script.get("topic","")),queries,desired_image_count=3 if kind=="image" else 0,desired_video_count=2 if kind=="video" else 0,article_urls=article_urls if index==1 else [])
+        found=collect_media(queries[0],queries[1:],desired_image_count=3 if kind=="image" else 0,desired_video_count=2 if kind=="video" else 0,article_urls=article_urls if index==1 else [])
         for item in found:
             digest=item.get("sha256",""); url=item.get("url","")
             if (digest and digest in hashes) or (url and url in urls): continue
