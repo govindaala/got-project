@@ -805,8 +805,58 @@ def _nasa_results(query: str, media_type: str) -> list[dict]:
     return output
 
 
+
+def _article_page_images(article_urls: list[str] | None) -> list[dict]:
+    """Extract original image URLs embedded in research article pages."""
+    from html.parser import HTMLParser
+    from urllib.parse import urljoin
+    class ImageParser(HTMLParser):
+        def __init__(self):
+            super().__init__(); self.items=[]
+        def handle_starttag(self, tag, attrs):
+            if tag.lower() not in {"img", "meta"}: return
+            a={str(k).lower():str(v) for k,v in attrs if k and v}
+            if tag.lower()=="meta":
+                key=(a.get("property") or a.get("name") or "").lower()
+                if key in {"og:image","og:image:url","twitter:image","twitter:image:src"}:
+                    self.items.append((a.get("content",""), a.get("content","")))
+                return
+            raw=a.get("src") or a.get("data-src") or a.get("data-original") or a.get("data-lazy-src") or ""
+            srcset=a.get("srcset") or a.get("data-srcset") or ""
+            if srcset:
+                candidates=[]
+                for part in srcset.split(","):
+                    url=part.strip().split(" ")[0]
+                    if url: candidates.append(url)
+                if candidates: raw=max(candidates,key=lambda x: 1 if x else 0)
+            if raw: self.items.append((raw, a.get("alt") or a.get("title") or ""))
+    output=[]; seen=set()
+    for page_url in list(dict.fromkeys(str(x).strip() for x in (article_urls or []) if str(x).startswith(("http://","https://"))))[:20]:
+        try:
+            response=SESSION.get(page_url,timeout=(15,35),allow_redirects=True)
+            response.raise_for_status()
+            if "html" not in response.headers.get("Content-Type","").lower(): continue
+            parser=ImageParser(); parser.feed(response.text[:3_000_000])
+            added=0
+            for raw,alt in parser.items:
+                url=urljoin(response.url,raw.strip())
+                if not url.startswith(("http://","https://")) or url in seen: continue
+                if any(x in url.lower() for x in ("favicon","sprite","logo","avatar","icon")): continue
+                if urlparse(url).netloc.lower() == urlparse(response.url).netloc.lower() and urlparse(url).path.lower().endswith((".svg",".ico")): continue
+                seen.add(url)
+                output.append({"url":url,"title":alt or "Research article image","description":alt or page_url,
+                               "article_url":page_url,"source":"Research article page"})
+                added+=1
+                if added>=12: break
+            print("RESEARCH_ARTICLE_IMAGES_FOUND:",page_url,"count=",added,flush=True)
+        except Exception as exc:
+            print("RESEARCH_ARTICLE_IMAGE_EXTRACTION_FAILED:",page_url,type(exc).__name__,str(exc)[:140],flush=True)
+    return output
+
+
 def collect_media(topic: str, search_queries: list[str] | None = None,
-                  desired_image_count: int = 10, desired_video_count: int = 3) -> list[dict]:
+                  desired_image_count: int = 10, desired_video_count: int = 3,
+                  article_urls: list[str] | None = None) -> list[dict]:
     """Download real topic-matched media files from open/public media libraries."""
     queries, seen = [], set()
     for query in [topic, *(search_queries or [])]:
@@ -827,6 +877,26 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
     records, source_counts, blocked, hashes = [], {}, set(), set()
     image_total, video_total = 0, 0
     print("DIRECT_MEDIA_SEARCH_MODE: real files only; no browser screenshots or search-page recordings", flush=True)
+    # Images embedded in the exact research articles are first-class candidates.
+    article_images = _article_page_images(article_urls)
+    for item in article_images:
+        if image_total >= desired_image_count: break
+        url=item["url"]
+        if url in {x.get("url") for x in records}: continue
+        target=capture_dir / f"image_research_article_{len(records)+1:04d}.jpg"
+        try:
+            downloaded=_download_media(url,target,"image",30*1024*1024)
+            if not downloaded: continue
+            if downloaded["sha256"] in hashes:
+                Path(downloaded["file"]).unlink(missing_ok=True); continue
+            hashes.add(downloaded["sha256"])
+            records.append({**item,"file":downloaded["file"],"media_type":"image","bytes":downloaded["bytes"],
+                "sha256":downloaded["sha256"],"natural_dimensions":[downloaded["width"],downloaded["height"]],
+                "downloaded_original_media":True})
+            image_total+=1
+            print("RESEARCH_ARTICLE_IMAGE_DOWNLOADED:",item["article_url"],downloaded["file"],flush=True)
+        except Exception as exc:
+            print("RESEARCH_ARTICLE_IMAGE_DOWNLOAD_FAILED:",url,type(exc).__name__,str(exc)[:140],flush=True)
 
     for query_index, query in enumerate(queries, 1):
         for media_type in ("image", "video"):
