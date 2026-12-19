@@ -1153,6 +1153,18 @@ def render(script: dict, media: list[dict], audio_path: Path):
                 if asset:
                     base_sequence.append((ROOT / asset["file"], False))
                     continue
+            selected_file = str(scene.get("selected_media_file") or "").strip()
+            if selected_file:
+                asset = next((x for x in media if x.get("file") == selected_file), None)
+                if asset:
+                    used_images.add(asset["file"])
+                    base_sequence.append((ROOT / asset["file"], True))
+                    continue
+            if scene.get("visual_selection_status") == "stat_card_no_dual_consensus":
+                from dual_visual_judge import create_stat_card
+                card_path = create_stat_card(scene, OUT / "media" / "stat_cards" / f"scene_{int(scene.get('scene_no') or 0):03d}.png")
+                base_sequence.append((card_path, True))
+                continue
             generated_file = scene.get("gemini_generated_image")
             asset = next((x for x in media if x.get("file") == generated_file), None) if generated_file else None
             if asset:
