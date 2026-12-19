@@ -65,6 +65,23 @@ jobs:
         with:
           name: got-z-image-input-${{ github.run_number }}
           path: kaggle-input
+      - name: Validate Kaggle notebook and complete storyboard before GPU spend
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import ast,json,pathlib
+          nb=json.loads(pathlib.Path('notebooks/z_image_chatterbox_production.ipynb').read_text(encoding='utf-8'))
+          cells=[c for c in nb.get('cells',[]) if c.get('cell_type')=='code']
+          if not cells: raise SystemExit('Notebook has no code cells')
+          for i,cell in enumerate(cells,1):
+              ast.parse(''.join(cell.get('source',[])),filename=f'Kaggle cell {i}')
+          package=json.loads(pathlib.Path('kaggle-input/production_input.json').read_text(encoding='utf-8'))
+          jobs=package.get('jobs',[])
+          if not jobs: raise SystemExit('Storyboard has no shot jobs')
+          if len({(x['scene_no'],x['shot_id']) for x in jobs})!=len(jobs): raise SystemExit('Duplicate scene/shot IDs')
+          if any(len(x.get('image_prompt',''))<350 for x in jobs): raise SystemExit('Missing detailed image prompt')
+          print('KAGGLE_NOTEBOOK_AST_PASS cells=',len(cells),'FULL_STORYBOARD_PASS shots=',len(jobs))
+          PY
       - name: Configure Kaggle API
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
