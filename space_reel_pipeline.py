@@ -1028,7 +1028,16 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
                             ext = ext if ext in {".mp4", ".m4v", ".webm", ".ogv", ".mov"} else ".mp4"
                             limit = 100 * 1024 * 1024
                         target = capture_dir / f"{file_prefix_text}{media_type}_{slug}_{query_index:03d}_{len(records)+1:04d}{ext}"
-                        downloaded = _download_media(url, target, media_type, limit)
+                        downloaded = None
+                        try:
+                            downloaded = _download_media(url, target, media_type, limit)
+                        except Exception as exc:
+                            print("MEDIA_DIRECT_DOWNLOAD_FAILED:", source_name, media_type, type(exc).__name__, str(exc)[:140], flush=True)
+                        if not downloaded and media_type == "image":
+                            source_page = str(result.get("page_url") or result.get("source_page_url") or result.get("webpage_url") or "").strip()
+                            if source_page.startswith(("http://", "https://")):
+                                screenshot_target = target.with_name(target.stem + "_page_capture.jpg")
+                                downloaded = _screenshot_public_page_image(source_page, url, screenshot_target)
                         if not downloaded:
                             continue
                         if downloaded["sha256"] in hashes:
