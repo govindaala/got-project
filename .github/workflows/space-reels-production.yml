@@ -1,9 +1,9 @@
-name: GOT Science Reel — Full Production (Exa + Gemini + IndicF5 + Facebook Page)
+name: GOT Science Reel — Full Production (Facebook Charvak Page + Instagram)
 on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish the finished Reel to the configured Facebook Page
+        description: Publish the same finished Reel to Facebook Charvak Page and Instagram @sciencewala479
         required: true
         type: boolean
         default: false
