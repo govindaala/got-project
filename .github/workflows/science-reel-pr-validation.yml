@@ -79,7 +79,7 @@ jobs:
           for index,cell in enumerate(cells,1):
               ast.parse("".join(cell.get("source",[])),filename=f"{path}:cell-{index}")
           code="\n".join("".join(c.get("source",[])) for c in cells)
-          required=("ChatterboxMultilingualTTS.from_local","ResembleAI/Chatterbox-Multilingual-hi","model.prepare_conditionals","language_id='hi'","narration.srt")
+          required=("ChatterboxTTS.from_pretrained(device)","ResembleAI/Chatterbox-Multilingual-hi","ResembleAI/Chatterbox-Multilingual-TTS-hi","s3gen_v3.pt","model.prepare_conditionals","language_id='hi'","narration.srt","CHATTERBOX_HINDI_SPACE_COMMIT")
           missing=[item for item in required if item not in code]
           if missing:
               raise SystemExit("Chatterbox notebook missing required behavior: "+repr(missing))
