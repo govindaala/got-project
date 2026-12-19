@@ -43,7 +43,6 @@ def create_package(topic: str = "", duration_seconds: int = 60, scene_count: int
         research = base.exa_topic(history, selected_branch={"science_branch":"user topic","science_subbranch":topic.strip()})
         script = base.make_script(research, history)
         # Preserve user topic intent while allowing Gemini to make a precise title.
-        script["topic"] = topic.strip()
     else:
         research, script = base.discover_unique_script(history)
     prompt = f"""
