@@ -92,13 +92,18 @@ jobs:
           image_scenes=sum(x.get('asset_type')=='image' for x in plan.get('scenes',[]))
           video_scenes=sum(x.get('asset_type')=='video' for x in plan.get('scenes',[]))
           research_article_urls=[x.get('url','') for x in research.get('results',[]) if isinstance(x,dict) and x.get('url')]
-          media=p.collect_media(script['topic'],queries,
-              desired_image_count=max(10,image_scenes*4),
-              desired_video_count=max(3,video_scenes*3),
-              article_urls=research_article_urls)
+          media=p.collect_media_for_scenes(script,research)
           print('RESEARCH_ARTICLE_IMAGE_MEDIA_COUNT:',sum(x.get('source')=='Research article page' for x in media),flush=True)
           from dual_visual_judge import judge_scene_assets
           judge_scene_assets(script,media,p.OUT/'media'/'stat_cards')
+          # Gemini decides whether an evidence collage belongs in a scene; capture only when requested.
+          collage_scenes=[x for x in plan.get('scenes',[]) if x.get('article_screenshot_collage') is True]
+          if collage_scenes:
+              collage=p.capture_article_screenshot_collage(research_article_urls,p.OUT/'media'/'article_screenshot_collage.jpg')
+              if collage:
+                  media.append(collage)
+                  collage_scenes[0]['article_collage_file']=collage['file']
+                  print('ARTICLE_SCREENSHOT_COLLAGE_ASSIGNED_TO_SCENE:',collage_scenes[0].get('scene_no'),flush=True)
           generated=p.generate_missing_gemini_images(script,media)
           media.extend(generated)
           if not media: raise RuntimeError('No usable downloaded or Gemini-generated visual assets are available.')
