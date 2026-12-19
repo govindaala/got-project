@@ -1322,8 +1322,10 @@ def render(script: dict, media: list[dict], audio_path: Path):
     used_images, used_videos = set(), set()
     def choose_asset(candidates, scene, used):
         query_list = [scene.get("search_query", "")] + list(scene.get("alternate_search_queries", []) or [])
-        available = [x for x in candidates if x["file"] not in used]
-        if not available: available = candidates
+        scene_no = scene.get("scene_no")
+        scene_candidates = [x for x in candidates if x.get("scene_no") == scene_no]
+        available = [x for x in scene_candidates if x["file"] not in used]
+        if not available: available = scene_candidates
         if not available: return None
         best = max(available, key=lambda x: _relevance(x.get("title", ""), x.get("description", ""), query_list))
         used.add(best["file"])
@@ -1347,7 +1349,7 @@ def render(script: dict, media: list[dict], audio_path: Path):
                     used_images.add(asset["file"])
                     base_sequence.append((ROOT / asset["file"], True))
                     continue
-            if scene.get("visual_selection_status") == "stat_card_no_dual_consensus":
+            if scene.get("visual_selection_status") in {"stat_card_no_dual_consensus", "stat_card_no_scene_media"}:
                 from dual_visual_judge import create_stat_card
                 card_path = create_stat_card(scene, OUT / "media" / "stat_cards" / f"scene_{int(scene.get('scene_no') or 0):03d}.png")
                 base_sequence.append((card_path, True))
