@@ -91,9 +91,12 @@ jobs:
           # Search capacity scales with the number of script-derived scenes.
           image_scenes=sum(x.get('asset_type')=='image' for x in plan.get('scenes',[]))
           video_scenes=sum(x.get('asset_type')=='video' for x in plan.get('scenes',[]))
+          research_article_urls=[x.get('url','') for x in research.get('results',[]) if isinstance(x,dict) and x.get('url')]
           media=p.collect_media(script['topic'],queries,
               desired_image_count=max(10,image_scenes*4),
-              desired_video_count=max(3,video_scenes*3))
+              desired_video_count=max(3,video_scenes*3),
+              article_urls=research_article_urls)
+          print('RESEARCH_ARTICLE_IMAGE_MEDIA_COUNT:',sum(x.get('source')=='Research article page' for x in media),flush=True)
           from dual_visual_judge import judge_scene_assets
           judge_scene_assets(script,media,p.OUT/'media'/'stat_cards')
           generated=p.generate_missing_gemini_images(script,media)
