@@ -507,6 +507,19 @@
         "https://www.science.org/doi/full/10.1126/sciadv.adw1292"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण",
+      "topic_category": "अग्न्याशय कैंसर के जोखिम को रोकने के लिए म्यूटेंट के-आरएएस वैक्सीन का पहला मानव परीक्षण",
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch": "कैंसर विज्ञान",
+      "title": "अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण",
+      "selected_at": "2026-12-19T08:27:31.780520+00:00",
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13450700/"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
