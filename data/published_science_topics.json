@@ -608,6 +608,19 @@
         "https://www.nature.com/articles/s41522-026-01194-2"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन",
+      "topic_category": "प्लास्टिक अपसाइक्लिंग और कार्बन डाइऑक्साइड से ईंधन निर्माण",
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch": "फोटोकेमिस्ट्री",
+      "title": "धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन",
+      "selected_at": "2026-12-19T15:59:34.799016+00:00",
+      "source_urls": [
+        "https://pure.kaist.ac.kr/en/publications/photoelectrocatalytic-plastic-upcycling-for-biocatalytic-cosub2su/"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
