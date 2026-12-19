@@ -117,7 +117,7 @@ jobs:
           python - <<'PY'
           import json,os,pathlib
           root=pathlib.Path('kaggle-input')
-          meta={'title':'GOT Z Image Full Production Input','id':os.environ['KAGGLE_USERNAME']+'/got-z-image-input','licenses':[{'name':'other'}],'isPrivate':True}
+          meta={'title':'GOT Z Image Input','id':os.environ['KAGGLE_USERNAME']+'/got-z-image-input','licenses':[{'name':'other'}],'isPrivate':True}
           (root/'dataset-metadata.json').write_text(json.dumps(meta),encoding='utf-8')
           print('KAGGLE_INPUT_FILES:',[p.name for p in root.iterdir()])
           PY
