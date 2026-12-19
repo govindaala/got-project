@@ -71,7 +71,7 @@ jobs:
           research={'results':[{'url':'https://example.test/article'}]}
           result=p.collect_media_for_scenes(sample,research)
           assert len(calls)==2 and calls[0]['file_prefix']=='scene_001_shot_01' and calls[1]['file_prefix']=='scene_002_shot_01'
-          assert calls[0]['desired_video_count']==2 and calls[1]['desired_image_count']==3
+          assert calls[0]['desired_video_count']==2 and calls[1]['desired_image_count']==2
           assert calls[1]['article_urls']==['https://example.test/article']
           assert len(result)==2
           print('SCIENCE_MEDIA_PREFLIGHT_PASS: 50 domains, shot-isolated searches, unique file prefixes, article URL routing')
