@@ -1,4 +1,4 @@
-name: GOT Z-Image Turbo — Full Existing Production (GitHub Render)
+name: GOT FLUX.2 Klein 4B — Full Existing Production (GitHub Render)
 on:
   workflow_dispatch:
     inputs:
@@ -11,7 +11,7 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: got-z-image-full-production-${{ github.ref }}
+  group: got-flux2-klein-full-production-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   prepare-storyboard:
@@ -25,7 +25,7 @@ jobs:
           python-version: '3.11'
       - name: Install existing research dependencies
         run: python -m pip install --disable-pip-version-check google-genai requests pillow
-      - name: Run full Exa and Gemini script/storyboard; replace media search with Z-Image prompts
+      - name: Run full Exa and Gemini script/storyboard; replace media search with FLUX.2 Klein prompts
         env:
           EXA_AI: ${{ secrets.EXA_AI }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -45,13 +45,13 @@ jobs:
           pkg=json.loads(path.read_text(encoding='utf-8'))
           jobs=pkg['jobs']
           if not jobs: raise SystemExit('No storyboard shots')
-          if any(len(x.get('image_prompt',''))<350 for x in jobs): raise SystemExit('A detailed Z-Image prompt is missing')
+          if any(len(x.get('image_prompt',''))<350 for x in jobs): raise SystemExit('A detailed FLUX.2 Klein prompt is missing')
           print('FULL_STORYBOARD_READY scenes=',len(pkg['visual_plan']['scenes']),'shots=',len(jobs))
           PY
       - name: Upload full script and storyboard package
         uses: actions/upload-artifact@v4
         with:
-          name: got-z-image-input-${{ github.run_number }}
+          name: got-flux2-klein-input-${{ github.run_number }}
           path: z_image_output/
           retention-days: 1
   kaggle-image-generation:
@@ -63,7 +63,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: got-z-image-input-${{ github.run_number }}
+          name: got-flux2-klein-input-${{ github.run_number }}
           path: kaggle-input
       - name: Validate Kaggle notebook and complete storyboard before GPU spend
         run: |
@@ -117,13 +117,13 @@ jobs:
           python - <<'PY'
           import json,os,pathlib
           root=pathlib.Path('kaggle-input')
-          meta={'title':'GOT Z Image Input','id':os.environ['KAGGLE_USERNAME']+'/got-z-image-input','licenses':[{'name':'other'}],'isPrivate':True}
+          meta={'title':'GOT FLUX.2 Klein Input','id':os.environ['KAGGLE_USERNAME']+'/got-flux2-klein-input','licenses':[{'name':'other'}],'isPrivate':True}
           (root/'dataset-metadata.json').write_text(json.dumps(meta),encoding='utf-8')
           print('KAGGLE_INPUT_FILES:',[p.name for p in root.iterdir()])
           PY
-          DATASET="$KAGGLE_USERNAME/got-z-image-input"
-          if kaggle datasets status "$DATASET" >/dev/null 2>&1; then kaggle datasets version -p kaggle-input -m "GOT Z-Image run ${{ github.run_number }}" --dir-mode zip; else kaggle datasets create -p kaggle-input -r zip; fi
-      - name: Push Z-Image generation notebook to Kaggle GPU
+          DATASET="$KAGGLE_USERNAME/got-flux2-klein-input"
+          if kaggle datasets status "$DATASET" >/dev/null 2>&1; then kaggle datasets version -p kaggle-input -m "GOT FLUX.2 Klein run ${{ github.run_number }}" --dir-mode zip; else kaggle datasets create -p kaggle-input -r zip; fi
+      - name: Push FLUX.2 Klein generation notebook to Kaggle GPU
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
@@ -134,10 +134,10 @@ jobs:
           cp notebooks/z_image_chatterbox_production.ipynb kaggle-kernel/notebook.ipynb
           python - <<'PY'
           import json,os
-          data={'id':os.environ['KAGGLE_USERNAME']+'/got-z-image-turbo-full-production','title':'GOT Z Image Turbo Full Production','code_file':'notebook.ipynb','language':'python','kernel_type':'notebook','is_private':True,'enable_gpu':True,'enable_internet':True,'dataset_sources':[os.environ['KAGGLE_USERNAME']+'/got-z-image-input'],'competition_sources':[],'kernel_sources':[]}
+          data={'id':os.environ['KAGGLE_USERNAME']+'/got-flux2-klein-turbo-full-production','title':'GOT FLUX.2 Klein Turbo Full Production','code_file':'notebook.ipynb','language':'python','kernel_type':'notebook','is_private':True,'enable_gpu':True,'enable_internet':True,'dataset_sources':[os.environ['KAGGLE_USERNAME']+'/got-flux2-klein-input'],'competition_sources':[],'kernel_sources':[]}
           json.dump(data,open('kaggle-kernel/kernel-metadata.json','w'))
           PY
-          KERNEL="$KAGGLE_USERNAME/got-z-image-turbo-full-production"
+          KERNEL="$KAGGLE_USERNAME/got-flux2-klein-turbo-full-production"
           set +e; PUSH_OUTPUT="$(kaggle kernels push -p kaggle-kernel 2>&1)"; PUSH_CODE=$?; set -e
           printf '%s\n' "$PUSH_OUTPUT"
           if [ "$PUSH_CODE" -ne 0 ]; then
@@ -145,12 +145,18 @@ jobs:
             if ! echo "$STATUS" | grep -Eqi 'QUEUED|RUNNING'; then exit "$PUSH_CODE"; fi
           fi
           complete=0
-          for attempt in $(seq 1 180); do
+          # Allow up to five hours, including Kaggle queue time. Stream notebook logs
+          # every five minutes so a slow model load/offload is distinguishable from a hang.
+          for attempt in $(seq 1 300); do
             status="$(kaggle kernels status "$KERNEL" 2>&1 || true)"; echo "KAGGLE_STATUS $attempt: $status"
             if echo "$status" | grep -Eqi 'COMPLETE'; then complete=1; break; fi
             if echo "$status" | grep -Eqi 'ERROR|CANCEL'; then kaggle kernels logs "$KERNEL" 2>&1 | tail -n 250 || true; exit 1; fi
-            [ "$attempt" -lt 180 ] || { echo "::error::Kaggle job timed out"; exit 1; }
-            sleep 30
+            if [ $((attempt % 5)) -eq 0 ]; then
+              echo "KAGGLE_NOTEBOOK_LOG_TAIL attempt=$attempt"
+              kaggle kernels logs "$KERNEL" 2>&1 | tail -n 100 || true
+            fi
+            [ "$attempt" -lt 300 ] || { echo "::error::Kaggle job timed out after 5 hours"; kaggle kernels logs "$KERNEL" 2>&1 | tail -n 250 || true; exit 1; }
+            sleep 60
           done
           test "$complete" -eq 1
           mkdir -p kaggle-output
@@ -160,7 +166,7 @@ jobs:
       - name: Upload generated images and optional narration
         uses: actions/upload-artifact@v4
         with:
-          name: got-z-image-assets-${{ github.run_number }}
+          name: got-flux2-klein-assets-${{ github.run_number }}
           path: kaggle-output/
           retention-days: 1
   render-on-github:
@@ -172,11 +178,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: got-z-image-input-${{ github.run_number }}
+          name: got-flux2-klein-input-${{ github.run_number }}
           path: z_image_output
       - uses: actions/download-artifact@v4
         with:
-          name: got-z-image-assets-${{ github.run_number }}
+          name: got-flux2-klein-assets-${{ github.run_number }}
           path: kaggle-output
       - name: Install GitHub FFmpeg and rendering dependencies
         run: |
@@ -204,7 +210,7 @@ jobs:
               scene=int(item['scene_no']); shot=str(item['shot_id'])
               dest=p.OUT/'media'/'z_image'/f"scene_{scene:03d}_{shot}.png"
               dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(source,dest)
-              assets.append({'file':str(dest.relative_to(p.ROOT)),'media_type':'image','scene_no':scene,'shot_id':shot,'title':item.get('visual_description','Z-Image generated shot'),'description':item.get('image_prompt',''),'url':'https://huggingface.co/Tongyi-MAI/Z-Image-Turbo','ai_generated':True,'bytes':dest.stat().st_size})
+              assets.append({'file':str(dest.relative_to(p.ROOT)),'media_type':'image','scene_no':scene,'shot_id':shot,'title':item.get('visual_description','FLUX.2 Klein generated shot'),'description':item.get('image_prompt',''),'url':'https://huggingface.co/black-forest-labs/FLUX.2-klein-4B','ai_generated':True,'bytes':dest.stat().st_size})
           audio_files=list(kag.rglob('narration.wav'))
           audio=p.OUT/'narration.wav'; audio.parent.mkdir(parents=True,exist_ok=True)
           if audio_files:
@@ -223,7 +229,7 @@ jobs:
       - name: Preserve final video and generated images
         uses: actions/upload-artifact@v4
         with:
-          name: got-z-image-final-${{ github.run_number }}
+          name: got-flux2-klein-final-${{ github.run_number }}
           path: |
             space_reels_output/final_space_reel.mp4
             space_reels_output/media/z_image/
