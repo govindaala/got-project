@@ -362,6 +362,19 @@
         "https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज",
+      "topic_category": "गणितीय मॉडलिंग से हॉर्मेसिस प्रभाव की खोज",
+      "science_branch_id": "formal_sciences",
+      "science_branch": "औपचारिक विज्ञान",
+      "science_subbranch": "गणितीय मॉडलिंग",
+      "title": "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज",
+      "selected_at": "2026-12-19T00:46:40.210402+00:00",
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
