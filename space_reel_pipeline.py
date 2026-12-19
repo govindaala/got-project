@@ -913,6 +913,11 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
                 ("Internet Archive", lambda q, mt=media_type: _archive_results(q, mt)),
                 ("Pixabay", lambda q, mt=media_type: _pixabay_results(q, mt)),
                 ("Pexels", lambda q, mt=media_type: _pexels_results(q, mt)),
+                ("Library of Congress", lambda q, mt=media_type: _loc_results(q, mt)),
+                ("GBIF biodiversity media", lambda q, mt=media_type: _gbif_results(q, mt)),
+                ("NLM Open-i", lambda q, mt=media_type: _openi_results(q, mt)),
+                ("Smithsonian Open Access", lambda q, mt=media_type: _smithsonian_results(q, mt)),
+                ("Europeana", lambda q, mt=media_type: _europeana_results(q, mt)),
             ]
             if is_space_topic:
                 providers.append(("NASA Image and Video Library", lambda q, mt=media_type: _nasa_results(q, mt)))
@@ -987,6 +992,107 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
         print("NO_REAL_MEDIA_DOWNLOADED: Gemini image fallback may still create storyboard stills.", flush=True)
     return records
 
+
+def _loc_results(query: str, media_type: str) -> list[dict]:
+    if media_type != "image": return []
+    payload=get_json("https://www.loc.gov/photos/",params={"q":query,"fo":"json","c":30})
+    out=[]
+    for item in payload.get("results",[]):
+        resources=item.get("image_url") or []; url=resources[-1] if resources else ""
+        if url: out.append({"url":url,"title":item.get("title") or query,"description":item.get("description") or query,"page_url":item.get("id","")})
+    return out
+
+def _gbif_results(query: str, media_type: str) -> list[dict]:
+    if media_type != "image": return []
+    payload=get_json("https://api.gbif.org/v1/occurrence/search",params={"media_type":"StillImage","q":query,"limit":40})
+    out=[]
+    for item in payload.get("results",[]):
+        for media in item.get("media") or []:
+            url=media.get("identifier","")
+            if url.startswith("http"): out.append({"url":url,"title":item.get("scientificName") or query,"description":media.get("title") or item.get("scientificName") or query,"license":media.get("license","")})
+    return out
+
+def _openi_results(query: str, media_type: str) -> list[dict]:
+    if media_type != "image": return []
+    payload=get_json("https://openi.nlm.nih.gov/api/search",params={"query":query,"m":40,"it":"x"})
+    out=[]
+    for item in payload.get("list") or payload.get("results") or []:
+        url=item.get("imgLarge") or item.get("img") or item.get("image_url") or ""
+        if url and not url.startswith("http"): url="https://openi.nlm.nih.gov"+url
+        if url.startswith("http"): out.append({"url":url,"title":item.get("title") or query,"description":item.get("caption") or query})
+    return out
+
+def _smithsonian_results(query: str, media_type: str) -> list[dict]:
+    if media_type != "image": return []
+    key=os.getenv("SMITHSONIAN_API_KEY","").strip()
+    if not key: return []
+    payload=get_json("https://api.si.edu/openaccess/api/v1.0/search",params={"q":query,"api_key":key})
+    out=[]
+    for item in (payload.get("response") or {}).get("rows",[]):
+        content=item.get("content") or {}; desc=content.get("descriptiveNonRepeating") or {}; online=desc.get("online_media") or {}
+        for asset in online.get("media") or []:
+            url=asset.get("content","")
+            if url.startswith("http"): out.append({"url":url,"title":content.get("title") or query,"description":query,"page_url":desc.get("record_link","")})
+    return out
+
+def _europeana_results(query: str, media_type: str) -> list[dict]:
+    if media_type != "image": return []
+    key=os.getenv("EUROPEANA_API_KEY","").strip()
+    if not key: return []
+    payload=get_json("https://api.europeana.eu/record/v2/search.json",params={"wskey":key,"query":query,"media":True,"rows":30})
+    out=[]
+    for item in payload.get("items",[]):
+        url=item.get("edmPreview") or ""
+        if url.startswith("http"): out.append({"url":url,"title":(item.get("title") or [query])[0],"description":(item.get("dcDescription") or [query])[0],"page_url":item.get("guid","")})
+    return out
+
+def collect_media_for_scenes(script: dict, research: dict) -> list[dict]:
+    plan=script.get("visual_plan") or {}; scenes=plan.get("scenes") or []
+    article_urls=[x.get("url","") for x in research.get("results",[]) if isinstance(x,dict) and x.get("url")]
+    merged=[]; hashes=set(); urls=set()
+    for index,scene in enumerate(scenes,1):
+        kind=scene.get("asset_type")
+        if kind not in {"image","video"}: continue
+        queries=[str(q).strip() for q in [scene.get("search_query",""),*(scene.get("alternate_search_queries") or [])] if str(q).strip()]
+        if not queries: continue
+        found=collect_media(str(script.get("topic","")),queries,desired_image_count=3 if kind=="image" else 0,desired_video_count=2 if kind=="video" else 0,article_urls=article_urls if index==1 else [])
+        for item in found:
+            digest=item.get("sha256",""); url=item.get("url","")
+            if (digest and digest in hashes) or (url and url in urls): continue
+            if digest: hashes.add(digest)
+            if url: urls.add(url)
+            item["scene_no"]=scene.get("scene_no",index); item["scene_search_query"]=queries[0]; merged.append(item)
+        print("PER_SCENE_MEDIA_SEARCH_DONE:",scene.get("scene_no",index),"assets=",len(found),flush=True)
+    return merged
+
+def capture_article_screenshot_collage(article_urls: list[str], destination: Path) -> dict | None:
+    urls=list(dict.fromkeys(str(x).strip() for x in article_urls if str(x).startswith(("http://","https://"))))[:3]
+    if len(urls)<2: return None
+    try:
+        from playwright.sync_api import sync_playwright
+        from PIL import Image,ImageDraw,ImageFont
+        import io
+        shots=[]
+        with sync_playwright() as p:
+            browser=p.chromium.launch(headless=True)
+            for url in urls:
+                try:
+                    page=browser.new_page(viewport={"width":1280,"height":760})
+                    page.goto(url,wait_until="domcontentloaded",timeout=25000); page.wait_for_timeout(1000)
+                    shots.append((page.screenshot(type="jpeg",quality=78),page.title()[:100],urlparse(page.url).netloc)); page.close()
+                except Exception as exc: print("ARTICLE_SCREENSHOT_FAILED:",type(exc).__name__,str(exc)[:120],flush=True)
+            browser.close()
+        if len(shots)<2: return None
+        canvas=Image.new("RGB",(1080,1920),(12,20,34)); draw=ImageDraw.Draw(canvas)
+        try: font=ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf",26)
+        except Exception: font=ImageFont.load_default()
+        draw.text((50,55),"मूल शोध और समाचार स्रोत",font=font,fill="white")
+        for i,(raw,title,host) in enumerate(shots):
+            im=Image.open(io.BytesIO(raw)).convert("RGB"); im.thumbnail((980,430)); y=190+i*560
+            canvas.paste(im,(50,y)); draw.text((55,y+440),(host+" | "+title)[:95],font=font,fill=(230,235,245))
+        destination=Path(destination); destination.parent.mkdir(parents=True,exist_ok=True); canvas.save(destination,quality=88)
+        return {"source":"Research article screenshot collage","title":"Original research article webpages","description":"Screenshots of source pages used in research","url":urls[0],"file":str(destination),"media_type":"image","is_article_screenshot_collage":True}
+    except Exception as exc: print("ARTICLE_SCREENSHOT_COLLAGE_FAILED:",type(exc).__name__,str(exc)[:160],flush=True); return None
 
 def _gemini_cookie_list(raw: str) -> list[dict]:
     """Parse browser JSON exports, Netscape cookies.txt files, or a Cookie header."""
