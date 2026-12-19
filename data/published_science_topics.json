@@ -494,6 +494,19 @@
         "https://www.science.org/doi/10.1126/sciadv.aeh5542"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति",
+      "topic_category": "कोशिका के भीतर काम करने वाला 10-पिकोलीटर सूक्ष्म बायोसेंसर चिप",
+      "science_branch_id": "engineering_technology",
+      "science_branch": "अभियांत्रिकी एवं प्रौद्योगिकी",
+      "science_subbranch": "इलेक्ट्रॉनिक्स",
+      "title": "जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति",
+      "selected_at": "2026-12-19T07:44:21.199174+00:00",
+      "source_urls": [
+        "https://www.science.org/doi/full/10.1126/sciadv.adw1292"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
