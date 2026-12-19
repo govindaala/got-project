@@ -59,7 +59,7 @@ jobs:
           for job_name,job in jobs.items():
               for step_no,step in enumerate(job.get("steps",[]),1):
                   run=step.get("run","")
-                  for match in re.finditer(r"python\s+-\\s+<<'PY'\s*\n(.*?)\nPY(?:\s|$)",run,re.S):
+                  for match in re.finditer(r"python\s+-\s+<<'PY'\s*\n(.*?)\nPY(?:\s|$)",run,re.S):
                       ast.parse(match.group(1),filename=f"{path}:{job_name}:step-{step_no}")
                       checked+=1
           print("CHATTERBOX_WORKFLOW_YAML_AND_EMBEDDED_PYTHON: PASS; embedded_scripts=",checked)
