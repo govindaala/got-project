@@ -11,7 +11,7 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: got-space-reel-production-${{ github.ref }}
+  group: got-space-reel-chatterbox-test-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   research-and-media:
