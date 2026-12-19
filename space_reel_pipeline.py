@@ -1369,17 +1369,18 @@ def render(script: dict, media: list[dict], audio_path: Path):
                     used_images.add(asset["file"])
                     base_sequence.append((ROOT / asset["file"], True))
                     continue
+            generated_file = scene.get("gemini_generated_image")
+            asset = next((x for x in media if x.get("file") == generated_file), None) if generated_file else None
+            if asset:
+                used_images.add(asset["file"])
+                base_sequence.append((ROOT / asset["file"], True))
+                continue
             if scene.get("visual_selection_status") in {"stat_card_no_dual_consensus", "stat_card_no_scene_media"}:
                 from dual_visual_judge import create_stat_card
                 card_path = create_stat_card(scene, OUT / "media" / "stat_cards" / f"scene_{int(scene.get('scene_no') or 0):03d}.png")
                 base_sequence.append((card_path, True))
                 continue
-            generated_file = scene.get("gemini_generated_image")
-            asset = next((x for x in media if x.get("file") == generated_file), None) if generated_file else None
-            if asset:
-                used_images.add(asset["file"])
-            else:
-                asset = choose_asset([x for x in media if x["media_type"] == "image"], scene, used_images)
+            asset = choose_asset([x for x in media if x["media_type"] == "image"], scene, used_images)
             if asset: base_sequence.append((ROOT / asset["file"], True))
     else:
         base_sequence = [(p, False) for p in clips] + [(p, True) for p in images]
