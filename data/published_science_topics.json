@@ -340,6 +340,19 @@
         "https://www.nature.com/articles/s41567-026-03537-4"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं",
+      "topic_category": "पेट स्कैन तकनीक द्वारा मानव शरीर में जॉम्बी कोशिकाओं की पहली बार पहचान",
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch": "जैव चिकित्सा विज्ञान",
+      "title": "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं",
+      "selected_at": "2026-12-19T00:08:00.775631+00:00",
+      "source_urls": [
+        "https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
