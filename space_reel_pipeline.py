@@ -861,6 +861,65 @@ def _article_page_images(article_urls: list[str] | None) -> list[dict]:
     return output
 
 
+
+def _screenshot_public_page_image(page_url: str, image_url: str, destination: Path) -> dict | None:
+    """Capture a matching image as rendered by its publicly accessible source page when direct download fails."""
+    import hashlib
+    import io
+    from PIL import Image
+    from playwright.sync_api import sync_playwright
+
+    destination = Path(destination).with_suffix(".jpg")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
+            page.goto(page_url, wait_until="domcontentloaded", timeout=30000)
+            page.wait_for_timeout(1200)
+            image_locator = None
+            for locator in page.locator("img").all():
+                try:
+                    info = locator.evaluate("(el) => ({src: el.src || '', currentSrc: el.currentSrc || '', width: el.naturalWidth || 0, height: el.naturalHeight || 0, complete: !!el.complete})")
+                    rendered = info.get("currentSrc") or info.get("src") or ""
+                    if info.get("complete") and info.get("width", 0) >= 160 and info.get("height", 0) >= 120:
+                        if rendered == image_url or image_url in rendered or rendered in image_url:
+                            image_locator = locator
+                            break
+                except Exception:
+                    continue
+            if image_locator is None:
+                browser.close()
+                print("IMAGE_SCREENSHOT_FALLBACK_NOT_FOUND:", page_url, flush=True)
+                return None
+            raw = image_locator.screenshot(type="jpeg", quality=92, timeout=15000)
+            browser.close()
+
+        with Image.open(io.BytesIO(raw)) as captured:
+            captured = captured.convert("RGB")
+            if captured.width < 160 or captured.height < 120:
+                print("IMAGE_SCREENSHOT_FALLBACK_TOO_SMALL:", captured.width, captured.height, flush=True)
+                return None
+            captured.save(destination, format="JPEG", quality=92, optimize=True)
+            width, height = captured.size
+        payload = destination.read_bytes()
+        if len(payload) < 8000:
+            destination.unlink(missing_ok=True)
+            print("IMAGE_SCREENSHOT_FALLBACK_FILE_TOO_SMALL:", len(payload), flush=True)
+            return None
+        digest = hashlib.sha256(payload).hexdigest()
+        print("IMAGE_SCREENSHOT_FALLBACK_SUCCESS:", page_url, width, height, len(payload), flush=True)
+        return {
+            "file": str(destination.relative_to(ROOT)), "bytes": len(payload),
+            "sha256": digest, "media_type": "image", "width": width,
+            "height": height, "url": image_url, "captured_from_page": page_url,
+        }
+    except Exception as exc:
+        destination.unlink(missing_ok=True)
+        print("IMAGE_SCREENSHOT_FALLBACK_FAILED:", type(exc).__name__, str(exc)[:160], flush=True)
+        return None
+
+
 def collect_media(topic: str, search_queries: list[str] | None = None,
                   desired_image_count: int = 10, desired_video_count: int = 3,
                   article_urls: list[str] | None = None, file_prefix: str = "") -> list[dict]:
@@ -894,18 +953,29 @@ def collect_media(topic: str, search_queries: list[str] | None = None,
         if url in {x.get("url") for x in records}: continue
         target=capture_dir / f"{file_prefix_text}image_research_article_{len(records)+1:04d}.jpg"
         try:
-            downloaded=_download_media(url,target,"image",30*1024*1024)
-            if not downloaded: continue
+            downloaded = None
+            try:
+                downloaded = _download_media(url, target, "image", 30 * 1024 * 1024)
+            except Exception as exc:
+                print("RESEARCH_ARTICLE_IMAGE_DIRECT_DOWNLOAD_FAILED:", url, type(exc).__name__, str(exc)[:140], flush=True)
+            if not downloaded:
+                screenshot_target = target.with_name(target.stem + "_page_capture.jpg")
+                downloaded = _screenshot_public_page_image(item["article_url"], url, screenshot_target)
+            if not downloaded:
+                continue
             if downloaded["sha256"] in hashes:
-                Path(downloaded["file"]).unlink(missing_ok=True); continue
+                Path(downloaded["file"]).unlink(missing_ok=True)
+                continue
             hashes.add(downloaded["sha256"])
-            records.append({**item,"file":downloaded["file"],"media_type":"image","bytes":downloaded["bytes"],
-                "sha256":downloaded["sha256"],"natural_dimensions":[downloaded["width"],downloaded["height"]],
-                "downloaded_original_media":True})
-            image_total+=1
-            print("RESEARCH_ARTICLE_IMAGE_DOWNLOADED:",item["article_url"],downloaded["file"],flush=True)
+            records.append({**item, "file": downloaded["file"], "media_type": "image", "bytes": downloaded["bytes"],
+                "sha256": downloaded["sha256"], "natural_dimensions": [downloaded["width"], downloaded["height"]],
+                "downloaded_original_media": bool(not downloaded.get("captured_from_page")),
+                "captured_from_page": downloaded.get("captured_from_page")})
+            image_total += 1
+            print("RESEARCH_ARTICLE_IMAGE_DOWNLOADED:" if not downloaded.get("captured_from_page") else "RESEARCH_ARTICLE_IMAGE_SCREENSHOT_CAPTURED:",
+                  item["article_url"], downloaded["file"], flush=True)
         except Exception as exc:
-            print("RESEARCH_ARTICLE_IMAGE_DOWNLOAD_FAILED:",url,type(exc).__name__,str(exc)[:140],flush=True)
+            print("RESEARCH_ARTICLE_IMAGE_DOWNLOAD_FAILED:", url, type(exc).__name__, str(exc)[:140], flush=True)
 
     for query_index, query in enumerate(queries, 1):
         for media_type in ("image", "video"):
