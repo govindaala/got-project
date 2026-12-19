@@ -272,8 +272,9 @@ def _fallback_visual_plan(script: dict, research: dict) -> dict:
     topic = str(script.get("topic") or script.get("title") or "science research").strip()
     source_titles = [str(x.get("title", "")).strip() for x in research.get("results", []) if isinstance(x, dict) and x.get("title")]
     base = source_titles[0] if source_titles else topic
-    # Distribute the complete narration across 15 scenes without dropping its ending.
-    scene_count = 15
+    # Fallback is generated only after the approved script exists. Choose scene count
+    # from narration length; do not impose a prebuilt 15-scene storyboard.
+    scene_count = max(5, min(30, (len(sentences) + 2) // 3))
     chunks = []
     for i in range(scene_count):
         start = round(i * len(sentences) / scene_count)
@@ -284,7 +285,10 @@ def _fallback_visual_plan(script: dict, research: dict) -> dict:
         chunks.append(excerpt)
     scenes, image_queries, video_queries = [], [], []
     for i, excerpt in enumerate(chunks):
-        asset_type = "video" if i < 3 else "image"
+        # Keep a small number of motion scenes while allowing Gemini's plan to
+        # remain authoritative whenever Gemini is available.
+        video_slots = max(1, min(5, round(scene_count * 0.20)))
+        asset_type = "video" if i < video_slots else "image"
         # Prefer source-specific English titles when available; use narration excerpts
         # only as a secondary clue so the fallback still targets the actual discovery.
         query_seed = base if base.casefold() != topic.casefold() else topic
