@@ -81,6 +81,8 @@ class FluxPromptFramingTests(unittest.TestCase):
         self.assertIn('task="image_prompt_review"', source)
         self.assertIn('task="image_prompt_revision"', source)
         self.assertIn("INDEPENDENT QA FINDINGS", source)
+        self.assertIn("FLUX_PROMPT_FINAL_REVIEW", source)
+        self.assertIn("did not pass the final independent NVIDIA review", source)
 
     def test_short_but_clear_prompt_is_not_rejected_by_old_word_cap(self):
         prompt = (
