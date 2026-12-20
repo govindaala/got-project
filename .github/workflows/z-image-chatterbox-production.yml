@@ -19,6 +19,12 @@ jobs:
     environment: YT_TOKEN_ID
     timeout-minutes: 90
     steps:
+      - name: Require the dedicated FLUX production test branch
+        run: |
+          if [[ "$GITHUB_REF" != "refs/heads/z-image-chatterbox-production" ]]; then
+            echo "::error::Run this workflow only from z-image-chatterbox-production. No research or GPU work was started."
+            exit 1
+          fi
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
