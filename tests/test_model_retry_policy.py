@@ -35,36 +35,39 @@ class ModelRetryPolicyTests(unittest.TestCase):
              patch.object(pipeline.genai, "Client") as client:
             pipeline._gemini_client()
         kwargs = client.call_args.kwargs
-        self.assertEqual(kwargs["http_options"].timeout, 120_000)
+        self.assertEqual(kwargs["http_options"].timeout, 60_000)
 
 
 if __name__ == "__main__":
     unittest.main()
 
 
-class FreeModelRoutingTests(unittest.TestCase):
-    def test_routes_rank_free_models_and_filter_unconfigured_providers(self):
-        env = {
-            "GEMINI_API_KEY": "g-key",
-            "NVIDIA_API_KEY": "n-key",
-            "ZAI_API_KEY": "z-key",
+class FastGeminiNvidiaRoutingTests(unittest.TestCase):
+    def test_task_routes_are_short_and_task_specific(self):
+        env = {"GEMINI_API_KEY": "g-key", "NVIDIA_API_KEY": "n-key", "ZAI_API_KEY": "z-key"}
+        expected = {
+            "research_review": [("gemini", "gemini-3.5-flash-lite"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
+            "narration": [("gemini", "gemini-3.8-flash"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
+            "storyboard": [("gemini", "gemini-3.8-flash"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
+            "image_prompt": [("gemini", "gemini-3.5-flash-lite"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
+            "qa": [("nvidia", "nvidia/nemotron-3.5-super-vl-120b-a12b"), ("gemini", "gemini-3.8-flash")],
         }
         with patch.dict(os.environ, env, clear=True):
-            routes = pipeline._model_routes("storyboard")
-        self.assertEqual(routes[0], ("gemini", "gemini-3.8-flash"))
-        self.assertEqual(routes[1], ("nvidia", "stepfun-ai/step-5-preview"))
-        self.assertEqual(routes[2], ("zai", "glm-4.7-flash"))
-        with patch.dict(os.environ, {"GEMINI_API_KEY": "g-key"}, clear=True):
-            self.assertTrue(all(provider == "gemini" for provider, _ in pipeline._model_routes("storyboard")))
+            for task, routes in expected.items():
+                with self.subTest(task=task):
+                    self.assertEqual(pipeline._model_routes(task), routes)
 
-    def test_zai_uses_official_compatible_endpoint(self):
-        response = MagicMock()
-        response.json.return_value = {"choices": [{"message": {"content": '{"ok": true}'}}]}
-        response.raise_for_status.return_value = None
-        with (patch.dict(os.environ, {"ZAI_API_KEY": "z-key"}, clear=True),
-              patch.object(pipeline, "_model_routes", return_value=[("zai", "glm-4.7-flash")]),
-              patch.object(pipeline.requests, "post", return_value=response) as post):
-            value, model = pipeline._generate_json("test", "ZAI_UNIT", "storyboard")
-        self.assertEqual(value, {"ok": True})
-        self.assertEqual(model, "glm-4.7-flash")
-        self.assertEqual(post.call_args.args[0], "https://api.z.ai/api/paas/v4/chat/completions")
+    def test_routes_filter_unconfigured_provider(self):
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "g-key"}, clear=True):
+            self.assertEqual(pipeline._model_routes("storyboard"), [("gemini", "gemini-3.8-flash")])
+
+    def test_step5_and_zai_are_not_in_production_routes(self):
+        env = {"GEMINI_API_KEY": "g-key", "NVIDIA_API_KEY": "n-key", "ZAI_API_KEY": "z-key"}
+        with patch.dict(os.environ, env, clear=True):
+            routes = [route for task in ("research_review", "narration", "storyboard", "image_prompt", "qa")
+                      for route in pipeline._model_routes(task)]
+        self.assertFalse(any(provider == "zai" or "step-5" in model for provider, model in routes))
+
+
+if __name__ == "__main__":
+    unittest.main()
