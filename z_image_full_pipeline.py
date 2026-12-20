@@ -156,7 +156,7 @@ def build():
             value = _enforce_educational_style(value)
             shot["image_prompt"] = value
 
-    plan["visual_style"] = _clean(result.get("visual_style")) or "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images"
+    plan["visual_style"] = "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images"
     plan["continuity_guide"] = _clean(result.get("continuity_guide")) or "Keep recurring subjects and locations visually consistent."
     plan["prompt_model"] = model
     script["visual_plan"] = plan
