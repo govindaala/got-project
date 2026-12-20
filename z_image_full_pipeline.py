@@ -21,7 +21,7 @@ def _complete_prompt_framing(value: str, shot_id: str) -> str:
     additions = []
     if not any(term in lower for term in ("camera", "shot", "angle", "close-up", "wide")):
         additions.append(
-            "Camera and framing: use a medium-wide documentary shot at a natural eye-level "
+            "Camera and framing: use a medium-wide educational view at a natural eye-level "
             "three-quarter angle, with the primary subject clearly framed and in sharp focus."
         )
     if not any(term in lower for term in ("foreground", "midground", "background", "composition")):
@@ -32,6 +32,23 @@ def _complete_prompt_framing(value: str, shot_id: str) -> str:
     if additions:
         prompt = (prompt + " " + " ".join(additions)).strip()
         print("PROMPT_FRAMING_AUTOCOMPLETED:", shot_id, flush=True)
+    return prompt
+
+
+def _enforce_educational_style(value: str) -> str:
+    """Append a deterministic style and no-typography contract to every FLUX prompt."""
+    prompt = _clean(value)
+    suffix = (
+        "Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; "
+        "use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section "
+        "for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. "
+        "Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, "
+        "simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, "
+        "no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, "
+        "legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+    )
+    if suffix.casefold() not in prompt.casefold():
+        prompt = (prompt + " " + suffix).strip()
     return prompt
 
 
@@ -80,14 +97,22 @@ def build():
         "For every shot specify: (1) exact visible subject and one frozen action/state; "
         "(2) essential setting and scientifically supported objects; (3) shot size, viewpoint and "
         "camera angle; (4) clear foreground/midground/background or equivalent spatial layout; "
-        "(5) motivated lighting, key textures and restrained colour; (6) continuity details only "
-        "where a subject/location recurs. Make the central action instantly readable at phone size. "
-        "Keep one coherent full-bleed vertical 9:16 image. No collage, split-screen, poster, infographic, "
-        "chart, written text, labels, logos, watermark, border or UI. Avoid vague adjectives, redundant "
+        "(5) simple, even explanatory lighting, matte surfaces and a restrained colour palette; "
+        "(6) continuity details only where a subject/location recurs. Make the central action instantly "
+        "readable at phone size. Use a clean 3D educational infographic / scientific explainer style: "
+        "isometric educational diagrams for systems and processes; 3D cutaway cross-sections for hidden "
+        "structures; simple colour-coded layers where they clarify the science; uncluttered clean background. "
+        "Choose the diagram form only when it accurately explains the narration; use a clear 3D illustrative "
+        "scene for events that are better shown as scenes. Keep one coherent full-bleed vertical 9:16 image. "
+        "The generated image must contain NO text of any kind: no letters, words, numbers, labels, captions, "
+        "titles, legends, arrows with text, logos, watermark, border or UI. Do not render typography; all "
+        "Hindi titles, labels, callouts, arrows and subtitles are reserved for the later video-rendering stage. "
+        "Avoid cinematic/film styling, photorealistic-photo styling, dramatic rim lighting, film grain, "
+        "lens flares, poster layouts, collage, split-screen, charts with text, vague adjectives, redundant "
         "phrases, conflicting instructions, tiny incidental details and invented decorations. Never add "
         "a scientific claim, mechanism, species, instrument, place or result unsupported by the supplied "
-        "shot and research. If conceptual, make it an editorial scientific reconstruction, not claimed "
-        "photographic evidence. Do not invent missing story details; express uncertainty conservatively. "
+        "shot and research. If conceptual, make it an educational 3D illustration, not claimed photographic "
+        "evidence. Do not invent missing story details; express uncertainty conservatively. "
         "Before returning, internally verify for EACH prompt: it depicts the matching narration beat; "
         "subject/action are unambiguous; the visual is scientifically plausible; camera and composition "
         "are usable; no contradiction or irrelevant detail remains; recurring visual identity is stable. "
@@ -128,9 +153,10 @@ def build():
             # omitted one literal camera/framing keyword. Complete those cues
             # deterministically so FLUX receives a fully specified prompt.
             value = _complete_prompt_framing(value, str(shot["shot_id"]))
+            value = _enforce_educational_style(value)
             shot["image_prompt"] = value
 
-    plan["visual_style"] = _clean(result.get("visual_style")) or "Photorealistic, research-grounded cinematic science documentary"
+    plan["visual_style"] = "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images"
     plan["continuity_guide"] = _clean(result.get("continuity_guide")) or "Keep recurring subjects and locations visually consistent."
     plan["prompt_model"] = model
     script["visual_plan"] = plan

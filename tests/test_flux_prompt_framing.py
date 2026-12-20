@@ -12,6 +12,23 @@ class FluxPromptFramingTests(unittest.TestCase):
         self.assertTrue(any(x in lowered for x in ("foreground", "midground", "background", "composition")))
         self.assertIn(source.strip(), result)
 
+    def test_enforces_educational_style_and_no_text_on_each_final_prompt(self):
+        result = pipeline._enforce_educational_style("A plant root system in soil, isometric view.")
+        lowered = result.casefold()
+        for required in (
+            "3d educational infographic",
+            "isometric educational diagram",
+            "3d cutaway cross-section",
+            "matte surfaces",
+            "clean uncluttered background",
+            "no cinematic",
+            "no film grain",
+            "absolutely no text",
+            "only during video rendering",
+        ):
+            self.assertIn(required, lowered)
+        self.assertTrue(result.startswith("A plant root system in soil, isometric view."))
+
     def test_does_not_duplicate_existing_framing(self):
         source = (
             "Camera angle: close-up at eye level. Foreground soil, midground roots, "
@@ -27,6 +44,23 @@ class FluxPromptFramingTests(unittest.TestCase):
         self.assertIn("compact technical/telegraphic phrasing", source)
         self.assertIn("matching narration beat", source)
         self.assertIn("Silently correct weak prompts", source)
+        self.assertIn("_enforce_educational_style(value)", source)
+        self.assertNotIn("medium-wide documentary shot", source)
+
+    def test_uses_educational_infographic_style_and_defers_all_text_to_render(self):
+        import inspect
+        source = inspect.getsource(pipeline.build)
+        for required in (
+            "3D educational infographic",
+            "isometric educational diagrams",
+            "3D cutaway cross-sections",
+            "matte surfaces",
+            "clean background",
+            "NO text of any kind",
+            "later video-rendering stage",
+        ):
+            self.assertIn(required, source)
+        self.assertNotIn('or "Photorealistic, research-grounded cinematic science documentary"', source)
 
     def test_short_but_clear_prompt_is_not_rejected_by_old_word_cap(self):
         prompt = (
