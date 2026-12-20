@@ -15,6 +15,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   prepare:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     environment: YT_TOKEN_ID
     timeout-minutes: 90
@@ -59,6 +61,8 @@ jobs:
           GH_HISTORY_TOKEN: ${{ github.token }}
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_HISTORY_BRANCH: science-topic-history
+          MODEL_MAX_CIRCLES: '2'
           CHATTERBOX_ENABLED: 'false'
         run: |
           set -euo pipefail
@@ -315,3 +319,31 @@ jobs:
           done=post(f'{base}/{page}/video_reels',data={'upload_phase':'finish','video_id':vid,'video_state':'PUBLISHED','description':caption,'access_token':page_token})
           print('FACEBOOK_PAGE_REEL_PUBLISHED',vid,json.dumps(done)[:1000],flush=True)
           PY
+
+  report:
+    if: always()
+    needs: [prepare, image-generation, voice-generation, render, publish-facebook-page]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write automatic pipeline result summary
+        env:
+          PREPARE_RESULT: ${{ needs.prepare.result }}
+          IMAGE_RESULT: ${{ needs.image-generation.result }}
+          VOICE_RESULT: ${{ needs.voice-generation.result }}
+          RENDER_RESULT: ${{ needs.render.result }}
+          PUBLISH_RESULT: ${{ needs.publish-facebook-page.result }}
+        run: |
+          {
+            echo "## GOT Science Reel — automatic run report"
+            echo "| Stage | Result |"
+            echo "|---|---|"
+            echo "| Research and storyboard | $PREPARE_RESULT |"
+            echo "| FLUX image generation | $IMAGE_RESULT |"
+            echo "| Chatterbox voice generation | $VOICE_RESULT |"
+            echo "| Final render | $RENDER_RESULT |"
+            echo "| Facebook Page publishing | $PUBLISH_RESULT |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$PREPARE_RESULT" != "success" || "$IMAGE_RESULT" != "success" || "$VOICE_RESULT" != "success" || "$RENDER_RESULT" != "success" || "$PUBLISH_RESULT" == "failure" || "$PUBLISH_RESULT" == "cancelled" ]]; then
+            echo "::error::One or more required production stages failed. See the stage summary above."
+            exit 1
+          fi
