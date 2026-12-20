@@ -699,6 +699,19 @@
         "https://www.nature.com/articles/s41467-026-81180-6"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक",
+      "topic_category": "सूखे इलाकों में गेहूं की खेती के लिए क्यारीदार सिंचाई और जैविक मल्चिंग का नया तरीका",
+      "science_branch_id": "agriculture_food",
+      "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+      "science_subbranch": "सिंचाई विज्ञान",
+      "title": "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक",
+      "selected_at": "2026-12-20T09:01:36.555916+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41598-026-80608-9"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
