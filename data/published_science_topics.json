@@ -712,6 +712,19 @@
         "https://www.nature.com/articles/s41598-026-80608-9"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम",
+      "topic_category": "नेटवर्क संरचना और गतिशीलता की एक साथ पहचान के लिए गणितीय ढांचा",
+      "science_branch_id": "formal_sciences",
+      "science_branch": "औपचारिक विज्ञान",
+      "science_subbranch": "नेटवर्क विज्ञान",
+      "title": "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम",
+      "selected_at": "2026-12-20T09:34:39.052315+00:00",
+      "source_urls": [
+        "https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
