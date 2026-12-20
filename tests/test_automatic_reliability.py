@@ -50,7 +50,7 @@ class AutomaticReliabilityTests(unittest.TestCase):
 
     def test_report_job_runs_even_when_a_stage_fails(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn('  report:\\n    if: always()', workflow)
+        self.assertIn('  report:\n    if: always()', workflow)
         self.assertIn('GITHUB_STEP_SUMMARY', workflow)
         self.assertIn('needs.render.result', workflow)
 
