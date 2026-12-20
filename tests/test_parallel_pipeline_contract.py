@@ -1,0 +1,63 @@
+"""Static contract checks for the independent FLUX and Chatterbox production jobs."""
+import ast
+import json
+import pathlib
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+WORKFLOW = ROOT / ".github/workflows/space-reels-parallel-production.yml"
+
+
+def notebook_code(path):
+    data = json.loads((ROOT / path).read_text(encoding="utf-8"))
+    cells = [c for c in data.get("cells", []) if c.get("cell_type") == "code"]
+    if not cells:
+        raise AssertionError(f"{path}: no code cells")
+    sources = []
+    for index, cell in enumerate(cells, 1):
+        source = "".join(cell.get("source", []))
+        ast.parse(source, filename=f"{path}:cell-{index}")
+        sources.append(source)
+    return "\n".join(sources)
+
+
+class ParallelPipelineContractTests(unittest.TestCase):
+    def test_flux_notebook_is_independent_and_emits_manifest(self):
+        code = notebook_code("notebooks/flux2_klein_image_only.ipynb")
+        self.assertIn("Flux2KleinPipeline", code)
+        self.assertIn("z_image_manifest.json", code)
+        self.assertNotIn("ChatterboxTTS", code)
+        self.assertNotIn("narration.wav", code)
+
+    def test_chatterbox_notebook_is_independent_and_emits_all_voice_outputs(self):
+        code = notebook_code("notebooks/chatterbox_hindi_voice_only.ipynb")
+        self.assertIn("ChatterboxTTS", code)
+        self.assertIn("script.json", code)
+        self.assertIn("voice_reference.wav", code)
+        for output in ("narration.wav", "narration.srt", "audio_manifest.json"):
+            self.assertIn(output, code)
+        self.assertNotIn("Flux2KleinPipeline", code)
+
+    def test_workflow_runs_both_gpu_jobs_in_parallel_after_prepare(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertRegex(workflow, r"image-generation:\n\s+needs: prepare")
+        self.assertRegex(workflow, r"voice-generation:\n\s+needs: prepare")
+        self.assertRegex(workflow, r"render:\n\s+needs: \[prepare, image-generation, voice-generation\]")
+        self.assertIn("notebooks/flux2_klein_image_only.ipynb", workflow)
+        self.assertIn("notebooks/chatterbox_hindi_voice_only.ipynb", workflow)
+        self.assertIn("got-parallel-images-", workflow)
+        self.assertIn("got-parallel-voice-", workflow)
+
+    def test_storyboard_is_preserved_for_shot_level_renderer(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn("script['visual_plan']=package['visual_plan']", workflow)
+        self.assertIn("p.render(script,assets,wav)", workflow)
+
+    def test_preflight_joins_notebook_cells_with_real_newlines(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn(r"code='\n'.join", workflow)
+        self.assertNotIn(r"code='\\n'.join", workflow)
+
+
+if __name__ == "__main__":
+    unittest.main()

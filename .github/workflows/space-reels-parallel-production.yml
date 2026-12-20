@@ -39,7 +39,7 @@ jobs:
               nb=json.loads(pathlib.Path(name).read_text(encoding='utf-8'))
               cells=[c for c in nb.get('cells',[]) if c.get('cell_type')=='code']
               if not cells: raise SystemExit(name+' has no code cells')
-              code='\\n'.join(''.join(c.get('source',[])) for c in cells)
+              code='\n'.join(''.join(c.get('source',[])) for c in cells)
               ast.parse(code,filename=name)
               for marker in markers:
                   if marker not in code: raise SystemExit(name+' missing '+marker)
@@ -76,6 +76,7 @@ jobs:
           if any(len(str(x.get('visual_description','')).strip())<20 for x in jobs): raise SystemExit('A storyboard shot is missing its visual intent')
           if any(not str(x.get('image_prompt','')).strip() for x in jobs): raise SystemExit('A storyboard shot has no FLUX prompt')
           script=package['script']
+          script['visual_plan']=package['visual_plan']
           if len(str(script.get('narration','')).split())<200: raise SystemExit('Narration missing/too short')
           pathlib.Path('parallel_input').mkdir(exist_ok=True)
           pathlib.Path('parallel_input/production_input.json').write_text(json.dumps(package,ensure_ascii=False,indent=2),encoding='utf-8')
