@@ -10,6 +10,31 @@ OUT = ROOT / "z_image_output"
 def _clean(value):
     return re.sub(r"\s+", " ", str(value or "")).strip()
 
+def _complete_prompt_framing(value: str, shot_id: str) -> str:
+    """Add explicit camera and spatial cues when the model omits required keywords.
+
+    The generated visual idea is retained; this is a deterministic production
+    instruction, not a replacement or shortening of the shot prompt.
+    """
+    prompt = _clean(value)
+    lower = prompt.casefold()
+    additions = []
+    if not any(term in lower for term in ("camera", "shot", "angle", "close-up", "wide")):
+        additions.append(
+            "Camera and framing: use a medium-wide documentary shot at a natural eye-level "
+            "three-quarter angle, with the primary subject clearly framed and in sharp focus."
+        )
+    if not any(term in lower for term in ("foreground", "midground", "background", "composition")):
+        additions.append(
+            "Spatial composition: keep one relevant contextual element in the foreground, "
+            "the primary subject in the midground, and a simple unobtrusive environment in the background."
+        )
+    if additions:
+        prompt = (prompt + " " + " ".join(additions)).strip()
+        print("PROMPT_FRAMING_AUTOCOMPLETED:", shot_id, flush=True)
+    return prompt
+
+
 def build():
     OUT.mkdir(parents=True, exist_ok=True)
     history = base.load_published_history()
@@ -103,10 +128,10 @@ def build():
             value = lookup[(no, str(shot["shot_id"]))]
             if len(value.split()) < 90 or len(value) < 500:
                 raise RuntimeError(f"Prompt lacks sufficient concrete detail: scene {no}, shot {shot['shot_id']}")
-            if not any(term in value.lower() for term in ("camera", "shot", "angle", "close-up", "wide")):
-                raise RuntimeError(f"Prompt is missing camera/framing direction: scene {no}, shot {shot['shot_id']}")
-            if not any(term in value.lower() for term in ("foreground", "midground", "background", "composition")):
-                raise RuntimeError(f"Prompt is missing spatial composition: scene {no}, shot {shot['shot_id']}")
+            # Do not discard an otherwise valid, detailed shot because the model
+            # omitted one literal camera/framing keyword. Complete those cues
+            # deterministically so FLUX receives a fully specified prompt.
+            value = _complete_prompt_framing(value, str(shot["shot_id"]))
             shot["image_prompt"] = value
 
     plan["visual_style"] = _clean(result.get("visual_style")) or "Photorealistic, research-grounded cinematic science documentary"
