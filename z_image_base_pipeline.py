@@ -101,10 +101,10 @@ def _gemini_client():
     key = os.getenv("GEMINI_API_KEY", "").strip()
     if not key:
         raise RuntimeError("GEMINI_API_KEY is missing.")
-    # Each individual model request is capped at 60 seconds.
+    # No application-level request timeout: wait for the provider response.
     # A fresh client is created for every attempt so a failed/closed transport
     # is never reused for the next retry.
-    return genai.Client(api_key=key, http_options=types.HttpOptions(timeout=60_000))
+    return genai.Client(api_key=key, http_options=types.HttpOptions(timeout=None))
 
 
 def _model_routes(task: str) -> list[tuple[str, str]]:
@@ -127,9 +127,10 @@ def _model_routes(task: str) -> list[tuple[str, str]]:
     return routes
 
 def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict, str]:
-    """Try two task-fit models; retry transient failures three times at fixed 10s intervals.
+    """Try task-fit models with no request timeout and immediate retry/failover.
 
-    Each request is capped at 60s. Permanent HTTP errors skip the model immediately.
+    Retry each model up to three times without sleeping; permanent HTTP errors
+    skip directly to the next model. The outer GitHub Actions job limit still applies.
     """
     routes = _model_routes(task)
     if not any(os.getenv(name, "").strip() for name in ("GEMINI_API_KEY", "NVIDIA_API_KEY")):
@@ -174,7 +175,6 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                                 {"role": "user", "content": prompt}],
                                 "temperature": 0.7, "top_p": 0.9, "max_tokens": 12000,
                                 "response_format": {"type": "json_object"}},
-                            timeout=(60, 60),
                         )
                         response.raise_for_status()
                         payload = response.json()
@@ -204,8 +204,7 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                         print(f"MODEL_{label}_PERMANENT_ERROR_SKIP_MODEL:", provider, model, status, flush=True)
                         break
                     if attempt < 3:
-                        print(f"MODEL_{label}_RETRY_WAIT: 10 seconds before attempt {attempt + 1}", flush=True)
-                        time.sleep(10)
+                        print(f"MODEL_{label}_RETRY_IMMEDIATE: starting attempt {attempt + 1} without delay", flush=True)
                 finally:
                     if client is not None:
                         close = getattr(client, "close", None)
