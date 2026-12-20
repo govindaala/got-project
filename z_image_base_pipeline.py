@@ -104,75 +104,27 @@ def _gemini_client():
     # Each individual model request may wait up to two minutes for a response.
     # A fresh client is created for every attempt so a failed/closed transport
     # is never reused for the next retry.
-    return genai.Client(api_key=key, http_options=types.HttpOptions(timeout=120_000))
+    return genai.Client(api_key=key, http_options=types.HttpOptions(timeout=60_000))
 
 
 def _model_routes(task: str) -> list[tuple[str, str]]:
-    """Free-tier-only model ranking, ordered by capability for each production task.
-
-    The order is intentional: try the strongest suitable free model first, then
-    move across providers so one provider's overload cannot block the whole stage.
-    """
+    """Small, task-specific Gemini/NVIDIA routes optimized for fast completion."""
     task = (task or "storyboard").lower()
     priorities = {
-        "research_review": [
-            ("gemini", "gemini-3.8-flash"),
-            ("nvidia", "nvidia/nemotron-3.5-super-vl-120b-a12b"),
-            ("zai", "glm-4.7-flash"),
-            ("nvidia", "stepfun-ai/step-5-preview"),
-            ("gemini", "gemini-3.5-flash-lite"),
-            ("zai", "glm-4.5-flash"),
-            ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b"),
-        ],
-        "narration": [
-            ("gemini", "gemini-3.8-flash"),
-            ("zai", "glm-4.7-flash"),
-            ("nvidia", "nvidia/nemotron-3.5-super-vl-120b-a12b"),
-            ("gemini", "gemini-3.5-flash-lite"),
-            ("zai", "glm-4.5-flash"),
-            ("nvidia", "nvidia/nemotron-3.5-bolt-e4b"),
-        ],
-        "storyboard": [
-            ("gemini", "gemini-3.8-flash"),
-            ("nvidia", "stepfun-ai/step-5-preview"),
-            ("zai", "glm-4.7-flash"),
-            ("nvidia", "nvidia/nemotron-3.5-super-vl-120b-a12b"),
-            ("gemini", "gemini-3.5-flash-lite"),
-            ("zai", "glm-4.5-flash"),
-            ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b"),
-        ],
-        "image_prompt": [
-            ("gemini", "gemini-3.8-flash"),
-            ("zai", "glm-4.7-flash"),
-            ("nvidia", "nvidia/nemotron-3.5-super-vl-120b-a12b"),
-            ("gemini", "gemini-3.5-flash-lite"),
-            ("zai", "glm-4.5-flash"),
-            ("nvidia", "nvidia/nemotron-3.5-bolt-e4b"),
-        ],
-        "qa": [
-            ("nvidia", "nvidia/nemotron-3.5-super-vl-120b-a12b"),
-            ("gemini", "gemini-3.8-flash"),
-            ("zai", "glm-4.7-flash"),
-            ("nvidia", "stepfun-ai/step-5-preview"),
-            ("gemini", "gemini-3.5-flash-lite"),
-            ("zai", "glm-4.5-flash"),
-            ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b"),
-        ],
+        "research_review": [("gemini", "gemini-3.5-flash-lite"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
+        "narration": [("gemini", "gemini-3.8-flash"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
+        "storyboard": [("gemini", "gemini-3.8-flash"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
+        "image_prompt": [("gemini", "gemini-3.5-flash-lite"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
+        "qa": [("nvidia", "nvidia/nemotron-3.5-super-vl-120b-a12b"), ("gemini", "gemini-3.8-flash")],
     }
-    routes = list(priorities.get(task, priorities["storyboard"]))
     configured = {
         "gemini": bool(os.getenv("GEMINI_API_KEY", "").strip()),
         "nvidia": bool(os.getenv("NVIDIA_API_KEY", "").strip()),
-        "zai": bool(os.getenv("ZAI_API_KEY", "").strip()),
     }
-    routes = [(provider, model) for provider, model in routes if configured[provider]]
+    routes = [(provider, model) for provider, model in priorities.get(task, priorities["storyboard"]) if configured[provider]]
     if not routes:
-        raise RuntimeError(
-            "No configured free model route. Set at least one of GEMINI_API_KEY, "
-            "NVIDIA_API_KEY, or ZAI_API_KEY."
-        )
+        raise RuntimeError("No configured Gemini/NVIDIA model route. Set GEMINI_API_KEY or NVIDIA_API_KEY.")
     return routes
-
 
 def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict, str]:
     """Try each model three times; wait 10s between attempts and cap each at 120s.
@@ -180,9 +132,9 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
     After three failed attempts, immediately move to the next model. Retry complete route circles only up to MODEL_MAX_CIRCLES, then fail clearly.
     """
     routes = _model_routes(task)
-    if not any(os.getenv(name, "").strip() for name in ("GEMINI_API_KEY", "NVIDIA_API_KEY", "ZAI_API_KEY")):
-        raise RuntimeError("No model API key configured: GEMINI_API_KEY, NVIDIA_API_KEY, or ZAI_API_KEY is required.")
-    max_circles = max(1, min(3, int(os.getenv("MODEL_MAX_CIRCLES", "2"))))
+    if not any(os.getenv(name, "").strip() for name in ("GEMINI_API_KEY", "NVIDIA_API_KEY")):
+        raise RuntimeError("No model API key configured: GEMINI_API_KEY or NVIDIA_API_KEY is required.")
+    max_circles = 1  # One bounded pass; do not repeat the full fallback chain.
     permanently_unavailable = set()
     for cycle in range(1, max_circles + 1):
         print(f"MODEL_{label}_CIRCLE_START:", cycle, "of", max_circles, "task", task, "routes", len(routes), flush=True)
@@ -228,7 +180,7 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                                 {"role": "user", "content": prompt}],
                                 "temperature": 0.7, "top_p": 0.9, "max_tokens": 12000,
                                 "response_format": {"type": "json_object"}},
-                            timeout=(120, 120),
+                            timeout=(60, 60),
                         )
                         response.raise_for_status()
                         payload = response.json()
