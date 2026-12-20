@@ -48,6 +48,12 @@ class AutomaticReliabilityTests(unittest.TestCase):
         self.assertIn('GITHUB_HISTORY_BRANCH: science-topic-history', workflow)
         self.assertIn("MODEL_MAX_CIRCLES: '2'", workflow)
 
+    def test_report_job_runs_even_when_a_stage_fails(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn('  report:\\n    if: always()', workflow)
+        self.assertIn('GITHUB_STEP_SUMMARY', workflow)
+        self.assertIn('needs.render.result', workflow)
+
     def test_parallel_gpu_jobs_remain_independent(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn('  image-generation:\n    needs: prepare', workflow)
