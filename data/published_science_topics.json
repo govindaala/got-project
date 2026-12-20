@@ -660,6 +660,19 @@
         "https://pubmed.ncbi.nlm.nih.gov/43197851/"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज",
+      "topic_category": "टू-डी सामग्री में कमरे के तापमान पर क्वांटम एंटैंगलमेंट",
+      "science_branch_id": "interdisciplinary_emerging",
+      "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+      "science_subbranch": "क्वांटम सूचना विज्ञान",
+      "title": "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज",
+      "selected_at": "2026-12-20T04:52:28.411152+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41563-026-02805-1"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
