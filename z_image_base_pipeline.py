@@ -106,29 +106,41 @@ def _gemini_client():
 
 
 def _model_routes(task: str) -> list[tuple[str, str]]:
-    """Task-specialized priority list; NVIDIA is optional and only used when its key exists."""
+    """Use different specialist priorities for narration, storyboard, and image prompts."""
     task = (task or "visual").lower()
-    gemini = {
+    priorities = {
+        # Hindi fluency and long-form narration take priority here.
         "narration": [
-            "gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.7-flash",
-            "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite",
+            ("gemini", "gemini-4-hydrogen"),
+            ("gemini", "gemini-3.8-flash"),
+            ("gemini", "gemini-3.7-flash"),
+            ("gemini", "gemini-3.5-flash"),
+            ("gemini", "gemini-3.6-flash"),
+            ("gemini", "gemini-3.5-flash-lite"),
         ],
+        # Strong structured reasoning and shot continuity take priority here.
         "storyboard": [
-            "gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.7-flash",
-            "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite",
+            ("gemini", "gemini-3.8-flash"),
+            ("gemini", "gemini-4-hydrogen"),
+            ("gemini", "gemini-3.7-flash"),
+            ("gemini", "gemini-3.6-flash"),
+            ("gemini", "gemini-3.5-flash"),
+            ("gemini", "gemini-3.5-flash-lite"),
         ],
+        # Clear, render-ready English composition prompts take priority here.
         "image_prompt": [
-            "gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.7-flash",
-            "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite",
+            ("gemini", "gemini-3.8-flash"),
+            ("gemini", "gemini-4-hydrogen"),
+            ("gemini", "gemini-3.6-flash"),
+            ("gemini", "gemini-3.7-flash"),
+            ("gemini", "gemini-3.5-flash"),
+            ("gemini", "gemini-3.5-flash-lite"),
         ],
-    }.get(task, [
-        "gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.7-flash",
-        "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite",
-    ])
-    routes = [("gemini", model) for model in gemini]
+    }
+    routes = list(priorities.get(task, priorities["storyboard"]))
     if os.getenv("NVIDIA_API_KEY", "").strip():
-        # NVIDIA NIM DeepSeek fallback; skip automatically if no key is configured.
-        routes.append(("nvidia", "nvidia/deepseek-v4.1-flash"))
+        # Optional NVIDIA NIM DeepSeek specialist; skipped when its API key is absent.
+        routes.insert(2, ("nvidia", "nvidia/deepseek-v4.1-flash"))
     return routes
 
 
