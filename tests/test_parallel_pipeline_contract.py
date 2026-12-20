@@ -2,7 +2,6 @@
 import ast
 import json
 import pathlib
-import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -19,7 +18,7 @@ def notebook_code(path):
         source = "".join(cell.get("source", []))
         ast.parse(source, filename=f"{path}:cell-{index}")
         sources.append(source)
-    return "\n".join(sources)
+    return "\\n".join(sources)
 
 
 class ParallelPipelineContractTests(unittest.TestCase):
@@ -41,9 +40,9 @@ class ParallelPipelineContractTests(unittest.TestCase):
 
     def test_workflow_runs_both_gpu_jobs_in_parallel_after_prepare(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertRegex(workflow, r"image-generation:\n\s+needs: prepare")
-        self.assertRegex(workflow, r"voice-generation:\n\s+needs: prepare")
-        self.assertRegex(workflow, r"render:\n\s+needs: \[prepare, image-generation, voice-generation\]")
+        self.assertRegex(workflow, r"image-generation:\\n\\s+needs: prepare")
+        self.assertRegex(workflow, r"voice-generation:\\n\\s+needs: prepare")
+        self.assertRegex(workflow, r"render:\\n\\s+needs: \\[prepare, image-generation, voice-generation\\]")
         self.assertIn("notebooks/flux2_klein_image_only.ipynb", workflow)
         self.assertIn("notebooks/chatterbox_hindi_voice_only.ipynb", workflow)
         self.assertIn("got-parallel-images-", workflow)
@@ -56,8 +55,8 @@ class ParallelPipelineContractTests(unittest.TestCase):
 
     def test_preflight_joins_notebook_cells_with_real_newlines(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("code='\\n'.join", workflow)
-        self.assertNotIn("code='\\\\n'.join", workflow)
+        self.assertIn(r"code='\\n'.join", workflow)
+        self.assertNotIn(r"code='\\\\n'.join", workflow)
 
 
 if __name__ == "__main__":
