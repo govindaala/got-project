@@ -29,6 +29,22 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertNotIn("ChatterboxTTS", code)
         self.assertNotIn("narration.wav", code)
 
+    def test_flux_notebook_has_per_image_retries_validation_and_checkpoints(self):
+        code = notebook_code("notebooks/flux2_klein_image_only.ipynb")
+        for required in (
+            "IMAGE_MAX_ATTEMPTS=3",
+            "RETRY_WAIT_SECONDS=10",
+            "time.sleep(RETRY_WAIT_SECONDS)",
+            "check.size==(IMAGE_WIDTH,IMAGE_HEIGHT)",
+            "check.format=='PNG'",
+            "checkpoint_tmp.replace(manifest_path)",
+            "FLUX2_KLEIN_RESUME_SKIP",
+            "prompt_sha256",
+        ):
+            self.assertIn(required, code)
+        self.assertIn("production_input.json was not found", code)
+        self.assertIn("non-empty jobs list", code)
+
     def test_chatterbox_notebook_is_independent_and_emits_all_voice_outputs(self):
         code = notebook_code("notebooks/chatterbox_hindi_voice_only.ipynb")
         self.assertIn("ChatterboxTTS", code)
