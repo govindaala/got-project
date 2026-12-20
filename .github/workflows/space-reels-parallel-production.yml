@@ -25,6 +25,31 @@ jobs:
           python-version: '3.11'
       - name: Install research dependencies
         run: python -m pip install --disable-pip-version-check google-genai requests pillow
+      - name: Preflight both isolated Kaggle notebooks and runner before any GPU request
+        run: |
+          set -euo pipefail
+          python -m py_compile z_image_base_pipeline.py z_image_full_pipeline.py scripts/run_kaggle_notebook.py
+          python - <<'PY'
+          import ast,json,pathlib
+          expected={
+            'notebooks/flux2_klein_image_only.ipynb':('Flux2KleinPipeline','z_image_manifest.json'),
+            'notebooks/chatterbox_hindi_voice_only.ipynb':('ChatterboxTTS','audio_manifest.json'),
+          }
+          for name,markers in expected.items():
+              nb=json.loads(pathlib.Path(name).read_text(encoding='utf-8'))
+              cells=[c for c in nb.get('cells',[]) if c.get('cell_type')=='code']
+              if not cells: raise SystemExit(name+' has no code cells')
+              code='\\n'.join(''.join(c.get('source',[])) for c in cells)
+              ast.parse(code,filename=name)
+              for marker in markers:
+                  if marker not in code: raise SystemExit(name+' missing '+marker)
+              if name.endswith('flux2_klein_image_only.ipynb') and 'ChatterboxTTS' in code:
+                  raise SystemExit('Image notebook must not load Chatterbox')
+              if name.endswith('chatterbox_hindi_voice_only.ipynb'):
+                  if 'Flux2KleinPipeline' in code: raise SystemExit('Voice notebook must not load FLUX')
+                  if "onnx==1.18.0" not in code: raise SystemExit('Chatterbox ONNX pin missing')
+          print('NOTEBOOK_AND_RUNNER_PREFLIGHT_PASS: no Kaggle GPU request has been made')
+          PY
       - name: Research once and build full script and storyboard
         env:
           EXA_AI: ${{ secrets.EXA_AI }}
