@@ -25,7 +25,8 @@ class AutomaticReliabilityTests(unittest.TestCase):
         self.assertNotIn('while True', source)
         self.assertIn('{400, 401, 403, 404, 410}', source)
         self.assertIn('All configured model routes failed', source)
-        self.assertIn('time.sleep(10)', source)
+        self.assertNotIn('time.sleep(10)', source)
+        self.assertIn('MODEL_{label}_IMMEDIATE_RETRY', source)
 
     def test_topic_history_write_failure_does_not_restart_research(self):
         source = function_source("discover_unique_script")
