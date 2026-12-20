@@ -134,10 +134,10 @@ jobs:
           cp notebooks/z_image_chatterbox_production.ipynb kaggle-kernel/notebook.ipynb
           python - <<'PY'
           import json,os
-          data={'id':os.environ['KAGGLE_USERNAME']+'/got-flux2-klein-turbo-full-production','title':'GOT FLUX.2 Klein Turbo Full Production','code_file':'notebook.ipynb','language':'python','kernel_type':'notebook','is_private':True,'enable_gpu':True,'enable_internet':True,'dataset_sources':[os.environ['KAGGLE_USERNAME']+'/got-flux2-klein-input'],'competition_sources':[],'kernel_sources':[]}
+          data={'id':os.environ['KAGGLE_USERNAME']+'/got-flux-2-klein-turbo-full-production','title':'GOT FLUX.2 Klein Turbo Full Production','code_file':'notebook.ipynb','language':'python','kernel_type':'notebook','is_private':True,'enable_gpu':True,'enable_internet':True,'dataset_sources':[os.environ['KAGGLE_USERNAME']+'/got-flux2-klein-input'],'competition_sources':[],'kernel_sources':[]}
           json.dump(data,open('kaggle-kernel/kernel-metadata.json','w'))
           PY
-          KERNEL="$KAGGLE_USERNAME/got-flux2-klein-turbo-full-production"
+          KERNEL="$KAGGLE_USERNAME/got-flux-2-klein-turbo-full-production"
           set +e; PUSH_OUTPUT="$(kaggle kernels push -p kaggle-kernel 2>&1)"; PUSH_CODE=$?; set -e
           printf '%s\n' "$PUSH_OUTPUT"
           if [ "$PUSH_CODE" -ne 0 ]; then
