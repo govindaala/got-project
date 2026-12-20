@@ -611,6 +611,33 @@ def record_published_topic(script: dict, facebook_video_id: str) -> None:
     raise RuntimeError("Could not persist published topic history after 3 attempts.")
 
 
+def qa_script(script: dict, research: dict) -> dict:
+    """Run a separate final evidence and narration QA pass before topic persistence."""
+    prompt = (
+        "You are the final factual and editorial QA reviewer for a Hindi science Reel. "
+        "Audit the supplied script ONLY against the supplied Exa research and its research review. "
+        "Check that factual claims are supported, uncertainty is not overstated, the opening "
+        "question is answered, the Hindi narration is coherent and understandable, and the title "
+        "and caption do not exaggerate. Do not rewrite the script or add facts. Return strict JSON "
+        "only: approved (boolean), issues (array of concise strings), unsupported_claims (array), "
+        "and verdict (short string). Set approved=false if any material factual claim is unsupported "
+        "or if the script misrepresents uncertain evidence. If no material issue exists, approve.\n"
+        "RESEARCH:\n" + json.dumps(research, ensure_ascii=False) +
+        "\nSCRIPT:\n" + json.dumps(script, ensure_ascii=False)
+    )
+    report, model = _generate_json(prompt, "FINAL_QA", task="qa")
+    if not isinstance(report.get("approved"), bool):
+        raise ValueError("Final QA response must contain a boolean approved field.")
+    if not isinstance(report.get("issues"), list) or not isinstance(report.get("unsupported_claims"), list):
+        raise ValueError("Final QA response must contain issues and unsupported_claims arrays.")
+    script["final_qa"] = {**report, "model_used": model}
+    print("FINAL_SCRIPT_QA:", "approved" if report["approved"] else "rejected",
+          "model", model, "issues", len(report["issues"]), flush=True)
+    if not report["approved"]:
+        raise ValueError("Final model QA rejected the script: " + "; ".join(str(x) for x in report["issues"][:5]))
+    return script
+
+
 def discover_unique_script(published_history: list[dict] | None = None) -> tuple[dict, dict]:
     history = published_history or []
     last = None
@@ -627,6 +654,7 @@ def discover_unique_script(published_history: list[dict] | None = None) -> tuple
             research = exa_topic(excluded, selected_branch)
             research = review_research(research)
             script = make_script(research, history)
+            script = qa_script(script, research)
             record_topic_selection(script)
             return research, script
         except Exception as exc:
