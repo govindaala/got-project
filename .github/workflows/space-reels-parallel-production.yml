@@ -15,6 +15,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   prepare:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     environment: YT_TOKEN_ID
     timeout-minutes: 90
@@ -59,6 +61,8 @@ jobs:
           GH_HISTORY_TOKEN: ${{ github.token }}
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_HISTORY_BRANCH: science-topic-history
+          MODEL_MAX_CIRCLES: '2'
           CHATTERBOX_ENABLED: 'false'
         run: |
           set -euo pipefail
