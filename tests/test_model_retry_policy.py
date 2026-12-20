@@ -61,9 +61,9 @@ class FreeModelRoutingTests(unittest.TestCase):
         response = MagicMock()
         response.json.return_value = {"choices": [{"message": {"content": '{"ok": true}'}}]}
         response.raise_for_status.return_value = None
-        with patch.dict(os.environ, {"ZAI_API_KEY": "z-key"}, clear=True), \\
-             patch.object(pipeline, "_model_routes", return_value=[("zai", "glm-4.7-flash")]), \\
-             patch.object(pipeline.requests, "post", return_value=response) as post:
+        with (patch.dict(os.environ, {"ZAI_API_KEY": "z-key"}, clear=True),
+              patch.object(pipeline, "_model_routes", return_value=[("zai", "glm-4.7-flash")]),
+              patch.object(pipeline.requests, "post", return_value=response) as post):
             value, model = pipeline._generate_json("test", "ZAI_UNIT", "storyboard")
         self.assertEqual(value, {"ok": True})
         self.assertEqual(model, "glm-4.7-flash")
