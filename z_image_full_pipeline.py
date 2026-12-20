@@ -10,6 +10,31 @@ OUT = ROOT / "z_image_output"
 def _clean(value):
     return re.sub(r"\s+", " ", str(value or "")).strip()
 
+def _complete_prompt_framing(value: str, shot_id: str) -> str:
+    """Add explicit camera and spatial cues when the model omits required keywords.
+
+    The generated visual idea is retained; this is a deterministic production
+    instruction, not a replacement or shortening of the shot prompt.
+    """
+    prompt = _clean(value)
+    lower = prompt.casefold()
+    additions = []
+    if not any(term in lower for term in ("camera", "shot", "angle", "close-up", "wide")):
+        additions.append(
+            "Camera and framing: use a medium-wide documentary shot at a natural eye-level "
+            "three-quarter angle, with the primary subject clearly framed and in sharp focus."
+        )
+    if not any(term in lower for term in ("foreground", "midground", "background", "composition")):
+        additions.append(
+            "Spatial composition: keep one relevant contextual element in the foreground, "
+            "the primary subject in the midground, and a simple unobtrusive environment in the background."
+        )
+    if additions:
+        prompt = (prompt + " " + " ".join(additions)).strip()
+        print("PROMPT_FRAMING_AUTOCOMPLETED:", shot_id, flush=True)
+    return prompt
+
+
 def build():
     OUT.mkdir(parents=True, exist_ok=True)
     history = base.load_published_history()
@@ -47,33 +72,29 @@ def build():
     # Ask Gemini for image-making instructions, not a second story. Every prompt is
     # tied to the exact narration beat and visual description for its shot.
     prompt = (
-        "You are a senior science-documentary cinematographer and an expert prompt writer "
-        "for FLUX.2 Klein 4B. Convert each supplied shot into ONE immediately renderable "
-        "image prompt. The image model should not have to invent missing scene logic. "
-        "Write in clear, concrete English, normally 120-170 words per prompt. "
-        "For EACH shot, explicitly specify: (1) the exact primary subject and its visible "
-        "physical features; (2) the single action/state frozen in this frame; (3) the "
-        "scientifically plausible location and only the essential surrounding objects; "
-        "(4) foreground, midground and background placement; (5) shot size and camera "
-        "angle chosen for this beat; (6) natural, motivated lighting; (7) a restrained "
-        "colour palette, material textures and depth; and (8) what must remain visually "
-        "consistent with recurring subjects/locations from other shots. Put the main "
-        "subject in a clear focal position and make the intended event instantly readable. "
-        "Do not use vague directions such as 'futuristic science', 'beautiful', 'amazing' "
-        "or generic cinematic filler. Do not add decorative objects that are not in the "
-        "script or evidence. Do not depict a scientific claim, mechanism, instrument, "
-        "species, place, or result that the supplied research does not support. If a scene "
-        "is a conceptual reconstruction, describe it as a plausible editorial reconstruction, "
-        "not as documentary evidence or an actual photograph. Avoid illegible tiny detail. "
-        "One continuous full-bleed vertical 9:16 composition; no collage, split-screen, "
-        "poster, infographic, chart, text, letters, numbers, labels, captions, logos, "
-        "watermarks, borders, frames or UI. Do not request text inside the image. "
-        "Prompts must be distinct: never reuse one generic prompt with only the subject "
-        "name changed. Preserve exact scene/shot IDs and return every ID exactly once. "
-        "Return strict JSON only with keys visual_style, continuity_guide, prompts; each "
-        "prompts item has scene_no, shot_id, image_prompt. The visual_style should be "
-        "short and consistent across the whole reel. The continuity_guide should identify "
-        "recurring subjects and stable appearance details, but must not invent any.\n"
+        "ROLE: FLUX.2 Klein 4B visual prompt engineer for a research-grounded Hindi science video. "
+        "The supplied Hindi narration is the source of truth. Your job is NOT to rewrite the story; "
+        "translate each shot's intended meaning into one image-model-ready prompt in precise English. "
+        "Use compact technical/telegraphic phrasing, not literary prose or keyword soup. Target roughly "
+        "45-95 words when that is enough; use more only when essential facts or continuity require it. "
+        "For every shot specify: (1) exact visible subject and one frozen action/state; "
+        "(2) essential setting and scientifically supported objects; (3) shot size, viewpoint and "
+        "camera angle; (4) clear foreground/midground/background or equivalent spatial layout; "
+        "(5) motivated lighting, key textures and restrained colour; (6) continuity details only "
+        "where a subject/location recurs. Make the central action instantly readable at phone size. "
+        "Keep one coherent full-bleed vertical 9:16 image. No collage, split-screen, poster, infographic, "
+        "chart, written text, labels, logos, watermark, border or UI. Avoid vague adjectives, redundant "
+        "phrases, conflicting instructions, tiny incidental details and invented decorations. Never add "
+        "a scientific claim, mechanism, species, instrument, place or result unsupported by the supplied "
+        "shot and research. If conceptual, make it an editorial scientific reconstruction, not claimed "
+        "photographic evidence. Do not invent missing story details; express uncertainty conservatively. "
+        "Before returning, internally verify for EACH prompt: it depicts the matching narration beat; "
+        "subject/action are unambiguous; the visual is scientifically plausible; camera and composition "
+        "are usable; no contradiction or irrelevant detail remains; recurring visual identity is stable. "
+        "Silently correct weak prompts before returning. Do not return a review, score, rejection list or "
+        "second-stage approval request. Preserve exact scene_no and shot_id and return every supplied ID "
+        "exactly once. Return strict JSON only: visual_style, continuity_guide, prompts; each prompt item "
+        "contains scene_no, shot_id, image_prompt. Do not change or expose the Hindi narration.\n"
         "SHOT JOBS:\n" + json.dumps(jobs, ensure_ascii=False) +
         "\nRESEARCH EVIDENCE (use only to check factual plausibility):\n" +
         json.dumps(research, ensure_ascii=False) +
@@ -101,12 +122,12 @@ def build():
         no = int(scene.get("scene_no") or 0)
         for shot in scene.get("shots", []):
             value = lookup[(no, str(shot["shot_id"]))]
-            if len(value.split()) < 90 or len(value) < 500:
-                raise RuntimeError(f"Prompt lacks sufficient concrete detail: scene {no}, shot {shot['shot_id']}")
-            if not any(term in value.lower() for term in ("camera", "shot", "angle", "close-up", "wide")):
-                raise RuntimeError(f"Prompt is missing camera/framing direction: scene {no}, shot {shot['shot_id']}")
-            if not any(term in value.lower() for term in ("foreground", "midground", "background", "composition")):
-                raise RuntimeError(f"Prompt is missing spatial composition: scene {no}, shot {shot['shot_id']}")
+            if len(value.split()) < 45 or len(value) < 300:
+                raise RuntimeError(f"Prompt is too short to communicate the shot clearly: scene {no}, shot {shot['shot_id']}")
+            # Do not discard an otherwise valid, detailed shot because the model
+            # omitted one literal camera/framing keyword. Complete those cues
+            # deterministically so FLUX receives a fully specified prompt.
+            value = _complete_prompt_framing(value, str(shot["shot_id"]))
             shot["image_prompt"] = value
 
     plan["visual_style"] = _clean(result.get("visual_style")) or "Photorealistic, research-grounded cinematic science documentary"

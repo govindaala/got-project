@@ -71,7 +71,10 @@ jobs:
           jobs=package.get('jobs',[])
           if not jobs: raise SystemExit('No storyboard shots')
           if len({(x['scene_no'],x['shot_id']) for x in jobs})!=len(jobs): raise SystemExit('Duplicate scene/shot IDs')
-          if any(len(x.get('image_prompt',''))<350 for x in jobs): raise SystemExit('Missing detailed FLUX prompt')
+          if any(len(x.get('image_prompt',''))<300 for x in jobs): raise SystemExit('FLUX prompt is too short for reliable rendering')
+          if any(len(str(x.get('script_text','')).strip())<20 for x in jobs): raise SystemExit('A storyboard shot is not linked to a meaningful narration segment')
+          if any(len(str(x.get('visual_description','')).strip())<20 for x in jobs): raise SystemExit('A storyboard shot is missing its visual intent')
+          if any(not str(x.get('image_prompt','')).strip() for x in jobs): raise SystemExit('A storyboard shot has no FLUX prompt')
           script=package['script']
           if len(str(script.get('narration','')).split())<200: raise SystemExit('Narration missing/too short')
           pathlib.Path('parallel_input').mkdir(exist_ok=True)

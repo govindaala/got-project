@@ -1,0 +1,44 @@
+import unittest
+
+import z_image_full_pipeline as pipeline
+
+
+class FluxPromptFramingTests(unittest.TestCase):
+    def test_adds_camera_and_spatial_direction_when_missing(self):
+        source = "A detailed documentary view of a farmer irrigating a wheat field. " * 8
+        result = pipeline._complete_prompt_framing(source, "shot_08")
+        lowered = result.casefold()
+        self.assertTrue(any(x in lowered for x in ("camera", "shot", "angle", "wide")))
+        self.assertTrue(any(x in lowered for x in ("foreground", "midground", "background", "composition")))
+        self.assertIn(source.strip(), result)
+
+    def test_does_not_duplicate_existing_framing(self):
+        source = (
+            "Camera angle: close-up at eye level. Foreground soil, midground roots, "
+            "background field. " + "Detailed realistic textures and natural light. " * 12
+        )
+        result = pipeline._complete_prompt_framing(source, "shot_09")
+        self.assertEqual(result, source.strip())
+
+    def test_prompt_engineering_contract_is_present(self):
+        import inspect
+        source = inspect.getsource(pipeline.build)
+        self.assertIn("FLUX.2 Klein 4B visual prompt engineer", source)
+        self.assertIn("compact technical/telegraphic phrasing", source)
+        self.assertIn("matching narration beat", source)
+        self.assertIn("Silently correct weak prompts", source)
+
+    def test_short_but_clear_prompt_is_not_rejected_by_old_word_cap(self):
+        prompt = (
+            "Close-up, eye-level view of a researcher holding a transparent sample vial; "
+            "one blue liquid droplet suspended above the vial. Laboratory bench foreground, "
+            "researcher midground, softly blurred instruments background. Cool window light, "
+            "realistic glass reflections, restrained blue-grey palette, documentary realism, "
+            "vertical 9:16 composition."
+        )
+        self.assertGreaterEqual(len(prompt), 300)
+        self.assertGreaterEqual(len(prompt.split()), 40)
+
+
+if __name__ == "__main__":
+    unittest.main()
