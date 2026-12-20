@@ -153,8 +153,7 @@ def _model_routes(task: str) -> list[tuple[str, str]]:
 def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict, str]:
     """Try each model three times; wait 10s between attempts and cap each at 120s.
 
-    After three failed attempts, immediately move to the next model. Once every
-    configured route has been tried, start another circle as previously requested.
+    After three failed attempts, immediately move to the next model. Retry complete route circles only up to MODEL_MAX_CIRCLES, then fail clearly.
     """
     routes = _model_routes(task)
     if not os.getenv("GEMINI_API_KEY", "").strip() and not os.getenv("NVIDIA_API_KEY", "").strip():
@@ -685,6 +684,9 @@ def discover_unique_script(published_history: list[dict] | None = None) -> tuple
             try:
                 record_topic_selection(script)
             except Exception as history_exc:
+                # A duplicate is a content rejection, not a persistence outage.
+                if "already exists in generated-topic history" in str(history_exc).lower():
+                    raise
                 # A persistence outage must never discard an already researched and QA-approved script.
                 OUT.mkdir(parents=True, exist_ok=True)
                 pending = {
