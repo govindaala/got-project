@@ -162,7 +162,10 @@ jobs:
           mkdir -p kaggle-output
           kaggle kernels output "$KERNEL" -p kaggle-output
           test -n "$(find kaggle-output -type f -name z_image_manifest.json -print -quit)"
-          if [ "${{ inputs.chatterbox }}" = "true" ]; then test -n "$(find kaggle-output -type f -name narration.wav -print -quit)"; fi
+          if [ "${{ inputs.chatterbox }}" = "true" ] && [ -z "$(find kaggle-output -type f -name narration.wav -print -quit)" ]; then
+            echo "::warning::Chatterbox did not return narration; preserving FLUX images and continuing to GitHub rendering."
+          fi
+          test -n "$(find kaggle-output -type f -name z_image_manifest.json -print -quit)"
       - name: Upload generated images and optional narration
         uses: actions/upload-artifact@v4
         with:
