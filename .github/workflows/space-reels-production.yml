@@ -1,174 +1,87 @@
-name: GOT Science Reel — Full Production (Exa + Gemini + IndicF5 + Facebook Page)
+name: GOT Science Reel — Full Production (Exa + Gemini + FLUX.2 Klein + Chatterbox)
 on:
   workflow_dispatch:
     inputs:
-      publish:
-        description: Publish the finished Reel to the configured Facebook Page
+      chatterbox:
+        description: Generate Hindi narration with Chatterbox on Kaggle GPU
         required: true
         type: boolean
-        default: false
+        default: true
 permissions:
   contents: write
   actions: read
 concurrency:
-  group: got-space-reel-production-${{ github.ref }}
+  group: got-flux2-klein-full-production-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  research-and-media:
+  prepare-storyboard:
     runs-on: ubuntu-latest
     environment: YT_TOKEN_ID
-    timeout-minutes: 45
-    outputs:
-      topic: ${{ steps.script.outputs.topic }}
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install research dependencies
-        run: |
-          set -euo pipefail
-          sudo apt-get update
-          sudo apt-get install -y fonts-noto-core
-          python -m pip install --disable-pip-version-check google-genai requests pillow
-          python -m pip install --disable-pip-version-check playwright
-          python -m playwright install --with-deps chromium
-      - name: Discover a new science topic, generate IndicF5 script, create visual storyboard and download real media
-        id: script
+      - name: Install existing research dependencies
+        run: python -m pip install --disable-pip-version-check google-genai requests pillow
+      - name: Run full Exa and Gemini script/storyboard; replace media search with FLUX.2 Klein prompts
         env:
           EXA_AI: ${{ secrets.EXA_AI }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          GEMINI_MODEL: gemini-3.5-flash-lite
-          GEMINI_COOKIES: ${{ secrets.GEMINI_COOKIES }}
           GH_HISTORY_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          FB_TOKEN: ${{ secrets.FB_TOKEN }}
-          FB_PAGE_ID: '300322056968342'
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          SMITHSONIAN_API_KEY: ${{ secrets.SMITHSONIAN_API_KEY }}
-          EUROPEANA_API_KEY: ${{ secrets.EUROPEANA_API_KEY }}
+          CHATTERBOX_ENABLED: ${{ inputs.chatterbox }}
         run: |
           set -euo pipefail
           test -n "$EXA_AI" || (echo "::error::EXA_AI missing in YT_TOKEN_ID" && exit 1)
           test -n "$GEMINI_API_KEY" || (echo "::error::GEMINI_API_KEY missing in YT_TOKEN_ID" && exit 1)
-          test -n "$NVIDIA_API_KEY" || (echo "::error::NVIDIA_API_KEY missing in YT_TOKEN_ID" && exit 1)
-          python -m py_compile space_reel_pipeline.py dual_visual_judge.py
+          python -m py_compile z_image_base_pipeline.py z_image_full_pipeline.py
           python - <<'PY'
           import json
-          import space_reel_pipeline as p
-          registry=json.load(open('data/science_media_sources.json',encoding='utf-8'))
-          assert len(registry.get('sources',[])) == 50, 'Expected 50 registered science media sources'
-          assert all(x.get('domain') for x in registry['sources']), 'Every registered source must have a domain'
-          assert hasattr(p,'collect_media_for_scenes') and hasattr(p,'capture_article_screenshot_collage')
-          calls=[]
-          def fake_collect(topic,queries,**kwargs):
-              calls.append(kwargs)
-              return [{'url':'https://example.test/'+str(len(calls)), 'file':'space_reels_output/media/test_'+str(len(calls))+'.jpg','sha256':str(len(calls)),'media_type':'image' if kwargs['desired_image_count'] else 'video'}]
-          p.collect_media=fake_collect
-          sample={'topic':'test','visual_plan':{'scenes':[{'scene_no':1,'asset_type':'video','search_query':'test clip'},{'scene_no':2,'asset_type':'image','search_query':'test image'}]}}
-          research={'results':[{'url':'https://example.test/article'}]}
-          result=p.collect_media_for_scenes(sample,research)
-          assert len(calls)==2 and calls[0]['file_prefix']=='scene_001_shot_01' and calls[1]['file_prefix']=='scene_002_shot_01'
-          assert calls[0]['desired_video_count']==2 and calls[1]['desired_image_count']==2
-          assert calls[1]['article_urls']==['https://example.test/article']
-          assert len(result)==2
-          print('SCIENCE_MEDIA_PREFLIGHT_PASS: 50 domains, shot-isolated searches, unique file prefixes, article URL routing')
+          import z_image_full_pipeline as p
+          path=p.build()
+          pkg=json.loads(path.read_text(encoding='utf-8'))
+          jobs=pkg['jobs']
+          if not jobs: raise SystemExit('No storyboard shots')
+          if any(len(x.get('image_prompt',''))<350 for x in jobs): raise SystemExit('A detailed FLUX.2 Klein prompt is missing')
+          print('FULL_STORYBOARD_READY scenes=',len(pkg['visual_plan']['scenes']),'shots=',len(jobs))
           PY
-          # No storyboard is generated during preflight. Gemini creates the
-          # actual scene plan only after the approved script has been produced.
-          echo "STORYBOARD_PREFLIGHT: PASS; preflight only; production storyboard is generated from approved script"
-          # Validate the Kaggle notebook JSON and Python cell syntax before Exa/Gemini or media APIs are called.
-          python - <<'PY'
-          import ast, json
-          notebook=json.load(open('notebooks/space_reel_indicf5.ipynb',encoding='utf-8'))
-          code_cells=[c for c in notebook.get('cells',[]) if c.get('cell_type')=='code']
-          if not code_cells: raise SystemExit('NOTEBOOK_PREFLIGHT_FAILED: no code cells')
-          for index,cell in enumerate(code_cells,1):
-              ast.parse(''.join(cell.get('source',[])),filename=f'IndicF5 notebook cell {index}')
-          print('NOTEBOOK_JSON_AND_PYTHON_PREFLIGHT: PASS; code_cells=',len(code_cells))
-          PY
-          python - <<'PY'
-          import space_reel_pipeline as p, json
-          p.OUT.mkdir(exist_ok=True)
-          history=p.load_published_history()
-          print('PUBLISHED_TOPIC_HISTORY_COUNT:',len(history))
-          research,script=p.discover_unique_script(history)
-          print("EXA_RESEARCH_FULL_JSON_BEGIN", flush=True)
-          print(json.dumps(research, ensure_ascii=False, indent=2), flush=True)
-          print("EXA_RESEARCH_FULL_JSON_END", flush=True)
-          print("GEMINI_FULL_SCRIPT_JSON_BEGIN", flush=True)
-          print(json.dumps(script, ensure_ascii=False, indent=2), flush=True)
-          print("GEMINI_FULL_SCRIPT_JSON_END", flush=True)
-          print("GEMINI_NARRATION_BEGIN", flush=True)
-          print(str(script.get("narration", "")), flush=True)
-          print("GEMINI_NARRATION_END", flush=True)
-          (p.OUT/'exa_research.json').write_text(json.dumps(research,ensure_ascii=False,indent=2),encoding='utf-8')
-          plan=p.make_visual_plan(script,research)
-          queries=([q for scene in plan.get('scenes',[]) for q in ([scene.get('search_query','')]+list(scene.get('alternate_search_queries',[]) or [])) if q]+plan.get('image_search_queries',[])+plan.get('video_search_queries',[])+plan.get('fallback_search_queries',[]))
-          print("MEDIA_SEARCH_QUERIES_JSON_BEGIN", flush=True)
-          print(json.dumps(queries, ensure_ascii=False, indent=2), flush=True)
-          print("MEDIA_SEARCH_QUERIES_JSON_END", flush=True)
-          script['visual_plan']=plan
-          # Search capacity scales with the number of script-derived scenes.
-          image_scenes=sum(x.get('asset_type')=='image' for x in plan.get('scenes',[]))
-          video_scenes=sum(x.get('asset_type')=='video' for x in plan.get('scenes',[]))
-          research_article_urls=[x.get('url','') for x in research.get('results',[]) if isinstance(x,dict) and x.get('url')]
-          media=p.collect_media_for_scenes(script,research)
-          print('RESEARCH_ARTICLE_IMAGE_MEDIA_COUNT:',sum(x.get('source')=='Research article page' for x in media),flush=True)
-          from dual_visual_judge import judge_scene_assets
-          judge_scene_assets(script,media,p.OUT/'media'/'stat_cards')
-          # Gemini decides whether an evidence collage belongs in a scene; capture only when requested.
-          collage_scenes=[x for x in plan.get('scenes',[]) if x.get('article_screenshot_collage') is True]
-          if collage_scenes:
-              collage=p.capture_article_screenshot_collage(research_article_urls,p.OUT/'media'/'article_screenshot_collage.jpg')
-              if collage:
-                  media.append(collage)
-                  collage_scenes[0]['article_collage_file']=collage['file']
-                  print('ARTICLE_SCREENSHOT_COLLAGE_ASSIGNED_TO_SCENE:',collage_scenes[0].get('scene_no'),flush=True)
-          generated=p.generate_missing_gemini_images(script,media)
-          media.extend(generated)
-          if not media: raise RuntimeError('No usable downloaded or Gemini-generated visual assets are available.')
-          (p.OUT/'visual_plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2),encoding='utf-8')
-          (p.OUT/'script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
-          (p.OUT/'media_manifest.json').write_text(json.dumps(media,ensure_ascii=False,indent=2),encoding='utf-8')
-          print('TOPIC:',script['topic'])
-          print('STORYBOARD_COUNTS: images=',sum(x.get('asset_type')=='image' for x in plan['scenes']),'videos=',sum(x.get('asset_type')=='video' for x in plan['scenes']))
-          print('DOWNLOADED_AND_GENERATED_MEDIA_FILES:',len(media)); print('GEMINI_GENERATED_IMAGES:',len(generated)); print('ORIGINAL_MEDIA_PLUS_GEMINI_FALLBACK: enabled')
-          PY
-          echo "topic=$(python -c "import json;print(json.load(open('space_reels_output/script.json'))['topic'].replace('%','%25').replace('\n','%0A'))")" >> "$GITHUB_OUTPUT"
-      - name: Preserve research and media package
+      - name: Upload full script and storyboard package
         uses: actions/upload-artifact@v4
         with:
-          name: got-space-reel-source-${{ github.run_number }}
-          path: space_reels_output/
-          retention-days: 14
-      - name: Preserve lightweight IndicF5 script input
-        uses: actions/upload-artifact@v4
-        with:
-          name: got-space-reel-script-${{ github.run_number }}
-          path: space_reels_output/script.json
+          name: got-flux2-klein-input-${{ github.run_number }}
+          path: z_image_output/
           retention-days: 1
-  indicf5-audio-and-render:
-    needs: research-and-media
+  kaggle-image-generation:
+    needs: prepare-storyboard
     runs-on: ubuntu-latest
     environment: YT_TOKEN_ID
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
-      - name: Download script only for IndicF5 input
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
-          name: got-space-reel-script-${{ github.run_number }}
-          path: space_reels_output
-      - name: Install FFmpeg before reference-audio extraction
+          name: got-flux2-klein-input-${{ github.run_number }}
+          path: kaggle-input
+      - name: Validate Kaggle notebook and complete storyboard before GPU spend
         run: |
           set -euo pipefail
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
-          ffmpeg -version | head -n 1
-          ffprobe -version | head -n 1
+          python - <<'PY'
+          import ast,json,pathlib
+          nb=json.loads(pathlib.Path('notebooks/z_image_chatterbox_production.ipynb').read_text(encoding='utf-8'))
+          cells=[c for c in nb.get('cells',[]) if c.get('cell_type')=='code']
+          if not cells: raise SystemExit('Notebook has no code cells')
+          for i,cell in enumerate(cells,1):
+              ast.parse(''.join(cell.get('source',[])),filename=f'Kaggle cell {i}')
+          package=json.loads(pathlib.Path('kaggle-input/production_input.json').read_text(encoding='utf-8'))
+          jobs=package.get('jobs',[])
+          if not jobs: raise SystemExit('Storyboard has no shot jobs')
+          if len({(x['scene_no'],x['shot_id']) for x in jobs})!=len(jobs): raise SystemExit('Duplicate scene/shot IDs')
+          if any(len(x.get('image_prompt',''))<350 for x in jobs): raise SystemExit('Missing detailed image prompt')
+          print('KAGGLE_NOTEBOOK_AST_PASS cells=',len(cells),'FULL_STORYBOARD_PASS shots=',len(jobs))
+          PY
       - name: Configure Kaggle API
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
@@ -186,58 +99,31 @@ jobs:
             python - <<'PY'
           import json,os
           p=os.path.expanduser('~/.kaggle/kaggle.json')
-          json.dump({'username':os.environ['KAGGLE_USERNAME'],'key':os.environ['KAGGLE_CREDENTIAL']},open(p,'w'));os.chmod(p,0o600)
+          with open(p,'w') as f: json.dump({'username':os.environ['KAGGLE_USERNAME'],'key':os.environ['KAGGLE_CREDENTIAL']},f)
+          os.chmod(p,0o600)
           PY
             export KAGGLE_KEY="$KAGGLE_CREDENTIAL"
           fi
           kaggle quota
-      - name: Prepare 12-second known-good reference and private Kaggle input dataset
+      - name: Prepare reference voice and private Kaggle input dataset
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
         run: |
           set -euo pipefail
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
-          mkdir -p kaggle-input
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
           ffmpeg -y -hide_banner -loglevel error -i aavaj.mp3 -ss 0 -t 12 -ac 1 -ar 24000 kaggle-input/voice_reference.wav
-          cp space_reels_output/script.json kaggle-input/script.json
           python - <<'PY'
-          import json,os
-          json.dump({'title':'GOT Science Reel IndicF5 Input','id':os.environ['KAGGLE_USERNAME']+'/got-space-reel-indicf5-input','licenses':[{'name':'other'}],'isPrivate':True},open('kaggle-input/dataset-metadata.json','w'))
-          PY
-          python - <<'PY'
-          import pathlib
+          import json,os,pathlib
           root=pathlib.Path('kaggle-input')
-          expected={'dataset-metadata.json','script.json','voice_reference.wav'}
-          actual={p.name for p in root.iterdir() if p.is_file()}
-          if actual != expected:
-              raise SystemExit(f'KAGGLE_INPUT_ALLOWLIST_FAILED: expected {sorted(expected)}, got {sorted(actual)}')
-          total=sum(p.stat().st_size for p in root.iterdir() if p.is_file())
-          print('KAGGLE_INPUT_ALLOWLIST_PASS:', sorted(actual), 'bytes=', total)
-          if total > 5*1024*1024:
-              raise SystemExit(f'KAGGLE_INPUT_TOO_LARGE: {total} bytes; expected under 5 MiB')
+          meta={'title':'GOT FLUX.2 Klein Input','id':os.environ['KAGGLE_USERNAME']+'/got-flux2-klein-input','licenses':[{'name':'other'}],'isPrivate':True}
+          (root/'dataset-metadata.json').write_text(json.dumps(meta),encoding='utf-8')
+          print('KAGGLE_INPUT_FILES:',[p.name for p in root.iterdir()])
           PY
-          DATASET="$KAGGLE_USERNAME/got-space-reel-indicf5-input"
-          if kaggle datasets status "$DATASET" >/dev/null 2>&1; then kaggle datasets version -p kaggle-input -m "Space Reel run ${{ github.run_number }}" --dir-mode zip; else kaggle datasets create -p kaggle-input -r zip; fi
-      - name: Publish HF token to existing private Kaggle token dataset
-        env:
-          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
-          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
-          HF_TOKEN: ${{ secrets.HUGGING_TOKEN }}
-        run: |
-          set -euo pipefail
-          test -n "$HF_TOKEN" || (echo "::error::HUGGING_TOKEN missing" && exit 1)
-          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
-          mkdir -p kaggle-hf
-          printf '%s' "$HF_TOKEN" > kaggle-hf/hf_token.txt
-          python - <<'PY'
-          import json,os
-          json.dump({'title':'GOT IndicF5 HF Token Private','id':os.environ['KAGGLE_USERNAME']+'/got-indicf5-hf-token-private','licenses':[{'name':'other'}],'isPrivate':True},open('kaggle-hf/dataset-metadata.json','w'))
-          PY
-          DATASET="$KAGGLE_USERNAME/got-indicf5-hf-token-private"
-          if kaggle datasets status "$DATASET" >/dev/null 2>&1; then kaggle datasets version -p kaggle-hf -m "Refresh private IndicF5 token" -r zip; else kaggle datasets create -p kaggle-hf -r zip; fi
-          rm -f kaggle-hf/hf_token.txt
-      - name: Push IndicF5 notebook to Kaggle GPU and wait
+          DATASET="$KAGGLE_USERNAME/got-flux2-klein-input"
+          if kaggle datasets status "$DATASET" >/dev/null 2>&1; then kaggle datasets version -p kaggle-input -m "GOT FLUX.2 Klein run ${{ github.run_number }}" --dir-mode zip; else kaggle datasets create -p kaggle-input -r zip; fi
+      - name: Push FLUX.2 Klein generation notebook to Kaggle GPU
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
@@ -245,75 +131,114 @@ jobs:
           set -euo pipefail
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
           mkdir -p kaggle-kernel
-          cp notebooks/space_reel_indicf5.ipynb kaggle-kernel/notebook.ipynb
+          cp notebooks/z_image_chatterbox_production.ipynb kaggle-kernel/notebook.ipynb
           python - <<'PY'
           import json,os
-          json.dump({'id':os.environ['KAGGLE_USERNAME']+'/got-science-reel-indicf5','title':'GOT Science Reel IndicF5','code_file':'notebook.ipynb','language':'python','kernel_type':'notebook','is_private':True,'enable_gpu':True,'enable_internet':True,'dataset_sources':[os.environ['KAGGLE_USERNAME']+'/got-space-reel-indicf5-input',os.environ['KAGGLE_USERNAME']+'/got-indicf5-hf-token-private'],'competition_sources':[],'kernel_sources':[]},open('kaggle-kernel/kernel-metadata.json','w'))
+          data={'id':os.environ['KAGGLE_USERNAME']+'/got-flux-2-klein-turbo-full-production','title':'GOT FLUX.2 Klein Turbo Full Production','code_file':'notebook.ipynb','language':'python','kernel_type':'notebook','is_private':True,'enable_gpu':True,'enable_internet':True,'dataset_sources':[os.environ['KAGGLE_USERNAME']+'/got-flux2-klein-input'],'competition_sources':[],'kernel_sources':[]}
+          json.dump(data,open('kaggle-kernel/kernel-metadata.json','w'))
           PY
-          KERNEL="$KAGGLE_USERNAME/got-science-reel-indicf5"
-          # Kaggle may return a malformed response after accepting a kernel push.
-          # Check remote state before treating the CLI response as a hard failure.
-          set +e
-          PUSH_OUTPUT="$(kaggle kernels push -p kaggle-kernel 2>&1)"
-          PUSH_CODE=$?
-          set -e
+          KERNEL="$KAGGLE_USERNAME/got-flux-2-klein-turbo-full-production"
+          set +e; PUSH_OUTPUT="$(kaggle kernels push -p kaggle-kernel 2>&1)"; PUSH_CODE=$?; set -e
           printf '%s\n' "$PUSH_OUTPUT"
           if [ "$PUSH_CODE" -ne 0 ]; then
-            STATUS_AFTER_PUSH="$(kaggle kernels status "$KERNEL" 2>&1 || true)"
-            echo "KAGGLE_STATUS_AFTER_PUSH_WARNING: $STATUS_AFTER_PUSH"
-            if ! echo "$STATUS_AFTER_PUSH" | grep -Eqi 'QUEUED|RUNNING'; then
-              echo "::error::Kaggle push failed and remote kernel is not queued/running; refusing to waste GPU time."
-              exit "$PUSH_CODE"
-            fi
-            echo "KAGGLE_PUSH_ACCEPTED_DESPITE_CLI_RESPONSE_ERROR"
+            STATUS="$(kaggle kernels status "$KERNEL" 2>&1 || true)"; echo "$STATUS"
+            if ! echo "$STATUS" | grep -Eqi 'QUEUED|RUNNING'; then exit "$PUSH_CODE"; fi
           fi
           complete=0
-          for attempt in $(seq 1 180); do
-            status="$(kaggle kernels status "$KERNEL" 2>&1 || true)"
-            echo "KAGGLE_STATUS_CHECK $attempt: $status"
+          # Allow up to five hours, including Kaggle queue time. Stream notebook logs
+          # every five minutes so a slow model load/offload is distinguishable from a hang.
+          for attempt in $(seq 1 300); do
+            status="$(kaggle kernels status "$KERNEL" 2>&1 || true)"; echo "KAGGLE_STATUS $attempt: $status"
             if echo "$status" | grep -Eqi 'COMPLETE'; then complete=1; break; fi
-            if echo "$status" | grep -Eqi 'ERROR|CANCEL'; then kaggle kernels logs "$KERNEL" 2>&1 | tail -n 240 || true; exit 1; fi
-            if [ "$attempt" -eq 180 ]; then echo "::error::Kaggle IndicF5 timed out"; exit 1; fi
-            sleep 30
+            if echo "$status" | grep -Eqi 'ERROR|CANCEL'; then kaggle kernels logs "$KERNEL" 2>&1 | tail -n 250 || true; exit 1; fi
+            if [ $((attempt % 5)) -eq 0 ]; then
+              echo "KAGGLE_NOTEBOOK_LOG_TAIL attempt=$attempt"
+              kaggle kernels logs "$KERNEL" 2>&1 | tail -n 100 || true
+            fi
+            [ "$attempt" -lt 300 ] || { echo "::error::Kaggle job timed out after 5 hours"; kaggle kernels logs "$KERNEL" 2>&1 | tail -n 250 || true; exit 1; }
+            sleep 60
           done
           test "$complete" -eq 1
           mkdir -p kaggle-output
           kaggle kernels output "$KERNEL" -p kaggle-output
-          WAV="$(find kaggle-output -type f -name narration.wav -print -quit)"
-          test -n "$WAV" || (echo "::error::Kaggle completed without narration.wav" && exit 1)
-          cp "$WAV" space_reels_output/narration.wav
-          cp "$(dirname "$WAV")/audio_manifest.json" space_reels_output/audio_manifest.json
-      - name: Restore downloaded original-media package
-        uses: actions/download-artifact@v4
-        with:
-          name: got-space-reel-source-${{ github.run_number }}
-          path: space_reels_output
-      - name: Render and validate final vertical Reel
-        run: |
-          set -euo pipefail
-          sudo apt-get update
-          sudo apt-get install -y fonts-noto-core
-          python -m pip install --disable-pip-version-check google-genai requests pillow
-          python -m py_compile space_reel_pipeline.py dual_visual_judge.py
-          python - <<'PY'
-          import json,pathlib
-          import space_reel_pipeline as p
-          root=pathlib.Path('space_reels_output')
-          script=json.loads((root/'script.json').read_text(encoding='utf-8'))
-          media=json.loads((root/'media_manifest.json').read_text(encoding='utf-8'))
-          # Rewrite paths from downloaded artifact relative to repository root.
-          for item in media: item['file']=str(rootlib:=pathlib.Path(item['file']))
-          out=p.render(script,media,root/'narration.wav')
-          print('FINAL_REEL:',out)
-          PY
-      - name: Upload finished Reel and supporting assets
+          test -n "$(find kaggle-output -type f -name z_image_manifest.json -print -quit)"
+          if [ "${{ inputs.chatterbox }}" = "true" ]; then test -n "$(find kaggle-output -type f -name narration.wav -print -quit)"; fi
+      - name: Upload generated images and optional narration
         uses: actions/upload-artifact@v4
         with:
-          name: got-space-reel-final-${{ github.run_number }}
-          path: space_reels_output/
+          name: got-flux2-klein-assets-${{ github.run_number }}
+          path: kaggle-output/
+          retention-days: 1
+  render-on-github:
+    needs: [prepare-storyboard, kaggle-image-generation]
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: got-flux2-klein-input-${{ github.run_number }}
+          path: z_image_output
+      - uses: actions/download-artifact@v4
+        with:
+          name: got-flux2-klein-assets-${{ github.run_number }}
+          path: kaggle-output
+      - name: Install GitHub FFmpeg and rendering dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg fonts-noto-core
+          python -m pip install --disable-pip-version-check pillow requests google-genai
+      - name: Assemble generated shots and render the full video on GitHub
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,pathlib,shutil
+          import z_image_base_pipeline as p
+          root=pathlib.Path('z_image_output'); kag=pathlib.Path('kaggle-output')
+          mf=list(kag.rglob('z_image_manifest.json'))
+          if not mf: raise SystemExit('Kaggle image manifest missing')
+          manifest=json.loads(mf[0].read_text(encoding='utf-8'))
+          script=json.loads((root/'script.json').read_text(encoding='utf-8'))
+          assets=[]
+          for item in manifest['images']:
+              source=pathlib.Path(item['file'])
+              if not source.exists():
+                  found=list(kag.rglob(source.name))
+                  if not found: raise SystemExit('Generated image missing: '+source.name)
+                  source=found[0]
+              scene=int(item['scene_no']); shot=str(item['shot_id'])
+              dest=p.OUT/'media'/'z_image'/f"scene_{scene:03d}_{shot}.png"
+              dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(source,dest)
+              assets.append({'file':str(dest.relative_to(p.ROOT)),'media_type':'image','scene_no':scene,'shot_id':shot,'title':item.get('visual_description','FLUX.2 Klein generated shot'),'description':item.get('image_prompt',''),'url':'https://huggingface.co/black-forest-labs/FLUX.2-klein-4B','ai_generated':True,'bytes':dest.stat().st_size})
+          audio_files=list(kag.rglob('narration.wav'))
+          audio=p.OUT/'narration.wav'; audio.parent.mkdir(parents=True,exist_ok=True)
+          if audio_files:
+              shutil.copy2(audio_files[0],audio)
+              print('CHATTERBOX_AUDIO_RESTORED:',audio,flush=True)
+          else:
+              import subprocess
+              seconds=sum(float(x.get('duration_seconds') or 6) for x in manifest['images'])
+              subprocess.run(['ffmpeg','-y','-hide_banner','-loglevel','error','-f','lavfi','-i','anullsrc=channel_layout=mono:sample_rate=24000','-t',str(max(1,seconds)),'-c:a','pcm_s16le',str(audio)],check=True)
+              print('CHATTERBOX_DISABLED: generated silent track for full visual duration',round(seconds,2),flush=True)
+          video=p.render(script,assets,audio)
+          if not video.is_file() or video.stat().st_size<100000: raise SystemExit('GitHub renderer output invalid')
+          print('GITHUB_RENDER_COMPLETE:',video,video.stat().st_size,'bytes; generated_shots=',len(assets),flush=True)
+          (p.OUT/'z_image_media_manifest.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2),encoding='utf-8')
+          PY
+      - name: Preserve final video and generated images
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-flux2-klein-final-${{ github.run_number }}
+          path: |
+            space_reels_output/final_space_reel.mp4
+            space_reels_output/media/z_image/
+            space_reels_output/z_image_media_manifest.json
+            z_image_output/script.json
           retention-days: 30
+
   publish-facebook-page:
-    needs: indicf5-audio-and-render
+    needs: render-on-github
     if: ${{ inputs.publish == true }}
     runs-on: ubuntu-latest
     environment: YT_TOKEN_ID
@@ -322,7 +247,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: got-space-reel-final-${{ github.run_number }}
+          name: got-flux2-klein-final-${{ github.run_number }}
           path: space_reels_output
       - name: Publish native Facebook Page Reel
         env:
@@ -404,7 +329,7 @@ jobs:
 
 
   publish-instagram-sciencewala:
-    needs: indicf5-audio-and-render
+    needs: render-on-github
     if: ${{ inputs.publish == true }}
     runs-on: ubuntu-latest
     environment: YT_TOKEN_ID
@@ -413,7 +338,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: got-space-reel-final-${{ github.run_number }}
+          name: got-flux2-klein-final-${{ github.run_number }}
           path: space_reel_output
       - name: Publish the same Reel to Instagram @sciencewala479 (Creator or Business)
         env:
