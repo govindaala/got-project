@@ -159,10 +159,9 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
     routes = _model_routes(task)
     if not os.getenv("GEMINI_API_KEY", "").strip() and not os.getenv("NVIDIA_API_KEY", "").strip():
         raise RuntimeError("No model API key configured: GEMINI_API_KEY or NVIDIA_API_KEY is required.")
-    cycle = 0
-    while True:
-        cycle += 1
-        print(f"MODEL_{label}_CIRCLE_START:", cycle, "task", task, "routes", len(routes), flush=True)
+    max_circles = max(1, min(3, int(os.getenv("MODEL_MAX_CIRCLES", "2"))))
+    for cycle in range(1, max_circles + 1):
+        print(f"MODEL_{label}_CIRCLE_START:", cycle, "of", max_circles, "task", task, "routes", len(routes), flush=True)
         for provider, model in routes:
             if provider == "gemini" and not os.getenv("GEMINI_API_KEY", "").strip():
                 print("MODEL_ROUTE_SKIPPED_NO_KEY:", provider, model, flush=True)
@@ -191,7 +190,6 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                                 {"role": "user", "content": prompt}],
                                 "temperature": 0.7, "top_p": 0.9, "max_tokens": 12000,
                                 "response_format": {"type": "json_object"}},
-                            # Both connection and response waits are capped at 120 seconds.
                             timeout=(120, 120),
                         )
                         response.raise_for_status()
@@ -206,10 +204,20 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                           "attempt", attempt, "task", task, flush=True)
                     return parsed, model
                 except Exception as exc:
-                    status = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+                    response = getattr(exc, "response", None)
+                    status = (getattr(response, "status_code", None) or getattr(exc, "code", None)
+                              or getattr(exc, "status_code", None) or getattr(exc, "status", None))
+                    try:
+                        status = int(status) if status is not None else None
+                    except (TypeError, ValueError):
+                        status = None
+                    permanent = status in {400, 401, 403, 404, 410}
                     print(f"MODEL_{label}_FAILED:", provider, model, "circle", cycle,
                           "attempt", attempt, "of 3", "status", status,
-                          type(exc).__name__, str(exc)[:220], flush=True)
+                          "permanent=", permanent, type(exc).__name__, str(exc)[:220], flush=True)
+                    if permanent:
+                        print(f"MODEL_{label}_PERMANENT_ERROR_SKIP_MODEL:", provider, model, status, flush=True)
+                        break
                     if attempt < 3:
                         print(f"MODEL_{label}_RETRY_WAIT: 10 seconds before attempt {attempt + 1}", flush=True)
                         time.sleep(10)
@@ -223,9 +231,11 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                                 print("GEMINI_CLIENT_CLOSE_WARNING:", type(close_exc).__name__,
                                       str(close_exc)[:160], flush=True)
             print(f"MODEL_{label}_SWITCHING_MODEL:", provider, model,
-                  "after 3 failed attempts", flush=True)
-        print(f"MODEL_{label}_ALL_ROUTES_FAILED_RESTARTING_CIRCLE:", cycle, flush=True)
-        time.sleep(10)
+                  "after failure or 3 failed attempts", flush=True)
+        if cycle < max_circles:
+            print(f"MODEL_{label}_ALL_ROUTES_FAILED_RESTARTING_CIRCLE:", cycle, flush=True)
+            time.sleep(10)
+    raise RuntimeError(f"All configured model routes failed for {label} after {max_circles} bounded circles.")
 
 
 def review_research(research: dict) -> dict:
@@ -486,7 +496,7 @@ def load_published_history() -> list[dict]:
     if not token:
         raise RuntimeError("GITHUB_TOKEN is required to read published-topic history.")
     url = f"https://api.github.com/repos/{repo}/contents/data/published_science_topics.json"
-    response = requests.get(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}, params={"ref": "main"}, timeout=30)
+    response = requests.get(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}, params={"ref": os.getenv("GITHUB_HISTORY_BRANCH", "science-topic-history")}, timeout=30)
     if response.status_code == 404:
         history = []
     else:
@@ -570,7 +580,7 @@ def record_topic_selection(script: dict) -> None:
         body = {
             "message": "Record generated science Reel topic before rendering",
             "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"),
-            "branch": "main",
+            "branch": os.getenv("GITHUB_HISTORY_BRANCH", "science-topic-history"),
         }
         if sha:
             body["sha"] = sha
@@ -672,7 +682,23 @@ def discover_unique_script(published_history: list[dict] | None = None) -> tuple
             research = review_research(research)
             script = make_script(research, history)
             script = qa_script(script, research)
-            record_topic_selection(script)
+            try:
+                record_topic_selection(script)
+            except Exception as history_exc:
+                # A persistence outage must never discard an already researched and QA-approved script.
+                OUT.mkdir(parents=True, exist_ok=True)
+                pending = {
+                    "title": script.get("title", ""),
+                    "topic": script.get("topic", ""),
+                    "source_urls": script.get("source_urls", []),
+                    "error": f"{type(history_exc).__name__}: {str(history_exc)[:300]}",
+                    "status": "history_write_pending",
+                }
+                (OUT / "topic_history_pending.json").write_text(
+                    json.dumps(pending, ensure_ascii=False, indent=2), encoding="utf-8"
+                )
+                script["topic_history_pending"] = True
+                print("TOPIC_HISTORY_WRITE_PENDING_CONTINUING_WITH_APPROVED_SCRIPT:", pending["error"], flush=True)
             return research, script
         except Exception as exc:
             last = exc
