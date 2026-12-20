@@ -607,7 +607,7 @@ def record_published_topic(script: dict, facebook_video_id: str) -> None:
     url = f"https://api.github.com/repos/{repo}/contents/data/published_science_topics.json"
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
     for attempt in range(3):
-        current = requests.get(url, headers=headers, params={"ref": "main"}, timeout=30)
+        current = requests.get(url, headers=headers, params={"ref": os.getenv("GITHUB_HISTORY_BRANCH", "science-topic-history")}, timeout=30)
         if current.status_code == 404:
             state, sha = {"published": []}, None
         else:
