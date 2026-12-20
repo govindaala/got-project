@@ -148,9 +148,6 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
             if provider == "nvidia" and not os.getenv("NVIDIA_API_KEY", "").strip():
                 print("MODEL_ROUTE_SKIPPED_NO_KEY:", provider, model, flush=True)
                 continue
-            if provider == "zai" and not os.getenv("ZAI_API_KEY", "").strip():
-                print("MODEL_ROUTE_SKIPPED_NO_KEY:", provider, model, flush=True)
-                continue
             for attempt in range(1, 4):
                 client = None
                 try:
@@ -166,9 +163,6 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                         if provider == "nvidia":
                             endpoint = "https://integrate.api.nvidia.com/v1/chat/completions"
                             api_key = os.environ["NVIDIA_API_KEY"].strip()
-                        elif provider == "zai":
-                            endpoint = "https://api.z.ai/api/paas/v4/chat/completions"
-                            api_key = os.environ["ZAI_API_KEY"].strip()
                         else:
                             raise ValueError(f"Unsupported model provider: {provider}")
                         response = requests.post(
