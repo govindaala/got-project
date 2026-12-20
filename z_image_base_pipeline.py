@@ -99,63 +99,139 @@ def exa_topic(excluded_topics: list[str] | None = None, selected_branch: dict | 
 
 def _gemini_client():
     key = os.getenv("GEMINI_API_KEY", "").strip()
-    if not key: raise RuntimeError("GEMINI_API_KEY is missing.")
-    return genai.Client(api_key=key)
+    if not key:
+        raise RuntimeError("GEMINI_API_KEY is missing.")
+    # Five-minute per-request transport timeout; no short two-minute cutoff.
+    return genai.Client(api_key=key, http_options=types.HttpOptions(timeout=300_000))
 
 
-def _gemini_models() -> list[str]:
-    """Use the requested fixed Gemini fallback order for Hindi script generation."""
-    return [
-        "gemini-3.7-flash",
-        "gemini-3.6-flash",
-        "gemini-3.5-flash",
-        "gemini-3.5-flash-lite",
-    ]
+def _model_routes(task: str) -> list[tuple[str, str]]:
+    """Independent per-stage routing, following the user's supplied rankings."""
+    task = (task or "storyboard").lower()
+    # Retain only routes with an active/usable endpoint in the current setup.
+    # DeepSeek V4.1 Flash and Qwen 3.5 free endpoints were deprecated;
+    # no active free Llama route was confirmed. Mistral Large 4 remains the
+    # only retained NVIDIA route. Gemini 3.6/3.5 ordering follows each task list.
+    priorities = {
+        # Research evidence review: provisional order; Exa itself performs search.
+        "research_review": [
+            ("gemini", "gemini-4-hydrogen"),
+            ("gemini", "gemini-3.8-flash"),
+            ("nvidia", "mistralai/mistral-large-4-1t-a52b"),
+            ("gemini", "gemini-3.6-flash"),
+        ],
+        # Hindi storytelling/narration ranking supplied by the user.
+        "narration": [
+            ("gemini", "gemini-4-hydrogen"),
+            ("gemini", "gemini-3.8-flash"),
+            ("nvidia", "mistralai/mistral-large-4-1t-a52b"),
+            ("gemini", "gemini-3.6-flash"),
+        ],
+        # Visual storyboard ranking: after unavailable DeepSeek/Qwen/Llama routes,
+        # Gemini 3.5 Flash-Lite is the next surviving model in the user's list.
+        "storyboard": [
+            ("gemini", "gemini-4-hydrogen"),
+            ("gemini", "gemini-3.8-flash"),
+            ("nvidia", "mistralai/mistral-large-4-1t-a52b"),
+            ("gemini", "gemini-3.5-flash-lite"),
+        ],
+        # Detailed FLUX.2 Klein prompt writing uses the same visual-task ranking.
+        "image_prompt": [
+            ("gemini", "gemini-4-hydrogen"),
+            ("gemini", "gemini-3.8-flash"),
+            ("nvidia", "mistralai/mistral-large-4-1t-a52b"),
+            ("gemini", "gemini-3.5-flash-lite"),
+        ],
+        # Final script/story QA: provisional order, not a user-supplied benchmark.
+        "qa": [
+            ("gemini", "gemini-4-hydrogen"),
+            ("gemini", "gemini-3.8-flash"),
+            ("gemini", "gemini-3.6-flash"),
+            ("nvidia", "mistralai/mistral-large-4-1t-a52b"),
+        ],
+    }
+    routes = list(priorities.get(task, priorities["storyboard"]))
+    if not os.getenv("NVIDIA_API_KEY", "").strip():
+        routes = [(provider, model) for provider, model in routes if provider != "nvidia"]
+    if not routes:
+        raise RuntimeError(f"No configured model route is available for task: {task}")
+    return routes
 
-
-def _generate_json(prompt: str, label: str) -> tuple[dict, str]:
-    client = _gemini_client()
-    models = _gemini_models()
+def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict, str]:
+    routes = _model_routes(task)
+    if not os.getenv("GEMINI_API_KEY", "").strip() and not os.getenv("NVIDIA_API_KEY", "").strip():
+        raise RuntimeError("No model API key configured: GEMINI_API_KEY or NVIDIA_API_KEY is required.")
     cycle = 0
-    last = None
-
-    # Keep cycling through every configured model until one returns valid JSON.
-    # Each model receives exactly three attempts per cycle; retries are fixed at 10s.
     while True:
         cycle += 1
-        print(f"GEMINI_{label}_FALLBACK_CYCLE_START:", cycle, flush=True)
-        for model in models:
+        print(f"MODEL_{label}_CIRCLE_START:", cycle, "task", task, "routes", len(routes), flush=True)
+        for provider, model in routes:
             for attempt in range(1, 4):
                 try:
-                    result = client.models.generate_content(
-                        model=model,
-                        contents=prompt,
-                        config=types.GenerateContentConfig(response_mime_type="application/json"),
-                    )
-                    raw = (result.text or "").strip()
+                    if provider == "gemini":
+                        if not os.getenv("GEMINI_API_KEY", "").strip():
+                            print("MODEL_ROUTE_SKIPPED_NO_KEY:", provider, model, flush=True)
+                            break
+                        result = _gemini_client().models.generate_content(
+                            model=model,
+                            contents=prompt,
+                            config=types.GenerateContentConfig(response_mime_type="application/json"),
+                        )
+                        raw = (result.text or "").strip()
+                    else:
+                        response = requests.post(
+                            "https://integrate.api.nvidia.com/v1/chat/completions",
+                            headers={"Authorization": "Bearer " + os.environ["NVIDIA_API_KEY"].strip(),
+                                     "Content-Type": "application/json"},
+                            json={"model": model, "messages": [
+                                {"role": "system", "content": "Return one valid JSON object only. No Markdown fences."},
+                                {"role": "user", "content": prompt}],
+                                "temperature": 0.7, "top_p": 0.9, "max_tokens": 12000,
+                                "response_format": {"type": "json_object"}},
+                            timeout=(30, 300),
+                        )
+                        response.raise_for_status()
+                        payload = response.json()
+                        raw = str(payload["choices"][0]["message"]["content"] or "").strip()
                     if not raw:
-                        raise ValueError("Gemini returned an empty response.")
+                        raise ValueError("Model returned an empty response.")
                     parsed = json.loads(raw)
                     if not isinstance(parsed, dict):
-                        raise ValueError("Gemini response JSON must be an object.")
-                    print(f"GEMINI_{label}_SUCCESS:", model, "cycle", cycle, "attempt", attempt, flush=True)
+                        raise ValueError("Model response JSON must be an object.")
+                    print(f"MODEL_{label}_SUCCESS:", provider, model, "circle", cycle,
+                          "attempt", attempt, "task", task, flush=True)
                     return parsed, model
                 except Exception as exc:
-                    last = exc
                     status = getattr(exc, "code", None) or getattr(exc, "status_code", None)
-                    print(
-                        f"GEMINI_{label}_FAILED:",
-                        model,
-                        "cycle", cycle,
-                        "attempt", attempt, "of 3",
-                        "status", status,
-                        type(exc).__name__,
-                        str(exc)[:180],
-                        flush=True,
-                    )
-                    # Fixed wait between every attempt, including model switches and cycles.
+                    print(f"MODEL_{label}_FAILED:", provider, model, "circle", cycle,
+                          "attempt", attempt, "of 3", "status", status,
+                          type(exc).__name__, str(exc)[:220], flush=True)
                     time.sleep(10)
-        print(f"GEMINI_{label}_ALL_MODELS_FAILED_RESTARTING:", "cycle", cycle, flush=True)
+        print(f"MODEL_{label}_ALL_ROUTES_FAILED_RESTARTING_CIRCLE:", cycle, flush=True)
+        time.sleep(10)
+
+
+def review_research(research: dict) -> dict:
+    """Review Exa evidence and flag uncertainty without adding unsupported facts."""
+    prompt = (
+        "You are a careful science-research editor. Review ONLY the supplied Exa results. "
+        "Do not browse, invent facts, infer missing measurements, or treat headlines as proof. "
+        "Separate claims directly supported by the supplied source text from claims that need "
+        "verification. Note publication-date gaps, weak/secondary sourcing, disagreements, and "
+        "limitations. If the evidence is insufficient, say so plainly. Return strict JSON only "
+        "with keys: supported_findings (array of concise strings), uncertain_or_unverified "
+        "(array), source_quality_notes (array), contradictions (array), safe_topic_angle (string). "
+        "Every statement must be traceable to the supplied result title, URL, date, or text.\n"
+        "EXA RESULTS:\n" + json.dumps(research, ensure_ascii=False)
+    )
+    review, model = _generate_json(prompt, "RESEARCH_REVIEW", task="research_review")
+    for key in ("supported_findings", "uncertain_or_unverified", "source_quality_notes", "contradictions"):
+        if not isinstance(review.get(key), list):
+            raise ValueError(f"Research review field {key} must be a list.")
+    review["model_used"] = model
+    research["model_review"] = review
+    print("RESEARCH_REVIEW_VALIDATED:", model, flush=True)
+    return research
 
 
 def _normal_topic(value: str) -> str:
@@ -229,7 +305,7 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
     last = None
     for correction in range(3):
         try:
-            obj, model = _generate_json(prompt, "SCRIPT")
+            obj, model = _generate_json(prompt, "SCRIPT", task="narration")
             if any(not str(obj.get(k, "")).strip() for k in ("topic", "title", "narration", "caption")):
                 raise ValueError("Gemini script JSON is missing required fields.")
             words = len(obj["narration"].split())
@@ -370,7 +446,7 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
     last=None
     for attempt in range(3):
         try:
-            raw,model=_generate_json(prompt,"VISUAL_PLAN")
+            raw,model=_generate_json(prompt,"VISUAL_PLAN",task="storyboard")
             if isinstance(raw,list): raw={"scenes":raw}
             if not isinstance(raw,dict): raise ValueError("Storyboard must be a JSON object.")
             plan=_normalize_visual_plan(raw)
@@ -535,6 +611,33 @@ def record_published_topic(script: dict, facebook_video_id: str) -> None:
     raise RuntimeError("Could not persist published topic history after 3 attempts.")
 
 
+def qa_script(script: dict, research: dict) -> dict:
+    """Run a separate final evidence and narration QA pass before topic persistence."""
+    prompt = (
+        "You are the final factual and editorial QA reviewer for a Hindi science Reel. "
+        "Audit the supplied script ONLY against the supplied Exa research and its research review. "
+        "Check that factual claims are supported, uncertainty is not overstated, the opening "
+        "question is answered, the Hindi narration is coherent and understandable, and the title "
+        "and caption do not exaggerate. Do not rewrite the script or add facts. Return strict JSON "
+        "only: approved (boolean), issues (array of concise strings), unsupported_claims (array), "
+        "and verdict (short string). Set approved=false if any material factual claim is unsupported "
+        "or if the script misrepresents uncertain evidence. If no material issue exists, approve.\n"
+        "RESEARCH:\n" + json.dumps(research, ensure_ascii=False) +
+        "\nSCRIPT:\n" + json.dumps(script, ensure_ascii=False)
+    )
+    report, model = _generate_json(prompt, "FINAL_QA", task="qa")
+    if not isinstance(report.get("approved"), bool):
+        raise ValueError("Final QA response must contain a boolean approved field.")
+    if not isinstance(report.get("issues"), list) or not isinstance(report.get("unsupported_claims"), list):
+        raise ValueError("Final QA response must contain issues and unsupported_claims arrays.")
+    script["final_qa"] = {**report, "model_used": model}
+    print("FINAL_SCRIPT_QA:", "approved" if report["approved"] else "rejected",
+          "model", model, "issues", len(report["issues"]), flush=True)
+    if not report["approved"]:
+        raise ValueError("Final model QA rejected the script: " + "; ".join(str(x) for x in report["issues"][:5]))
+    return script
+
+
 def discover_unique_script(published_history: list[dict] | None = None) -> tuple[dict, dict]:
     history = published_history or []
     last = None
@@ -549,7 +652,9 @@ def discover_unique_script(published_history: list[dict] | None = None) -> tuple
             attempted_branches.add(selected_branch["science_branch_id"])
             print("SCIENCE_BRANCH_SELECTED:", selected_branch["science_branch"], "/", selected_branch["science_subbranch"], flush=True)
             research = exa_topic(excluded, selected_branch)
+            research = review_research(research)
             script = make_script(research, history)
+            script = qa_script(script, research)
             record_topic_selection(script)
             return research, script
         except Exception as exc:

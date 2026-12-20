@@ -50,10 +50,11 @@ jobs:
           path=pathlib.Path(".github/workflows/space-reels-production.yml")
           data=yaml.safe_load(path.read_text(encoding="utf-8"))
           jobs=data.get("jobs",{})
-          if "publish-instagram-sciencewala" not in jobs:
-              raise SystemExit("Instagram publishing job is missing")
-          if "research-and-media" not in jobs:
-              raise SystemExit("Research job is missing")
+          required_jobs=("prepare-storyboard","kaggle-image-generation","render-on-github",
+                         "publish-facebook-page","publish-instagram-sciencewala")
+          missing=[name for name in required_jobs if name not in jobs]
+          if missing:
+              raise SystemExit("Production workflow missing required jobs: "+repr(missing))
           checked=0
           for job_name,job in jobs.items():
               for step_no,step in enumerate(job.get("steps",[]),1):
