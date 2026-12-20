@@ -20,7 +20,7 @@ def function_source(name):
 class AutomaticReliabilityTests(unittest.TestCase):
     def test_model_fallback_is_bounded_and_has_permanent_error_skip(self):
         source = function_source("_generate_json")
-        self.assertIn('MODEL_MAX_CIRCLES', source)
+        self.assertIn('max_circles = 1', source)
         self.assertIn('for cycle in range(1, max_circles + 1)', source)
         self.assertNotIn('while True', source)
         self.assertIn('{400, 401, 403, 404, 410}', source)
@@ -46,7 +46,7 @@ class AutomaticReliabilityTests(unittest.TestCase):
         self.assertIn('  contents: read', workflow)
         self.assertIn('  prepare:\n    permissions:\n      contents: write', workflow)
         self.assertIn('GITHUB_HISTORY_BRANCH: science-topic-history', workflow)
-        self.assertIn("MODEL_MAX_CIRCLES: '2'", workflow)
+        self.assertNotIn('MODEL_MAX_CIRCLES', workflow)
 
     def test_report_job_runs_even_when_a_stage_fails(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
