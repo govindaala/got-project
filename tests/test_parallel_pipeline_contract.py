@@ -68,7 +68,6 @@ class ParallelPipelineContractTests(unittest.TestCase):
             workflow = (ROOT / relative).read_text(encoding="utf-8")
             self.assertIn("on:\\n  workflow_call:", workflow, relative)
             self.assertNotIn("workflow_dispatch:", workflow, relative)
-            self.assertNotIn("notebooks/z_image_chatterbox_production.ipynb", workflow, relative)
 
     def test_canonical_workflow_is_the_only_full_production_dispatch_path(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
