@@ -647,6 +647,19 @@
         "https://www.nature.com/articles/s41928-026-01755-5"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज",
+      "topic_category": "नेकेड मोल रैट के दिल में एमाइलेज एंजाइम और ऑक्सीजन की कमी से बचाव",
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch": "हृदय विज्ञान",
+      "title": "बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज",
+      "selected_at": "2026-12-20T03:55:04.267359+00:00",
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/43197851/"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
