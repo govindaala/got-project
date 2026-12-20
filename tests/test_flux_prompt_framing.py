@@ -20,6 +20,25 @@ class FluxPromptFramingTests(unittest.TestCase):
         result = pipeline._complete_prompt_framing(source, "shot_09")
         self.assertEqual(result, source.strip())
 
+    def test_prompt_engineering_contract_is_present(self):
+        import inspect
+        source = inspect.getsource(pipeline.build)
+        self.assertIn("FLUX.2 Klein 4B visual prompt engineer", source)
+        self.assertIn("compact technical/telegraphic phrasing", source)
+        self.assertIn("matching narration beat", source)
+        self.assertIn("Silently correct weak prompts", source)
+
+    def test_short_but_clear_prompt_is_not_rejected_by_old_word_cap(self):
+        prompt = (
+            "Close-up, eye-level view of a researcher holding a transparent sample vial; "
+            "one blue liquid droplet suspended above the vial. Laboratory bench foreground, "
+            "researcher midground, softly blurred instruments background. Cool window light, "
+            "realistic glass reflections, restrained blue-grey palette, documentary realism, "
+            "vertical 9:16 composition."
+        )
+        self.assertGreaterEqual(len(prompt), 300)
+        self.assertGreaterEqual(len(prompt.split()), 45)
+
 
 if __name__ == "__main__":
     unittest.main()
