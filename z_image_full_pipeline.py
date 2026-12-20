@@ -36,8 +36,21 @@ def _complete_prompt_framing(value: str, shot_id: str) -> str:
 
 
 def _enforce_educational_style(value: str) -> str:
-    """Append a deterministic style and no-typography contract to every FLUX prompt."""
+    """Remove contradictory film/photo styling, then enforce the educational visual contract."""
     prompt = _clean(value)
+    replacements = (
+        (r"\\b(?:cinematic|cinematographic)\\s+(?:lighting|light|look|style|treatment)\\b", "simple explanatory lighting"),
+        (r"\\bdramatic\\s+rim\\s+lighting?\\b", "even explanatory lighting"),
+        (r"\\brim\\s+lighting?\\b", "even explanatory lighting"),
+        (r"\\b(?:film|movie)[- ]like\\s+(?:lighting|look|style|treatment)\\b", "educational visual style"),
+        (r"\\b(?:photorealistic|photo-realistic|hyperrealistic|photographic realism)\\b", "clear 3D illustrative"),
+        (r"\\b(?:film grain|lens flare)\\b", ""),
+        (r"\\bdramatic lighting\\b", "simple explanatory lighting"),
+        (r"\\bcinematic\\b", "educational"),
+    )
+    for pattern, replacement in replacements:
+        prompt = re.sub(pattern, replacement, prompt, flags=re.IGNORECASE)
+    prompt = _clean(prompt)
     suffix = (
         "Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; "
         "use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section "
