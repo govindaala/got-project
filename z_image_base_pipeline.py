@@ -141,7 +141,10 @@ def _model_routes(task: str) -> list[tuple[str, str]]:
             ("gemini", "gemini-3.5-flash-lite"),
         ],
     }
-    return list(priorities.get(task, priorities["storyboard"]))
+    routes = list(priorities.get(task, priorities["storyboard"]))
+    if not os.getenv("NVIDIA_API_KEY", "").strip():
+        routes = [(provider, model) for provider, model in routes if provider != "nvidia"]
+    return routes
 
 
 def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict, str]:
