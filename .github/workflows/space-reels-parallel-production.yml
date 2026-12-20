@@ -50,6 +50,7 @@ jobs:
                   if "onnx==1.18.0" not in code: raise SystemExit('Chatterbox ONNX pin missing')
           print('NOTEBOOK_AND_RUNNER_PREFLIGHT_PASS: no Kaggle GPU request has been made')
           PY
+          python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Research once and build full script and storyboard
         env:
           EXA_AI: ${{ secrets.EXA_AI }}
