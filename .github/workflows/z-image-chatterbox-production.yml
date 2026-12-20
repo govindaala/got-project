@@ -161,10 +161,24 @@ jobs:
           test "$complete" -eq 1
           mkdir -p kaggle-output
           kaggle kernels output "$KERNEL" -p kaggle-output
-          test -n "$(find kaggle-output -type f -name z_image_manifest.json -print -quit)"
-          if [ "${{ inputs.chatterbox }}" = "true" ] && [ -z "$(find kaggle-output -type f -name narration.wav -print -quit)" ]; then
-            echo "::warning::Chatterbox did not return narration; preserving FLUX images and continuing to GitHub rendering."
-          fi
+          python - <<'PY'
+          import json,pathlib
+          source=json.loads(pathlib.Path('kaggle-input/production_input.json').read_text(encoding='utf-8'))
+          manifests=list(pathlib.Path('kaggle-output').rglob('z_image_manifest.json'))
+          if len(manifests)!=1: raise SystemExit(f'Expected exactly one FLUX manifest; found {len(manifests)}')
+          manifest=json.loads(manifests[0].read_text(encoding='utf-8'))
+          images=manifest.get('images',[]); expected=source.get('jobs',[])
+          if len(images)!=len(expected): raise SystemExit(f'Incomplete FLUX output: expected {len(expected)} images, got {len(images)}')
+          missing=[]
+          for item in images:
+              p=pathlib.Path(item['file'])
+              if not p.is_file() and not list(pathlib.Path('kaggle-output').rglob(p.name)): missing.append(p.name)
+          if missing: raise SystemExit('Generated image files missing: '+', '.join(missing[:10]))
+          audio=list(pathlib.Path('kaggle-output').rglob('narration.wav'))
+          print('FLUX_OUTPUT_VALIDATED images=',len(images),'optional_audio=',bool(audio),flush=True)
+          if ${{ inputs.chatterbox }} and not audio:
+              print('::warning::Optional Chatterbox audio unavailable; continuing with a silent track.',flush=True)
+          PY
       - name: Upload generated images and optional narration
         uses: actions/upload-artifact@v4
         with:
