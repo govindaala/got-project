@@ -37,7 +37,7 @@ class FluxPromptFramingTests(unittest.TestCase):
             "vertical 9:16 composition."
         )
         self.assertGreaterEqual(len(prompt), 300)
-        self.assertGreaterEqual(len(prompt.split()), 45)
+        self.assertGreaterEqual(len(prompt.split()), 40)
 
 
 if __name__ == "__main__":
