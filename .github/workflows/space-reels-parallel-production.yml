@@ -62,7 +62,6 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_HISTORY_BRANCH: science-topic-history
-          MODEL_MAX_CIRCLES: '1'
           CHATTERBOX_ENABLED: 'false'
         run: |
           set -euo pipefail
