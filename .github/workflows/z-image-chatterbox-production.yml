@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       chatterbox:
-        description: Generate Hindi narration with Chatterbox on Kaggle GPU
+        description: Optional Hindi narration. Leave OFF for the first FLUX image/render validation; TTS failure will not block images.
         required: true
         type: boolean
         default: false
@@ -216,16 +216,25 @@ jobs:
           if not mf: raise SystemExit('Kaggle image manifest missing')
           manifest=json.loads(mf[0].read_text(encoding='utf-8'))
           script=json.loads((root/'script.json').read_text(encoding='utf-8'))
+          expected_pkg=json.loads((root/'production_input.json').read_text(encoding='utf-8'))
+          expected={(int(x['scene_no']),str(x['shot_id'])) for x in expected_pkg.get('jobs',[])}
+          images=manifest.get('images',[])
+          actual=[(int(x['scene_no']),str(x['shot_id'])) for x in images]
+          if len(actual)!=len(expected) or len(set(actual))!=len(actual) or set(actual)!=expected:
+              raise SystemExit(f'FLUX image manifest mismatch: expected {len(expected)} unique shots, received {len(actual)}')
           assets=[]
-          for item in manifest['images']:
+          for item in images:
               source=pathlib.Path(item['file'])
               if not source.exists():
                   found=list(kag.rglob(source.name))
                   if not found: raise SystemExit('Generated image missing: '+source.name)
                   source=found[0]
               scene=int(item['scene_no']); shot=str(item['shot_id'])
-              dest=p.OUT/'media'/'z_image'/f"scene_{scene:03d}_{shot}.png"
+              safe_shot=shot.replace('/','_').replace('\\\\','_')
+              dest=p.OUT/'media'/'z_image'/f"scene_{scene:03d}_{safe_shot}.png"
               dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(source,dest)
+              from PIL import Image
+              with Image.open(dest) as check: check.verify()
               assets.append({'file':str(dest.relative_to(p.ROOT)),'media_type':'image','scene_no':scene,'shot_id':shot,'title':item.get('visual_description','FLUX.2 Klein generated shot'),'description':item.get('image_prompt',''),'url':'https://huggingface.co/black-forest-labs/FLUX.2-klein-4B','ai_generated':True,'bytes':dest.stat().st_size})
           audio_files=list(kag.rglob('narration.wav'))
           audio=p.OUT/'narration.wav'; audio.parent.mkdir(parents=True,exist_ok=True)
