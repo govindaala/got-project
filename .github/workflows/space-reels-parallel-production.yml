@@ -202,6 +202,8 @@ jobs:
           if not all((imf,amf,wavs,srts)): raise SystemExit('Required image/audio outputs missing')
           im=json.loads(imf[0].read_text(encoding='utf-8')); am=json.loads(amf[0].read_text(encoding='utf-8'))
           script=json.loads((root/'script.json').read_text(encoding='utf-8'))
+          p.OUT.mkdir(parents=True,exist_ok=True)
+          (p.OUT/'script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
           expected=json.loads((root/'production_input.json').read_text(encoding='utf-8'))['jobs']; shots=im.get('images',[])
           if len(shots)!=len(expected): raise SystemExit(f'Image count mismatch: expected {len(expected)}, got {len(shots)}')
           if {(int(x['scene_no']),str(x['shot_id'])) for x in shots}!={(int(x['scene_no']),str(x['shot_id'])) for x in expected}: raise SystemExit('Image shot IDs do not match storyboard')
