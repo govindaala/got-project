@@ -127,9 +127,9 @@ def _model_routes(task: str) -> list[tuple[str, str]]:
     return routes
 
 def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict, str]:
-    """Try each model three times; wait 10s between attempts and cap each at 120s.
+    """Try two task-fit models; retry transient failures three times at fixed 10s intervals.
 
-    After three failed attempts, immediately move to the next model. Retry complete route circles only up to MODEL_MAX_CIRCLES, then fail clearly.
+    Each request is capped at 60s. Permanent HTTP errors skip the model immediately.
     """
     routes = _model_routes(task)
     if not any(os.getenv(name, "").strip() for name in ("GEMINI_API_KEY", "NVIDIA_API_KEY")):
