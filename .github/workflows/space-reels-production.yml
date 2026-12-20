@@ -226,15 +226,20 @@ jobs:
           print('GITHUB_RENDER_COMPLETE:',video,video.stat().st_size,'bytes; generated_shots=',len(assets),flush=True)
           (p.OUT/'z_image_media_manifest.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2),encoding='utf-8')
           PY
+      - name: Prepare flat publishing bundle
+        run: |
+          set -euo pipefail
+          mkdir -p publish_bundle
+          cp -a space_reels_output/. publish_bundle/
+          cp z_image_output/script.json publish_bundle/script.json
+          test -s publish_bundle/final_space_reel.mp4
+          test -s publish_bundle/script.json
+          echo "PUBLISH_BUNDLE_READY: $(find publish_bundle -type f | wc -l) files"
       - name: Preserve final video and generated images
         uses: actions/upload-artifact@v4
         with:
           name: got-flux2-klein-final-${{ github.run_number }}
-          path: |
-            space_reels_output/final_space_reel.mp4
-            space_reels_output/media/z_image/
-            space_reels_output/z_image_media_manifest.json
-            z_image_output/script.json
+          path: publish_bundle/
           retention-days: 30
 
   publish-facebook-page:
