@@ -1,0 +1,175 @@
+name: GOT FLUX.2 — Microsoft Hindi Voice + Facebook Reel
+on:
+  workflow_dispatch:
+    inputs:
+      source_artifact_id:
+        description: GitHub artifact ID from FLUX run 50564792695
+        required: true
+        type: string
+        default: "17341584486"
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: got-flux2-microsoft-voice-facebook
+  cancel-in-progress: false
+jobs:
+  voice-render-publish:
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: z-image-chatterbox-production
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Edge TTS, FFmpeg and Hindi fonts
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-noto-core
+          python -m pip install --disable-pip-version-check edge-tts requests pillow google-genai
+      - name: Download exact FLUX artifact and restore script plus all images
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          ARTIFACT_ID: ${{ inputs.source_artifact_id }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os,requests,zipfile,io,pathlib
+          repo=os.environ['REPOSITORY']; aid=os.environ['ARTIFACT_ID'].strip(); token=os.environ['GH_TOKEN']
+          if not aid.isdigit(): raise SystemExit('Artifact ID must be numeric.')
+          headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}
+          s=requests.Session(); s.headers.update(headers)
+          meta=s.get(f'https://api.github.com/repos/{repo}/actions/artifacts/{aid}',timeout=30); meta.raise_for_status()
+          a=meta.json()
+          if a.get('expired'): raise SystemExit('Source FLUX artifact has expired.')
+          if a.get('name')!='got-flux2-klein-final-6': raise SystemExit('Selected artifact is not the expected FLUX final package: '+str(a.get('name')))
+          source_run=str((a.get('workflow_run') or {}).get('id',''))
+          if source_run!='50564792695': raise SystemExit('Artifact does not belong to requested source run 50564792695.')
+          z=s.get(f'https://api.github.com/repos/{repo}/actions/artifacts/{aid}/zip',timeout=(30,600)); z.raise_for_status()
+          root=pathlib.Path('source_artifact'); root.mkdir(exist_ok=True)
+          with zipfile.ZipFile(io.BytesIO(z.content)) as archive:
+              for m in archive.infolist():
+                  dest=(root/m.filename).resolve()
+                  if root.resolve() not in dest.parents and dest!=root.resolve(): raise SystemExit('Unsafe artifact path.')
+                  if m.is_dir(): dest.mkdir(parents=True,exist_ok=True)
+                  else: dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes(archive.read(m))
+          base=root/'space_reels_output'
+          video=base/'final_space_reel.mp4'; script=base/'../z_image_output/script.json'
+          # Current artifact stores script at z_image_output/script.json beside space_reels_output.
+          script=root/'z_image_output'/'script.json'
+          manifest=base/'z_image_media_manifest.json'
+          for p in (video,script,manifest):
+              if not p.is_file(): raise SystemExit('Required source artifact file missing: '+str(p))
+          import json
+          data=json.loads(script.read_text(encoding='utf-8'))
+          narration=str(data.get('narration','')).strip()
+          if len(narration)<500: raise SystemExit('Narration is unexpectedly short; refusing to synthesize.')
+          assets=json.loads(manifest.read_text(encoding='utf-8'))
+          if len(assets)<10: raise SystemExit('Expected full FLUX image set; found '+str(len(assets)))
+          print('SOURCE_ARTIFACT_VALIDATED run=',source_run,'shots=',len(assets),'narration_chars=',len(narration))
+          PY
+      - name: Generate full Hindi narration with Microsoft Edge Neural voice
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import asyncio,json,pathlib,edge_tts
+          root=pathlib.Path('source_artifact')
+          script=json.loads((root/'z_image_output'/'script.json').read_text(encoding='utf-8'))
+          text=script['narration']
+          async def main():
+              communicate=edge_tts.Communicate(text=text,voice='hi-IN-SwaraNeural',rate='+0%',volume='+0%',pitch='+0Hz')
+              await communicate.save('microsoft_hindi_narration.mp3')
+          asyncio.run(main())
+          print('MICROSOFT_EDGE_TTS_COMPLETE voice=hi-IN-SwaraNeural chars=',len(text))
+          PY
+          ffmpeg -y -hide_banner -loglevel error -i microsoft_hindi_narration.mp3 -ac 1 -ar 24000 -c:a pcm_s16le narration.wav
+          test -s narration.wav
+      - name: Re-render original FLUX images to match the complete narration
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,pathlib,shutil
+          import z_image_base_pipeline as p
+          source=pathlib.Path('source_artifact/space_reels_output')
+          script=json.loads((pathlib.Path('source_artifact/z_image_output/script.json')).read_text(encoding='utf-8'))
+          manifest=json.loads((source/'z_image_media_manifest.json').read_text(encoding='utf-8'))
+          assets=[]
+          for item in manifest:
+              original=pathlib.Path(item['file'])
+              filename=original.name
+              candidates=list(source.rglob(filename))
+              if len(candidates)!=1: raise SystemExit(f'Expected one image {filename}; found {len(candidates)}')
+              dest=p.OUT/'media'/'z_image'/filename
+              dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(candidates[0],dest)
+              entry=dict(item); entry['file']=str(dest.relative_to(p.ROOT)); assets.append(entry)
+          audio=pathlib.Path('narration.wav')
+          video=p.render(script,assets,audio)
+          if not video.is_file() or video.stat().st_size<100000: raise SystemExit('Narrated MP4 failed validation.')
+          import subprocess
+          probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','json',str(video)],text=True))
+          duration=float(probe['format']['duration'])
+          print('MICROSOFT_NARRATED_VIDEO_READY:',video,'duration_seconds=',round(duration,2),'bytes=',video.stat().st_size)
+          if duration<60: raise SystemExit('Narrated video duration unexpectedly short.')
+          PY
+      - name: Publish narrated Reel to the existing Facebook Page
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          FB_PAGE_ID: "300322056968342"
+        run: |
+          set -euo pipefail
+          test -n "$FB_TOKEN" || (echo "::error::FB_TOKEN missing in YT_TOKEN_ID" && exit 1)
+          python - <<'PY'
+          import os,pathlib,json,requests
+          import subprocess
+          video=pathlib.Path('space_reels_output/final_space_reel.mp4')
+          root=pathlib.Path('source_artifact')
+          script=json.loads((root/'z_image_output'/'script.json').read_text(encoding='utf-8'))
+          token=os.environ['FB_TOKEN']; page=os.environ['FB_PAGE_ID']; base='https://graph.facebook.com/v27.0'
+          if not video.is_file() or video.stat().st_size<100000: raise SystemExit('Narrated Reel missing; publish refused.')
+          probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries','stream=codec_type,width,height','-show_entries','format=duration','-of','json',str(video)],text=True))
+          streams=[x for x in probe.get('streams',[]) if x.get('codec_type')=='video']
+          if len(streams)!=1 or int(streams[0].get('width',0))!=1080 or int(streams[0].get('height',0))!=1920: raise SystemExit('Facebook Reel must be 1080x1920.')
+          caption=(str(script.get('caption','')).strip()+'\n\n'+' '.join(script.get('hashtags',[]))).strip()
+          if not caption: raise SystemExit('Caption is empty.')
+          def get(url,**kwargs):
+              r=requests.get(url,timeout=(20,90),**kwargs)
+              if not r.ok: raise RuntimeError('Facebook API GET failed: '+r.text[:1000])
+              return r.json()
+          def post(url,**kwargs):
+              r=requests.post(url,timeout=(30,1800),**kwargs)
+              if not r.ok: raise RuntimeError('Facebook API POST failed: '+r.text[:1500])
+              return r.json()
+          accounts=get(f'{base}/me/accounts',params={'fields':'id,name,access_token,tasks','limit':100,'access_token':token})
+          matches=[x for x in accounts.get('data',[]) if str(x.get('id'))==page]
+          if len(matches)!=1: raise SystemExit(f'Expected exactly one accessible Facebook Page {page}; found {len(matches)}.')
+          target=matches[0]; page_token=str(target.get('access_token','')).strip()
+          if not page_token: raise SystemExit('Meta did not return the target Page access token.')
+          tasks=target.get('tasks')
+          if isinstance(tasks,list) and tasks and not any(str(x).upper() in {'CREATE_CONTENT','MANAGE'} for x in tasks):
+              raise SystemExit('Facebook Page token lacks CREATE_CONTENT or MANAGE task: '+str(tasks))
+          print('FACEBOOK_TARGET_PAGE_CONFIRMED:',target.get('name'),page)
+          start=post(f'{base}/{page}/video_reels',data={'upload_phase':'start','access_token':page_token})
+          vid=start.get('video_id'); upload_url=start.get('upload_url') or (f'https://rupload.facebook.com/video-upload/v27.0/{vid}' if vid else None)
+          if not vid or not upload_url: raise SystemExit('Meta did not return a Reel upload session.')
+          with video.open('rb') as f:
+              transfer=requests.post(upload_url,data=f,headers={'Authorization':'OAuth '+page_token,'offset':'0','file_size':str(video.stat().st_size),'Content-Type':'application/octet-stream'},timeout=(30,1800))
+          if not transfer.ok: raise RuntimeError('Facebook Reel binary transfer failed HTTP '+str(transfer.status_code)+': '+transfer.text[:1000])
+          finish=post(f'{base}/{page}/video_reels',data={'upload_phase':'finish','video_id':vid,'video_state':'PUBLISHED','description':caption,'access_token':page_token})
+          print('FACEBOOK_PAGE_REEL_PUBLISHED:',vid)
+          print('FACEBOOK_FINISH_RESPONSE:',json.dumps(finish,ensure_ascii=False)[:1200])
+          PY
+      - name: Save narrated MP4 and voice as run artifacts
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: got-flux2-microsoft-hindi-facebook-${{ github.run_number }}
+          path: |
+            space_reels_output/final_space_reel.mp4
+            microsoft_hindi_narration.mp3
+          if-no-files-found: ignore
+          retention-days: 30
