@@ -21,7 +21,7 @@ def _complete_prompt_framing(value: str, shot_id: str) -> str:
     additions = []
     if not any(term in lower for term in ("camera", "shot", "angle", "close-up", "wide")):
         additions.append(
-            "Camera and framing: use a medium-wide documentary shot at a natural eye-level "
+            "Camera and framing: use a medium-wide educational view at a natural eye-level "
             "three-quarter angle, with the primary subject clearly framed and in sharp focus."
         )
     if not any(term in lower for term in ("foreground", "midground", "background", "composition")):
@@ -32,6 +32,23 @@ def _complete_prompt_framing(value: str, shot_id: str) -> str:
     if additions:
         prompt = (prompt + " " + " ".join(additions)).strip()
         print("PROMPT_FRAMING_AUTOCOMPLETED:", shot_id, flush=True)
+    return prompt
+
+
+def _enforce_educational_style(value: str) -> str:
+    """Append a deterministic style and no-typography contract to every FLUX prompt."""
+    prompt = _clean(value)
+    suffix = (
+        "Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; "
+        "use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section "
+        "for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. "
+        "Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, "
+        "simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, "
+        "no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, "
+        "legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+    )
+    if suffix.casefold() not in prompt.casefold():
+        prompt = (prompt + " " + suffix).strip()
     return prompt
 
 
@@ -136,6 +153,7 @@ def build():
             # omitted one literal camera/framing keyword. Complete those cues
             # deterministically so FLUX receives a fully specified prompt.
             value = _complete_prompt_framing(value, str(shot["shot_id"]))
+            value = _enforce_educational_style(value)
             shot["image_prompt"] = value
 
     plan["visual_style"] = _clean(result.get("visual_style")) or "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images"
