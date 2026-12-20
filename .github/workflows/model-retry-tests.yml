@@ -1,0 +1,23 @@
+name: Model retry policy tests
+on:
+  pull_request:
+    paths:
+      - 'z_image_base_pipeline.py'
+      - 'tests/test_model_retry_policy.py'
+      - '.github/workflows/model-retry-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retry-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install lightweight test dependencies
+        run: python -m pip install --disable-pip-version-check google-genai requests
+      - name: Test retry count, fallback order, waits, and timeout
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
