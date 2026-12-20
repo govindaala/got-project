@@ -253,7 +253,7 @@ jobs:
               print('CHATTERBOX_AUDIO_RESTORED:',audio,flush=True)
           else:
               import subprocess
-              seconds=sum(float(x.get('duration_seconds') or 6) for x in manifest['images'])
+              seconds=sum(max(2.0,min(20.0,float(x.get('duration_seconds') or 5))) for x in manifest['images'])
               subprocess.run(['ffmpeg','-y','-hide_banner','-loglevel','error','-f','lavfi','-i','anullsrc=channel_layout=mono:sample_rate=24000','-t',str(max(1,seconds)),'-c:a','pcm_s16le',str(audio)],check=True)
               print('CHATTERBOX_DISABLED: generated silent track for full visual duration',round(seconds,2),flush=True)
           video=p.render(script,assets,audio)
