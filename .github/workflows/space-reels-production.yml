@@ -283,6 +283,10 @@ jobs:
           test -n "$WAV" || (echo "::error::Kaggle completed without narration.wav" && exit 1)
           cp "$WAV" space_reels_output/narration.wav
           cp "$(dirname "$WAV")/audio_manifest.json" space_reels_output/audio_manifest.json
+          SRT="$(dirname "$WAV")/narration.srt"
+          test -s "$SRT" || (echo "::error::IndicF5 notebook did not return timestamped Hindi transcription narration.srt" && exit 1)
+          cp "$SRT" space_reels_output/narration.srt
+          echo "INDICF5_TRANSCRIPTION_ARTIFACT_READY: space_reels_output/narration.srt"
       - name: Restore downloaded original-media package
         uses: actions/download-artifact@v4
         with:
