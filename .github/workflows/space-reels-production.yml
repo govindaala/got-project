@@ -1,6 +1,6 @@
-name: GOT Science Reel — Full Production (Exa + Gemini + FLUX.2 Klein + Chatterbox)
+name: GOT Science Reel — Full Production (Exa + Gemini + FLUX.2 Klein + Chatterbox) [LEGACY — reusable only; use parallel production]
 on:
-  workflow_dispatch:
+  workflow_call:
     inputs:
       chatterbox:
         description: Generate Hindi narration with Chatterbox on Kaggle GPU
