@@ -99,63 +99,92 @@ def exa_topic(excluded_topics: list[str] | None = None, selected_branch: dict | 
 
 def _gemini_client():
     key = os.getenv("GEMINI_API_KEY", "").strip()
-    if not key: raise RuntimeError("GEMINI_API_KEY is missing.")
-    return genai.Client(api_key=key)
+    if not key:
+        raise RuntimeError("GEMINI_API_KEY is missing.")
+    # Five-minute per-request transport timeout; no short two-minute cutoff.
+    return genai.Client(api_key=key, http_options=types.HttpOptions(timeout=300_000))
 
 
-def _gemini_models() -> list[str]:
-    """Use the requested fixed Gemini fallback order for Hindi script generation."""
-    return [
-        "gemini-3.7-flash",
-        "gemini-3.6-flash",
-        "gemini-3.5-flash",
-        "gemini-3.5-flash-lite",
-    ]
+def _model_routes(task: str) -> list[tuple[str, str]]:
+    """Task-specialized priority list; NVIDIA is optional and only used when its key exists."""
+    task = (task or "visual").lower()
+    gemini = {
+        "narration": [
+            "gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.7-flash",
+            "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite",
+        ],
+        "storyboard": [
+            "gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.7-flash",
+            "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite",
+        ],
+        "image_prompt": [
+            "gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.7-flash",
+            "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite",
+        ],
+    }.get(task, [
+        "gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.7-flash",
+        "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite",
+    ])
+    routes = [("gemini", model) for model in gemini]
+    if os.getenv("NVIDIA_API_KEY", "").strip():
+        # NVIDIA NIM DeepSeek fallback; skip automatically if no key is configured.
+        routes.append(("nvidia", "nvidia/deepseek-v4.1-flash"))
+    return routes
 
 
-def _generate_json(prompt: str, label: str) -> tuple[dict, str]:
-    client = _gemini_client()
-    models = _gemini_models()
+def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict, str]:
+    routes = _model_routes(task)
+    if not os.getenv("GEMINI_API_KEY", "").strip() and not os.getenv("NVIDIA_API_KEY", "").strip():
+        raise RuntimeError("No model API key configured: GEMINI_API_KEY or NVIDIA_API_KEY is required.")
     cycle = 0
-    last = None
-
-    # Keep cycling through every configured model until one returns valid JSON.
-    # Each model receives exactly three attempts per cycle; retries are fixed at 10s.
     while True:
         cycle += 1
-        print(f"GEMINI_{label}_FALLBACK_CYCLE_START:", cycle, flush=True)
-        for model in models:
+        print(f"MODEL_{label}_CIRCLE_START:", cycle, "task", task, "routes", len(routes), flush=True)
+        for provider, model in routes:
             for attempt in range(1, 4):
                 try:
-                    result = client.models.generate_content(
-                        model=model,
-                        contents=prompt,
-                        config=types.GenerateContentConfig(response_mime_type="application/json"),
-                    )
-                    raw = (result.text or "").strip()
+                    if provider == "gemini":
+                        if not os.getenv("GEMINI_API_KEY", "").strip():
+                            print("MODEL_ROUTE_SKIPPED_NO_KEY:", provider, model, flush=True)
+                            break
+                        result = _gemini_client().models.generate_content(
+                            model=model,
+                            contents=prompt,
+                            config=types.GenerateContentConfig(response_mime_type="application/json"),
+                        )
+                        raw = (result.text or "").strip()
+                    else:
+                        response = requests.post(
+                            "https://integrate.api.nvidia.com/v1/chat/completions",
+                            headers={"Authorization": "Bearer " + os.environ["NVIDIA_API_KEY"].strip(),
+                                     "Content-Type": "application/json"},
+                            json={"model": model, "messages": [
+                                {"role": "system", "content": "Return one valid JSON object only. No Markdown fences."},
+                                {"role": "user", "content": prompt}],
+                                "temperature": 0.7, "top_p": 0.9, "max_tokens": 12000,
+                                "response_format": {"type": "json_object"}},
+                            timeout=(30, 300),
+                        )
+                        response.raise_for_status()
+                        payload = response.json()
+                        raw = str(payload["choices"][0]["message"]["content"] or "").strip()
                     if not raw:
-                        raise ValueError("Gemini returned an empty response.")
+                        raise ValueError("Model returned an empty response.")
                     parsed = json.loads(raw)
                     if not isinstance(parsed, dict):
-                        raise ValueError("Gemini response JSON must be an object.")
-                    print(f"GEMINI_{label}_SUCCESS:", model, "cycle", cycle, "attempt", attempt, flush=True)
+                        raise ValueError("Model response JSON must be an object.")
+                    print(f"MODEL_{label}_SUCCESS:", provider, model, "circle", cycle,
+                          "attempt", attempt, "task", task, flush=True)
                     return parsed, model
                 except Exception as exc:
-                    last = exc
                     status = getattr(exc, "code", None) or getattr(exc, "status_code", None)
-                    print(
-                        f"GEMINI_{label}_FAILED:",
-                        model,
-                        "cycle", cycle,
-                        "attempt", attempt, "of 3",
-                        "status", status,
-                        type(exc).__name__,
-                        str(exc)[:180],
-                        flush=True,
-                    )
-                    # Fixed wait between every attempt, including model switches and cycles.
-                    time.sleep(10)
-        print(f"GEMINI_{label}_ALL_MODELS_FAILED_RESTARTING:", "cycle", cycle, flush=True)
+                    print(f"MODEL_{label}_FAILED:", provider, model, "circle", cycle,
+                          "attempt", attempt, "of 3", "status", status,
+                          type(exc).__name__, str(exc)[:220], flush=True)
+                    if attempt < 3:
+                        time.sleep(10)
+        print(f"MODEL_{label}_ALL_ROUTES_FAILED_RESTARTING_CIRCLE:", cycle, flush=True)
+        time.sleep(10)
 
 
 def _normal_topic(value: str) -> str:
@@ -229,7 +258,7 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
     last = None
     for correction in range(3):
         try:
-            obj, model = _generate_json(prompt, "SCRIPT")
+            obj, model = _generate_json(prompt, "SCRIPT", task="narration")
             if any(not str(obj.get(k, "")).strip() for k in ("topic", "title", "narration", "caption")):
                 raise ValueError("Gemini script JSON is missing required fields.")
             words = len(obj["narration"].split())
@@ -370,7 +399,7 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
     last=None
     for attempt in range(3):
         try:
-            raw,model=_generate_json(prompt,"VISUAL_PLAN")
+            raw,model=_generate_json(prompt,"VISUAL_PLAN",task="storyboard")
             if isinstance(raw,list): raw={"scenes":raw}
             if not isinstance(raw,dict): raise ValueError("Storyboard must be a JSON object.")
             plan=_normalize_visual_plan(raw)
