@@ -350,7 +350,7 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
         except Exception as exc:
             last = exc; print("SCRIPT_VALIDATION_RETRY:", correction + 1, type(exc).__name__, str(exc)[:200], flush=True)
             prompt += "\nपिछला उत्तर स्वीकार नहीं हुआ: " + str(exc)[:240] + ". उसी शोध से सही JSON और कम से कम 200 शब्द की आसान Chatterbox narration फिर से दें। narration का पहला वाक्य विषय-विशिष्ट प्रश्न होना चाहिए और आगे उसका उत्तर देना चाहिए। कोई अधिकतम शब्द-सीमा नहीं है।"
-            if correction < 2: time.sleep(10)
+            # Retry the corrected prompt immediately; do not add model wait time.
     raise RuntimeError("Gemini could not produce a valid, non-duplicate Chatterbox script after 3 correction attempts.") from last
 
 
@@ -467,9 +467,9 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
         except Exception as exc:
             last=exc
             print("VISUAL_PLAN_VALIDATION_RETRY:",attempt+1,type(exc).__name__,str(exc)[:180],flush=True)
-            if isinstance(exc,RuntimeError) and "failed on all configured fallback models" in str(exc): break
+            if isinstance(exc,RuntimeError) and "All configured model routes failed" in str(exc): break
             prompt+="\\nSchema correction: every scene needs shots; every shot needs 2-4 short search_queries and required fields."
-            if attempt<2: time.sleep(10)
+            # Retry schema correction immediately; provider-level retry policy is handled above.
     print("VISUAL_PLAN_LOCAL_FALLBACK_ACTIVATED:",type(last).__name__ if last else "unknown",str(last)[:180] if last else "",flush=True)
     return _fallback_visual_plan(script,research)
 
