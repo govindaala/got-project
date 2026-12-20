@@ -59,5 +59,23 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertNotIn(r"code='\\n'.join", workflow)
 
 
+    def test_legacy_combined_workflows_cannot_be_manually_dispatched(self):
+        legacy_paths = (
+            ".github/workflows/space-reels-production.yml",
+            ".github/workflows/z-image-chatterbox-production.yml",
+        )
+        for relative in legacy_paths:
+            workflow = (ROOT / relative).read_text(encoding="utf-8")
+            self.assertIn("on:\n  workflow_call:", workflow, relative)
+            self.assertNotIn("workflow_dispatch:", workflow, relative)
+
+    def test_canonical_workflow_is_the_only_full_production_dispatch_path(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn("workflow_dispatch:", workflow)
+        self.assertIn("notebooks/flux2_klein_image_only.ipynb", workflow)
+        self.assertIn("notebooks/chatterbox_hindi_voice_only.ipynb", workflow)
+        self.assertNotIn("notebooks/z_image_chatterbox_production.ipynb", workflow)
+
+
 if __name__ == "__main__":
     unittest.main()

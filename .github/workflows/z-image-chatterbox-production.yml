@@ -1,6 +1,6 @@
-name: GOT FLUX.2 Klein 4B — Full Existing Production (GitHub Render)
+name: GOT FLUX.2 Klein 4B — Full Existing Production (GitHub Render) [LEGACY — reusable only; use parallel production]
 on:
-  workflow_dispatch:
+  workflow_call:
     inputs:
       chatterbox:
         description: Generate Hindi narration with Chatterbox on Kaggle GPU
