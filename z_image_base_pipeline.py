@@ -108,45 +108,69 @@ def _gemini_client():
 
 
 def _model_routes(task: str) -> list[tuple[str, str]]:
-    """Independent per-stage routing, following the user's supplied rankings."""
+    """Free-tier-only model ranking, ordered by capability for each production task.
+
+    The order is intentional: try the strongest suitable free model first, then
+    move across providers so one provider's overload cannot block the whole stage.
+    """
     task = (task or "storyboard").lower()
     priorities = {
         "research_review": [
-            ("gemini", "gemini-4-hydrogen"),
             ("gemini", "gemini-3.8-flash"),
-            ("nvidia", "mistralai/mistral-large-4-1t-a52b"),
-            ("gemini", "gemini-3.6-flash"),
+            ("nvidia", "nvidia/nemotron-3.5-super-vl-120b-a12b"),
+            ("zai", "glm-4.7-flash"),
+            ("nvidia", "stepfun-ai/step-5-preview"),
+            ("gemini", "gemini-3.5-flash-lite"),
+            ("zai", "glm-4.5-flash"),
+            ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b"),
         ],
         "narration": [
-            ("gemini", "gemini-4-hydrogen"),
             ("gemini", "gemini-3.8-flash"),
-            ("nvidia", "mistralai/mistral-large-4-1t-a52b"),
-            ("gemini", "gemini-3.6-flash"),
+            ("zai", "glm-4.7-flash"),
+            ("nvidia", "nvidia/nemotron-3.5-super-vl-120b-a12b"),
+            ("gemini", "gemini-3.5-flash-lite"),
+            ("zai", "glm-4.5-flash"),
+            ("nvidia", "nvidia/nemotron-3.5-bolt-e4b"),
         ],
         "storyboard": [
-            ("gemini", "gemini-4-hydrogen"),
             ("gemini", "gemini-3.8-flash"),
-            ("nvidia", "mistralai/mistral-large-4-1t-a52b"),
+            ("nvidia", "stepfun-ai/step-5-preview"),
+            ("zai", "glm-4.7-flash"),
+            ("nvidia", "nvidia/nemotron-3.5-super-vl-120b-a12b"),
             ("gemini", "gemini-3.5-flash-lite"),
+            ("zai", "glm-4.5-flash"),
+            ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b"),
         ],
         "image_prompt": [
-            ("gemini", "gemini-4-hydrogen"),
             ("gemini", "gemini-3.8-flash"),
-            ("nvidia", "mistralai/mistral-large-4-1t-a52b"),
+            ("zai", "glm-4.7-flash"),
+            ("nvidia", "nvidia/nemotron-3.5-super-vl-120b-a12b"),
             ("gemini", "gemini-3.5-flash-lite"),
+            ("zai", "glm-4.5-flash"),
+            ("nvidia", "nvidia/nemotron-3.5-bolt-e4b"),
         ],
         "qa": [
-            ("gemini", "gemini-4-hydrogen"),
+            ("nvidia", "nvidia/nemotron-3.5-super-vl-120b-a12b"),
             ("gemini", "gemini-3.8-flash"),
-            ("gemini", "gemini-3.6-flash"),
-            ("nvidia", "mistralai/mistral-large-4-1t-a52b"),
+            ("zai", "glm-4.7-flash"),
+            ("nvidia", "stepfun-ai/step-5-preview"),
+            ("gemini", "gemini-3.5-flash-lite"),
+            ("zai", "glm-4.5-flash"),
+            ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b"),
         ],
     }
     routes = list(priorities.get(task, priorities["storyboard"]))
-    if not os.getenv("NVIDIA_API_KEY", "").strip():
-        routes = [(provider, model) for provider, model in routes if provider != "nvidia"]
+    configured = {
+        "gemini": bool(os.getenv("GEMINI_API_KEY", "").strip()),
+        "nvidia": bool(os.getenv("NVIDIA_API_KEY", "").strip()),
+        "zai": bool(os.getenv("ZAI_API_KEY", "").strip()),
+    }
+    routes = [(provider, model) for provider, model in routes if configured[provider]]
     if not routes:
-        raise RuntimeError(f"No configured model route is available for task: {task}")
+        raise RuntimeError(
+            "No configured free model route. Set at least one of GEMINI_API_KEY, "
+            "NVIDIA_API_KEY, or ZAI_API_KEY."
+        )
     return routes
 
 
@@ -156,8 +180,8 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
     After three failed attempts, immediately move to the next model. Retry complete route circles only up to MODEL_MAX_CIRCLES, then fail clearly.
     """
     routes = _model_routes(task)
-    if not os.getenv("GEMINI_API_KEY", "").strip() and not os.getenv("NVIDIA_API_KEY", "").strip():
-        raise RuntimeError("No model API key configured: GEMINI_API_KEY or NVIDIA_API_KEY is required.")
+    if not any(os.getenv(name, "").strip() for name in ("GEMINI_API_KEY", "NVIDIA_API_KEY", "ZAI_API_KEY")):
+        raise RuntimeError("No model API key configured: GEMINI_API_KEY, NVIDIA_API_KEY, or ZAI_API_KEY is required.")
     max_circles = max(1, min(3, int(os.getenv("MODEL_MAX_CIRCLES", "2"))))
     permanently_unavailable = set()
     for cycle in range(1, max_circles + 1):
@@ -172,6 +196,9 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
             if provider == "nvidia" and not os.getenv("NVIDIA_API_KEY", "").strip():
                 print("MODEL_ROUTE_SKIPPED_NO_KEY:", provider, model, flush=True)
                 continue
+            if provider == "zai" and not os.getenv("ZAI_API_KEY", "").strip():
+                print("MODEL_ROUTE_SKIPPED_NO_KEY:", provider, model, flush=True)
+                continue
             for attempt in range(1, 4):
                 client = None
                 try:
@@ -184,9 +211,17 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                         )
                         raw = (result.text or "").strip()
                     else:
+                        if provider == "nvidia":
+                            endpoint = "https://integrate.api.nvidia.com/v1/chat/completions"
+                            api_key = os.environ["NVIDIA_API_KEY"].strip()
+                        elif provider == "zai":
+                            endpoint = "https://api.z.ai/api/paas/v4/chat/completions"
+                            api_key = os.environ["ZAI_API_KEY"].strip()
+                        else:
+                            raise ValueError(f"Unsupported model provider: {provider}")
                         response = requests.post(
-                            "https://integrate.api.nvidia.com/v1/chat/completions",
-                            headers={"Authorization": "Bearer " + os.environ["NVIDIA_API_KEY"].strip(),
+                            endpoint,
+                            headers={"Authorization": "Bearer " + api_key,
                                      "Content-Type": "application/json"},
                             json={"model": model, "messages": [
                                 {"role": "system", "content": "Return one valid JSON object only. No Markdown fences."},
