@@ -106,49 +106,42 @@ def _gemini_client():
 
 
 def _model_routes(task: str) -> list[tuple[str, str]]:
-    """Use different specialist priorities for narration, storyboard, and image prompts."""
+    """Use the user's task-specific ranking; include only currently available NVIDIA free NIMs."""
     task = (task or "visual").lower()
+    # The user's supplied rankings are preserved. Deprecated NVIDIA free endpoints
+    # (DeepSeek V4.1 Flash, Qwen 3.5, and Llama 4/3.1 405B) are intentionally omitted.
+    # NVIDIA currently confirms a free endpoint for Mistral Large 4:
+    # mistralai/mistral-large-4-1t-a52b
     priorities = {
-        # Hindi fluency and long-form narration take priority here.
+        # Hindi storytelling: Gemini 4, Gemini 3.8, then Mistral as the first
+        # surviving NVIDIA option after unavailable DeepSeek/Llama routes.
         "narration": [
             ("gemini", "gemini-4-hydrogen"),
             ("gemini", "gemini-3.8-flash"),
-            ("gemini", "gemini-3.7-flash"),
-            ("gemini", "gemini-3.5-flash"),
+            ("nvidia", "mistralai/mistral-large-4-1t-a52b"),
             ("gemini", "gemini-3.6-flash"),
             ("gemini", "gemini-3.5-flash-lite"),
         ],
-        # Strong structured reasoning and shot continuity take priority here.
+        # Visual planning: Gemini 4 and 3.8 lead; DeepSeek and Qwen are
+        # omitted because their NVIDIA free endpoints are deprecated; Mistral
+        # is therefore the next available listed specialist.
         "storyboard": [
-            ("gemini", "gemini-3.8-flash"),
             ("gemini", "gemini-4-hydrogen"),
-            ("gemini", "gemini-3.7-flash"),
+            ("gemini", "gemini-3.8-flash"),
+            ("nvidia", "mistralai/mistral-large-4-1t-a52b"),
             ("gemini", "gemini-3.6-flash"),
-            ("gemini", "gemini-3.5-flash"),
             ("gemini", "gemini-3.5-flash-lite"),
         ],
-        # Clear, render-ready English composition prompts take priority here.
+        # Same surviving capability order for detailed FLUX.2 Klein prompts.
         "image_prompt": [
-            ("gemini", "gemini-3.8-flash"),
             ("gemini", "gemini-4-hydrogen"),
+            ("gemini", "gemini-3.8-flash"),
+            ("nvidia", "mistralai/mistral-large-4-1t-a52b"),
             ("gemini", "gemini-3.6-flash"),
-            ("gemini", "gemini-3.7-flash"),
-            ("gemini", "gemini-3.5-flash"),
             ("gemini", "gemini-3.5-flash-lite"),
         ],
     }
-    routes = list(priorities.get(task, priorities["storyboard"]))
-    if os.getenv("NVIDIA_API_KEY", "").strip():
-        # These NVIDIA NIM models are already used by this repository's production
-        # workflows; keep the same provider and known model IDs for this pipeline.
-        nvidia_models = [
-            "nvidia/nemotron-3.5-lightning-30b-a3b",
-            "nvidia/nemotron-3.5-super-vl-120b-a12b",
-            "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-        ]
-        # Keep provider fallback after the Gemini specialist routes.
-        routes.extend(("nvidia", model) for model in nvidia_models)
-    return routes
+    return list(priorities.get(task, priorities["storyboard"]))
 
 
 def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict, str]:
