@@ -1,0 +1,312 @@
+name: GOT Science Reel — Parallel Image + Voice + Render
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the finished Reel to the configured Facebook Page
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: got-parallel-science-reel-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install research dependencies
+        run: python -m pip install --disable-pip-version-check google-genai requests pillow
+      - name: Preflight both isolated Kaggle notebooks and runner before any GPU request
+        run: |
+          set -euo pipefail
+          python -m py_compile z_image_base_pipeline.py z_image_full_pipeline.py scripts/run_kaggle_notebook.py
+          python - <<'PY'
+          import ast,json,pathlib
+          expected={
+            'notebooks/flux2_klein_image_only.ipynb':('Flux2KleinPipeline','z_image_manifest.json'),
+            'notebooks/chatterbox_hindi_voice_only.ipynb':('ChatterboxTTS','audio_manifest.json'),
+          }
+          for name,markers in expected.items():
+              nb=json.loads(pathlib.Path(name).read_text(encoding='utf-8'))
+              cells=[c for c in nb.get('cells',[]) if c.get('cell_type')=='code']
+              if not cells: raise SystemExit(name+' has no code cells')
+              code='\\n'.join(''.join(c.get('source',[])) for c in cells)
+              ast.parse(code,filename=name)
+              for marker in markers:
+                  if marker not in code: raise SystemExit(name+' missing '+marker)
+              if name.endswith('flux2_klein_image_only.ipynb') and 'ChatterboxTTS' in code:
+                  raise SystemExit('Image notebook must not load Chatterbox')
+              if name.endswith('chatterbox_hindi_voice_only.ipynb'):
+                  if 'Flux2KleinPipeline' in code: raise SystemExit('Voice notebook must not load FLUX')
+                  if "onnx==1.18.0" not in code: raise SystemExit('Chatterbox ONNX pin missing')
+          print('NOTEBOOK_AND_RUNNER_PREFLIGHT_PASS: no Kaggle GPU request has been made')
+          PY
+      - name: Research once and build full script and storyboard
+        env:
+          EXA_AI: ${{ secrets.EXA_AI }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GH_HISTORY_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          CHATTERBOX_ENABLED: 'false'
+        run: |
+          set -euo pipefail
+          test -n "$EXA_AI"; test -n "$GEMINI_API_KEY"
+          python -m py_compile z_image_base_pipeline.py z_image_full_pipeline.py
+          python - <<'PY'
+          import json,pathlib
+          import z_image_full_pipeline as p
+          package=json.loads(p.build().read_text(encoding='utf-8'))
+          jobs=package.get('jobs',[])
+          if not jobs: raise SystemExit('No storyboard shots')
+          if len({(x['scene_no'],x['shot_id']) for x in jobs})!=len(jobs): raise SystemExit('Duplicate scene/shot IDs')
+          if any(len(x.get('image_prompt',''))<350 for x in jobs): raise SystemExit('Missing detailed FLUX prompt')
+          script=package['script']
+          if len(str(script.get('narration','')).split())<200: raise SystemExit('Narration missing/too short')
+          pathlib.Path('parallel_input').mkdir(exist_ok=True)
+          pathlib.Path('parallel_input/production_input.json').write_text(json.dumps(package,ensure_ascii=False,indent=2),encoding='utf-8')
+          pathlib.Path('parallel_input/script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
+          print('PARALLEL_INPUT_READY scenes=',len(package['visual_plan']['scenes']),'shots=',len(jobs))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: got-parallel-input-${{ github.run_number }}
+          path: parallel_input/
+          retention-days: 2
+
+  image-generation:
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 390
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: got-parallel-input-${{ github.run_number }}
+          path: image-input
+      - name: Configure Kaggle API
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
+        run: |
+          set -euo pipefail
+          test -n "$KAGGLE_USERNAME"; test -n "$KAGGLE_CREDENTIAL"
+          python -m pip install --disable-pip-version-check kaggle
+          mkdir -p "$HOME/.kaggle"
+          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then
+            printf '%s' "$KAGGLE_CREDENTIAL" > "$HOME/.kaggle/access_token"; chmod 600 "$HOME/.kaggle/access_token"; export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"
+          else
+            python - <<'PY'
+          import json,os
+          p=os.path.expanduser('~/.kaggle/kaggle.json')
+          with open(p,'w') as f: json.dump({'username':os.environ['KAGGLE_USERNAME'],'key':os.environ['KAGGLE_CREDENTIAL']},f)
+          os.chmod(p,0o600)
+          PY
+            export KAGGLE_KEY="$KAGGLE_CREDENTIAL"
+          fi
+          kaggle quota
+      - name: Run image-only FLUX.2 Klein notebook on Kaggle
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
+        run: |
+          set -euo pipefail
+          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
+          python scripts/run_kaggle_notebook.py --notebook notebooks/flux2_klein_image_only.ipynb --input-dir image-input --output-dir image-output --dataset-slug got-flux-images-${{ github.run_number }} --kernel-slug got-flux-images-${{ github.run_number }} --title "GOT FLUX2 Image ${{ github.run_number }}"
+          test -n "$(find image-output -name z_image_manifest.json -print -quit)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: got-parallel-images-${{ github.run_number }}
+          path: image-output/
+          retention-days: 2
+
+  voice-generation:
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 390
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: got-parallel-input-${{ github.run_number }}
+          path: voice-input
+      - name: Prepare Chatterbox voice reference
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+          ffmpeg -y -hide_banner -loglevel error -i aavaj.mp3 -ss 0 -t 12 -ac 1 -ar 24000 voice-input/voice_reference.wav
+          test -s voice-input/script.json; test -s voice-input/voice_reference.wav
+      - name: Configure Kaggle API
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
+        run: |
+          set -euo pipefail
+          test -n "$KAGGLE_USERNAME"; test -n "$KAGGLE_CREDENTIAL"
+          python -m pip install --disable-pip-version-check kaggle
+          mkdir -p "$HOME/.kaggle"
+          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then
+            printf '%s' "$KAGGLE_CREDENTIAL" > "$HOME/.kaggle/access_token"; chmod 600 "$HOME/.kaggle/access_token"; export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"
+          else
+            python - <<'PY'
+          import json,os
+          p=os.path.expanduser('~/.kaggle/kaggle.json')
+          with open(p,'w') as f: json.dump({'username':os.environ['KAGGLE_USERNAME'],'key':os.environ['KAGGLE_CREDENTIAL']},f)
+          os.chmod(p,0o600)
+          PY
+            export KAGGLE_KEY="$KAGGLE_CREDENTIAL"
+          fi
+          kaggle quota
+      - name: Run voice-only Chatterbox notebook on Kaggle
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
+        run: |
+          set -euo pipefail
+          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
+          python scripts/run_kaggle_notebook.py --notebook notebooks/chatterbox_hindi_voice_only.ipynb --input-dir voice-input --output-dir voice-output --dataset-slug got-chatterbox-voice-${{ github.run_number }} --kernel-slug got-chatterbox-voice-${{ github.run_number }} --title "GOT Chatterbox Voice ${{ github.run_number }}"
+          test -n "$(find voice-output -name narration.wav -print -quit)"
+          test -n "$(find voice-output -name narration.srt -print -quit)"
+          test -n "$(find voice-output -name audio_manifest.json -print -quit)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: got-parallel-voice-${{ github.run_number }}
+          path: voice-output/
+          retention-days: 2
+
+  render:
+    needs: [prepare, image-generation, voice-generation]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: got-parallel-input-${{ github.run_number }}
+          path: parallel-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: got-parallel-images-${{ github.run_number }}
+          path: image-output
+      - uses: actions/download-artifact@v4
+        with:
+          name: got-parallel-voice-${{ github.run_number }}
+          path: voice-output
+      - name: Install renderer
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg fonts-noto-core
+          python -m pip install --disable-pip-version-check pillow requests google-genai
+      - name: Validate both manifests and render full Reel
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,pathlib,shutil
+          import z_image_base_pipeline as p
+          root=pathlib.Path('parallel-input'); ir=pathlib.Path('image-output'); vr=pathlib.Path('voice-output')
+          imf=list(ir.rglob('z_image_manifest.json')); amf=list(vr.rglob('audio_manifest.json'))
+          wavs=list(vr.rglob('narration.wav')); srts=list(vr.rglob('narration.srt'))
+          if not all((imf,amf,wavs,srts)): raise SystemExit('Required image/audio outputs missing')
+          im=json.loads(imf[0].read_text(encoding='utf-8')); am=json.loads(amf[0].read_text(encoding='utf-8'))
+          script=json.loads((root/'script.json').read_text(encoding='utf-8'))
+          p.OUT.mkdir(parents=True,exist_ok=True)
+          (p.OUT/'script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
+          expected=json.loads((root/'production_input.json').read_text(encoding='utf-8'))['jobs']; shots=im.get('images',[])
+          if len(shots)!=len(expected): raise SystemExit(f'Image count mismatch: expected {len(expected)}, got {len(shots)}')
+          if {(int(x['scene_no']),str(x['shot_id'])) for x in shots}!={(int(x['scene_no']),str(x['shot_id'])) for x in expected}: raise SystemExit('Image shot IDs do not match storyboard')
+          for item in shots:
+              src=pathlib.Path(item['file'])
+              if not src.exists():
+                  hits=list(ir.rglob(src.name))
+                  if not hits: raise SystemExit('Generated image missing: '+src.name)
+                  src=hits[0]
+              dest=p.OUT/'media'/'z_image'/f"scene_{int(item['scene_no']):03d}_shot_{str(item['shot_id']).replace('/','_')}.png"
+              dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(src,dest)
+          wav=p.OUT/'narration.wav'; wav.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(wavs[0],wav)
+          shutil.copy2(srts[0],p.OUT/'narration.srt')
+          assets=[]
+          for item in shots:
+              dest=p.OUT/'media'/'z_image'/f"scene_{int(item['scene_no']):03d}_shot_{str(item['shot_id']).replace('/','_')}.png"
+              assets.append({'file':str(dest.relative_to(p.ROOT)),'media_type':'image','scene_no':int(item['scene_no']),'shot_id':str(item['shot_id']),'title':item.get('visual_description','FLUX.2 Klein generated shot'),'description':item.get('image_prompt',''),'url':'https://huggingface.co/black-forest-labs/FLUX.2-klein-4B','ai_generated':True,'bytes':dest.stat().st_size})
+          video=p.render(script,assets,wav)
+          if not video.is_file() or video.stat().st_size<100000: raise SystemExit('Rendered MP4 missing or too small')
+          shutil.copy2(video,p.OUT/'final_space_reel.mp4')
+          print('PARALLEL_RENDER_COMPLETE',video.stat().st_size,'bytes','shots',len(shots),'audio_seconds',am.get('duration_seconds'))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: got-parallel-final-${{ github.run_number }}
+          path: space_reels_output/
+          retention-days: 30
+
+  publish-facebook-page:
+    needs: render
+    if: ${{ inputs.publish == true }}
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: got-parallel-final-${{ github.run_number }}
+          path: space_reels_output
+      - name: Publish completed Reel to configured Facebook Page
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          FB_PAGE_ID: '300322056968342'
+        run: |
+          set -euo pipefail
+          test -n "$FB_TOKEN" || (echo "::error::FB_TOKEN missing in YT_TOKEN_ID" && exit 1)
+          python - <<'PY'
+          import os,pathlib,json,requests
+          root=pathlib.Path('space_reels_output')
+          video=root/'final_space_reel.mp4'
+          script=json.loads((root/'script.json').read_text(encoding='utf-8'))
+          if not video.is_file() or video.stat().st_size<100000: raise SystemExit('Final MP4 missing or invalid')
+          base='https://graph.facebook.com/v27.0'; token=os.environ['FB_TOKEN']; page=os.environ['FB_PAGE_ID']
+          def get(url,**kw):
+              r=requests.get(url,timeout=(20,90),**kw)
+              if not r.ok: raise RuntimeError('Meta lookup failed: '+r.text[:1000])
+              return r.json()
+          def post(url,**kw):
+              r=requests.post(url,timeout=(30,1800),**kw)
+              if not r.ok: raise RuntimeError('Meta publish failed: '+r.text[:1500])
+              return r.json()
+          accounts=get(base+'/me/accounts',params={'fields':'id,name,access_token,tasks','limit':100,'access_token':token})
+          matches=[x for x in accounts.get('data',[]) if str(x.get('id'))==page]
+          if len(matches)!=1: raise RuntimeError(f'Expected exactly one accessible Page {page}; found {len(matches)}')
+          target=matches[0]; page_token=str(target.get('access_token','')).strip()
+          if not page_token: raise RuntimeError('No Page Access Token returned for configured target')
+          tasks=target.get('tasks') or []
+          if tasks and not any(str(x).upper() in {'CREATE_CONTENT','MANAGE'} for x in tasks):
+              raise RuntimeError('Page token lacks publishing task: '+str(tasks))
+          start=post(f'{base}/{page}/video_reels',data={'upload_phase':'start','access_token':page_token})
+          vid=start.get('video_id'); url=start.get('upload_url') or (f'https://rupload.facebook.com/video-upload/v27.0/{vid}' if vid else None)
+          if not vid or not url: raise RuntimeError('Meta did not return a Reel upload session')
+          with video.open('rb') as source:
+              transfer=requests.post(url,data=source,headers={'Authorization':'OAuth '+page_token,'offset':'0','file_size':str(video.stat().st_size),'Content-Type':'application/octet-stream'},timeout=(30,1800))
+          if not transfer.ok: raise RuntimeError('Facebook binary upload failed: HTTP '+str(transfer.status_code)+' '+transfer.text[:1000])
+          caption=(str(script.get('caption','')).strip()+'\n\n'+' '.join(script.get('hashtags',[]))).strip()
+          if not caption: raise RuntimeError('Script caption/hashtags are empty')
+          done=post(f'{base}/{page}/video_reels',data={'upload_phase':'finish','video_id':vid,'video_state':'PUBLISHED','description':caption,'access_token':page_token})
+          print('FACEBOOK_PAGE_REEL_PUBLISHED',vid,json.dumps(done)[:1000],flush=True)
+          PY
