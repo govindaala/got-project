@@ -29,6 +29,17 @@ class FluxPromptFramingTests(unittest.TestCase):
             self.assertIn(required, lowered)
         self.assertTrue(result.startswith("A plant root system in soil, isometric view."))
 
+    def test_removes_conflicting_cinematic_and_photorealistic_style_words(self):
+        source = (
+            "Cinematic lighting, dramatic rim light, photorealistic cinematic look, "
+            "film grain and lens flare. " + "A clear scientific scene with useful detail. " * 8
+        )
+        result = pipeline._enforce_educational_style(source).casefold()
+        for forbidden in ("cinematic", "photorealistic", "dramatic rim", "film grain", "lens flare"):
+            self.assertNotIn(forbidden, result)
+        self.assertIn("simple explanatory lighting", result)
+        self.assertIn("3d educational infographic", result)
+
     def test_does_not_duplicate_existing_framing(self):
         source = (
             "Camera angle: close-up at eye level. Foreground soil, midground roots, "
