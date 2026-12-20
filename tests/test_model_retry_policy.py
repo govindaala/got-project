@@ -30,16 +30,12 @@ class ModelRetryPolicyTests(unittest.TestCase):
         self.assertEqual(first.close.call_count, 3)
         self.assertEqual(second.close.call_count, 1)
 
-    def test_gemini_transport_timeout_is_120_seconds(self):
+    def test_gemini_transport_timeout_is_60_seconds(self):
         with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=False), \
              patch.object(pipeline.genai, "Client") as client:
             pipeline._gemini_client()
         kwargs = client.call_args.kwargs
         self.assertEqual(kwargs["http_options"].timeout, 60_000)
-
-
-if __name__ == "__main__":
-    unittest.main()
 
 
 class FastGeminiNvidiaRoutingTests(unittest.TestCase):
