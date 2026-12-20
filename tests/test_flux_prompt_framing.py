@@ -28,6 +28,21 @@ class FluxPromptFramingTests(unittest.TestCase):
         self.assertIn("matching narration beat", source)
         self.assertIn("Silently correct weak prompts", source)
 
+    def test_uses_educational_infographic_style_and_defers_all_text_to_render(self):
+        import inspect
+        source = inspect.getsource(pipeline.build)
+        for required in (
+            "3D educational infographic",
+            "isometric educational diagrams",
+            "3D cutaway cross-sections",
+            "matte surfaces",
+            "clean background",
+            "NO text of any kind",
+            "later video-rendering stage",
+        ):
+            self.assertIn(required, source)
+        self.assertNotIn('or "Photorealistic, research-grounded cinematic science documentary"', source)
+
     def test_short_but_clear_prompt_is_not_rejected_by_old_word_cap(self):
         prompt = (
             "Close-up, eye-level view of a researcher holding a transparent sample vial; "
