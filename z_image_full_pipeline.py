@@ -39,14 +39,14 @@ def _enforce_educational_style(value: str) -> str:
     """Remove contradictory film/photo styling, then enforce the educational visual contract."""
     prompt = _clean(value)
     replacements = (
-        (r"\\b(?:cinematic|cinematographic)\\s+(?:lighting|light|look|style|treatment)\\b", "simple explanatory lighting"),
-        (r"\\bdramatic\\s+rim\\s+lighting?\\b", "even explanatory lighting"),
-        (r"\\brim\\s+lighting?\\b", "even explanatory lighting"),
-        (r"\\b(?:film|movie)[- ]like\\s+(?:lighting|look|style|treatment)\\b", "educational visual style"),
-        (r"\\b(?:photorealistic|photo-realistic|hyperrealistic|photographic realism)\\b", "clear 3D illustrative"),
-        (r"\\b(?:film grain|lens flare)\\b", ""),
-        (r"\\bdramatic lighting\\b", "simple explanatory lighting"),
-        (r"\\bcinematic\\b", "educational"),
+        (r"\b(?:cinematic|cinematographic)\s+(?:lighting|light|look|style|treatment)\b", "simple explanatory lighting"),
+        (r"\bdramatic\s+rim\s+lighting?\b", "even explanatory lighting"),
+        (r"\brim\s+lighting?\b", "even explanatory lighting"),
+        (r"\b(?:film|movie)[- ]like\s+(?:lighting|look|style|treatment)\b", "educational visual style"),
+        (r"\b(?:photorealistic|photo-realistic|hyperrealistic|photographic realism)\b", "clear 3D illustrative"),
+        (r"\b(?:film grain|lens flare)\b", ""),
+        (r"\bdramatic lighting\b", "simple explanatory lighting"),
+        (r"\bcinematic\b", "educational"),
     )
     for pattern, replacement in replacements:
         prompt = re.sub(pattern, replacement, prompt, flags=re.IGNORECASE)
