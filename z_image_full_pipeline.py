@@ -185,8 +185,20 @@ def build():
         revised_prompts = revised.get("prompts")
         if not isinstance(revised_prompts, list):
             raise RuntimeError("Gemini FLUX prompt revision did not return a prompt list.")
+        final_review_prompt = review_prompt.replace(
+            json.dumps(returned, ensure_ascii=False),
+            json.dumps(revised_prompts, ensure_ascii=False),
+        )
+        final_review, final_reviewer_model = base._generate_json(
+            final_review_prompt, "FLUX_PROMPT_FINAL_REVIEW", task="image_prompt_review"
+        )
+        if (not isinstance(final_review.get("approved"), bool)
+                or not isinstance(final_review.get("issues"), list)
+                or not final_review["approved"] or final_review["issues"]):
+            raise RuntimeError("Revised FLUX prompts did not pass the final independent NVIDIA review.")
         returned = revised_prompts
-        model = f"{model} + reviewed:{reviewer_model} + revised:{revision_model}"
+        model = (f"{model} + reviewed:{reviewer_model} + revised:{revision_model} "
+                 f"+ final_reviewed:{final_reviewer_model}")
     lookup = {}
     for item in returned:
         if not isinstance(item, dict):
