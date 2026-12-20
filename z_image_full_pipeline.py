@@ -80,7 +80,7 @@ def build():
         "\nSTORY TOPIC AND TITLE:\n" +
         json.dumps({"topic": script.get("topic"), "title": script.get("title")}, ensure_ascii=False)
     )
-    result, model = base._generate_json(prompt, "FLUX2_KLEIN_PROMPTS")
+    result, model = base._generate_json(prompt, "FLUX2_KLEIN_PROMPTS", task="image_prompt")
     returned = result.get("prompts")
     if not isinstance(returned, list):
         raise RuntimeError("Gemini image prompts are not a JSON list.")
