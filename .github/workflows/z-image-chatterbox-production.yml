@@ -119,7 +119,11 @@ jobs:
           set -euo pipefail
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
           sudo apt-get update -qq && sudo apt-get install -y ffmpeg
-          ffmpeg -y -hide_banner -loglevel error -i aavaj.mp3 -ss 0 -t 12 -ac 1 -ar 24000 kaggle-input/voice_reference.wav
+          if [[ "${{ inputs.chatterbox }}" == "true" ]]; then
+            ffmpeg -y -hide_banner -loglevel error -i aavaj.mp3 -ss 0 -t 12 -ac 1 -ar 24000 kaggle-input/voice_reference.wav
+          else
+            echo "CHATTERBOX_DISABLED: skipping reference voice preparation"
+          fi
           python - <<'PY'
           import json,os,pathlib
           root=pathlib.Path('kaggle-input')
