@@ -101,48 +101,40 @@ def _gemini_client():
     key = os.getenv("GEMINI_API_KEY", "").strip()
     if not key:
         raise RuntimeError("GEMINI_API_KEY is missing.")
-    # Five-minute per-request transport timeout; no short two-minute cutoff.
-    return genai.Client(api_key=key, http_options=types.HttpOptions(timeout=300_000))
+    # Each individual model request may wait up to two minutes for a response.
+    # A fresh client is created for every attempt so a failed/closed transport
+    # is never reused for the next retry.
+    return genai.Client(api_key=key, http_options=types.HttpOptions(timeout=120_000))
 
 
 def _model_routes(task: str) -> list[tuple[str, str]]:
     """Independent per-stage routing, following the user's supplied rankings."""
     task = (task or "storyboard").lower()
-    # Retain only routes with an active/usable endpoint in the current setup.
-    # DeepSeek V4.1 Flash and Qwen 3.5 free endpoints were deprecated;
-    # no active free Llama route was confirmed. Mistral Large 4 remains the
-    # only retained NVIDIA route. Gemini 3.6/3.5 ordering follows each task list.
     priorities = {
-        # Research evidence review: provisional order; Exa itself performs search.
         "research_review": [
             ("gemini", "gemini-4-hydrogen"),
             ("gemini", "gemini-3.8-flash"),
             ("nvidia", "mistralai/mistral-large-4-1t-a52b"),
             ("gemini", "gemini-3.6-flash"),
         ],
-        # Hindi storytelling/narration ranking supplied by the user.
         "narration": [
             ("gemini", "gemini-4-hydrogen"),
             ("gemini", "gemini-3.8-flash"),
             ("nvidia", "mistralai/mistral-large-4-1t-a52b"),
             ("gemini", "gemini-3.6-flash"),
         ],
-        # Visual storyboard ranking: after unavailable DeepSeek/Qwen/Llama routes,
-        # Gemini 3.5 Flash-Lite is the next surviving model in the user's list.
         "storyboard": [
             ("gemini", "gemini-4-hydrogen"),
             ("gemini", "gemini-3.8-flash"),
             ("nvidia", "mistralai/mistral-large-4-1t-a52b"),
             ("gemini", "gemini-3.5-flash-lite"),
         ],
-        # Detailed FLUX.2 Klein prompt writing uses the same visual-task ranking.
         "image_prompt": [
             ("gemini", "gemini-4-hydrogen"),
             ("gemini", "gemini-3.8-flash"),
             ("nvidia", "mistralai/mistral-large-4-1t-a52b"),
             ("gemini", "gemini-3.5-flash-lite"),
         ],
-        # Final script/story QA: provisional order, not a user-supplied benchmark.
         "qa": [
             ("gemini", "gemini-4-hydrogen"),
             ("gemini", "gemini-3.8-flash"),
@@ -157,7 +149,13 @@ def _model_routes(task: str) -> list[tuple[str, str]]:
         raise RuntimeError(f"No configured model route is available for task: {task}")
     return routes
 
+
 def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict, str]:
+    """Try each model three times; wait 10s between attempts and cap each at 120s.
+
+    After three failed attempts, immediately move to the next model. Once every
+    configured route has been tried, start another circle as previously requested.
+    """
     routes = _model_routes(task)
     if not os.getenv("GEMINI_API_KEY", "").strip() and not os.getenv("NVIDIA_API_KEY", "").strip():
         raise RuntimeError("No model API key configured: GEMINI_API_KEY or NVIDIA_API_KEY is required.")
@@ -166,13 +164,18 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
         cycle += 1
         print(f"MODEL_{label}_CIRCLE_START:", cycle, "task", task, "routes", len(routes), flush=True)
         for provider, model in routes:
+            if provider == "gemini" and not os.getenv("GEMINI_API_KEY", "").strip():
+                print("MODEL_ROUTE_SKIPPED_NO_KEY:", provider, model, flush=True)
+                continue
+            if provider == "nvidia" and not os.getenv("NVIDIA_API_KEY", "").strip():
+                print("MODEL_ROUTE_SKIPPED_NO_KEY:", provider, model, flush=True)
+                continue
             for attempt in range(1, 4):
+                client = None
                 try:
                     if provider == "gemini":
-                        if not os.getenv("GEMINI_API_KEY", "").strip():
-                            print("MODEL_ROUTE_SKIPPED_NO_KEY:", provider, model, flush=True)
-                            break
-                        result = _gemini_client().models.generate_content(
+                        client = _gemini_client()
+                        result = client.models.generate_content(
                             model=model,
                             contents=prompt,
                             config=types.GenerateContentConfig(response_mime_type="application/json"),
@@ -188,7 +191,8 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                                 {"role": "user", "content": prompt}],
                                 "temperature": 0.7, "top_p": 0.9, "max_tokens": 12000,
                                 "response_format": {"type": "json_object"}},
-                            timeout=(30, 300),
+                            # Both connection and response waits are capped at 120 seconds.
+                            timeout=(120, 120),
                         )
                         response.raise_for_status()
                         payload = response.json()
@@ -206,7 +210,20 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                     print(f"MODEL_{label}_FAILED:", provider, model, "circle", cycle,
                           "attempt", attempt, "of 3", "status", status,
                           type(exc).__name__, str(exc)[:220], flush=True)
-                    time.sleep(10)
+                    if attempt < 3:
+                        print(f"MODEL_{label}_RETRY_WAIT: 10 seconds before attempt {attempt + 1}", flush=True)
+                        time.sleep(10)
+                finally:
+                    if client is not None:
+                        close = getattr(client, "close", None)
+                        if callable(close):
+                            try:
+                                close()
+                            except Exception as close_exc:
+                                print("GEMINI_CLIENT_CLOSE_WARNING:", type(close_exc).__name__,
+                                      str(close_exc)[:160], flush=True)
+            print(f"MODEL_{label}_SWITCHING_MODEL:", provider, model,
+                  "after 3 failed attempts", flush=True)
         print(f"MODEL_{label}_ALL_ROUTES_FAILED_RESTARTING_CIRCLE:", cycle, flush=True)
         time.sleep(10)
 
