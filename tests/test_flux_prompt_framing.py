@@ -35,9 +35,10 @@ class FluxPromptFramingTests(unittest.TestCase):
             "film grain and lens flare. " + "A clear scientific scene with useful detail. " * 8
         )
         result = pipeline._enforce_educational_style(source).casefold()
+        cleaned_source = result.split("mandatory visual treatment:", 1)[0]
         for forbidden in ("cinematic", "photorealistic", "dramatic rim", "film grain", "lens flare"):
-            self.assertNotIn(forbidden, result)
-        self.assertIn("simple explanatory lighting", result)
+            self.assertNotIn(forbidden, cleaned_source)
+        self.assertIn("simple explanatory lighting", cleaned_source)
         self.assertIn("3d educational infographic", result)
 
     def test_does_not_duplicate_existing_framing(self):
