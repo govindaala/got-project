@@ -44,15 +44,15 @@ class AutomaticReliabilityTests(unittest.TestCase):
     def test_history_write_permission_is_limited_to_prepare_job(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn('  contents: read', workflow)
-        self.assertIn('  prepare:\\n    permissions:\\n      contents: write', workflow)
+        self.assertIn('  prepare:\n    permissions:\n      contents: write', workflow)
         self.assertIn('GITHUB_HISTORY_BRANCH: science-topic-history', workflow)
         self.assertIn("MODEL_MAX_CIRCLES: '2'", workflow)
 
     def test_parallel_gpu_jobs_remain_independent(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn('  image-generation:\\n    needs: prepare', workflow)
-        self.assertIn('  voice-generation:\\n    needs: prepare', workflow)
-        self.assertIn('  render:\\n    needs: [prepare, image-generation, voice-generation]', workflow)
+        self.assertIn('  image-generation:\n    needs: prepare', workflow)
+        self.assertIn('  voice-generation:\n    needs: prepare', workflow)
+        self.assertIn('  render:\n    needs: [prepare, image-generation, voice-generation]', workflow)
 
 
 if __name__ == "__main__":
