@@ -139,8 +139,15 @@ def _model_routes(task: str) -> list[tuple[str, str]]:
     }
     routes = list(priorities.get(task, priorities["storyboard"]))
     if os.getenv("NVIDIA_API_KEY", "").strip():
-        # Optional NVIDIA NIM DeepSeek specialist; skipped when its API key is absent.
-        routes.insert(2, ("nvidia", "nvidia/deepseek-v4.1-flash"))
+        # These NVIDIA NIM models are already used by this repository's production
+        # workflows; keep the same provider and known model IDs for this pipeline.
+        nvidia_models = [
+            "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "nvidia/nemotron-3.5-super-vl-120b-a12b",
+            "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        ]
+        # Keep provider fallback after the Gemini specialist routes.
+        routes.extend(("nvidia", model) for model in nvidia_models)
     return routes
 
 
