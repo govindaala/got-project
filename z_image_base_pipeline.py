@@ -106,46 +106,56 @@ def _gemini_client():
 
 
 def _model_routes(task: str) -> list[tuple[str, str]]:
-    """Use the user's task-specific ranking; include only currently available NVIDIA free NIMs."""
-    task = (task or "visual").lower()
-    # The user's supplied rankings are preserved. Deprecated NVIDIA free endpoints
-    # (DeepSeek V4.1 Flash, Qwen 3.5, and Llama 4/3.1 405B) are intentionally omitted.
-    # NVIDIA currently confirms a free endpoint for Mistral Large 4:
-    # mistralai/mistral-large-4-1t-a52b
+    """Independent per-stage routing, following the user's supplied rankings."""
+    task = (task or "storyboard").lower()
+    # Retain only routes with an active/usable endpoint in the current setup.
+    # DeepSeek V4.1 Flash and Qwen 3.5 free endpoints were deprecated;
+    # no active free Llama route was confirmed. Mistral Large 4 remains the
+    # only retained NVIDIA route. Gemini 3.6/3.5 ordering follows each task list.
     priorities = {
-        # Hindi storytelling: Gemini 4, Gemini 3.8, then Mistral as the first
-        # surviving NVIDIA option after unavailable DeepSeek/Llama routes.
+        # Research evidence review: provisional order; Exa itself performs search.
+        "research_review": [
+            ("gemini", "gemini-4-hydrogen"),
+            ("gemini", "gemini-3.8-flash"),
+            ("nvidia", "mistralai/mistral-large-4-1t-a52b"),
+            ("gemini", "gemini-3.6-flash"),
+        ],
+        # Hindi storytelling/narration ranking supplied by the user.
         "narration": [
             ("gemini", "gemini-4-hydrogen"),
             ("gemini", "gemini-3.8-flash"),
             ("nvidia", "mistralai/mistral-large-4-1t-a52b"),
             ("gemini", "gemini-3.6-flash"),
-            ("gemini", "gemini-3.5-flash-lite"),
         ],
-        # Visual planning: Gemini 4 and 3.8 lead; DeepSeek and Qwen are
-        # omitted because their NVIDIA free endpoints are deprecated; Mistral
-        # is therefore the next available listed specialist.
+        # Visual storyboard ranking: after unavailable DeepSeek/Qwen/Llama routes,
+        # Gemini 3.5 Flash-Lite is the next surviving model in the user's list.
         "storyboard": [
             ("gemini", "gemini-4-hydrogen"),
             ("gemini", "gemini-3.8-flash"),
             ("nvidia", "mistralai/mistral-large-4-1t-a52b"),
-            ("gemini", "gemini-3.6-flash"),
             ("gemini", "gemini-3.5-flash-lite"),
         ],
-        # Same surviving capability order for detailed FLUX.2 Klein prompts.
+        # Detailed FLUX.2 Klein prompt writing uses the same visual-task ranking.
         "image_prompt": [
             ("gemini", "gemini-4-hydrogen"),
             ("gemini", "gemini-3.8-flash"),
             ("nvidia", "mistralai/mistral-large-4-1t-a52b"),
-            ("gemini", "gemini-3.6-flash"),
             ("gemini", "gemini-3.5-flash-lite"),
+        ],
+        # Final script/story QA: provisional order, not a user-supplied benchmark.
+        "qa": [
+            ("gemini", "gemini-4-hydrogen"),
+            ("gemini", "gemini-3.8-flash"),
+            ("gemini", "gemini-3.6-flash"),
+            ("nvidia", "mistralai/mistral-large-4-1t-a52b"),
         ],
     }
     routes = list(priorities.get(task, priorities["storyboard"]))
     if not os.getenv("NVIDIA_API_KEY", "").strip():
         routes = [(provider, model) for provider, model in routes if provider != "nvidia"]
+    if not routes:
+        raise RuntimeError(f"No configured model route is available for task: {task}")
     return routes
-
 
 def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict, str]:
     routes = _model_routes(task)
@@ -199,6 +209,29 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                     time.sleep(10)
         print(f"MODEL_{label}_ALL_ROUTES_FAILED_RESTARTING_CIRCLE:", cycle, flush=True)
         time.sleep(10)
+
+
+def review_research(research: dict) -> dict:
+    """Review Exa evidence and flag uncertainty without adding unsupported facts."""
+    prompt = (
+        "You are a careful science-research editor. Review ONLY the supplied Exa results. "
+        "Do not browse, invent facts, infer missing measurements, or treat headlines as proof. "
+        "Separate claims directly supported by the supplied source text from claims that need "
+        "verification. Note publication-date gaps, weak/secondary sourcing, disagreements, and "
+        "limitations. If the evidence is insufficient, say so plainly. Return strict JSON only "
+        "with keys: supported_findings (array of concise strings), uncertain_or_unverified "
+        "(array), source_quality_notes (array), contradictions (array), safe_topic_angle (string). "
+        "Every statement must be traceable to the supplied result title, URL, date, or text.\n"
+        "EXA RESULTS:\n" + json.dumps(research, ensure_ascii=False)
+    )
+    review, model = _generate_json(prompt, "RESEARCH_REVIEW", task="research_review")
+    for key in ("supported_findings", "uncertain_or_unverified", "source_quality_notes", "contradictions"):
+        if not isinstance(review.get(key), list):
+            raise ValueError(f"Research review field {key} must be a list.")
+    review["model_used"] = model
+    research["model_review"] = review
+    print("RESEARCH_REVIEW_VALIDATED:", model, flush=True)
+    return research
 
 
 def _normal_topic(value: str) -> str:
@@ -592,6 +625,7 @@ def discover_unique_script(published_history: list[dict] | None = None) -> tuple
             attempted_branches.add(selected_branch["science_branch_id"])
             print("SCIENCE_BRANCH_SELECTED:", selected_branch["science_branch"], "/", selected_branch["science_subbranch"], flush=True)
             research = exa_topic(excluded, selected_branch)
+            research = review_research(research)
             script = make_script(research, history)
             record_topic_selection(script)
             return research, script
