@@ -686,6 +686,19 @@
         "https://www.pnas.org/doi/full/10.1073/pnas.2610278123"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ",
+      "topic_category": "लगातार समुद्री हीटवेव से बदलती कोरल रीफ की दुनिया",
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch": "पारिस्थितिकी",
+      "title": "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ",
+      "selected_at": "2026-12-20T05:42:35.736419+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41467-026-81180-6"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
