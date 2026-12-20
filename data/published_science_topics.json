@@ -634,6 +634,19 @@
         "https://www.nature.com/articles/s41467-026-79967-8"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन",
+      "topic_category": "कठिन निर्णय समस्याओं को हल करने वाली पाँच-कोर सिलिकॉन आइसिंग मशीन",
+      "science_branch_id": "formal_sciences",
+      "science_branch": "औपचारिक विज्ञान",
+      "science_subbranch": "निर्णय विज्ञान",
+      "title": "कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन",
+      "selected_at": "2026-12-20T01:26:42.060616+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41928-026-01755-5"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
