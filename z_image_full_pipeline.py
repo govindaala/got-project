@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "z_image_output"
 
 def _clean(value):
-    return re.sub(r"\\s+", " ", str(value or "")).strip()
+    return re.sub(r"\s+", " ", str(value or "")).strip()
 
 def build():
     OUT.mkdir(parents=True, exist_ok=True)
