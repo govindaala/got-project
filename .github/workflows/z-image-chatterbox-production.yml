@@ -182,7 +182,7 @@ jobs:
           if missing: raise SystemExit('Generated image files missing: '+', '.join(missing[:10]))
           audio=list(pathlib.Path('kaggle-output').rglob('narration.wav'))
           print('FLUX_OUTPUT_VALIDATED images=',len(images),'optional_audio=',bool(audio),flush=True)
-          if ${{ inputs.chatterbox }} and not audio:
+          if "${{ inputs.chatterbox }}" == "true" and not audio:
               print('::warning::Optional Chatterbox audio unavailable; continuing with a silent track.',flush=True)
           PY
       - name: Upload generated images and optional narration
@@ -236,7 +236,7 @@ jobs:
                   if not found: raise SystemExit('Generated image missing: '+source.name)
                   source=found[0]
               scene=int(item['scene_no']); shot=str(item['shot_id'])
-              safe_shot=shot.replace('/','_').replace('\\\\','_')
+              safe_shot=shot.replace('/','_').replace(chr(92),'_')
               dest=p.OUT/'media'/'z_image'/f"scene_{scene:03d}_{safe_shot}.png"
               dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(source,dest)
               from PIL import Image
