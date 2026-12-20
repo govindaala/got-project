@@ -143,6 +143,62 @@ def build():
     returned = result.get("prompts")
     if not isinstance(returned, list):
         raise RuntimeError("Gemini image prompts are not a JSON list.")
+
+    # Independent NVIDIA review against the source shot jobs and research.
+    review_prompt = (
+        "You are an independent senior visual QA reviewer for FLUX.2 Klein educational images. "
+        "Review every prompt against its exact shot job and supplied research. Check narration-beat "
+        "match, scientific plausibility, one clear subject/action, camera and spatial composition, "
+        "educational 3D diagram style, matte surfaces, clean background, no cinematic/photorealistic "
+        "photo styling, no text/labels/logos/watermarks/borders/UI, and no unsupported details. "
+        "Return strict JSON only with approved (boolean) and issues (array). Each issue identifies "
+        "scene_no, shot_id and a specific correction. If all pass, approved=true and issues=[]. "
+        "Do not assume detailed prompts are correct.\\nSHOT JOBS:\\n"
+        + json.dumps(jobs, ensure_ascii=False)
+        + "\\nGEMINI PROMPTS:\\n" + json.dumps(returned, ensure_ascii=False)
+        + "\\nRESEARCH:\\n" + json.dumps(research, ensure_ascii=False)
+    )
+    review, reviewer_model = base._generate_json(
+        review_prompt, "FLUX_PROMPT_INDEPENDENT_REVIEW", task="image_prompt_review"
+    )
+    if not isinstance(review.get("approved"), bool) or not isinstance(review.get("issues"), list):
+        raise RuntimeError("NVIDIA FLUX prompt review returned an invalid review schema.")
+    print("FLUX_PROMPT_INDEPENDENT_REVIEW:", reviewer_model,
+          "approved=", review["approved"], "issues=", len(review["issues"]), flush=True)
+
+    if not review["approved"] or review["issues"]:
+        revision_prompt = (
+            "Revise the supplied FLUX image prompts using the independent QA findings. "
+            "Keep every scene_no and shot_id exactly once. Preserve the narration beat, scientific "
+            "accuracy, educational 3D diagram/cutaway style where appropriate, matte surfaces, clean "
+            "background, and absolutely no text or logos. Use precise compact English technical phrasing. "
+            "Do not add unsupported details. Return strict JSON only with visual_style, continuity_guide, "
+            "prompts; each prompt item contains scene_no, shot_id, image_prompt.\\nSHOT JOBS:\\n"
+            + json.dumps(jobs, ensure_ascii=False)
+            + "\\nORIGINAL PROMPTS:\\n" + json.dumps(returned, ensure_ascii=False)
+            + "\\nINDEPENDENT QA FINDINGS:\\n" + json.dumps(review["issues"], ensure_ascii=False)
+            + "\\nRESEARCH:\\n" + json.dumps(research, ensure_ascii=False)
+        )
+        revised, revision_model = base._generate_json(
+            revision_prompt, "FLUX_PROMPT_REVISION", task="image_prompt_revision"
+        )
+        revised_prompts = revised.get("prompts")
+        if not isinstance(revised_prompts, list):
+            raise RuntimeError("Gemini FLUX prompt revision did not return a prompt list.")
+        final_review_prompt = review_prompt.replace(
+            json.dumps(returned, ensure_ascii=False),
+            json.dumps(revised_prompts, ensure_ascii=False),
+        )
+        final_review, final_reviewer_model = base._generate_json(
+            final_review_prompt, "FLUX_PROMPT_FINAL_REVIEW", task="image_prompt_review"
+        )
+        if (not isinstance(final_review.get("approved"), bool)
+                or not isinstance(final_review.get("issues"), list)
+                or not final_review["approved"] or final_review["issues"]):
+            raise RuntimeError("Revised FLUX prompts did not pass the final independent NVIDIA review.")
+        returned = revised_prompts
+        model = (f"{model} + reviewed:{reviewer_model} + revised:{revision_model} "
+                 f"+ final_reviewed:{final_reviewer_model}")
     lookup = {}
     for item in returned:
         if not isinstance(item, dict):
