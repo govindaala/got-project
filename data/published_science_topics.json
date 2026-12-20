@@ -738,6 +738,19 @@
         "https://www.nature.com/articles/s41550-026-03022-1"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध",
+      "topic_category": "गहरे समुद्र की जैव विविधता और खनन प्रभाव मूल्यांकन",
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch": "जैव विविधता",
+      "title": "समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध",
+      "selected_at": "2026-12-20T13:49:55.612813+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41467-026-79807-9"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
