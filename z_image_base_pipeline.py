@@ -159,9 +159,13 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
     if not os.getenv("GEMINI_API_KEY", "").strip() and not os.getenv("NVIDIA_API_KEY", "").strip():
         raise RuntimeError("No model API key configured: GEMINI_API_KEY or NVIDIA_API_KEY is required.")
     max_circles = max(1, min(3, int(os.getenv("MODEL_MAX_CIRCLES", "2"))))
+    permanently_unavailable = set()
     for cycle in range(1, max_circles + 1):
         print(f"MODEL_{label}_CIRCLE_START:", cycle, "of", max_circles, "task", task, "routes", len(routes), flush=True)
         for provider, model in routes:
+            if (provider, model) in permanently_unavailable:
+                print("MODEL_ROUTE_SKIPPED_PERMANENTLY_UNAVAILABLE:", provider, model, flush=True)
+                continue
             if provider == "gemini" and not os.getenv("GEMINI_API_KEY", "").strip():
                 print("MODEL_ROUTE_SKIPPED_NO_KEY:", provider, model, flush=True)
                 continue
@@ -215,6 +219,7 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                           "attempt", attempt, "of 3", "status", status,
                           "permanent=", permanent, type(exc).__name__, str(exc)[:220], flush=True)
                     if permanent:
+                        permanently_unavailable.add((provider, model))
                         print(f"MODEL_{label}_PERMANENT_ERROR_SKIP_MODEL:", provider, model, status, flush=True)
                         break
                     if attempt < 3:
