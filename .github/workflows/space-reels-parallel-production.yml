@@ -229,3 +229,57 @@ jobs:
           name: got-parallel-final-${{ github.run_number }}
           path: space_reels_output/
           retention-days: 30
+
+  publish-facebook-page:
+    needs: render
+    if: ${{ inputs.publish == true }}
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: got-parallel-final-${{ github.run_number }}
+          path: space_reels_output
+      - name: Publish completed Reel to configured Facebook Page
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          FB_PAGE_ID: '300322056968342'
+        run: |
+          set -euo pipefail
+          test -n "$FB_TOKEN" || (echo "::error::FB_TOKEN missing in YT_TOKEN_ID" && exit 1)
+          python - <<'PY'
+          import os,pathlib,json,requests
+          root=pathlib.Path('space_reels_output')
+          video=root/'final_space_reel.mp4'
+          script=json.loads((root/'script.json').read_text(encoding='utf-8'))
+          if not video.is_file() or video.stat().st_size<100000: raise SystemExit('Final MP4 missing or invalid')
+          base='https://graph.facebook.com/v27.0'; token=os.environ['FB_TOKEN']; page=os.environ['FB_PAGE_ID']
+          def get(url,**kw):
+              r=requests.get(url,timeout=(20,90),**kw)
+              if not r.ok: raise RuntimeError('Meta lookup failed: '+r.text[:1000])
+              return r.json()
+          def post(url,**kw):
+              r=requests.post(url,timeout=(30,1800),**kw)
+              if not r.ok: raise RuntimeError('Meta publish failed: '+r.text[:1500])
+              return r.json()
+          accounts=get(base+'/me/accounts',params={'fields':'id,name,access_token,tasks','limit':100,'access_token':token})
+          matches=[x for x in accounts.get('data',[]) if str(x.get('id'))==page]
+          if len(matches)!=1: raise RuntimeError(f'Expected exactly one accessible Page {page}; found {len(matches)}')
+          target=matches[0]; page_token=str(target.get('access_token','')).strip()
+          if not page_token: raise RuntimeError('No Page Access Token returned for configured target')
+          tasks=target.get('tasks') or []
+          if tasks and not any(str(x).upper() in {'CREATE_CONTENT','MANAGE'} for x in tasks):
+              raise RuntimeError('Page token lacks publishing task: '+str(tasks))
+          start=post(f'{base}/{page}/video_reels',data={'upload_phase':'start','access_token':page_token})
+          vid=start.get('video_id'); url=start.get('upload_url') or (f'https://rupload.facebook.com/video-upload/v27.0/{vid}' if vid else None)
+          if not vid or not url: raise RuntimeError('Meta did not return a Reel upload session')
+          with video.open('rb') as source:
+              transfer=requests.post(url,data=source,headers={'Authorization':'OAuth '+page_token,'offset':'0','file_size':str(video.stat().st_size),'Content-Type':'application/octet-stream'},timeout=(30,1800))
+          if not transfer.ok: raise RuntimeError('Facebook binary upload failed: HTTP '+str(transfer.status_code)+' '+transfer.text[:1000])
+          caption=(str(script.get('caption','')).strip()+'\n\n'+' '.join(script.get('hashtags',[]))).strip()
+          if not caption: raise RuntimeError('Script caption/hashtags are empty')
+          done=post(f'{base}/{page}/video_reels',data={'upload_phase':'finish','video_id':vid,'video_state':'PUBLISHED','description':caption,'access_token':page_token})
+          print('FACEBOOK_PAGE_REEL_PUBLISHED',vid,json.dumps(done)[:1000],flush=True)
+          PY
