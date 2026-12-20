@@ -181,8 +181,7 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                     print(f"MODEL_{label}_FAILED:", provider, model, "circle", cycle,
                           "attempt", attempt, "of 3", "status", status,
                           type(exc).__name__, str(exc)[:220], flush=True)
-                    if attempt < 3:
-                        time.sleep(10)
+                    time.sleep(10)
         print(f"MODEL_{label}_ALL_ROUTES_FAILED_RESTARTING_CIRCLE:", cycle, flush=True)
         time.sleep(10)
 
