@@ -101,7 +101,7 @@ def _gemini_client():
     key = os.getenv("GEMINI_API_KEY", "").strip()
     if not key:
         raise RuntimeError("GEMINI_API_KEY is missing.")
-    # Each individual model request may wait up to two minutes for a response.
+    # Each individual model request is capped at 60 seconds.
     # A fresh client is created for every attempt so a failed/closed transport
     # is never reused for the next retry.
     return genai.Client(api_key=key, http_options=types.HttpOptions(timeout=60_000))
