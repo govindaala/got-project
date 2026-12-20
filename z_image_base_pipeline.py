@@ -101,10 +101,9 @@ def _gemini_client():
     key = os.getenv("GEMINI_API_KEY", "").strip()
     if not key:
         raise RuntimeError("GEMINI_API_KEY is missing.")
-    # Each individual model request is capped at 60 seconds.
-    # A fresh client is created for every attempt so a failed/closed transport
-    # is never reused for the next retry.
-    return genai.Client(api_key=key, http_options=types.HttpOptions(timeout=60_000))
+    # No application-level request timeout: let the provider finish its response.
+    # A fresh client is created for every attempt so failed transports are not reused.
+    return genai.Client(api_key=key)
 
 
 def _model_routes(task: str) -> list[tuple[str, str]]:
@@ -115,6 +114,8 @@ def _model_routes(task: str) -> list[tuple[str, str]]:
         "narration": [("gemini", "gemini-3.8-flash"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
         "storyboard": [("gemini", "gemini-3.8-flash"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
         "image_prompt": [("gemini", "gemini-3.5-flash-lite"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
+        "image_prompt_review": [("nvidia", "nvidia/nemotron-3.5-super-vl-120b-a12b"), ("gemini", "gemini-3.8-flash")],
+        "image_prompt_revision": [("gemini", "gemini-3.5-flash-lite"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
         "qa": [("nvidia", "nvidia/nemotron-3.5-super-vl-120b-a12b"), ("gemini", "gemini-3.8-flash")],
     }
     configured = {
@@ -127,9 +128,10 @@ def _model_routes(task: str) -> list[tuple[str, str]]:
     return routes
 
 def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict, str]:
-    """Try two task-fit models; retry transient failures three times at fixed 10s intervals.
+    """Try task-fit models with no request timeout and immediate error retries.
 
-    Each request is capped at 60s. Permanent HTTP errors skip the model immediately.
+    Transient errors get three immediate attempts per model; permanent HTTP errors
+    switch to the next model immediately. After three failures, switch providers.
     """
     routes = _model_routes(task)
     if not any(os.getenv(name, "").strip() for name in ("GEMINI_API_KEY", "NVIDIA_API_KEY")):
@@ -174,7 +176,6 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                                 {"role": "user", "content": prompt}],
                                 "temperature": 0.7, "top_p": 0.9, "max_tokens": 12000,
                                 "response_format": {"type": "json_object"}},
-                            timeout=(60, 60),
                         )
                         response.raise_for_status()
                         payload = response.json()
@@ -204,8 +205,8 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                         print(f"MODEL_{label}_PERMANENT_ERROR_SKIP_MODEL:", provider, model, status, flush=True)
                         break
                     if attempt < 3:
-                        print(f"MODEL_{label}_RETRY_WAIT: 10 seconds before attempt {attempt + 1}", flush=True)
-                        time.sleep(10)
+                        print(f"MODEL_{label}_IMMEDIATE_RETRY:", provider, model,
+                              "next_attempt", attempt + 1, flush=True)
                 finally:
                     if client is not None:
                         close = getattr(client, "close", None)
@@ -219,7 +220,6 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                   "after failure or 3 failed attempts", flush=True)
         if cycle < max_circles:
             print(f"MODEL_{label}_ALL_ROUTES_FAILED_RESTARTING_CIRCLE:", cycle, flush=True)
-            time.sleep(10)
     raise RuntimeError(f"All configured model routes failed for {label} after {max_circles} bounded circles.")
 
 
