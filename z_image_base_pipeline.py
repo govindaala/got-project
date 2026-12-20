@@ -551,7 +551,7 @@ def record_topic_selection(script: dict) -> None:
     url = f"https://api.github.com/repos/{repo}/contents/data/published_science_topics.json"
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
     for attempt in range(3):
-        current = requests.get(url, headers=headers, params={"ref": "main"}, timeout=30)
+        current = requests.get(url, headers=headers, params={"ref": os.getenv("GITHUB_HISTORY_BRANCH", "science-topic-history")}, timeout=30)
         if current.status_code == 404:
             state, sha = {"published": [], "generated": []}, None
         else:
@@ -624,7 +624,7 @@ def record_published_topic(script: dict, facebook_video_id: str) -> None:
             "science_subbranch": script.get("science_subbranch", "")
         })
         state["published"] = history
-        body = {"message": "Record published science Reel topic", "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"), "branch": "main"}
+        body = {"message": "Record published science Reel topic", "content": base64.b64encode(json.dumps(state, ensure_ascii=False, indent=2).encode("utf-8")).decode("ascii"), "branch": os.getenv("GITHUB_HISTORY_BRANCH", "science-topic-history")}
         if sha: body["sha"] = sha
         saved = requests.put(url, headers=headers, json=body, timeout=30)
         if saved.status_code in (409, 422) and attempt < 2:
