@@ -1,0 +1,99 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Vertical 9:16 framing. Full-bleed vertical format, absolutely no text of any kind, no letters, numbers, labels, captions, titles, legends, logos, watermarks, borders, or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain, or lens flare. Simple even explanatory lighting with a restrained color palette.",
+    "continuity_guide": "Maintain a consistent 3D vector and isometric educational illustration aesthetic across all scenes. Use clean matte textures, soft pastel and neutral color palettes with clear focal highlights, and uniform vertical 9:16 composition. Ensure smooth visual transitions between animal anatomy, digital DNA animations, laboratory workspaces, and rural agricultural settings.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A clean 3D educational illustration of an indigenous black pig standing on a simple matte green pasture surface under even soft daylight. The pig has distinctive physical features including dark skin, large drooping ears, and a broad face. Close-up shot with a vertical 9:16 framing. The foreground shows stylized grass blades, the midground features the centered pig in profile, and the background is a solid soft neutral sky. Matte surfaces, restrained natural color palette, simple explanatory lighting, absolutely no text, numbers, labels, or UI elements."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_1_2",
+        "image_prompt": "An isometric 3D educational diagram of glowing DNA double helix strands spinning slowly against a dark matte navy background. Vertical 9:16 framing. The foreground features floating abstract nucleotide base pairs, the midground displays intersecting and rotating double helix structures, and the background consists of a subtle dark grid pattern. Matte surfaces, restrained color palette of blues and teals, clean even illumination without lens flare, completely free of any text, letters, or numbers."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_2_1",
+        "image_prompt": "An isometric 3D architectural illustration of a modern agricultural research laboratory building situated within a green structured campus. Vertical 9:16 framing. The foreground shows minimalist trees and a clean paved walkway, the midground displays the clean-lined institutional building with large glass windows and matte panels, and the background presents rolling green hills under an even bright sky. Matte surfaces, restrained natural color palette, simple even lighting, absolutely no text, labels, or logos."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A 3D educational cross-section illustration of molecular biologists working at a clean workstation inside a laboratory. Vertical 9:16 framing. The foreground features stylized scientific apparatus on a white desk, the midground shows stylized researchers examining large computer screens displaying colorful genomic sequence line graphs, and the background is a muted laboratory interior wall. Matte surfaces, clean background, restrained color palette, even explanatory lighting, absolutely no text, numbers, or UI elements."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_3_1",
+        "image_prompt": "An isometric 3D infographic illustration representing digital data submission workflows on a virtual portal interface. Vertical 9:16 framing. The foreground features stacked abstract data blocks, the midground displays a sleek stylized computer monitor interface showing organized hierarchical sequence nodes and flow lines, and the background is a clean solid neutral panel. Matte surfaces, restrained color palette of blues and grays, simple even lighting, absolutely no readable text, letters, numbers, or watermarks."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_3_2",
+        "image_prompt": "A 3D educational globe illustration showing interconnected glowing data nodes and communication pathways around a stylized earth sphere. Vertical 9:16 framing. The foreground features floating geometric nodes, the midground highlights the rotating globe with clean continent shapes and connecting light arcs, and the background is a deep matte dark blue void. Matte surfaces, restrained color palette, even explanatory illumination, completely free of any text, labels, or borders."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_4_1",
+        "image_prompt": "An isometric 3D map illustration of India highlighting the eastern regional boundaries with distinct color coding. Vertical 9:16 framing. The foreground shows a clean floor plane, the midground features a stylized 3D topographical map with a highlighted state territory glowing softly in a contrasting hue, and the background is a flat neutral matte backdrop. Matte surfaces, clean background, restrained color palette, even lighting, absolutely no text, state names, or numbers."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_4_2",
+        "image_prompt": "A detailed 3D educational illustration focusing on the unique facial morphology of an indigenous black pig. Vertical 9:16 framing. The foreground features blurred organic ground textures, the midground presents the pig's head in clear detail showing matte black skin, large drooping ears, and a broad snout, and the background is a soft neutral out-of-focus green. Matte surfaces, restrained natural color palette, simple even lighting, completely devoid of any text or labels."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "shot_5_1",
+        "image_prompt": "An isometric 3D illustrative scene depicting a rural agricultural setting in northeastern India with a farmer tending to livestock. Vertical 9:16 framing. The foreground shows a clean wooden fence structure, the midground features a stylized farmer figure interacting with animals on a farm yard, and the background consists of simplified rustic sheds and green foliage. Matte surfaces, clean background, restrained earthy color palette, even explanatory lighting, absolutely no text or watermarks."
+      },
+      {
+        "scene_no": 10,
+        "shot_id": "shot_5_2",
+        "image_prompt": "A 3D educational illustration of multiple black pigs feeding peacefully within a sustainable rural farm enclosure. Vertical 9:16 framing. The foreground shows stylized feed troughs and straw mats, the midground displays the animals grazing calmly on level ground, and the background features minimalist wooden fencing and soft green hills. Matte surfaces, clean background, restrained natural color palette, simple even illumination, absolutely no text or numbers."
+      },
+      {
+        "scene_no": 11,
+        "shot_id": "shot_6_1",
+        "image_prompt": "A 3D cutaway cross-section illustration of an advanced agricultural biotechnology laboratory environment. Vertical 9:16 framing. The foreground features clean lab counters with geometric sample tubes, the midground shows a scientist character working beside precision genetic sequencing instruments, and the background displays organized shelving units. Matte surfaces, clean background, restrained color palette, even lighting, completely free of any text, letters, or logos."
+      },
+      {
+        "scene_no": 12,
+        "shot_id": "shot_6_2",
+        "image_prompt": "An isometric 3D data visualization diagram showing multi-layered genomic sequencing charts and climate adaptability metric bars. Vertical 9:16 framing. The foreground features floating analytical data planes, the midground displays interconnected geometric graphs representing productivity and stress resistance metrics, and the background is a solid matte dark panel. Matte surfaces, restrained color palette, even explanatory lighting, absolutely no text, numbers, or UI elements."
+      },
+      {
+        "scene_no": 13,
+        "shot_id": "shot_7_1",
+        "image_prompt": "An isometric 3D conference room illustration with researchers analyzing analytical data reports around a table. Vertical 9:16 framing. The foreground shows the edge of a clean conference table, the midground features stylized researcher figures interacting with physical and digital charts, and the background is a minimalist office wall with neutral panels. Matte surfaces, clean background, restrained color palette, even lighting, absolutely no text or documents with legible characters."
+      },
+      {
+        "scene_no": 14,
+        "shot_id": "shot_7_2",
+        "image_prompt": "A 3D illustrative scene showing a herd of pigs traversing varied natural terrain and seasonal environmental zones. Vertical 9:16 framing. The foreground features stylized rocks and patch grass, the midground displays animals moving across undulating terrain representing diverse climates, and the background is a gradient sky dome. Matte surfaces, clean background, restrained natural color palette, simple even illumination, completely devoid of any text or watermarks."
+      },
+      {
+        "scene_no": 15,
+        "shot_id": "shot_8_1",
+        "image_prompt": "A close-up 3D educational diagram of high-precision scientific sequencing machinery executing genetic analysis. Vertical 9:16 framing. The foreground shows sleek metallic housing edges, the midground features internal mechanical and optical components with subtle indicator lights, and the background is a clean neutral laboratory wall. Matte surfaces, clean background, restrained color palette, even lighting, absolutely no text, numbers, or brand logos."
+      },
+      {
+        "scene_no": 16,
+        "shot_id": "shot_8_2",
+        "image_prompt": "An isometric 3D architectural illustration of a modern research facility hallway symbolizing scientific progress and milestones. Vertical 9:16 framing. The foreground shows a clean geometric floor pattern, the midground features symmetrical corridor walls with minimalist architectural panels and soft recessed lighting strips, and the background leads to an open illuminated threshold. Matte surfaces, clean background, restrained color palette, even lighting without lens flare, absolutely no text or signs."
+      },
+      {
+        "scene_no": 17,
+        "shot_id": "shot_9_1",
+        "image_prompt": "A 3D educational character illustration of a smiling Indian farmer standing inside a lush green agricultural field. Vertical 9:16 framing.The foreground shows stylized green crop leaves, the midground features the friendly farmer character gesturing positively, and the background displays rolling green farmland under a bright overcast sky. Matte surfaces, clean background, restrained natural color palette, simple even lighting, completely free of any text, badges, or watermarks."
+      },
+      {
+        "scene_no": 18,
+        "shot_id": "shot_9_2",
+        "image_prompt": "An abstract 3D infographic illustration featuring engagement concept symbols such as a stylized comment bubble icon on a textured science background. Vertical 9:16 framing. The foreground features floating geometric particle elements, the midground displays a centered clean-lined minimalist chat icon floating above a data surface, and the background is a solid matte neutral gradient. Matte surfaces, clean background, restrained color palette, even lighting, absolutely no text, letters, numbers, or UI elements."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
