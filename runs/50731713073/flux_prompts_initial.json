@@ -1,0 +1,69 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare.",
+    "continuity_guide": "Maintain a consistent high-tech educational aesthetic with matte textures, simple even lighting, and a restrained color palette featuring neutral greys, soft blues, and subtle glowing accents for energy pathways. Vertical 9:16 framing throughout.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot1",
+        "image_prompt": "A vertical 9:16 isometric 3D educational infographic scene showing a modern electric vehicle driving along a clean highway at sunset, transitioning smoothly into a glowing smartphone and portable electronic devices. The foreground features a minimalist asphalt road, the midground displays the sleek vehicle and devices with soft energy lines, and the background is a clean solid muted studio wall. Matte surfaces, restrained neutral color palette, simple even explanatory lighting, completely devoid of any text, labels, numbers, or UI elements."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot2",
+        "image_prompt": "A vertical 9:16 microscopic illustrative 3D cutaway cross-section showing sharp, needle-like lithium dendrite structures growing dangerously inside a battery cell component. The foreground displays textured electrolyte layers, the midground highlights jagged crystalline spikes pushing through the barrier, and the background is a clean neutral studio backdrop. Matte surfaces, restrained color palette with subtle red accent lighting on the spikes, simple even explanatory illumination, completely free of any text, letters, numbers, watermarks, or user interface overlays."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot1",
+        "image_prompt": "A vertical 9:16 animated 3D cutaway cross-section of a lithium battery during the charging cycle, revealing tiny lithium crystals forming and expanding within the solid electrolyte layer. The foreground shows smooth cathode and anode blocks, the midground presents growing crystalline structures embedded in the electrolyte matrix, and the background is a clean neutral matte plane. Matte surfaces, restrained cool color palette, simple even explanatory lighting, strictly no text, labels, captions, logos, or graphic UI elements."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot2",
+        "image_prompt": "A vertical 9:16 illustrative 3D educational diagram highlighting a short circuit spark inside a damaged battery separator membrane. The foreground features ruptured structural layers, the midground displays a controlled energy discharge spark between electrodes, and the background consists of a clean matte studio surface. Matte surfaces, restrained color palette with soft orange glow accents, simple even explanatory lighting, completely devoid of any text, numbers, letters, watermarks, or interface graphics."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot1",
+        "image_prompt": "A vertical 9:16 isometric 3D educational scene depicting scientists in a modern laboratory analyzing battery components and microscopic structures on glowing digital screens. The foreground shows stylized scientific instruments, the midground features researchers examining detailed battery cross-sections, and the background is a clean uncluttered laboratory wall. Matte surfaces, restrained neutral color palette, simple even explanatory lighting, absolutely no text, letters, numbers, captions, logos, or UI elements."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot2",
+        "image_prompt": "A vertical 9:16 isometric 3D educational diagram representing a published research paper concept on synergistic electrode co-design for solid-state batteries. The foreground features structured molecular models, the midground displays interactive layered battery schematics, and the background is a clean matte plane. Matte surfaces, restrained professional color palette, simple even explanatory lighting, completely devoid of any readable text, titles, legends, numbers, watermarks, or user interface elements."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot1",
+        "image_prompt": "A vertical 9:16 illustrative 3D diagram showing sulfide electrolyte particles coated uniformly with a thin protective layer of iodine. The foreground displays individual spherical particles, the midground presents a close-up cutaway of the uniform chemical coating layer, and the background is a clean neutral studio backdrop. Matte surfaces, restrained palette with soft purple and blue tones, simple even explanatory lighting, completely free of any text, labels, numbers, or UI elements."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot2",
+        "image_prompt": "A vertical 9:16 close-up microscopic 3D animation showing a chemical reaction between an iodine coating and nascent lithium atoms neutralizing potential dendrites. The foreground features active atomic layers, the midground highlights peaceful chemical binding neutralizing sharp spikes, and the background is a clean matte studio wall. Matte surfaces, restrained color palette, simple even explanatory lighting, strictly no text, letters, numbers, captions, watermarks, or user interface graphics."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot1",
+        "image_prompt": "A vertical 9:16 clean orderly lithium deposition simulation showing a smooth uniform interface without any dendrite spikes forming. The foreground displays flat electrode surfaces, the midground presents harmonious ionic flow across the solid electrolyte interface, and the background consists of a clean neutral studio plane. Matte surfaces, restrained professional color palette, simple even explanatory lighting, completely devoid of any text, labels, numbers, or UI elements."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot2",
+        "image_prompt": "A vertical 9:16 isometric 3D laboratory setup showing precise pressure testing equipment for solid-state battery pouch cells. The foreground features specialized mechanical clamp models, the midground displays a pristine battery pouch under controlled low stack pressure, and the background is a clean matte laboratory wall. Matte surfaces, restrained neutral color palette, simple even explanatory lighting, completely free of any text, letters, numbers, watermarks, or interface elements."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_shot1",
+        "image_prompt": "A vertical 9:16 futuristic 3D battery pack glowing with high energy efficiency indicators and long-lasting durability graphics. The foreground shows dense internal cell packs, the midground highlights seamless energy distribution pathways, and the background is a clean neutral studio backdrop. Matte surfaces, restrained palette with soft teal energy glows, simple even explanatory lighting, absolutely no text, letters, numbers, captions, logos, or UI elements."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_shot2",
+        "image_prompt": "A vertical 9:16 futuristic 3D scene of electric cars charging wirelessly and high-tech portable devices operating seamlessly in a clean modern smart city. The foreground shows minimalist architectural elements, the midground displays clean electric vehicles and devices interacting with power grids, and the background is a simplified skyline. Matte surfaces, restrained professional color palette, simple even explanatory lighting, completely devoid of any text, letters, numbers, watermarks, or UI components."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
