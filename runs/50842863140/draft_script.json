@@ -1,0 +1,36 @@
+{
+  "topic": "कृषि, पशु एवं खाद्य विज्ञान",
+  "title": "यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक",
+  "narration": "क्या आप जानते हैं कि एक विशेष प्रकार के यीस्ट में आनुवंशिक बदलाव करके सेहतमंद वसा की मात्रा को कई गुना बढ़ाया जा सकता है? हाल ही में हुए वैज्ञानिक शोध में एपीट्रीचम ब्रैसिका नामक यीस्ट पर काम किया गया है। इस अध्ययन के अनुसार वैज्ञानिकों ने खेती की स्थितियों को बेहतर बनाने के लिए बेयसियन ऑप्टिमाइजेशन तकनीक का इस्तेमाल किया। इसके अलावा उन्होंने इस नए यीस्ट में आनुवंशिक इंजीनियरिंग की प्रक्रिया भी स्थापित की। इन दोनों रणनीतियों का मुख्य उद्देश्य लिनोलेइक एसिड और अल्फा लिनोलेइक एसिड जैसे आवश्यक ओमेगा तीन फैटी एसिड की मात्रा को बढ़ाना था। मूल रूप से इस यीस्ट में अल्फा लिनोलेइक एसिड कुल फैटी एसिड का मात्र शून्य दशमलव चार प्रतिशत था। लेकिन खेती की अनुकूलित परिस्थितियों के कारण यह बढ़कर छह दशमलव छह प्रतिशत हो गया। इसके बाद जब इसमें आनुवंशिक इंजीनियरिंग की गई तो यह मात्रा बढ़कर बीस दशमलव नौ प्रतिशत तक पहुँच गई। वैज्ञानिकों ने यह भी पाया कि पंद्रह डिग्री सेल्सियस तापमान पर बायोएक्टर में उगाने पर यह यीस्ट अच्छी मात्रा में फैटी एसिड का उत्पादन कर सकता है। यह खोज भविष्य में पौधों पर आधारित खाद्य पदार्थों के निर्माण और टिकाऊ पोषण स्रोतों को विकसित करने में बेहद मददगार साबित हो सकती है।",
+  "caption": "यीस्ट में ओमेगा-3 वसा बढ़ाने की नई तकनीक | पौधों पर आधारित खाद्य विकल्पों के लिए टिकाऊ पोषण समाधान | आपकी क्या राय है? | #ओमेगा3 #खाद्यविज्ञान #कृषि_विज्ञान #जी, #ScienceNews #Omega3 #FoodTech #Biology",
+  "hashtags": [
+    "#ओमग3",
+    "#खदयवजञन",
+    "#कष_वजञन",
+    "#जववजञन",
+    "#ScienceNews",
+    "#Omega3",
+    "#FoodTech",
+    "#Biology"
+  ],
+  "seo_keywords": [
+    "omega-3 production in yeast",
+    "Apiotrichum brassicae",
+    "microbial lipids",
+    "Bayesian optimization",
+    "genetic engineering",
+    "plant-based meat analogs",
+    "fatty acid optimization"
+  ],
+  "source_notes": "The study investigates machine learning-assisted optimization and genetic engineering of the yeast Apiotrichum brassicae to increase omega-3 fatty acid production for sustainable food applications, published in npj Science of Food in December 2026.",
+  "source_urls": [
+    "https://www.nature.com/articles/s41538-026-01283-8"
+  ],
+  "visual_search_queries": [],
+  "science_branch_id": "agriculture_food",
+  "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+  "science_subbranch": "खाद्य प्रसंस्करण",
+  "model_used": "gemini-3.5-flash-lite",
+  "narration_word_count": 203,
+  "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words"
+}
