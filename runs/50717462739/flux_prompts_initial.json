@@ -1,0 +1,99 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes. Full-bleed vertical 9:16 framing. Absolutely NO text of any kind: no letters, numbers, labels, captions, titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare.",
+    "continuity_guide": "Maintain a consistent matte color palette across all scenes with deep navy and slate grey backgrounds, accented by glowing cyan, soft amber, and muted white geometric elements. Ensure lighting is uniform, soft, and shadowless, characteristic of high-end educational 3D vector animations.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic shot of a dark space filled with chaotic, random glowing dots and data points swirling around randomly in a vast multidimensional void. The foreground features scattered tiny cyan particles, the midground displays a dense turbulent cloud of disorganized white nodes, and the background is a smooth matte dark slate gray gradient surface. The lighting is simple, even, and shadowless, illuminating the chaotic motion evenly across the frame. The color palette relies on muted dark blues, soft cyan highlights, and pale gray matte surfaces."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic shot showing random glowing points slowly aligning into a subtle geometric grid structure against a dark matte background. The foreground has fading unstructured particles, the midground features glowing nodes snapping into neat intersecting grid lines, and the background consists of a clean matte navy plane. The lighting is flat, even, and explanatory, highlighting the emergence of order without harsh shadows. The color palette uses matte navy blue, clean white geometric structures, and soft amber accents for the aligning grid."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic portrait of mathematicians working together on complex chalkboard equations in a university lab setting. The foreground displays minimalist desk outlines, the midground features stylized 3D illustrative figures of researchers collaborating near a large matte blackboard covered in abstract mathematical curves, and the background is a neutral matte gray laboratory wall. The lighting is bright, even, and diffuse, casting no harsh shadows. The color palette is restrained, featuring slate gray, muted wood tones, and soft chalk-white lines."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic close-up shot of mathematical proofs and symbols glowing softly on a dark screen or chalkboard surface. The foreground shows crisp edge details of abstract algebraic curves, the midground exhibits dense layers of mathematical symbols glowing in soft cyan, and the background is a matte dark blue plane. The lighting is even and completely shadowless, designed for maximum clarity. The color palette is strictly restrained to deep navy blue, matte black, and glowing cyan white lines."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic portrait representation of a mathematician inspired by historical archives, rendered in a clean geometric 3D style. The foreground features a minimalist desk surface with a matte finish, the midground displays a stylized 3D bust of a scholar with neutral expression against a plain background, and the background is a flat matte charcoal wall. The lighting is soft, even, and omnidirectional with zero dramatic rim light. The color palette uses muted charcoal, soft beige, and understated navy tones."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic shot of a vintage 1990s style digital clock and abstract retro computer interface overlaying mathematical equations. The foreground features minimalist pixelated grid lines, the midground shows a clean 3D render of retro computer housing combined with mathematical curves, and the background is a solid matte dark teal plane. The lighting is simple, even, and shadowless. The color palette utilizes muted teal, pale amber digital accents, and matte gray surfaces."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic animation showing random points connecting with thin lines in a complex multidimensional network. The foreground contains floating scattered data debris, the midground features an intricate web of interconnected glowing nodes forming multidimensional clusters, and the background is a dark matte indigo backdrop. The lighting is flat, even, and explanatory with no cinematic lens effects. The color palette consists of deep indigo, soft white connection lines, and pale blue nodes."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic render of a smooth convex geometric shape like an ellipsoid emerging from a cloud of disorganized particles. The foreground shows fading grey particle dust, the midground features a solid, smooth golden-yellow ellipsoid cleanly cutting through the particle cloud, and the background is a matte dark navy void. The lighting is even and diffused across all surfaces, ensuring clear visibility of the convex form. The color palette features matte dark navy, soft grey, and warm golden yellow."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic clean geometric diagram demonstrating a convex shape like a sphere with a straight line connecting two interior points staying completely inside. The foreground features clean framing space, the midground displays a translucent matte sphere with a bright contrasting internal straight line segment, and the background is a solid matte light gray plane. The lighting is bright, even, and shadowless. The color palette is minimal, utilizing matte light gray, translucent cyan, and a bold coral red interior line."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic interactive animation view of a line moving across a smooth convex ellipsoid, showing the segment staying entirely inside the solid shape. The foreground has subtle alignment vectors, the midground presents a clean matte ellipsoid with an internal moving line segment highlighted clearly, and the background is a matte neutral gray canvas. The lighting is uniform and shadowless for clarity. The color palette includes matte gray, soft white, and vibrant teal for the active interior segment."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic scatter plot of dense, completely chaotic gray and red dots with zero visible pattern or order. The foreground features scattered individual points, the midground displays a high-density cloud of disordered gray dots interspersed with random red points, and the background is a flat matte black plane. The lighting is flat and even across the entire scatter field. The color palette is restricted to matte black, neutral gray, and flat muted red."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_2",
+        "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic close-up view of a messy cluster of random data nodes showing high entropy and disorder. The foreground features out-of-focus solitary data specks, the midground shows a jagged, highly irregular clump of intersecting lines and random nodes, and the background is a dark matte charcoal surface. The lighting is even and completely shadowless. The color palette consists of dark charcoal, pale gray, and muted rust orange dots."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_1",
+        "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic transition animation where chaotic dots suddenly snap into a glowing, beautiful geometric symmetry. The foreground shows dispersing chaotic debris, the midground reveals precise symmetrical polygons snapping into alignment, and the background is a clean matte deep blue plane. The lighting is uniform, flat, and explanatory. The color palette uses deep matte blue, clean white geometry, and soft cyan alignment flashes."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_2",
+        "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic showing a glowing, highly intricate multidimensional geometric lattice representing hidden order in complex data. The foreground features minimalist grid guidelines, the midground displays a complex recursive polyhedral lattice structure with matte surfaces, and the background is a solid matte dark indigo field. The lighting is even, diffuse, and shadowless. The color palette is clean, featuring dark indigo, matte white surfaces, and glowing soft blue edges."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_8_1",
+        "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic showing advanced algorithmic calculations scrolling across a dark screen with geometric wireframes highlighting specific zones. The foreground features faint grid lines, the midground displays stacked layers of transparent computational planes and wireframe polyhedra, and the background is a matte dark slate background. The lighting is flat, even, and shadowless. The color palette consists of matte slate, clean white lines, and muted cyan highlights."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_8_2",
+        "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic of an isolated, perfectly structured golden convex polyhedron standing out clearly from a dark background of tiny grey debris dots. The foreground features scattered tiny grey matte dots, the midground presents a flawless matte golden polyhedron with crisp clean edges, and the background is a solid matte dark gray plane. The lighting is even, diffuse, and shadowless. The color palette utilizes matte dark gray, tiny grey specks, and a rich matte golden yellow."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "shot_9_1",
+        "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic futuristic digital dashboard showing interconnected nodes and data streams flowing seamlessly. The foreground has clean geometric boundary lines, the midground displays a structured network of nodes and connecting pathways rendered in matte surfaces, and the background is a flat matte deep blue canvas. The lighting is uniform, bright, and shadowless. The color palette features matte deep blue, clean white nodes, and soft teal data streams."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "shot_9_2",
+        "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic vibrant digital landscape of geometric pathways and light bridges extending into a clean horizon, symbolizing future research paths. The foreground features a structured starting platform made of matte blocks, the midground displays receding geometric pathways and ascending lattice bridges, and the background is a clean matte horizon line. The lighting is flat, even, and shadowless across the entire scene. The color palette utilizes matte indigo, clean white paths, and soft amber horizon highlights."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
