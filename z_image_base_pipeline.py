@@ -601,52 +601,110 @@ def qa_script(script: dict, research: dict) -> dict:
 
 
 def discover_unique_script(published_history: list[dict] | None = None) -> tuple[dict, dict]:
+    """Resume saved Exa research and approved script instead of restarting completed stages."""
     history = published_history or []
+    checkpoint_dir = OUT / "checkpoints"
+    checkpoint_dir.mkdir(parents=True, exist_ok=True)
+    research_path = checkpoint_dir / "00_topic_research.json"
+    script_path = checkpoint_dir / "00_approved_script.json"
+
+    def save(path: Path, value: dict) -> None:
+        temporary = path.with_suffix(path.suffix + ".tmp")
+        temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
+        temporary.replace(path)
+        print("CHECKPOINT_SAVED:", path.name, flush=True)
+
+    def persist_history(script: dict) -> None:
+        try:
+            record_topic_selection(script)
+        except Exception as history_exc:
+            message = str(history_exc).lower()
+            if "already exists in generated-topic history" in message:
+                raise
+            OUT.mkdir(parents=True, exist_ok=True)
+            pending = {
+                "title": script.get("title", ""),
+                "topic": script.get("topic", ""),
+                "source_urls": script.get("source_urls", []),
+                "error": f"{type(history_exc).__name__}: {str(history_exc)[:300]}",
+                "status": "history_write_pending",
+            }
+            (OUT / "topic_history_pending.json").write_text(
+                json.dumps(pending, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+            script["topic_history_pending"] = True
+            print("TOPIC_HISTORY_WRITE_PENDING_CONTINUING_WITH_APPROVED_SCRIPT:",
+                  pending["error"], flush=True)
+
+    # If script QA had already completed, only finish the pending history write.
+    if script_path.is_file() and research_path.is_file():
+        saved = json.loads(script_path.read_text(encoding="utf-8"))
+        research, script = saved["research"], saved["script"]
+        if not saved.get("history_saved", False):
+            try:
+                persist_history(script)
+            except Exception as exc:
+                if "already exists in generated-topic history" not in str(exc).lower():
+                    raise
+                print("TOPIC_HISTORY_ALREADY_SAVED_BEFORE_RESTART:", script.get("title", ""), flush=True)
+            saved["history_saved"] = True
+            save(script_path, saved)
+        print("CHECKPOINT_RESUMED: approved research and script; no earlier step restarted", flush=True)
+        return research, script
+
     last = None
-    rejected_candidates = []
     attempted_branches = set()
+    rejected_candidates = []
     for attempt in range(5):
         try:
-            excluded = [{"topic": x.get("topic", ""), "title": x.get("title", ""),
-                         "source_urls": x.get("source_urls", [])}
-                        for x in history if isinstance(x, dict)] + rejected_candidates
-            selected_branch = choose_science_branch(history, attempted_branches)
-            attempted_branches.add(selected_branch["science_branch_id"])
-            print("SCIENCE_BRANCH_SELECTED:", selected_branch["science_branch"], "/", selected_branch["science_subbranch"], flush=True)
-            research = exa_topic(excluded, selected_branch)
-            research = review_research(research)
+            if research_path.is_file():
+                research = json.loads(research_path.read_text(encoding="utf-8"))
+                print("CHECKPOINT_RESUMED: Exa research and evidence review", flush=True)
+            else:
+                excluded = [{"topic": x.get("topic", ""), "title": x.get("title", ""),
+                             "source_urls": x.get("source_urls", [])}
+                            for x in history if isinstance(x, dict)] + rejected_candidates
+                selected_branch = choose_science_branch(history, attempted_branches)
+                attempted_branches.add(selected_branch["science_branch_id"])
+                print("SCIENCE_BRANCH_SELECTED:", selected_branch["science_branch"],
+                      "/", selected_branch["science_subbranch"], flush=True)
+                research = exa_topic(excluded, selected_branch)
+                research = review_research(research)
+                save(research_path, research)
+
+            # Script and final QA can be retried using the exact same saved research.
             script = make_script(research, history)
             script = qa_script(script, research)
+            save(script_path, {"research": research, "script": script, "history_saved": False})
             try:
-                record_topic_selection(script)
+                persist_history(script)
             except Exception as history_exc:
-                # A duplicate is a content rejection, not a persistence outage.
                 if "already exists in generated-topic history" in str(history_exc).lower():
-                    raise
-                # A persistence outage must never discard an already researched and QA-approved script.
-                OUT.mkdir(parents=True, exist_ok=True)
-                pending = {
-                    "title": script.get("title", ""),
-                    "topic": script.get("topic", ""),
-                    "source_urls": script.get("source_urls", []),
-                    "error": f"{type(history_exc).__name__}: {str(history_exc)[:300]}",
-                    "status": "history_write_pending",
-                }
-                (OUT / "topic_history_pending.json").write_text(
-                    json.dumps(pending, ensure_ascii=False, indent=2), encoding="utf-8"
-                )
-                script["topic_history_pending"] = True
-                print("TOPIC_HISTORY_WRITE_PENDING_CONTINUING_WITH_APPROVED_SCRIPT:", pending["error"], flush=True)
+                    script_path.unlink(missing_ok=True)
+                    research_path.unlink(missing_ok=True)
+                    rejected_candidates.extend(
+                        str(x.get("title", "")) for x in research.get("results", []) if x.get("title")
+                    )
+                    print("DUPLICATE_TOPIC_REJECTED: clearing only rejected candidate checkpoints", flush=True)
+                    continue
+                raise
+            save(script_path, {"research": research, "script": script, "history_saved": True})
             return research, script
         except Exception as exc:
             last = exc
-            print("TOPIC_DISCOVERY_RETRY:", attempt + 1, type(exc).__name__, str(exc)[:220], flush=True)
+            print("SCRIPT_STAGE_RETRY_USING_SAVED_RESEARCH:", attempt + 1,
+                  type(exc).__name__, str(exc)[:220], flush=True)
             if "previously published" in str(exc).lower() or "near-duplicate" in str(exc).lower():
-                rejected_candidates.extend(str(x.get("title", "")) for x in research.get("results", [])
-                                           if x.get("title")) if "research" in locals() else None
+                research_path.unlink(missing_ok=True)
+                script_path.unlink(missing_ok=True)
+                rejected_candidates.extend(
+                    str(x.get("title", "")) for x in research.get("results", [])
+                    if isinstance(x, dict) and x.get("title")
+                ) if "research" in locals() else None
+                continue
             if attempt < 4:
-                time.sleep(10)
-    raise RuntimeError("Could not discover a new, non-duplicate science topic and valid narration after 5 fresh research rounds.") from last
+                time.sleep(5)
+    raise RuntimeError("Could not complete the script/QA stage using the saved research after 5 attempts.") from last
 
 def nasa_items(query: str, media_type: str, page: int = 1):
     data = get_json(NASA_SEARCH, params={"q": query, "media_type": media_type, "page_size": 100, "page": page})
