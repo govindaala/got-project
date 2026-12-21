@@ -1,0 +1,45 @@
+{
+  "topic": "competition belief over reward human ai",
+  "title": "इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई",
+  "narration": "क्या आपको पता है कि किसी प्रतियोगिता में तुरंत मिलने वाला बड़ा इनाम अक्सर हमारे सबसे अच्छे फैसले को बिगाड़ सकता है? हाल ही में नेचर कंप्यूटेशनल साइंस में पब्लिश एक दिलचस्प शोध में वैज्ञानिकों ने इस बात का खुलासा किया है कि इंसान और कृत्रिम बुद्धिमत्ता दोनों ही रणनीतिक मुकाबलों के दौरान किस तरह से गलतियां करते हैं। शोधकर्ताओं ने एक नया दो खिलाड़ियों वाला कॉम्पिटेटीव गेम डिजाइन किया था जिसमें एक खास रणनीति छिपी थी। इस खेल के नियम ऐसे थे कि जो कदम देखने में सबसे ज्यादा फायदेमंद लगता था और जिससे तुरंत सबसे बड़ा इनाम मिल सकता था, वह असल में लंबे समय की जीत के लिए सही रणनीति नहीं था। इस स्थिति का सामना करने वाले खिलाड़ियों को अपनी चालें बहुत सोच-समझकर चलनी पड़ती थीं। वैज्ञानिक अध्ययन के दौरान जब इंसानों और मशीनों को इस खेल में उतारा गया तो एक हैरान करने वाली बात सामने आई। खिलाड़ियों के पास खेल को समझने की अच्छी समझ थी और वे अपने विरोधियों की सोच का अंदाजा भी लगा पा रहे थे, फिर भी वे बड़े इनाम के लालच से खुद को नहीं बचा पाए। इनाम की चमक इतनी तेज होती है कि वह इंसान के दिमाग की रणनीतिक सोच पर भारी पड़ जाती है। खिलाड़ी तुरंत मिलने वाले मुनाफे की तरफ आकर्षित हो जाते हैं और अपनी सोच को सही से अपडेट नहीं कर पाते हैं। इस वजह से वे कई बार पिछड़ जाते हैं और मात खा जाते हैं। यह शोध हमें यह समझने में मदद करता है कि जब बात प्रतिस्पर्धा की हो तो हमारा दिमाग पुरस्कार की ओर ज्यादा आकर्षित होता है। भले ही हम तार्किक रूप से सब कुछ जानते हों, लेकिन तुरंत मिलने वाले लाभ का आकर्षण हमारी समझ को सीमित कर देता है। भविष्य में और निष्पक्ष प्रणालियों को डिजाइन करने के लिए इस संज्ञानात्मक स्वभाव को समझना बहुत जरूरी है।",
+  "caption": "इनाम के चक्कर में इंसान और एआई कैसे खा जाते हैं मात? जानिए नए वैज्ञानिक शोध में छिपे इस दिलचस्प रहस्य के बारे में। क्या आपको लगता है कि तात्कालिक फायदा हमेशा सही होता है? अपने विचार कमेंट्स में साझा करें।",
+  "hashtags": [
+    "#वजञन",
+    "#सइस",
+    "#मनवजञन",
+    "#एआई",
+    "#social_behavioral_sciences",
+    "#ScienceNews",
+    "#TechTrends",
+    "#Research"
+  ],
+  "seo_keywords": [
+    "मानव और एआई प्रतियोगिता",
+    "रणनीतिक निर्णय शोध",
+    "इनाम और विश्वास का विज्ञान",
+    "नेचर कंप्यूटेशनल साइंस",
+    "मानव व्यवहार विज्ञान",
+    "मशीन लर्निंग और दिमाग",
+    "निर्णय लेने की प्रक्रिया",
+    "नवीनतम विज्ञान समाचार"
+  ],
+  "source_notes": "Thibaud Griessinger, Giorgio Coricelli, and Mehdi Khamassi developed a two-player competitive game with a strategic reverse-reward contingency, showing underperformance and belief-updating distortions due to high-payoff bias (Nature Computational Science, 2026).",
+  "source_urls": [
+    "https://www.nature.com/articles/s43588-026-01111-9"
+  ],
+  "visual_search_queries": [],
+  "science_branch_id": "social_behavioral_sciences",
+  "science_branch": "सामाजिक एवं व्यवहार विज्ञान",
+  "science_subbranch": "संचार विज्ञान",
+  "model_used": "gemini-3.5-flash-lite",
+  "narration_word_count": 311,
+  "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "verdict": "The script accurately and faithfully represents the research from Nature Computational Science regarding strategic reverse-reward contingency and high-payoff bias in human and AI competition, with no factual discrepancies or overstatements.",
+    "model_used": "gemini-3.5-flash-lite"
+  },
+  "topic_history_recorded": true
+}
