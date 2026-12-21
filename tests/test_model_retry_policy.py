@@ -77,19 +77,21 @@ class GeminiOnlyAlternatingRoutingTests(unittest.TestCase):
                     self.assertEqual(pipeline._model_routes(task), expected)
 
     def test_routes_do_not_depend_on_nvidia_or_other_provider_keys(self):
+        expected = [
+            ("gemini", "gemini-3.5-flash-lite"),
+            ("gemini", "gemini-3.5-flash"),
+        ]
         with patch.dict(os.environ, {
             "GEMINI_API_KEY": "g-key",
             "NVIDIA_API_KEY": "n-key",
             "ZAI_API_KEY": "z-key",
             "MISTRAL_API_KEY": "m-key",
         }, clear=True):
-            routes = [route for task in ("research_review", "narration", "storyboard",
-                      "image_prompt", "image_prompt_review", "image_prompt_revision", "qa")
-                      for route in pipeline._model_routes(task)]
-        self.assertEqual(routes, [
-            ("gemini", "gemini-3.5-flash-lite"),
-            ("gemini", "gemini-3.5-flash"),
-        ])
+            for task in ("research_review", "narration", "storyboard",
+                         "image_prompt", "image_prompt_review",
+                         "image_prompt_revision", "qa"):
+                with self.subTest(task=task):
+                    self.assertEqual(pipeline._model_routes(task), expected)
 
 
 if __name__ == "__main__":
