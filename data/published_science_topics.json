@@ -972,6 +972,19 @@
         "https://www.nature.com/articles/s41591-026-04764-1"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया",
+      "topic_category": "future-ocean-sponge-diversity",
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch": "समुद्री जीव विज्ञान",
+      "title": "भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया",
+      "selected_at": "2026-12-21T15:52:27.452716+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s42003-026-11522-z"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
