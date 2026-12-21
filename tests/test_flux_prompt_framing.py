@@ -155,6 +155,20 @@ class FluxPromptFramingTests(unittest.TestCase):
         self.assertNotIn("got-flux-images-${{ github.run_number }}", workflow)
         self.assertNotIn("got-chatterbox-voice-${{ github.run_number }}", workflow)
 
+    def test_kaggle_kernel_title_matches_unique_kernel_slug(self):
+        from pathlib import Path
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/space-reels-parallel-production.yml").read_text()
+        for prefix in ("got-flux-images", "got-chatterbox-voice"):
+            slug = prefix + '-${{ github.run_id }}-${{ github.run_attempt }}'
+            self.assertIn('--kernel-slug ' + slug + ' --title ' + slug, workflow)
+
+    def test_kaggle_runner_waits_until_uploaded_dataset_files_are_visible(self):
+        from pathlib import Path
+        runner = (Path(__file__).resolve().parents[1] / "scripts/run_kaggle_notebook.py").read_text()
+        self.assertIn('["kaggle","datasets","files",dataset]', runner)
+        self.assertIn("KAGGLE_DATASET_READY", runner)
+        self.assertIn("Kaggle dataset did not become visible", runner)
+
 
 if __name__ == "__main__":
     unittest.main()
