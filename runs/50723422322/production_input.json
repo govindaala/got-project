@@ -1,0 +1,1325 @@
+{
+  "script": {
+    "topic": "artificial intelligence powered medical imaging",
+    "title": "एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव",
+    "narration": "क्या आपको पता है कि हमारे शरीर की जीवित कोशिकाओं के भीतर चल रही रासायनिक प्रक्रियाओं को बिना किसी नुकसान के त्रिआयामी रूप में देखना अब संभव हो गया है? नेचर मेथड्स जर्नल में प्रकाशित एक नए शोध के अनुसार वैज्ञानिकों ने एक ऐसी उन्नत इमेजिंग तकनीक विकसित की है जो कृत्रिम बुद्धिमत्ता की मदद से जीवित कोशिकाओं के भीतर की गतिविधियों और चयापचय को एक साथ माप सकती है। अभी तक कोशिकाओं के भीतर होने वाली हलचल और उनके रासायनिक संगठन को अलग-अलग देखना बेहद कठिन था क्योंकि हर प्रक्रिया का पैमाना और तरीका अलग होता है। इस नई प्रणाली में डायनेमिक ऑप्टिकल कोहरेंस टोमोग्राफी और रमन स्कैटरिंग जैसी कई इमेजिंग विधियों को एक साथ जोड़ा गया है। इसके साथ ही इसमें एक विशेष कृत्रिम बुद्धिमत्ता आधारित सॉफ्टवेयर का इस्तेमाल किया गया है जो छवियों से शोर को हटाकर उन्हें बहुत साफ और सटीक बनाता है। वैज्ञानिकों का यह मॉडल कोशिकाओं को बिना किसी कृत्रिम रंग या लेबल के सीधे स्कैन कर सकता है जिससे उनके अंदरूनी हिस्से की सूक्ष्म जानकारियां स्पष्ट रूप से सामने आती हैं। शोधकर्ताओं का मानना है कि इस तकनीक से भविष्य में बीमारियों की शुरुआती अवस्था में पहचान करने और नई दवाओं के विकास में बड़ी मदद मिलेगी। यह खोज चिकित्सा विज्ञान और कोशिका जीवविज्ञान के क्षेत्र में एक महत्वपूर्ण कदम है जो हमें जीवन की सूक्ष्मतम इकाइयों को करीब से समझने का नया अवसर देती है।",
+    "caption": "कृत्रिम बुद्धिमत्ता और उन्नत इमेजिंग तकनीकों की मदद से वैज्ञानिकों ने जीवित कोशिकाओं के भीतर की हलचल को त्रिआयामी रूप में देखने का नया तरीका खोज लिया है। इस तकनीक से बीमारियों की शुरुआती जांच में कैसे मदद मिलेगी? अपने विचार कमेंट में साझा करें।",
+    "hashtags": [
+      "#जववजञन",
+      "#चकतस_इमजग",
+      "#कतरम_बदधमतत",
+      "#HealthScience",
+      "#BioImaging",
+      "#AIinMedicine",
+      "#ScienceReels"
+    ],
+    "seo_keywords": [
+      "AI medical imaging",
+      "living cell imaging",
+      "deep learning microscopy",
+      "cellular metabolism",
+      "जीवित कोशिका इमेजिंग",
+      "कृत्रिम बुद्धिमत्ता",
+      "चिकित्सा विज्ञान"
+    ],
+    "source_notes": "शोधकर्ताओं ने डीप लर्निंग आधारित लेबल-फ्री मल्टीमोडेल वोल्यूमेट्रिक इमेजिंग तकनीक विकसित की है जो जीवित कोशिकाओं में गति और चयापचय को एक साथ मैप करती है।",
+    "source_urls": [
+      "https://www.nature.com/articles/s41592-026-03388-0"
+    ],
+    "visual_search_queries": [],
+    "science_branch_id": "health_life_sciences",
+    "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+    "science_subbranch": "चिकित्सा इमेजिंग",
+    "model_used": "gemini-3.5-flash-lite",
+    "narration_word_count": 233,
+    "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "verdict": "The script and caption accurately reflect the research on deep learning-enabled label-free multimodal volumetric imaging of live cells from Nature Methods without exaggeration or factual distortion.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_recorded": true,
+    "visual_plan": {
+      "topic": "artificial intelligence powered medical imaging",
+      "title": "एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव",
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "क्या आपको पता है कि हमारे शरीर की जीवित कोशिकाओं के भीतर चल रही रासायनिक प्रक्रियाओं को बिना किसी नुकसान के त्रिआयामी रूप में देखना अब संभव हो गया है?",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&auto=format&fit=crop&q=60",
+          "shots": [
+            {
+              "shot_id": "s1_1",
+              "script_text": "क्या आपको पता है कि हमारे शरीर की जीवित कोशिकाओं",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Microscopic view of living human cells moving and interacting in a 3D culture environment with vibrant glowing textures.",
+              "search_queries": [
+                "living cells microscopic view",
+                "3D cell biology animation",
+                "human cell structure close up"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pond5",
+                "Nature Methods Supplementary"
+              ],
+              "fallback_queries": [
+                "cells under microscope",
+                "biology animation cellular motion"
+              ],
+              "motion": "Slow zoom in",
+              "overlay_text": "जीवित कोशिकाओं का नया रहस्य",
+              "image_prompt": "A close-up 3D isometric educational diagram showing living human cells moving and interacting inside a structured 3D culture environment. The exact visible subject is a collection of translucent cell membranes with organic internal structures gently shifting position. The scientifically supported setting is a laboratory incubator culture dish rendered in clean minimalist style. The shot size is medium close-up from a slightly elevated vertical 9:16 viewpoint. The foreground features smooth culture matrix fibers, the midground displays interacting cellular spheres, and the background is a solid soft gray matte surface. The lighting is simple, flat, and even, providing clear visibility without dramatic shadows. The surfaces are entirely matte with a restrained palette of pale teal, soft white, and muted gray, perfectly tailored for a vertical 9:16 educational science infographic. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s1_2",
+              "script_text": "के भीतर चल रही रासायनिक प्रक्रियाओं को बिना किसी नुकसान के त्रिआयामी रूप में देखना अब संभव हो गया है?",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "A 3D volumetric rendering of intracellular chemical processes and metabolic activity inside a single cell.",
+              "search_queries": [
+                "3D volumetric cell imaging",
+                "intracellular metabolic activity",
+                "label free cell microscopy"
+              ],
+              "preferred_sources": [
+                "Nature Methods",
+                "Science Source",
+                "Unsplash"
+              ],
+              "fallback_queries": [
+                "cell metabolism 3D render",
+                "microscopic chemical processes"
+              ],
+              "motion": "Pan right with slight rotation",
+              "overlay_text": "त्रिआयामी (3D) इमेजिंग तकनीक",
+              "image_prompt": "A detailed 3D cutaway cross-section of a single living human cell, revealing complex intracellular chemical processes and metabolic activity inside. The exact visible subject is an open cellular membrane showcasing biochemical pathways, enzyme reactions, and molecular movement within cytoplasm. The scientifically supported setting is an advanced cellular biology laboratory model rendered in an instructional 3D asset style. The shot size is tight macro close-up from a vertical 9:16 angle. The foreground shows the sliced outer membrane edge, the midground highlights active organelles and metabolic filaments, and the background remains a neutral matte studio void. The lighting is bright, even, and shadowless to ensure maximum educational clarity. All surfaces are completely matte with a restrained color palette of soft blue, cream, and muted coral, framed strictly in vertical 9:16. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "living cells microscopic view",
+          "alternate_search_queries": [
+            "3D cell biology animation",
+            "human cell structure close up"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "नेचर मेथड्स जर्नल में प्रकाशित एक नए शोध के अनुसार वैज्ञानिकों ने एक ऐसी उन्नत इमेजिंग तकनीक विकसित की है जो कृत्रिम बुद्धिमत्ता की मदद से जीवित कोशिकाओं के भीतर की गतिविधियों और चयापचय को एक साथ माप सकती है।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1507668077129-56e32842fceb?w=800&auto=format&fit=crop&q=60",
+          "shots": [
+            {
+              "shot_id": "s2_1",
+              "script_text": "नेचर मेथड्स जर्नल में प्रकाशित एक नए शोध के अनुसार वैज्ञानिकों ने एक ऐसी उन्नत इमेजिंग तकनीक विकसित की है",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Screenshot of the Nature Methods scientific paper highlighting deep learning-enabled label-free multimodal volumetric imaging.",
+              "search_queries": [
+                "Nature Methods journal paper screenshot",
+                "scientific research publication interface",
+                "biomedical imaging research article"
+              ],
+              "preferred_sources": [
+                "Nature Publishing Group",
+                "Internal Research Database"
+              ],
+              "fallback_queries": [
+                "scientific journal abstract",
+                "nature methods article view"
+              ],
+              "motion": "Static zoom on paper title",
+              "overlay_text": "नेचर मेथड्स में प्रकाशित शोध",
+              "image_prompt": "An isometric 3D educational infographic representation of a scientific research paper abstract, focusing on deep learning-enabled label-free multimodal volumetric imaging. The exact visible subject is a stylized digital document graphic with floating data nodes and volumetric scan slices. The scientifically supported setting is a modern academic publishing visual layout rendered in clean 3D graphics. The shot size is medium vertical shot framed in 9:16. The foreground features stylized academic journal pages, the midground displays layered volumetric scan wireframes, and the background is a solid pale gray matte plane. The lighting is uniform, flat, and shadow-free. The surfaces are strictly matte with a restrained palette of slate blue, white, and soft teal, adhering to a professional educational standard without any text or symbols. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s2_2",
+              "script_text": "जो कृत्रिम बुद्धिमत्ता की मदद से जीवित कोशिकाओं के भीतर की गतिविधियों और चयापचय को एक साथ माप सकती है।",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Artificial intelligence neural network overlay processing live cellular motion and cellular metabolism data in real time.",
+              "search_queries": [
+                "AI neural network biomedical data processing",
+                "artificial intelligence in microscopy",
+                "cellular metabolism mapping AI"
+              ],
+              "preferred_sources": [
+                "Getty Images",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "AI technology animation medical",
+                "neural network data stream"
+              ],
+              "motion": "Fast pan down",
+              "overlay_text": "एआई आधारित मेटाबॉलिज्म मापन",
+              "image_prompt": "A sophisticated 3D isometric diagram of an artificial intelligence neural network overlay processing live cellular motion and metabolism data in real time. The exact visible subject is an intricate web of glowing interconnected nodes overlaying transparent cellular structures. The scientifically supported setting is a biomedical data processing visualization environment. The shot size is a medium vertical 9:16 composition. The foreground shows abstract data stream pathways, the midground features active neural network layers interacting with cellular models, and the background is a clean matte dark gray wall. The lighting is even, diffuse, and explanatory. The surfaces are entirely matte with a restrained palette of teal, soft orange, and slate gray, completely free of any text, numbers, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "Nature Methods journal paper screenshot",
+          "alternate_search_queries": [
+            "scientific research publication interface",
+            "biomedical imaging research article"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "अभी तक कोशिकाओं के भीतर होने वाली हलचल और उनके रासायनिक संगठन को अलग-अलग देखना बेहद कठिन था क्योंकि हर प्रक्रिया का पैमाना और तरीका अलग होता है।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1576086213369-97a306d36557?w=800&auto=format&fit=crop&q=60",
+          "shots": [
+            {
+              "shot_id": "s3_1",
+              "script_text": "अभी तक कोशिकाओं के भीतर होने वाली हलचल और उनके रासायनिक संगठन",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Complex multi-layered microscope graphic showing blurred and uncalibrated cellular components.",
+              "search_queries": [
+                "complex cellular structure microscopy",
+                "confusing biological data chart",
+                "unresolved microscopic image"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Adobe Stock"
+              ],
+              "fallback_queries": [
+                "microscope focus problem",
+                "blurry cellular imagery"
+              ],
+              "motion": "Slight zoom out",
+              "overlay_text": "पारंपरिक जटिलताएँ",
+              "image_prompt": "A complex multi-layered microscopic graphic showing blurred, uncalibrated cellular components in an educational 3D format. The exact visible subject is a collection of overlapping, indistinct cellular structures with ambiguous optical boundaries. The scientifically supported setting is a traditional microscopy analysis stage rendered in a simplified 3D instructional style. The shot size is a wide vertical 9:16 view. The foreground features out-of-focus subcellular particles, the midground contains dense clustered cellular masses, and the background is a clean, uniform matte surface. The lighting is flat and neutral to emphasize the lack of clarity in older imaging methods. The materials are matte with a restrained palette of muted olive, pale gray, and dusty blue. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s3_2",
+              "script_text": "को अलग-अलग देखना बेहद कठिन था क्योंकि हर प्रक्रिया का पैमाना और तरीका अलग होता है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Split screen animation showing contrasting scales of cellular motion versus chemical composition analysis.",
+              "search_queries": [
+                "split screen scientific data analysis",
+                "cellular scale comparison animation",
+                "biomedical measurement scales"
+              ],
+              "preferred_sources": [
+                "Pond5",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "data comparison graphics medical",
+                "different scales science animation"
+              ],
+              "motion": "Horizontal pan",
+              "overlay_text": "अलग-अलग पैमाने और तरीके",
+              "image_prompt": "A 3D split-screen comparative educational diagram showing contrasting scales of cellular motion versus chemical composition analysis. The exact visible subject is a partitioned spatial layout where one side displays mechanical displacement vectors and the other shows chemical concentration gradients. The scientifically supported setting is a comparative biomedical analysis workstation rendered in clean 3D isometric style. The shot size is a full-bleed vertical 9:16 framing. The foreground features a subtle dividing line between analysis zones, the midground contains distinct physical versus chemical indicators, and the background is a flat matte neutral gray. The lighting is bright, even, and shadowless. All surfaces are matte with a restrained palette of soft teal, muted orange, and pale slate. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "complex cellular structure microscopy",
+          "alternate_search_queries": [
+            "confusing biological data chart",
+            "unresolved microscopic image"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "इस नई प्रणाली में डायनेमिक ऑप्टिकल कोहरेंस टोमोग्राफी और रमन स्कैटरिंग जैसी कई इमेजिंग विधियों को एक साथ जोड़ा गया है।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=800&auto=format&fit=crop&q=60",
+          "shots": [
+            {
+              "shot_id": "s4_1",
+              "script_text": "इस नई प्रणाली में डायनेमिक ऑप्टिकल कोहरेंस टोमोग्राफी",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Optical coherence tomography laser scanner analyzing sample layers with high precision light beams.",
+              "search_queries": [
+                "optical coherence tomography laser scan",
+                "OCT imaging equipment optics",
+                "laser scanning microscope optics"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Science Photo Library"
+              ],
+              "fallback_queries": [
+                "laser optical scanner lab",
+                "spectroscopy equipment animation"
+              ],
+              "motion": "Dynamic push in",
+              "overlay_text": "ऑप्टिकल कोहरेंस टोमोग्राफी",
+              "image_prompt": "A 3D cutaway cross-section of an optical coherence tomography scanner analyzing biological sample layers with precision light beams. The exact visible subject is a compact optical scanner head emitting clean parallel light waves directed at a layered tissue sample. The scientifically supported setting is a specialized biophotonics laboratory bench rendered in clean instructional 3D graphics. The shot size is a medium vertical 9:16 view. The foreground features optical emitter lenses, the midground displays coherent light paths penetrating tissue layers, and the background is a solid matte gray studio backdrop. The lighting is simple, even, and explanatory without glare or . The surfaces are entirely matte with a restrained palette of soft blue, white, and pale gray. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s4_2",
+              "script_text": "और रमन स्कैटरिंग जैसी कई इमेजिंग विधियों को एक साथ जोड़ा गया है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Raman scattering spectrum graphic showing molecular fingerprint peaks and laser light interaction.",
+              "search_queries": [
+                "Raman scattering spectrum analysis",
+                "molecular spectroscopy peak graph",
+                "laser scattering scientific diagram"
+              ],
+              "preferred_sources": [
+                "Wikimedia Commons",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "spectroscopy chart chemistry",
+                "molecular scattering diagram"
+              ],
+              "motion": "Slow tilt up",
+              "overlay_text": "रमन स्कैटरिंग तकनीक",
+              "image_prompt": "An isometric 3D educational diagram depicting Raman scattering spectrum molecular fingerprint peaks and laser light interaction. The exact visible subject is a structured wave frequency graph interacting with vibrating molecular bond models. The scientifically supported setting is a molecular spectroscopy analysis platform rendered in clean 3D matte graphics. The shot size is a vertical 9:16 composition. The foreground shows incoming monochromatic light beams, the midground features undulating spectral curves and atomic bonds, and the background is a clean matte background. The lighting is uniform, flat, and shadow-free. The materials are strictly matte with a restrained palette of teal, soft yellow, and neutral gray, with absolute absence of labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "optical coherence tomography laser scan",
+          "alternate_search_queries": [
+            "OCT imaging equipment optics",
+            "laser scanning microscope optics"
+          ]
+        },
+        {
+          "scene_no": 5,
+          "narration_excerpt": "इसके साथ ही इसमें एक विशेष कृत्रिम बुद्धिमत्ता आधारित सॉफ्टवेयर का इस्तेमाल किया गया है जो छवियों से शोर को हटाकर उन्हें बहुत साफ और सटीक बनाता है।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop&q=60",
+          "shots": [
+            {
+              "shot_id": "s5_1",
+              "script_text": "इसके साथ ही इसमें एक विशेष कृत्रिम बुद्धिमत्ता आधारित सॉफ्टवेयर का इस्तेमाल किया गया है",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "AI code execution screen with machine learning models processing image denoising algorithms.",
+              "search_queries": [
+                "AI software interface image denoising",
+                "machine learning image processing code",
+                "neural network filter algorithm animation"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pond5"
+              ],
+              "fallback_queries": [
+                "programming code screen AI",
+                "software data processing interface"
+              ],
+              "motion": "Smooth pan across code",
+              "overlay_text": "एआई आधारित सॉफ्टवेयर",
+              "image_prompt": "A 3D isometric educational illustration of an artificial intelligence code execution environment with machine learning algorithms processing image denoising. The exact visible subject is a series of stacked translucent algorithmic processing blocks sorting matrix arrays. The scientifically supported setting is a computational bioinformatics lab rendered in clean 3D style. The shot size is a vertical 9:16 frame. The foreground features abstract computational data blocks, the midground displays cascading filter layers processing visual data, and the background is a solid matte gray plane. The lighting is even, diffuse, and neutral. The surfaces are matte with a restrained palette of pale blue, soft teal, and dark slate gray, containing no text, numbers, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s5_2",
+              "script_text": "जो छवियों से शोर को हटाकर उन्हें बहुत साफ और सटीक बनाता है।",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Before and after comparison of a noisy microscopic cell image transformed into a crystal clear high-resolution scan.",
+              "search_queries": [
+                "image denoising before after comparison",
+                "microscope image enhancement AI",
+                "sharp cell microscopy rendering"
+              ],
+              "preferred_sources": [
+                "Nature Methods",
+                "Science Photo Library"
+              ],
+              "fallback_queries": [
+                "denoising algorithm image filter",
+                "clear microscopy image"
+              ],
+              "motion": "Wipe transition from blur to sharp",
+              "overlay_text": "अति-स्पष्ट और सटीक छवियां",
+              "image_prompt": "A side-by-side comparative 3D educational model showing a noisy microscopic cell image transforming into a crystal-clear high-resolution scan. The exact visible subject is a dual-pane scientific view where the left side presents a hazy, pixelated cellular structure and the right side reveals sharp subcellular organelles. The scientifically supported setting is a digital image processing evaluation screen rendered in clean 3D graphics. The shot size is a vertical 9:16 framing. The foreground shows a smooth transition zone between blurry and sharp regions, the midground features cellular membranes, and the background is a matte neutral backdrop. The lighting is flat, bright, and even. All surfaces are matte with a restrained color palette of soft gray, clean white, and muted teal. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "AI software interface image denoising",
+          "alternate_search_queries": [
+            "machine learning image processing code",
+            "neural network filter algorithm animation"
+          ]
+        },
+        {
+          "scene_no": 6,
+          "narration_excerpt": "वैज्ञानिकों का यह मॉडल कोशिकाओं को बिना किसी कृत्रिम रंग या लेबल के सीधे स्कैन कर सकता है जिससे उनके अंदरूनी हिस्से की सूक्ष्म जानकारियां स्पष्ट रूप से सामने आती हैं।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&auto=format&fit=crop&q=60",
+          "shots": [
+            {
+              "shot_id": "s6_1",
+              "script_text": "वैज्ञानिकों का यह मॉडल कोशिकाओं को बिना किसी कृत्रिम रंग या लेबल के सीधे स्कैन कर सकता है",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Label-free live cell scanning animation showing laser beam passing through transparent natural cellular structures without dyes.",
+              "search_queries": [
+                "label free live cell scanning",
+                "transparent cell laser microscopy",
+                "unstained cell imaging animation"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pond5"
+              ],
+              "fallback_queries": [
+                "cell scanning laser microscope",
+                "label free imaging method"
+              ],
+              "motion": "Slow zoom in",
+              "overlay_text": "बिना किसी कृत्रिम रंग के स्कैन",
+              "image_prompt": "An isometric 3D educational cutaway diagram showing label-free live cell scanning where a clean laser beam passes through transparent natural cellular structures without any artificial dyes. The exact visible subject is an unstained cellular geometry intersected by a precise optical scan plane. The scientifically supported setting is an advanced non-invasive microscopy stage rendered in 3D infographic style. The shot size is a vertical 9:16 composition. The foreground features an unobstructed optical path, the midground presents clear unlabelled cellular cytoplasm and nucleus, and the background is a solid matte gray surface. The lighting is simple, even, and explanatory. The materials are entirely matte with a restrained palette of pale blue, soft cream, and muted gray. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s6_2",
+              "script_text": "जिससे उनके अंदरूनी हिस्से की सूक्ष्म जानकारियां स्पष्ट रूप से सामने आती हैं।",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "High resolution subcellular structures clearly revealed in detailed 3D optical slices.",
+              "search_queries": [
+                "subcellular structure detailed scan",
+                "intracellular high resolution microscopy",
+                "organelle imaging in live cells"
+              ],
+              "preferred_sources": [
+                "Nature Methods",
+                "Science Source"
+              ],
+              "fallback_queries": [
+                "organelle closeup microscope",
+                "cell interior details"
+              ],
+              "motion": "Rotate 360 degrees slowly",
+              "overlay_text": "सूक्ष्म अंदरूनी जानकारियां",
+              "image_prompt": "A detailed 3D cutaway cross-section of subcellular structures clearly revealed in high-resolution optical slices. The exact visible subject is an intricately layered internal cell architecture showing mitochondria, endoplasmic reticulum, and nuclear membranes in clear relief. The scientifically supported setting is a high-magnification cellular biology educational model. The shot size is a tight vertical 9:16 macro view. The foreground features sliced cross-section planes, the midground displays distinct interconnected organelles, and the background is a neutral matte void. The lighting is bright, flat, and shadow-free for maximum clarity. All surfaces are matte with a restrained palette of teal, soft orange, and pale gray, completely free of text or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "label free live cell scanning",
+          "alternate_search_queries": [
+            "transparent cell laser microscopy",
+            "unstained cell imaging animation"
+          ]
+        },
+        {
+          "scene_no": 7,
+          "narration_excerpt": "शोधकर्ताओं का मानना है कि इस तकनीक से भविष्य में बीमारियों की शुरुआती अवस्था में पहचान करने और नई दवाओं के विकास में बड़ी मदद मिलेगी।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=800&auto=format&fit=crop&q=60",
+          "shots": [
+            {
+              "shot_id": "s7_1",
+              "script_text": "शोधकर्ताओं का मानना है कि इस तकनीक से भविष्य में बीमारियों की शुरुआती अवस्था में पहचान करने",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Medical diagnostics interface displaying early disease detection indicators in cellular tissue samples.",
+              "search_queries": [
+                "early disease detection medical technology",
+                "medical diagnostic interface animation",
+                "cellular disease screening AI"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Getty Images"
+              ],
+              "fallback_queries": [
+                "disease detection scanner screen",
+                "medical laboratory futuristic monitor"
+              ],
+              "motion": "Pan across medical diagnostics dashboard",
+              "overlay_text": "शुरुआती अवस्था में बीमारी की पहचान",
+              "image_prompt": "An isometric 3D educational dashboard displaying early disease detection indicators within cellular tissue samples. The exact visible subject is a structured clinical diagnostics interface layout mapping healthy versus anomalous cellular zones using subtle color shifts. The scientifically supported setting is a medical research analytics workstation rendered in clean 3D graphics. The shot size is a vertical 9:16 frame. The foreground features abstract tissue sampling wells, the midground shows diagnostic indicator grids, and the background is a solid matte gray plane. The lighting is even, diffuse, and shadowless. The surfaces are strictly matte with a restrained palette of soft blue, muted red, and neutral gray, containing no text, numbers, or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s7_2",
+              "script_text": "और नई दवाओं के विकास में बड़ी मदद मिलेगी।",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Pharmaceutical drug development research lab with molecular compound modeling and testing graphics.",
+              "search_queries": [
+                "pharmaceutical drug development research lab",
+                "molecular drug discovery graphics",
+                "medicine research laboratory equipment"
+              ],
+              "preferred_sources": [
+                "Unsplash",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "drug discovery lab research",
+                "medical science laboratory"
+              ],
+              "motion": "Zoom into molecular model",
+              "overlay_text": "नई दवाओं के विकास में मदद",
+              "image_prompt": "A 3D educational cutaway scene of a pharmaceutical drug development research laboratory featuring molecular compound modeling and testing graphics. The exact visible subject is a set of interacting molecular structures and small molecule drug candidates fitting into biological target receptors. The scientifically supported setting is a molecular pharmacology discovery lab rendered in clean 3D style. The shot size is a vertical 9:16 composition. The foreground features active binding site models, the midground displays complex chemical compound geometries, and the background is a clean matte studio backdrop. The lighting is simple, flat, and explanatory. All materials are matte with a restrained palette of teal, soft gold, and slate gray. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "early disease detection medical technology",
+          "alternate_search_queries": [
+            "medical diagnostic interface animation",
+            "cellular disease screening AI"
+          ]
+        },
+        {
+          "scene_no": 8,
+          "narration_excerpt": "यह खोज चिकित्सा विज्ञान और कोशिका जीवविज्ञान के क्षेत्र में एक महत्वपूर्ण कदम है जो हमें जीवन की सूक्ष्मतम इकाइयों को करीब से समझने का नया अवसर देती है।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=800&auto=format&fit=crop&q=60",
+          "shots": [
+            {
+              "shot_id": "s8_1",
+              "script_text": "यह खोज चिकित्सा विज्ञान और कोशिका जीवविज्ञान के क्षेत्र में एक महत्वपूर्ण कदम है",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Futuristic medical science laboratory showing glowing cellular networks and biomedical advancements.",
+              "search_queries": [
+                "biomedical science technological breakthrough",
+                "advanced medical laboratory animation",
+                "cell biology scientific innovation"
+              ],
+              "preferred_sources": [
+                "Pond5",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "medical breakthrough animation",
+                "science technology visual background"
+              ],
+              "motion": "Dynamic forward movement",
+              "overlay_text": "चिकित्सा विज्ञान में एक नया कदम",
+              "image_prompt": "A futuristic medical science laboratory model rendered in clean 3D isometric style, showing glowing cellular networks and biomedical advancements. The exact visible subject is an interconnected network of biological units and diagnostic instrumentation nodes. The scientifically supported setting is an advanced biomedical research facility visualized as an instructional infographic. The shot size is a vertical 9:16 frame. The foreground features structured laboratory benches, the midground displays floating cellular network connections, and the background is a solid matte neutral gray wall. The lighting is uniform, bright, and shadow-free. The surfaces are entirely matte with a restrained color palette of pale blue, soft teal, and muted gray, completely devoid of any text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s8_2",
+              "script_text": "जो हमें जीवन की सूक्ष्मतम इकाइयों को करीब से समझने का नया अवसर देती है।",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Stunning close-up artistic representation of vibrant glowing microscopic life units and cellular harmony.",
+              "search_queries": [
+                "glowing microscopic life units",
+                "cellular harmony biology art",
+                "subcellular universe visualization"
+              ],
+              "preferred_sources": [
+                "Unsplash",
+                "Adobe Stock"
+              ],
+              "fallback_queries": [
+                "microscopic beauty cell structure",
+                "cellular universe glowing"
+              ],
+              "motion": "Slow gentle zoom out",
+              "overlay_text": "जीवन की सूक्ष्मतम इकाइयों का रहस्य",
+              "image_prompt": "A stunning close-up artistic 3D educational representation of vibrant microscopic life units and cellular harmony. The exact visible subject is a collection of perfectly balanced, healthy cells interacting smoothly within a natural micro-environment. The scientifically supported setting is a fundamental biology education model rendered with clean matte aesthetics. The shot size is a vertical 9:16 composition. The foreground features gentle cellular membranes, the midground highlights harmonious internal cytoplasmic flow, and the background is a clean matte gradient. The lighting is even, soft, and explanatory. All surfaces are strictly matte with a restrained palette of soft teal, pale cream, and muted gray, ensuring an immaculate educational presentation without any text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "biomedical science technological breakthrough",
+          "alternate_search_queries": [
+            "advanced medical laboratory animation",
+            "cell biology scientific innovation"
+          ]
+        }
+      ],
+      "image_search_queries": [
+        "3D volumetric cell imaging",
+        "Nature Methods journal paper screenshot",
+        "complex cellular structure microscopy",
+        "Raman scattering spectrum analysis",
+        "image denoising before after comparison",
+        "subcellular structure detailed scan",
+        "pharmaceutical drug development research lab",
+        "glowing microscopic life units"
+      ],
+      "video_search_queries": [
+        "living cells microscopic view",
+        "AI neural network biomedical data processing",
+        "split screen scientific data analysis",
+        "optical coherence tomography laser scan",
+        "AI software interface image denoising",
+        "label free live cell scanning",
+        "early disease detection medical technology",
+        "biomedical science technological breakthrough"
+      ],
+      "fallback_search_queries": [],
+      "model_used": "gemini-3.5-flash-lite",
+      "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Maintain a consistent medical science aesthetic with flat matte surfaces, a restrained color palette featuring teal, soft gray, pale blue, and warm orange accents. Ensure uniform 9:16 vertical composition across all shots with clear foreground, midground, and background separation, and simple even explanatory lighting without harsh shadows or lens flares.",
+      "prompt_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "First-in-class positron emission tomography tracer for in vivo imaging of senescence: Cell",
+        "url": "https://www.cell.com/cell/fulltext/S0092-8674(26)01446-7",
+        "published_date": "2026-12-18T00:00:00.000Z",
+        "text": "First-in-class positron emission tomography tracer for in vivo imaging of senescence: Cell\n\nResource Online now December 18, 2026 Open access\n\n# First-in-class positron emission tomography tracer for in vivo imaging of senescence\n\nJonathan Cotton<sup>1, 7, 11</sup> ∙ Francisco J. Reche-Perez<sup>1, 7, 11</sup> ∙ Benyuan Zhou<sup>1, 11</sup> ∙ … ∙ Omelyan Trompak<sup>4, 7, 11</sup> ∙ Marcel A. Krueger<sup>1</sup> ∙ Nils F. Trautwein<sup>1, 2</sup> ∙ Anna Kuehn<sup>1</sup> ∙ Svenja A. Schütte<sup>4, 7</sup> ∙ Jorge Macedo<sup>4, 7</sup> ∙ Andreas Maurer<sup>1, 7</sup> ∙ Sven Mattern<sup>3</sup> ∙ Kerstin Fuchs<sup>1</sup> ∙ Amelie Wäschle<sup>2</sup> ∙ Brigitte Gückel<sup>2</sup> ∙ Katharina Wolter<sup>4</sup> ∙ Walter Ehrlichmann<sup>1</sup> ∙ Gabriele J. Kienzle<sup>1</sup> ∙ Anne T. Nies<sup>5, 7</sup> ∙ Irene Gonzalez-Menendez<sup>3, 7, 8</sup> ∙ Leticia Quintanilla-Martinez<sup>3, 7, 8</sup> ∙ Ulrich M. Lauer<sup>4, 9</sup> ∙ Matthias Schwab<sup>5, 6, 7, 9</sup> ∙ Stephan Singer<sup>3</sup> ∙ Gerald Reischl<sup>1, 7</sup> ∙ Christian la Fougère<sup>2, 7, 9, 11</sup> ∙ Johannes Schwenck<sup>1, 2, 7, 11</sup> ∙ Lars Zender<sup>4, 7, 9, 10, 11</sup> Send email to [email protected] (Lars.Zender@med.uni-tuebingen.de) ∙ Bernd J. Pichler<sup>1, 7, 9, 11, 12</sup> Send email to [email protected] (bernd.pichler@med.uni-tuebingen.de) … Show more Show less\n\nAffiliations & Notes\n\n1 Werner Siemens Imaging Center, Department of Preclinical Imaging and Radiopharmacy, Eberhard Karls University Tübingen, Tübingen, 72076, Germany\n\n2 Department of Nuclear Medicine and Clinical Molecular Im"
+      },
+      {
+        "title": "Deep learning-enabled label-free multimodal volumetric imaging of intracellular dynamics and metabolism in live cells | Nature Methods",
+        "url": "https://www.nature.com/articles/s41592-026-03388-0",
+        "published_date": "2026-12-11T00:00:00.000Z",
+        "text": "Deep learning-enabled label-free multimodal volumetric imaging of intracellular dynamics and metabolism in live cells | Nature Methods\n\n- Article\n- Published: 11 December 2026\n\n# Deep learning-enabled label-free multimodal volumetric imaging of intracellular dynamics and metabolism in live cells\n\n- Bin He<sup>1</sup><sup> na1</sup>, \n- Shulang Lin<sup>1</sup><sup> na1</sup>, \n- Rongxuan Li ORCID: orcid.org/0009-0002-2267-9416<sup>1</sup>, \n- Chang Liu<sup>1</sup>, \n- Lingjie Kong ORCID: orcid.org/0000-0002-8250-7547<sup>2</sup> & \n- …\n- Zhiwei Huang ORCID: orcid.org/0000-0002-0104-9135<sup>1, 3, 4, 5</sup>\n\n## Abstract\n\nIntracellular dynamics encode cellular function, yet their molecular origins and coupling to metabolic state remain difficult to resolve because motion, metabolism and molecular composition are typically measured separately. Here we introduce deep learning-enabled label-free multimodal volumetric imaging (DL-LMVI), which concurrently maps motion, redox metabolism and molecular composition in three dimensions. DL-LMVI unifies dynamic full-field optical coherence tomography, two-photon excitation autofluorescence and dual-color stimulated Raman scattering microscopy within a coregistered architecture enabled by spatially partitioned phase modulation, providing complementary contrasts at subcellular resolution without labels. A multitask deep learning framework performs denoising, segmentation, feature extraction and accelerated volumetric reconstruction. In living cells, DL-LMVI molecularly anchors intracellular dynamic signatures and relates them to optical r"
+      },
+      {
+        "title": "A 10-pl autonomous CMOS mote for intracellular bioelectronics | Science Advances",
+        "url": "https://www.science.org/doi/full/10.1126/sciadv.adw1292",
+        "published_date": "2026-12-16T00:00:00.000Z",
+        "text": "A 10-pl autonomous CMOS mote for intracellular bioelectronics | Science Advances\n\n# A 10-pl autonomous CMOS mote for intracellular bioelectronics\n\nGirish Ramakrishnan https://orcid.org/0000-0001-5408-0307, Filipe Cardoso https://orcid.org/0000-0002-7042-1287, [...] , William Stoy, Victoria Andino-Pavlovsky https://orcid.org/0000-0003-2001-8059, [...] , Joaquim Goes https://orcid.org/0000-0002-9785-6985, and Kenneth Shepard https://orcid.org/0000-0003-0665-6775+3 authors +1 authors fewer Authors Info & Affiliations\n\nScience Advances 16 Dec 2026 Vol 12, Issue 51\n\n## Abstract\n\nIntegrating autonomous electronics within single cells has remained beyond the reach of modern bioelectronics. Miniaturization at this scale could transform our ability to study and actuate biological processes at the cellular level, complementing existing molecular and fluorescent approaches. As these devices approach the sub–100-micrometer length scale, volumetric constraints demand fundamentally new approaches to power delivery and telemetry. Here, we report an optically powered 10-picoliter complementary metal oxide semiconductor (CMOS) mote that operates with a power density of 1 picowatt per picoliter, comparable to the metabolic rate of cellular systems. These fully CMOS motes can be manufactured at scale yielding 1000 motes from a 4–square- millimeter silicon die. Multiple motes can be simultaneously powered and interrogated within a single optical field of view using epifluorescence microscopy. We demonstrate intracellular implantation of these motes within the giant single-celled mixotrophic di"
+      },
+      {
+        "title": "Acoustic tumour paint for real-time imaging, surgical guidance and recurrence monitoring of brain tumours with ultrasound | Nature Biomedical Engineering",
+        "url": "https://www.nature.com/articles/s41551-026-01851-z",
+        "published_date": "2026-12-04T00:00:00.000Z",
+        "text": "Acoustic tumour paint for real-time imaging, surgical guidance and recurrence monitoring of brain tumours with ultrasound | Nature Biomedical Engineering\n\n- Article\n- Open access\n- Published: 04 December 2026\n\n# Acoustic tumour paint for real-time imaging, surgical guidance and recurrence monitoring of brain tumours with ultrasound\n\n- George H. Daghlian<sup>1</sup><sup> na1</sup>, \n- Claire Rabut ORCID: orcid.org/0000-0002-4571-1215<sup>2</sup><sup> na1</sup>, \n- Pierina Barturen-Larrea ORCID: orcid.org/0000-0002-6076-5801<sup>1</sup>, \n- Hongyi Richard Li ORCID: orcid.org/0000-0001-6970-0230<sup>1</sup>, \n- Ruth Vorder Bruegge<sup>3</sup>, \n- Ann Liu ORCID: orcid.org/0000-0002-0908-3506<sup>2</sup>, \n- Rebecca M. Jones-Sinnott ORCID: orcid.org/0000-0001-6734-0913<sup>3</sup>, \n- Dina Malounda ORCID: orcid.org/0000-0001-7086-9877<sup>2</sup>, \n- Haein An<sup>2</sup>, \n- Trevor Fochtman<sup>2</sup>, \n- Gianmarco F. Pinton ORCID: orcid.org/0000-0002-4896-1439<sup>3</sup> & \n- …\n- Mikhail G. Shapiro ORCID: orcid.org/0000-0002-0291-4215<sup>2, 4, 5</sup>\n\n Nature Biomedical Engineering (2026) Cite this article \n\n## Abstract\n\nThe rapid growth, invasiveness and resistance to treatment of glioblastoma multiforme (GBM) underscore the urgent need for improved diagnostics and therapies. Current surgical practice is limited by challenges with intraoperative imaging, while recurrence monitoring requires highly sensitive and accurate but expensive magnetic resonance or nuclear imaging scans. Here we introduce ‘acoustic tumour paint’, an approach to labelling brain tumours for imaging us"
+      },
+      {
+        "title": "Photopolymerization-based in vivo printing of organic bioelectronics | Nature Materials",
+        "url": "https://www.nature.com/articles/s41563-026-02809-x",
+        "published_date": "2026-12-04T00:00:00.000Z",
+        "text": "Photopolymerization-based in vivo printing of organic bioelectronics | Nature Materials\n\n- Article\n- Published: 04 December 2026\n\n# Photopolymerization-based in vivo printing of organic bioelectronics\n\n- Zhixing Ge ORCID: orcid.org/0000-0001-7459-2115<sup>1, 2, 3</sup><sup> na1</sup>, \n- Chung Yin Tsang<sup>2</sup><sup> na1</sup>, \n- Songyang Lv ORCID: orcid.org/0009-0001-6491-9505<sup>4</sup><sup> na1</sup>, \n- Quanduo Liang ORCID: orcid.org/0000-0001-7634-5417<sup>2</sup>, \n- Yunxia Jin<sup>1, 2</sup>, \n- Zixiong Wu<sup>2</sup>, \n- Shicheng Fan<sup>2</sup>, \n- Zhibei Wang<sup>2</sup>, \n- Zhijie Li<sup>2</sup>, \n- Shuhan Pan<sup>2</sup>, \n- Jizhong Wu ORCID: orcid.org/0000-0003-4421-5970<sup>5</sup>, \n- Chengzhi Zhang ORCID: orcid.org/0000-0002-3268-1141<sup>4</sup>, \n- Yuxin Liu ORCID: orcid.org/0000-0003-0623-9402<sup>2</sup>, \n- Junhua Zhao<sup>4</sup>, \n- Bingbing Gao ORCID: orcid.org/0000-0001-6999-1576<sup>6</sup>, \n- Yong Zhang ORCID: orcid.org/0000-0002-1303-0458<sup>5</sup>, \n- Haibo Yu ORCID: orcid.org/0000-0003-2990-8234<sup>7</sup>, \n- Lianqing Liu ORCID: orcid.org/0000-0002-2271-5870<sup>7</sup>, \n- Zhenning Wang ORCID: orcid.org/0000-0003-0557-3097<sup>4</sup> & \n- …\n- Chwee Teck Lim ORCID: orcid.org/0000-0003-4019-9782<sup>1, 2, 3, 8</sup>\n\n## Abstract\n\nImplanting electronics in the human body enables the real-time monitoring of bodily signals that may be beyond the reach of wearables, thereby promising improved clinical outcomes. However, current in vivo application strategies for implanted electronic devices require a surgical procedure, which is invasive "
+      },
+      {
+        "title": "PET scans can detect ‘zombie’ cells linked to aging and cancer | Science | AAAS",
+        "url": "https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+        "published_date": "2026-12-18T00:00:00.000Z",
+        "text": "PET scans can detect ‘zombie’ cells linked to aging and cancer | Science | AAAS\n\n# PET scans can detect ‘zombie’ cells linked to aging and cancer\n\n## For the first time, researchers use imaging technology to visualize senescent cells in humans\n\n- 18 Dec 2026 \n- 1:35 PM ET\n- By Mitch Leslie\n\n Senescent cells in a patient’s pancreatic tumor are bright yellow in this positron emission tomography scan. Cotton et al., Cell \n\nCellular saboteurs that accumulate with age may be stiffening your heart valves, eroding your joints, corrupting your kidneys, and damaging other parts of your body. These troublemakers, known as senescent cells, can also help tumors grow and spread. But they are difficult to detect in the human body. Today in Cell, researchers demonstrate for the first time that the widespread imaging technology known as positron emission tomography (PET) can uncover senescent cells in people.\n\nHoping to slow aging, fight late-life diseases, and treat cancer, scientists are developing and testing drugs to kill or tame senescent cells. The new work suggests PET could one day help identify people who would benefit from the treatments and track the drugs’ effects. “This is a breakthrough … that was years in the making,” says cell biologist Jesus Gil of the MRC Laboratory of Medical Sciences, who wasn’t connected to the study.\n\nSenescence helps protect the body from wayward cells. Triggered by stresses such as DNA damage, it “puts the brakes on aberrant cellular behavior” that might otherwise lead to cancer or other problems, says Nathan LeBrasseur of the Mayo Clinic, who studi"
+      },
+      {
+        "title": "Positron Emission Tomography with quantum-entangled Compton events: first imaging results at clinically relevant activities | Scientific Reports",
+        "url": "https://www.nature.com/articles/s41598-026-82351-7",
+        "published_date": "2026-12-16T00:00:00.000Z",
+        "text": "Positron Emission Tomography with quantum-entangled Compton events: first imaging results at clinically relevant activities | Scientific Reports\n\n- Article\n- Open access\n- Published: 16 December 2026\n\n# Positron Emission Tomography with quantum-entangled Compton events: first imaging results at clinically relevant activities\n\n- Mihael Makek ORCID: orcid.org/0000-0001-7743-2205<sup>1</sup>, \n- Ana Marija Kožuljević ORCID: orcid.org/0000-0003-2822-1465<sup>1, 2</sup>, \n- Tomislav Bokulić ORCID: orcid.org/0000-0003-3974-6662<sup>1</sup>, \n- Darko Grošev ORCID: orcid.org/0000-0002-3145-1731<sup>3</sup>, \n- Zdenka Kuncic ORCID: orcid.org/0000-0001-6765-3215<sup>4</sup>, \n- Siddharth Parashari ORCID: orcid.org/0000-0002-2257-2523<sup>5</sup> & \n- …\n- Luka Pavelić ORCID: orcid.org/0000-0001-7493-025X<sup>2</sup>\n\n## Abstract\n\nIn Positron Emission Tomography, a potential, yet unutilized enhancement may come from exploiting the quantum entanglement of the annihilation quanta, inscribed in the correlation of their polarizations. To investigate this, we built a PET demonstrator capable of measuring polarization correlations of annihilation quanta by their Compton scattering, based on single-layer scintillator polarimeters. We present a detailed study of the imaging of two \\(^{68}\\) Ge line sources, 45 MBq each, to extract the spatial resolution and assess image quality. The results show that a spatial resolution of 2.5±0.1 mm is obtained using single-pixel events, while resolutions obtained with polarization-correlated Compton events range from 3.6±0.3 mm to 4.9±0.3 mm, depending on d"
+      },
+      {
+        "title": "Modular, portable, high-end microscopy inside and outside the lab | Nature",
+        "url": "https://www.nature.com/articles/s41586-026-11504-5",
+        "published_date": "2026-12-07T00:00:00.000Z",
+        "text": "Modular, portable, high-end microscopy inside and outside the lab | Nature\n\n- Article\n- Published: 07 December 2026\n\n# Modular, portable, high-end microscopy inside and outside the lab\n\n- Michael Weber ORCID: orcid.org/0000-0001-8007-9975<sup>1, 2</sup><sup> na1</sup>, \n- Rory M. Power<sup>1, 3</sup><sup> na1</sup>, \n- Joe Li<sup>1</sup><sup> na1</sup>, \n- Todd Bakken<sup>1</sup><sup> na1</sup>, \n- Kurt R. Weiss<sup>1, 4</sup><sup> na1</sup>, \n- Paul L. Maier<sup>5, 6</sup>, \n- Gesine F. Müller ORCID: orcid.org/0009-0007-9720-3099<sup>5</sup>, \n- Mostafa Aakhte<sup>5</sup>, \n- Tabea Quilitz<sup>3, 5</sup>, \n- Carsten Wolff<sup>7</sup>, \n- Kana Ishimatsu<sup>8, 9</sup>, \n- Elizabeth M. Haynes ORCID: orcid.org/0000-0002-5294-018X<sup>1, 10</sup>, \n- Ani Michaud ORCID: orcid.org/0000-0001-9039-3212<sup>10</sup>, \n- Mette Handberg-Thorsager ORCID: orcid.org/0000-0002-3908-7233<sup>5</sup>, \n- Torben Göpel ORCID: orcid.org/0000-0002-6726-6319<sup>5</sup>, \n- Jiaye He ORCID: orcid.org/0000-0001-8692-2708<sup>1</sup>, \n- Olivier Pourquié ORCID: orcid.org/0000-0001-5189-1227<sup>8, 9</sup>, \n- Michel Bagnat ORCID: orcid.org/0000-0002-3829-0168<sup>11</sup>, \n- Caroline B. Albertin ORCID: orcid.org/0000-0003-0933-7665<sup>12</sup>, \n- Mary C. Halloran<sup>10, 13</sup>, \n- William M. Bement ORCID: orcid.org/0000-0002-9849-7742<sup>10, 14</sup>, \n- Kevin W. Eliceiri ORCID: orcid.org/0000-0001-8678-670X<sup>1, 14, 15</sup> & \n- …\n- Jan Huisken ORCID: orcid.org/0000-0001-7250-3756<sup>1, 5, 10</sup>\n\n## Abstract\n\nAdvances in biological imaging have transformed our understanding of livin"
+      },
+      {
+        "title": "Deep learning-based cross-modal synthesis of regional tau PET from amyloid PET images for alzheimer's disease assessment | Scientific Reports",
+        "url": "https://www.nature.com/articles/s41598-026-83223-w",
+        "published_date": "2026-12-11T00:00:00.000Z",
+        "text": "Deep learning-based cross-modal synthesis of regional tau PET from amyloid PET images for alzheimer's disease assessment | Scientific Reports\n\n- Article\n- Open access\n- Published: 11 December 2026\n\n# Deep learning-based cross-modal synthesis of regional tau PET from amyloid PET images for alzheimer's disease assessment\n\n- Yiyi Hu<sup>1</sup>, \n- Débora Elisa Peretti<sup>2</sup>, \n- Valentina Garibotto<sup>1, 2, 3</sup>, \n- Amirhossein Sanaat<sup>1</sup>, \n- Habib Zaidi ORCID: orcid.org/0000-0001-7559-5297<sup>1, 4, 5, 6</sup> & \n- Alzheimer’s Disease Neuroimaging Initiative (ADNI)\n\n## Abstract\n\nAlzheimer's disease (AD) is characterized by amyloid-β plaques and tau neurofibrillary tangles, which can be detected using positron emission tomography (PET) imaging. While Tau PET imaging provides complementary information about disease progression, its clinical application is limited by high costs and restricted availability. Synthesizing Tau PET images from Amyloid PET scans may provide amyloid-informed regional estimates when Tau PET imaging is unavailable. This study introduces a cross-modal deep learning framework to synthesize Regional Tau PET images from Amyloid PET scans, aiming to reduce patient burden, minimize radiation exposure, and enhance diagnostic efficiency. We used a dataset of 415 patients with three amyloid tracers (<sup>18</sup>F-Florbetaben (FBB), <sup>18</sup>F-Florbetapir (FBP), and <sup>18</sup>F-Flutemetamol (FMM)) to generate <sup>18</sup>F-Flortaucipir (FTP) images through cross-modal synthesis. The framework was restricted to 29 predefined CenTauR regio"
+      },
+      {
+        "title": "Cooperative B-to-Z DNA transition enables pathogen-responsive treatment of multidrug-resistant bacterial sepsis | Nature Materials",
+        "url": "https://www.nature.com/articles/s41563-026-02823-z",
+        "published_date": "2026-12-15T00:00:00.000Z",
+        "text": "Cooperative B-to-Z DNA transition enables pathogen-responsive treatment of multidrug-resistant bacterial sepsis | Nature Materials\n\n- Article\n- Published: 15 December 2026\n\n# Cooperative B-to-Z DNA transition enables pathogen-responsive treatment of multidrug-resistant bacterial sepsis\n\n- Chuanxu Cheng ORCID: orcid.org/0000-0001-6539-6673<sup>1, 2</sup><sup> na1</sup>, \n- Jian Li<sup>3</sup><sup> na1</sup>, \n- Pengfei Zou ORCID: orcid.org/0000-0003-3350-9949<sup>1, 4</sup>, \n- Quanxin Ning<sup>5</sup>, \n- Juan Du ORCID: orcid.org/0009-0001-1135-8337<sup>6</sup>, \n- Zhen Wu<sup>7</sup>, \n- Qunjie Bi<sup>8</sup>, \n- Yan He<sup>5</sup>, \n- Jianati Dawulieti<sup>5</sup>, \n- Chenyang Guo ORCID: orcid.org/0000-0003-4487-6621<sup>5</sup>, \n- Xiaochun Xie<sup>5</sup>, \n- Yilan Hu ORCID: orcid.org/0009-0003-3847-6602<sup>2</sup>, \n- Lu Yang<sup>4, 9</sup>, \n- Hanyao Huang<sup>2, 5</sup>, \n- Dan Shao ORCID: orcid.org/0000-0002-5243-042X<sup>5</sup>, \n- Hao Wang ORCID: orcid.org/0000-0002-1961-0787<sup>1, 4</sup>, \n- Kam W. Leong ORCID: orcid.org/0000-0002-8133-4955<sup>2, 10</sup> & \n- …\n- Li-Li Li ORCID: orcid.org/0000-0002-9793-3995<sup>1</sup>\n\n## Abstract\n\nStimuli-responsive supramolecular biomaterials that remodel their architecture in response to biological cues can perform adaptive functions unachievable by static scaffolds. We report Lipo-CSN, a lipopeptide co-assembly that undergoes lipopolysaccharide-triggered transformation from cationic nanomicelles into β-sheet-rich nanofibres, which then bind neutrophil extracellular traps and drive their associated DNA from the canonic"
+      }
+    ],
+    "excluded_recent_topics": [
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | https://www.science.org/doi/full/10.1126/sciadv.adw1292",
+      "अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | https://pmc.ncbi.nlm.nih.gov/articles/PMC13450700/",
+      "शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | https://pmc.ncbi.nlm.nih.gov/articles/PMC13850554/",
+      "खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | https://www.nature.com/articles/s41467-026-80236-x",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | https://www.nature.com/articles/s44271-026-00592-8",
+      "तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | https://www.science.org/doi/10.1126/science.aeg9760 | https://www.nature.com/articles/d41586-026-03983-3",
+      "अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | https://www.nature.com/articles/s41467-026-80657-8",
+      "जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | https://www.nature.com/articles/s41522-026-01194-2",
+      "धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | https://pure.kaist.ac.kr/en/publications/photoelectrocatalytic-plastic-upcycling-for-biocatalytic-cosub2su/",
+      "सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | https://www.nature.com/articles/s41467-026-79967-8",
+      "कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | https://www.nature.com/articles/s41928-026-01755-5",
+      "बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | https://pubmed.ncbi.nlm.nih.gov/43197851/",
+      "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | https://www.nature.com/articles/s41563-026-02805-1",
+      "मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | https://www.pnas.org/doi/full/10.1073/pnas.2610278123",
+      "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | https://www.nature.com/articles/s41467-026-81180-6",
+      "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | https://www.nature.com/articles/s41598-026-80608-9",
+      "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg",
+      "तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | https://www.nature.com/articles/s41550-026-03022-1",
+      "समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | https://www.nature.com/articles/s41467-026-79807-9",
+      "बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | https://www.nature.com/articles/s43588-026-01089-4",
+      "बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/",
+      "मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos",
+      "क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/",
+      "पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | https://www.nature.com/articles/s41467-026-80461-4",
+      "इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | https://www.nature.com/articles/s43588-026-01111-9"
+    ],
+    "selected_branch": {
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch_group": "biomedical",
+      "science_subbranch": "चिकित्सा इमेजिंग"
+    },
+    "model_review": {
+      "supported_findings": [
+        "Researchers published a first-in-class positron emission tomography (PET) tracer for in vivo imaging of senescence, allowing visualization of senescent ('zombie') cells in humans (https://www.cell.com/cell/fulltext/S0092-8674(26)01446-7, https://www.science.com/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer).",
+        "A deep learning-enabled label-free multimodal volumetric imaging (DL-LMVI) framework was introduced to concurrently map motion, redox metabolism, and molecular composition in three dimensions at subcellular resolution (https://www.nature.com/articles/s41592-026-03388-0).",
+        "An optically powered 10-picoliter CMOS mote was reported for intracellular bioelectronics, operating with a power density of 1 picowatt per picoliter and capable of intracellular implantation (https://www.science.org/doi/full/10.1126/sciadv.adw1292).",
+        "A cross-modal deep learning framework was developed to synthesize regional tau PET images (<sup>18</sup>F-Flortaucipir) from amyloid PET scans across three amyloid tracers for Alzheimer's disease assessment (https://www.nature.com/articles/s41598-026-83223-w)."
+      ],
+      "uncertain_or_unverified": [
+        "Long-term clinical safety, efficacy, and regulatory approval status of the newly developed senescent cell PET tracers and intracellular CMOS motes in human patients are unverified based on the short-term study texts.",
+        "Real-world generalizability and diagnostic error rates of deep learning-derived synthetic tau PET images versus actual clinical tau PET scans require further verification."
+      ],
+      "source_quality_notes": [
+        "The sources consist of peer-reviewed journals (Cell, Nature Methods, Science Advances, Scientific Reports, Nature Biomedical Engineering, Nature Materials) and science news reporting (AAAS/Science), which provide high academic authority.",
+        "Publication dates are concentrated in December 2026, representing very recent literature with limited time for independent replication or post-publication commentary."
+      ],
+      "contradictions": [],
+      "safe_topic_angle": "Recent advancements in biomedical imaging technologies, radiotracers for cellular senescence, deep learning-assisted multimodal microscopy, and nanoscale intracellular bioelectronics as reported in peer-reviewed literature.",
+      "model_used": "gemini-3.5-flash-lite"
+    }
+  },
+  "visual_plan": {
+    "topic": "artificial intelligence powered medical imaging",
+    "title": "एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव",
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "क्या आपको पता है कि हमारे शरीर की जीवित कोशिकाओं के भीतर चल रही रासायनिक प्रक्रियाओं को बिना किसी नुकसान के त्रिआयामी रूप में देखना अब संभव हो गया है?",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&auto=format&fit=crop&q=60",
+        "shots": [
+          {
+            "shot_id": "s1_1",
+            "script_text": "क्या आपको पता है कि हमारे शरीर की जीवित कोशिकाओं",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Microscopic view of living human cells moving and interacting in a 3D culture environment with vibrant glowing textures.",
+            "search_queries": [
+              "living cells microscopic view",
+              "3D cell biology animation",
+              "human cell structure close up"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pond5",
+              "Nature Methods Supplementary"
+            ],
+            "fallback_queries": [
+              "cells under microscope",
+              "biology animation cellular motion"
+            ],
+            "motion": "Slow zoom in",
+            "overlay_text": "जीवित कोशिकाओं का नया रहस्य",
+            "image_prompt": "A close-up 3D isometric educational diagram showing living human cells moving and interacting inside a structured 3D culture environment. The exact visible subject is a collection of translucent cell membranes with organic internal structures gently shifting position. The scientifically supported setting is a laboratory incubator culture dish rendered in clean minimalist style. The shot size is medium close-up from a slightly elevated vertical 9:16 viewpoint. The foreground features smooth culture matrix fibers, the midground displays interacting cellular spheres, and the background is a solid soft gray matte surface. The lighting is simple, flat, and even, providing clear visibility without dramatic shadows. The surfaces are entirely matte with a restrained palette of pale teal, soft white, and muted gray, perfectly tailored for a vertical 9:16 educational science infographic. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s1_2",
+            "script_text": "के भीतर चल रही रासायनिक प्रक्रियाओं को बिना किसी नुकसान के त्रिआयामी रूप में देखना अब संभव हो गया है?",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "A 3D volumetric rendering of intracellular chemical processes and metabolic activity inside a single cell.",
+            "search_queries": [
+              "3D volumetric cell imaging",
+              "intracellular metabolic activity",
+              "label free cell microscopy"
+            ],
+            "preferred_sources": [
+              "Nature Methods",
+              "Science Source",
+              "Unsplash"
+            ],
+            "fallback_queries": [
+              "cell metabolism 3D render",
+              "microscopic chemical processes"
+            ],
+            "motion": "Pan right with slight rotation",
+            "overlay_text": "त्रिआयामी (3D) इमेजिंग तकनीक",
+            "image_prompt": "A detailed 3D cutaway cross-section of a single living human cell, revealing complex intracellular chemical processes and metabolic activity inside. The exact visible subject is an open cellular membrane showcasing biochemical pathways, enzyme reactions, and molecular movement within cytoplasm. The scientifically supported setting is an advanced cellular biology laboratory model rendered in an instructional 3D asset style. The shot size is tight macro close-up from a vertical 9:16 angle. The foreground shows the sliced outer membrane edge, the midground highlights active organelles and metabolic filaments, and the background remains a neutral matte studio void. The lighting is bright, even, and shadowless to ensure maximum educational clarity. All surfaces are completely matte with a restrained color palette of soft blue, cream, and muted coral, framed strictly in vertical 9:16. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "living cells microscopic view",
+        "alternate_search_queries": [
+          "3D cell biology animation",
+          "human cell structure close up"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "नेचर मेथड्स जर्नल में प्रकाशित एक नए शोध के अनुसार वैज्ञानिकों ने एक ऐसी उन्नत इमेजिंग तकनीक विकसित की है जो कृत्रिम बुद्धिमत्ता की मदद से जीवित कोशिकाओं के भीतर की गतिविधियों और चयापचय को एक साथ माप सकती है।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1507668077129-56e32842fceb?w=800&auto=format&fit=crop&q=60",
+        "shots": [
+          {
+            "shot_id": "s2_1",
+            "script_text": "नेचर मेथड्स जर्नल में प्रकाशित एक नए शोध के अनुसार वैज्ञानिकों ने एक ऐसी उन्नत इमेजिंग तकनीक विकसित की है",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Screenshot of the Nature Methods scientific paper highlighting deep learning-enabled label-free multimodal volumetric imaging.",
+            "search_queries": [
+              "Nature Methods journal paper screenshot",
+              "scientific research publication interface",
+              "biomedical imaging research article"
+            ],
+            "preferred_sources": [
+              "Nature Publishing Group",
+              "Internal Research Database"
+            ],
+            "fallback_queries": [
+              "scientific journal abstract",
+              "nature methods article view"
+            ],
+            "motion": "Static zoom on paper title",
+            "overlay_text": "नेचर मेथड्स में प्रकाशित शोध",
+            "image_prompt": "An isometric 3D educational infographic representation of a scientific research paper abstract, focusing on deep learning-enabled label-free multimodal volumetric imaging. The exact visible subject is a stylized digital document graphic with floating data nodes and volumetric scan slices. The scientifically supported setting is a modern academic publishing visual layout rendered in clean 3D graphics. The shot size is medium vertical shot framed in 9:16. The foreground features stylized academic journal pages, the midground displays layered volumetric scan wireframes, and the background is a solid pale gray matte plane. The lighting is uniform, flat, and shadow-free. The surfaces are strictly matte with a restrained palette of slate blue, white, and soft teal, adhering to a professional educational standard without any text or symbols. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s2_2",
+            "script_text": "जो कृत्रिम बुद्धिमत्ता की मदद से जीवित कोशिकाओं के भीतर की गतिविधियों और चयापचय को एक साथ माप सकती है।",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Artificial intelligence neural network overlay processing live cellular motion and cellular metabolism data in real time.",
+            "search_queries": [
+              "AI neural network biomedical data processing",
+              "artificial intelligence in microscopy",
+              "cellular metabolism mapping AI"
+            ],
+            "preferred_sources": [
+              "Getty Images",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "AI technology animation medical",
+              "neural network data stream"
+            ],
+            "motion": "Fast pan down",
+            "overlay_text": "एआई आधारित मेटाबॉलिज्म मापन",
+            "image_prompt": "A sophisticated 3D isometric diagram of an artificial intelligence neural network overlay processing live cellular motion and metabolism data in real time. The exact visible subject is an intricate web of glowing interconnected nodes overlaying transparent cellular structures. The scientifically supported setting is a biomedical data processing visualization environment. The shot size is a medium vertical 9:16 composition. The foreground shows abstract data stream pathways, the midground features active neural network layers interacting with cellular models, and the background is a clean matte dark gray wall. The lighting is even, diffuse, and explanatory. The surfaces are entirely matte with a restrained palette of teal, soft orange, and slate gray, completely free of any text, numbers, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "Nature Methods journal paper screenshot",
+        "alternate_search_queries": [
+          "scientific research publication interface",
+          "biomedical imaging research article"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "अभी तक कोशिकाओं के भीतर होने वाली हलचल और उनके रासायनिक संगठन को अलग-अलग देखना बेहद कठिन था क्योंकि हर प्रक्रिया का पैमाना और तरीका अलग होता है।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1576086213369-97a306d36557?w=800&auto=format&fit=crop&q=60",
+        "shots": [
+          {
+            "shot_id": "s3_1",
+            "script_text": "अभी तक कोशिकाओं के भीतर होने वाली हलचल और उनके रासायनिक संगठन",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Complex multi-layered microscope graphic showing blurred and uncalibrated cellular components.",
+            "search_queries": [
+              "complex cellular structure microscopy",
+              "confusing biological data chart",
+              "unresolved microscopic image"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Adobe Stock"
+            ],
+            "fallback_queries": [
+              "microscope focus problem",
+              "blurry cellular imagery"
+            ],
+            "motion": "Slight zoom out",
+            "overlay_text": "पारंपरिक जटिलताएँ",
+            "image_prompt": "A complex multi-layered microscopic graphic showing blurred, uncalibrated cellular components in an educational 3D format. The exact visible subject is a collection of overlapping, indistinct cellular structures with ambiguous optical boundaries. The scientifically supported setting is a traditional microscopy analysis stage rendered in a simplified 3D instructional style. The shot size is a wide vertical 9:16 view. The foreground features out-of-focus subcellular particles, the midground contains dense clustered cellular masses, and the background is a clean, uniform matte surface. The lighting is flat and neutral to emphasize the lack of clarity in older imaging methods. The materials are matte with a restrained palette of muted olive, pale gray, and dusty blue. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s3_2",
+            "script_text": "को अलग-अलग देखना बेहद कठिन था क्योंकि हर प्रक्रिया का पैमाना और तरीका अलग होता है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Split screen animation showing contrasting scales of cellular motion versus chemical composition analysis.",
+            "search_queries": [
+              "split screen scientific data analysis",
+              "cellular scale comparison animation",
+              "biomedical measurement scales"
+            ],
+            "preferred_sources": [
+              "Pond5",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "data comparison graphics medical",
+              "different scales science animation"
+            ],
+            "motion": "Horizontal pan",
+            "overlay_text": "अलग-अलग पैमाने और तरीके",
+            "image_prompt": "A 3D split-screen comparative educational diagram showing contrasting scales of cellular motion versus chemical composition analysis. The exact visible subject is a partitioned spatial layout where one side displays mechanical displacement vectors and the other shows chemical concentration gradients. The scientifically supported setting is a comparative biomedical analysis workstation rendered in clean 3D isometric style. The shot size is a full-bleed vertical 9:16 framing. The foreground features a subtle dividing line between analysis zones, the midground contains distinct physical versus chemical indicators, and the background is a flat matte neutral gray. The lighting is bright, even, and shadowless. All surfaces are matte with a restrained palette of soft teal, muted orange, and pale slate. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "complex cellular structure microscopy",
+        "alternate_search_queries": [
+          "confusing biological data chart",
+          "unresolved microscopic image"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "इस नई प्रणाली में डायनेमिक ऑप्टिकल कोहरेंस टोमोग्राफी और रमन स्कैटरिंग जैसी कई इमेजिंग विधियों को एक साथ जोड़ा गया है।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=800&auto=format&fit=crop&q=60",
+        "shots": [
+          {
+            "shot_id": "s4_1",
+            "script_text": "इस नई प्रणाली में डायनेमिक ऑप्टिकल कोहरेंस टोमोग्राफी",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Optical coherence tomography laser scanner analyzing sample layers with high precision light beams.",
+            "search_queries": [
+              "optical coherence tomography laser scan",
+              "OCT imaging equipment optics",
+              "laser scanning microscope optics"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Science Photo Library"
+            ],
+            "fallback_queries": [
+              "laser optical scanner lab",
+              "spectroscopy equipment animation"
+            ],
+            "motion": "Dynamic push in",
+            "overlay_text": "ऑप्टिकल कोहरेंस टोमोग्राफी",
+            "image_prompt": "A 3D cutaway cross-section of an optical coherence tomography scanner analyzing biological sample layers with precision light beams. The exact visible subject is a compact optical scanner head emitting clean parallel light waves directed at a layered tissue sample. The scientifically supported setting is a specialized biophotonics laboratory bench rendered in clean instructional 3D graphics. The shot size is a medium vertical 9:16 view. The foreground features optical emitter lenses, the midground displays coherent light paths penetrating tissue layers, and the background is a solid matte gray studio backdrop. The lighting is simple, even, and explanatory without glare or . The surfaces are entirely matte with a restrained palette of soft blue, white, and pale gray. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s4_2",
+            "script_text": "और रमन स्कैटरिंग जैसी कई इमेजिंग विधियों को एक साथ जोड़ा गया है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Raman scattering spectrum graphic showing molecular fingerprint peaks and laser light interaction.",
+            "search_queries": [
+              "Raman scattering spectrum analysis",
+              "molecular spectroscopy peak graph",
+              "laser scattering scientific diagram"
+            ],
+            "preferred_sources": [
+              "Wikimedia Commons",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "spectroscopy chart chemistry",
+              "molecular scattering diagram"
+            ],
+            "motion": "Slow tilt up",
+            "overlay_text": "रमन स्कैटरिंग तकनीक",
+            "image_prompt": "An isometric 3D educational diagram depicting Raman scattering spectrum molecular fingerprint peaks and laser light interaction. The exact visible subject is a structured wave frequency graph interacting with vibrating molecular bond models. The scientifically supported setting is a molecular spectroscopy analysis platform rendered in clean 3D matte graphics. The shot size is a vertical 9:16 composition. The foreground shows incoming monochromatic light beams, the midground features undulating spectral curves and atomic bonds, and the background is a clean matte background. The lighting is uniform, flat, and shadow-free. The materials are strictly matte with a restrained palette of teal, soft yellow, and neutral gray, with absolute absence of labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "optical coherence tomography laser scan",
+        "alternate_search_queries": [
+          "OCT imaging equipment optics",
+          "laser scanning microscope optics"
+        ]
+      },
+      {
+        "scene_no": 5,
+        "narration_excerpt": "इसके साथ ही इसमें एक विशेष कृत्रिम बुद्धिमत्ता आधारित सॉफ्टवेयर का इस्तेमाल किया गया है जो छवियों से शोर को हटाकर उन्हें बहुत साफ और सटीक बनाता है।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop&q=60",
+        "shots": [
+          {
+            "shot_id": "s5_1",
+            "script_text": "इसके साथ ही इसमें एक विशेष कृत्रिम बुद्धिमत्ता आधारित सॉफ्टवेयर का इस्तेमाल किया गया है",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "AI code execution screen with machine learning models processing image denoising algorithms.",
+            "search_queries": [
+              "AI software interface image denoising",
+              "machine learning image processing code",
+              "neural network filter algorithm animation"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pond5"
+            ],
+            "fallback_queries": [
+              "programming code screen AI",
+              "software data processing interface"
+            ],
+            "motion": "Smooth pan across code",
+            "overlay_text": "एआई आधारित सॉफ्टवेयर",
+            "image_prompt": "A 3D isometric educational illustration of an artificial intelligence code execution environment with machine learning algorithms processing image denoising. The exact visible subject is a series of stacked translucent algorithmic processing blocks sorting matrix arrays. The scientifically supported setting is a computational bioinformatics lab rendered in clean 3D style. The shot size is a vertical 9:16 frame. The foreground features abstract computational data blocks, the midground displays cascading filter layers processing visual data, and the background is a solid matte gray plane. The lighting is even, diffuse, and neutral. The surfaces are matte with a restrained palette of pale blue, soft teal, and dark slate gray, containing no text, numbers, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s5_2",
+            "script_text": "जो छवियों से शोर को हटाकर उन्हें बहुत साफ और सटीक बनाता है।",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Before and after comparison of a noisy microscopic cell image transformed into a crystal clear high-resolution scan.",
+            "search_queries": [
+              "image denoising before after comparison",
+              "microscope image enhancement AI",
+              "sharp cell microscopy rendering"
+            ],
+            "preferred_sources": [
+              "Nature Methods",
+              "Science Photo Library"
+            ],
+            "fallback_queries": [
+              "denoising algorithm image filter",
+              "clear microscopy image"
+            ],
+            "motion": "Wipe transition from blur to sharp",
+            "overlay_text": "अति-स्पष्ट और सटीक छवियां",
+            "image_prompt": "A side-by-side comparative 3D educational model showing a noisy microscopic cell image transforming into a crystal-clear high-resolution scan. The exact visible subject is a dual-pane scientific view where the left side presents a hazy, pixelated cellular structure and the right side reveals sharp subcellular organelles. The scientifically supported setting is a digital image processing evaluation screen rendered in clean 3D graphics. The shot size is a vertical 9:16 framing. The foreground shows a smooth transition zone between blurry and sharp regions, the midground features cellular membranes, and the background is a matte neutral backdrop. The lighting is flat, bright, and even. All surfaces are matte with a restrained color palette of soft gray, clean white, and muted teal. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "AI software interface image denoising",
+        "alternate_search_queries": [
+          "machine learning image processing code",
+          "neural network filter algorithm animation"
+        ]
+      },
+      {
+        "scene_no": 6,
+        "narration_excerpt": "वैज्ञानिकों का यह मॉडल कोशिकाओं को बिना किसी कृत्रिम रंग या लेबल के सीधे स्कैन कर सकता है जिससे उनके अंदरूनी हिस्से की सूक्ष्म जानकारियां स्पष्ट रूप से सामने आती हैं।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&auto=format&fit=crop&q=60",
+        "shots": [
+          {
+            "shot_id": "s6_1",
+            "script_text": "वैज्ञानिकों का यह मॉडल कोशिकाओं को बिना किसी कृत्रिम रंग या लेबल के सीधे स्कैन कर सकता है",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Label-free live cell scanning animation showing laser beam passing through transparent natural cellular structures without dyes.",
+            "search_queries": [
+              "label free live cell scanning",
+              "transparent cell laser microscopy",
+              "unstained cell imaging animation"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pond5"
+            ],
+            "fallback_queries": [
+              "cell scanning laser microscope",
+              "label free imaging method"
+            ],
+            "motion": "Slow zoom in",
+            "overlay_text": "बिना किसी कृत्रिम रंग के स्कैन",
+            "image_prompt": "An isometric 3D educational cutaway diagram showing label-free live cell scanning where a clean laser beam passes through transparent natural cellular structures without any artificial dyes. The exact visible subject is an unstained cellular geometry intersected by a precise optical scan plane. The scientifically supported setting is an advanced non-invasive microscopy stage rendered in 3D infographic style. The shot size is a vertical 9:16 composition. The foreground features an unobstructed optical path, the midground presents clear unlabelled cellular cytoplasm and nucleus, and the background is a solid matte gray surface. The lighting is simple, even, and explanatory. The materials are entirely matte with a restrained palette of pale blue, soft cream, and muted gray. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s6_2",
+            "script_text": "जिससे उनके अंदरूनी हिस्से की सूक्ष्म जानकारियां स्पष्ट रूप से सामने आती हैं।",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "High resolution subcellular structures clearly revealed in detailed 3D optical slices.",
+            "search_queries": [
+              "subcellular structure detailed scan",
+              "intracellular high resolution microscopy",
+              "organelle imaging in live cells"
+            ],
+            "preferred_sources": [
+              "Nature Methods",
+              "Science Source"
+            ],
+            "fallback_queries": [
+              "organelle closeup microscope",
+              "cell interior details"
+            ],
+            "motion": "Rotate 360 degrees slowly",
+            "overlay_text": "सूक्ष्म अंदरूनी जानकारियां",
+            "image_prompt": "A detailed 3D cutaway cross-section of subcellular structures clearly revealed in high-resolution optical slices. The exact visible subject is an intricately layered internal cell architecture showing mitochondria, endoplasmic reticulum, and nuclear membranes in clear relief. The scientifically supported setting is a high-magnification cellular biology educational model. The shot size is a tight vertical 9:16 macro view. The foreground features sliced cross-section planes, the midground displays distinct interconnected organelles, and the background is a neutral matte void. The lighting is bright, flat, and shadow-free for maximum clarity. All surfaces are matte with a restrained palette of teal, soft orange, and pale gray, completely free of text or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "label free live cell scanning",
+        "alternate_search_queries": [
+          "transparent cell laser microscopy",
+          "unstained cell imaging animation"
+        ]
+      },
+      {
+        "scene_no": 7,
+        "narration_excerpt": "शोधकर्ताओं का मानना है कि इस तकनीक से भविष्य में बीमारियों की शुरुआती अवस्था में पहचान करने और नई दवाओं के विकास में बड़ी मदद मिलेगी।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=800&auto=format&fit=crop&q=60",
+        "shots": [
+          {
+            "shot_id": "s7_1",
+            "script_text": "शोधकर्ताओं का मानना है कि इस तकनीक से भविष्य में बीमारियों की शुरुआती अवस्था में पहचान करने",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Medical diagnostics interface displaying early disease detection indicators in cellular tissue samples.",
+            "search_queries": [
+              "early disease detection medical technology",
+              "medical diagnostic interface animation",
+              "cellular disease screening AI"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Getty Images"
+            ],
+            "fallback_queries": [
+              "disease detection scanner screen",
+              "medical laboratory futuristic monitor"
+            ],
+            "motion": "Pan across medical diagnostics dashboard",
+            "overlay_text": "शुरुआती अवस्था में बीमारी की पहचान",
+            "image_prompt": "An isometric 3D educational dashboard displaying early disease detection indicators within cellular tissue samples. The exact visible subject is a structured clinical diagnostics interface layout mapping healthy versus anomalous cellular zones using subtle color shifts. The scientifically supported setting is a medical research analytics workstation rendered in clean 3D graphics. The shot size is a vertical 9:16 frame. The foreground features abstract tissue sampling wells, the midground shows diagnostic indicator grids, and the background is a solid matte gray plane. The lighting is even, diffuse, and shadowless. The surfaces are strictly matte with a restrained palette of soft blue, muted red, and neutral gray, containing no text, numbers, or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s7_2",
+            "script_text": "और नई दवाओं के विकास में बड़ी मदद मिलेगी।",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Pharmaceutical drug development research lab with molecular compound modeling and testing graphics.",
+            "search_queries": [
+              "pharmaceutical drug development research lab",
+              "molecular drug discovery graphics",
+              "medicine research laboratory equipment"
+            ],
+            "preferred_sources": [
+              "Unsplash",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "drug discovery lab research",
+              "medical science laboratory"
+            ],
+            "motion": "Zoom into molecular model",
+            "overlay_text": "नई दवाओं के विकास में मदद",
+            "image_prompt": "A 3D educational cutaway scene of a pharmaceutical drug development research laboratory featuring molecular compound modeling and testing graphics. The exact visible subject is a set of interacting molecular structures and small molecule drug candidates fitting into biological target receptors. The scientifically supported setting is a molecular pharmacology discovery lab rendered in clean 3D style. The shot size is a vertical 9:16 composition. The foreground features active binding site models, the midground displays complex chemical compound geometries, and the background is a clean matte studio backdrop. The lighting is simple, flat, and explanatory. All materials are matte with a restrained palette of teal, soft gold, and slate gray. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "early disease detection medical technology",
+        "alternate_search_queries": [
+          "medical diagnostic interface animation",
+          "cellular disease screening AI"
+        ]
+      },
+      {
+        "scene_no": 8,
+        "narration_excerpt": "यह खोज चिकित्सा विज्ञान और कोशिका जीवविज्ञान के क्षेत्र में एक महत्वपूर्ण कदम है जो हमें जीवन की सूक्ष्मतम इकाइयों को करीब से समझने का नया अवसर देती है।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=800&auto=format&fit=crop&q=60",
+        "shots": [
+          {
+            "shot_id": "s8_1",
+            "script_text": "यह खोज चिकित्सा विज्ञान और कोशिका जीवविज्ञान के क्षेत्र में एक महत्वपूर्ण कदम है",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Futuristic medical science laboratory showing glowing cellular networks and biomedical advancements.",
+            "search_queries": [
+              "biomedical science technological breakthrough",
+              "advanced medical laboratory animation",
+              "cell biology scientific innovation"
+            ],
+            "preferred_sources": [
+              "Pond5",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "medical breakthrough animation",
+              "science technology visual background"
+            ],
+            "motion": "Dynamic forward movement",
+            "overlay_text": "चिकित्सा विज्ञान में एक नया कदम",
+            "image_prompt": "A futuristic medical science laboratory model rendered in clean 3D isometric style, showing glowing cellular networks and biomedical advancements. The exact visible subject is an interconnected network of biological units and diagnostic instrumentation nodes. The scientifically supported setting is an advanced biomedical research facility visualized as an instructional infographic. The shot size is a vertical 9:16 frame. The foreground features structured laboratory benches, the midground displays floating cellular network connections, and the background is a solid matte neutral gray wall. The lighting is uniform, bright, and shadow-free. The surfaces are entirely matte with a restrained color palette of pale blue, soft teal, and muted gray, completely devoid of any text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s8_2",
+            "script_text": "जो हमें जीवन की सूक्ष्मतम इकाइयों को करीब से समझने का नया अवसर देती है।",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Stunning close-up artistic representation of vibrant glowing microscopic life units and cellular harmony.",
+            "search_queries": [
+              "glowing microscopic life units",
+              "cellular harmony biology art",
+              "subcellular universe visualization"
+            ],
+            "preferred_sources": [
+              "Unsplash",
+              "Adobe Stock"
+            ],
+            "fallback_queries": [
+              "microscopic beauty cell structure",
+              "cellular universe glowing"
+            ],
+            "motion": "Slow gentle zoom out",
+            "overlay_text": "जीवन की सूक्ष्मतम इकाइयों का रहस्य",
+            "image_prompt": "A stunning close-up artistic 3D educational representation of vibrant microscopic life units and cellular harmony. The exact visible subject is a collection of perfectly balanced, healthy cells interacting smoothly within a natural micro-environment. The scientifically supported setting is a fundamental biology education model rendered with clean matte aesthetics. The shot size is a vertical 9:16 composition. The foreground features gentle cellular membranes, the midground highlights harmonious internal cytoplasmic flow, and the background is a clean matte gradient. The lighting is even, soft, and explanatory. All surfaces are strictly matte with a restrained palette of soft teal, pale cream, and muted gray, ensuring an immaculate educational presentation without any text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "biomedical science technological breakthrough",
+        "alternate_search_queries": [
+          "advanced medical laboratory animation",
+          "cell biology scientific innovation"
+        ]
+      }
+    ],
+    "image_search_queries": [
+      "3D volumetric cell imaging",
+      "Nature Methods journal paper screenshot",
+      "complex cellular structure microscopy",
+      "Raman scattering spectrum analysis",
+      "image denoising before after comparison",
+      "subcellular structure detailed scan",
+      "pharmaceutical drug development research lab",
+      "glowing microscopic life units"
+    ],
+    "video_search_queries": [
+      "living cells microscopic view",
+      "AI neural network biomedical data processing",
+      "split screen scientific data analysis",
+      "optical coherence tomography laser scan",
+      "AI software interface image denoising",
+      "label free live cell scanning",
+      "early disease detection medical technology",
+      "biomedical science technological breakthrough"
+    ],
+    "fallback_search_queries": [],
+    "model_used": "gemini-3.5-flash-lite",
+    "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Maintain a consistent medical science aesthetic with flat matte surfaces, a restrained color palette featuring teal, soft gray, pale blue, and warm orange accents. Ensure uniform 9:16 vertical composition across all shots with clear foreground, midground, and background separation, and simple even explanatory lighting without harsh shadows or lens flares.",
+    "prompt_model": "gemini-3.5-flash-lite"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "s1_1",
+      "image_prompt": "A close-up 3D isometric educational diagram showing living human cells moving and interacting inside a structured 3D culture environment. The exact visible subject is a collection of translucent cell membranes with organic internal structures gently shifting position. The scientifically supported setting is a laboratory incubator culture dish rendered in clean minimalist style. The shot size is medium close-up from a slightly elevated vertical 9:16 viewpoint. The foreground features smooth culture matrix fibers, the midground displays interacting cellular spheres, and the background is a solid soft gray matte surface. The lighting is simple, flat, and even, providing clear visibility without dramatic shadows. The surfaces are entirely matte with a restrained palette of pale teal, soft white, and muted gray, perfectly tailored for a vertical 9:16 educational science infographic. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "क्या आपको पता है कि हमारे शरीर की जीवित कोशिकाओं",
+      "visual_description": "Microscopic view of living human cells moving and interacting in a 3D culture environment with vibrant glowing textures.",
+      "duration_seconds": 3.0,
+      "motion": "Slow zoom in"
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "s1_2",
+      "image_prompt": "A detailed 3D cutaway cross-section of a single living human cell, revealing complex intracellular chemical processes and metabolic activity inside. The exact visible subject is an open cellular membrane showcasing biochemical pathways, enzyme reactions, and molecular movement within cytoplasm. The scientifically supported setting is an advanced cellular biology laboratory model rendered in an instructional 3D asset style. The shot size is tight macro close-up from a vertical 9:16 angle. The foreground shows the sliced outer membrane edge, the midground highlights active organelles and metabolic filaments, and the background remains a neutral matte studio void. The lighting is bright, even, and shadowless to ensure maximum educational clarity. All surfaces are completely matte with a restrained color palette of soft blue, cream, and muted coral, framed strictly in vertical 9:16. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "के भीतर चल रही रासायनिक प्रक्रियाओं को बिना किसी नुकसान के त्रिआयामी रूप में देखना अब संभव हो गया है?",
+      "visual_description": "A 3D volumetric rendering of intracellular chemical processes and metabolic activity inside a single cell.",
+      "duration_seconds": 4.0,
+      "motion": "Pan right with slight rotation"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_1",
+      "image_prompt": "An isometric 3D educational infographic representation of a scientific research paper abstract, focusing on deep learning-enabled label-free multimodal volumetric imaging. The exact visible subject is a stylized digital document graphic with floating data nodes and volumetric scan slices. The scientifically supported setting is a modern academic publishing visual layout rendered in clean 3D graphics. The shot size is medium vertical shot framed in 9:16. The foreground features stylized academic journal pages, the midground displays layered volumetric scan wireframes, and the background is a solid pale gray matte plane. The lighting is uniform, flat, and shadow-free. The surfaces are strictly matte with a restrained palette of slate blue, white, and soft teal, adhering to a professional educational standard without any text or symbols. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "नेचर मेथड्स जर्नल में प्रकाशित एक नए शोध के अनुसार वैज्ञानिकों ने एक ऐसी उन्नत इमेजिंग तकनीक विकसित की है",
+      "visual_description": "Screenshot of the Nature Methods scientific paper highlighting deep learning-enabled label-free multimodal volumetric imaging.",
+      "duration_seconds": 4.5,
+      "motion": "Static zoom on paper title"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_2",
+      "image_prompt": "A sophisticated 3D isometric diagram of an artificial intelligence neural network overlay processing live cellular motion and metabolism data in real time. The exact visible subject is an intricate web of glowing interconnected nodes overlaying transparent cellular structures. The scientifically supported setting is a biomedical data processing visualization environment. The shot size is a medium vertical 9:16 composition. The foreground shows abstract data stream pathways, the midground features active neural network layers interacting with cellular models, and the background is a clean matte dark gray wall. The lighting is even, diffuse, and explanatory. The surfaces are entirely matte with a restrained palette of teal, soft orange, and slate gray, completely free of any text, numbers, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "जो कृत्रिम बुद्धिमत्ता की मदद से जीवित कोशिकाओं के भीतर की गतिविधियों और चयापचय को एक साथ माप सकती है।",
+      "visual_description": "Artificial intelligence neural network overlay processing live cellular motion and cellular metabolism data in real time.",
+      "duration_seconds": 4.5,
+      "motion": "Fast pan down"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_1",
+      "image_prompt": "A complex multi-layered microscopic graphic showing blurred, uncalibrated cellular components in an educational 3D format. The exact visible subject is a collection of overlapping, indistinct cellular structures with ambiguous optical boundaries. The scientifically supported setting is a traditional microscopy analysis stage rendered in a simplified 3D instructional style. The shot size is a wide vertical 9:16 view. The foreground features out-of-focus subcellular particles, the midground contains dense clustered cellular masses, and the background is a clean, uniform matte surface. The lighting is flat and neutral to emphasize the lack of clarity in older imaging methods. The materials are matte with a restrained palette of muted olive, pale gray, and dusty blue. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "अभी तक कोशिकाओं के भीतर होने वाली हलचल और उनके रासायनिक संगठन",
+      "visual_description": "Complex multi-layered microscope graphic showing blurred and uncalibrated cellular components.",
+      "duration_seconds": 4.0,
+      "motion": "Slight zoom out"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_2",
+      "image_prompt": "A 3D split-screen comparative educational diagram showing contrasting scales of cellular motion versus chemical composition analysis. The exact visible subject is a partitioned spatial layout where one side displays mechanical displacement vectors and the other shows chemical concentration gradients. The scientifically supported setting is a comparative biomedical analysis workstation rendered in clean 3D isometric style. The shot size is a full-bleed vertical 9:16 framing. The foreground features a subtle dividing line between analysis zones, the midground contains distinct physical versus chemical indicators, and the background is a flat matte neutral gray. The lighting is bright, even, and shadowless. All surfaces are matte with a restrained palette of soft teal, muted orange, and pale slate. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "को अलग-अलग देखना बेहद कठिन था क्योंकि हर प्रक्रिया का पैमाना और तरीका अलग होता है।",
+      "visual_description": "Split screen animation showing contrasting scales of cellular motion versus chemical composition analysis.",
+      "duration_seconds": 4.0,
+      "motion": "Horizontal pan"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_1",
+      "image_prompt": "A 3D cutaway cross-section of an optical coherence tomography scanner analyzing biological sample layers with precision light beams. The exact visible subject is a compact optical scanner head emitting clean parallel light waves directed at a layered tissue sample. The scientifically supported setting is a specialized biophotonics laboratory bench rendered in clean instructional 3D graphics. The shot size is a medium vertical 9:16 view. The foreground features optical emitter lenses, the midground displays coherent light paths penetrating tissue layers, and the background is a solid matte gray studio backdrop. The lighting is simple, even, and explanatory without glare or . The surfaces are entirely matte with a restrained palette of soft blue, white, and pale gray. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस नई प्रणाली में डायनेमिक ऑप्टिकल कोहरेंस टोमोग्राफी",
+      "visual_description": "Optical coherence tomography laser scanner analyzing sample layers with high precision light beams.",
+      "duration_seconds": 4.0,
+      "motion": "Dynamic push in"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_2",
+      "image_prompt": "An isometric 3D educational diagram depicting Raman scattering spectrum molecular fingerprint peaks and laser light interaction. The exact visible subject is a structured wave frequency graph interacting with vibrating molecular bond models. The scientifically supported setting is a molecular spectroscopy analysis platform rendered in clean 3D matte graphics. The shot size is a vertical 9:16 composition. The foreground shows incoming monochromatic light beams, the midground features undulating spectral curves and atomic bonds, and the background is a clean matte background. The lighting is uniform, flat, and shadow-free. The materials are strictly matte with a restrained palette of teal, soft yellow, and neutral gray, with absolute absence of labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "और रमन स्कैटरिंग जैसी कई इमेजिंग विधियों को एक साथ जोड़ा गया है।",
+      "visual_description": "Raman scattering spectrum graphic showing molecular fingerprint peaks and laser light interaction.",
+      "duration_seconds": 4.0,
+      "motion": "Slow tilt up"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_1",
+      "image_prompt": "A 3D isometric educational illustration of an artificial intelligence code execution environment with machine learning algorithms processing image denoising. The exact visible subject is a series of stacked translucent algorithmic processing blocks sorting matrix arrays. The scientifically supported setting is a computational bioinformatics lab rendered in clean 3D style. The shot size is a vertical 9:16 frame. The foreground features abstract computational data blocks, the midground displays cascading filter layers processing visual data, and the background is a solid matte gray plane. The lighting is even, diffuse, and neutral. The surfaces are matte with a restrained palette of pale blue, soft teal, and dark slate gray, containing no text, numbers, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इसके साथ ही इसमें एक विशेष कृत्रिम बुद्धिमत्ता आधारित सॉफ्टवेयर का इस्तेमाल किया गया है",
+      "visual_description": "AI code execution screen with machine learning models processing image denoising algorithms.",
+      "duration_seconds": 4.5,
+      "motion": "Smooth pan across code"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_2",
+      "image_prompt": "A side-by-side comparative 3D educational model showing a noisy microscopic cell image transforming into a crystal-clear high-resolution scan. The exact visible subject is a dual-pane scientific view where the left side presents a hazy, pixelated cellular structure and the right side reveals sharp subcellular organelles. The scientifically supported setting is a digital image processing evaluation screen rendered in clean 3D graphics. The shot size is a vertical 9:16 framing. The foreground shows a smooth transition zone between blurry and sharp regions, the midground features cellular membranes, and the background is a matte neutral backdrop. The lighting is flat, bright, and even. All surfaces are matte with a restrained color palette of soft gray, clean white, and muted teal. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "जो छवियों से शोर को हटाकर उन्हें बहुत साफ और सटीक बनाता है।",
+      "visual_description": "Before and after comparison of a noisy microscopic cell image transformed into a crystal clear high-resolution scan.",
+      "duration_seconds": 4.5,
+      "motion": "Wipe transition from blur to sharp"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "s6_1",
+      "image_prompt": "An isometric 3D educational cutaway diagram showing label-free live cell scanning where a clean laser beam passes through transparent natural cellular structures without any artificial dyes. The exact visible subject is an unstained cellular geometry intersected by a precise optical scan plane. The scientifically supported setting is an advanced non-invasive microscopy stage rendered in 3D infographic style. The shot size is a vertical 9:16 composition. The foreground features an unobstructed optical path, the midground presents clear unlabelled cellular cytoplasm and nucleus, and the background is a solid matte gray surface. The lighting is simple, even, and explanatory. The materials are entirely matte with a restrained palette of pale blue, soft cream, and muted gray. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वैज्ञानिकों का यह मॉडल कोशिकाओं को बिना किसी कृत्रिम रंग या लेबल के सीधे स्कैन कर सकता है",
+      "visual_description": "Label-free live cell scanning animation showing laser beam passing through transparent natural cellular structures without dyes.",
+      "duration_seconds": 4.5,
+      "motion": "Slow zoom in"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "s6_2",
+      "image_prompt": "A detailed 3D cutaway cross-section of subcellular structures clearly revealed in high-resolution optical slices. The exact visible subject is an intricately layered internal cell architecture showing mitochondria, endoplasmic reticulum, and nuclear membranes in clear relief. The scientifically supported setting is a high-magnification cellular biology educational model. The shot size is a tight vertical 9:16 macro view. The foreground features sliced cross-section planes, the midground displays distinct interconnected organelles, and the background is a neutral matte void. The lighting is bright, flat, and shadow-free for maximum clarity. All surfaces are matte with a restrained palette of teal, soft orange, and pale gray, completely free of text or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "जिससे उनके अंदरूनी हिस्से की सूक्ष्म जानकारियां स्पष्ट रूप से सामने आती हैं।",
+      "visual_description": "High resolution subcellular structures clearly revealed in detailed 3D optical slices.",
+      "duration_seconds": 4.5,
+      "motion": "Rotate 360 degrees slowly"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "s7_1",
+      "image_prompt": "An isometric 3D educational dashboard displaying early disease detection indicators within cellular tissue samples. The exact visible subject is a structured clinical diagnostics interface layout mapping healthy versus anomalous cellular zones using subtle color shifts. The scientifically supported setting is a medical research analytics workstation rendered in clean 3D graphics. The shot size is a vertical 9:16 frame. The foreground features abstract tissue sampling wells, the midground shows diagnostic indicator grids, and the background is a solid matte gray plane. The lighting is even, diffuse, and shadowless. The surfaces are strictly matte with a restrained palette of soft blue, muted red, and neutral gray, containing no text, numbers, or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "शोधकर्ताओं का मानना है कि इस तकनीक से भविष्य में बीमारियों की शुरुआती अवस्था में पहचान करने",
+      "visual_description": "Medical diagnostics interface displaying early disease detection indicators in cellular tissue samples.",
+      "duration_seconds": 4.5,
+      "motion": "Pan across medical diagnostics dashboard"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "s7_2",
+      "image_prompt": "A 3D educational cutaway scene of a pharmaceutical drug development research laboratory featuring molecular compound modeling and testing graphics. The exact visible subject is a set of interacting molecular structures and small molecule drug candidates fitting into biological target receptors. The scientifically supported setting is a molecular pharmacology discovery lab rendered in clean 3D style. The shot size is a vertical 9:16 composition. The foreground features active binding site models, the midground displays complex chemical compound geometries, and the background is a clean matte studio backdrop. The lighting is simple, flat, and explanatory. All materials are matte with a restrained palette of teal, soft gold, and slate gray. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "और नई दवाओं के विकास में बड़ी मदद मिलेगी।",
+      "visual_description": "Pharmaceutical drug development research lab with molecular compound modeling and testing graphics.",
+      "duration_seconds": 4.5,
+      "motion": "Zoom into molecular model"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "s8_1",
+      "image_prompt": "A futuristic medical science laboratory model rendered in clean 3D isometric style, showing glowing cellular networks and biomedical advancements. The exact visible subject is an interconnected network of biological units and diagnostic instrumentation nodes. The scientifically supported setting is an advanced biomedical research facility visualized as an instructional infographic. The shot size is a vertical 9:16 frame. The foreground features structured laboratory benches, the midground displays floating cellular network connections, and the background is a solid matte neutral gray wall. The lighting is uniform, bright, and shadow-free. The surfaces are entirely matte with a restrained color palette of pale blue, soft teal, and muted gray, completely devoid of any text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "यह खोज चिकित्सा विज्ञान और कोशिका जीवविज्ञान के क्षेत्र में एक महत्वपूर्ण कदम है",
+      "visual_description": "Futuristic medical science laboratory showing glowing cellular networks and biomedical advancements.",
+      "duration_seconds": 4.5,
+      "motion": "Dynamic forward movement"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "s8_2",
+      "image_prompt": "A stunning close-up artistic 3D educational representation of vibrant microscopic life units and cellular harmony. The exact visible subject is a collection of perfectly balanced, healthy cells interacting smoothly within a natural micro-environment. The scientifically supported setting is a fundamental biology education model rendered with clean matte aesthetics. The shot size is a vertical 9:16 composition. The foreground features gentle cellular membranes, the midground highlights harmonious internal cytoplasmic flow, and the background is a clean matte gradient. The lighting is even, soft, and explanatory. All surfaces are strictly matte with a restrained palette of soft teal, pale cream, and muted gray, ensuring an immaculate educational presentation without any text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "जो हमें जीवन की सूक्ष्मतम इकाइयों को करीब से समझने का नया अवसर देती है।",
+      "visual_description": "Stunning close-up artistic representation of vibrant glowing microscopic life units and cellular harmony.",
+      "duration_seconds": 4.5,
+      "motion": "Slow gentle zoom out"
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}
