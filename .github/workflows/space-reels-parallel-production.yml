@@ -135,7 +135,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
-          python scripts/run_kaggle_notebook.py --notebook notebooks/flux2_klein_image_only.ipynb --input-dir image-input --output-dir image-output --dataset-slug got-flux-images-${{ github.run_number }} --kernel-slug got-flux-images-${{ github.run_number }} --title "GOT FLUX2 Image ${{ github.run_number }}"
+          python scripts/run_kaggle_notebook.py --notebook notebooks/flux2_klein_image_only.ipynb --input-dir image-input --output-dir image-output --dataset-slug got-flux-images-${{ github.run_id }}-${{ github.run_attempt }} --kernel-slug got-flux-images-${{ github.run_id }}-${{ github.run_attempt }} --title "GOT FLUX2 Image ${{ github.run_number }}"
           test -n "$(find image-output -name z_image_manifest.json -print -quit)"
       - uses: actions/upload-artifact@v4
         with:
@@ -192,7 +192,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
-          python scripts/run_kaggle_notebook.py --notebook notebooks/chatterbox_hindi_voice_only.ipynb --input-dir voice-input --output-dir voice-output --dataset-slug got-chatterbox-voice-${{ github.run_number }} --kernel-slug got-chatterbox-voice-${{ github.run_number }} --title "GOT Chatterbox Voice ${{ github.run_number }}"
+          python scripts/run_kaggle_notebook.py --notebook notebooks/chatterbox_hindi_voice_only.ipynb --input-dir voice-input --output-dir voice-output --dataset-slug got-chatterbox-voice-${{ github.run_id }}-${{ github.run_attempt }} --kernel-slug got-chatterbox-voice-${{ github.run_id }}-${{ github.run_attempt }} --title "GOT Chatterbox Voice ${{ github.run_number }}"
           test -n "$(find voice-output -name narration.wav -print -quit)"
           test -n "$(find voice-output -name narration.srt -print -quit)"
           test -n "$(find voice-output -name audio_manifest.json -print -quit)"
