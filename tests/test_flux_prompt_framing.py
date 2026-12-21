@@ -74,15 +74,16 @@ class FluxPromptFramingTests(unittest.TestCase):
             self.assertIn(required, source)
         self.assertNotIn('or "Photorealistic, research-grounded cinematic science documentary"', source)
 
-    def test_flux_prompts_receive_independent_nvidia_review_and_revision_path(self):
+    def test_flux_prompts_use_gemini_review_and_revision_path(self):
         import inspect
         source = inspect.getsource(pipeline.build)
-        self.assertIn("FLUX_PROMPT_INDEPENDENT_REVIEW", source)
+        self.assertIn("FLUX_PROMPT_REVIEW", source)
         self.assertIn('task="image_prompt_review"', source)
         self.assertIn('task="image_prompt_revision"', source)
         self.assertIn("INDEPENDENT QA FINDINGS", source)
         self.assertIn("FLUX_PROMPT_FINAL_REVIEW", source)
-        self.assertIn("did not pass the final independent NVIDIA review", source)
+        self.assertIn("did not pass Gemini", source)
+        self.assertNotIn("NVIDIA", source)
 
     def test_short_but_clear_prompt_is_not_rejected_by_old_word_cap(self):
         prompt = (
