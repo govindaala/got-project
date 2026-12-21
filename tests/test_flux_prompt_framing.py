@@ -49,6 +49,25 @@ class FluxPromptFramingTests(unittest.TestCase):
         result = pipeline._complete_prompt_framing(source, "shot_09")
         self.assertEqual(result, source.strip())
 
+    def test_shot_narration_is_preserved_and_validated(self):
+        shot = {"shot_id": "01A", "script_text": "The roots absorb water from the soil."}
+        scene = {"scene_no": 1, "narration_excerpt": "Fallback narration for this scene."}
+        self.assertEqual(pipeline._shot_narration(shot, scene), shot["script_text"])
+
+    def test_shot_narration_falls_back_to_scene_excerpt(self):
+        scene = {"scene_no": 2, "narration_excerpt": "The leaves use sunlight to make food."}
+        self.assertEqual(pipeline._shot_narration({}, scene), scene["narration_excerpt"])
+
+    def test_shot_narration_rejects_missing_or_too_short_text(self):
+        with self.assertRaisesRegex(RuntimeError, "scene 3, shot 03A"):
+            pipeline._shot_narration({"shot_id": "03A", "script_text": "Short"}, {"scene_no": 3})
+
+    def test_final_production_jobs_include_script_text(self):
+        import inspect
+        source = inspect.getsource(pipeline.build)
+        final_jobs = source.split("final_jobs = []", 1)[1]
+        self.assertIn('"script_text": _shot_narration(shot, scene)', final_jobs)
+
     def test_prompt_engineering_contract_is_present(self):
         import inspect
         source = inspect.getsource(pipeline.build)

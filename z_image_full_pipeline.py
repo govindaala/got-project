@@ -10,6 +10,17 @@ OUT = ROOT / "z_image_output"
 def _clean(value):
     return re.sub(r"\s+", " ", str(value or "")).strip()
 
+def _shot_narration(shot: dict, scene: dict) -> str:
+    """Return the narration beat attached to a shot, with a scene-level fallback."""
+    narration = _clean(shot.get("script_text") or scene.get("narration_excerpt"))
+    if len(narration) < 20:
+        shot_id = str(shot.get("shot_id") or "unknown")
+        scene_no = scene.get("scene_no", "unknown")
+        raise RuntimeError(
+            f"Storyboard narration is missing or too short: scene {scene_no}, shot {shot_id}"
+        )
+    return narration
+
 def _complete_prompt_framing(value: str, shot_id: str) -> str:
     """Add explicit camera and spatial cues when the model omits required keywords.
 
@@ -99,7 +110,7 @@ def build():
             shot["asset_type"] = "image"
             jobs.append({
                 "scene_no": scene_no, "shot_id": shot_id,
-                "script_text": _clean(shot.get("script_text") or scene.get("narration_excerpt")),
+                "script_text": _shot_narration(shot, scene),
                 "visual_description": _clean(shot.get("visual_description") or scene.get("visual_description")),
                 "duration_seconds": float(shot.get("duration_seconds") or 6),
                 "motion": shot.get("motion") or "slow_zoom_in"
@@ -236,6 +247,7 @@ def build():
             final_jobs.append({
                 "scene_no": int(scene.get("scene_no")), "shot_id": str(shot["shot_id"]),
                 "image_prompt": shot["image_prompt"],
+                "script_text": _shot_narration(shot, scene),
                 "visual_description": shot.get("visual_description", ""),
                 "duration_seconds": float(shot.get("duration_seconds") or 6),
                 "motion": shot.get("motion", "slow_zoom_in")
