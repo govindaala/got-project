@@ -92,9 +92,12 @@ jobs:
           pathlib.Path('parallel_input/script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
           print('PARALLEL_INPUT_READY scenes=',len(package['visual_plan']['scenes']),'shots=',len(jobs))
           PY
-      - name: Remove completed checkpoints after the full input package is saved
-        if: success()
-        run: rm -rf z_image_output/checkpoints
+      - name: Clear successful checkpoints or prepare the cache directory after failure
+        if: always()
+        run: |
+          if [[ "${{ job.status }}" == "success" ]]; then rm -rf z_image_output/checkpoints; fi
+          mkdir -p z_image_output/checkpoints
+          if [[ "${{ job.status }}" == "success" ]]; then touch z_image_output/checkpoints/.completed; fi
       - name: Save unfinished checkpoints for the next workflow attempt
         if: always()
         uses: actions/cache/save@v4
