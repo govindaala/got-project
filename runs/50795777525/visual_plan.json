@@ -1,0 +1,387 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि दुनिया भर में अकेलापन हर जगह इंसानी सेहत को एक ही तरह से नुकसान नहीं पहुँचाता है? हाल ही में छपे एक बड़े अंतरराष्ट्रीय अध्ययन में वैज्ञानिकों ने इस बात का खुलासा किया है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81273-2/figures/1",
+      "shots": [
+        {
+          "shot_id": "s1_shot1",
+          "script_text": "क्या आप जानते हैं कि दुनिया भर में अकेलापन हर जगह इंसानी सेहत को एक ही तरह से नुकसान नहीं पहुँचाता है?",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Global map glowing with data nodes, shifting from a cold blue color scheme to warm highlights, illustrating global health variations.",
+          "search_queries": [
+            "global loneliness research map",
+            "world map health data animation",
+            "international health study graphics"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "global data visualization",
+            "world map glowing network"
+          ],
+          "motion": "Zoom in slowly",
+          "overlay_text": "अकेलेपन का वैश्विक असर"
+        },
+        {
+          "shot_id": "s1_shot2",
+          "script_text": "हाल ही में छपे एक बड़े अंतरराष्ट्रीय अध्ययन में वैज्ञानिकों ने इस बात का खुलासा किया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Screenshot overlay of the Nature Communications research paper title highlighting multi-nation study on loneliness.",
+          "search_queries": [
+            "scientific journal article screenshot",
+            "nature communications study layout",
+            "health research paper abstract"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "academic journal screenshot",
+            "scientific publication layout"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "नया अंतरराष्ट्रीय अध्ययन"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "global loneliness research map",
+      "alternate_search_queries": [
+        "world map health data animation",
+        "international health study graphics"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "शोधकर्ताओं ने छप्पन देशों के तीन लाख से ज्यादा लोगों के स्वास्थ्य डेटा का बारीकी से विश्लेषण किया।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81273-2",
+      "shots": [
+        {
+          "shot_id": "s2_shot1",
+          "script_text": "शोधकर्ताओं ने छप्पन देशों के तीन लाख से ज्यादा लोगों के स्वास्थ्य डेटा का बारीकी से विश्लेषण किया।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Infographic animation showing rising numbers representing over 300,000 individuals across 58 nations.",
+          "search_queries": [
+            "large scale data analysis graphic",
+            "population health statistics animation",
+            "medical data research metrics"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "data analytics chart motion",
+            "statistical numbers rising"
+          ],
+          "motion": "Fast zoom in",
+          "overlay_text": "3,00,000+ लोग | 58 देश"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "large scale data analysis graphic",
+      "alternate_search_queries": [
+        "population health statistics animation",
+        "medical data research metrics"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इस अध्ययन के अनुसार अकेलापन मानसिक और शारीरिक सेहत पर बुरा असर जरूर डालता है। लेकिन हैरानी की बात यह है कि समाज की संस्कृति इस खतरे को कम या ज्यादा कर सकती है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81273-2/figures/2",
+      "shots": [
+        {
+          "shot_id": "s3_shot1",
+          "script_text": "इस अध्ययन के अनुसार अकेलापन मानसिक और शारीरिक सेहत पर बुरा असर जरूर डालता है।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "An illustrative split-screen concept art showing a person sitting alone with glowing health risk indicators.",
+          "search_queries": [
+            "mental and physical health risk graphic",
+            "loneliness health impact illustration",
+            "stress and health biometric chart"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "mental health conceptual image",
+            "health decline illustration"
+          ],
+          "motion": "Pan down",
+          "overlay_text": "मानसिक और शारीरिक असर"
+        },
+        {
+          "shot_id": "s3_shot2",
+          "script_text": "लेकिन हैरानी की बात यह है कि समाज की संस्कृति इस खतरे को कम या ज्यादा कर सकती है।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Diverse community groups interacting dynamically, showing cultural variations in social connectivity.",
+          "search_queries": [
+            "cultural diversity community interaction",
+            "social support network animation",
+            "collectivist society group visuals"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "diverse people socializing",
+            "community support group"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "संस्कृति का प्रभाव"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "mental and physical health risk graphic",
+      "alternate_search_queries": [
+        "loneliness health impact illustration",
+        "stress and health biometric chart"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "जिन समाजों में लोग सामूहिक रूप से रहना पसंद करते हैं वहाँ अकेलापन सेहत पर उतना गहरा वार नहीं करता है जितना कि अन्य जगहों पर देखा गया है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81273-2/figures/3",
+      "shots": [
+        {
+          "shot_id": "s4_shot1",
+          "script_text": "जिन समाजों में लोग सामूहिक रूप से रहना पसंद करते हैं वहाँ अकेलापन सेहत पर उतना गहरा वार नहीं करता है...",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Warmly lit gathering of a traditional, close-knit community interacting together in harmony.",
+          "search_queries": [
+            "collectivist community lifestyle video",
+            "close knit family gathering footage",
+            "communal living social support"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "people gathered together smiling",
+            "community support interaction"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "सामूहिक समाज"
+        },
+        {
+          "shot_id": "s4_shot2",
+          "script_text": "...जितना कि अन्य जगहों पर देखा गया है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Comparative chart graphic illustrating buffered health risk levels in collectivist versus individualistic societies.",
+          "search_queries": [
+            "cultural moderation health chart",
+            "societal collectivism graph comparison",
+            "health risk buffer statistics"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "statistical graph slide",
+            "comparative research data"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "कम होता खतरा"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "collectivist community lifestyle video",
+      "alternate_search_queries": [
+        "close knit family gathering footage",
+        "communal living social support"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इसके अलावा अकेले रहना और अकेला महसूस करना दोनों अलग बातें हैं। केवल अकेले रहने से सेहत पर हमेशा बुरा असर नहीं पड़ता है जब तक कि व्यक्ति भीतर से खुद को अकेला महसूस न करे।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81273-2",
+      "shots": [
+        {
+          "shot_id": "s5_shot1",
+          "script_text": "इसके अलावा अकेले रहना और अकेला महसूस करना दोनों अलग बातें हैं।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "A person sitting calmly and peacefully alone in a well-lit room, looking content rather than distressed.",
+          "search_queries": [
+            "person living alone peacefully footage",
+            "solitude vs loneliness video clip",
+            "calm person alone at home"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "quiet solitude lifestyle",
+            "person relaxing alone indoors"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "अकेले रहना vs अकेलापन"
+        },
+        {
+          "shot_id": "s5_shot2",
+          "script_text": "केवल अकेले रहने से सेहत पर हमेशा बुरा असर नहीं पड़ता है जब तक कि व्यक्ति भीतर से खुद को अकेला महसूस न करे।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Conceptual split graphic contrasting physical isolation with emotional feelings of internal loneliness.",
+          "search_queries": [
+            "internal emotional loneliness graphic",
+            "mental state vs physical isolation",
+            "psychological loneliness concept art"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "mental state infographic",
+            "psychology concept illustration"
+          ],
+          "motion": "Pan up",
+          "overlay_text": "भीतरी अनुभव"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "person living alone peacefully footage",
+      "alternate_search_queries": [
+        "solitude vs loneliness video clip",
+        "calm person alone at home"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "यह शोध इस बात को स्पष्ट करता है कि इंसानी स्वास्थ्य और मानसिक स्थिति केवल व्यक्तिगत नहीं होती है बल्कि वह सामाजिक माहौल और संस्कृति से भी गहराई से जुड़ी होती है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81273-2",
+      "shots": [
+        {
+          "shot_id": "s6_shot1",
+          "script_text": "यह शोध इस बात को स्पष्ट करता है कि इंसानी स्वास्थ्य और मानसिक स्थिति केवल व्यक्तिगत नहीं होती है...",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Interconnected glowing neural and social network nodes representing individual health linked with society.",
+          "search_queries": [
+            "interconnected social network nodes",
+            "human health and society animation",
+            "biopsychosocial model graphics"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "neural network glowing connections",
+            "abstract data network background"
+          ],
+          "motion": "Rotate slowly",
+          "overlay_text": "स्वास्थ्य और समाज"
+        },
+        {
+          "shot_id": "s6_shot2",
+          "script_text": "...बल्कि वह सामाजिक माहौल और संस्कृति से भी गहराई से जुड़ी होती है।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Collage showing diverse global communities overlapping with cultural symbols and health parameters.",
+          "search_queries": [
+            "cultural environment health impact collage",
+            "societal factors health research",
+            "global public health metrics"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "global cultural diversity collage",
+            "society and health research image"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "सांस्कृतिक जुड़ाव"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "interconnected social network nodes",
+      "alternate_search_queries": [
+        "human health and society animation",
+        "biopsychosocial model graphics"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "भविष्य के स्वास्थ्य कार्यक्रमों में इस सामाजिक विविधता को समझना बेहद जरूरी होगा ताकि सही समय पर सही मदद पहुंचाई जा सके।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81273-2",
+      "shots": [
+        {
+          "shot_id": "s7_shot1",
+          "script_text": "भविष्य के स्वास्थ्य कार्यक्रमों में इस सामाजिक विविधता को समझना बेहद जरूरी होगा...",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Modern public health strategy planning dashboard with interactive data visualizers and global trends.",
+          "search_queries": [
+            "public health policy planning dashboard",
+            "future healthcare strategy animation",
+            "medical data analytics interface"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "healthcare dashboard interface",
+            "medical research planning analytics"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "भविष्य की स्वास्थ्य नीतियां"
+        },
+        {
+          "shot_id": "s7_shot2",
+          "script_text": "...ताकि सही समय पर सही मदद पहुंचाई जा सके।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Supportive community care concept art showing timely intervention and mental health assistance.",
+          "search_queries": [
+            "timely healthcare intervention concept",
+            "mental health support system graphic",
+            "community care outreach illustration"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "healthcare support illustration",
+            "medical outreach concept"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "सही समय पर मदद"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "public health policy planning dashboard",
+      "alternate_search_queries": [
+        "future healthcare strategy animation",
+        "medical data analytics interface"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "scientific journal article screenshot",
+    "mental and physical health risk graphic",
+    "cultural moderation health chart",
+    "internal emotional loneliness graphic",
+    "cultural environment health impact collage",
+    "timely healthcare intervention concept"
+  ],
+  "video_search_queries": [
+    "global loneliness research map",
+    "large scale data analysis graphic",
+    "cultural diversity community interaction",
+    "collectivist community lifestyle video",
+    "person living alone peacefully footage",
+    "interconnected social network nodes",
+    "public health policy planning dashboard"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
