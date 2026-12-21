@@ -1,0 +1,99 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean solid backgrounds, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16 aspect ratio. Absolutely no text of any kind, letters, numbers, labels, captions, titles, legends, logos, watermarks, borders, or user interface elements. Restrained, scientifically accurate color palette with soft even explanatory studio lighting, casting gentle ambient occlusion shadows without dramatic rim lighting, film grain, or lens flare.",
+    "continuity_guide": "Maintain consistent stylistic parameters across all shots: matte 3D clay-like and smooth plastic surfaces, pastel and neutral color palettes with deliberate color coding for individual versus collaborative states, clean minimalist studio environments, vertical 9:16 framing, and clear educational infographic aesthetics.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot1",
+        "image_prompt": "A close-up vertical 9:16 shot of a thoughtful individual sitting at a minimalist desk, looking confused while scrolling through a glowing smartphone displaying abstract chaotic social media feeds with scattered floating UI elements. The setting is a clean modern study room rendered in a matte 3D educational infographic style with soft even studio lighting. In the foreground is the glowing mobile screen, in the midground is the focused human subject with a puzzled expression, and in the background is a softly blurred neutral wall. The color palette is restrained with cool muted tones and matte textures throughout the composition."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot2",
+        "image_prompt": "A medium vertical 9:16 shot of two people sitting together at a clean wooden table collaboratively discussing and analyzing news headlines displayed on a modern laptop screen in a bright modern office. The scene is rendered in an isometric 3D educational style with matte surfaces and flat solid pastel backgrounds. In the foreground is the laptop with abstract analytical charts, in the midground are the two collaborating figures pointing at the screen constructively, and in the background is an uncluttered minimalist office wall. The lighting is simple, bright, and even, casting soft ambient occlusion shadows with a restrained, professional color palette."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot1",
+        "image_prompt": "A wide vertical 9:16 shot of an abstract digital network animation showing glowing red nodes and lines spreading rapidly across a simplified 3D global map. The setting is a conceptual cyberspace rendered in a clean 3D infographic style with matte surfaces and a dark neutral solid background. In the foreground are branching data pathways, in the midground is the stylized global map with active spreading contagion nodes, and in the background is an expansive digital grid. The lighting is even and flatly explanatory, utilizing a restrained palette of muted blues and stark warning red accents without lens flare or cinematic effects."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot2",
+        "image_prompt": "A top-down vertical 9:16 isometric shot of a clean 3D flowchart infographic split into two distinct visual paths representing different methods of fact-checking. The scene is set against a solid light gray background in a clean educational style with matte plastic surfaces. In the foreground is a single starting data node, in the midground the path bifurcates cleanly into two parallel branches with different geometric icons, and in the background is a sterile minimalist plane. The lighting is bright, even, and shadowless, featuring a restrained color palette of soft blues, greens, and grays."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot1",
+        "image_prompt": "A medium vertical 9:16 shot of a professional fact-checker closely reviewing physical documents and verifying digital articles on multiple computer monitors in an organized workspace. The setting is rendered in a clean 3D educational infographic style with matte surfaces and a clean solid background. In the foreground is a desk with neatly stacked research papers, in the midground is the focused professional analyzing data across screens, and in the background is a minimalist office partition. The lighting is soft, even, and neutral, with a restrained color palette emphasizing professional blues and grays."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot2",
+        "image_prompt": "A centered vertical 9:16 shot of multiple stylized user icons and floating data points merging together into a single unified crowd wisdom pool graphic. The setting is an abstract conceptual space rendered in a clean 3D illustrative style with matte surfaces and a solid pastel background. In the foreground are scattered individual avatar spheres, in the midground they converge along smooth vector lines, and in the background is a larger glowing central aggregation sphere. The lighting is even and explanatory, utilizing a restrained, harmonious color palette without any cinematic effects."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot1",
+        "image_prompt": "A wide vertical 9:16 shot of a team of researchers in a behavioral laboratory reviewing research notes and discussing experimental design parameters around a central table. The setting is a modern scientific workspace rendered in a clean 3D educational infographic style with matte surfaces and a solid light background. In the foreground is a clean work desk with abstract research charts, in the midground are scientists gesturing toward documents, and in the background is a minimalist lab wall with shelving. The lighting is bright, even, and shadowless, featuring a restrained palette of neutral tones."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot2",
+        "image_prompt": "A medium vertical 9:16 shot of an interactive group of diverse people talking, pointing at notes, and collaborating actively around a circular table in a brightly lit room. The scene is rendered in a clean 3D illustrative educational style with matte textures and a solid neutral background. In the foreground is the edge of the circular table with organized notes, in the midground are the engaged participants interacting cooperatively, and in the background is a clean minimalist wall. The lighting is even and soft, utilizing a restrained and pleasant color palette of warm pastels."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot1",
+        "image_prompt": "A centered vertical 9:16 shot of an abstract research paper interface snippet highlighting a study title layout with clean geometric placeholders representing academic literature visualization. The setting is a digital reading environment rendered in a clean 3D infographic style with matte surfaces and a solid light background. In the foreground is a minimalist document frame, in the midground are structured abstract text block shapes, and in the background is a neutral gradient plane. The lighting is flat, even, and educational, featuring a restrained monochrome and soft blue color palette."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot2",
+        "image_prompt": "A close-up vertical 9:16 shot of a study participant reading news headlines displayed on a computer screen and thoughtfully evaluating their accuracy in a quiet room. The setting is rendered in a clean 3D educational infographic style with matte surfaces and a solid pastel background. In the foreground is the computer keyboard and desk surface, in the midground is the focused participant looking at the display, and in the background is a softly lit minimalist wall. The lighting is even, soft, and neutral, with a restrained and calming color palette."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_shot1",
+        "image_prompt": "A medium vertical 9:16 shot of an individual working independently at a sleek desk, typing answers on a laptop with a focused expression in a quiet minimalist room. The scene is rendered in a clean 3D educational illustrative style with matte surfaces and a solid neutral background. In the foreground is the minimalist desk edge, in the midground is the single isolated figure working alone, and in the background is an uncluttered wall. The lighting is even, soft, and shadowless, utilizing a restrained monochromatic color palette to emphasize solitary focus."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_shot2",
+        "image_prompt": "A medium vertical 9:16 shot of a pair of participants actively discussing and aligning on a shared response together across a shared workstation table. The scene is rendered in a clean 3D educational illustrative style with matte surfaces and a solid light background. In the foreground is a shared digital tablet showing matching response graphs, in the midground are the two collaborating individuals leaning in toward each other, and in the background is a minimalist wall. The lighting is bright and even, utilizing a restrained, warm color palette to signify active cooperation."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_shot1",
+        "image_prompt": "A centered vertical 9:16 shot of a clean data chart graph graphic illustrating the performance comparison between nominal and interacting groups using minimalist bar charts. The setting is an abstract statistical dashboard rendered in a clean 3D educational infographic style with matte surfaces and a solid neutral background. In the foreground are comparative metric bars, in the midground is the main coordinate grid system, and in the background is a clean flat plane. The lighting is even and flatly explanatory, utilizing a restrained, high-contrast color palette for clear data distinction."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_shot2",
+        "image_prompt": "A vertical 9:16 shot of an abstract animation showing a performance metric meter jumping to double accuracy level with clean geometric celebratory highlight shapes. The scene is rendered in a clean 3D educational infographic style with matte surfaces and a solid light background. In the foreground is the dynamic metric dial indicator, in the midground is the surging progress bar scaling upward cleanly, and in the background is a minimalist backing panel. The lighting is even and bright, utilizing a restrained color palette of cool grays and vibrant success accents."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_shot1",
+        "image_prompt": "A medium vertical 9:16 shot of two individuals having an engaging, productive conversation across a minimalist wooden table in a well-lit studio environment. The scene is rendered in a clean 3D educational illustrative style with matte surfaces and a solid pastel background. In the foreground is the clean edge of the wooden table, in the midground are the two conversational partners gesturing naturally, and in the background is an uncluttered wall. The lighting is soft, even, and ambient, featuring a restrained, harmonious color palette."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_shot2",
+        "image_prompt": "A vertical 9:16 split-screen comparative shot showing two collaborating people on one side visually equating in volume and weight to four separate individuals working independently on the other side. The scene is rendered in a clean 3D educational infographic style with matte surfaces and a solid neutral background. In the foreground are balancing scale graphics, in the midground are the grouped 3D character avatars, and in the background is a minimalist dividing plane. The lighting is even and explanatory, utilizing a restrained color palette with clear visual balancing cues."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "s9_shot1",
+        "image_prompt": "A medium vertical 9:16 shot of a diverse team of people smiling and working together harmoniously with digital devices in a bright modern collaborative workspace. The scene is rendered in a clean 3D educational illustrative style with matte surfaces and a solid light background. In the foreground are sleek modern tablets, in the midground are the smiling team members cooperating smoothly, and in the background is a minimalist office wall. The lighting is bright, even, and warm, featuring a restrained, inviting color palette."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "s9_shot2",
+        "image_prompt": "A vertical 9:16 shot of a glowing network of connected individuals linked by bright harmonious lines, symbolizing effective and scalable collective intelligence. The setting is an abstract conceptual space rendered in a clean 3D educational infographic style with matte surfaces and a solid dark neutral background. In the foreground are intricate glowing connection nodes, in the midground is the expanding collaborative web structure, and in the background is a subtle digital grid. The lighting is even and explanatory, utilizing a restrained palette of glowing cyan and soft white tones without lens flare."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
