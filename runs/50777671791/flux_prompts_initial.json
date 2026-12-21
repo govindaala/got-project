@@ -1,0 +1,59 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Vertical 9:16 framing. Full-bleed vertical orientation. Absolutely NO text, letters, numbers, labels, captions, watermarks, borders, or UI elements. Restrained scientific color palette with soft even educational lighting.",
+    "continuity_guide": "Maintain consistent lighting, matte surface shaders, clean solid backgrounds, and isometric or straight-on orthographic diagrammatic style throughout all scenes to ensure visual coherence as an educational scientific animation.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A clean 3D isometric educational diagram of a vast commercial wind farm featuring gigantic white matte turbines spinning dynamically against a soft neutral cloudy sky background, illustrating atmospheric wind fluctuations and air movement. The shot size is a wide vertical 9:16 angle captured from an elevated viewpoint. In the foreground, stylized aerodynamic wind streams flow smoothly. In the midground, multiple towering wind turbines rotate with mechanical precision. In the background, rolling simplified terrain extends upward under even, diffused educational studio lighting. The color palette is restrained and matte, utilizing soft blues, whites, and muted greens without any text or labels."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "A digital scientific visualization and academic paper layout rendered in a clean 3D educational infographic style, detailing the wind farm atmospheric boundary layer and power fluctuation spectra. The shot size is a vertical 9:16 framing viewed directly from above. In the foreground, minimalist abstract document sheets and grid lines rest neatly. In the midground, clean graphical charts display wave-like power curves and spectral distributions. In the background, a solid matte light gray plane provides high contrast. Lighting is flat, even, and explanatory. The color palette consists of restrained pastel tones, muted blues, and grays, completely devoid of any letters, numbers, text, or interface overlays."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "A close-up 3D educational cutaway cross-section showing wind turbine blades cutting through air flow with visible particle animation and simulation lines demonstrating the lower atmospheric boundary layer. The shot size is a vertical 9:16 frame with a tracking camera angle. In the foreground, large matte white blade sections slice cleanly through space. In the midground, flowing particle streams indicate pressure changes and air density. In the background, a clean neutral backdrop maintains focus on the aerodynamics. The lighting is soft and even to maximize clarity. The matte color palette uses clean whites, soft grays, and pale cyan flow lines without any typography or written labels."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A clean 3D isometric educational diagram showcasing frequency spectrum and power fluctuation curves derived from atmospheric conditions and turbine characteristics. The shot size is a vertical 9:16 full-bleed composition viewed from a slightly elevated angle. In the foreground, rising and falling topological data lines represent energy frequencies. In the midground, mathematical curve models stand out in clean matte plastic textures. In the background, a neutral matte gray gradient supports the scientific visualization. The lighting is bright, even, and shadowless for optimal clarity. The restrained color palette relies on muted teal, orange, and white, completely free of any text, numbers, or symbols."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "A fluid dynamics animation rendered in a clean 3D educational style, showing turbulent wakes and vortices swirling behind wind turbine rotors in a multi-turbine array. The shot size is a vertical 9:16 medium isometric view. In the foreground, simplified rotating turbine hubs interface with swirling airflow. In the midground, complex interacting wake flows and helical vortex structures materialize in semi-transparent matte layers. In the background, a clean uniform backdrop maintains visual cleanliness. The lighting is even and explanatory. The color palette features restrained matte blues, soft whites, and light grays, containing absolutely no letters, numbers, or watermark elements."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "A complex 3D educational cutaway cross-section of a supercomputer rendering heavy computational fluid dynamics meshes and lengthy simulation grids. The shot size is a vertical 9:16 framing with a slow vertical pan perspective. In the foreground, stylized server racks with matte metallic casing house glowing modular computation blocks. In the midground, intricate finite element meshes unfold in geometric precision. In the background, a clean solid matte background anchors the scene. The lighting is even and functional. The restrained color palette employs cool grays, deep blues, and subtle white accents, strictly without any text, labels, or UI indicators."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "A clean, modern animated schematic in 3D isometric educational style showing fluid mechanics principles directly converting atmospheric data into power predictions. The shot size is a vertical 9:16 full-bleed composition with a smooth zoom perspective. In the foreground, abstract data nodes feed into a centralized calculation core. In the midground, interconnected geometric pathways demonstrate data transformation. In the background, a matte light-toned studio backdrop provides complete contrast clarity. The lighting is uniform, bright, and shadow-free. The restrained color palette uses teal, slate gray, and crisp white, with zero text, numerals, or symbols."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "A modern electrical power substation illustrated in clean 3D educational infographic style, interconnected with large wind farm transmission lines and smart grid control displays. The shot size is a vertical 9:16 isometric panning angle. In the foreground, stylized high-voltage transformers and circuit components are rendered with matte surfaces. In the midground, transmission cables link various node blocks. In the background, a solid neutral backdrop keeps the composition clean. The lighting is even and purely functional. The restrained color palette incorporates matte grays, muted greens, and soft metallic tones, completely free of any typography, logos, or annotations."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "A futuristic sustainable green energy wind farm rendered in a clean 3D educational style with a clean aesthetic and glowing aerodynamic flow lines. The shot size is a vertical 9:16 frame with a cinematic upward pan perspective. In the foreground, stylized green hills support sleek turbine towers. In the midground, towering wind turbines rotate gracefully under soft atmospheric lines. In the background, a simplified glowing horizon creates an optimistic scientific mood. The lighting is even and soft. The restrained color palette utilizes pastel greens, clean whites, and soft sky blues without any text, labels, or watermarks."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "A grid control room monitor interface rendered as a clean 3D educational infographic model, showing balanced power load distribution curves and stable energy transmission metrics. The shot size is a vertical 9:16 close-up perspective zooming slightly inward. In the foreground, smooth rounded console edges frame the display area. In the midground, geometric wave curves and steady equilibrium lines represent stable energy flows. In the background, a neutral dark matte surface provides clean separation. The lighting is flat, even, and educational. The restrained color palette consists of dark slate, cool cyan, and white, with absolute absence of any letters, numbers, or UI text."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
