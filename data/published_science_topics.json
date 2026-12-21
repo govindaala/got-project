@@ -842,6 +842,19 @@
         "https://www.nature.com/articles/s43588-026-01111-9"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव",
+      "topic_category": "artificial intelligence powered medical imaging",
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch": "चिकित्सा इमेजिंग",
+      "title": "एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव",
+      "selected_at": "2026-12-21T03:46:46.652049+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41592-026-03388-0"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
