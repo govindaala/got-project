@@ -1,0 +1,364 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि कृत्रिम बुद्धिमत्ता और डीप लर्निंग मॉडल अक्सर लगातार सीखते रहने में क्यों पिछड़ जाते हैं? हालिया वैज्ञानिक शोध से पता चलता है कि इसका कारण मॉडल की आंतरिक गतिशीलता है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-79645-9/figures/1",
+      "shots": [
+        {
+          "shot_id": "s1_shot1",
+          "script_text": "क्या आप जानते हैं कि कृत्रिम बुद्धिमत्ता और डीप लर्निंग मॉडल अक्सर लगातार सीखते रहने में क्यों पिछड़ जाते हैं?",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A futuristic AI neural network diagram showing glowing nodes and connections struggling or pausing during data updates.",
+          "search_queries": [
+            "AI neural network processing",
+            "deep learning model challenge",
+            "neural network nodes glowing"
+          ],
+          "preferred_sources": [
+            "Nature Communications",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "artificial intelligence neural network animation",
+            "machine learning data processing video"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "एआई मॉडल क्यों पिछड़ जाते हैं?"
+        },
+        {
+          "shot_id": "s1_shot2",
+          "script_text": "हालिया वैज्ञानिक शोध से पता चलता है कि इसका कारण मॉडल की आंतरिक गतिशीलता है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Abstract graphic representation of internal model dynamics and data flow inside a processor.",
+          "search_queries": [
+            "internal dynamics data flow",
+            "machine learning internal dynamics",
+            "algorithm internal structure"
+          ],
+          "preferred_sources": [
+            "Nature Communications",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "digital data flow abstract",
+            "software internal architecture graphic"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "आंतरिक गतिशीलता"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "AI neural network processing",
+      "alternate_search_queries": [
+        "deep learning model challenge",
+        "neural network nodes glowing"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "मानव मस्तिष्क की जटिल संरचना और उसकी गतिशीलता एक खास अवस्था के आसपास काम करती है जिसे भौतिकी में क्रिटिकल फेज़ ट्रांजिशन कहा जाता है। इसी अवधारणा से प्रेरणा लेकर वैज्ञानिकों ने डीप लर्निंग नेटवर्क में क्रिटिकल डायनेमिक्स का एक नया ढांचा प्रस्तावित किया है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-79645-9/figures/2",
+      "shots": [
+        {
+          "shot_id": "s2_shot1",
+          "script_text": "मानव मस्तिष्क की जटिल संरचना और उसकी गतिशीलता एक खास अवस्था के आसपास काम करती है जिसे भौतिकी में क्रिटिकल फेज़ ट्रांजिशन कहा जाता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Scientific visualization of human brain connectomics and dynamic electrical impulses firing across neural pathways.",
+          "search_queries": [
+            "human brain neural pathways",
+            "brain connectomics animation",
+            "neural activity phase transition"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "Nature"
+          ],
+          "fallback_queries": [
+            "human brain electrical activity",
+            "neural network brain scan"
+          ],
+          "motion": "Slow zoom",
+          "overlay_text": "मानव मस्तिष्क और क्रिटिकल अवस्था"
+        },
+        {
+          "shot_id": "s2_shot2",
+          "script_text": "इसी अवधारणा से प्रेरणा लेकर वैज्ञानिकों ने डीप लर्निंग नेटवर्क में क्रिटिकल डायनेमिक्स का एक नया ढांचा प्रस्तावित किया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Diagram from Nature Communications depicting critical dynamics framework in deep neural networks.",
+          "search_queries": [
+            "critical dynamics framework deep learning",
+            "neural network phase transition diagram",
+            "nature communications deep learning model"
+          ],
+          "preferred_sources": [
+            "Nature Communications",
+            "Nature"
+          ],
+          "fallback_queries": [
+            "deep learning research framework",
+            "neural dynamics chart"
+          ],
+          "motion": "Fade in",
+          "overlay_text": "नया क्रिटिकल डायनेमिक्स ढांचा"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "human brain neural pathways",
+      "alternate_search_queries": [
+        "brain connectomics animation",
+        "neural activity phase transition"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "पिछले एक दशक में विकसित किए गए अस्सी से अधिक प्रीट्रेन किए गए मॉडलों के विश्लेषण से यह सामने आया है कि जैसे-जैसे तकनीक आगे बढ़ी है, नेटवर्क अनजाने में इसी क्रिटिकल अवस्था के करीब पहुंचते गए हैं।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-79645-9/figures/3",
+      "shots": [
+        {
+          "shot_id": "s3_shot1",
+          "script_text": "पिछले एक दशक में विकसित किए गए अस्सी से अधिक प्रीट्रेन किए गए मॉडलों के विश्लेषण से यह सामने आया है...",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Data analysis graph showing performance metrics across eighty pretrained deep learning models over a decade.",
+          "search_queries": [
+            "pretrained models performance graph",
+            "deep learning decade analysis chart",
+            "AI model evaluation metrics"
+          ],
+          "preferred_sources": [
+            "Nature Communications",
+            "ResearchGate"
+          ],
+          "fallback_queries": [
+            "machine learning performance graph",
+            "data science statistical chart"
+          ],
+          "motion": "Pan down",
+          "overlay_text": "अस्सी से अधिक मॉडलों का विश्लेषण"
+        },
+        {
+          "shot_id": "s3_shot2",
+          "script_text": "...कि जैसे-जैसे तकनीक आगे बढ़ी है, नेटवर्क अनजाने में इसी क्रिटिकल अवस्था के करीब पहुंचते गए हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Animation of nodes aligning closer to a critical equilibrium point on a scientific grid.",
+          "search_queries": [
+            "critical point alignment animation",
+            "neural network equilibrium convergence",
+            "complex system criticality video"
+          ],
+          "preferred_sources": [
+            "Nature Communications",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "physics phase transition simulation",
+            "scientific data convergence animation"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "क्रिटिकल अवस्था के करीब नेटवर्क"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "pretrained models performance graph",
+      "alternate_search_queries": [
+        "deep learning decade analysis chart",
+        "AI model evaluation metrics"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इस अवस्था के जितने करीब मॉडल होते हैं, उनका प्रदर्शन उतना ही बेहतर होता है। शोधकर्ताओं ने पाया कि जब प्रशिक्षण के दौरान इस क्रिटिकल गतिशीलता को जानबूझकर शामिल किया जाता है, तो मॉडल की सीखने की गति और सटीकता दोनों में सुधार होता है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-79645-9/figures/4",
+      "shots": [
+        {
+          "shot_id": "s4_shot1",
+          "script_text": "इस अवस्था के जितने करीब मॉडल होते हैं, उनका प्रदर्शन उतना ही बेहतर होता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Performance curve chart showing spikes in accuracy as deep learning models approach criticality.",
+          "search_queries": [
+            "model performance accuracy curve",
+            "deep learning accuracy chart",
+            "criticality performance correlation"
+          ],
+          "preferred_sources": [
+            "Nature Communications",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "analytics growth chart video",
+            "tech performance metric animation"
+          ],
+          "motion": "Slide left",
+          "overlay_text": "बेहतर प्रदर्शन और सटीकता"
+        },
+        {
+          "shot_id": "s4_shot2",
+          "script_text": "शोधकर्ताओं ने पाया कि जब प्रशिक्षण के दौरान इस क्रिटिकल गतिशीलता को जानबूझकर शामिल किया जाता है, तो मॉडल की सीखने की गति और सटीकता दोनों में सुधार होता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Scientific plot illustrating enhanced learning speed and accuracy during critical dynamics training.",
+          "search_queries": [
+            "learning speed accuracy plot",
+            "training dynamics improvement chart",
+            "neural training acceleration graph"
+          ],
+          "preferred_sources": [
+            "Nature Communications",
+            "ArXiv"
+          ],
+          "fallback_queries": [
+            "machine learning training curve",
+            "algorithm optimization graph"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "प्रशिक्षण और सीखने की गति"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "model performance accuracy curve",
+      "alternate_search_queries": [
+        "deep learning accuracy chart",
+        "criticality performance correlation"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इसके विपरीत, कृत्रिम रूप से उत्पन्न डेटा पर प्रशिक्षण के दौरान जब मॉडल इस विशेष अवस्था से दूर जाते हैं, तो उनमें मॉडल कोलैप्स और कार्यक्षमता में गिरावट जैसी समस्याएं देखी जाती हैं।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-79645-9/figures/5",
+      "shots": [
+        {
+          "shot_id": "s5_shot1",
+          "script_text": "इसके विपरीत, कृत्रिम रूप से उत्पन्न डेटा पर प्रशिक्षण के दौरान जब मॉडल इस विशेष अवस्था से दूर जाते हैं...",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Abstract visualization of synthetic data generation and models drifting away from stable critical equilibrium.",
+          "search_queries": [
+            "synthetic data training AI",
+            "model drift data visualization",
+            "artificial data generation glitch"
+          ],
+          "preferred_sources": [
+            "Nature Communications",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "digital data corruption abstract",
+            "AI training error simulation"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "कृत्रिम डेटा पर प्रशिक्षण"
+        },
+        {
+          "shot_id": "s5_shot2",
+          "script_text": "...तो उनमें मॉडल कोलैप्स और कार्यक्षमता में गिरावट जैसी समस्याएं देखी जाती हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Graph highlighting model collapse and performance degradation when network dynamics depart from criticality.",
+          "search_queries": [
+            "model collapse performance degradation",
+            "neural network failure graph",
+            "AI system degradation plot"
+          ],
+          "preferred_sources": [
+            "Nature Communications",
+            "ResearchGate"
+          ],
+          "fallback_queries": [
+            "system failure analytics chart",
+            "data error decline graph"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "मॉडल कोलैप्स की समस्या"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "synthetic data training AI",
+      "alternate_search_queries": [
+        "model drift data visualization",
+        "artificial data generation glitch"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "यह परिकल्पना साबित करती है कि कृत्रिम तंत्रिका नेटवर्क में संरचना और गतिशीलता का यह संतुलन भविष्य के स्मार्ट सिस्टम्स को अधिक मजबूत और स्थिर बनाने की कुंजी हो सकता है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-79645-9/figures/6",
+      "shots": [
+        {
+          "shot_id": "s6_shot1",
+          "script_text": "यह परिकल्पना साबित करती है कि कृत्रिम तंत्रिका नेटवर्क में संरचना और गतिशीलता का यह संतुलन...",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Balanced neural network structure working harmoniously with dynamic energy flows in a 3D simulation.",
+          "search_queries": [
+            "neural network structure balance",
+            "artificial intelligence stability animation",
+            "smart system robust dynamics"
+          ],
+          "preferred_sources": [
+            "Nature Communications",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "futuristic neural network video",
+            "AI system structure simulation"
+          ],
+          "motion": "Slow pan right",
+          "overlay_text": "संरचना और गतिशीलता का संतुलन"
+        },
+        {
+          "shot_id": "s6_shot2",
+          "script_text": "...भविष्य के स्मार्ट सिस्टम्स को अधिक मजबूत और स्थिर बनाने की कुंजी हो सकता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Futuristic resilient smart AI ecosystem graphic representing stable and robust future technology.",
+          "search_queries": [
+            "robust AI ecosystem futuristic",
+            "stable smart systems technology",
+            "advanced neural network future"
+          ],
+          "preferred_sources": [
+            "Nature Communications",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "future technology abstract graphic",
+            "stable artificial intelligence concept"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "मजबूत और स्थिर स्मार्ट सिस्टम"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "neural network structure balance",
+      "alternate_search_queries": [
+        "artificial intelligence stability animation",
+        "smart system robust dynamics"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "internal dynamics data flow",
+    "critical dynamics framework deep learning",
+    "pretrained models performance graph",
+    "learning speed accuracy plot",
+    "model collapse performance degradation",
+    "robust AI ecosystem futuristic"
+  ],
+  "video_search_queries": [
+    "AI neural network processing",
+    "human brain neural pathways",
+    "critical point alignment animation",
+    "model performance accuracy curve",
+    "synthetic data training AI",
+    "neural network structure balance"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
