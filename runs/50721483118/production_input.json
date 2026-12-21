@@ -1,0 +1,1428 @@
+{
+  "script": {
+    "topic": "पत्तियों के क्लोरोप्लास्ट में मिली अनूठी क्यूबिक झिल्ली की संरचना",
+    "title": "पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप",
+    "narration": "क्या आपको पता है कि पौधों की पत्तियां रात के समय अपनी आंतरिक संरचना में एक अनोखा बदलाव लाती हैं? हाल ही में हुए एक वैज्ञानिक शोध से पता चला है कि पौधों की कोशिकाओं के भीतर मौजूद क्लोरोप्लास्ट रात के समय अपनी सपाट परतों को एक त्रिआयामी और घुमावदार क्यूबिक संरचना में बदल सकते हैं। इस विशेष संरचना को वैज्ञानिकों ने जाइरोबॉडी नाम दिया है। पादप कोशिकाओं के भीतर प्रकाश संश्लेषण की प्रक्रिया चलाने वाले क्लोरोप्लास्ट को लंबे समय से केवल समानांतर झिल्ली परतों वाला माना जाता था। लेकिन नए अध्ययन के अनुसार अरबिडोप्सिस थालिया पौधों की परिपक्व पत्तियों में यह नई झिल्ली व्यवस्था देखी गई है जो रात के अंधेरे में स्वतः बनती है। इस प्रक्रिया के पीछे प्रोटीन फास्फोराइलेशन में कमी और वसा अणुओं के अनुपात में होने वाला बदलाव मुख्य कारक माना जाता है। वैज्ञानिकों की इस परिकल्पना के अनुसार यह अनोखा बदलाव रात के वक्त ऊर्जा संतुलन और झिल्ली की स्थिरता बनाए रखने में मदद करता है। हैरान करने वाली बात यह है कि यह विशेष संरचना दिन निकलते ही फिर से अपनी सामान्य अवस्था में लौट आती है और पौधे के प्रकाश संश्लेषण तंत्र को कोई नुकसान नहीं पहुंचता है। वनस्पति विज्ञान और कोशिका विज्ञान की यह खोज भविष्य में पादप जीवों की आंतरिक कार्यप्रणाली को समझने के नए रास्ते खोलती है।",
+    "caption": "कोशिका विज्ञान की नई खोज में वैज्ञानिकों ने पौधों की पत्तियों के क्लोरोप्लास्ट में एक अनोखी क्यूबिक झिल्ली संरचना देखी है। क्या पौधे रात में अपनी आंतरिक दुनिया पूरी तरह बदल लेते हैं? जानिए इस रोमांचक शोध के बारे में।",
+    "hashtags": [
+      "#पदপवजञन",
+      "#कशकवजञन",
+      "#वजञन",
+      "#biology",
+      "#botany",
+      "#science",
+      "#Reels"
+    ],
+    "seo_keywords": [
+      "क्लोरोप्लास्ट संरचना",
+      "पादप कोशिका विज्ञान",
+      "पत्तियों की आंतरिक संरचना",
+      "कोशिका झिल्ली शोध",
+      "वानस्पतिक खोज",
+      "प्रकाश संश्लेषण",
+      "जीव विज्ञान"
+    ],
+    "source_notes": [
+      "Mature plant chloroplasts can form gyroid cubic membranes | Nature Communications | Published: 05 December 2026"
+    ],
+    "source_urls": [
+      "https://www.nature.com/articles/s41467-026-80461-4"
+    ],
+    "visual_search_queries": [],
+    "science_branch_id": "natural_sciences",
+    "science_branch": "प्राकृतिक विज्ञान",
+    "science_subbranch": "भौतिक रसायन",
+    "model_used": "gemini-3.5-flash-lite",
+    "narration_word_count": 218,
+    "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "verdict": "The script is factually accurate, directly supported by the provided Nature Communications research, properly answers the opening question, avoids exaggerating uncertainty, and is written in clear and coherent Hindi.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_recorded": true,
+    "visual_plan": {
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "क्या आपको पता है कि पौधों की पत्तियां रात के समय अपनी आंतरिक संरचना में एक अनोखा बदलाव लाती हैं?",
+          "article_screenshot_collage": false,
+          "shots": [
+            {
+              "shot_id": "s1_1",
+              "script_text": "क्या आपको पता है कि पौधों की पत्तियां रात के समय",
+              "duration_seconds": 2.5,
+              "asset_type": "image",
+              "visual_description": "Close up shot of green plant leaves under soft moonlight and dark background.",
+              "search_queries": [
+                "green leaves at night",
+                "plant leaves moonlight close up"
+              ],
+              "preferred_sources": [
+                "Pond5",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "night plant footage",
+                "leaves in dark"
+              ],
+              "motion": "Slow zoom in",
+              "overlay_text": "रहस्यमयी बदलाव!",
+              "image_prompt": "A close up vertical 9:16 shot of vibrant green plant leaves resting gently under a soft, diffuse moonlight glow in a tranquil night setting. The foreground features detailed matte-textured green leaf veins, midground shows overlapping foliage casting soft shadows, and the background is a dark, clean, muted blue night atmosphere. Simple, even explanatory soft lighting illuminates the leaf surface, creating a calm and scientifically grounded mood with completely matte surfaces and a restrained color palette. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s1_2",
+              "script_text": "अपनी आंतरिक संरचना में एक अनोखा बदलाव लाती हैं?",
+              "duration_seconds": 2.5,
+              "asset_type": "image",
+              "visual_description": "Microscopic view illustration of plant cell interior transforming.",
+              "search_queries": [
+                "plant cell internal structure",
+                "cellular transformation animation"
+              ],
+              "preferred_sources": [
+                "Nature Communications",
+                "Getty Images"
+              ],
+              "fallback_queries": [
+                "cell biology graphic",
+                "plant cell organelles"
+              ],
+              "motion": "Pan right",
+              "overlay_text": "आंतरिक संरचना",
+              "image_prompt": "A microscopic view educational 3D illustration showing the interior of a plant cell undergoing a subtle internal transformation during the night. The vertical 9:16 composition features clean matte organelles in the foreground, an active transforming cellular network in the midground, and a neutral dark blue cellular fluid background. Simple even illumination highlights the internal structures with matte surfaces, avoiding any text, labels, or glossy reflections, maintaining a strict scientific infographic aesthetic. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "green leaves at night",
+          "alternate_search_queries": [
+            "plant leaves moonlight close up"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "हाल ही में हुए एक वैज्ञानिक शोध से पता चला है कि पौधों की कोशिकाओं के भीतर मौजूद क्लोरोप्लास्ट रात के समय अपनी सपाट परतों को एक त्रिआयामी और घुमावदार क्यूबिक संरचना में बदल सकते हैं।",
+          "article_screenshot_collage": true,
+          "shots": [
+            {
+              "shot_id": "s2_1",
+              "script_text": "हाल ही में हुए एक वैज्ञानिक शोध से पता चला है कि",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Research paper screenshot from Nature Communications showing title and study details.",
+              "search_queries": [
+                "Nature Communications chloroplast study",
+                "gyroid cubic membranes paper"
+              ],
+              "preferred_sources": [
+                "Nature Communications"
+              ],
+              "fallback_queries": [
+                "scientific journal page",
+                "biology research article"
+              ],
+              "motion": "Static zoom",
+              "overlay_text": "नवीनतम शोध",
+              "image_prompt": "A clean 3D educational infographic scene representing scientific research findings, rendered in vertical 9:16 format with zero text or letters. The foreground displays abstract paper documents and research motifs with matte textures, the midground features clean geometric data visualization nodes, and the background is a solid muted slate gray. Soft, even, explanatory studio lighting illuminates the entire layout, emphasizing matte surfaces and a restrained color palette without any numbers, titles, or UI overlays. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s2_2",
+              "script_text": "पौधों की कोशिकाओं के भीतर मौजूद क्लोरोप्लास्ट रात के समय",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "3D animation of chloroplast inside plant cell during night transition.",
+              "search_queries": [
+                "chloroplast inside plant cell",
+                "chloroplast 3d animation"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Turbosquid"
+              ],
+              "fallback_queries": [
+                "cell chloroplast video",
+                "photosynthesis organelle"
+              ],
+              "motion": "Orbit rotation",
+              "overlay_text": "क्लोरोप्लास्ट",
+              "image_prompt": "A 3D educational cutaway cross-section of a plant cell focusing on the chloroplast transitioning during the night. The vertical 9:16 composition places the outer cell wall in the foreground, the chloroplast organelle in sharp focus in the midground, and a clean dark background. Even explanatory lighting highlights the internal membranes undergoing transformation with completely matte surfaces, a restrained color palette, and absolute absence of text or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s2_3",
+              "script_text": "अपनी सपाट परतों को एक त्रिआयामी और घुमावदार क्यूबिक संरचना में बदल सकते हैं।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Scientific illustration showing flat membranes transforming into cubic gyroid structure.",
+              "search_queries": [
+                "gyroid cubic membrane structure",
+                "cubic membrane transformation"
+              ],
+              "preferred_sources": [
+                "Nature Communications"
+              ],
+              "fallback_queries": [
+                "3d cubic membrane",
+                "cellular membrane shape"
+              ],
+              "motion": "Zoom in",
+              "overlay_text": "क्यूबिक संरचना",
+              "image_prompt": "A precise 3D scientific illustration in vertical 9:16 format showing flat thylakoid membranes transforming into a complex, curved cubic gyroid structure. The foreground features traditional flat membrane layers, the midground shows the dynamic structural bending into cubic geometry, and the background is a clean matte dark blue space. Simple even explanatory lighting illuminates the matte surfaces with a restrained color palette, completely devoid of any letters, numbers, or annotations. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "Nature Communications chloroplast study",
+          "alternate_search_queries": [
+            "gyroid cubic membranes paper"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "इस विशेष संरचना को वैज्ञानिकों ने जाइरोबॉडी नाम दिया है। पादप कोशिकाओं के भीतर प्रकाश संश्लेषण की प्रक्रिया चलाने वाले क्लोरोप्लास्ट को लंबे समय से केवल समानांतर झिल्ली परतों वाला माना जाता था।",
+          "article_screenshot_collage": false,
+          "shots": [
+            {
+              "shot_id": "s3_1",
+              "script_text": "इस विशेष संरचना को वैज्ञानिकों ने जाइरोबॉडी नाम दिया है।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "High magnification micrograph of gyrobody cubic membrane inside chloroplast.",
+              "search_queries": [
+                "gyrobody chloroplast membrane",
+                "cubic membrane micrograph"
+              ],
+              "preferred_sources": [
+                "Nature Communications"
+              ],
+              "fallback_queries": [
+                "electron microscopy chloroplast",
+                "gyroid membrane biology"
+              ],
+              "motion": "Slow pan",
+              "overlay_text": "जाइरोबॉडी (Gyrobody)",
+              "image_prompt": "A high magnification 3D educational diagram showing the newly discovered gyrobody cubic membrane inside a plant chloroplast. The vertical 9:16 shot features detailed porous cubic structures in the foreground and midground, set against a clean, muted dark background. Soft, even, explanatory lighting casts gentle shadows across the matte surfaces, highlighting the intricate geometry with a restrained color palette and no text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s3_2",
+              "script_text": "पादप कोशिकाओं के भीतर प्रकाश संश्लेषण की प्रक्रिया चलाने वाले",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Animation of photosynthesis light reactions happening inside chloroplastthylakoids.",
+              "search_queries": [
+                "photosynthesis animation chloroplast",
+                "thylakoid light reaction"
+              ],
+              "preferred_sources": [
+                "Pond5",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "plant photosynthesis process",
+                "chloroplast animation"
+              ],
+              "motion": "Forward push",
+              "overlay_text": "प्रकाश संश्लेषण",
+              "image_prompt": "A 3D animated educational cutaway cross-section illustrating photosynthesis light reactions occurring inside chloroplast thylakoids. The vertical 9:16 composition highlights active molecular energy pathways in the foreground and midground, with a clean dark background. Simple even lighting illuminates the matte surfaces of the protein complexes and lipid bilayers, maintaining a restrained color palette and strict absence of typography or numbers. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s3_3",
+              "script_text": "क्लोरोप्लास्ट को लंबे समय से केवल समानांतर झिल्ली परतों वाला माना जाता था।",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Diagram of traditional parallel lamellar thylakoid membranes in chloroplast.",
+              "search_queries": [
+                "lamellar thylakoid membranes diagram",
+                "chloroplast parallel layers"
+              ],
+              "preferred_sources": [
+                "ScienceDirect",
+                "BioRender"
+              ],
+              "fallback_queries": [
+                "thylakoid structure diagram",
+                "chloroplast layers"
+              ],
+              "motion": "Subtle zoom",
+              "overlay_text": "समानांतर परतें",
+              "image_prompt": "A clean 3D isometric diagram of traditional parallel lamellar thylakoid membranes inside a plant chloroplast. The vertical 9:16 scene presents neatly stacked parallel membrane layers in the foreground and midground, set against a clean matte gray background. Even explanatory lighting highlights the uniform spacing of the layers using matte surfaces, a restrained color palette, and zero text or annotations. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "gyrobody chloroplast membrane",
+          "alternate_search_queries": [
+            "cubic membrane micrograph"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "लेकिन नए अध्ययन के अनुसार अरबिडोप्सिस थालिया पौधों की परिपक्व पत्तियों में यह नई झिल्ली व्यवस्था देखी गई है जो रात के अंधेरे में स्वतः बनती है।",
+          "article_screenshot_collage": false,
+          "shots": [
+            {
+              "shot_id": "s4_1",
+              "script_text": "लेकिन नए अध्ययन के अनुसार अरबिडोप्सिस थालिया पौधों की",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Photograph of Arabidopsis thaliana plant growing in laboratory setting.",
+              "search_queries": [
+                "Arabidopsis thaliana plant photo",
+                "model plant arabidopsis"
+              ],
+              "preferred_sources": [
+                "Wikipedia Commons",
+                "Nature"
+              ],
+              "fallback_queries": [
+                "arabidopsis plant leaves",
+                "small laboratory plant"
+              ],
+              "motion": "Slow pan",
+              "overlay_text": "अरबिडोप्सिस थालिया",
+              "image_prompt": "A clean 3D educational illustrative scene of an Arabidopsis thaliana plant growing in a controlled laboratory setting. The vertical 9:16 frame displays detailed green rosette leaves in the foreground, a structured growth pot in the midground, and a clean, muted laboratory background. Simple even lighting illuminates the matte surfaces of the plant and equipment, maintaining a restrained color palette and absolute absence of labels or text. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s4_2",
+              "script_text": "परिपक्व पत्तियों में यह नई झिल्ली व्यवस्था देखी गई है",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Confocal microscope image showing mature leaves cell structure.",
+              "search_queries": [
+                "mature plant leaf microscopy",
+                "confocal microscopy plant cell"
+              ],
+              "preferred_sources": [
+                "Nature Communications"
+              ],
+              "fallback_queries": [
+                "leaf tissue microscope",
+                "plant cell membrane view"
+              ],
+              "motion": "Zoom in",
+              "overlay_text": "परिपक्व पत्तियां",
+              "image_prompt": "A 3D educational cutaway cross-section of a mature plant leaf cell structure under confocal microscopy style visualization. The vertical 9:16 layout features cellular walls in the foreground, structured mature chloroplasts in the midground, and a clean dark background. Even explanatory lighting reveals the internal organelle arrangement with matte surfaces, a restrained color palette, and zero text or UI elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s4_3",
+              "script_text": "जो रात के अंधेरे में स्वतः बनती है।",
+              "duration_seconds": 2.5,
+              "asset_type": "image",
+              "visual_description": "Time-lapse style animation of dark night environment over green plant leaves.",
+              "search_queries": [
+                "night time lapse plant leaves",
+                "darkness falling on plants"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pond5"
+              ],
+              "fallback_queries": [
+                "night forest plants",
+                "dark leaves background"
+              ],
+              "motion": "Fade to dark",
+              "overlay_text": "रात का अंधेरा",
+              "image_prompt": "A 3D educational time-lapse style illustration showing the transition from evening twilight into a dark night environment over green plant leaves. The vertical 9:16 composition features matte green foliage in the foreground, a deepening shadow gradient in the midground, and a clean dark blue night sky background. Soft, even, explanatory lighting creates a natural nocturnal mood with matte surfaces and a restrained color palette, completely free of text. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "Arabidopsis thaliana plant photo",
+          "alternate_search_queries": [
+            "model plant arabidopsis"
+          ]
+        },
+        {
+          "scene_no": 5,
+          "narration_excerpt": "इस प्रक्रिया के पीछे प्रोटीन फास्फोराइलेशन में कमी और वसा अणुओं के अनुपात में होने वाला बदलाव मुख्य कारक माना जाता है।",
+          "article_screenshot_collage": false,
+          "shots": [
+            {
+              "shot_id": "s5_1",
+              "script_text": "इस प्रक्रिया के पीछे प्रोटीन फास्फोराइलेशन में कमी",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Biochemical pathway diagram showing protein phosphorylation reduction.",
+              "search_queries": [
+                "protein phosphorylation pathway diagram",
+                "stromal thylakoid phosphorylation"
+              ],
+              "preferred_sources": [
+                "Nature Communications",
+                "BioRender"
+              ],
+              "fallback_queries": [
+                "biochemical phosphorylation scheme",
+                "protein kinase diagram"
+              ],
+              "motion": "Pan across",
+              "overlay_text": "प्रोटीन फास्फोराइलेशन",
+              "image_prompt": "A clean 3D biochemical pathway diagram illustrating protein phosphorylation reduction in plant cells. The vertical 9:16 graphic displays interconnected molecular nodes and protein chains in the foreground and midground, set against a clean matte background. Simple even lighting highlights the matte surfaces of each chemical component with a restrained color palette, completely devoid of any letters, numbers, or descriptive text. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s5_2",
+              "script_text": "और वसा अणुओं के अनुपात में होने वाला बदलाव मुख्य कारक माना जाता है।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Molecular structure illustration of membrane lipids and curvature-inducing lipid molecules.",
+              "search_queries": [
+                "membrane lipid molecules structure",
+                "lipid bilayer curvature molecules"
+              ],
+              "preferred_sources": [
+                "ScienceDirect",
+                "Nature"
+              ],
+              "fallback_queries": [
+                "lipid molecules diagram",
+                "cell membrane lipids"
+              ],
+              "motion": "Zoom in",
+              "overlay_text": "वसा अणु (Lipids)",
+              "image_prompt": "A 3D molecular structure illustration showing membrane lipids and curvature-inducing lipid molecules. The vertical 9:16 shot features detailed phospholipid bilayer cross-sections in the foreground and midground, set against a clean matte dark background. Even explanatory lighting illuminates the spherical lipid heads and hydrophobic tails with matte surfaces, a restrained color palette, and absolute absence of labels or text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "protein phosphorylation pathway diagram",
+          "alternate_search_queries": [
+            "stromal thylakoid phosphorylation"
+          ]
+        },
+        {
+          "scene_no": 6,
+          "narration_excerpt": "वैज्ञानिकों की इस परिकल्पना के अनुसार यह अनोखा बदलाव रात के वक्त ऊर्जा संतुलन और झिल्ली की स्थिरता बनाए रखने में मदद करता है।",
+          "article_screenshot_collage": false,
+          "shots": [
+            {
+              "shot_id": "s6_1",
+              "script_text": "वैज्ञानिकों की इस परिकल्पना के अनुसार यह अनोखा बदलाव",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Scientists working in laboratory observing plant samples under microscope.",
+              "search_queries": [
+                "scientists working in plant lab",
+                "botany laboratory research"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Getty Images"
+              ],
+              "fallback_queries": [
+                "laboratory science research",
+                "biologists examining plant"
+              ],
+              "motion": "Slow pan",
+              "overlay_text": "वैज्ञानिक परिकल्पना",
+              "image_prompt": "A clean 3D educational illustrative scene depicting scientists observing plant samples under laboratory microscopes. The vertical 9:16 composition features scientific instruments and matte models in the foreground, research workstations in the midground, and a clean laboratory wall background. Simple even explanatory lighting illuminates the scene with matte surfaces, a restrained color palette, and zero text or watermarks. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s6_2",
+              "script_text": "रात के वक्त ऊर्जा संतुलन और झिल्ली की स्थिरता बनाए रखने में मदद करता है।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Cellular energy balance and stable membrane structural diagram.",
+              "search_queries": [
+                "cellular energy balance diagram",
+                "membrane stability chloroplast"
+              ],
+              "preferred_sources": [
+                "Nature Communications"
+              ],
+              "fallback_queries": [
+                "cell energy metabolism",
+                "membrane structure stability"
+              ],
+              "motion": "Zoom in",
+              "overlay_text": "ऊर्जा संतुलन",
+              "image_prompt": "A 3D educational structural diagram representing cellular energy balance and stable membrane structures during the night. The vertical 9:16 graphic displays balanced geometric shapes and stable cubic membrane grids in the foreground and midground, set against a clean dark background. Even explanatory lighting highlights the matte surfaces with a restrained color palette, containing no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "scientists working in plant lab",
+          "alternate_search_queries": [
+            "botany laboratory research"
+          ]
+        },
+        {
+          "scene_no": 7,
+          "narration_excerpt": "हैरान करने वाली बात यह है कि यह विशेष संरचना दिन निकलते ही फिर से अपनी सामान्य अवस्था में लौट आती है और पौधे के प्रकाश संश्लेषण तंत्र को कोई नुकसान नहीं पहुंचता है।",
+          "article_screenshot_collage": false,
+          "shots": [
+            {
+              "shot_id": "s7_1",
+              "script_text": "हैरान करने वाली बात यह है कि यह विशेष संरचना दिन निकलते ही",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Time-lapse of sunrise over green plant field, bright morning light.",
+              "search_queries": [
+                "sunrise over green plants time lapse",
+                "morning sunlight on leaves"
+              ],
+              "preferred_sources": [
+                "Pond5",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "morning sun plant leaves",
+                "daybreak nature video"
+              ],
+              "motion": "Zoom out",
+              "overlay_text": "सुबह का उजाला",
+              "image_prompt": "A 3D educational illustration depicting a sunrise time-lapse over a green plant field with bright morning light. The vertical 9:16 scene features dew-covered green plant leaves in the foreground, rolling agricultural beds in the midground, and a soft morning sky gradient in the background. Simple even lighting illuminates the matte foliage with a restrained color palette, completely free of any text, logos, or UI elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s7_2",
+              "script_text": "फिर से अपनी सामान्य अवस्था में लौट आती है और पौधे के प्रकाश संश्लेषण तंत्र को कोई नुकसान नहीं पहुंचता है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Healthy green chloroplast structure operating normally in daytime sunlight.",
+              "search_queries": [
+                "healthy chloroplast daytime photosynthesis",
+                "chloroplast normal state"
+              ],
+              "preferred_sources": [
+                "Nature Communications",
+                "Getty Images"
+              ],
+              "fallback_queries": [
+                "chloroplast active photosynthesis",
+                "plant cell healthy green"
+              ],
+              "motion": "Slow pan",
+              "overlay_text": "सामान्य अवस्था",
+              "image_prompt": "A 3D educational cutaway cross-section showing a healthy green chloroplast returning to its normal daytime lamellar structure in sunlight. The vertical 9:16 composition features restored parallel thylakoid membranes in the foreground and midground, set against a clean bright background. Even explanatory lighting highlights the matte surfaces of the functional organelle with a restrained color palette and zero text or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "sunrise over green plants time lapse",
+          "alternate_search_queries": [
+            "morning sunlight on leaves"
+          ]
+        },
+        {
+          "scene_no": 8,
+          "narration_excerpt": "वनस्पति विज्ञान और कोशिका विज्ञान की यह खोज भविष्य में पादप जीवों की आंतरिक कार्यप्रणाली को समझने के नए रास्ते खोलती है।",
+          "article_screenshot_collage": false,
+          "shots": [
+            {
+              "shot_id": "s8_1",
+              "script_text": "वनस्पति विज्ञान और कोशिका विज्ञान की यह खोज",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Collage of botany and cell biology research equipment and plant samples.",
+              "search_queries": [
+                "botany and cell biology research",
+                "plant science laboratory tools"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Getty Images"
+              ],
+              "fallback_queries": [
+                "science laboratory research",
+                "botany study concept"
+              ],
+              "motion": "Zoom in",
+              "overlay_text": "कोशिका विज्ञान",
+              "image_prompt": "A clean 3D educational infographic collage of botany and cell biology research equipment alongside plant sample models. The vertical 9:16 layout features analytical tools in the foreground, cell diagrams in the midground, and a clean neutral background. Simple even lighting highlights the matte surfaces of all elements with a restrained color palette, entirely free of letters, numbers, or text overlays. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s8_2",
+              "script_text": "भविष्य में पादप जीवों की आंतरिक कार्यप्रणाली को समझने के नए रास्ते खोलती है।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Futuristic abstract glowing plant cell network representing scientific discovery and future innovation.",
+              "search_queries": [
+                "futuristic biology cell network",
+                "scientific discovery glowing animation"
+              ],
+              "preferred_sources": [
+                "Pond5",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "futuristic science animation",
+                "cell network glowing"
+              ],
+              "motion": "Forward push",
+              "overlay_text": "नई खोज",
+              "image_prompt": "A futuristic 3D abstract glowing plant cell network representing scientific discovery and innovation in botany. The vertical 9:16 composition features interconnected cellular nodes in the foreground, expanding structural pathways in the midground, and a clean dark background. Even explanatory lighting illuminates the matte and softly glowing surfaces with a restrained color palette, containing absolute zero text, labels, or watermarks. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "botany and cell biology research",
+          "alternate_search_queries": [
+            "plant science laboratory tools"
+          ]
+        }
+      ],
+      "image_search_queries": [
+        "plant cell internal structure",
+        "Nature Communications chloroplast study",
+        "gyroid cubic membrane structure",
+        "gyrobody chloroplast membrane",
+        "lamellar thylakoid membranes diagram",
+        "Arabidopsis thaliana plant photo",
+        "mature plant leaf microscopy",
+        "protein phosphorylation pathway diagram",
+        "membrane lipid molecules structure",
+        "cellular energy balance diagram",
+        "healthy chloroplast daytime photosynthesis",
+        "botany and cell biology research"
+      ],
+      "video_search_queries": [
+        "green leaves at night",
+        "chloroplast inside plant cell",
+        "photosynthesis animation chloroplast",
+        "night time lapse plant leaves",
+        "scientists working in plant lab",
+        "sunrise over green plants time lapse",
+        "futuristic biology cell network"
+      ],
+      "fallback_search_queries": [],
+      "model_used": "gemini-3.5-flash-lite",
+      "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Maintain consistent botanical color palettes (deep matte greens, muted midnight blues for night scenes, soft slate gray backgrounds), clean matte textures on all 3D cell components, consistent scale across plant chloroplast structures, and unified vertical 9:16 framing with soft even diffuse lighting.",
+      "prompt_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "Attosecond interferometry of electron recollision in solutions | Nature",
+        "url": "https://www.nature.com/articles/s41586-026-11387-6",
+        "published_date": "2026-12-09T00:00:00.000Z",
+        "text": "Attosecond interferometry of electron recollision in solutions | Nature\n\n- Article\n- Open access\n- Published: 09 December 2026\n\n# Attosecond interferometry of electron recollision in solutions\n\n- Angana Mondal<sup>1, 2, 3</sup>, \n- Nicolas Tancogne-Dejean ORCID: orcid.org/0000-0003-1383-4824<sup>4, 5</sup>, \n- George Trenins ORCID: orcid.org/0000-0003-1581-6961<sup>6</sup>, \n- Sona Achotian<sup>1</sup>, \n- Meng Han ORCID: orcid.org/0000-0001-6952-6009<sup>1, 7</sup>, \n- Tadas Balčiūnas<sup>1</sup>, \n- Zhong Yin ORCID: orcid.org/0000-0001-5594-9879<sup>1, 8</sup>, \n- Angel Rubio ORCID: orcid.org/0000-0003-2060-3151<sup>4, 6, 9, 10, 11</sup>, \n- Mariana Rossi ORCID: orcid.org/0000-0002-3552-0677<sup>4, 6, 12</sup>, \n- Ofer Neufeld ORCID: orcid.org/0000-0002-5477-2108<sup>13</sup> & \n- …\n- Hans Jakob Wörner ORCID: orcid.org/0000-0002-8877-0872<sup>1</sup>\n\n## Abstract\n\nHigh-harmonic spectroscopy (HHS) in liquids promises real-time access to ultrafast electronic dynamics in the native environment of chemical and biological processes<sup>1, 2, 3, 4, 5, 6, 7</sup>. Although electron recollision has been established as the dominant mechanism of high-harmonic generation (HHG) in liquids, resolving the underlying electron dynamics has remained elusive. Here we demonstrate attosecond-resolved measurements of recolliding electron wave packets, extending HHS from neat liquids to aqueous solutions. Using phase-controlled two-colour fields, we observe a linear scaling with photon energy of the two-colour delay that maximizes even-harmonic emission, yielding slopes of 208 ± 55 as eV<sup>−"
+      },
+      {
+        "title": "Behavioral, physiological, and transcriptional mechanisms of memory in a synthetic living construct | Science Advances",
+        "url": "https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+        "published_date": "2026-12-18T00:00:00.000Z",
+        "text": "Behavioral, physiological, and transcriptional mechanisms of memory in a synthetic living construct | Science Advances\n\n# Behavioral, physiological, and transcriptional mechanisms of memory in a synthetic living construct\n\nVaibhav P. Pai https://orcid.org/0000-0002-2245-0753, James A. Traer https://orcid.org/0009-0006-3262-9833, [...] , Megan M. Sperry https://orcid.org/0000-0001-8310-5358, Yuxin Zeng, and Michael Levin https://orcid.org/0000-0001-7292-8084+2 authors fewer Authors Info & Affiliations\n\nScience Advances 18 Dec 2026 Vol 12, Issue 51 DOI: 10.1126/sciadv.aeh4397\n\n## Abstract\n\nSynthetic living constructs that lack specific evolutionary histories offer an important complement to traditional studies of memory. We investigated whether basal Xenobots—autonomously motile entities derived from frog embryonic ectoderm without additional engineering—can sense and retain information about chemical stimuli. We quantified and characterized Xenobots’ coordinated ciliary activity that generates fluid-flow fields guiding their motion and found distinct and specific motion behavioral changes following brief exposure to Xenopus embryo extract or adenosine 5′-triphosphate. Each stimulus produced distinct, long-lasting, stimulus-specific memories, detectable through both transcriptional and physiological signatures. Chemical stimulus exposure induced distinct and specific alterations in the spatiotemporal calcium patterns across Xenobots, revealing persistent physiological state changes long after stimulus removal and corresponding long-lasting motion behavior changes. Together, t"
+      },
+      {
+        "title": "Starship transposons are natural vectors of fungal horizontal gene transfer | Nature Ecology & Evolution",
+        "url": "https://www.nature.com/articles/s41559-026-03253-5",
+        "published_date": "2026-12-15T00:00:00.000Z",
+        "text": "Starship transposons are natural vectors of fungal horizontal gene transfer | Nature Ecology & Evolution\n\n- Article\n- Open access\n- Published: 15 December 2026\n\n# Starship transposons are natural vectors of fungal horizontal gene transfer\n\n- Andrew S. Urquhart ORCID: orcid.org/0000-0002-6687-9965<sup>1, 2</sup>, \n- Samuel O’Donnell ORCID: orcid.org/0000-0003-2447-1993<sup>3</sup>, \n- Emile Gluck-Thaler ORCID: orcid.org/0000-0003-0438-7495<sup>3, 4</sup> & \n- …\n- Aaron A. Vogan ORCID: orcid.org/0000-0003-2013-7445<sup>2</sup>\n\n## Abstract\n\nHorizontal gene transfer (HGT) is an important process affecting the evolutionary trajectories of eukaryotic species. Yet, to date, the mechanism of HGT among eukaryotes has remained a mystery. Here we demonstrate that Starships, a recently discovered group of transposable elements, are vectors capable of transferring DNA among fungal species. We find that multiple Starships simultaneously transfer themselves and their cargo, consisting of dozens of genes encoding adaptive fungal traits, both within Paecilomyces and between the fungal genera Paecilomyces and Aspergillus, which are separated by upwards of 100 million years of evolution. The transfers are accomplished under laboratory conditions during co-culture, can occur without selection and are dependent on tyrosine recombinase ‘captains’ responsible for mobilization. Between 18 and 33% of all Starships in our focal genus, Paecilomyces, have genomic evidence of horizontal transfer in natural populations, including between genera, revealing Starship-mediated HGT to be a widespread phenom"
+      },
+      {
+        "title": "Evidence for superconductivity above 270 K in pressurized ternary La–Sc–H | Nature",
+        "url": "https://www.nature.com/articles/s41586-026-11438-y",
+        "published_date": "2026-12-16T00:00:00.000Z",
+        "text": "Evidence for superconductivity above 270 K in pressurized ternary La–Sc–H | Nature\n\n- Article\n- Published: 16 December 2026\n\n# Evidence for superconductivity above 270 K in pressurized ternary La–Sc–H\n\n- Yinggang Song<sup>1</sup><sup> na1</sup>, \n- Chuanheng Ma<sup>1</sup><sup> na1</sup>, \n- Hongbo Wang<sup>2</sup><sup> na1</sup>, \n- Mi Zhou<sup>1</sup>, \n- Yongshuang Yang<sup>1</sup>, \n- Yanpeng Qi ORCID: orcid.org/0000-0003-2722-1375<sup>3</sup>, \n- Weizheng Cao<sup>3</sup>, \n- Shourui Li<sup>4</sup>, \n- Hanyu Liu ORCID: orcid.org/0000-0003-2394-5421<sup>1, 2, 5</sup>, \n- Guangtao Liu ORCID: orcid.org/0000-0003-2332-115X<sup>1, 2</sup> & \n- …\n- Yanming Ma ORCID: orcid.org/0000-0003-3711-0011<sup>1, 2, 6, 7</sup>\n\n## Abstract\n\nRoom-temperature superconductivity at ambient pressure has been a long-sought goal for superconductivity applications. Recent research on hydrogen-based superconductors (for example, CaH<sub>6</sub>, LaH<sub>10</sub>) under high-pressure conditions has raised the superconducting critical temperature (T<sub>c</sub>) to about 250 K. Here we report the synthesis of a high-temperature superconductor by compressing a mixture of La–Sc alloy and ammonia borane above two megabars using a laser-heated diamond anvil cell. Superconductivity with onset T<sub>c</sub> values exceeding 270 K at pressures of 195–268 gigapascals (GPa) is indicated by zero electrical resistance and the suppression of T<sub>c</sub> under applied magnetic fields, with maximum zero-resistance critical temperatures of 262 K on cooling and 287 K on warming. Synchrotron X-ray diffraction da"
+      },
+      {
+        "title": "Extracellular salicylic acid activates immune signaling through cell-surface receptors | Science Advances",
+        "url": "https://www.science.org/doi/10.1126/sciadv.aej3565",
+        "published_date": "2026-12-11T00:00:00.000Z",
+        "text": "Extracellular salicylic acid activates immune signaling through cell-surface receptors | Science Advances\n\n# Extracellular salicylic acid activates immune signaling through cell-surface receptors\n\nQi Li https://orcid.org/0009-0003-9734-8408, Mingxi Zhou https://orcid.org/0009-0002-4824-2319, [...] , Chetna Sharma, Peter A. Ramdhan https://orcid.org/0000-0002-2027-1591, [...] , Cassidy R. Louwerse https://orcid.org/0009-0007-5633-8675, Benjamin A. Merritt https://orcid.org/0009-0008-3543-0146, Fahong Yu https://orcid.org/0000-0002-6670-8795, Yanping Zhang https://orcid.org/0000-0002-1680-7592, Chenglong Li https://orcid.org/0000-0001-9460-3168, [...] , Xin Wang https://orcid.org/0000-0002-7174-3042, and Zhonglin Mou https://orcid.org/0000-0003-0243-4905 +8 authors +6 authors +1 authors fewer Authors Info & Affiliations\n\nScience Advances 11 Dec 2026 Vol 12, Issue 50 DOI: 10.1126/sciadv.aej3565\n\n## Abstract\n\nSalicylic acid (SA) is a central immune hormone that accumulates in both intracellular and extracellular compartments during pathogen infection. While intracellular SA signaling is well established, whether extracellular SA (eSA) directly activates immune responses remains unknown. Here, we show that eSA functions as an extracellular signal potentially sensed by the plasma membrane–localized lectin receptor kinases LecRK-I.8 and LecRK-VI.2 in Arabidopsis. The extracellular domains of both receptors bind SA with micromolar affinity, SA rapidly induces LecRK-I.8 phosphorylation, and the kinase activities of LecRK-I.8 and LecRK-VI.2 are required for downstream signaling. More"
+      },
+      {
+        "title": "Electron Transfer Occurs\nwith Multiple Rates in Strongly\nCoupled Systems: An Atomistic Simulation of the Creutz–Taube\nIon in Solution | Journal of the American Chemical Society | ACS Publications",
+        "url": "https://pubs.acs.org/jacsat/article/doi/10.1021/jacs.6c12405/5492979/Electron-Transfer-Occurs-with-Multiple-Rates-in",
+        "published_date": "2026-12-12T00:00:00.000Z",
+        "text": "Electron Transfer Occurs with Multiple Rates in Strongly Coupled Systems: An Atomistic Simulation of the Creutz–Taube Ion in Solution | Journal of the American Chemical Society | ACS Publications\n\n Article| December 12, 2026 \n\n# Electron Transfer Occurs with Multiple Rates in Strongly Coupled Systems: An Atomistic Simulation of the Creutz–Taube Ion in Solution \n\nAdam Šrut; \n\nDepartment of Chemistry, Quantum Chemistry\n\nPeter-Grünberg-Straße 4\n\n, 64287 Darmstadt, \n\n* Email: adam.srut@tu-darmstadt.de.\n\nVera Krewald\n\nPeter-Grünberg-Straße 4\n\n, 64287 Darmstadt, \n\n* Email: vera.krewald@tu-darmstadt.de.\n\n * Email: adam.srut@tu-darmstadt.de. \n\n * Email: vera.krewald@tu-darmstadt.de. \n\nCOI Statement: The authors declare no competing financial interest.\n\n Publisher: American Chemical Society \n\n Received: June 16, 2026 Revision Received: September 15, 2026 Accepted: October 26, 2026 Published Online: December 12, 2026 \n\n© 2026 The Authors. Published by American Chemical Society This publication is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License.\n\nJournal American Chemical Society (2026) \n\nReceived: June 16, 2026\n\nRevision Received: September 15, 2026\n\nAccepted: October 26, 2026\n\nPublished Online: December 12, 2026\n\n## Abstract\n\nElectron transfer between strongly coupled redox centers has posed several challenges for decades, including the relative time scales of spectroscopic measurements and the electron transfer event itself, and the interplay of a mixed-valent solute and its solvation shell regarding the degree of electronic (d"
+      },
+      {
+        "title": "Microorganisms as architects of deceptive floral signalling and pollinator attraction | Nature Ecology & Evolution",
+        "url": "https://www.nature.com/articles/s41559-026-03256-2",
+        "published_date": "2026-12-16T00:00:00.000Z",
+        "text": "Microorganisms as architects of deceptive floral signalling and pollinator attraction | Nature Ecology & Evolution\n\n- Article\n- Published: 16 December 2026\n\n# Microorganisms as architects of deceptive floral signalling and pollinator attraction\n\n- Kyle R. Martin ORCID: orcid.org/0000-0002-1453-632X<sup>1, 2</sup>, \n- Roland C. Wilhelm ORCID: orcid.org/0000-0003-1170-1753<sup>3, 4</sup>, \n- Cassandra J. Wattenburger<sup>3</sup>, \n- Gordon C. Younkin<sup>1</sup>, \n- Spencer J. Debenport<sup>3</sup>, \n- Daniel H. Buckley ORCID: orcid.org/0000-0003-1654-2907<sup>3</sup> & \n- …\n- Robert A. Raguso ORCID: orcid.org/0000-0003-2066-3269<sup>5</sup>\n\n## Abstract\n\nIn oviposition-site mimicry, flowers use pungent odours to attract their pollinators, mimicking the chemical cues produced by microbial degradation of model substrates such as carrion, dung and fermenting fruit. Here we explore the causal link between floral microbial communities and fermenting floral phenotypes, using the North American pawpaw, Asimina triloba, as a model system. We cultured and experimentally manipulated floral microorganisms and evaluated whether microbial volatile production contributed proximately to floral phenotype and ultimately to pollinator attraction in laboratory and field settings. We found that pawpaw flowers host a microbiome marked by the production of volatile byproducts of fermentation and that surface sterilization of flowers reduces volatile production and pollinator attraction, which are restored when sterilized flowers are augmented with microbial cultures derived from flowers. Moreover"
+      },
+      {
+        "title": "Mature plant chloroplasts can form gyroid cubic membranes | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-80461-4",
+        "published_date": "2026-12-05T00:00:00.000Z",
+        "text": "Mature plant chloroplasts can form gyroid cubic membranes | Nature Communications\n\n- Article\n- Open access\n- Published: 05 December 2026\n\n# Mature plant chloroplasts can form gyroid cubic membranes\n\n- Michał Bykowski ORCID: orcid.org/0000-0003-2636-3937<sup>1</sup><sup> na1</sup>, \n- Anna Węgrzyn ORCID: orcid.org/0000-0003-4860-1270<sup>1</sup><sup> na1</sup>, \n- Wojciech Wietrzynski<sup>2</sup>, \n- Alicja Bukat<sup>1</sup>, \n- Joanna Wójtowicz<sup>1</sup>, \n- Radosław Mazur<sup>3</sup>, \n- Fanny Le Blanc<sup>2</sup>, \n- Zuzanna Bieńko<sup>1</sup>, \n- Karina Kwapiszewska ORCID: orcid.org/0000-0002-7396-9571<sup>4</sup>, \n- Gerd E. Schröder-Turk ORCID: orcid.org/0000-0001-5093-415X<sup>5, 6</sup>, \n- Benjamin D. Engel ORCID: orcid.org/0000-0002-0941-4387<sup>2</sup> & \n- …\n- Łucja Kowalewska ORCID: orcid.org/0000-0002-4090-6291<sup>1</sup>\n\n## Abstract\n\nAcross kingdoms, cells fold their membranes into precise shapes closely linked to their functions. In mature land-plant chloroplasts, the photosynthetic membranes have been viewed as strictly lamellar, and it is unknown whether they can take on a different structure while remaining functional. Here, we show that mature Arabidopsis thaliana chloroplasts can transform this network into a gyroid-type cubic membrane, which we call the gyrobody. The gyrobody can form reversibly during the night and preserves photosystem II photochemistry. We show that a decrease in stromal-side thylakoid surface charge, associated with substantially lower protein phosphorylation, together with a relative increase in the curvature-inducing lipid mo"
+      },
+      {
+        "title": "Direct capture of the electron cycle in water under extreme proton dose-rates | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-80052-3",
+        "published_date": "2026-12-18T00:00:00.000Z",
+        "text": "Direct capture of the electron cycle in water under extreme proton dose-rates | Nature Communications\n\n- Article\n- Open access\n- Published: 18 December 2026\n\n# Direct capture of the electron cycle in water under extreme proton dose-rates\n\n- Alexander Praßelsperger ORCID: orcid.org/0000-0003-4439-3582<sup>1</sup>, \n- Jonathan P. Kennedy ORCID: orcid.org/0000-0003-4622-3288<sup>2</sup>, \n- Michael Bachhammer ORCID: orcid.org/0009-0002-6232-5815<sup>1</sup>, \n- Julia Liese ORCID: orcid.org/0000-0001-7979-5405<sup>1</sup>, \n- Anna-Katharina Schmidt ORCID: orcid.org/0000-0002-6147-8695<sup>1</sup>, \n- Florian Schweiger<sup>1</sup>, \n- Xiang Chen<sup>1</sup>, \n- Timo Pohle ORCID: orcid.org/0009-0009-1082-2191<sup>1</sup>, \n- Lianren He ORCID: orcid.org/0009-0004-9632-2131<sup>1</sup>, \n- Sonja Gerlach ORCID: orcid.org/0000-0001-6941-1121<sup>1</sup>, \n- Leonard Doyle ORCID: orcid.org/0000-0002-6197-0575<sup>1</sup>, \n- Colm Fitzpatrick ORCID: orcid.org/0009-0009-9063-3779<sup>2</sup>, \n- Holly Huddleston ORCID: orcid.org/0009-0009-5145-3185<sup>2</sup>, \n- Gregor Schilling<sup>1</sup>, \n- Stefan Karsch ORCID: orcid.org/0000-0003-0746-0731<sup>1</sup>, \n- Mark Yeung ORCID: orcid.org/0000-0002-8394-6496<sup>2</sup>, \n- Brendan Dromey ORCID: orcid.org/0000-0001-8421-3801<sup>2</sup> & \n- …\n- Jörg Schreiber<sup>1</sup>\n\n## Abstract\n\nThe polar nature of the H<sub>2</sub>O molecule defines the properties of liquid water. Similarly, the nanoscopic action of ionizing species in water seeds a picosecond-scale (10<sup>−12</sup> s) polarization response that drives the radiolytic cascades w"
+      },
+      {
+        "title": "Trehalose 6-phosphate–sensing proteins couple sucrose availability to plant growth | Science",
+        "url": "https://www.science.org/doi/10.1126/science.aei9115",
+        "published_date": "2026-12-10T00:00:00.000Z",
+        "text": "Trehalose 6-phosphate–sensing proteins couple sucrose availability to plant growth | Science\n\n# Trehalose 6-phosphate–sensing proteins couple sucrose availability to plant growth\n\nDiana Reis-Barata https://orcid.org/0000-0002-9702-5874, Thomas Smorscek https://orcid.org/0000-0001-5260-8630, [...] , Jelle Van Leene https://orcid.org/0000-0002-4932-8192, Tong Zheng, [...] , Ana Confraria, Leonor Margalha, Bruno Peixoto https://orcid.org/0000-0002-1022-3908, Filipa L. Lopes https://orcid.org/0000-0003-0259-7675, Borja Belda-Palazón https://orcid.org/0000-0003-4926-1917, [...] , Bartimäus Jurke https://orcid.org/0009-0004-0585-2429, Stéphanie Arrivault https://orcid.org/0000-0003-0516-6950, Toon Mertens https://orcid.org/0000-0001-7716-4845, Dominique Eeckhout https://orcid.org/0000-0001-5770-7670, Geert Persiau, Eveline Van De Slijke https://orcid.org/0000-0003-2247-2976, Jelle Vekeman https://orcid.org/0000-0001-6633-9283, Toon Verstraelen https://orcid.org/0000-0001-9288-5608, Vinay Shukla https://orcid.org/0000-0002-7838-8565, Regina Feil https://orcid.org/0000-0002-9936-1337, Francesco Licausi https://orcid.org/0000-0003-4769-441X, Farnusch Kaschani https://orcid.org/0000-0001-6572-3232, Markus Kaiser https://orcid.org/0000-0002-6540-8520, Camila Caldana https://orcid.org/0000-0003-3639-0621, Roman Pleskot https://orcid.org/0000-0003-0436-9748, Filip Rolland, Jani R. Bolla https://orcid.org/0000-0003-4346-182X, Mark Stitt https://orcid.org/0000-0002-4900-1763, Geert De Jaeger https://orcid.org/0000-0001-6558-5669, John E. Lunn https://orcid.org/0000-0001-8533-3004, and Ele"
+      }
+    ],
+    "excluded_recent_topics": [
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | https://www.science.org/doi/full/10.1126/sciadv.adw1292",
+      "अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | https://pmc.ncbi.nlm.nih.gov/articles/PMC13450700/",
+      "शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | https://pmc.ncbi.nlm.nih.gov/articles/PMC13850554/",
+      "खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | https://www.nature.com/articles/s41467-026-80236-x",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | https://www.nature.com/articles/s44271-026-00592-8",
+      "तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | https://www.science.org/doi/10.1126/science.aeg9760 | https://www.nature.com/articles/d41586-026-03983-3",
+      "अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | https://www.nature.com/articles/s41467-026-80657-8",
+      "जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | https://www.nature.com/articles/s41522-026-01194-2",
+      "धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | https://pure.kaist.ac.kr/en/publications/photoelectrocatalytic-plastic-upcycling-for-biocatalytic-cosub2su/",
+      "सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | https://www.nature.com/articles/s41467-026-79967-8",
+      "कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | https://www.nature.com/articles/s41928-026-01755-5",
+      "बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | https://pubmed.ncbi.nlm.nih.gov/43197851/",
+      "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | https://www.nature.com/articles/s41563-026-02805-1",
+      "मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | https://www.pnas.org/doi/full/10.1073/pnas.2610278123",
+      "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | https://www.nature.com/articles/s41467-026-81180-6",
+      "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | https://www.nature.com/articles/s41598-026-80608-9",
+      "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg",
+      "तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | https://www.nature.com/articles/s41550-026-03022-1",
+      "समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | https://www.nature.com/articles/s41467-026-79807-9",
+      "बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | https://www.nature.com/articles/s43588-026-01089-4",
+      "बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/",
+      "मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos",
+      "क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/"
+    ],
+    "selected_branch": {
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch_group": "chemistry",
+      "science_subbranch": "भौतिक रसायन"
+    },
+    "model_review": {
+      "supported_findings": [
+        "High-harmonic spectroscopy in liquids promises real-time access to ultrafast electronic dynamics, and attosecond-resolved measurements of recolliding electron wave packets were demonstrated extending HHS to aqueous solutions (Nature, https://www.nature.com/articles/s41586-026-11387-6, 2026-12-09).",
+        "Basal Xenobots derived from frog embryonic ectoderm can sense and retain information about chemical stimuli, displaying stimulus-specific motion behavioral changes alongside transcriptional and physiological signatures (Science Advances, https://www.science.org/doi/full/10.1126/sciadv.aeh4397, 2026-12-18).",
+        "Starship transposable elements act as natural vectors capable of transferring DNA and adaptive traits both within Paecilomyces and between Paecilomyces and Aspergillus fungal genera (Nature Ecology & Evolution, https://www.nature.com/articles/s41559-026-03253-5, 2026-12-15).",
+        "Superconductivity with onset critical temperatures exceeding 270 K at pressures of 195-268 GPa was reported in pressurized ternary La-Sc-H synthesized from La-Sc alloy and ammonia borane (Nature, https://www.nature.com/articles/s41586-026-11438-y, 2026-12-16).",
+        "Extracellular salicylic acid functions as an extracellular signal sensed by plasma membrane-localized lectin receptor kinases LecRK-I.8 and LecRK-VI.2 in Arabidopsis (Science Advances, https://www.science.org/doi/10.1126/sciadv.aej3565, 2026-12-11).",
+        "Mature Arabidopsis thaliana chloroplasts can reversibly transform their photosynthetic membrane network into a gyroid-type cubic membrane called the gyrobody during the night while preserving photosystem II photochemistry (Nature Communications, https://www.nature.com/articles/s41467-026-80461-4, 2026-12-05)."
+      ],
+      "uncertain_or_unverified": [
+        "The full scope of multi-rate electron transfer dynamics in strongly coupled systems like the Creutz-Taube ion requires further verification beyond the abstract's highlighted challenges (JACS, https://pubs.acs.org/jacsat/article/doi/10.1021/jacs.6c12405/5492979/Electron-Transfer-Occurs-with-Multiple-Rates-in, 2026-12-12).",
+        "Detailed picosecond-scale polarization mechanisms and electron cycle capture metrics in water under extreme proton dose-rates lack complete quantitative detail in the provided snippet (Nature Communications, https://www.nature.com/articles/s41467-026-80052-3, 2026-12-18)."
+      ],
+      "source_quality_notes": [
+        "All evaluated sources are peer-reviewed academic journals including Nature, Science Advances, Nature Ecology & Evolution, JACS, and Nature Communications with publication dates spanning December 2026.",
+        "Several snippets are restricted to abstracts or partial text previews, limiting full methodology and data evaluation."
+      ],
+      "contradictions": [],
+      "safe_topic_angle": "Recent peer-reviewed advancements in physical chemistry, molecular biology, and materials science published in December 2026 provide empirical insights into attosecond dynamics, fungal gene transfer, superconductivity, and cellular structural transformations.",
+      "model_used": "gemini-3.5-flash-lite"
+    }
+  },
+  "visual_plan": {
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "क्या आपको पता है कि पौधों की पत्तियां रात के समय अपनी आंतरिक संरचना में एक अनोखा बदलाव लाती हैं?",
+        "article_screenshot_collage": false,
+        "shots": [
+          {
+            "shot_id": "s1_1",
+            "script_text": "क्या आपको पता है कि पौधों की पत्तियां रात के समय",
+            "duration_seconds": 2.5,
+            "asset_type": "image",
+            "visual_description": "Close up shot of green plant leaves under soft moonlight and dark background.",
+            "search_queries": [
+              "green leaves at night",
+              "plant leaves moonlight close up"
+            ],
+            "preferred_sources": [
+              "Pond5",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "night plant footage",
+              "leaves in dark"
+            ],
+            "motion": "Slow zoom in",
+            "overlay_text": "रहस्यमयी बदलाव!",
+            "image_prompt": "A close up vertical 9:16 shot of vibrant green plant leaves resting gently under a soft, diffuse moonlight glow in a tranquil night setting. The foreground features detailed matte-textured green leaf veins, midground shows overlapping foliage casting soft shadows, and the background is a dark, clean, muted blue night atmosphere. Simple, even explanatory soft lighting illuminates the leaf surface, creating a calm and scientifically grounded mood with completely matte surfaces and a restrained color palette. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s1_2",
+            "script_text": "अपनी आंतरिक संरचना में एक अनोखा बदलाव लाती हैं?",
+            "duration_seconds": 2.5,
+            "asset_type": "image",
+            "visual_description": "Microscopic view illustration of plant cell interior transforming.",
+            "search_queries": [
+              "plant cell internal structure",
+              "cellular transformation animation"
+            ],
+            "preferred_sources": [
+              "Nature Communications",
+              "Getty Images"
+            ],
+            "fallback_queries": [
+              "cell biology graphic",
+              "plant cell organelles"
+            ],
+            "motion": "Pan right",
+            "overlay_text": "आंतरिक संरचना",
+            "image_prompt": "A microscopic view educational 3D illustration showing the interior of a plant cell undergoing a subtle internal transformation during the night. The vertical 9:16 composition features clean matte organelles in the foreground, an active transforming cellular network in the midground, and a neutral dark blue cellular fluid background. Simple even illumination highlights the internal structures with matte surfaces, avoiding any text, labels, or glossy reflections, maintaining a strict scientific infographic aesthetic. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "green leaves at night",
+        "alternate_search_queries": [
+          "plant leaves moonlight close up"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "हाल ही में हुए एक वैज्ञानिक शोध से पता चला है कि पौधों की कोशिकाओं के भीतर मौजूद क्लोरोप्लास्ट रात के समय अपनी सपाट परतों को एक त्रिआयामी और घुमावदार क्यूबिक संरचना में बदल सकते हैं।",
+        "article_screenshot_collage": true,
+        "shots": [
+          {
+            "shot_id": "s2_1",
+            "script_text": "हाल ही में हुए एक वैज्ञानिक शोध से पता चला है कि",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Research paper screenshot from Nature Communications showing title and study details.",
+            "search_queries": [
+              "Nature Communications chloroplast study",
+              "gyroid cubic membranes paper"
+            ],
+            "preferred_sources": [
+              "Nature Communications"
+            ],
+            "fallback_queries": [
+              "scientific journal page",
+              "biology research article"
+            ],
+            "motion": "Static zoom",
+            "overlay_text": "नवीनतम शोध",
+            "image_prompt": "A clean 3D educational infographic scene representing scientific research findings, rendered in vertical 9:16 format with zero text or letters. The foreground displays abstract paper documents and research motifs with matte textures, the midground features clean geometric data visualization nodes, and the background is a solid muted slate gray. Soft, even, explanatory studio lighting illuminates the entire layout, emphasizing matte surfaces and a restrained color palette without any numbers, titles, or UI overlays. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s2_2",
+            "script_text": "पौधों की कोशिकाओं के भीतर मौजूद क्लोरोप्लास्ट रात के समय",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "3D animation of chloroplast inside plant cell during night transition.",
+            "search_queries": [
+              "chloroplast inside plant cell",
+              "chloroplast 3d animation"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Turbosquid"
+            ],
+            "fallback_queries": [
+              "cell chloroplast video",
+              "photosynthesis organelle"
+            ],
+            "motion": "Orbit rotation",
+            "overlay_text": "क्लोरोप्लास्ट",
+            "image_prompt": "A 3D educational cutaway cross-section of a plant cell focusing on the chloroplast transitioning during the night. The vertical 9:16 composition places the outer cell wall in the foreground, the chloroplast organelle in sharp focus in the midground, and a clean dark background. Even explanatory lighting highlights the internal membranes undergoing transformation with completely matte surfaces, a restrained color palette, and absolute absence of text or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s2_3",
+            "script_text": "अपनी सपाट परतों को एक त्रिआयामी और घुमावदार क्यूबिक संरचना में बदल सकते हैं।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Scientific illustration showing flat membranes transforming into cubic gyroid structure.",
+            "search_queries": [
+              "gyroid cubic membrane structure",
+              "cubic membrane transformation"
+            ],
+            "preferred_sources": [
+              "Nature Communications"
+            ],
+            "fallback_queries": [
+              "3d cubic membrane",
+              "cellular membrane shape"
+            ],
+            "motion": "Zoom in",
+            "overlay_text": "क्यूबिक संरचना",
+            "image_prompt": "A precise 3D scientific illustration in vertical 9:16 format showing flat thylakoid membranes transforming into a complex, curved cubic gyroid structure. The foreground features traditional flat membrane layers, the midground shows the dynamic structural bending into cubic geometry, and the background is a clean matte dark blue space. Simple even explanatory lighting illuminates the matte surfaces with a restrained color palette, completely devoid of any letters, numbers, or annotations. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "Nature Communications chloroplast study",
+        "alternate_search_queries": [
+          "gyroid cubic membranes paper"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "इस विशेष संरचना को वैज्ञानिकों ने जाइरोबॉडी नाम दिया है। पादप कोशिकाओं के भीतर प्रकाश संश्लेषण की प्रक्रिया चलाने वाले क्लोरोप्लास्ट को लंबे समय से केवल समानांतर झिल्ली परतों वाला माना जाता था।",
+        "article_screenshot_collage": false,
+        "shots": [
+          {
+            "shot_id": "s3_1",
+            "script_text": "इस विशेष संरचना को वैज्ञानिकों ने जाइरोबॉडी नाम दिया है।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "High magnification micrograph of gyrobody cubic membrane inside chloroplast.",
+            "search_queries": [
+              "gyrobody chloroplast membrane",
+              "cubic membrane micrograph"
+            ],
+            "preferred_sources": [
+              "Nature Communications"
+            ],
+            "fallback_queries": [
+              "electron microscopy chloroplast",
+              "gyroid membrane biology"
+            ],
+            "motion": "Slow pan",
+            "overlay_text": "जाइरोबॉडी (Gyrobody)",
+            "image_prompt": "A high magnification 3D educational diagram showing the newly discovered gyrobody cubic membrane inside a plant chloroplast. The vertical 9:16 shot features detailed porous cubic structures in the foreground and midground, set against a clean, muted dark background. Soft, even, explanatory lighting casts gentle shadows across the matte surfaces, highlighting the intricate geometry with a restrained color palette and no text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s3_2",
+            "script_text": "पादप कोशिकाओं के भीतर प्रकाश संश्लेषण की प्रक्रिया चलाने वाले",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Animation of photosynthesis light reactions happening inside chloroplastthylakoids.",
+            "search_queries": [
+              "photosynthesis animation chloroplast",
+              "thylakoid light reaction"
+            ],
+            "preferred_sources": [
+              "Pond5",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "plant photosynthesis process",
+              "chloroplast animation"
+            ],
+            "motion": "Forward push",
+            "overlay_text": "प्रकाश संश्लेषण",
+            "image_prompt": "A 3D animated educational cutaway cross-section illustrating photosynthesis light reactions occurring inside chloroplast thylakoids. The vertical 9:16 composition highlights active molecular energy pathways in the foreground and midground, with a clean dark background. Simple even lighting illuminates the matte surfaces of the protein complexes and lipid bilayers, maintaining a restrained color palette and strict absence of typography or numbers. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s3_3",
+            "script_text": "क्लोरोप्लास्ट को लंबे समय से केवल समानांतर झिल्ली परतों वाला माना जाता था।",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Diagram of traditional parallel lamellar thylakoid membranes in chloroplast.",
+            "search_queries": [
+              "lamellar thylakoid membranes diagram",
+              "chloroplast parallel layers"
+            ],
+            "preferred_sources": [
+              "ScienceDirect",
+              "BioRender"
+            ],
+            "fallback_queries": [
+              "thylakoid structure diagram",
+              "chloroplast layers"
+            ],
+            "motion": "Subtle zoom",
+            "overlay_text": "समानांतर परतें",
+            "image_prompt": "A clean 3D isometric diagram of traditional parallel lamellar thylakoid membranes inside a plant chloroplast. The vertical 9:16 scene presents neatly stacked parallel membrane layers in the foreground and midground, set against a clean matte gray background. Even explanatory lighting highlights the uniform spacing of the layers using matte surfaces, a restrained color palette, and zero text or annotations. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "gyrobody chloroplast membrane",
+        "alternate_search_queries": [
+          "cubic membrane micrograph"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "लेकिन नए अध्ययन के अनुसार अरबिडोप्सिस थालिया पौधों की परिपक्व पत्तियों में यह नई झिल्ली व्यवस्था देखी गई है जो रात के अंधेरे में स्वतः बनती है।",
+        "article_screenshot_collage": false,
+        "shots": [
+          {
+            "shot_id": "s4_1",
+            "script_text": "लेकिन नए अध्ययन के अनुसार अरबिडोप्सिस थालिया पौधों की",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Photograph of Arabidopsis thaliana plant growing in laboratory setting.",
+            "search_queries": [
+              "Arabidopsis thaliana plant photo",
+              "model plant arabidopsis"
+            ],
+            "preferred_sources": [
+              "Wikipedia Commons",
+              "Nature"
+            ],
+            "fallback_queries": [
+              "arabidopsis plant leaves",
+              "small laboratory plant"
+            ],
+            "motion": "Slow pan",
+            "overlay_text": "अरबिडोप्सिस थालिया",
+            "image_prompt": "A clean 3D educational illustrative scene of an Arabidopsis thaliana plant growing in a controlled laboratory setting. The vertical 9:16 frame displays detailed green rosette leaves in the foreground, a structured growth pot in the midground, and a clean, muted laboratory background. Simple even lighting illuminates the matte surfaces of the plant and equipment, maintaining a restrained color palette and absolute absence of labels or text. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s4_2",
+            "script_text": "परिपक्व पत्तियों में यह नई झिल्ली व्यवस्था देखी गई है",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Confocal microscope image showing mature leaves cell structure.",
+            "search_queries": [
+              "mature plant leaf microscopy",
+              "confocal microscopy plant cell"
+            ],
+            "preferred_sources": [
+              "Nature Communications"
+            ],
+            "fallback_queries": [
+              "leaf tissue microscope",
+              "plant cell membrane view"
+            ],
+            "motion": "Zoom in",
+            "overlay_text": "परिपक्व पत्तियां",
+            "image_prompt": "A 3D educational cutaway cross-section of a mature plant leaf cell structure under confocal microscopy style visualization. The vertical 9:16 layout features cellular walls in the foreground, structured mature chloroplasts in the midground, and a clean dark background. Even explanatory lighting reveals the internal organelle arrangement with matte surfaces, a restrained color palette, and zero text or UI elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s4_3",
+            "script_text": "जो रात के अंधेरे में स्वतः बनती है।",
+            "duration_seconds": 2.5,
+            "asset_type": "image",
+            "visual_description": "Time-lapse style animation of dark night environment over green plant leaves.",
+            "search_queries": [
+              "night time lapse plant leaves",
+              "darkness falling on plants"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pond5"
+            ],
+            "fallback_queries": [
+              "night forest plants",
+              "dark leaves background"
+            ],
+            "motion": "Fade to dark",
+            "overlay_text": "रात का अंधेरा",
+            "image_prompt": "A 3D educational time-lapse style illustration showing the transition from evening twilight into a dark night environment over green plant leaves. The vertical 9:16 composition features matte green foliage in the foreground, a deepening shadow gradient in the midground, and a clean dark blue night sky background. Soft, even, explanatory lighting creates a natural nocturnal mood with matte surfaces and a restrained color palette, completely free of text. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "Arabidopsis thaliana plant photo",
+        "alternate_search_queries": [
+          "model plant arabidopsis"
+        ]
+      },
+      {
+        "scene_no": 5,
+        "narration_excerpt": "इस प्रक्रिया के पीछे प्रोटीन फास्फोराइलेशन में कमी और वसा अणुओं के अनुपात में होने वाला बदलाव मुख्य कारक माना जाता है।",
+        "article_screenshot_collage": false,
+        "shots": [
+          {
+            "shot_id": "s5_1",
+            "script_text": "इस प्रक्रिया के पीछे प्रोटीन फास्फोराइलेशन में कमी",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Biochemical pathway diagram showing protein phosphorylation reduction.",
+            "search_queries": [
+              "protein phosphorylation pathway diagram",
+              "stromal thylakoid phosphorylation"
+            ],
+            "preferred_sources": [
+              "Nature Communications",
+              "BioRender"
+            ],
+            "fallback_queries": [
+              "biochemical phosphorylation scheme",
+              "protein kinase diagram"
+            ],
+            "motion": "Pan across",
+            "overlay_text": "प्रोटीन फास्फोराइलेशन",
+            "image_prompt": "A clean 3D biochemical pathway diagram illustrating protein phosphorylation reduction in plant cells. The vertical 9:16 graphic displays interconnected molecular nodes and protein chains in the foreground and midground, set against a clean matte background. Simple even lighting highlights the matte surfaces of each chemical component with a restrained color palette, completely devoid of any letters, numbers, or descriptive text. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s5_2",
+            "script_text": "और वसा अणुओं के अनुपात में होने वाला बदलाव मुख्य कारक माना जाता है।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Molecular structure illustration of membrane lipids and curvature-inducing lipid molecules.",
+            "search_queries": [
+              "membrane lipid molecules structure",
+              "lipid bilayer curvature molecules"
+            ],
+            "preferred_sources": [
+              "ScienceDirect",
+              "Nature"
+            ],
+            "fallback_queries": [
+              "lipid molecules diagram",
+              "cell membrane lipids"
+            ],
+            "motion": "Zoom in",
+            "overlay_text": "वसा अणु (Lipids)",
+            "image_prompt": "A 3D molecular structure illustration showing membrane lipids and curvature-inducing lipid molecules. The vertical 9:16 shot features detailed phospholipid bilayer cross-sections in the foreground and midground, set against a clean matte dark background. Even explanatory lighting illuminates the spherical lipid heads and hydrophobic tails with matte surfaces, a restrained color palette, and absolute absence of labels or text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "protein phosphorylation pathway diagram",
+        "alternate_search_queries": [
+          "stromal thylakoid phosphorylation"
+        ]
+      },
+      {
+        "scene_no": 6,
+        "narration_excerpt": "वैज्ञानिकों की इस परिकल्पना के अनुसार यह अनोखा बदलाव रात के वक्त ऊर्जा संतुलन और झिल्ली की स्थिरता बनाए रखने में मदद करता है।",
+        "article_screenshot_collage": false,
+        "shots": [
+          {
+            "shot_id": "s6_1",
+            "script_text": "वैज्ञानिकों की इस परिकल्पना के अनुसार यह अनोखा बदलाव",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Scientists working in laboratory observing plant samples under microscope.",
+            "search_queries": [
+              "scientists working in plant lab",
+              "botany laboratory research"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Getty Images"
+            ],
+            "fallback_queries": [
+              "laboratory science research",
+              "biologists examining plant"
+            ],
+            "motion": "Slow pan",
+            "overlay_text": "वैज्ञानिक परिकल्पना",
+            "image_prompt": "A clean 3D educational illustrative scene depicting scientists observing plant samples under laboratory microscopes. The vertical 9:16 composition features scientific instruments and matte models in the foreground, research workstations in the midground, and a clean laboratory wall background. Simple even explanatory lighting illuminates the scene with matte surfaces, a restrained color palette, and zero text or watermarks. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s6_2",
+            "script_text": "रात के वक्त ऊर्जा संतुलन और झिल्ली की स्थिरता बनाए रखने में मदद करता है।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Cellular energy balance and stable membrane structural diagram.",
+            "search_queries": [
+              "cellular energy balance diagram",
+              "membrane stability chloroplast"
+            ],
+            "preferred_sources": [
+              "Nature Communications"
+            ],
+            "fallback_queries": [
+              "cell energy metabolism",
+              "membrane structure stability"
+            ],
+            "motion": "Zoom in",
+            "overlay_text": "ऊर्जा संतुलन",
+            "image_prompt": "A 3D educational structural diagram representing cellular energy balance and stable membrane structures during the night. The vertical 9:16 graphic displays balanced geometric shapes and stable cubic membrane grids in the foreground and midground, set against a clean dark background. Even explanatory lighting highlights the matte surfaces with a restrained color palette, containing no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "scientists working in plant lab",
+        "alternate_search_queries": [
+          "botany laboratory research"
+        ]
+      },
+      {
+        "scene_no": 7,
+        "narration_excerpt": "हैरान करने वाली बात यह है कि यह विशेष संरचना दिन निकलते ही फिर से अपनी सामान्य अवस्था में लौट आती है और पौधे के प्रकाश संश्लेषण तंत्र को कोई नुकसान नहीं पहुंचता है।",
+        "article_screenshot_collage": false,
+        "shots": [
+          {
+            "shot_id": "s7_1",
+            "script_text": "हैरान करने वाली बात यह है कि यह विशेष संरचना दिन निकलते ही",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Time-lapse of sunrise over green plant field, bright morning light.",
+            "search_queries": [
+              "sunrise over green plants time lapse",
+              "morning sunlight on leaves"
+            ],
+            "preferred_sources": [
+              "Pond5",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "morning sun plant leaves",
+              "daybreak nature video"
+            ],
+            "motion": "Zoom out",
+            "overlay_text": "सुबह का उजाला",
+            "image_prompt": "A 3D educational illustration depicting a sunrise time-lapse over a green plant field with bright morning light. The vertical 9:16 scene features dew-covered green plant leaves in the foreground, rolling agricultural beds in the midground, and a soft morning sky gradient in the background. Simple even lighting illuminates the matte foliage with a restrained color palette, completely free of any text, logos, or UI elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s7_2",
+            "script_text": "फिर से अपनी सामान्य अवस्था में लौट आती है और पौधे के प्रकाश संश्लेषण तंत्र को कोई नुकसान नहीं पहुंचता है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Healthy green chloroplast structure operating normally in daytime sunlight.",
+            "search_queries": [
+              "healthy chloroplast daytime photosynthesis",
+              "chloroplast normal state"
+            ],
+            "preferred_sources": [
+              "Nature Communications",
+              "Getty Images"
+            ],
+            "fallback_queries": [
+              "chloroplast active photosynthesis",
+              "plant cell healthy green"
+            ],
+            "motion": "Slow pan",
+            "overlay_text": "सामान्य अवस्था",
+            "image_prompt": "A 3D educational cutaway cross-section showing a healthy green chloroplast returning to its normal daytime lamellar structure in sunlight. The vertical 9:16 composition features restored parallel thylakoid membranes in the foreground and midground, set against a clean bright background. Even explanatory lighting highlights the matte surfaces of the functional organelle with a restrained color palette and zero text or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "sunrise over green plants time lapse",
+        "alternate_search_queries": [
+          "morning sunlight on leaves"
+        ]
+      },
+      {
+        "scene_no": 8,
+        "narration_excerpt": "वनस्पति विज्ञान और कोशिका विज्ञान की यह खोज भविष्य में पादप जीवों की आंतरिक कार्यप्रणाली को समझने के नए रास्ते खोलती है।",
+        "article_screenshot_collage": false,
+        "shots": [
+          {
+            "shot_id": "s8_1",
+            "script_text": "वनस्पति विज्ञान और कोशिका विज्ञान की यह खोज",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Collage of botany and cell biology research equipment and plant samples.",
+            "search_queries": [
+              "botany and cell biology research",
+              "plant science laboratory tools"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Getty Images"
+            ],
+            "fallback_queries": [
+              "science laboratory research",
+              "botany study concept"
+            ],
+            "motion": "Zoom in",
+            "overlay_text": "कोशिका विज्ञान",
+            "image_prompt": "A clean 3D educational infographic collage of botany and cell biology research equipment alongside plant sample models. The vertical 9:16 layout features analytical tools in the foreground, cell diagrams in the midground, and a clean neutral background. Simple even lighting highlights the matte surfaces of all elements with a restrained color palette, entirely free of letters, numbers, or text overlays. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s8_2",
+            "script_text": "भविष्य में पादप जीवों की आंतरिक कार्यप्रणाली को समझने के नए रास्ते खोलती है।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Futuristic abstract glowing plant cell network representing scientific discovery and future innovation.",
+            "search_queries": [
+              "futuristic biology cell network",
+              "scientific discovery glowing animation"
+            ],
+            "preferred_sources": [
+              "Pond5",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "futuristic science animation",
+              "cell network glowing"
+            ],
+            "motion": "Forward push",
+            "overlay_text": "नई खोज",
+            "image_prompt": "A futuristic 3D abstract glowing plant cell network representing scientific discovery and innovation in botany. The vertical 9:16 composition features interconnected cellular nodes in the foreground, expanding structural pathways in the midground, and a clean dark background. Even explanatory lighting illuminates the matte and softly glowing surfaces with a restrained color palette, containing absolute zero text, labels, or watermarks. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "botany and cell biology research",
+        "alternate_search_queries": [
+          "plant science laboratory tools"
+        ]
+      }
+    ],
+    "image_search_queries": [
+      "plant cell internal structure",
+      "Nature Communications chloroplast study",
+      "gyroid cubic membrane structure",
+      "gyrobody chloroplast membrane",
+      "lamellar thylakoid membranes diagram",
+      "Arabidopsis thaliana plant photo",
+      "mature plant leaf microscopy",
+      "protein phosphorylation pathway diagram",
+      "membrane lipid molecules structure",
+      "cellular energy balance diagram",
+      "healthy chloroplast daytime photosynthesis",
+      "botany and cell biology research"
+    ],
+    "video_search_queries": [
+      "green leaves at night",
+      "chloroplast inside plant cell",
+      "photosynthesis animation chloroplast",
+      "night time lapse plant leaves",
+      "scientists working in plant lab",
+      "sunrise over green plants time lapse",
+      "futuristic biology cell network"
+    ],
+    "fallback_search_queries": [],
+    "model_used": "gemini-3.5-flash-lite",
+    "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Maintain consistent botanical color palettes (deep matte greens, muted midnight blues for night scenes, soft slate gray backgrounds), clean matte textures on all 3D cell components, consistent scale across plant chloroplast structures, and unified vertical 9:16 framing with soft even diffuse lighting.",
+    "prompt_model": "gemini-3.5-flash-lite"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "s1_1",
+      "image_prompt": "A close up vertical 9:16 shot of vibrant green plant leaves resting gently under a soft, diffuse moonlight glow in a tranquil night setting. The foreground features detailed matte-textured green leaf veins, midground shows overlapping foliage casting soft shadows, and the background is a dark, clean, muted blue night atmosphere. Simple, even explanatory soft lighting illuminates the leaf surface, creating a calm and scientifically grounded mood with completely matte surfaces and a restrained color palette. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "क्या आपको पता है कि पौधों की पत्तियां रात के समय",
+      "visual_description": "Close up shot of green plant leaves under soft moonlight and dark background.",
+      "duration_seconds": 2.5,
+      "motion": "Slow zoom in"
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "s1_2",
+      "image_prompt": "A microscopic view educational 3D illustration showing the interior of a plant cell undergoing a subtle internal transformation during the night. The vertical 9:16 composition features clean matte organelles in the foreground, an active transforming cellular network in the midground, and a neutral dark blue cellular fluid background. Simple even illumination highlights the internal structures with matte surfaces, avoiding any text, labels, or glossy reflections, maintaining a strict scientific infographic aesthetic. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "अपनी आंतरिक संरचना में एक अनोखा बदलाव लाती हैं?",
+      "visual_description": "Microscopic view illustration of plant cell interior transforming.",
+      "duration_seconds": 2.5,
+      "motion": "Pan right"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_1",
+      "image_prompt": "A clean 3D educational infographic scene representing scientific research findings, rendered in vertical 9:16 format with zero text or letters. The foreground displays abstract paper documents and research motifs with matte textures, the midground features clean geometric data visualization nodes, and the background is a solid muted slate gray. Soft, even, explanatory studio lighting illuminates the entire layout, emphasizing matte surfaces and a restrained color palette without any numbers, titles, or UI overlays. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हाल ही में हुए एक वैज्ञानिक शोध से पता चला है कि",
+      "visual_description": "Research paper screenshot from Nature Communications showing title and study details.",
+      "duration_seconds": 3.0,
+      "motion": "Static zoom"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_2",
+      "image_prompt": "A 3D educational cutaway cross-section of a plant cell focusing on the chloroplast transitioning during the night. The vertical 9:16 composition places the outer cell wall in the foreground, the chloroplast organelle in sharp focus in the midground, and a clean dark background. Even explanatory lighting highlights the internal membranes undergoing transformation with completely matte surfaces, a restrained color palette, and absolute absence of text or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "पौधों की कोशिकाओं के भीतर मौजूद क्लोरोप्लास्ट रात के समय",
+      "visual_description": "3D animation of chloroplast inside plant cell during night transition.",
+      "duration_seconds": 3.0,
+      "motion": "Orbit rotation"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_3",
+      "image_prompt": "A precise 3D scientific illustration in vertical 9:16 format showing flat thylakoid membranes transforming into a complex, curved cubic gyroid structure. The foreground features traditional flat membrane layers, the midground shows the dynamic structural bending into cubic geometry, and the background is a clean matte dark blue space. Simple even explanatory lighting illuminates the matte surfaces with a restrained color palette, completely devoid of any letters, numbers, or annotations. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "अपनी सपाट परतों को एक त्रिआयामी और घुमावदार क्यूबिक संरचना में बदल सकते हैं।",
+      "visual_description": "Scientific illustration showing flat membranes transforming into cubic gyroid structure.",
+      "duration_seconds": 3.5,
+      "motion": "Zoom in"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_1",
+      "image_prompt": "A high magnification 3D educational diagram showing the newly discovered gyrobody cubic membrane inside a plant chloroplast. The vertical 9:16 shot features detailed porous cubic structures in the foreground and midground, set against a clean, muted dark background. Soft, even, explanatory lighting casts gentle shadows across the matte surfaces, highlighting the intricate geometry with a restrained color palette and no text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस विशेष संरचना को वैज्ञानिकों ने जाइरोबॉडी नाम दिया है।",
+      "visual_description": "High magnification micrograph of gyrobody cubic membrane inside chloroplast.",
+      "duration_seconds": 3.5,
+      "motion": "Slow pan"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_2",
+      "image_prompt": "A 3D animated educational cutaway cross-section illustrating photosynthesis light reactions occurring inside chloroplast thylakoids. The vertical 9:16 composition highlights active molecular energy pathways in the foreground and midground, with a clean dark background. Simple even lighting illuminates the matte surfaces of the protein complexes and lipid bilayers, maintaining a restrained color palette and strict absence of typography or numbers. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "पादप कोशिकाओं के भीतर प्रकाश संश्लेषण की प्रक्रिया चलाने वाले",
+      "visual_description": "Animation of photosynthesis light reactions happening inside chloroplastthylakoids.",
+      "duration_seconds": 3.0,
+      "motion": "Forward push"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_3",
+      "image_prompt": "A clean 3D isometric diagram of traditional parallel lamellar thylakoid membranes inside a plant chloroplast. The vertical 9:16 scene presents neatly stacked parallel membrane layers in the foreground and midground, set against a clean matte gray background. Even explanatory lighting highlights the uniform spacing of the layers using matte surfaces, a restrained color palette, and zero text or annotations. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "क्लोरोप्लास्ट को लंबे समय से केवल समानांतर झिल्ली परतों वाला माना जाता था।",
+      "visual_description": "Diagram of traditional parallel lamellar thylakoid membranes in chloroplast.",
+      "duration_seconds": 3.0,
+      "motion": "Subtle zoom"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_1",
+      "image_prompt": "A clean 3D educational illustrative scene of an Arabidopsis thaliana plant growing in a controlled laboratory setting. The vertical 9:16 frame displays detailed green rosette leaves in the foreground, a structured growth pot in the midground, and a clean, muted laboratory background. Simple even lighting illuminates the matte surfaces of the plant and equipment, maintaining a restrained color palette and absolute absence of labels or text. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "लेकिन नए अध्ययन के अनुसार अरबिडोप्सिस थालिया पौधों की",
+      "visual_description": "Photograph of Arabidopsis thaliana plant growing in laboratory setting.",
+      "duration_seconds": 3.5,
+      "motion": "Slow pan"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_2",
+      "image_prompt": "A 3D educational cutaway cross-section of a mature plant leaf cell structure under confocal microscopy style visualization. The vertical 9:16 layout features cellular walls in the foreground, structured mature chloroplasts in the midground, and a clean dark background. Even explanatory lighting reveals the internal organelle arrangement with matte surfaces, a restrained color palette, and zero text or UI elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "परिपक्व पत्तियों में यह नई झिल्ली व्यवस्था देखी गई है",
+      "visual_description": "Confocal microscope image showing mature leaves cell structure.",
+      "duration_seconds": 3.0,
+      "motion": "Zoom in"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_3",
+      "image_prompt": "A 3D educational time-lapse style illustration showing the transition from evening twilight into a dark night environment over green plant leaves. The vertical 9:16 composition features matte green foliage in the foreground, a deepening shadow gradient in the midground, and a clean dark blue night sky background. Soft, even, explanatory lighting creates a natural nocturnal mood with matte surfaces and a restrained color palette, completely free of text. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "जो रात के अंधेरे में स्वतः बनती है।",
+      "visual_description": "Time-lapse style animation of dark night environment over green plant leaves.",
+      "duration_seconds": 2.5,
+      "motion": "Fade to dark"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_1",
+      "image_prompt": "A clean 3D biochemical pathway diagram illustrating protein phosphorylation reduction in plant cells. The vertical 9:16 graphic displays interconnected molecular nodes and protein chains in the foreground and midground, set against a clean matte background. Simple even lighting highlights the matte surfaces of each chemical component with a restrained color palette, completely devoid of any letters, numbers, or descriptive text. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस प्रक्रिया के पीछे प्रोटीन फास्फोराइलेशन में कमी",
+      "visual_description": "Biochemical pathway diagram showing protein phosphorylation reduction.",
+      "duration_seconds": 3.5,
+      "motion": "Pan across"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_2",
+      "image_prompt": "A 3D molecular structure illustration showing membrane lipids and curvature-inducing lipid molecules. The vertical 9:16 shot features detailed phospholipid bilayer cross-sections in the foreground and midground, set against a clean matte dark background. Even explanatory lighting illuminates the spherical lipid heads and hydrophobic tails with matte surfaces, a restrained color palette, and absolute absence of labels or text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "और वसा अणुओं के अनुपात में होने वाला बदलाव मुख्य कारक माना जाता है।",
+      "visual_description": "Molecular structure illustration of membrane lipids and curvature-inducing lipid molecules.",
+      "duration_seconds": 3.5,
+      "motion": "Zoom in"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "s6_1",
+      "image_prompt": "A clean 3D educational illustrative scene depicting scientists observing plant samples under laboratory microscopes. The vertical 9:16 composition features scientific instruments and matte models in the foreground, research workstations in the midground, and a clean laboratory wall background. Simple even explanatory lighting illuminates the scene with matte surfaces, a restrained color palette, and zero text or watermarks. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वैज्ञानिकों की इस परिकल्पना के अनुसार यह अनोखा बदलाव",
+      "visual_description": "Scientists working in laboratory observing plant samples under microscope.",
+      "duration_seconds": 3.0,
+      "motion": "Slow pan"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "s6_2",
+      "image_prompt": "A 3D educational structural diagram representing cellular energy balance and stable membrane structures during the night. The vertical 9:16 graphic displays balanced geometric shapes and stable cubic membrane grids in the foreground and midground, set against a clean dark background. Even explanatory lighting highlights the matte surfaces with a restrained color palette, containing no text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "रात के वक्त ऊर्जा संतुलन और झिल्ली की स्थिरता बनाए रखने में मदद करता है।",
+      "visual_description": "Cellular energy balance and stable membrane structural diagram.",
+      "duration_seconds": 3.5,
+      "motion": "Zoom in"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "s7_1",
+      "image_prompt": "A 3D educational illustration depicting a sunrise time-lapse over a green plant field with bright morning light. The vertical 9:16 scene features dew-covered green plant leaves in the foreground, rolling agricultural beds in the midground, and a soft morning sky gradient in the background. Simple even lighting illuminates the matte foliage with a restrained color palette, completely free of any text, logos, or UI elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हैरान करने वाली बात यह है कि यह विशेष संरचना दिन निकलते ही",
+      "visual_description": "Time-lapse of sunrise over green plant field, bright morning light.",
+      "duration_seconds": 3.5,
+      "motion": "Zoom out"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "s7_2",
+      "image_prompt": "A 3D educational cutaway cross-section showing a healthy green chloroplast returning to its normal daytime lamellar structure in sunlight. The vertical 9:16 composition features restored parallel thylakoid membranes in the foreground and midground, set against a clean bright background. Even explanatory lighting highlights the matte surfaces of the functional organelle with a restrained color palette and zero text or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "फिर से अपनी सामान्य अवस्था में लौट आती है और पौधे के प्रकाश संश्लेषण तंत्र को कोई नुकसान नहीं पहुंचता है।",
+      "visual_description": "Healthy green chloroplast structure operating normally in daytime sunlight.",
+      "duration_seconds": 4.0,
+      "motion": "Slow pan"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "s8_1",
+      "image_prompt": "A clean 3D educational infographic collage of botany and cell biology research equipment alongside plant sample models. The vertical 9:16 layout features analytical tools in the foreground, cell diagrams in the midground, and a clean neutral background. Simple even lighting highlights the matte surfaces of all elements with a restrained color palette, entirely free of letters, numbers, or text overlays. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वनस्पति विज्ञान और कोशिका विज्ञान की यह खोज",
+      "visual_description": "Collage of botany and cell biology research equipment and plant samples.",
+      "duration_seconds": 3.0,
+      "motion": "Zoom in"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "s8_2",
+      "image_prompt": "A futuristic 3D abstract glowing plant cell network representing scientific discovery and innovation in botany. The vertical 9:16 composition features interconnected cellular nodes in the foreground, expanding structural pathways in the midground, and a clean dark background. Even explanatory lighting illuminates the matte and softly glowing surfaces with a restrained color palette, containing absolute zero text, labels, or watermarks. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "भविष्य में पादप जीवों की आंतरिक कार्यप्रणाली को समझने के नए रास्ते खोलती है।",
+      "visual_description": "Futuristic abstract glowing plant cell network representing scientific discovery and future innovation.",
+      "duration_seconds": 3.5,
+      "motion": "Forward push"
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}
