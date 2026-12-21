@@ -1,0 +1,59 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions, titles, legends, logos, watermarks, borders, or UI. Simple even explanatory lighting, matte surfaces, and a restrained palette.",
+    "continuity_guide": "Maintain a consistent clean 3D isometric educational aesthetic with soft matte pastel materials, uniform ambient lighting, and high-contrast clean backgrounds throughout all scenes to ensure visual coherence for research-grounded Hindi science storytelling.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot1",
+        "image_prompt": "A close-up vertical 9:16 shot of a stylized 3D human figure standing at a multi-path crossroad with glowing directional arrows, looking confused and hesitant. The setting is a minimalist white studio with matte surfaces and clean geometry. The composition features the central confused subject in the foreground, intersecting pathways in the midground, and a soft neutral gradient in the background. Lighting is bright, even, and shadowless, utilizing a restrained pastel color palette with matte textures throughout."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot2",
+        "image_prompt": "A medium vertical 9:16 shot of a synchronized group of stylized 3D human figures walking together along a structured urban corridor, illustrating collective behavior and social learning trends. The setting is an abstract city diorama built with clean geometric blocks and matte surfaces. The foreground shows walking pedestrians, the midground displays a bustling pathway, and the background contains simplified architectural volumes. The lighting is bright and even, highlighting matte textures and a calm, restrained color palette."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot1",
+        "image_prompt": "A medium vertical 9:16 shot of stylized 3D researchers working in a behavioral science laboratory, analyzing data on clean computer monitors and interactive transparent screens. The setting features a modern laboratory bench with scientific instruments rendered in matte plastic and soft metals. The composition places a primary researcher in the foreground, lab equipment in the midground, and a softly blurred experimental room in the background. Lighting is clean and even, with a restrained educational color palette."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot2",
+        "image_prompt": "A close-up vertical 9:16 shot of an abstract 3D research paper interface floating in a minimalist digital space, featuring blank document layouts and scrolling structural grids. The setting is a clean educational research studio with matte surfaces and geometric framing. The composition centers on a scrolling document plane in the midground, flanked by empty margin space, set against a solid neutral background. Lighting is even and flat, utilizing a restrained monochromatic and pastel color palette."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot1",
+        "image_prompt": "A vertical 9:16 isometric shot of an advanced computer simulation displaying dynamic network nodes and interactive agent-based models connecting in real-time. The setting is a futuristic data analysis laboratory rendered in matte white and soft blue materials. The composition features expanding node clusters in the foreground and midground, fading into a clean grid background. Lighting is even and explanatory, utilizing a restrained, high-contrast matte color scheme optimized for educational clarity."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot2",
+        "image_prompt": "A vertical 9:16 shot of abstract financial trading charts and cascading trend lines dropping sharply downward on an isometric analytics board. The setting is a minimalist economic simulation studio with matte surfaces and precise geometric elements. The composition highlights falling graphical bars in the foreground and midground against a clean, uncluttered background. Lighting is bright, flat, and even, using a restrained color palette of muted reds and grays on matte textures."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot1",
+        "image_prompt": "A vertical 9:16 shot of stacked modular blocks representing growing economic disparity and unequal wealth distribution within an abstract social model. The setting is a clean educational studio with matte surfaces and organized grid lines. The composition features uneven, towering block structures in the foreground and midground, contrasting against a neutral background. Lighting is even and shadow-free, utilizing a restrained color palette with distinct matte material finishes."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot2",
+        "image_prompt": "A vertical 9:16 isometric shot of a perfectly balanced scale icon overlaid on a complex, interconnected social network diagram. The setting is a minimalist conceptual analysis room built with matte plastic and soft metal components. The composition centers on the balancing scale in the foreground and midground, with faint network lines extending into a clean background. Lighting is even and diffuse, highlighting the geometric shapes with a restrained, calming color palette."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot1",
+        "image_prompt": "A medium vertical 9:16 shot of a stylized 3D researcher standing thoughtfully by a large, grid-patterned window overlooking an abstract urban skyline. The setting is a modern academic office furnished with clean matte surfaces and minimalist decor. The composition features the pensive figure in the foreground, the large window frame in the midground, and simplified city blocks in the background. Lighting is soft, even, and natural, utilizing a restrained pastel color palette."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot2",
+        "image_prompt": "A vertical 9:16 shot of a single isolated 3D human figure standing apart and facing the opposite direction from a dense, moving crowd of stylized pedestrians. The setting is an open public plaza rendered with clean geometric lines and matte stone textures. The composition places the independent figure clearly in the foreground, the moving crowd in the midground, and a minimalist architectural backdrop. Lighting is bright, even, and explanatory, featuring a restrained, high-contrast color palette."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
