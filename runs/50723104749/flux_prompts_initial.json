@@ -1,0 +1,94 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions, titles, legends, logos, watermarks, borders, or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain, or lens flare.",
+    "continuity_guide": "Maintain consistent isometric 3D visual language, soft studio lighting with even illumination, matte plastic and smooth clay textures, restrained educational color palette featuring muted blues, greys, and warm orange highlights for reward elements across all shots.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "An isometric 3D educational infographic view of a competitive game board set against a clean matte neutral background. A stylized human hand is positioned above the surface, making a strategic physical move on a grid tile featuring soft glowing indicator nodes. The composition uses a full-bleed vertical 9:16 framing. The foreground shows the sleek game board edges, the midground contains the interacting hand and lit nodes, and the background remains an uncluttered soft grey studio plane. Lighting is even, bright, and explanatory without harsh shadows. Surfaces are matte plastic with a restrained palette of cool greys and subtle blue highlights."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "A 3D split isometric educational graphic illustrating cognitive tension against a clean, solid, matte background. The left side features a polished golden coin resting on a flat pedestal, while the right side displays a stylized 3D neural network path showing a subtle distortion or break in its connection. The vertical 9:16 composition places the split graphic centrally with balanced negative space. Foreground elements are crisp matte shapes, midground shows the coin and neural nodes, and the background is a smooth neutral grey. Lighting is diffuse, even, and shadowless. All surfaces have a flat matte finish using a restrained palette of muted greys, soft gold, and pale blue."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_1_3",
+        "image_prompt": "An isometric 3D educational diagram representing a scientific research publication concept, rendered with clean matte surfaces against a plain background in a vertical 9:16 aspect ratio. The scene features a stacked set of abstract paper planes beside a glowing data graph node. Foreground displays a minimalist scientific instrument model, midground houses the publication symbol and network lines, and background is an even, empty matte plane. Lighting is flat, bright, and instructional. Surfaces are clean and non-reflective, styled in a restrained palette of soft slate grey, navy blue, and understated white."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_1_4",
+        "image_prompt": "A 3D isometric cutaway cross-section illustrating human and artificial intelligence network interaction on a clean matte backdrop in full-bleed vertical 9:16 framing. On one side, a stylized organic brain waveform model connects via glowing pathways to an adjacent synthetic machine neural node model that exhibits a visible calculation error indicator. Foreground contains low-poly connection lines, midground features the dual brain and AI nodes, and background is a uniform soft grey surface. Lighting is simple, even, and analytical. All elements utilize matte textures and a restrained palette of muted blue, grey, and pale orange."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "An isometric 3D educational diagram of a two-player competitive game layout featuring asymmetric pathways and reward contingencies, set against a clean matte background in vertical 9:16 framing. The foreground shows branching path tracks, the midground displays two distinct player token nodes navigating divergent routes, and the background is a neutral solid plane. Lighting is bright, diffuse, and even across the entire layout. Materials are matte plastic with clean edges, utilizing a restrained palette of cool greys, soft teals, and muted orange highlights for the reward junctures."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "A close-up 3D isometric educational shot of a digital screen interface displaying a glowing high-payoff reward icon tempting a player model, set against a matte background in full-bleed vertical 9:16 format. The foreground highlights the sleek bezel of the screen, the midground features the bright rewarding icon casting a soft glow, and the background is a minimal grey studio wall. Lighting is even and instructional, avoiding dramatic contrasts. Surfaces are completely matte with a restrained palette of dark grey frames, soft white interfaces, and warm golden-orange reward accents."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_3",
+        "image_prompt": "An isometric 3D comparative graph illustration showing a misleading short-term peak path versus an optimal long-term strategic curve, rendered on a matte background in vertical 9:16 framing. The foreground shows coordinate axes, the midground features two distinct 3D curves—one spiking high immediately and dropping, the other rising steadily—and the background is an empty neutral plane. Lighting is simple, even, and explanatory. All surfaces are matte with a restrained palette of slate blue, cool grey, and muted amber."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "An isometric 3D illustrative scene of a player character model staring intently at a complex decision interface while calculating moves, set against a clean matte background in vertical 9:16 framing. The foreground displays abstract calculation blocks, the midground features the focused avatar and interactive decision panels, and the background is a solid neutral surface. Lighting is even and shadow-free. Materials are matte clay and plastic, styled in a restrained educational palette of soft blues, greys, and muted white."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "A 3D conceptual educational illustration showing a human user interface model and a machine interface model side-by-side in a laboratory study setup, rendered in vertical 9:16 framing against a clean matte background. The foreground shows experimental bench surfaces, the midground presents the two parallel analytical setups, and the background is an uncluttered solid grey wall. Lighting is bright, even, and clinical. Surfaces are matte with a restrained palette of cool greys, muted blues, and soft white."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "An isometric 3D animated representation of higher-order belief tracking between competing players, set against a clean matte background in vertical 9:16 framing. The foreground features interlocking circular nodes, the midground shows connecting vector lines representing mutual thought anticipation between abstract player avatars, and the background is a neutral grey plane. Lighting is even and explanatory. All elements feature matte surfaces with a restrained educational palette of slate grey, muted blue, and soft teal."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "An isometric 3D educational infographic highlighting high-payoff bias overpowering logical strategic choices in an experimental trial, rendered on a matte background in vertical 9:16 framing. The foreground displays scale icons, the midground features a dominant bright reward block tilting a logical decision scale, and the background is a solid neutral surface. Lighting is even and shadowless. Materials are matte plastic and smooth clay, using a restrained palette of cool greys and warm amber highlights."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "A 3D isometric cutaway cross-section of a human brain model experiencing a bright visual flash that overwhelms its neural pathways, set against a clean matte background in vertical 9:16 framing. The foreground shows structural brain layers, the midground highlights the intense golden-orange flash disrupting clean neural lines, and the background is an uncluttered grey plane. Lighting is bright and even across the model. Surfaces are matte with a restrained palette of muted pinks, greys, and vivid golden highlights."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_2",
+        "image_prompt": "An isometric 3D educational diagram showing belief-updating distortion and impaired learning loops during competitive gameplay, rendered on a matte background in vertical 9:16 framing. The foreground displays feedback loop tracks, the midground features broken cyclic pathways with flashing error nodes, and the background is a neutral solid plane. Lighting is simple, even, and instructional. All elements are matte textured with a restrained palette of slate grey, muted blue, and pale orange."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_1",
+        "image_prompt": "An isometric 3D digital game board showing a player model falling behind in rank due to suboptimal reward choices, set against a clean matte background in vertical 9:16 framing. The foreground shows sliding ranking markers, the midground features a descending player token alongside gleaming trap reward icons, and the background is an empty neutral surface. Lighting is even and flat. Materials are matte plastic with a restrained educational palette of cool greys, dark blues, and soft amber."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_2",
+        "image_prompt": "An isometric 3D infographic summarizing cognitive bias toward rewards during competitive tasks, rendered on a matte background in vertical 9:16 framing. The foreground presents summary data blocks, the midground shows a central brain node leaning toward a large reward symbol, and the background is a solid neutral grey wall. Lighting is bright, even, and explanatory. Surfaces are matte with a restrained palette of muted greys, soft blues, and warm gold accents."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_8_1",
+        "image_prompt": "A close-up isometric 3D educational shot of a logical decision node being eclipsed by a bright instant-gratification flash, set against a clean matte background in vertical 9:16 framing. The foreground features geometric logic blocks, the midground shows a glowing flash obscuring the structural nodes, and the background is a uniform neutral plane. Lighting is even and analytical. All elements use matte textures with a restrained palette of cool greys, muted blue, and bright orange highlights."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_8_2",
+        "image_prompt": "A futuristic isometric 3D blueprint graphic showing the design of fair and adaptive systems based on cognitive research findings, rendered on a matte background in vertical 9:16 framing. The foreground displays blueprint grid lines, the midground features balanced architectural system nodes and adaptive feedback loops, and the background is an uncluttered neutral surface. Lighting is bright, even, and instructional. Surfaces are matte with a restrained palette of deep slate blue, cool grey, and soft white."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
