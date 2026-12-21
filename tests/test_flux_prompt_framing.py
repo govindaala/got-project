@@ -73,7 +73,7 @@ class FluxPromptFramingTests(unittest.TestCase):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/space-reels-parallel-production.yml").read_text()
         install_lines = [line.strip() for line in workflow.splitlines()
                          if "pip install --disable-pip-version-check kaggle" in line]
-        self.assertEqual(len(install_lines), 2)
+        self.assertEqual(len(install_lines), 3)
         self.assertTrue(all(line.endswith("kaggle six") for line in install_lines))
 
     def test_prompt_engineering_contract_is_present(self):
@@ -146,29 +146,31 @@ class FluxPromptFramingTests(unittest.TestCase):
         self.assertGreaterEqual(len(prompt), 300)
         self.assertGreaterEqual(len(prompt.split()), 40)
 
-    def test_kaggle_dataset_and_kernel_slugs_are_unique_per_workflow_attempt(self):
+    def test_kaggle_submission_uses_known_stable_successful_kernel_ids(self):
         from pathlib import Path
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/space-reels-parallel-production.yml").read_text()
-        for prefix in ("got-flux-images", "got-chatterbox-voice"):
-            expected = f"{prefix}-${{{{ github.run_id }}}}-${{{{ github.run_attempt }}}}"
-            self.assertIn(expected, workflow)
-        self.assertNotIn("got-flux-images-${{ github.run_number }}", workflow)
-        self.assertNotIn("got-chatterbox-voice-${{ github.run_number }}", workflow)
+        self.assertIn('--dataset-slug got-flux-images-50720240049-1 --kernel-slug got-flux2-image-10 --title "GOT FLUX2 Image 10"', workflow)
+        self.assertIn('--dataset-slug got-space-reel-chatterbox-input --kernel-slug got-science-reel-chatterbox --title "GOT Science Reel Chatterbox"', workflow)
 
-    def test_kaggle_kernel_title_matches_unique_kernel_slug(self):
+    def test_kaggle_submissions_are_sequential_but_gpu_jobs_remain_parallel(self):
         from pathlib import Path
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/space-reels-parallel-production.yml").read_text()
-        for prefix in ("got-flux-images", "got-chatterbox-voice"):
-            slug = prefix + '-${{ github.run_id }}-${{ github.run_attempt }}'
-            self.assertIn('--kernel-slug ' + slug + ' --title ' + slug, workflow)
+        submit = workflow.split("  submit-kaggle:", 1)[1].split("  image-generation:", 1)[0]
+        self.assertLess(submit.index("Submit FLUX kernel first"), submit.index("Submit Chatterbox kernel second"))
+        self.assertIn("--submit-only", submit)
+        self.assertIn("needs: [prepare, submit-kaggle]", workflow)
+        self.assertIn("--wait-only", workflow)
+        self.assertIn("needs: [prepare, image-generation, voice-generation]", workflow)
 
-    def test_kaggle_runner_waits_until_uploaded_dataset_files_are_visible(self):
+    def test_kaggle_runner_has_distinct_submit_and_wait_modes(self):
         from pathlib import Path
         runner = (Path(__file__).resolve().parents[1] / "scripts/run_kaggle_notebook.py").read_text()
+        self.assertIn('"--submit-only"', runner)
+        self.assertIn('"--wait-only"', runner)
+        self.assertIn("KAGGLE_KERNEL_SUBMITTED", runner)
+        self.assertIn("KAGGLE_STATUS", runner)
         self.assertIn('["kaggle","datasets","files",dataset]', runner)
         self.assertIn("KAGGLE_DATASET_READY", runner)
-        self.assertIn("Kaggle dataset did not become visible", runner)
-
 
 if __name__ == "__main__":
     unittest.main()
