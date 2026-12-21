@@ -985,6 +985,19 @@
         "https://www.nature.com/articles/s42003-026-11522-z"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक",
+      "topic_category": "कृषि, पशु एवं खाद्य विज्ञान",
+      "science_branch_id": "agriculture_food",
+      "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+      "science_subbranch": "खाद्य प्रसंस्करण",
+      "title": "यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक",
+      "selected_at": "2026-12-21T16:16:56.424714+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41538-026-01283-8"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
