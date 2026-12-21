@@ -1,0 +1,41 @@
+{
+  "topic": "dengue control wolbachia deployment",
+  "title": "डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर",
+  "narration": "क्या आपको पता है कि इंडोनेशिया के योग्याकार्टा शहर में डेंगु बुखार को रोकने के लिए एक अनोखा और जैविक तरीका अपनाया गया है? हाल ही में नेचर मेडिसिन पत्रिका में प्रकाशित एक नए शोध से यह बात सामने आई है। इस अध्ययन में वैज्ञानिकों ने लंबे समय तक यह परखा कि शहर भर में वॉल्बाचिया नामक बैक्टीरिया वाले मच्छरों को छोड़ने से डेंगु के मामलों पर क्या असर पड़ता है। शोधकर्ताओं ने पाया कि इस विशेष बैक्टीरिया यानी डब्लू-मेल स्ट्रेन से संक्रमित एडीज एजिप्टी मच्छरों की आबादी तैयार करने से डेंगु के प्रसार में उल्लेखनीय कमी आई है। वैज्ञानिकों का मानना है कि यह तरीका शहरों में डेंगु जैसी गंभीर बीमारी के खिलाफ एक दीर्घकालिक और टिकाऊ उपाय साबित हो सकता है। यह तकनीक मच्छरों के भीतर ही वायरस को पनपने से रोकती है जिससे इंसानों में संक्रमण का खतरा काफी हद तक कम हो जाता है। शुरुआती आंकड़ों और व्यापक निगरानी के आधार पर शोधकर्ताओं ने यह निष्कर्ष निकाला है कि जैविक नियंत्रण के यह उपाय भविष्य की महामारी से निपटने में बेहद मददगार हो सकते हैं। हालांकि इस तकनीक को पूरी दुनिया के हर क्षेत्र में लागू करने से पहले स्थानीय पारिस्थितिकी पर इसके प्रभावों का और अधिक अध्ययन करना जरूरी है। फिर भी वर्तमान परिणाम इस बात की ओर इशारा करते हैं कि प्रकृति के नियमों का उपयोग करके ही हम कई जटिल स्वास्थ्य समस्याओं का सुरक्षित समाधान ढूंढ सकते हैं और सार्वजनिक स्वास्थ्य को सुरक्षित बना सकते हैं।",
+  "caption": "डेंगु नियंत्रण में वॉल्बाचिया बैक्टीरिया का बड़ा असर: जानिए योग्याकार्टा के नए शोध की पूरी कहानी। क्या जैविक तरीकों से मच्छरों से फैलने वाली बीमारियों को हमेशा के लिए हराया जा सकता है? अपनी राय कमेंट में साझा करें।",
+  "hashtags": [
+    "#डग_नयतरण",
+    "#सवसथय_वजञन",
+    "#महमर_वजञन",
+    "#जवक_शध",
+    "#MedicalScience",
+    "#ScienceNews"
+  ],
+  "seo_keywords": [
+    "डेंगु नियंत्रण",
+    "वॉल्बाचिया बैक्टीरिया",
+    "मच्छर जनित रोग",
+    "स्वास्थ्य विज्ञान",
+    "जैविक नियंत्रण",
+    "डेंगु का इलाज"
+  ],
+  "source_notes": "Indriani et al., Nature Medicine, 2026-12-03, Long-term dengue control in a hyperendemic setting following a city-wide Wolbachia deployment.",
+  "source_urls": [
+    "https://www.nature.com/articles/s41591-026-04764-1"
+  ],
+  "visual_search_queries": [],
+  "science_branch_id": "health_life_sciences",
+  "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+  "science_subbranch": "महामारी विज्ञान",
+  "model_used": "gemini-3.5-flash-lite",
+  "narration_word_count": 243,
+  "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "verdict": "The script is fully supported by the provided research, answers the opening question, maintains accurate scientific nuance, and has coherent Hindi narration without exaggeration.",
+    "model_used": "gemini-3.5-flash-lite"
+  },
+  "topic_history_recorded": true
+}
