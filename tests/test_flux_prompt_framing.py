@@ -169,7 +169,7 @@ class FluxPromptFramingTests(unittest.TestCase):
         self.assertIn('"--wait-only"', runner)
         self.assertIn("KAGGLE_KERNEL_SUBMITTED", runner)
         self.assertIn("KAGGLE_STATUS", runner)
-        self.assertIn('["kaggle","datasets","files",dataset]', runner)
+        self.assertIn('["kaggle", "datasets", "files", dataset]', runner)
         self.assertIn("KAGGLE_DATASET_READY", runner)
 
 if __name__ == "__main__":
