@@ -30,6 +30,32 @@ class ModelRetryPolicyTests(unittest.TestCase):
         self.assertEqual(first.close.call_count, 3)
         self.assertEqual(second.close.call_count, 1)
 
+    def test_completed_model_cycle_retries_same_request_from_first_model(self):
+        first_model = MagicMock()
+        first_model.models.generate_content.side_effect = [
+            RuntimeError("overloaded"), RuntimeError("overloaded"),
+            RuntimeError("overloaded"), MagicMock(text='{"resumed": true}'),
+        ]
+        second_model = MagicMock()
+        second_model.models.generate_content.side_effect = [
+            RuntimeError("overloaded"), RuntimeError("overloaded"),
+            RuntimeError("overloaded"),
+        ]
+        clients = [first_model] * 3 + [second_model] * 3 + [first_model]
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=False), \
+             patch.object(pipeline, "_model_routes", return_value=[
+                 ("gemini", "gemini-3.5-flash-lite"),
+                 ("gemini", "gemini-3.5-flash"),
+             ]), \
+             patch.object(pipeline, "_gemini_client", side_effect=clients), \
+             patch.object(pipeline.time, "sleep") as sleep:
+            value, model = pipeline._generate_json("same unfinished prompt", "CYCLE", "storyboard")
+        self.assertEqual(value, {"resumed": True})
+        self.assertEqual(model, "gemini-3.5-flash-lite")
+        self.assertEqual(first_model.models.generate_content.call_count, 4)
+        self.assertEqual(second_model.models.generate_content.call_count, 3)
+        sleep.assert_called_once_with(5)
+
     def test_gemini_client_has_no_explicit_request_timeout(self):
         with patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=False), \
              patch.object(pipeline.genai, "Client") as client:
