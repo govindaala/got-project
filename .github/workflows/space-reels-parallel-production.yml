@@ -306,7 +306,8 @@ jobs:
               assets.append({'file':str(dest.relative_to(p.ROOT)),'media_type':'image','scene_no':int(item['scene_no']),'shot_id':str(item['shot_id']),'title':item.get('visual_description','FLUX.2 Klein generated shot'),'description':item.get('image_prompt',''),'url':'https://huggingface.co/black-forest-labs/FLUX.2-klein-4B','ai_generated':True,'bytes':dest.stat().st_size})
           video=p.render(script,assets,wav)
           if not video.is_file() or video.stat().st_size<100000: raise SystemExit('Rendered MP4 missing or too small')
-          shutil.copy2(video,p.OUT/'final_space_reel.mp4')
+          # p.render() already writes final_space_reel.mp4 at this exact path.
+          # Do not copy the file onto itself (shutil.SameFileError).
           print('PARALLEL_RENDER_COMPLETE',video.stat().st_size,'bytes','shots',len(shots),'audio_seconds',am.get('duration_seconds'))
           PY
       - uses: actions/upload-artifact@v4
