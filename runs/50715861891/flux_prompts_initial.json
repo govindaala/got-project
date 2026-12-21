@@ -1,0 +1,79 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, clear 3D illustrative scenes, full-bleed vertical 9:16 framing, restrained scientific color palette, even explanatory lighting, absolutely no text of any kind, no letters, numbers, labels, captions, watermarks, borders, or UI.",
+    "continuity_guide": "Maintain a consistent 3D educational infographic art direction across all scenes with matte plastic and smooth metallic surfaces, muted dark slate backgrounds, vibrant yet restrained color coding for biological systems, soft studio lighting with minimal shadows, and vertical 9:16 full-bleed composition.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_sh1",
+        "image_prompt": "An isometric 3D educational infographic cutaway of a human brain rotating slowly in vertical 9:16 framing against a dark slate background. The brain features distinct matte colored lobes with soft even studio lighting highlighting its complex gyri and sulci. Subtle pulsing electrical activity ripples across neural pathways in cyan and soft white light. The composition uses a medium-close camera viewpoint centered on the midground, with a clean minimalist background and zero text, numbers, labels, or UI elements anywhere in the frame."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_sh2",
+        "image_prompt": "A microscopic 3D educational diagram showing a synapse junction between two neurons in vertical 9:16 framing. Presynaptic and postsynaptic membranes are rendered with matte pastel textures, while tiny glowing neurotransmitter molecules cross the synaptic cleft to bind with specific receptor sites. The foreground features detailed axon terminals, the midground highlights the chemical binding action, and the background remains a dark neutral blur. Soft even lighting illuminates the cellular structures, completely free of any text, letters, or digital overlays."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_sh1",
+        "image_prompt": "A clean 3D isometric infographic visualization of a cell-type-resolved ligand-receptor connectome matrix in vertical 9:16 framing. Interconnected nodes and biological network graphs float in a layered three-dimensional space against a matte dark background. The camera pans smoothly across abstract data representations of brain regions. The foreground and midground display clean geometric connection webs rendered with restrained color palettes, featuring even diffuse lighting and no letters, numbers, or typographic elements."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_sh2",
+        "image_prompt": "An isometric 3D educational diagram depicting genomic data visualization nodes mapping across multiple brain regions and distinct cell types in vertical 9:16 framing. A floating cloud of multi-colored matte data points and cellular spheres are linked by thin translucent lines. The camera tracks dynamically through the network. The foreground, midground, and background feature clean geometric nodes with soft even lighting and zero text, labels, or UI components."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_sh1",
+        "image_prompt": "A detailed 3D cutaway cross-section of a cell membrane illustrating ligand-receptor mediated signaling in vertical 9:16 framing. Specific ligand molecules approach and bind to distinct transmembrane receptor proteins, triggering clear intracellular signal transduction cascades inside the cell. The foreground shows the outer cellular matrix, the midground highlights the binding mechanism on the matte surface membrane, and the background is a clean dark void. The scene uses even explanatory lighting and contains absolutely no text or labels."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_sh2",
+        "image_prompt": "A 3D educational animation showing electrochemical signals jumping across multiple cellular pathways inside brain tissue networks in vertical 9:16 framing. The camera uses a fast forward flow perspective moving along intricate axonal pathways. The foreground and midground feature interconnected neurons rendered with matte surfaces and clean geometry, illuminated by soft even light pulses. The background is dark and minimal, completely free of any typography, numbers, or graphic overlays."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_sh1",
+        "image_prompt": "A microscopic 3D educational visualization of growing axon fibers and nerve pathways extending within neural tissue in vertical 9:16 framing. The camera performs a tracking shot following the advancing tip of a growing axon extension. The foreground features detailed growth cones, the midground displays organized neural wiring, and the background shows a soft dark matte void. The lighting is even and educational, with zero text, letters, numbers, or UI elements anywhere in the frame."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_sh2",
+        "image_prompt": "An isometric 3D brain model highlighting functional connectivity patterns driven by GABAergic inhibition and neuropeptide signaling in vertical 9:16 framing. Pulsing waves of harmonious color transition smoothly across different cortical hemispheres. The foreground displays detailed surface gyri, the midground shows internal connectivity networks, and the background is a neutral dark slate. The scene is lit with soft even studio lighting and contains absolutely no text, labels, or graphics."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_sh1",
+        "image_prompt": "A comparative 3D anatomical illustration showing healthy brain tissue side by side with brain tissue affected by Alzheimer's degeneration in vertical 9:16 framing. The healthy section features smooth organized neural networks, while the affected section displays characteristic plaque formation and structural disruption. A clean visual separation divides the frame under soft even lighting, with matte surfaces throughout and zero text, numbers, or labels."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_sh2",
+        "image_prompt": "An abstract 3D visualization of a complex neural network experiencing selective and targeted disruption in vertical 9:16 framing. Specific local nodes turn dim and inactive while other parallel pathways remain brightly illuminated and intact. The foreground and midground feature interconnected spherical nodes with matte plastic finishes against a dark background. The lighting is even and explanatory, with absolutely no text, captions, or interface elements."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_sh1",
+        "image_prompt": "A cellular morphology diagram rendered in 3D showing thalamic excitatory neurons and oligodendrocyte precursor cells in human brain tissue in vertical 9:16 framing. The camera pans slowly across distinct cell structures featuring detailed soma, dendrites, and precursor sheaths. The foreground and midground display clean matte biological models with soft even lighting, set against a minimal dark background without any text, letters, or numbers."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_sh2",
+        "image_prompt": "A 3D rotating human brain model highlighting prefrontal and medial-temporal coordination networks with glowing heat-map colors in vertical 9:16 framing. Specific regions pulse in coordinated red and blue hues against a slate-colored matte brain structure. The foreground features frontal lobes, the midground shows temporal structures, and the background is dark and clean. The scene utilizes even educational lighting and contains zero text, labels, or UI overlays."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_sh1",
+        "image_prompt": "A cinematic 3D animation of a complete whole-brain molecular network glowing with interconnected pathways in high-resolution detail in vertical 9:16 framing. The camera soars smoothly through an intricate three-dimensional web of brain connections rendered with matte surfaces and clean geometry. The foreground, midground, and background are filled with luminous neural circuits under soft even lighting, entirely free of any text, numbers, or watermarks."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_sh2",
+        "image_prompt": "A futuristic scientific laboratory environment rendered in clean 3D educational style with abstract digital brain mapping interfaces displayed on holographic screens in vertical 9:16 framing. Subtle light glints reflect across transparent matte interface panels and geometric nodes. The foreground features analytical workstations, the midground displays floating holographic brain schematics, and the background is a dark minimalist lab setting with even studio lighting and zero text or typography."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
