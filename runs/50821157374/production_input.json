@@ -1,0 +1,911 @@
+{
+  "script": {
+    "topic": "dengue control wolbachia deployment",
+    "title": "डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर",
+    "narration": "क्या आपको पता है कि इंडोनेशिया के योग्याकार्टा शहर में डेंगु बुखार को रोकने के लिए एक अनोखा और जैविक तरीका अपनाया गया है? हाल ही में नेचर मेडिसिन पत्रिका में प्रकाशित एक नए शोध से यह बात सामने आई है। इस अध्ययन में वैज्ञानिकों ने लंबे समय तक यह परखा कि शहर भर में वॉल्बाचिया नामक बैक्टीरिया वाले मच्छरों को छोड़ने से डेंगु के मामलों पर क्या असर पड़ता है। शोधकर्ताओं ने पाया कि इस विशेष बैक्टीरिया यानी डब्लू-मेल स्ट्रेन से संक्रमित एडीज एजिप्टी मच्छरों की आबादी तैयार करने से डेंगु के प्रसार में उल्लेखनीय कमी आई है। वैज्ञानिकों का मानना है कि यह तरीका शहरों में डेंगु जैसी गंभीर बीमारी के खिलाफ एक दीर्घकालिक और टिकाऊ उपाय साबित हो सकता है। यह तकनीक मच्छरों के भीतर ही वायरस को पनपने से रोकती है जिससे इंसानों में संक्रमण का खतरा काफी हद तक कम हो जाता है। शुरुआती आंकड़ों और व्यापक निगरानी के आधार पर शोधकर्ताओं ने यह निष्कर्ष निकाला है कि जैविक नियंत्रण के यह उपाय भविष्य की महामारी से निपटने में बेहद मददगार हो सकते हैं। हालांकि इस तकनीक को पूरी दुनिया के हर क्षेत्र में लागू करने से पहले स्थानीय पारिस्थितिकी पर इसके प्रभावों का और अधिक अध्ययन करना जरूरी है। फिर भी वर्तमान परिणाम इस बात की ओर इशारा करते हैं कि प्रकृति के नियमों का उपयोग करके ही हम कई जटिल स्वास्थ्य समस्याओं का सुरक्षित समाधान ढूंढ सकते हैं और सार्वजनिक स्वास्थ्य को सुरक्षित बना सकते हैं।",
+    "caption": "डेंगु नियंत्रण में वॉल्बाचिया बैक्टीरिया का बड़ा असर: जानिए योग्याकार्टा के नए शोध की पूरी कहानी। क्या जैविक तरीकों से मच्छरों से फैलने वाली बीमारियों को हमेशा के लिए हराया जा सकता है? अपनी राय कमेंट में साझा करें।",
+    "hashtags": [
+      "#डग_नयतरण",
+      "#सवसथय_वजञन",
+      "#महमर_वजञन",
+      "#जवक_शध",
+      "#MedicalScience",
+      "#ScienceNews"
+    ],
+    "seo_keywords": [
+      "डेंगु नियंत्रण",
+      "वॉल्बाचिया बैक्टीरिया",
+      "मच्छर जनित रोग",
+      "स्वास्थ्य विज्ञान",
+      "जैविक नियंत्रण",
+      "डेंगु का इलाज"
+    ],
+    "source_notes": "Indriani et al., Nature Medicine, 2026-12-03, Long-term dengue control in a hyperendemic setting following a city-wide Wolbachia deployment.",
+    "source_urls": [
+      "https://www.nature.com/articles/s41591-026-04764-1"
+    ],
+    "visual_search_queries": [],
+    "science_branch_id": "health_life_sciences",
+    "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+    "science_subbranch": "महामारी विज्ञान",
+    "model_used": "gemini-3.5-flash-lite",
+    "narration_word_count": 243,
+    "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "verdict": "The script is fully supported by the provided research, answers the opening question, maintains accurate scientific nuance, and has coherent Hindi narration without exaggeration.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_recorded": true,
+    "visual_plan": {
+      "topic": "dengue control wolbachia deployment",
+      "title": "डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर",
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "क्या आपको पता है कि इंडोनेशिया के योग्याकार्टा शहर में डेंगु बुखार को रोकने के लिए एक अनोखा और जैविक तरीका अपनाया गया है? हाल ही में नेचर मेडिसिन पत्रिका में प्रकाशित एक नए शोध से यह बात सामने आई है।",
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s41591-026-04764-1"
+          ],
+          "shots": [
+            {
+              "shot_id": "s1_shot1",
+              "script_text": "क्या आपको पता है कि इंडोनेशिया के योग्याकार्टा शहर में डेंगु बुखार को रोकने के लिए एक अनोखा और जैविक तरीका अपनाया गया है?",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Aerial panoramic shot of Yogyakarta city in Indonesia with tropical green landscape and urban setting.",
+              "search_queries": [
+                "Yogyakarta city aerial view",
+                "Indonesia tropical city landscape",
+                "urban cityscape Indonesia"
+              ],
+              "preferred_sources": [
+                "Nature Medicine",
+                "Getty Images"
+              ],
+              "fallback_queries": [
+                "city aerial view footage",
+                "indonesia urban landscape"
+              ],
+              "motion": "Slow zoom in",
+              "overlay_text": "योग्याकार्टा में डेंगु पर नया प्रयोग",
+              "image_prompt": "An isometric 3D architectural and landscape model of a dense tropical city resembling Yogyakarta, featuring stylized minimalist buildings, lush green trees, and winding streets, set against a clean solid background. The composition uses an elevated high-angle vertical 9:16 framing, showing a detailed midground urban grid and foreground park areas. The lighting is bright, even, and shadowless, casting no dramatic highlights. The color palette is restrained, consisting of matte earthy greens, soft concrete grays, and muted teal tones, entirely free of any text, labels, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s1_shot2",
+              "script_text": "हाल ही में नेचर मेडिसिन पत्रिका में प्रकाशित एक नए शोध से यह बात सामने आई है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Close up shot of scientific journal page or digital screen showing Nature Medicine logo and article title.",
+              "search_queries": [
+                "Nature Medicine journal article",
+                "scientific research publication screen",
+                "medical journal page layout"
+              ],
+              "preferred_sources": [
+                "Nature Medicine"
+              ],
+              "fallback_queries": [
+                "scientific journal abstract",
+                "medical research paper"
+              ],
+              "motion": "Pan right",
+              "overlay_text": "Nature Medicine शोध",
+              "image_prompt": "A close-up 3D illustrative model of an open scientific research journal resting on a clean flat surface, rendered in an isometric infographic style with soft matte surfaces. The camera angle is positioned from a high vertical viewpoint in 9:16 full-bleed framing, focusing on blank abstract pages with geometric placeholder layouts in the midground. The foreground displays a minimalist wooden desk texture, while the background remains a solid neutral tone. The lighting is completely flat, even, and diffuse with no glare or shadows, utilizing a muted palette of off-whites, charcoal grays, and pale blues without any visible text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "Yogyakarta city aerial view",
+          "alternate_search_queries": [
+            "Indonesia tropical city landscape",
+            "urban cityscape Indonesia"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "इस अध्ययन में वैज्ञानिकों ने लंबे समय तक यह परखा कि शहर भर में वॉल्बाचिया नामक बैक्टीरिया वाले मच्छरों को छोड़ने से डेंगु के मामलों पर क्या असर पड़ता है। शोधकर्ताओं ने पाया कि इस विशेष बैक्टीरिया यानी डब्लू-मेल स्ट्रेन से संक्रमित एडीज एजिप्टी मच्छरों की आबादी तैयार करने से डेंगु के प्रसार में उल्लेखनीय कमी आई है।",
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s41591-026-04764-1"
+          ],
+          "shots": [
+            {
+              "shot_id": "s2_shot1",
+              "script_text": "इस अध्ययन में वैज्ञानिकों ने लंबे समय तक यह परखा कि शहर भर में वॉल्बाचिया नामक बैक्टीरिया वाले मच्छरों को छोड़ने से डेंगु के मामलों पर क्या असर पड़ता है।",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "Microscopic concept art illustration showing Wolbachia bacteria inside mosquito cells.",
+              "search_queries": [
+                "Wolbachia bacteria microscopic view",
+                "mosquito cells infected bacteria",
+                "wMel strain microscopy graphic"
+              ],
+              "preferred_sources": [
+                "Nature Medicine"
+              ],
+              "fallback_queries": [
+                "microscopic cellular bacteria",
+                "scientific cell illustration"
+              ],
+              "motion": "Zoom in",
+              "overlay_text": "वॉल्बाचिया बैक्टीरिया",
+              "image_prompt": "A highly detailed 3D cutaway cross-section diagram of an insect cellular structure showing microscopic spherical Wolbachia bacteria nestled inside host organelles. The shot size is an extreme macro view from a top-down vertical 9:16 perspective, with the cellular membrane occupying the foreground and midground, and internal cytoplasm filling the background. The lighting is completely uniform and shadowless, illuminating the matte-textured organic forms in a restrained palette of pale greens, soft blues, and muted yellows, completely devoid of any text, letters, numbers, or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s2_shot2",
+              "script_text": "शोधकर्ताओं ने पाया कि इस विशेष बैक्टीरिया यानी डब्लू-मेल स्ट्रेन से संक्रमित एडीज एजिप्टी मच्छरों की आबादी तैयार करने से डेंगु के प्रसार में उल्लेखनीय कमी आई है।",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "Macro video shot of Aedes aegypti mosquito resting on a green leaf.",
+              "search_queries": [
+                "Aedes aegypti mosquito macro",
+                "mosquito on green leaf",
+                "dengue vector mosquito closeup"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Getty Images"
+              ],
+              "fallback_queries": [
+                "mosquito macro video",
+                "insect close up footage"
+              ],
+              "motion": "Panning left",
+              "overlay_text": "एडीज एजिप्टी मच्छर",
+              "image_prompt": "An isometric 3D illustration of a stylized Aedes aegypti mosquito resting on the matte surface of a broad tropical leaf. The camera angle is a close-up macro shot with a vertical 9:16 full-bleed composition, where the insect and leaf dominate the foreground and midground against a clean, solid, light-gray background. The lighting is soft, even, and diffuse, revealing the matte textures of the insect exoskeleton and leaf veins. The color palette is restrained and natural, featuring muted forest greens and charcoal blacks without any text, watermarks, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "Wolbachia bacteria microscopic view",
+          "alternate_search_queries": [
+            "mosquito cells infected bacteria",
+            "wMel strain microscopy graphic"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "वैज्ञानिकों का मानना है कि यह तरीका शहरों में डेंगु जैसी गंभीर बीमारी के खिलाफ एक दीर्घकालिक और टिकाऊ उपाय साबित हो सकता है। यह तकनीक मच्छरों के भीतर ही वायरस को पनपने से रोकती है जिससे इंसानों में संक्रमण का खतरा काफी हद तक कम हो जाता है।",
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s41591-026-04764-1"
+          ],
+          "shots": [
+            {
+              "shot_id": "s3_shot1",
+              "script_text": "वैज्ञानिकों का मानना है कि यह तरीका शहरों में डेंगु जैसी गंभीर बीमारी के खिलाफ एक दीर्घकालिक और टिकाऊ उपाय साबित हो सकता है।",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "Scientific graph visualization illustrating a significant decrease in dengue incidence over years.",
+              "search_queries": [
+                "dengue decline chart graph",
+                "epidemiology surveillance statistics",
+                "disease reduction data plot"
+              ],
+              "preferred_sources": [
+                "Nature Medicine"
+              ],
+              "fallback_queries": [
+                "scientific statistics graph",
+                "health data chart"
+              ],
+              "motion": "Static zoom",
+              "overlay_text": "दीर्घकालिक और टिकाऊ उपाय",
+              "image_prompt": "A clean 3D isometric data visualization graph rendered as a series of minimalist rising and falling bars representing epidemiological trends over time. The shot is framed in a vertical 9:16 aspect ratio with a wide-angle view, placing the data columns in the midground against a smooth, solid-colored background. The foreground is kept empty to maintain visual clarity. The lighting is flat, bright, and even, completely avoiding any dramatic shadows. The color palette relies on restrained matte tones of slate blue, muted teal, and soft gray, containing zero text, numbers, or axis labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s3_shot2",
+              "script_text": "यह तकनीक मच्छरों के भीतर ही वायरस को पनपने से रोकती है जिससे इंसानों में संक्रमण का खतरा काफी हद तक कम हो जाता है।",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "3D medical animation diagram showing virus blocking mechanism inside insect vector.",
+              "search_queries": [
+                "virus blocking mechanism animation",
+                "cellular infection prevention graphic",
+                "mosquito virus inhibition diagram"
+              ],
+              "preferred_sources": [
+                "Nature Medicine"
+              ],
+              "fallback_queries": [
+                "medical 3d animation virus",
+                "biological inhibition process"
+              ],
+              "motion": "Dynamic rotation",
+              "overlay_text": "वायरस का फैलाव रुकता है",
+              "image_prompt": "A 3D medical animation cutaway diagram illustrating a biological defense mechanism inside an insect vector where spherical bacterial elements block viral particle replication. The camera viewpoint is a mid-range isometric vertical 9:16 composition, centering the microscopic interaction in the midground with surrounding cellular fluid in the foreground and background. The lighting is even, diffuse, and shadowless, highlighting matte-textured cellular structures. The color palette is strictly restrained to muted medical blues, soft purples, and pale grays, completely free of any text or annotations. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "dengue decline chart graph",
+          "alternate_search_queries": [
+            "epidemiology surveillance statistics",
+            "disease reduction data plot"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "शुरुआती आंकड़ों और व्यापक निगरानी के आधार पर शोधकर्ताओं ने यह निष्कर्ष निकाला है कि जैविक नियंत्रण के यह उपाय भविष्य की महामारी से निपटने में बेहद मददगार हो सकते हैं। हालांकि इस तकनीक को पूरी दुनिया के हर क्षेत्र में लागू करने से पहले स्थानीय पारिस्थितिकी पर इसके प्रभावों का और अधिक अध्ययन करना जरूरी है।",
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s41591-026-04764-1"
+          ],
+          "shots": [
+            {
+              "shot_id": "s4_shot1",
+              "script_text": "शुरुआती आंकड़ों और व्यापक निगरानी के आधार पर शोधकर्ताओं ने यह निष्कर्ष निकाला है कि जैविक नियंत्रण के यह उपाय भविष्य की महामारी से निपटने में बेहद मददगार हो सकते हैं।",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "Scientists working in a modern biomedical laboratory looking at data analytics on screens.",
+              "search_queries": [
+                "scientists in biomedical lab",
+                "epidemiology research team working",
+                "medical researchers data analysis"
+              ],
+              "preferred_sources": [
+                "Getty Images",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "laboratory science team",
+                "researchers working lab"
+              ],
+              "motion": "Pan right",
+              "overlay_text": "जैविक नियंत्रण के उपाय",
+              "image_prompt": "An isometric 3D illustration of a modern biomedical research laboratory interior featuring stylized scientists working around minimalist analytical workstations. The shot size is a medium vertical 9:16 framing, capturing researchers in the midground alongside abstract computer screens and lab benches, with a clean solid background. The foreground shows an uncluttered laboratory floor. The lighting is bright, even, and shadowless, utilizing a restrained color palette of matte whites, clinical blues, and soft grays, with absolute absence of any text or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s4_shot2",
+              "script_text": "हालांकि इस तकनीक को पूरी दुनिया के हर क्षेत्र में लागू करने से पहले स्थानीय पारिस्थितिकी पर इसके प्रभावों का और अधिक अध्ययन करना जरूरी है।",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "Ecology field research shot with lush tropical green forests and environmental study equipment.",
+              "search_queries": [
+                "ecological field research tropical",
+                "environmental study nature forest",
+                "local ecosystem monitoring outdoors"
+              ],
+              "preferred_sources": [
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "ecology research nature",
+                "environmental science forest"
+              ],
+              "motion": "Slow zoom out",
+              "overlay_text": "पारिस्थितिकी अध्ययन जरूरी",
+              "image_prompt": "A wide-angle 3D isometric environmental ecology field research scene featuring stylized dense tropical rainforest canopies and minimalist scientific study equipment stationed on platforms. The camera viewpoint is a top-down vertical 9:16 framing, positioning the forest ecosystem across the midground and background, with a clean neutral gradient above. The lighting is completely flat, soft, and shadowless, rendering all natural elements in matte finishes. The color palette consists of restrained earth tones, deep forest greens, and muted browns, containing no text of any kind. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "scientists in biomedical lab",
+          "alternate_search_queries": [
+            "epidemiology research team working",
+            "medical researchers data analysis"
+          ]
+        },
+        {
+          "scene_no": 5,
+          "narration_excerpt": "फिर भी वर्तमान परिणाम इस बात की ओर इशारा करते हैं कि प्रकृति के नियमों का उपयोग करके ही हम कई जटिल स्वास्थ्य समस्याओं का सुरक्षित समाधान ढूंढ सकते हैं और सार्वजनिक स्वास्थ्य को सुरक्षित बना सकते हैं।",
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s41591-026-04764-1"
+          ],
+          "shots": [
+            {
+              "shot_id": "s5_shot1",
+              "script_text": "फिर भी वर्तमान परिणाम इस बात की ओर इशारा करते हैं कि प्रकृति के नियमों का उपयोग करके ही हम कई जटिल स्वास्थ्य समस्याओं का सुरक्षित समाधान ढूंढ सकते हैं",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "Conceptual image of natural balance and modern science combining healthy green foliage with glowing digital research elements.",
+              "search_queries": [
+                "nature and science biotech concept",
+                "sustainable health solution graphic",
+                "green science innovation visual"
+              ],
+              "preferred_sources": [
+                "Nature Medicine"
+              ],
+              "fallback_queries": [
+                "nature biotech concept",
+                "science innovation abstract"
+              ],
+              "motion": "Zoom in",
+              "overlay_text": "प्रकृति के नियमों का उपयोग",
+              "image_prompt": "A conceptual 3D isometric infographic illustration blending natural organic foliage with geometric digital research elements to symbolize the balance between nature and science. The shot is composed in a vertical 9:16 full-bleed view, with the harmonious natural and technological elements filling the midground against a solid clean background. The lighting is bright, uniform, and shadowless, emphasizing matte surfaces. The color palette is restrained to soft organic greens, matte silvers, and calm teal tones, completely devoid of any text or graphical labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s5_shot2",
+              "script_text": "और सार्वजनिक स्वास्थ्य को सुरक्षित बना सकते हैं।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Happy and healthy diverse community people walking in a sunny park setting representing safe public health.",
+              "search_queries": [
+                "healthy community public health",
+                "people walking in park sun",
+                "safe public health lifestyle"
+              ],
+              "preferred_sources": [
+                "Getty Images",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "happy community park",
+                "public health lifestyle"
+              ],
+              "motion": "Slow pan",
+              "overlay_text": "सुरक्षित सार्वजनिक स्वास्थ्य",
+              "image_prompt": "An isometric 3D illustrative scene depicting a diverse group of stylized community figures walking along a clean park pathway under a soft sunny sky, representing safe public health. The shot size is a medium vertical 9:16 framing, with the figures positioned in the midground against a minimalist landscape background and open foreground. The lighting is completely even, soft, and shadowless, casting no harsh glares. The color palette is restrained and pleasant, utilizing matte tones of warm beige, soft green, and muted sky blue, with zero text or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "nature and science biotech concept",
+          "alternate_search_queries": [
+            "sustainable health solution graphic",
+            "green science innovation visual"
+          ]
+        }
+      ],
+      "image_search_queries": [
+        "Nature Medicine journal article",
+        "Wolbachia bacteria microscopic view",
+        "dengue decline chart graph",
+        "virus blocking mechanism animation",
+        "nature and science biotech concept"
+      ],
+      "video_search_queries": [
+        "Yogyakarta city aerial view",
+        "Aedes aegypti mosquito macro",
+        "scientists in biomedical lab",
+        "ecological field research tropical",
+        "healthy community public health"
+      ],
+      "fallback_search_queries": [],
+      "model_used": "gemini-3.5-flash-lite",
+      "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Maintain a consistent 3D educational infographic art direction with soft diffuse lighting, flat matte textures, restrained color palettes dominated by muted greens, clinical blues, and soft neutrals, and vertical 9:16 framing across all shots.",
+      "prompt_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "Petroseismic evidence for eruptible magma underneath Toba | Science",
+        "url": "https://www.science.org/doi/10.1126/science.aeg9760",
+        "published_date": "2026-12-03T00:00:00.000Z",
+        "text": "Petroseismic evidence for eruptible magma underneath Toba | Science\n\n# Petroseismic evidence for eruptible magma underneath Toba\n\nF. Magrini https://orcid.org/0000-0003-2417-2686, L. De Siena https://orcid.org/0000-0002-3615-5923, [...] , F. Forni https://orcid.org/0000-0002-6409-8612, G. Diaferia https://orcid.org/0000-0001-9663-0477, [...] , N. Riel https://orcid.org/0000-0002-5037-5519, and B. J. P. Kaus+3 authors +1 authors fewer Authors Info & Affiliations\n\nScience 3 Dec 2026 Vol 394, Issue 6829 pp. 1238- 1242 DOI: 10.1126/science.aeg9760\n\n## Editor’s summary\n\nThe Toba caldera in Indonesia formed 74,000 years ago in what was Earth’s largest volcanic eruption in the past several million years. Whether its magma is primed to erupt again depends on the melt fraction in subsurface reservoirs. To resolve this question, Magrini et al. applied a petrophysical inversion to seismic noise beneath Toba. The resulting models indicate a zone at 15 kilometers depth with a relatively high melt fraction. Toba thus appears to sit atop an eruptible reservoir, although with an estimated volume far less than the thousands of cubic kilometers of ash erupted during its latest event. —Angela Hessler\n\n## Abstract\n\nThe magma plumbing system under the Toba caldera has the potential to produce globally disruptive volcanic eruptions. Typically, geophysical images of such plumbing systems are qualitatively interpreted with petrological constraints. In this work, we combined petrological and seismic data in a new probabilistic inversion to retrieve anisotropic surface wavespeed variations, melt fra"
+      },
+      {
+        "title": "Azithromycin to Prevent Infection in Child Contacts of Patients with Cholera | New England Journal of Medicine",
+        "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2600885",
+        "published_date": "2026-12-09T00:00:00.000Z",
+        "text": "Azithromycin to Prevent Infection in Child Contacts of Patients with Cholera | New England Journal of Medicine\n\n# Azithromycin to Prevent Infection in Child Contacts of Patients with Cholera\n\nAuthors: Afroza Akter, M.B., B.S., M.P.H., Sowmya R. Rao, Ph.D., Md. Taufiqur R. Bhuiyan, Ph.D., Denise Chac, Ph.D., Faisal Ahmmed, M.Sc., Damien M. Slater, Ph.D., Imam Tauheed, M.B., B.S., M.P.H., +9 , Ashraful I. Khan, M.B., B.S., Ph.D., Mokibul Hassan Afrad, M.P.H., Sadia Isfat Ara Rahman, Ph.D., Md. Iqbal Hossain, Ph.D., Regina C. LaRocque, M.D., Andrew S. Azman, Ph.D. https://orcid.org/0000-0001-8662-9077, Ana A. Weil, M.D. https://orcid.org/0000-0002-6170-4306, Firdausi Qadri, Ph.D., Fahima Chowdhury, M.B., B.S., Ph.D., and Jason B. Harris, M.D. -9 Author Info & Affiliations\n\nPublished December 9, 2026 DOI: 10.1056/NEJMoa2600885 Copyright © 2026\n\nFor permission requests, please contact NEJM Reprints at reprints@nejm.org\n\n## Abstract\n\n### Background\n\nWhether azithromycin prophylaxis is effective in preventing Vibrio cholerae infection among household contacts of patients with cholera is uncertain.\n\n### Methods\n\nWe conducted a double-blind, household-randomized, placebo-controlled trial in Bangladesh involving children 1 to 15 years of age who were household contacts of patients with acute watery diarrhea and a positive rapid test for V. cholerae O1. Participants were randomly assigned by household to receive a single dose of azithromycin or placebo. The primary outcome was culture-confirmed infection within 7 days after dose administration. Antimicrobial resistance was assessed by"
+      },
+      {
+        "title": "Long-term dengue control in a hyperendemic setting following a city-wide Wolbachia deployment | Nature Medicine",
+        "url": "https://www.nature.com/articles/s41591-026-04764-1",
+        "published_date": "2026-12-03T00:00:00.000Z",
+        "text": "Long-term dengue control in a hyperendemic setting following a city-wide Wolbachia deployment | Nature Medicine\n\n- Article\n- Open access\n- Published: 03 December 2026\n\n# Long-term dengue control in a hyperendemic setting following a city-wide Wolbachia deployment\n\n- Citra Indriani ORCID: orcid.org/0000-0002-2884-5916<sup>1, 2</sup>, \n- Endah Supriyati ORCID: orcid.org/0000-0002-9912-1608<sup>1</sup>, \n- Eggi Arguni<sup>1, 3</sup>, \n- Stephanie K. Tanamas ORCID: orcid.org/0000-0002-6551-2811<sup>4</sup>, \n- Muhammad Ridwan Ansari<sup>1, 5</sup>, \n- Suzanne M. Dufault<sup>6</sup>, \n- Dinesh Bhandari ORCID: orcid.org/0000-0002-0979-1406<sup>4</sup>, \n- Nida Budiwati<sup>1</sup>, \n- Vivin Fitriana<sup>1</sup>, \n- Lana Unwanah<sup>7</sup>, \n- Burhanuddin Thohir<sup>8</sup>, \n- Fadjar S. M. Silalahi<sup>8</sup>, \n- Adi Utarini<sup>1, 9</sup>, \n- Riris Andono Ahmad<sup>1, 2</sup>, \n- Cameron P. Simmons<sup>10</sup> & \n- …\n- Katherine L. Anders ORCID: orcid.org/0000-0003-0485-5826<sup>4</sup>\n\n Nature Medicine volume 32, pages 4636–4645 (2026) Cite this article \n\n## Abstract\n\nEffective, sustainable, scalable interventions are needed to address escalating global dengue outbreaks. Introduction of the insect bacterium Wolbachia (w Mel strain) into field populations of Aedes aegypti mosquitoes through short-term releases of Wolbachia-infected Ae. aegypti has been shown to reduce dengue incidence, but evidence on long-term impact following city-wide deployment is limited. We conducted a prospective enhanced surveillance study in Yogyakarta, Indonesia (the first dengue-endemic city to ac"
+      },
+      {
+        "title": "Accuracy and clinical utility of near-point-of-care blood tests for predicting incident tuberculosis in exposed contacts in high-burden settings | Nature Medicine",
+        "url": "https://www.nature.com/articles/s41591-026-04766-z",
+        "published_date": "2026-12-11T00:00:00.000Z",
+        "text": "Accuracy and clinical utility of near-point-of-care blood tests for predicting incident tuberculosis in exposed contacts in high-burden settings | Nature Medicine\n\n- Article\n- Open access\n- Published: 11 December 2026\n\n# Accuracy and clinical utility of near-point-of-care blood tests for predicting incident tuberculosis in exposed contacts in high-burden settings\n\n- Shima M. Abdulgader<sup>1, 2</sup>, \n- Arthur M. Chiwaya ORCID: orcid.org/0000-0003-0357-9663<sup>1, 2</sup>, \n- Dinis Nguenha<sup>3, 4</sup>, \n- Willy Ssengooba<sup>5</sup>, \n- Marc Banuls ORCID: orcid.org/0000-0001-9455-0051<sup>6</sup>, \n- James Sserubiri<sup>5</sup>, \n- Bayanda Mdoda<sup>1, 2</sup>, \n- Patricia Manjate<sup>3</sup>, \n- Catarina Bazima<sup>3</sup>, \n- Vinzeigh Leukes<sup>7</sup>, \n- Adam Penn-Nicholson<sup>7</sup>, \n- Achilles Katamba<sup>5</sup>, \n- Moses Joloba<sup>5</sup>, \n- Alberto L. Garcia-Basteiro ORCID: orcid.org/0000-0002-2038-5505<sup>3, 6, 8</sup>, \n- Grant Theron ORCID: orcid.org/0000-0002-9216-2415<sup>1, 2</sup><sup> na1</sup> & \n- …\n- Frank Cobelens<sup>4</sup><sup> na1</sup>\n\n Nature Medicine volume 32, pages 4618–4625 (2026) Cite this article \n\n## Abstract\n\nTuberculosis (TB) preventive treatment is a global priority. Identifying which exposed individuals are most likely to develop the disease remains challenging. Blood-based biomarkers could enable more targeted prevention, yet their predictive performance under programmatic conditions has been insufficiently established. Here we show the accuracy and clinical utility of three blood-based near-point-of-care tests among househ"
+      },
+      {
+        "title": "Safety and virologic effect of VRC01 monoclonal antibody alone or in combination with antiretroviral therapy (ART) during early acute HIV-1 infection: a phase 1 randomized controlled trial | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-79823-9",
+        "published_date": "2026-12-16T00:00:00.000Z",
+        "text": "Safety and virologic effect of VRC01 monoclonal antibody alone or in combination with antiretroviral therapy (ART) during early acute HIV-1 infection: a phase 1 randomized controlled trial | Nature Communications\n\n- Article\n- Open access\n- Published: 16 December 2026\n\n# Safety and virologic effect of VRC01 monoclonal antibody alone or in combination with antiretroviral therapy (ART) during early acute HIV-1 infection: a phase 1 randomized controlled trial\n\n- Caroline Subra ORCID: orcid.org/0000-0001-5272-0972<sup>1, 2</sup>, \n- Somchai Sriplienchan<sup>3</sup>, \n- Josphat Kosgei<sup>4, 5</sup>, \n- Hannah Kibuuka<sup>6</sup>, \n- Joel Mwakisisile<sup>7</sup>, \n- Christine Orndahl<sup>8</sup>, \n- Leigh Anne Eller<sup>1, 2</sup>, \n- Mark Milazzo<sup>1, 2</sup>, \n- Kombo F. N’guessan<sup>1, 2</sup>, \n- Meera Bose<sup>1, 2</sup>, \n- Melanie Merbah ORCID: orcid.org/0000-0002-5641-8612<sup>1, 2</sup>, \n- Michelle Zemil McCrea ORCID: orcid.org/0000-0002-1700-6658<sup>1, 2</sup>, \n- Eric Sanders-Buell<sup>1, 2</sup>, \n- Sebastian Molnar<sup>1, 2</sup>, \n- Yifan Li ORCID: orcid.org/0000-0001-7038-2671<sup>1, 2</sup>, \n- Margaret Costanzo<sup>1, 2</sup>, \n- Boot Kaewboon<sup>9</sup>, \n- Yuwadee Phuang-Ngern<sup>9</sup>, \n- Kawthar Machmach Leggat<sup>1, 2</sup>, \n- Gautam Kundu<sup>1, 2</sup>, \n- Yvonne Rosario ORCID: orcid.org/0009-0009-7883-9336<sup>1, 2</sup>, \n- Amber Moodley<sup>1, 2</sup>, \n- Julie Dorsey-Spitz<sup>1, 2</sup>, \n- Leonid Serebryannyy<sup>10</sup>, \n- David Leggat ORCID: orcid.org/0000-0003-4019-7170<sup>1</sup>, \n- Alexandra Schuetz<sup>1, 2, 9</sup>, \n- Gregory M"
+      },
+      {
+        "title": "Recombination-driven evolution of SARS-CoV-2 underlies emergence of immune-evasive and highly infectious variants | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-80644-z",
+        "published_date": "2026-12-09T00:00:00.000Z",
+        "text": "Recombination-driven evolution of SARS-CoV-2 underlies emergence of immune-evasive and highly infectious variants | Nature Communications\n\n- Article\n- Open access\n- Published: 09 December 2026\n\n# Recombination-driven evolution of SARS-CoV-2 underlies emergence of immune-evasive and highly infectious variants\n\n- Huan Liu<sup>1</sup><sup> na1</sup>, \n- Jiayan Li<sup>2, 3</sup><sup> na1</sup>, \n- Yuxuan Jiang<sup>4</sup><sup> na1</sup>, \n- Tianrenzheng Zhu<sup>1, 5</sup><sup> na1</sup>, \n- Luxuan Yang<sup>2, 6</sup><sup> na1</sup>, \n- Jiahao Ma<sup>7</sup><sup> na1</sup>, \n- Yuanchen Liu<sup>1</sup><sup> na1</sup>, \n- Yumeng Li<sup>1, 5</sup><sup> na1</sup>, \n- Jialu Shi<sup>1</sup><sup> na1</sup>, \n- Lei Wang<sup>1</sup>, \n- Yang Wang<sup>1</sup>, \n- Baokun Sui<sup>1, 5</sup>, \n- Yanxia Chen<sup>1, 5</sup>, \n- Bingjie Hu ORCID: orcid.org/0000-0002-6677-9454<sup>1, 5</sup>, \n- Terrence Tsz-Tai Yuen<sup>1, 5</sup>, \n- Yixin He<sup>1</sup>, \n- Huiping Shuai ORCID: orcid.org/0000-0001-8078-4113<sup>1, 5</sup>, \n- Binhuang Sun<sup>2</sup>, \n- Yumeng Chen<sup>3</sup>, \n- Shujun Jiang<sup>8</sup>, \n- Yanliang Zhang<sup>8</sup>, \n- Lin-lei Chen<sup>1</sup>, \n- Xiaojuan Zhang<sup>1</sup>, \n- Wan-Mui Chan<sup>1</sup>, \n- Jianpiao Cai ORCID: orcid.org/0000-0003-4077-3852<sup>1</sup>, \n- Shuofeng Yuan ORCID: orcid.org/0000-0001-7996-1119<sup>1, 5, 9, 10</sup>, \n- Jie Zhou ORCID: orcid.org/0000-0002-2948-3873<sup>1, 5</sup>, \n- Bao-Zhong Zhang ORCID: orcid.org/0000-0002-8716-2306<sup>11</sup>, \n- Jian-Dong Huang ORCID: orcid.org/0000-0001-7531-2816<sup>7, 12</sup>, \n- Maggie Haitian Wang "
+      },
+      {
+        "title": "MUC19 is a genetic factor for severe COVID-19 in individuals of East Asian ancestry | Nature Microbiology",
+        "url": "https://www.nature.com/articles/s41564-026-02515-z",
+        "published_date": "2026-12-16T00:00:00.000Z",
+        "text": "MUC19 is a genetic factor for severe COVID-19 in individuals of East Asian ancestry | Nature Microbiology\n\n- Article\n- Open access\n- Published: 16 December 2026\n\n# MUC19 is a genetic factor for severe COVID-19 in individuals of East Asian ancestry\n\n- Genta Nagao ORCID: orcid.org/0000-0001-9181-1527<sup>1, 2</sup><sup> na1</sup>, \n- Chifune Kai<sup>3, 4</sup><sup> na1</sup>, \n- Takanori Asakura<sup>2, 5, 6</sup><sup> na1</sup>, \n- Kyuto Sonehara ORCID: orcid.org/0000-0002-4536-1761<sup>1, 3, 7</sup>, \n- Shinichi Namba ORCID: orcid.org/0000-0002-7486-3146<sup>1, 3, 7</sup>, \n- Ryuya Edahiro ORCID: orcid.org/0000-0001-5009-6408<sup>3, 7, 8</sup>, \n- Erola Pairo-Castineira<sup>9, 10, 11</sup>, \n- Masahiro Kanai<sup>12, 13</sup>, \n- Hiromu Tanaka<sup>2</sup>, \n- Shuhei Azekawa<sup>2</sup>, \n- Shotaro Chubachi<sup>2</sup>, \n- Rintaro Fujimoto ORCID: orcid.org/0009-0008-8345-6324<sup>1, 3, 7</sup>, \n- Shohei Asami<sup>14</sup>, \n- Masaru Takeshita<sup>15</sup>, \n- Yu Shionoya<sup>16, 17</sup>, \n- Takuya Ozawa<sup>2</sup>, \n- Tomoya Tamaki<sup>2</sup>, \n- Hiroki Kitaoka ORCID: orcid.org/0000-0003-0958-5028<sup>1, 7, 18</sup>, \n- Saya Hisano<sup>1, 3, 7, 19</sup>, \n- Tamotsu Kato ORCID: orcid.org/0000-0002-8407-4327<sup>14, 20</sup>, \n- Takanori Hasegawa<sup>21</sup>, \n- Yuya Shirai<sup>3, 7, 8</sup>, \n- Tatsuhiko Naito<sup>1, 3, 7</sup>, \n- Kenichi Yamamoto ORCID: orcid.org/0000-0001-9594-7050<sup>3, 22</sup>, \n- Go Sato<sup>3, 7, 23</sup>, \n- Tomoko Nakanishi<sup>1, 3, 7, 24</sup>, \n- Noah Sasa<sup>1, 3, 7, 25</sup>, \n- Ryunosuke Saiki ORCID: orcid.org/0000-0001-6984-7187<sup>26</"
+      },
+      {
+        "title": "Effect of a single dose of azithromycin on environmental enteric dysfunction in infants: a cluster-randomised placebo-controlled trial",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13872136/",
+        "published_date": "2026-12-06T00:00:00.000Z",
+        "text": "# Effect of a single dose of azithromycin on environmental enteric dysfunction in infants: a cluster-randomised placebo-controlled trial\n\nBMJ Paediatrics Open. Published: 2026-12-06. 2 citations.\n\n## Identifiers\n\n- DOI: https://doi.org/10.1136/bmjpo-2026-005169\n- PMID: 43148998\n- PMCID: PMC13872136\n\n## Abstract\n\nAzithromycin mass drug administration (MDA) may reduce child mortality in some settings though the mechanisms behind mortality reduction are unclear. One possible mediator of mortality is environmental enteric dysfunction (EED). This study aimed to evaluate the effect of a single dose of azithromycin on EED among infants in a low-income West African setting. This EED substudy was part of a large cluster-randomised trial in Mali (the LAKANA trial, ClinicalTrials.gov NCT04424511) with villages allocated into placebo and azithromycin MDA groups. All participants, village leaders, investigators, study site and laboratory personnel were masked. We collected stool samples from infants aged 4–11 months at baseline and 2 weeks after an azithromycin MDA dose in rural and semi-urban villages in Western Mali. Samples were collected during one MDA round. We measured myeloperoxidase (MPO), alpha-1 antitrypsin (AAT) and neopterin (NEO) concentrations from stool samples (secondary outcomes) and determined a composite environmental enteric (EE) score (primary outcome) as a measure of EED intensity. We used a mixed-effects regression model with random intercepts for villages to estimate the intervention effect. Among 1162 identified infants, 1158 were treated and 990 of the treated "
+      },
+      {
+        "title": "A monoclonal antibody targeting the conserved equatorial epitope on the viral neuraminidase from an H5N1 influenza survivor | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-81175-3",
+        "published_date": "2026-12-17T00:00:00.000Z",
+        "text": "A monoclonal antibody targeting the conserved equatorial epitope on the viral neuraminidase from an H5N1 influenza survivor | Nature Communications\n\n A monoclonal antibody targeting the conserved equatorial epitope on the viral neuraminidase from an H5N1 influenza survivor \n\n- Article\n- Open access\n- Published: 17 December 2026\n\n# A monoclonal antibody targeting the conserved equatorial epitope on the viral neuraminidase from an H5N1 influenza survivor\n\n- Lam Nguyen ORCID: orcid.org/0009-0000-5364-7949<sup>1</sup>, \n- Priya Christensen ORCID: orcid.org/0009-0008-8889-8172<sup>1</sup>, \n- Tyler Stephens<sup>2</sup>, \n- Grace E. Mantus<sup>1</sup>, \n- Zaid K. Madni<sup>1</sup>, \n- Emma Walker ORCID: orcid.org/0009-0007-6867-211X<sup>3</sup>, \n- Morgan Midgett<sup>3</sup>, \n- Ning Li ORCID: orcid.org/0009-0007-5202-2075<sup>2</sup>, \n- Daria Jelic ORCID: orcid.org/0009-0005-7225-0273<sup>3</sup>, \n- Ankita J. Chopde ORCID: orcid.org/0009-0007-6998-0245<sup>1</sup>, \n- Tek Malla ORCID: orcid.org/0000-0002-1387-0801<sup>2</sup>, \n- Yogita Jethmalani<sup>1</sup>, \n- Amy R. Henry<sup>1</sup>, \n- Rebecca A. Gillespie ORCID: orcid.org/0000-0001-5741-3699<sup>1</sup>, \n- Jennifer A. Bohl<sup>1</sup>, \n- Adrian Creanga ORCID: orcid.org/0000-0002-3087-8397<sup>1</sup>, \n- Chanthap Lon<sup>4</sup>, \n- Sovann Ly<sup>5</sup>, \n- Seng Heng<sup>5</sup>, \n- Michelle Ravichandran ORCID: orcid.org/0009-0005-9600-0551<sup>1</sup>, \n- Stacey Barrick<sup>3</sup>, \n- Jessica E. Manning<sup>4, 6</sup>, \n- Leonid A. Serebryannyy<sup>1</sup>, \n- Yaroslav Tsybovsky ORCID: orcid.org/0000-0002-2159-5248"
+      },
+      {
+        "title": "Phase 2b trial of GI.1/GII.4c norovirus vaccination in infants shows pre-exposure drives GII.4 antibody breadth | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-79575-6",
+        "published_date": "2026-12-07T00:00:00.000Z",
+        "text": "Phase 2b trial of GI.1/GII.4c norovirus vaccination in infants shows pre-exposure drives GII.4 antibody breadth | Nature Communications\n\n- Article\n- Open access\n- Published: 07 December 2026\n\n# Phase 2b trial of GI.1/GII.4c norovirus vaccination in infants shows pre-exposure drives GII.4 antibody breadth\n\n- Lisa C. Lindesmith ORCID: orcid.org/0000-0001-9567-0522<sup>1</sup><sup> na1</sup>, \n- Rodrigo DeAntonio ORCID: orcid.org/0000-0003-2586-4115<sup>2</sup>, \n- Jan Vinjé ORCID: orcid.org/0000-0002-1530-3675<sup>3</sup>, \n- Claudio F. Lanata ORCID: orcid.org/0000-0002-6994-7425<sup>4, 5</sup>, \n- Mark R. Zweigart<sup>1</sup>, \n- Jesica A. Swanstrom<sup>1</sup>, \n- Michael L. Mallory<sup>1</sup>, \n- Paul D. Brewer-Jensen<sup>1</sup>, \n- Yaoska I. Reyes ORCID: orcid.org/0000-0001-9467-2438<sup>1</sup>, \n- Miranda L. Hubbard ORCID: orcid.org/0009-0009-4041-5431<sup>1</sup>, \n- Xavier Sáez-Llorens ORCID: orcid.org/0000-0002-1149-5905<sup>2, 6</sup>, \n- Dommie Arias<sup>2</sup>, \n- Dora Estripeaut ORCID: orcid.org/0000-0002-2042-0817<sup>2, 6</sup>, \n- Sonia Mazara<sup>7</sup>, \n- Luis M. Franchi<sup>4</sup>, \n- Tirza De Leon<sup>2</sup>, \n- Agustin Bueso<sup>8</sup>, \n- Mario R. Castillo<sup>9</sup>, \n- Lourdes A. Peña<sup>10</sup>, \n- Sara E. Rivera ORCID: orcid.org/0000-0001-7034-6208<sup>11</sup>, \n- Demian A. Herrera<sup>12</sup>, \n- Pío López ORCID: orcid.org/0000-0001-5230-6595<sup>13</sup>, \n- Hernando Agudelo<sup>14</sup>, \n- Dania Torres<sup>15</sup>, \n- Jeffrey Quinones-Gonzalez<sup>16</sup>, \n- Kashif R. Ali<sup>17</sup>, \n- Eddie Barlett<sup>18</sup>, \n- Grace Chen<"
+      }
+    ],
+    "excluded_recent_topics": [
+      "तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | https://www.science.org/doi/10.1126/science.aeg9760 | https://www.nature.com/articles/d41586-026-03983-3",
+      "अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | https://www.nature.com/articles/s41467-026-80657-8",
+      "जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | https://www.nature.com/articles/s41522-026-01194-2",
+      "धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | https://pure.kaist.ac.kr/en/publications/photoelectrocatalytic-plastic-upcycling-for-biocatalytic-cosub2su/",
+      "सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | https://www.nature.com/articles/s41467-026-79967-8",
+      "कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | https://www.nature.com/articles/s41928-026-01755-5",
+      "बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | https://pubmed.ncbi.nlm.nih.gov/43197851/",
+      "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | https://www.nature.com/articles/s41563-026-02805-1",
+      "मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | https://www.pnas.org/doi/full/10.1073/pnas.2610278123",
+      "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | https://www.nature.com/articles/s41467-026-81180-6",
+      "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | https://www.nature.com/articles/s41598-026-80608-9",
+      "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg",
+      "तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | https://www.nature.com/articles/s41550-026-03022-1",
+      "समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | https://www.nature.com/articles/s41467-026-79807-9",
+      "बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | https://www.nature.com/articles/s43588-026-01089-4",
+      "बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/",
+      "मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos",
+      "क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/",
+      "पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | https://www.nature.com/articles/s41467-026-80461-4",
+      "इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | https://www.nature.com/articles/s43588-026-01111-9",
+      "एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | https://www.nature.com/articles/s41592-026-03388-0",
+      "सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | https://www.nature.com/articles/s41467-026-81238-5",
+      "क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | https://pmc.ncbi.nlm.nih.gov/articles/PMC13875322/",
+      "प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | https://www.science.org/doi/10.1126/sciadv.aej6537",
+      "मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/",
+      "पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | https://www.pnas.org/doi/10.1073/pnas.2623677123",
+      "डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | https://www.nature.com/articles/s41467-026-79645-9",
+      "अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | https://www.nature.com/articles/s41467-026-81273-2",
+      "भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone"
+    ],
+    "selected_branch": {
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch_group": "medicine",
+      "science_subbranch": "महामारी विज्ञान"
+    },
+    "model_review": {
+      "supported_findings": [
+        "Magrini et al. applied a probabilistic inversion combining petrological and seismic data to model the subsurface beneath the Toba caldera, indicating a zone at 15 kilometers depth with a relatively high melt fraction (Science, 2026-12-03, https://www.science.org/doi/10.1126/science.aeg9760).",
+        "A double-blind, household-randomized, placebo-controlled trial in Bangladesh evaluated azithromycin prophylaxis among child contacts aged 1 to 15 years of patients with acute watery diarrhea and a positive rapid test for V. cholerae O1 (NEJM, 2026-12-09, https://www.nejm.org/doi/full/10.1056/NEJMoa2600885).",
+        "Indriani et al. conducted a prospective enhanced surveillance study examining long-term dengue control following city-wide Wolbachia (wMel strain) deployment in Yogyakarta, Indonesia (Nature Medicine, 2026-12-03, https://www.nature.com/articles/s41591-026-04764-1).",
+        "Abdulgader et al. investigated the accuracy and clinical utility of three blood-based near-point-of-care tests for predicting incident tuberculosis among household contacts in high-burden settings (Nature Medicine, 2026-12-11, https://www.nature.com/articles/s41591-026-04766-z).",
+        "Subra et al. performed a phase 1 randomized controlled trial assessing the safety and virologic effect of VRC01 monoclonal antibody alone or combined with ART during early acute HIV-1 infection (Nature Communications, 2026-12-16, https://www.nature.com/articles/s41467-026-79823-9).",
+        "Nagao et al. identified MUC19 as a genetic factor for severe COVID-19 in individuals of East Asian ancestry (Nature Microbiology, 2026-12-16, https://www.nature.com/articles/s41564-026-02515-z)."
+      ],
+      "uncertain_or_unverified": [
+        "Whether azithromycin prophylaxis is definitively effective in preventing V. cholerae infection among household contacts remains stated as uncertain prior to full trial outcome reporting (NEJM, 2026-12-09, https://www.nejm.org/doi/full/10.1056/NEJMoa2600885).",
+        "The precise predictive performance and clinical utility under programmatic conditions for certain blood-based TB biomarkers require validation as insufficient establishment is noted in initial background texts (Nature Medicine, 2026-12-11, https://www.nature.com/articles/s41591-026-04766-z)."
+      ],
+      "source_quality_notes": [
+        "All supplied source titles and abstracts originate from high-impact, peer-reviewed scientific journals such as Science, New England Journal of Medicine, Nature Medicine, Nature Communications, and Nature Microbiology, published in December 2026.",
+        "Several source entries provide incomplete or truncated abstracts (e.g., Liu et al., Nguyen et al., Lindesmith et al.), limiting full analytical verification of their complete study endpoints."
+      ],
+      "contradictions": [
+        "No explicit contradictions were found among the supplied source texts."
+      ],
+      "safe_topic_angle": "Recent peer-reviewed biomedical and geophysical research published in December 2026 focusing on infectious disease clinical trials, genomic susceptibility factors, and petroseismic modeling of volcanic plumbing systems.",
+      "model_used": "gemini-3.5-flash-lite"
+    }
+  },
+  "visual_plan": {
+    "topic": "dengue control wolbachia deployment",
+    "title": "डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर",
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "क्या आपको पता है कि इंडोनेशिया के योग्याकार्टा शहर में डेंगु बुखार को रोकने के लिए एक अनोखा और जैविक तरीका अपनाया गया है? हाल ही में नेचर मेडिसिन पत्रिका में प्रकाशित एक नए शोध से यह बात सामने आई है।",
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s41591-026-04764-1"
+        ],
+        "shots": [
+          {
+            "shot_id": "s1_shot1",
+            "script_text": "क्या आपको पता है कि इंडोनेशिया के योग्याकार्टा शहर में डेंगु बुखार को रोकने के लिए एक अनोखा और जैविक तरीका अपनाया गया है?",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Aerial panoramic shot of Yogyakarta city in Indonesia with tropical green landscape and urban setting.",
+            "search_queries": [
+              "Yogyakarta city aerial view",
+              "Indonesia tropical city landscape",
+              "urban cityscape Indonesia"
+            ],
+            "preferred_sources": [
+              "Nature Medicine",
+              "Getty Images"
+            ],
+            "fallback_queries": [
+              "city aerial view footage",
+              "indonesia urban landscape"
+            ],
+            "motion": "Slow zoom in",
+            "overlay_text": "योग्याकार्टा में डेंगु पर नया प्रयोग",
+            "image_prompt": "An isometric 3D architectural and landscape model of a dense tropical city resembling Yogyakarta, featuring stylized minimalist buildings, lush green trees, and winding streets, set against a clean solid background. The composition uses an elevated high-angle vertical 9:16 framing, showing a detailed midground urban grid and foreground park areas. The lighting is bright, even, and shadowless, casting no dramatic highlights. The color palette is restrained, consisting of matte earthy greens, soft concrete grays, and muted teal tones, entirely free of any text, labels, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s1_shot2",
+            "script_text": "हाल ही में नेचर मेडिसिन पत्रिका में प्रकाशित एक नए शोध से यह बात सामने आई है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Close up shot of scientific journal page or digital screen showing Nature Medicine logo and article title.",
+            "search_queries": [
+              "Nature Medicine journal article",
+              "scientific research publication screen",
+              "medical journal page layout"
+            ],
+            "preferred_sources": [
+              "Nature Medicine"
+            ],
+            "fallback_queries": [
+              "scientific journal abstract",
+              "medical research paper"
+            ],
+            "motion": "Pan right",
+            "overlay_text": "Nature Medicine शोध",
+            "image_prompt": "A close-up 3D illustrative model of an open scientific research journal resting on a clean flat surface, rendered in an isometric infographic style with soft matte surfaces. The camera angle is positioned from a high vertical viewpoint in 9:16 full-bleed framing, focusing on blank abstract pages with geometric placeholder layouts in the midground. The foreground displays a minimalist wooden desk texture, while the background remains a solid neutral tone. The lighting is completely flat, even, and diffuse with no glare or shadows, utilizing a muted palette of off-whites, charcoal grays, and pale blues without any visible text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "Yogyakarta city aerial view",
+        "alternate_search_queries": [
+          "Indonesia tropical city landscape",
+          "urban cityscape Indonesia"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "इस अध्ययन में वैज्ञानिकों ने लंबे समय तक यह परखा कि शहर भर में वॉल्बाचिया नामक बैक्टीरिया वाले मच्छरों को छोड़ने से डेंगु के मामलों पर क्या असर पड़ता है। शोधकर्ताओं ने पाया कि इस विशेष बैक्टीरिया यानी डब्लू-मेल स्ट्रेन से संक्रमित एडीज एजिप्टी मच्छरों की आबादी तैयार करने से डेंगु के प्रसार में उल्लेखनीय कमी आई है।",
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s41591-026-04764-1"
+        ],
+        "shots": [
+          {
+            "shot_id": "s2_shot1",
+            "script_text": "इस अध्ययन में वैज्ञानिकों ने लंबे समय तक यह परखा कि शहर भर में वॉल्बाचिया नामक बैक्टीरिया वाले मच्छरों को छोड़ने से डेंगु के मामलों पर क्या असर पड़ता है।",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "Microscopic concept art illustration showing Wolbachia bacteria inside mosquito cells.",
+            "search_queries": [
+              "Wolbachia bacteria microscopic view",
+              "mosquito cells infected bacteria",
+              "wMel strain microscopy graphic"
+            ],
+            "preferred_sources": [
+              "Nature Medicine"
+            ],
+            "fallback_queries": [
+              "microscopic cellular bacteria",
+              "scientific cell illustration"
+            ],
+            "motion": "Zoom in",
+            "overlay_text": "वॉल्बाचिया बैक्टीरिया",
+            "image_prompt": "A highly detailed 3D cutaway cross-section diagram of an insect cellular structure showing microscopic spherical Wolbachia bacteria nestled inside host organelles. The shot size is an extreme macro view from a top-down vertical 9:16 perspective, with the cellular membrane occupying the foreground and midground, and internal cytoplasm filling the background. The lighting is completely uniform and shadowless, illuminating the matte-textured organic forms in a restrained palette of pale greens, soft blues, and muted yellows, completely devoid of any text, letters, numbers, or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s2_shot2",
+            "script_text": "शोधकर्ताओं ने पाया कि इस विशेष बैक्टीरिया यानी डब्लू-मेल स्ट्रेन से संक्रमित एडीज एजिप्टी मच्छरों की आबादी तैयार करने से डेंगु के प्रसार में उल्लेखनीय कमी आई है।",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "Macro video shot of Aedes aegypti mosquito resting on a green leaf.",
+            "search_queries": [
+              "Aedes aegypti mosquito macro",
+              "mosquito on green leaf",
+              "dengue vector mosquito closeup"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Getty Images"
+            ],
+            "fallback_queries": [
+              "mosquito macro video",
+              "insect close up footage"
+            ],
+            "motion": "Panning left",
+            "overlay_text": "एडीज एजिप्टी मच्छर",
+            "image_prompt": "An isometric 3D illustration of a stylized Aedes aegypti mosquito resting on the matte surface of a broad tropical leaf. The camera angle is a close-up macro shot with a vertical 9:16 full-bleed composition, where the insect and leaf dominate the foreground and midground against a clean, solid, light-gray background. The lighting is soft, even, and diffuse, revealing the matte textures of the insect exoskeleton and leaf veins. The color palette is restrained and natural, featuring muted forest greens and charcoal blacks without any text, watermarks, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "Wolbachia bacteria microscopic view",
+        "alternate_search_queries": [
+          "mosquito cells infected bacteria",
+          "wMel strain microscopy graphic"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "वैज्ञानिकों का मानना है कि यह तरीका शहरों में डेंगु जैसी गंभीर बीमारी के खिलाफ एक दीर्घकालिक और टिकाऊ उपाय साबित हो सकता है। यह तकनीक मच्छरों के भीतर ही वायरस को पनपने से रोकती है जिससे इंसानों में संक्रमण का खतरा काफी हद तक कम हो जाता है।",
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s41591-026-04764-1"
+        ],
+        "shots": [
+          {
+            "shot_id": "s3_shot1",
+            "script_text": "वैज्ञानिकों का मानना है कि यह तरीका शहरों में डेंगु जैसी गंभीर बीमारी के खिलाफ एक दीर्घकालिक और टिकाऊ उपाय साबित हो सकता है।",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "Scientific graph visualization illustrating a significant decrease in dengue incidence over years.",
+            "search_queries": [
+              "dengue decline chart graph",
+              "epidemiology surveillance statistics",
+              "disease reduction data plot"
+            ],
+            "preferred_sources": [
+              "Nature Medicine"
+            ],
+            "fallback_queries": [
+              "scientific statistics graph",
+              "health data chart"
+            ],
+            "motion": "Static zoom",
+            "overlay_text": "दीर्घकालिक और टिकाऊ उपाय",
+            "image_prompt": "A clean 3D isometric data visualization graph rendered as a series of minimalist rising and falling bars representing epidemiological trends over time. The shot is framed in a vertical 9:16 aspect ratio with a wide-angle view, placing the data columns in the midground against a smooth, solid-colored background. The foreground is kept empty to maintain visual clarity. The lighting is flat, bright, and even, completely avoiding any dramatic shadows. The color palette relies on restrained matte tones of slate blue, muted teal, and soft gray, containing zero text, numbers, or axis labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s3_shot2",
+            "script_text": "यह तकनीक मच्छरों के भीतर ही वायरस को पनपने से रोकती है जिससे इंसानों में संक्रमण का खतरा काफी हद तक कम हो जाता है।",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "3D medical animation diagram showing virus blocking mechanism inside insect vector.",
+            "search_queries": [
+              "virus blocking mechanism animation",
+              "cellular infection prevention graphic",
+              "mosquito virus inhibition diagram"
+            ],
+            "preferred_sources": [
+              "Nature Medicine"
+            ],
+            "fallback_queries": [
+              "medical 3d animation virus",
+              "biological inhibition process"
+            ],
+            "motion": "Dynamic rotation",
+            "overlay_text": "वायरस का फैलाव रुकता है",
+            "image_prompt": "A 3D medical animation cutaway diagram illustrating a biological defense mechanism inside an insect vector where spherical bacterial elements block viral particle replication. The camera viewpoint is a mid-range isometric vertical 9:16 composition, centering the microscopic interaction in the midground with surrounding cellular fluid in the foreground and background. The lighting is even, diffuse, and shadowless, highlighting matte-textured cellular structures. The color palette is strictly restrained to muted medical blues, soft purples, and pale grays, completely free of any text or annotations. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "dengue decline chart graph",
+        "alternate_search_queries": [
+          "epidemiology surveillance statistics",
+          "disease reduction data plot"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "शुरुआती आंकड़ों और व्यापक निगरानी के आधार पर शोधकर्ताओं ने यह निष्कर्ष निकाला है कि जैविक नियंत्रण के यह उपाय भविष्य की महामारी से निपटने में बेहद मददगार हो सकते हैं। हालांकि इस तकनीक को पूरी दुनिया के हर क्षेत्र में लागू करने से पहले स्थानीय पारिस्थितिकी पर इसके प्रभावों का और अधिक अध्ययन करना जरूरी है।",
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s41591-026-04764-1"
+        ],
+        "shots": [
+          {
+            "shot_id": "s4_shot1",
+            "script_text": "शुरुआती आंकड़ों और व्यापक निगरानी के आधार पर शोधकर्ताओं ने यह निष्कर्ष निकाला है कि जैविक नियंत्रण के यह उपाय भविष्य की महामारी से निपटने में बेहद मददगार हो सकते हैं।",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "Scientists working in a modern biomedical laboratory looking at data analytics on screens.",
+            "search_queries": [
+              "scientists in biomedical lab",
+              "epidemiology research team working",
+              "medical researchers data analysis"
+            ],
+            "preferred_sources": [
+              "Getty Images",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "laboratory science team",
+              "researchers working lab"
+            ],
+            "motion": "Pan right",
+            "overlay_text": "जैविक नियंत्रण के उपाय",
+            "image_prompt": "An isometric 3D illustration of a modern biomedical research laboratory interior featuring stylized scientists working around minimalist analytical workstations. The shot size is a medium vertical 9:16 framing, capturing researchers in the midground alongside abstract computer screens and lab benches, with a clean solid background. The foreground shows an uncluttered laboratory floor. The lighting is bright, even, and shadowless, utilizing a restrained color palette of matte whites, clinical blues, and soft grays, with absolute absence of any text or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s4_shot2",
+            "script_text": "हालांकि इस तकनीक को पूरी दुनिया के हर क्षेत्र में लागू करने से पहले स्थानीय पारिस्थितिकी पर इसके प्रभावों का और अधिक अध्ययन करना जरूरी है।",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "Ecology field research shot with lush tropical green forests and environmental study equipment.",
+            "search_queries": [
+              "ecological field research tropical",
+              "environmental study nature forest",
+              "local ecosystem monitoring outdoors"
+            ],
+            "preferred_sources": [
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "ecology research nature",
+              "environmental science forest"
+            ],
+            "motion": "Slow zoom out",
+            "overlay_text": "पारिस्थितिकी अध्ययन जरूरी",
+            "image_prompt": "A wide-angle 3D isometric environmental ecology field research scene featuring stylized dense tropical rainforest canopies and minimalist scientific study equipment stationed on platforms. The camera viewpoint is a top-down vertical 9:16 framing, positioning the forest ecosystem across the midground and background, with a clean neutral gradient above. The lighting is completely flat, soft, and shadowless, rendering all natural elements in matte finishes. The color palette consists of restrained earth tones, deep forest greens, and muted browns, containing no text of any kind. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "scientists in biomedical lab",
+        "alternate_search_queries": [
+          "epidemiology research team working",
+          "medical researchers data analysis"
+        ]
+      },
+      {
+        "scene_no": 5,
+        "narration_excerpt": "फिर भी वर्तमान परिणाम इस बात की ओर इशारा करते हैं कि प्रकृति के नियमों का उपयोग करके ही हम कई जटिल स्वास्थ्य समस्याओं का सुरक्षित समाधान ढूंढ सकते हैं और सार्वजनिक स्वास्थ्य को सुरक्षित बना सकते हैं।",
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s41591-026-04764-1"
+        ],
+        "shots": [
+          {
+            "shot_id": "s5_shot1",
+            "script_text": "फिर भी वर्तमान परिणाम इस बात की ओर इशारा करते हैं कि प्रकृति के नियमों का उपयोग करके ही हम कई जटिल स्वास्थ्य समस्याओं का सुरक्षित समाधान ढूंढ सकते हैं",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "Conceptual image of natural balance and modern science combining healthy green foliage with glowing digital research elements.",
+            "search_queries": [
+              "nature and science biotech concept",
+              "sustainable health solution graphic",
+              "green science innovation visual"
+            ],
+            "preferred_sources": [
+              "Nature Medicine"
+            ],
+            "fallback_queries": [
+              "nature biotech concept",
+              "science innovation abstract"
+            ],
+            "motion": "Zoom in",
+            "overlay_text": "प्रकृति के नियमों का उपयोग",
+            "image_prompt": "A conceptual 3D isometric infographic illustration blending natural organic foliage with geometric digital research elements to symbolize the balance between nature and science. The shot is composed in a vertical 9:16 full-bleed view, with the harmonious natural and technological elements filling the midground against a solid clean background. The lighting is bright, uniform, and shadowless, emphasizing matte surfaces. The color palette is restrained to soft organic greens, matte silvers, and calm teal tones, completely devoid of any text or graphical labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s5_shot2",
+            "script_text": "और सार्वजनिक स्वास्थ्य को सुरक्षित बना सकते हैं।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Happy and healthy diverse community people walking in a sunny park setting representing safe public health.",
+            "search_queries": [
+              "healthy community public health",
+              "people walking in park sun",
+              "safe public health lifestyle"
+            ],
+            "preferred_sources": [
+              "Getty Images",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "happy community park",
+              "public health lifestyle"
+            ],
+            "motion": "Slow pan",
+            "overlay_text": "सुरक्षित सार्वजनिक स्वास्थ्य",
+            "image_prompt": "An isometric 3D illustrative scene depicting a diverse group of stylized community figures walking along a clean park pathway under a soft sunny sky, representing safe public health. The shot size is a medium vertical 9:16 framing, with the figures positioned in the midground against a minimalist landscape background and open foreground. The lighting is completely even, soft, and shadowless, casting no harsh glares. The color palette is restrained and pleasant, utilizing matte tones of warm beige, soft green, and muted sky blue, with zero text or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "nature and science biotech concept",
+        "alternate_search_queries": [
+          "sustainable health solution graphic",
+          "green science innovation visual"
+        ]
+      }
+    ],
+    "image_search_queries": [
+      "Nature Medicine journal article",
+      "Wolbachia bacteria microscopic view",
+      "dengue decline chart graph",
+      "virus blocking mechanism animation",
+      "nature and science biotech concept"
+    ],
+    "video_search_queries": [
+      "Yogyakarta city aerial view",
+      "Aedes aegypti mosquito macro",
+      "scientists in biomedical lab",
+      "ecological field research tropical",
+      "healthy community public health"
+    ],
+    "fallback_search_queries": [],
+    "model_used": "gemini-3.5-flash-lite",
+    "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Maintain a consistent 3D educational infographic art direction with soft diffuse lighting, flat matte textures, restrained color palettes dominated by muted greens, clinical blues, and soft neutrals, and vertical 9:16 framing across all shots.",
+    "prompt_model": "gemini-3.5-flash-lite"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "s1_shot1",
+      "image_prompt": "An isometric 3D architectural and landscape model of a dense tropical city resembling Yogyakarta, featuring stylized minimalist buildings, lush green trees, and winding streets, set against a clean solid background. The composition uses an elevated high-angle vertical 9:16 framing, showing a detailed midground urban grid and foreground park areas. The lighting is bright, even, and shadowless, casting no dramatic highlights. The color palette is restrained, consisting of matte earthy greens, soft concrete grays, and muted teal tones, entirely free of any text, labels, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "क्या आपको पता है कि इंडोनेशिया के योग्याकार्टा शहर में डेंगु बुखार को रोकने के लिए एक अनोखा और जैविक तरीका अपनाया गया है?",
+      "visual_description": "Aerial panoramic shot of Yogyakarta city in Indonesia with tropical green landscape and urban setting.",
+      "duration_seconds": 5.0,
+      "motion": "Slow zoom in"
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "s1_shot2",
+      "image_prompt": "A close-up 3D illustrative model of an open scientific research journal resting on a clean flat surface, rendered in an isometric infographic style with soft matte surfaces. The camera angle is positioned from a high vertical viewpoint in 9:16 full-bleed framing, focusing on blank abstract pages with geometric placeholder layouts in the midground. The foreground displays a minimalist wooden desk texture, while the background remains a solid neutral tone. The lighting is completely flat, even, and diffuse with no glare or shadows, utilizing a muted palette of off-whites, charcoal grays, and pale blues without any visible text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हाल ही में नेचर मेडिसिन पत्रिका में प्रकाशित एक नए शोध से यह बात सामने आई है।",
+      "visual_description": "Close up shot of scientific journal page or digital screen showing Nature Medicine logo and article title.",
+      "duration_seconds": 4.0,
+      "motion": "Pan right"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_shot1",
+      "image_prompt": "A highly detailed 3D cutaway cross-section diagram of an insect cellular structure showing microscopic spherical Wolbachia bacteria nestled inside host organelles. The shot size is an extreme macro view from a top-down vertical 9:16 perspective, with the cellular membrane occupying the foreground and midground, and internal cytoplasm filling the background. The lighting is completely uniform and shadowless, illuminating the matte-textured organic forms in a restrained palette of pale greens, soft blues, and muted yellows, completely devoid of any text, letters, numbers, or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस अध्ययन में वैज्ञानिकों ने लंबे समय तक यह परखा कि शहर भर में वॉल्बाचिया नामक बैक्टीरिया वाले मच्छरों को छोड़ने से डेंगु के मामलों पर क्या असर पड़ता है।",
+      "visual_description": "Microscopic concept art illustration showing Wolbachia bacteria inside mosquito cells.",
+      "duration_seconds": 6.0,
+      "motion": "Zoom in"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_shot2",
+      "image_prompt": "An isometric 3D illustration of a stylized Aedes aegypti mosquito resting on the matte surface of a broad tropical leaf. The camera angle is a close-up macro shot with a vertical 9:16 full-bleed composition, where the insect and leaf dominate the foreground and midground against a clean, solid, light-gray background. The lighting is soft, even, and diffuse, revealing the matte textures of the insect exoskeleton and leaf veins. The color palette is restrained and natural, featuring muted forest greens and charcoal blacks without any text, watermarks, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "शोधकर्ताओं ने पाया कि इस विशेष बैक्टीरिया यानी डब्लू-मेल स्ट्रेन से संक्रमित एडीज एजिप्टी मच्छरों की आबादी तैयार करने से डेंगु के प्रसार में उल्लेखनीय कमी आई है।",
+      "visual_description": "Macro video shot of Aedes aegypti mosquito resting on a green leaf.",
+      "duration_seconds": 6.0,
+      "motion": "Panning left"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_shot1",
+      "image_prompt": "A clean 3D isometric data visualization graph rendered as a series of minimalist rising and falling bars representing epidemiological trends over time. The shot is framed in a vertical 9:16 aspect ratio with a wide-angle view, placing the data columns in the midground against a smooth, solid-colored background. The foreground is kept empty to maintain visual clarity. The lighting is flat, bright, and even, completely avoiding any dramatic shadows. The color palette relies on restrained matte tones of slate blue, muted teal, and soft gray, containing zero text, numbers, or axis labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वैज्ञानिकों का मानना है कि यह तरीका शहरों में डेंगु जैसी गंभीर बीमारी के खिलाफ एक दीर्घकालिक और टिकाऊ उपाय साबित हो सकता है।",
+      "visual_description": "Scientific graph visualization illustrating a significant decrease in dengue incidence over years.",
+      "duration_seconds": 6.0,
+      "motion": "Static zoom"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_shot2",
+      "image_prompt": "A 3D medical animation cutaway diagram illustrating a biological defense mechanism inside an insect vector where spherical bacterial elements block viral particle replication. The camera viewpoint is a mid-range isometric vertical 9:16 composition, centering the microscopic interaction in the midground with surrounding cellular fluid in the foreground and background. The lighting is even, diffuse, and shadowless, highlighting matte-textured cellular structures. The color palette is strictly restrained to muted medical blues, soft purples, and pale grays, completely free of any text or annotations. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "यह तकनीक मच्छरों के भीतर ही वायरस को पनपने से रोकती है जिससे इंसानों में संक्रमण का खतरा काफी हद तक कम हो जाता है।",
+      "visual_description": "3D medical animation diagram showing virus blocking mechanism inside insect vector.",
+      "duration_seconds": 6.0,
+      "motion": "Dynamic rotation"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_shot1",
+      "image_prompt": "An isometric 3D illustration of a modern biomedical research laboratory interior featuring stylized scientists working around minimalist analytical workstations. The shot size is a medium vertical 9:16 framing, capturing researchers in the midground alongside abstract computer screens and lab benches, with a clean solid background. The foreground shows an uncluttered laboratory floor. The lighting is bright, even, and shadowless, utilizing a restrained color palette of matte whites, clinical blues, and soft grays, with absolute absence of any text or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "शुरुआती आंकड़ों और व्यापक निगरानी के आधार पर शोधकर्ताओं ने यह निष्कर्ष निकाला है कि जैविक नियंत्रण के यह उपाय भविष्य की महामारी से निपटने में बेहद मददगार हो सकते हैं।",
+      "visual_description": "Scientists working in a modern biomedical laboratory looking at data analytics on screens.",
+      "duration_seconds": 6.0,
+      "motion": "Pan right"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_shot2",
+      "image_prompt": "A wide-angle 3D isometric environmental ecology field research scene featuring stylized dense tropical rainforest canopies and minimalist scientific study equipment stationed on platforms. The camera viewpoint is a top-down vertical 9:16 framing, positioning the forest ecosystem across the midground and background, with a clean neutral gradient above. The lighting is completely flat, soft, and shadowless, rendering all natural elements in matte finishes. The color palette consists of restrained earth tones, deep forest greens, and muted browns, containing no text of any kind. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हालांकि इस तकनीक को पूरी दुनिया के हर क्षेत्र में लागू करने से पहले स्थानीय पारिस्थितिकी पर इसके प्रभावों का और अधिक अध्ययन करना जरूरी है।",
+      "visual_description": "Ecology field research shot with lush tropical green forests and environmental study equipment.",
+      "duration_seconds": 6.0,
+      "motion": "Slow zoom out"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_shot1",
+      "image_prompt": "A conceptual 3D isometric infographic illustration blending natural organic foliage with geometric digital research elements to symbolize the balance between nature and science. The shot is composed in a vertical 9:16 full-bleed view, with the harmonious natural and technological elements filling the midground against a solid clean background. The lighting is bright, uniform, and shadowless, emphasizing matte surfaces. The color palette is restrained to soft organic greens, matte silvers, and calm teal tones, completely devoid of any text or graphical labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "फिर भी वर्तमान परिणाम इस बात की ओर इशारा करते हैं कि प्रकृति के नियमों का उपयोग करके ही हम कई जटिल स्वास्थ्य समस्याओं का सुरक्षित समाधान ढूंढ सकते हैं",
+      "visual_description": "Conceptual image of natural balance and modern science combining healthy green foliage with glowing digital research elements.",
+      "duration_seconds": 6.0,
+      "motion": "Zoom in"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_shot2",
+      "image_prompt": "An isometric 3D illustrative scene depicting a diverse group of stylized community figures walking along a clean park pathway under a soft sunny sky, representing safe public health. The shot size is a medium vertical 9:16 framing, with the figures positioned in the midground against a minimalist landscape background and open foreground. The lighting is completely even, soft, and shadowless, casting no harsh glares. The color palette is restrained and pleasant, utilizing matte tones of warm beige, soft green, and muted sky blue, with zero text or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "और सार्वजनिक स्वास्थ्य को सुरक्षित बना सकते हैं।",
+      "visual_description": "Happy and healthy diverse community people walking in a sunny park setting representing safe public health.",
+      "duration_seconds": 4.0,
+      "motion": "Slow pan"
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}
