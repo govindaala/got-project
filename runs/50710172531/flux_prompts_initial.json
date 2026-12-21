@@ -1,0 +1,79 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style with isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes. Full-bleed vertical 9:16 framing. Absolutely NO text of any kind: no letters, numbers, labels, captions, titles, legends, logos, watermarks, borders, or UI. Simple even explanatory lighting with restrained palette and matte surfaces.",
+    "continuity_guide": "Maintain consistent scale, matte textures, and flat clean lighting across all shots to ensure a cohesive educational documentary look.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A complete vertical 9:16 isometric 3D educational illustration featuring a majestic tiger walking through a dense green forest canopy. The foreground showcases detailed matte green leaves and soil beds, the midground displays the realistic tiger in slow motion amid sturdy tree trunks, and the background reveals soft natural volumetric sunlight filtering down through upper branches. The entire scene uses simple even explanatory lighting, completely matte surfaces, a restrained natural color palette, and zero text or UI elements."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "A wide panoramic vertical 9:16 3D educational diagram showcasing a lush tropical rainforest ecosystem teeming with diverse flora and fauna. The foreground displays detailed textured roots and undergrowth plants, the midground features various layered tree tiers supporting rich biodiversity, and the background extends into a sprawling green horizon under an open sky. The lighting is simple, even, and explanatory, utilizing matte surfaces, a restrained natural color palette, and absolute absence of any text or graphical overlays."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "A clean scientific 3D graph overlay presented in a vertical 9:16 isometric style against a softly blurred background of forest research data mapping. The foreground highlights clean matte data nodes and connecting vectors, the midground displays rising analytic trend curves representing ecological metrics, and the background contains an abstract soft-focused green habitat texture. The scene features simple even explanatory lighting, matte finishes, a restrained color palette, and strictly no text, numbers, or labels."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A healthy dense forest ecosystem shown in a vertical 9:16 3D cutaway cross-section highlighting thriving vegetation and rich soil layers. The foreground details lush understory plants and rich organic humus, the midground exhibits dense tree trunks with vibrant canopy growth, and the background illustrates bright sunlight highlighting rich biodiversity. The shot utilizes simple even explanatory lighting, matte surfaces, a restrained natural color palette, and completely no text, watermarks, or user interface elements."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "A global map illustration rendered in a clean vertical 9:16 isometric 3D educational style, highlighting conservation ranges and spatial distribution overlays. The foreground features simplified terrain contours, the midground displays continent models with marked ecological zones, and the background shows a neutral clean backdrop. The composition uses simple even explanatory lighting, matte textured surfaces, a restrained professional color palette, and zero text, letters, numbers, or UI elements."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "A vertical 9:16 3D cutaway cross-section of a tropical rainforest showing clear streams flowing through thick green vegetation, representing water retention and carbon storage. The foreground displays layered soil strata absorbing clean water, the midground features flowing water channels amidst dense roots, and the background shows thick tree canopies. The visualization uses simple even explanatory lighting, matte surfaces, a restrained color palette, and absolutely no text or labels."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "A close-up vertical 9:16 3D educational illustration of a diverse wildlife habitat within a protected forest reserve. The foreground details textured foliage, small insects, and branch structures, the midground displays layered vegetation and small forest fauna, and the background shows a softly blurred green canopy depth. The shot incorporates simple even explanatory lighting, matte surfaces, a restrained natural color palette, and zero text, UI, or graphical overlays."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "An abstract vertical 9:16 3D infographic illustration demonstrating ecological synergy proportion increases. The foreground features interconnected matte node spheres, the midground shows rising proportional volumetric columns representing habitat efficiency, and the background provides a clean neutral gradient field. The lighting is simple, even, and explanatory, utilizing matte surfaces, a restrained color palette, and strictly no numbers, letters, or text of any kind."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "A vertical 9:16 3D educational scene depicting an apex predator tiger resting alert in tall savanna and forest fringe grass, demonstrating top-down ecological regulation. The foreground displays detailed matte grasses, the midground features the sculpted apex predator in an alert posture, and the background shows open woodland borders. The entire composition uses simple even explanatory lighting, matte surfaces, a restrained natural color palette, and no text or labels."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "A complex food web illustration rendered as a vertical 9:16 3D educational diagram transitioning into balanced forest vegetation. The foreground exhibits interconnected ecological trophic layers, the midground displays diverse flora and fauna models in harmony, and the background provides a clean neutral backdrop. The scene employs simple even explanatory lighting, matte surfaces, a restrained color palette, and absolute absence of any text, arrows, or captions."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "A vertical 9:16 3D educational illustration showing park rangers patrolling a dense forest boundary along conservation areas. The foreground features detailed soil paths and low brush, the midground shows minimalist stylized ranger figures observing wildlife habitats, and the background displays deep forest reserves. The lighting is simple, even, and explanatory, featuring matte surfaces, a restrained color palette, and strictly no text, symbols, or watermarks."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_2",
+        "image_prompt": "A vertical 9:16 3D isometric diagram separating a pristine wild forest reserve from urban transition zones to represent reduced human pressure. The foreground shows a clean boundary marker line without text, the midground features dense wild vegetation on one side and managed buffer zones on the other, and the background presents a clean neutral backdrop. The shot features simple even explanatory lighting, matte surfaces, a restrained color palette, and zero text or UI."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_1",
+        "image_prompt": "A vast green forest landscape stretching to the horizon under a bright sky, rendered in a vertical 9:16 3D aerial educational style. The foreground showcases a dense tree canopy top layer, the midground reveals rolling green hills covered in continuous forest cover, and the background fades into a clean atmospheric horizon. The composition utilizes simple even explanatory lighting, matte surfaces, a restrained natural color palette, and completely no text or overlays."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_2",
+        "image_prompt": "A vertical 9:16 3D educational illustration showing sun rays glowing through healthy trees on Earth, representing atmospheric and climate balance. The foreground displays detailed rich forest soil and roots, the midground features towering healthy trees with volumetric light beams, and the background curves gently to represent a vibrant planetary atmosphere. The lighting is simple, even, and explanatory, with matte surfaces, a restrained color palette, and zero text or UI elements."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
