@@ -1,0 +1,374 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि आधुनिक इलेक्ट्रिक वाहनों और बैटरी चालित उपकरणों की सबसे बड़ी कमजोरी क्या है? यह कमजोरी उनकी बैटरी के भीतर पैदा होने वाली वे सुई जैसी संरचनाएं हैं जिन्हें वैज्ञानिक डेंड्राइट कहते हैं।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41467-026-81238-5/figures/1"
+      ],
+      "shots": [
+        {
+          "shot_id": "s1_shot1",
+          "script_text": "क्या आप जानते हैं कि आधुनिक इलेक्ट्रिक वाहनों और बैटरी चालित उपकरणों की सबसे बड़ी कमजोरी क्या है?",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A sleek modern electric vehicle driving on a highway at sunset, transitioning smoothly to a glowing smartphone and portable electronic devices.",
+          "search_queries": [
+            "electric vehicle driving sunset",
+            "modern electric car battery",
+            "portable electronic devices glow"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "electric car motion",
+            "gadgets charging"
+          ],
+          "motion": "Zoom In",
+          "overlay_text": "इलेक्ट्रिक वाहनों की सबसे बड़ी कमजोरी?"
+        },
+        {
+          "shot_id": "s1_shot2",
+          "script_text": "यह कमजोरी उनकी बैटरी के भीतर पैदा होने वाली वे सुई जैसी संरचनाएं हैं जिन्हें वैज्ञानिक डेंड्राइट कहते हैं.",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Microscopic illustrative 3D render showing sharp, needle-like lithium dendrite structures growing inside a battery cell component.",
+          "search_queries": [
+            "lithium dendrite microstructure science",
+            "battery dendrite needle formation",
+            "microscopic lithium crystals growth"
+          ],
+          "preferred_sources": [
+            "Nature Communications",
+            "Science Source"
+          ],
+          "fallback_queries": [
+            "battery internal damage",
+            "crystal growth micro"
+          ],
+          "motion": "Pan Right",
+          "overlay_text": "डेंड्राइट (Dendrite) समस्या"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "electric vehicle driving sunset",
+      "alternate_search_queries": [
+        "modern electric car battery",
+        "portable electronic devices glow"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "जब पारंपरिक या ठोस अवस्था वाली लिथियम धातु बैटरियों को चार्ज किया जाता है, तब इलेक्ट्रोड के भीतर लिथियम के छोटे-छोटे क्रिस्टल बढ़ने लगते हैं। ये क्रिस्टल धीरे-धीरे बढ़कर बैटरी के सुरक्षा घेरे को तोड़ देते हैं, जिससे शॉर्ट सर्किट होने का खतरा पैदा हो जाता है और बैटरी जल्दी खराब हो जाती है।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41467-026-81238-5/figures/2"
+      ],
+      "shots": [
+        {
+          "shot_id": "s2_shot1",
+          "script_text": "जब पारंपरिक या ठोस अवस्था वाली लिथियम धातु बैटरियों को चार्ज किया जाता है, तब इलेक्ट्रोड के भीतर लिथियम के छोटे-छोटे क्रिस्टल बढ़ने लगते हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Animated cross-section of a lithium battery charging, showing tiny lithium crystals forming and expanding within the solid electrolyte layer.",
+          "search_queries": [
+            "lithium battery charging animation",
+            "solid state battery cross section",
+            "electrode crystal growth animation"
+          ],
+          "preferred_sources": [
+            "Nature Communications",
+            "ResearchGate"
+          ],
+          "fallback_queries": [
+            "battery charging process",
+            "solid electrolyte animation"
+          ],
+          "motion": "Zoom Out",
+          "overlay_text": "बैटरी चार्जिंग और क्रिस्टल वृद्धि"
+        },
+        {
+          "shot_id": "s2_shot2",
+          "script_text": "ये क्रिस्टल धीरे-धीरे बढ़कर बैटरी के सुरक्षा घेरे को तोड़ देते हैं, जिससे शॉर्ट सर्किट होने का खतरा पैदा हो जाता है और बैटरी जल्दी खराब हो जाती है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Illustrative graphic highlighting a short circuit spark inside a damaged battery separator membrane.",
+          "search_queries": [
+            "battery short circuit danger",
+            "lithium battery failure graphic",
+            "electrical short spark diagram"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Science Library"
+          ],
+          "fallback_queries": [
+            "battery damage risk",
+            "short circuit concept"
+          ],
+          "motion": "Static with Pulse",
+          "overlay_text": "शॉर्ट सर्किट का खतरा"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "lithium battery charging animation",
+      "alternate_search_queries": [
+        "solid state battery cross section",
+        "electrode crystal growth animation"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इस गंभीर समस्या से निपटने के लिए वैज्ञानिकों ने एक नई और बेहद असरदार तकनीक विकसित की है, जो बैटरी की कार्यप्रणाली को पूरी तरह बदल सकती है। हाल ही में नेचर कम्युनिकेशंस पत्रिका में प्रकाशित एक नए शोध के अनुसार, वैज्ञानिकों ने ठोस अवस्था वाली लिथियम बैटरी के लिए इलेक्ट्रोड और इलेक्ट्रोलाइट के सह-डिफ़ाइन की एक अनूठी रणनीति तैयार की है।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41467-026-81238-5"
+      ],
+      "shots": [
+        {
+          "shot_id": "s3_shot1",
+          "script_text": "इस गंभीर समस्या से निपटने के लिए वैज्ञानिकों ने एक नई और बेहद असरदार तकनीक विकसित की है, जो बैटरी की कार्यप्रणाली को पूरी तरह बदल सकती है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Scientists in a modern laboratory analyzing battery components and microscopic structures on glowing digital screens.",
+          "search_queries": [
+            "scientists laboratory battery research",
+            "advanced materials laboratory team",
+            "researchers examining battery tech"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "lab research team science",
+            "battery scientists working"
+          ],
+          "motion": "Pan Left",
+          "overlay_text": "नई वैज्ञानिक तकनीक"
+        },
+        {
+          "shot_id": "s3_shot2",
+          "script_text": "हाल ही में नेचर कम्युनिकेशंस पत्रिका में प्रकाशित एक नए शोध के अनुसार, वैज्ञानिकों ने ठोस अवस्था वाली लिथियम बैटरी के लिए इलेक्ट्रोड और इलेक्ट्रोलाइट के सह-डिफ़ाइन की एक अनूठी रणनीति तैयार की है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Screenshot overlay of the Nature Communications research paper highlighting the title on synergistic electrode co-design.",
+          "search_queries": [
+            "Nature Communications journal article",
+            "scientific paper battery research",
+            "solid state battery journal cover"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "academic research paper",
+            "scientific study publication"
+          ],
+          "motion": "Zoom In",
+          "overlay_text": "नेचर कम्युनिकेशंस शोध"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "scientists laboratory battery research",
+      "alternate_search_queries": [
+        "advanced materials laboratory team",
+        "researchers examining battery tech"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इस नई तकनीक में वैज्ञानिकों ने सल्फाइड आधारित इलेक्ट्रोड कणों की सतह पर आयोडीन की एक बेहद पतली परत चढ़ाई है। यह आयोडीन एक सुरक्षा कवच की तरह काम करता है, जो बैटरी के चार्ज होने के दौरान बनने वाले शुरुआती लिथियम कणों के साथ तुरंत रासायनिक प्रतिक्रिया कर लेता है।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41467-026-81238-5/figures/3"
+      ],
+      "shots": [
+        {
+          "shot_id": "s4_shot1",
+          "script_text": "इस नई तकनीक में वैज्ञानिकों ने सल्फाइड आधारित इलेक्ट्रोड कणों की सतह पर आयोडीन की एक बेहद पतली परत चढ़ाई है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Illustrative 3D diagram showing sulfide electrolyte particles coated uniformly with a thin protective layer of iodine.",
+          "search_queries": [
+            "iodine coated electrode particles",
+            "sulfide solid electrolyte coating",
+            "battery particle iodine layer"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "coated particle structure",
+            "electrolyte material science"
+          ],
+          "motion": "Pan Right",
+          "overlay_text": "आयोडीन की पतली परत"
+        },
+        {
+          "shot_id": "s4_shot2",
+          "script_text": "यह आयोडीन एक सुरक्षा कवच की तरह काम करता है, जो बैटरी के चार्ज होने के दौरान बनने वाले शुरुआती लिथियम कणों के साथ तुरंत रासायनिक प्रतिक्रिया कर लेता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Close-up microscopic animation showing chemical reaction between iodine coating and nascent lithium atoms neutralizing potential dendrites.",
+          "search_queries": [
+            "chemical reaction animation atoms",
+            "lithium iodine reaction microscopic",
+            "protective chemical layer battery"
+          ],
+          "preferred_sources": [
+            "Nature Communications",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "chemical bonding animation",
+            "molecular reaction visual"
+          ],
+          "motion": "Zoom In",
+          "overlay_text": "रासायनिक सुरक्षा कवच"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "iodine coated electrode particles",
+      "alternate_search_queries": [
+        "sulfide solid electrolyte coating",
+        "battery particle iodine layer"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इस अनूठी प्रक्रिया से लिथियम के अवांछित फैलाव और डेंड्राइट के बढ़ने की संभावना लगभग समाप्त हो जाती है। वैज्ञानिकों के अनुसार इस विधि की सबसे बड़ी खासियत यह है कि यह कम दबाव की स्थिति में भी पूरी तरह सुरक्षित और प्रभावी ढंग से काम करती है।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41467-026-81238-5/figures/4"
+      ],
+      "shots": [
+        {
+          "shot_id": "s5_shot1",
+          "script_text": "इस अनूठी प्रक्रिया से लिथियम के अवांछित फैलाव और डेंड्राइट के बढ़ने की संभावना लगभग समाप्त हो जाती है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Clean, orderly lithium deposition simulation showing smooth uniform interface without any dendrite spikes forming.",
+          "search_queries": [
+            "dendrite free lithium battery animation",
+            "smooth lithium deposition interface",
+            "battery stability simulation"
+          ],
+          "preferred_sources": [
+            "Nature Communications",
+            "Science Source"
+          ],
+          "fallback_queries": [
+            "smooth battery interface",
+            "stable electrochemical layer"
+          ],
+          "motion": "Pan Left",
+          "overlay_text": "डेंड्राइट मुक्त बैटरी"
+        },
+        {
+          "shot_id": "s5_shot2",
+          "script_text": "वैज्ञानिकों के अनुसार इस विधि की सबसे बड़ी खासियत यह है कि यह कम दबाव की स्थिति में भी पूरी तरह सुरक्षित और प्रभावी ढंग से काम करती है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Laboratory setup showing precise pressure testing equipment for solid-state battery pouch cells.",
+          "search_queries": [
+            "battery pressure test equipment",
+            "solid state pouch cell testing",
+            "low stack pressure battery lab"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "lab testing equipment",
+            "battery cell pressure test"
+          ],
+          "motion": "Zoom Out",
+          "overlay_text": "कम दबाव में भी प्रभावी"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "dendrite free lithium battery animation",
+      "alternate_search_queries": [
+        "smooth lithium deposition interface",
+        "battery stability simulation"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "इससे न केवल बैटरी की उम्र लंबी होती है, बल्कि ऊर्जा घनत्व भी काफी बढ़ जाता है। इस वैज्ञानिक सफलता के बाद अब भविष्य के इलेक्ट्रिक वाहनों और पोर्टेबल उपकरणों में अधिक सुरक्षित, टिकाऊ और शक्तिशाली बैटरियों का इस्तेमाल किया जाना मुमकिन हो पाएगा।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41467-026-81238-5/figures/5"
+      ],
+      "shots": [
+        {
+          "shot_id": "s6_shot1",
+          "script_text": "इससे न केवल बैटरी की उम्र लंबी होती है, बल्कि ऊर्जा घनत्व भी काफी बढ़ जाता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Futuristic battery pack glowing with high energy efficiency indicators and long-lasting durability graphics.",
+          "search_queries": [
+            "high energy density battery pack",
+            "long lasting battery technology",
+            "futuristic energy storage graphics"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "advanced battery energy",
+            "power storage innovation"
+          ],
+          "motion": "Zoom In",
+          "overlay_text": "लंबी उम्र और ऊर्जा घनत्व"
+        },
+        {
+          "shot_id": "s6_shot2",
+          "script_text": "इस वैज्ञानिक सफलता के बाद अब भविष्य के इलेक्ट्रिक वाहनों और पोर्टेबल उपकरणों में अधिक सुरक्षित, टिकाऊ और शक्तिशाली बैटरियों का इस्तेमाल किया जाना मुमकिन हो पाएगा।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Futuristic electric cars charging wirelessly and high-tech portable devices operating seamlessly in a clean modern smart city.",
+          "search_queries": [
+            "future electric vehicles smart city",
+            "advanced green technology future",
+            "sustainable energy portable devices"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "future tech smart city",
+            "clean energy vehicles"
+          ],
+          "motion": "Pan Right",
+          "overlay_text": "भविष्य की सुरक्षित तकनीक"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "high energy density battery pack",
+      "alternate_search_queries": [
+        "long lasting battery technology",
+        "futuristic energy storage graphics"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "lithium dendrite microstructure science",
+    "battery short circuit danger",
+    "Nature Communications journal article",
+    "iodine coated electrode particles",
+    "battery pressure test equipment"
+  ],
+  "video_search_queries": [
+    "electric vehicle driving sunset",
+    "lithium battery charging animation",
+    "scientists laboratory battery research",
+    "chemical reaction animation atoms",
+    "dendrite free lithium battery animation",
+    "high energy density battery pack",
+    "future electric vehicles smart city"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
