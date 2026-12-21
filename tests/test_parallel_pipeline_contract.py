@@ -56,8 +56,8 @@ class ParallelPipelineContractTests(unittest.TestCase):
 
     def test_workflow_runs_both_gpu_jobs_in_parallel_after_prepare(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertRegex(workflow, r"image-generation:\n\s+needs: prepare")
-        self.assertRegex(workflow, r"voice-generation:\n\s+needs: prepare")
+        self.assertRegex(workflow, r"image-generation:\n\s+needs: \\[prepare, submit-kaggle\\]")
+        self.assertRegex(workflow, r"voice-generation:\n\s+needs: \\[prepare, submit-kaggle\\]")
         self.assertRegex(workflow, r"render:\n\s+needs: \[prepare, image-generation, voice-generation\]")
         self.assertIn("notebooks/flux2_klein_image_only.ipynb", workflow)
         self.assertIn("notebooks/chatterbox_hindi_voice_only.ipynb", workflow)
