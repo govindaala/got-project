@@ -1,0 +1,519 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि पौधों की पत्तियां रात के समय अपनी आंतरिक संरचना में एक अनोखा बदलाव लाती हैं?",
+      "article_screenshot_collage": false,
+      "shots": [
+        {
+          "shot_id": "s1_1",
+          "script_text": "क्या आपको पता है कि पौधों की पत्तियां रात के समय",
+          "duration_seconds": 2.5,
+          "asset_type": "video",
+          "visual_description": "Close up shot of green plant leaves under soft moonlight and dark background.",
+          "search_queries": [
+            "green leaves at night",
+            "plant leaves moonlight close up"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "night plant footage",
+            "leaves in dark"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "रहस्यमयी बदलाव!"
+        },
+        {
+          "shot_id": "s1_2",
+          "script_text": "अपनी आंतरिक संरचना में एक अनोखा बदलाव लाती हैं?",
+          "duration_seconds": 2.5,
+          "asset_type": "image",
+          "visual_description": "Microscopic view illustration of plant cell interior transforming.",
+          "search_queries": [
+            "plant cell internal structure",
+            "cellular transformation animation"
+          ],
+          "preferred_sources": [
+            "Nature Communications",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "cell biology graphic",
+            "plant cell organelles"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "आंतरिक संरचना"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "green leaves at night",
+      "alternate_search_queries": [
+        "plant leaves moonlight close up"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में हुए एक वैज्ञानिक शोध से पता चला है कि पौधों की कोशिकाओं के भीतर मौजूद क्लोरोप्लास्ट रात के समय अपनी सपाट परतों को एक त्रिआयामी और घुमावदार क्यूबिक संरचना में बदल सकते हैं।",
+      "article_screenshot_collage": true,
+      "shots": [
+        {
+          "shot_id": "s2_1",
+          "script_text": "हाल ही में हुए एक वैज्ञानिक शोध से पता चला है कि",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Research paper screenshot from Nature Communications showing title and study details.",
+          "search_queries": [
+            "Nature Communications chloroplast study",
+            "gyroid cubic membranes paper"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "scientific journal page",
+            "biology research article"
+          ],
+          "motion": "Static zoom",
+          "overlay_text": "नवीनतम शोध"
+        },
+        {
+          "shot_id": "s2_2",
+          "script_text": "पौधों की कोशिकाओं के भीतर मौजूद क्लोरोप्लास्ट रात के समय",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "3D animation of chloroplast inside plant cell during night transition.",
+          "search_queries": [
+            "chloroplast inside plant cell",
+            "chloroplast 3d animation"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Turbosquid"
+          ],
+          "fallback_queries": [
+            "cell chloroplast video",
+            "photosynthesis organelle"
+          ],
+          "motion": "Orbit rotation",
+          "overlay_text": "क्लोरोप्लास्ट"
+        },
+        {
+          "shot_id": "s2_3",
+          "script_text": "अपनी सपाट परतों को एक त्रिआयामी और घुमावदार क्यूबिक संरचना में बदल सकते हैं।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Scientific illustration showing flat membranes transforming into cubic gyroid structure.",
+          "search_queries": [
+            "gyroid cubic membrane structure",
+            "cubic membrane transformation"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "3d cubic membrane",
+            "cellular membrane shape"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "क्यूबिक संरचना"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Nature Communications chloroplast study",
+      "alternate_search_queries": [
+        "gyroid cubic membranes paper"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इस विशेष संरचना को वैज्ञानिकों ने जाइरोबॉडी नाम दिया है। पादप कोशिकाओं के भीतर प्रकाश संश्लेषण की प्रक्रिया चलाने वाले क्लोरोप्लास्ट को लंबे समय से केवल समानांतर झिल्ली परतों वाला माना जाता था।",
+      "article_screenshot_collage": false,
+      "shots": [
+        {
+          "shot_id": "s3_1",
+          "script_text": "इस विशेष संरचना को वैज्ञानिकों ने जाइरोबॉडी नाम दिया है।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "High magnification micrograph of gyrobody cubic membrane inside chloroplast.",
+          "search_queries": [
+            "gyrobody chloroplast membrane",
+            "cubic membrane micrograph"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "electron microscopy chloroplast",
+            "gyroid membrane biology"
+          ],
+          "motion": "Slow pan",
+          "overlay_text": "जाइरोबॉडी (Gyrobody)"
+        },
+        {
+          "shot_id": "s3_2",
+          "script_text": "पादप कोशिकाओं के भीतर प्रकाश संश्लेषण की प्रक्रिया चलाने वाले",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Animation of photosynthesis light reactions happening inside chloroplastthylakoids.",
+          "search_queries": [
+            "photosynthesis animation chloroplast",
+            "thylakoid light reaction"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "plant photosynthesis process",
+            "chloroplast animation"
+          ],
+          "motion": "Forward push",
+          "overlay_text": "प्रकाश संश्लेषण"
+        },
+        {
+          "shot_id": "s3_3",
+          "script_text": "क्लोरोप्लास्ट को लंबे समय से केवल समानांतर झिल्ली परतों वाला माना जाता था।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Diagram of traditional parallel lamellar thylakoid membranes in chloroplast.",
+          "search_queries": [
+            "lamellar thylakoid membranes diagram",
+            "chloroplast parallel layers"
+          ],
+          "preferred_sources": [
+            "ScienceDirect",
+            "BioRender"
+          ],
+          "fallback_queries": [
+            "thylakoid structure diagram",
+            "chloroplast layers"
+          ],
+          "motion": "Subtle zoom",
+          "overlay_text": "समानांतर परतें"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "gyrobody chloroplast membrane",
+      "alternate_search_queries": [
+        "cubic membrane micrograph"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "लेकिन नए अध्ययन के अनुसार अरबिडोप्सिस थालिया पौधों की परिपक्व पत्तियों में यह नई झिल्ली व्यवस्था देखी गई है जो रात के अंधेरे में स्वतः बनती है।",
+      "article_screenshot_collage": false,
+      "shots": [
+        {
+          "shot_id": "s4_1",
+          "script_text": "लेकिन नए अध्ययन के अनुसार अरबिडोप्सिस थालिया पौधों की",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Photograph of Arabidopsis thaliana plant growing in laboratory setting.",
+          "search_queries": [
+            "Arabidopsis thaliana plant photo",
+            "model plant arabidopsis"
+          ],
+          "preferred_sources": [
+            "Wikipedia Commons",
+            "Nature"
+          ],
+          "fallback_queries": [
+            "arabidopsis plant leaves",
+            "small laboratory plant"
+          ],
+          "motion": "Slow pan",
+          "overlay_text": "अरबिडोप्सिस थालिया"
+        },
+        {
+          "shot_id": "s4_2",
+          "script_text": "परिपक्व पत्तियों में यह नई झिल्ली व्यवस्था देखी गई है",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Confocal microscope image showing mature leaves cell structure.",
+          "search_queries": [
+            "mature plant leaf microscopy",
+            "confocal microscopy plant cell"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "leaf tissue microscope",
+            "plant cell membrane view"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "परिपक्व पत्तियां"
+        },
+        {
+          "shot_id": "s4_3",
+          "script_text": "जो रात के अंधेरे में स्वतः बनती है।",
+          "duration_seconds": 2.5,
+          "asset_type": "video",
+          "visual_description": "Time-lapse style animation of dark night environment over green plant leaves.",
+          "search_queries": [
+            "night time lapse plant leaves",
+            "darkness falling on plants"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "night forest plants",
+            "dark leaves background"
+          ],
+          "motion": "Fade to dark",
+          "overlay_text": "रात का अंधेरा"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Arabidopsis thaliana plant photo",
+      "alternate_search_queries": [
+        "model plant arabidopsis"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इस प्रक्रिया के पीछे प्रोटीन फास्फोराइलेशन में कमी और वसा अणुओं के अनुपात में होने वाला बदलाव मुख्य कारक माना जाता है।",
+      "article_screenshot_collage": false,
+      "shots": [
+        {
+          "shot_id": "s5_1",
+          "script_text": "इस प्रक्रिया के पीछे प्रोटीन फास्फोराइलेशन में कमी",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Biochemical pathway diagram showing protein phosphorylation reduction.",
+          "search_queries": [
+            "protein phosphorylation pathway diagram",
+            "stromal thylakoid phosphorylation"
+          ],
+          "preferred_sources": [
+            "Nature Communications",
+            "BioRender"
+          ],
+          "fallback_queries": [
+            "biochemical phosphorylation scheme",
+            "protein kinase diagram"
+          ],
+          "motion": "Pan across",
+          "overlay_text": "प्रोटीन फास्फोराइलेशन"
+        },
+        {
+          "shot_id": "s5_2",
+          "script_text": "और वसा अणुओं के अनुपात में होने वाला बदलाव मुख्य कारक माना जाता है।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Molecular structure illustration of membrane lipids and curvature-inducing lipid molecules.",
+          "search_queries": [
+            "membrane lipid molecules structure",
+            "lipid bilayer curvature molecules"
+          ],
+          "preferred_sources": [
+            "ScienceDirect",
+            "Nature"
+          ],
+          "fallback_queries": [
+            "lipid molecules diagram",
+            "cell membrane lipids"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "वसा अणु (Lipids)"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "protein phosphorylation pathway diagram",
+      "alternate_search_queries": [
+        "stromal thylakoid phosphorylation"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "वैज्ञानिकों की इस परिकल्पना के अनुसार यह अनोखा बदलाव रात के वक्त ऊर्जा संतुलन और झिल्ली की स्थिरता बनाए रखने में मदद करता है।",
+      "article_screenshot_collage": false,
+      "shots": [
+        {
+          "shot_id": "s6_1",
+          "script_text": "वैज्ञानिकों की इस परिकल्पना के अनुसार यह अनोखा बदलाव",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Scientists working in laboratory observing plant samples under microscope.",
+          "search_queries": [
+            "scientists working in plant lab",
+            "botany laboratory research"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "laboratory science research",
+            "biologists examining plant"
+          ],
+          "motion": "Slow pan",
+          "overlay_text": "वैज्ञानिक परिकल्पना"
+        },
+        {
+          "shot_id": "s6_2",
+          "script_text": "रात के वक्त ऊर्जा संतुलन और झिल्ली की स्थिरता बनाए रखने में मदद करता है।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Cellular energy balance and stable membrane structural diagram.",
+          "search_queries": [
+            "cellular energy balance diagram",
+            "membrane stability chloroplast"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "cell energy metabolism",
+            "membrane structure stability"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "ऊर्जा संतुलन"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "scientists working in plant lab",
+      "alternate_search_queries": [
+        "botany laboratory research"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "हैरान करने वाली बात यह है कि यह विशेष संरचना दिन निकलते ही फिर से अपनी सामान्य अवस्था में लौट आती है और पौधे के प्रकाश संश्लेषण तंत्र को कोई नुकसान नहीं पहुंचता है।",
+      "article_screenshot_collage": false,
+      "shots": [
+        {
+          "shot_id": "s7_1",
+          "script_text": "हैरान करने वाली बात यह है कि यह विशेष संरचना दिन निकलते ही",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Time-lapse of sunrise over green plant field, bright morning light.",
+          "search_queries": [
+            "sunrise over green plants time lapse",
+            "morning sunlight on leaves"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "morning sun plant leaves",
+            "daybreak nature video"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "सुबह का उजाला"
+        },
+        {
+          "shot_id": "s7_2",
+          "script_text": "फिर से अपनी सामान्य अवस्था में लौट आती है और पौधे के प्रकाश संश्लेषण तंत्र को कोई नुकसान नहीं पहुंचता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Healthy green chloroplast structure operating normally in daytime sunlight.",
+          "search_queries": [
+            "healthy chloroplast daytime photosynthesis",
+            "chloroplast normal state"
+          ],
+          "preferred_sources": [
+            "Nature Communications",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "chloroplast active photosynthesis",
+            "plant cell healthy green"
+          ],
+          "motion": "Slow pan",
+          "overlay_text": "सामान्य अवस्था"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "sunrise over green plants time lapse",
+      "alternate_search_queries": [
+        "morning sunlight on leaves"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "वनस्पति विज्ञान और कोशिका विज्ञान की यह खोज भविष्य में पादप जीवों की आंतरिक कार्यप्रणाली को समझने के नए रास्ते खोलती है।",
+      "article_screenshot_collage": false,
+      "shots": [
+        {
+          "shot_id": "s8_1",
+          "script_text": "वनस्पति विज्ञान और कोशिका विज्ञान की यह खोज",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Collage of botany and cell biology research equipment and plant samples.",
+          "search_queries": [
+            "botany and cell biology research",
+            "plant science laboratory tools"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "science laboratory research",
+            "botany study concept"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "कोशिका विज्ञान"
+        },
+        {
+          "shot_id": "s8_2",
+          "script_text": "भविष्य में पादप जीवों की आंतरिक कार्यप्रणाली को समझने के नए रास्ते खोलती है।",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Futuristic abstract glowing plant cell network representing scientific discovery and future innovation.",
+          "search_queries": [
+            "futuristic biology cell network",
+            "scientific discovery glowing animation"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "futuristic science animation",
+            "cell network glowing"
+          ],
+          "motion": "Forward push",
+          "overlay_text": "नई खोज"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "botany and cell biology research",
+      "alternate_search_queries": [
+        "plant science laboratory tools"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "plant cell internal structure",
+    "Nature Communications chloroplast study",
+    "gyroid cubic membrane structure",
+    "gyrobody chloroplast membrane",
+    "lamellar thylakoid membranes diagram",
+    "Arabidopsis thaliana plant photo",
+    "mature plant leaf microscopy",
+    "protein phosphorylation pathway diagram",
+    "membrane lipid molecules structure",
+    "cellular energy balance diagram",
+    "healthy chloroplast daytime photosynthesis",
+    "botany and cell biology research"
+  ],
+  "video_search_queries": [
+    "green leaves at night",
+    "chloroplast inside plant cell",
+    "photosynthesis animation chloroplast",
+    "night time lapse plant leaves",
+    "scientists working in plant lab",
+    "sunrise over green plants time lapse",
+    "futuristic biology cell network"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
