@@ -1,0 +1,552 @@
+{
+  "topic": "Talagrand's convexity conjecture solved in multidimensional chaos",
+  "title": "गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि क्या बहुत बड़े और बिखरे हुए गणितीय आंकड़ों के बीच भी कोई छिपा हुआ क्रम या नियम हो सकता है जिसे ढूंढना असंभव माना जाता था?",
+      "article_screenshot_collage": [
+        "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "क्या आप जानते हैं कि क्या बहुत बड़े और बिखरे हुए",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "A dark 3D space filled with chaotic, random glowing dots and data points swirling around randomly.",
+          "search_queries": [
+            "chaotic random data points",
+            "scattered abstract nodes",
+            "multidimensional chaos visual"
+          ],
+          "preferred_sources": [
+            "Caltech News",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "abstract chaos animation",
+            "random particle cloud"
+          ],
+          "motion": "Fast zoom-in through a chaotic cloud of glowing points.",
+          "overlay_text": "बिखरे हुए गणितीय आंकड़े"
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "गणितीय आंकड़ों के बीच भी कोई छिपा हुआ क्रम या नियम हो सकता है जिसे ढूंढना असंभव माना जाता था?",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "An illustrative image showing random points slowly aligning into a subtle geometric grid structure.",
+          "search_queries": [
+            "hidden mathematical pattern",
+            "order in chaos abstract",
+            "geometric order discovery"
+          ],
+          "preferred_sources": [
+            "Caltech News"
+          ],
+          "fallback_queries": [
+            "geometric alignment abstract",
+            "structured nodes graph"
+          ],
+          "motion": "Pan right revealing structure emerging from random dots.",
+          "overlay_text": "छिपा हुआ क्रम"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "chaotic random data points",
+      "alternate_search_queries": [
+        "scattered abstract nodes",
+        "multidimensional chaos visual"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "गणितज्ञों की एक टीम ने इस दशकों पुरानी पहेली को सुलझा लिया है और एक बहुत बड़ी सफलता हासिल की है।",
+      "article_screenshot_collage": [
+        "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "गणितज्ञों की एक टीम ने इस दशकों पुरानी पहेली को सुलझा लिया है",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Portrait of mathematicians working together on complex chalkboard equations in a university lab.",
+          "search_queries": [
+            "mathematicians working on chalkboard",
+            "research team equations",
+            "caltech math researchers"
+          ],
+          "preferred_sources": [
+            "Caltech News",
+            "University Press"
+          ],
+          "fallback_queries": [
+            "scientists solving equation",
+            "math research group"
+          ],
+          "motion": "Subtle zoom in on the researchers.",
+          "overlay_text": "दशकों पुरानी पहेली"
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "और एक बहुत बड़ी सफलता हासिल की है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Close-up shot of mathematical proofs and symbols glowing on a dark screen or chalkboard.",
+          "search_queries": [
+            "complex math formulas glowing",
+            "math breakthrough equations",
+            "advanced calculus proof"
+          ],
+          "preferred_sources": [
+            "Caltech News"
+          ],
+          "fallback_queries": [
+            "math symbols animation",
+            "scientific equations background"
+          ],
+          "motion": "Tilt down along complex mathematical equations.",
+          "overlay_text": "बड़ी सफलता"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "mathematicians working on chalkboard",
+      "alternate_search_queries": [
+        "research team equations",
+        "caltech math researchers"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "यह खोज फ्रांसीसी गणितज्ञ मिशेल तालाग्रैंड द्वारा नब्बे के दशक में रखी गई एक प्रसिद्ध गणितीय परिकल्पना से जुड़ी हुई है।",
+      "article_screenshot_collage": [
+        "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "यह खोज फ्रांसीसी गणितज्ञ मिशेल तालाग्रैंड द्वारा",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Archival photo or portrait representation of mathematician Michel Talagrand.",
+          "search_queries": [
+            "Michel Talagrand mathematician",
+            "Abel prize winner Talagrand",
+            "French mathematician portrait"
+          ],
+          "preferred_sources": [
+            "Wikimedia Commons",
+            "Caltech News"
+          ],
+          "fallback_queries": [
+            "mathematician portrait",
+            "science award winner"
+          ],
+          "motion": "Static framing with gentle light sweep across the portrait.",
+          "overlay_text": "मिशेल तालाग्रैंड"
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "नब्बे के दशक में रखी गई एक प्रसिद्ध गणितीय परिकल्पना से जुड़ी हुई है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Vintage 1990s style digital clock or abstract retro computer interface overlaying math equations.",
+          "search_queries": [
+            "1990s mathematics abstract",
+            "retro computer math grid",
+            "historical mathematical conjecture"
+          ],
+          "preferred_sources": [
+            "Caltech News"
+          ],
+          "fallback_queries": [
+            "retro tech grid",
+            "vintage science interface"
+          ],
+          "motion": "Slow horizontal pan across a retro-styled grid.",
+          "overlay_text": "नब्बे का दशक"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Michel Talagrand mathematician",
+      "alternate_search_queries": [
+        "Abel prize winner Talagrand",
+        "French mathematician portrait"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इस जटिल समस्या में गणितज्ञों का उद्देश्य यादृच्छिक बिंदुओं के विशाल समूहों को बार-बार जोड़कर उनके भीतर किसी बड़े समतल या उत्तल आकार को खोजना था।",
+      "article_screenshot_collage": [
+        "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "इस जटिल समस्या में गणितज्ञों का उद्देश्य यादृच्छिक बिंदुओं के विशाल समूहों को बार-बार जोड़कर",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Animation showing random points connecting with lines in a complex multidimensional network.",
+          "search_queries": [
+            "random points connecting lines",
+            "multidimensional point cloud network",
+            "geometric summation animation"
+          ],
+          "preferred_sources": [
+            "Caltech News",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "network connecting dots",
+            "complex geometric nodes"
+          ],
+          "motion": "Rotating 3D camera view around connecting point clusters.",
+          "overlay_text": "बिंदुओं के विशाल समूह"
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "उनके भीतर किसी बड़े समतल या उत्तल आकार को खोजना था।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "3D render of a convex geometric shape like an ellipsoid emerging from a cloud of disorganized particles.",
+          "search_queries": [
+            "convex shape geometry 3d",
+            "ellipsoid form abstract",
+            "convexity conjecture visualization"
+          ],
+          "preferred_sources": [
+            "Caltech News"
+          ],
+          "fallback_queries": [
+            "geometric solid shape",
+            "convex polygon render"
+          ],
+          "motion": "Slow rotation of the convex solid shape.",
+          "overlay_text": "उत्तल आकार"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "random points connecting lines",
+      "alternate_search_queries": [
+        "multidimensional point cloud network",
+        "geometric summation animation"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "गणित की भाषा में एक ऐसे आकार को उत्तल कहा जाता है जिसके किन्हीं भी दो बिंदुओं को मिलाने वाली सीधी रेखा हमेशा उसी दायरे के भीतर ही रहती है।",
+      "article_screenshot_collage": [
+        "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "गणित की भाषा में एक ऐसे आकार को उत्तल कहा जाता है",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Clean geometric diagram demonstrating a convex shape (like a sphere) with a straight line connecting two interior points staying completely inside.",
+          "search_queries": [
+            "convex shape diagram math",
+            "convexity geometric definition",
+            "convex vs concave shape geometry"
+          ],
+          "preferred_sources": [
+            "Caltech News",
+            "Math textbook source"
+          ],
+          "fallback_queries": [
+            "geometry diagram convex",
+            "math shape illustration"
+          ],
+          "motion": "Static clean shot with highlight on the interior line segment.",
+          "overlay_text": "उत्तल आकार की परिभाषा"
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "जिसके किन्हीं भी दो बिंदुओं को मिलाने वाली सीधी रेखा हमेशा उसी दायरे के भीतर ही रहती है।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Interactive animation of a line moving across a smooth convex ellipsoid, showing the segment staying entirely inside.",
+          "search_queries": [
+            "line inside convex shape animation",
+            "convexity math demonstration",
+            "geometric line segment interior"
+          ],
+          "preferred_sources": [
+            "Caltech News"
+          ],
+          "fallback_queries": [
+            "geometry animation line inside",
+            "shape interior line"
+          ],
+          "motion": "Smooth rotation highlighting the interior line segment.",
+          "overlay_text": "दायरे के भीतर रेखा"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "convex shape diagram math",
+      "alternate_search_queries": [
+        "convexity geometric definition",
+        "convex vs concave shape geometry"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "हालांकि सामान्य तौर पर बेतरतीब बिंदुओं के किसी भी बड़े सेट में कोई खास ढांचा या नियमितता नजर नहीं आती है।",
+      "article_screenshot_collage": [
+        "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_6_1",
+          "script_text": "हालांकि सामान्य तौर पर बेतरतीब बिंदुओं के किसी भी बड़े सेट में",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A dense, completely chaotic scatter plot of gray and red dots with zero visible pattern or order.",
+          "search_queries": [
+            "random scatter plot chaos",
+            "unstructured data points",
+            "chaotic particle cloud"
+          ],
+          "preferred_sources": [
+            "Caltech News",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "scattered dots abstract",
+            "random data particles"
+          ],
+          "motion": "Jittery, random camera movement over the chaotic cloud.",
+          "overlay_text": "बेतरतीब बिंदु"
+        },
+        {
+          "shot_id": "shot_6_2",
+          "script_text": "कोई खास ढांचा या नियमितता नजर नहीं आती है।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "A close-up view of a messy cluster of random data nodes showing high entropy and disorder.",
+          "search_queries": [
+            "high entropy data chaos",
+            "disordered network nodes",
+            "unstructured random set"
+          ],
+          "preferred_sources": [
+            "Caltech News"
+          ],
+          "fallback_queries": [
+            "disorganized data points",
+            "messy graph nodes"
+          ],
+          "motion": "Slow zoom out to show the complete lack of structure.",
+          "overlay_text": "कोई नियमितता नहीं"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "random scatter plot chaos",
+      "alternate_search_queries": [
+        "unstructured data points",
+        "chaotic particle cloud"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "इसके बावजूद नई रिसर्च में वैज्ञानिकों ने साबित कर दिखाया है कि इस तरह की विशाल अव्यवस्था के भीतर भी एक निश्चित और सुंदर गणितीय क्रम मौजूद होता है।",
+      "article_screenshot_collage": [
+        "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_7_1",
+          "script_text": "इसके बावजूद नई रिसर्च में वैज्ञानिकों ने साबित कर दिखाया है",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Transition animation where chaotic dots suddenly snap into a glowing, beautiful geometric symmetry.",
+          "search_queries": [
+            "chaos to order transition animation",
+            "symmetry emerging from random points",
+            "mathematical order discovered"
+          ],
+          "preferred_sources": [
+            "Caltech News",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "abstract order animation",
+            "geometric transformation"
+          ],
+          "motion": "Fast transition from chaos to structured geometry.",
+          "overlay_text": "अव्यवस्था के भीतर क्रम"
+        },
+        {
+          "shot_id": "shot_7_2",
+          "script_text": "कि इस तरह की विशाल अव्यवस्था के भीतर भी एक निश्चित और सुंदर गणितीय क्रम मौजूद होता है।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "A glowing, highly intricate multidimensional geometric lattice representing hidden order in complex data.",
+          "search_queries": [
+            "multidimensional geometric lattice",
+            "complex mathematical symmetry",
+            "structured crystal geometry"
+          ],
+          "preferred_sources": [
+            "Caltech News"
+          ],
+          "fallback_queries": [
+            "geometric lattice structure",
+            "abstract mathematical beauty"
+          ],
+          "motion": "Gentle 3D rotation showcasing the intricate lattice.",
+          "overlay_text": "सुंदर गणितीय क्रम"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "chaos to order transition animation",
+      "alternate_search_queries": [
+        "symmetry emerging from random points",
+        "mathematical order discovered"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "शोधकर्ताओं ने जटिल गणनाओं के जरिए यह सिद्ध किया कि अव्यवस्थित बिंदुओं के विशाल ढेर में से एक व्यवस्थित और खास संरचना को बाहर निकाला जा सकता है।",
+      "article_screenshot_collage": [
+        "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_8_1",
+          "script_text": "शोधकर्ताओं ने जटिल गणनाओं के जरिए यह सिद्ध किया",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Advanced algorithmic calculations scrolling across a dark screen with geometric wireframes highlighting specific zones.",
+          "search_queries": [
+            "complex mathematical calculations screen",
+            "algorithm wireframe analysis",
+            "scientific computing visualization"
+          ],
+          "preferred_sources": [
+            "Caltech News",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "code and math calculations",
+            "data analysis screen"
+          ],
+          "motion": "Pan up through glowing computational layers.",
+          "overlay_text": "जटिल गणनाएँ"
+        },
+        {
+          "shot_id": "shot_8_2",
+          "script_text": "कि अव्यवस्थित बिंदुओं के विशाल ढेर में से एक व्यवस्थित और खास संरचना को बाहर निकाला जा सकता है।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "An isolated, perfectly structured golden convex polyhedron standing out from a dark background of tiny grey debris dots.",
+          "search_queries": [
+            "structured shape from chaos image",
+            "golden polyhedron isolated",
+            "geometric structure extraction"
+          ],
+          "preferred_sources": [
+            "Caltech News"
+          ],
+          "fallback_queries": [
+            "geometric shape gold render",
+            "structured crystal form"
+          ],
+          "motion": "Slow zoom in on the golden polyhedron.",
+          "overlay_text": "खास संरचना"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "complex mathematical calculations screen",
+      "alternate_search_queries": [
+        "algorithm wireframe analysis",
+        "scientific computing visualization"
+      ]
+    },
+    {
+      "scene_no": 9,
+      "narration_excerpt": "यह नई सफलता न केवल शुद्ध गणित के क्षेत्र में एक बहुत बड़ा मील का पत्थर साबित हुई है बल्कि भविष्य में जटिल डेटा विश्लेषण और सैद्धांतिक अनुसंधान के कई नए रास्ते भी खोलती है.",
+      "article_screenshot_collage": [
+        "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_9_1",
+          "script_text": "यह नई सफलता न केवल शुद्ध गणित के क्षेत्र में एक बहुत बड़ा मील का पत्थर साबित हुई है",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "A futuristic digital dashboard showing interconnected nodes and data streams flowing seamlessly.",
+          "search_queries": [
+            "futuristic data analytics dashboard",
+            "complex data streams network",
+            "advanced research visualization"
+          ],
+          "preferred_sources": [
+            "Caltech News",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "digital data network",
+            "futuristic tech background"
+          ],
+          "motion": "Forward tracking shot through glowing data corridors.",
+          "overlay_text": "मील का पत्थर"
+        },
+        {
+          "shot_id": "shot_9_2",
+          "script_text": "बल्कि भविष्य में जटिल डेटा विश्लेषण और सैद्धांतिक अनुसंधान के कई नए रास्ते भी खोलती है।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "A vibrant digital landscape of geometric pathways and light bridges extending into the horizon, symbolizing future research paths.",
+          "search_queries": [
+            "future research pathways abstract",
+            "scientific discovery horizon",
+            "advanced theoretical science concept"
+          ],
+          "preferred_sources": [
+            "Caltech News"
+          ],
+          "fallback_queries": [
+            "futuristic science horizon",
+            "abstract technology pathways"
+          ],
+          "motion": "Slow forward zoom into the luminous horizon.",
+          "overlay_text": "नए रास्ते"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "futuristic data analytics dashboard",
+      "alternate_search_queries": [
+        "complex data streams network",
+        "advanced research visualization"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "hidden mathematical pattern",
+    "mathematicians working on chalkboard",
+    "Michel Talagrand mathematician",
+    "convex shape geometry 3d",
+    "convex shape diagram math",
+    "high entropy data chaos",
+    "multidimensional geometric lattice",
+    "structured shape from chaos image",
+    "future research pathways abstract"
+  ],
+  "video_search_queries": [
+    "chaotic random data points",
+    "complex math formulas glowing",
+    "1990s mathematics abstract",
+    "random points connecting lines",
+    "line inside convex shape animation",
+    "random scatter plot chaos",
+    "chaos to order transition animation",
+    "complex mathematical calculations screen",
+    "futuristic data analytics dashboard"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
