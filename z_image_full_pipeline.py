@@ -117,7 +117,7 @@ def build():
             "diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative "
             "scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text, letters, numbers, labels, captions, "
             "titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, "
-            "dramatic rim lighting, film grain or lens flare. Do not invent scientific details. Return every "
+            "dramatic rim lighting, film grain or lens flare. Do not invent scientific details. Ensure every prompt matches its matching narration beat. Silently correct weak prompts before returning. Return every "
             "scene_no and shot_id exactly once. Return strict JSON only: visual_style, continuity_guide, prompts; "
             "each prompt has scene_no, shot_id, image_prompt.\nSHOT JOBS:\n"
             + json.dumps(jobs, ensure_ascii=False)
