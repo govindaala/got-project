@@ -19,6 +19,90 @@ SCIENCE_TAXONOMY_PATH = ROOT / "data" / "science_taxonomy.json"
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": "GOT-SpaceReels/1.0 (research and education)"})
 
+CHECKPOINT_BRANCH = os.getenv("GITHUB_CHECKPOINT_BRANCH", "science-reel-checkpoints").strip()
+CHECKPOINT_RUN_ID = os.getenv("GITHUB_RUN_ID", "").strip()
+
+def _checkpoint_local_path(name: str) -> Path:
+    safe = re.sub(r"[^a-zA-Z0-9_-]", "_", str(name))
+    return OUT / "checkpoints" / f"{safe}.json"
+
+def load_checkpoint(name: str):
+    """Load this workflow run's stage output, preferring the durable GitHub checkpoint."""
+    local = _checkpoint_local_path(name)
+    token = (os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN") or "").strip()
+    repository = os.getenv("GITHUB_REPOSITORY", "").strip()
+    if token and repository and CHECKPOINT_RUN_ID:
+        path = f"runs/{CHECKPOINT_RUN_ID}/{local.name}"
+        url = f"https://api.github.com/repos/{repository}/contents/{path}"
+        try:
+            response = requests.get(url, headers={"Authorization": f"Bearer {token}",
+                "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"},
+                params={"ref": CHECKPOINT_BRANCH}, timeout=30)
+            if response.status_code == 200:
+                import base64
+                value = json.loads(base64.b64decode(response.json()["content"]).decode("utf-8"))
+                local.parent.mkdir(parents=True, exist_ok=True)
+                local.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
+                print("CHECKPOINT_RESTORED_FROM_GITHUB:", name, "run", CHECKPOINT_RUN_ID, flush=True)
+                return value
+            if response.status_code not in (404, 409):
+                response.raise_for_status()
+        except Exception as exc:
+            print("CHECKPOINT_REMOTE_READ_WARNING:", name, type(exc).__name__, str(exc)[:180], flush=True)
+    if local.is_file():
+        try:
+            value = json.loads(local.read_text(encoding="utf-8"))
+            print("CHECKPOINT_RESTORED_LOCAL:", name, flush=True)
+            return value
+        except Exception as exc:
+            print("CHECKPOINT_LOCAL_READ_WARNING:", name, type(exc).__name__, str(exc)[:180], flush=True)
+    return None
+
+def save_checkpoint(name: str, value) -> None:
+    """Atomically save a stage and mirror it to a run-scoped GitHub branch."""
+    import base64
+    local = _checkpoint_local_path(name)
+    local.parent.mkdir(parents=True, exist_ok=True)
+    payload = json.dumps(value, ensure_ascii=False, indent=2)
+    temporary = local.with_suffix(".json.tmp")
+    temporary.write_text(payload, encoding="utf-8")
+    temporary.replace(local)
+    token = (os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN") or "").strip()
+    repository = os.getenv("GITHUB_REPOSITORY", "").strip()
+    if not (token and repository and CHECKPOINT_RUN_ID):
+        return
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+               "X-GitHub-Api-Version": "2022-11-28"}
+    api = f"https://api.github.com/repos/{repository}"
+    try:
+        ref = requests.get(f"{api}/git/ref/heads/{CHECKPOINT_BRANCH}", headers=headers, timeout=30)
+        if ref.status_code == 404:
+            main_ref = requests.get(f"{api}/git/ref/heads/main", headers=headers, timeout=30)
+            main_ref.raise_for_status()
+            created = requests.post(f"{api}/git/refs", headers=headers,
+                json={"ref": f"refs/heads/{CHECKPOINT_BRANCH}", "sha": main_ref.json()["object"]["sha"]},
+                timeout=30)
+            if created.status_code not in (201, 422):
+                created.raise_for_status()
+        elif not ref.ok:
+            ref.raise_for_status()
+        path = f"runs/{CHECKPOINT_RUN_ID}/{local.name}"
+        content_url = f"{api}/contents/{path}"
+        existing = requests.get(content_url, headers=headers, params={"ref": CHECKPOINT_BRANCH}, timeout=30)
+        sha = existing.json().get("sha") if existing.status_code == 200 else None
+        if existing.status_code not in (200, 404):
+            existing.raise_for_status()
+        body = {"message": f"checkpoint: {CHECKPOINT_RUN_ID} {name}",
+                "content": base64.b64encode(payload.encode("utf-8")).decode("ascii"),
+                "branch": CHECKPOINT_BRANCH}
+        if sha: body["sha"] = sha
+        written = requests.put(content_url, headers=headers, json=body, timeout=30)
+        written.raise_for_status()
+        print("CHECKPOINT_PERSISTED_TO_GITHUB:", name, "run", CHECKPOINT_RUN_ID, flush=True)
+    except Exception as exc:
+        print("CHECKPOINT_REMOTE_WRITE_WARNING:", name, type(exc).__name__, str(exc)[:220], flush=True)
+
+
 
 def get_json(url: str, **kwargs):
     last = None
@@ -107,121 +191,61 @@ def _gemini_client():
 
 
 def _model_routes(task: str) -> list[tuple[str, str]]:
-    """Small, task-specific Gemini/NVIDIA routes optimized for fast completion."""
-    task = (task or "storyboard").lower()
-    priorities = {
-        "research_review": [("gemini", "gemini-3.5-flash-lite"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
-        "narration": [("gemini", "gemini-3.8-flash"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
-        "storyboard": [("gemini", "gemini-3.8-flash"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
-        "image_prompt": [("gemini", "gemini-3.5-flash-lite"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
-        "image_prompt_review": [("nvidia", "nvidia/nemotron-3.5-super-vl-120b-a12b"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
-        "image_prompt_revision": [("gemini", "gemini-3.5-flash-lite"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
-        "qa": [("nvidia", "nvidia/nemotron-3.5-super-vl-120b-a12b"), ("gemini", "gemini-3.8-flash")],
-    }
-    configured = {
-        "gemini": bool(os.getenv("GEMINI_API_KEY", "").strip()),
-        "nvidia": bool(os.getenv("NVIDIA_API_KEY", "").strip()),
-    }
-    routes = [(provider, model) for provider, model in priorities.get(task, priorities["storyboard"]) if configured[provider]]
-    if not routes:
-        raise RuntimeError("No configured Gemini/NVIDIA model route. Set GEMINI_API_KEY or NVIDIA_API_KEY.")
-    return routes
+    """Use only the two requested Gemini models, always in the same order."""
+    return [
+        ("gemini", "gemini-3.5-flash-lite"),
+        ("gemini", "gemini-3.5-flash"),
+    ]
 
 def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict, str]:
-    """Try task-fit models with no request timeout and immediate error retries.
+    """Retry Lite three times, Flash three times, then repeat the same cycle until success.
 
-    Transient errors get three immediate attempts per model; permanent HTTP errors
-    switch to the next model immediately. After three failures, switch providers.
+    No model is permanently blacklisted. A provider-side 4xx/5xx response does not
+    cause a completed upstream stage to run again; callers checkpoint each stage.
     """
+    if not os.getenv("GEMINI_API_KEY", "").strip():
+        raise RuntimeError("GEMINI_API_KEY is missing; both configured routes use Gemini.")
     routes = _model_routes(task)
-    if not any(os.getenv(name, "").strip() for name in ("GEMINI_API_KEY", "NVIDIA_API_KEY")):
-        raise RuntimeError("No model API key configured: GEMINI_API_KEY or NVIDIA_API_KEY is required.")
-    max_circles = 1  # One bounded pass; do not repeat the full fallback chain.
-    permanently_unavailable = set()
-    for cycle in range(1, max_circles + 1):
-        print(f"MODEL_{label}_CIRCLE_START:", cycle, "of", max_circles, "task", task, "routes", len(routes), flush=True)
+    cycle = 0
+    while True:
+        cycle += 1
+        print(f"MODEL_{label}_CYCLE_START:", cycle, "task", task, "models",
+              ",".join(model for _, model in routes), flush=True)
         for provider, model in routes:
-            if (provider, model) in permanently_unavailable:
-                print("MODEL_ROUTE_SKIPPED_PERMANENTLY_UNAVAILABLE:", provider, model, flush=True)
-                continue
-            if provider == "gemini" and not os.getenv("GEMINI_API_KEY", "").strip():
-                print("MODEL_ROUTE_SKIPPED_NO_KEY:", provider, model, flush=True)
-                continue
-            if provider == "nvidia" and not os.getenv("NVIDIA_API_KEY", "").strip():
-                print("MODEL_ROUTE_SKIPPED_NO_KEY:", provider, model, flush=True)
-                continue
             for attempt in range(1, 4):
                 client = None
                 try:
-                    if provider == "gemini":
-                        client = _gemini_client()
-                        result = client.models.generate_content(
-                            model=model,
-                            contents=prompt,
-                            config=types.GenerateContentConfig(response_mime_type="application/json"),
-                        )
-                        raw = (result.text or "").strip()
-                    else:
-                        if provider == "nvidia":
-                            endpoint = "https://integrate.api.nvidia.com/v1/chat/completions"
-                            api_key = os.environ["NVIDIA_API_KEY"].strip()
-                        else:
-                            raise ValueError(f"Unsupported model provider: {provider}")
-                        response = requests.post(
-                            endpoint,
-                            headers={"Authorization": "Bearer " + api_key,
-                                     "Content-Type": "application/json"},
-                            json={"model": model, "messages": [
-                                {"role": "system", "content": "Return one valid JSON object only. No Markdown fences."},
-                                {"role": "user", "content": prompt}],
-                                "temperature": 0.7, "top_p": 0.9, "max_tokens": 12000,
-                                "response_format": {"type": "json_object"}},
-                        )
-                        response.raise_for_status()
-                        payload = response.json()
-                        raw = str(payload["choices"][0]["message"]["content"] or "").strip()
+                    client = _gemini_client()
+                    result = client.models.generate_content(
+                        model=model, contents=prompt,
+                        config=types.GenerateContentConfig(response_mime_type="application/json"),
+                    )
+                    raw = (result.text or "").strip()
                     if not raw:
                         raise ValueError("Model returned an empty response.")
                     parsed = json.loads(raw)
                     if not isinstance(parsed, dict):
                         raise ValueError("Model response JSON must be an object.")
-                    print(f"MODEL_{label}_SUCCESS:", provider, model, "circle", cycle,
+                    print(f"MODEL_{label}_SUCCESS:", provider, model, "cycle", cycle,
                           "attempt", attempt, "task", task, flush=True)
                     return parsed, model
                 except Exception as exc:
                     response = getattr(exc, "response", None)
                     status = (getattr(response, "status_code", None) or getattr(exc, "code", None)
                               or getattr(exc, "status_code", None) or getattr(exc, "status", None))
-                    try:
-                        status = int(status) if status is not None else None
-                    except (TypeError, ValueError):
-                        status = None
-                    permanent = status in {400, 401, 403, 404, 410}
-                    print(f"MODEL_{label}_FAILED:", provider, model, "circle", cycle,
-                          "attempt", attempt, "of 3", "status", status,
-                          "permanent=", permanent, type(exc).__name__, str(exc)[:220], flush=True)
-                    if permanent:
-                        permanently_unavailable.add((provider, model))
-                        print(f"MODEL_{label}_PERMANENT_ERROR_SKIP_MODEL:", provider, model, status, flush=True)
-                        break
+                    print(f"MODEL_{label}_FAILED:", model, "cycle", cycle, "attempt", attempt,
+                          "of 3", "status", status, type(exc).__name__, str(exc)[:220], flush=True)
                     if attempt < 3:
-                        print(f"MODEL_{label}_IMMEDIATE_RETRY:", provider, model,
-                              "next_attempt", attempt + 1, flush=True)
+                        print(f"MODEL_{label}_IMMEDIATE_RETRY:", model, "next_attempt", attempt + 1, flush=True)
                 finally:
                     if client is not None:
                         close = getattr(client, "close", None)
                         if callable(close):
-                            try:
-                                close()
+                            try: close()
                             except Exception as close_exc:
                                 print("GEMINI_CLIENT_CLOSE_WARNING:", type(close_exc).__name__,
                                       str(close_exc)[:160], flush=True)
-            print(f"MODEL_{label}_SWITCHING_MODEL:", provider, model,
-                  "after failure or 3 failed attempts", flush=True)
-        if cycle < max_circles:
-            print(f"MODEL_{label}_ALL_ROUTES_FAILED_RESTARTING_CIRCLE:", cycle, flush=True)
-    raise RuntimeError(f"All configured model routes failed for {label} after {max_circles} bounded circles.")
-
+            print(f"MODEL_{label}_SWITCHING_MODEL:", model, "after 3 attempts", flush=True)
 
 def review_research(research: dict) -> dict:
     """Review Exa evidence and flag uncertainty without adding unsupported facts."""
@@ -440,40 +464,36 @@ def _normalize_visual_plan(plan: dict) -> dict:
 
 
 def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict:
+    cached = load_checkpoint("visual_plan")
+    if isinstance(cached, dict) and cached.get("scenes"):
+        print("VISUAL_PLAN_SKIPPED: completed checkpoint already exists", flush=True)
+        return cached
     prompt = (
         "आप science Reel के visual director और media researcher हैं। स्वीकृत हिंदी narration बदले बिना 9:16 वीडियो का machine-readable storyboard बनाएं। "
         "हर scene को जरूरत के अनुसार 1-4 छोटे shots में बाँटें। हर scene में scene_no, narration_excerpt, shots और article_screenshot_collage दें। "
-        "हर shot में ये अनिवार्य fields हों: shot_id, script_text (नरेशन का संबंधित अंश), duration_seconds, asset_type (image/video), "
-        "visual_description (फ्रेम में वास्तव में क्या दिखना चाहिए), search_queries (2-4 छोटे और अलग English queries; प्रत्येक 2-6 शब्द), "
-        "preferred_sources (उपयुक्त स्रोत नाम), fallback_queries (कम से कम 2), motion (slow_zoom_in/slow_pan/steady_motion/parallax), overlay_text. "
-        "एक scene के shots अलग-अलग दृश्य/कैमरा एंगल दिखाएँ; केवल एक query को शब्द बदलकर दोहराएँ नहीं। पहले सबसे सटीक वास्तविक फोटो/वीडियो खोजें; "
-        "माइक्रोस्कोपी, उपकरण और शोध परिणामों के लिए NIH, Wikimedia Commons, Openverse, विश्वविद्यालय/शोध संस्थान को प्राथमिकता दें; "
-        "सामान्य लैब फुटेज के लिए Pexels/Pixabay भी लें। शोध का वास्तविक प्रमाण न मिले तो illustrative=true रखें और concept art को वास्तविक फोटो न बताएं। "
-        "किसी वेबसाइट का नाम preferred_sources में होना डाउनलोड/लाइसेंस की गारंटी नहीं है। हर shot की अवधि narration timing के अनुरूप हो। "
-        "article_screenshot_collage केवल तभी true हो जब शोध के मूल लेख को दृश्य प्रमाण के रूप में दिखाना जरूरी हो। "
-        "JSON object लौटाएँ; कोई markdown fence नहीं। Approved script: "+json.dumps(script,ensure_ascii=False)+
-        "\nResearch: "+json.dumps(research,ensure_ascii=False)+
-        (("\nपहली खोज में कम matching media मिले; queries अधिक विशिष्ट और वैकल्पिक बनाएं: "+correction) if correction else "")
+        "हर shot में ये अनिवार्य fields हों: shot_id, script_text, duration_seconds, asset_type (image/video), visual_description, "
+        "search_queries (2-4 छोटे और अलग English queries; प्रत्येक 2-6 शब्द), preferred_sources, fallback_queries (कम से कम 2), "
+        "motion और overlay_text. एक scene के shots अलग-अलग दृश्य/कैमरा एंगल दिखाएँ। पहले सटीक वास्तविक फोटो/वीडियो खोजें; "
+        "शोध का वास्तविक प्रमाण न मिले तो illustrative=true रखें और concept art को वास्तविक फोटो न बताएं। "
+        "JSON object लौटाएँ; कोई markdown fence नहीं। Approved script: " + json.dumps(script, ensure_ascii=False) +
+        "\\nResearch: " + json.dumps(research, ensure_ascii=False) +
+        (("\\nSchema correction: " + correction) if correction else "")
     )
-    last=None
-    for attempt in range(3):
+    last = None
+    for attempt in range(1, 4):
         try:
-            raw,model=_generate_json(prompt,"VISUAL_PLAN",task="storyboard")
-            if isinstance(raw,list): raw={"scenes":raw}
-            if not isinstance(raw,dict): raise ValueError("Storyboard must be a JSON object.")
-            plan=_normalize_visual_plan(raw)
-            plan["model_used"]=model
+            raw, model = _generate_json(prompt, "VISUAL_PLAN", task="storyboard")
+            if isinstance(raw, list): raw = {"scenes": raw}
+            if not isinstance(raw, dict): raise ValueError("Storyboard must be a JSON object.")
+            plan = _normalize_visual_plan(raw)
+            plan["model_used"] = model
+            save_checkpoint("visual_plan", plan)
             return plan
         except Exception as exc:
-            last=exc
-            print("VISUAL_PLAN_VALIDATION_RETRY:",attempt+1,type(exc).__name__,str(exc)[:180],flush=True)
-            if isinstance(exc,RuntimeError) and "All configured model routes failed" in str(exc): break
-            prompt+="\\nSchema correction: every scene needs shots; every shot needs 2-4 short search_queries and required fields."
-            # Retry schema correction immediately; provider-level retry policy is handled above.
-    print("VISUAL_PLAN_LOCAL_FALLBACK_ACTIVATED:",type(last).__name__ if last else "unknown",str(last)[:180] if last else "",flush=True)
-    return _fallback_visual_plan(script,research)
-
-
+            last = exc
+            print("VISUAL_PLAN_VALIDATION_RETRY:", attempt, type(exc).__name__, str(exc)[:180], flush=True)
+            prompt += "\\nSchema correction: every scene needs shots; every shot needs 2-4 short search_queries and required fields."
+    raise RuntimeError("Gemini did not return a valid storyboard after 3 schema-correction prompts; prior checkpoints remain saved.") from last
 
 def load_published_history() -> list[dict]:
     token = os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN", "")
@@ -651,52 +671,56 @@ def qa_script(script: dict, research: dict) -> dict:
 
 
 def discover_unique_script(published_history: list[dict] | None = None) -> tuple[dict, dict]:
+    """Resume the exact current run at its last completed research/script stage."""
     history = published_history or []
-    last = None
-    rejected_candidates = []
-    attempted_branches = set()
-    for attempt in range(5):
+    research = load_checkpoint("exa_research")
+    if research is None:
+        selected_branch = choose_science_branch(history)
+        print("SCIENCE_BRANCH_SELECTED:", selected_branch["science_branch"], "/",
+              selected_branch["science_subbranch"], flush=True)
+        research = exa_topic(
+            [{"topic": x.get("topic", ""), "title": x.get("title", ""),
+              "source_urls": x.get("source_urls", [])} for x in history if isinstance(x, dict)],
+            selected_branch,
+        )
+        save_checkpoint("exa_research", research)
+        (OUT / "exa_research.json").write_text(
+            json.dumps(research, ensure_ascii=False, indent=2), encoding="utf-8")
+    else:
+        print("EXA_RESEARCH_SKIPPED: completed checkpoint already exists", flush=True)
+
+    reviewed = load_checkpoint("reviewed_research")
+    if reviewed is None:
+        reviewed = review_research(research)
+        save_checkpoint("reviewed_research", reviewed)
+    else:
+        print("RESEARCH_REVIEW_SKIPPED: completed checkpoint already exists", flush=True)
+    research = reviewed
+
+    script = load_checkpoint("approved_script")
+    if script is None:
+        script = make_script(research, history)
+        script = qa_script(script, research)
         try:
-            excluded = [{"topic": x.get("topic", ""), "title": x.get("title", ""),
-                         "source_urls": x.get("source_urls", [])}
-                        for x in history if isinstance(x, dict)] + rejected_candidates
-            selected_branch = choose_science_branch(history, attempted_branches)
-            attempted_branches.add(selected_branch["science_branch_id"])
-            print("SCIENCE_BRANCH_SELECTED:", selected_branch["science_branch"], "/", selected_branch["science_subbranch"], flush=True)
-            research = exa_topic(excluded, selected_branch)
-            research = review_research(research)
-            script = make_script(research, history)
-            script = qa_script(script, research)
-            try:
-                record_topic_selection(script)
-            except Exception as history_exc:
-                # A duplicate is a content rejection, not a persistence outage.
-                if "already exists in generated-topic history" in str(history_exc).lower():
-                    raise
-                # A persistence outage must never discard an already researched and QA-approved script.
-                OUT.mkdir(parents=True, exist_ok=True)
-                pending = {
-                    "title": script.get("title", ""),
-                    "topic": script.get("topic", ""),
-                    "source_urls": script.get("source_urls", []),
-                    "error": f"{type(history_exc).__name__}: {str(history_exc)[:300]}",
-                    "status": "history_write_pending",
-                }
-                (OUT / "topic_history_pending.json").write_text(
-                    json.dumps(pending, ensure_ascii=False, indent=2), encoding="utf-8"
-                )
-                script["topic_history_pending"] = True
-                print("TOPIC_HISTORY_WRITE_PENDING_CONTINUING_WITH_APPROVED_SCRIPT:", pending["error"], flush=True)
-            return research, script
-        except Exception as exc:
-            last = exc
-            print("TOPIC_DISCOVERY_RETRY:", attempt + 1, type(exc).__name__, str(exc)[:220], flush=True)
-            if "previously published" in str(exc).lower() or "near-duplicate" in str(exc).lower():
-                rejected_candidates.extend(str(x.get("title", "")) for x in research.get("results", [])
-                                           if x.get("title")) if "research" in locals() else None
-            if attempt < 4:
-                time.sleep(10)
-    raise RuntimeError("Could not discover a new, non-duplicate science topic and valid narration after 5 fresh research rounds.") from last
+            record_topic_selection(script)
+            script["topic_history_recorded"] = True
+        except Exception as history_exc:
+            if "already exists in generated-topic history" in str(history_exc).lower():
+                raise
+            script["topic_history_pending"] = True
+            script["topic_history_error"] = f"{type(history_exc).__name__}: {str(history_exc)[:300]}"
+            pending = {"title": script.get("title", ""), "topic": script.get("topic", ""),
+                       "source_urls": script.get("source_urls", []),
+                       "error": script["topic_history_error"], "status": "history_write_pending"}
+            OUT.mkdir(parents=True, exist_ok=True)
+            (OUT / "topic_history_pending.json").write_text(
+                json.dumps(pending, ensure_ascii=False, indent=2), encoding="utf-8")
+            print("TOPIC_HISTORY_WRITE_PENDING_CONTINUING_WITH_APPROVED_SCRIPT:",
+                  pending["error"], flush=True)
+        save_checkpoint("approved_script", script)
+    else:
+        print("SCRIPT_AND_QA_SKIPPED: completed checkpoint already exists", flush=True)
+    return research, script
 
 def nasa_items(query: str, media_type: str, page: int = 1):
     data = get_json(NASA_SEARCH, params={"q": query, "media_type": media_type, "page_size": 100, "page": page})
@@ -1761,11 +1785,13 @@ def main():
     (OUT / "exa_research.json").write_text(json.dumps(research, ensure_ascii=False, indent=2), encoding="utf-8")
     plan = make_visual_plan(script, research)
     script["visual_plan"] = plan
-    queries = plan.get("image_search_queries", []) + plan.get("video_search_queries", []) + plan.get("fallback_search_queries", [])
-    media = collect_media_for_scenes(script, research)
-    generated = generate_missing_gemini_images(script, media)
-    media.extend(generated)
-    if not media: raise RuntimeError("No usable downloaded or Gemini-generated visual assets are available.")
+    media = load_checkpoint("media_manifest")
+    if media is None:
+        media = collect_media_for_scenes(script, research)
+        save_checkpoint("media_manifest", media)
+    else:
+        print("MEDIA_COLLECTION_SKIPPED: completed checkpoint already exists", flush=True)
+    if not media: raise RuntimeError("No usable downloaded visual assets are available.")
     script["visual_plan"] = plan
     (OUT / "visual_plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
     (OUT / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -1777,7 +1803,6 @@ def main():
         print("SPACE_REEL_READY:", video, flush=True)
     else:
         print("WAITING_FOR_CHATTERBOX_KAGGLE_AUDIO: no Piper fallback; no video published.", flush=True)
-
 
 if __name__ == "__main__":
     try:
