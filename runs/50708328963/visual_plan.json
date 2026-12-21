@@ -1,0 +1,626 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि वर्तमान कृत्रिम बुद्धिमत्ता मॉडल सबसे ज्यादा ऊर्जा किस काम में खर्च करते हैं?",
+      "article_screenshot_collage": "https://www.nature.com/articles/s43588-026-01089-4/figures/1",
+      "shots": [
+        {
+          "shot_id": "s1_1",
+          "script_text": "क्या आप जानते हैं कि वर्तमान कृत्रिम बुद्धिमत्ता मॉडल",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "A glowing digital human brain hologram glowing with electrical pulses representing artificial intelligence data processing.",
+          "search_queries": [
+            "AI neural network glowing brain",
+            "artificial intelligence data processing animation"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "digital brain glowing animation",
+            "AI technology abstract visualization"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "AI Energy Crisis"
+        },
+        {
+          "shot_id": "s1_2",
+          "script_text": "सबसे ज्यादा ऊर्जा किस काम में खर्च करते हैं?",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Infrared thermal image of computer server racks flashing bright red and orange to show extreme heat and power consumption.",
+          "search_queries": [
+            "server rack thermal imaging",
+            "datacenter high energy consumption heat"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "server room thermal camera",
+            "datacenter power consumption heat"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "High Power Usage"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "AI neural network glowing brain",
+      "alternate_search_queries": [
+        "artificial intelligence data processing animation"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "आधुनिक बड़े भाषा मॉडल अपनी कार्यप्रणाली के दौरान लगातार भारी मात्रा में मैट्रिक्स गुणा यानी मैट्रिक्स मल्टिप्लिकेशन करते हैं।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s43588-026-01089-4/figures/1",
+      "shots": [
+        {
+          "shot_id": "s2_1",
+          "script_text": "आधुनिक बड़े भाषा मॉडल अपनी कार्यप्रणाली के दौरान",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Complex lines of computer code scrolling rapidly on multiple dark computer monitors in a software developer lab.",
+          "search_queries": [
+            "coding scrolling on screen",
+            "large language model code stream"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "programming code scrolling background",
+            "software development computer screen"
+          ],
+          "motion": "Static",
+          "overlay_text": "Large Language Models"
+        },
+        {
+          "shot_id": "s2_2",
+          "script_text": "लगातार भारी मात्रा में मैट्रिक्स गुणा यानी मैट्रिक्स मल्टिप्लिकेशन करते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Digital grid of numbers and mathematical matrices multiplying rapidly with flashing neon lines.",
+          "search_queries": [
+            "matrix multiplication math grid",
+            "numerical matrix computation animation"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "abstract matrix numbers grid",
+            "math data processing animation"
+          ],
+          "motion": "Fast zoom",
+          "overlay_text": "Matrix Multiplication (MatMul)"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "coding scrolling on screen",
+      "alternate_search_queries": [
+        "large language model code stream"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "जैसे जैसे ये मॉडल आकार में बड़े होते जाते हैं इनकी कंप्यूटिंग और मेमोरी की मांग बहुत अधिक बढ़ती जाती है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s43588-026-01089-4/figures/1",
+      "shots": [
+        {
+          "shot_id": "s3_1",
+          "script_text": "जैसे जैसे ये मॉडल आकार में बड़े होते जाते हैं",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "3D graphic representation of expanding neural network layers growing larger and more complex.",
+          "search_queries": [
+            "expanding neural network layers",
+            "growing AI model architecture"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "neural network node expansion",
+            "complex AI system graph"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "Scaling Up Models"
+        },
+        {
+          "shot_id": "s3_2",
+          "script_text": "इनकी कंप्यूटिंग और मेमोरी की मांग बहुत अधिक बढ़ती जाती है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Close-up of computer RAM memory sticks glowing with data transfer light bars inside a high-end server.",
+          "search_queries": [
+            "computer memory ram sticks glowing",
+            "high performance computing memory slots"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "server RAM memory modules",
+            "computer hardware memory lighting"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "High Memory Demand"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "expanding neural network layers",
+      "alternate_search_queries": [
+        "growing AI model architecture"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "हाल ही में नेचर कम्प्यूटेशनल साइंस में प्रकाशित एक नए शोध में वैज्ञानिकों ने इस समस्या का एक अनूठा समाधान खोज निकाला है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s43588-026-01089-4/figures/1",
+      "shots": [
+        {
+          "shot_id": "s4_1",
+          "script_text": "हाल ही में नेचर कम्प्यूटेशनल साइंस में प्रकाशित एक नए शोध में",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Digital tablet screen displaying the Nature Computational Science academic journal homepage featuring a scientific paper.",
+          "search_queries": [
+            "Nature Computational Science journal website",
+            "scientific research paper on tablet"
+          ],
+          "preferred_sources": [
+            "Nature",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "academic research journal article screen",
+            "scientific publication reading"
+          ],
+          "motion": "Static",
+          "overlay_text": "Nature Computational Science"
+        },
+        {
+          "shot_id": "s4_2",
+          "script_text": "वैज्ञानिकों ने इस समस्या का एक अनूठा समाधान खोज निकाला है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Diverse team of tech researchers collaborating around a glowing digital display showing advanced algorithm charts.",
+          "search_queries": [
+            "scientists collaborating on computer",
+            "researchers analyzing algorithm data"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "tech research team working",
+            "scientists looking at screen"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "A Unique Solution"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Nature Computational Science journal website",
+      "alternate_search_queries": [
+        "scientific research paper on tablet"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "शोधकर्ताओं ने साबित कर दिया है कि बड़े भाषा मॉडल को काम करने के लिए मैट्रिक्स गुणा की कोई आवश्यकता नहीं है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s43588-026-01089-4/figures/1",
+      "shots": [
+        {
+          "shot_id": "s5_1",
+          "script_text": "शोधकर्ताओं ने साबित कर दिया है कि",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Data scientist pointing at complex flowchart diagrams on a glass whiteboard in a modern laboratory.",
+          "search_queries": [
+            "scientist pointing at whiteboard equations",
+            "researcher explaining diagram on glass"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "explaining scientific data on board",
+            "research presentation whiteboard"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "MatMul-Free Breakthrough"
+        },
+        {
+          "shot_id": "s5_2",
+          "script_text": "बड़े भाषा मॉडल को काम करने के लिए मैट्रिक्स गुणा की कोई आवश्यकता नहीं है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Abstract concept graphic showing matrix multiplication mathematical symbols being crossed out with a glowing green checkmark.",
+          "search_queries": [
+            "mathematical equation crossed out checkmark",
+            "MatMul free model concept graphic"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "math formula cancelled concept",
+            "equation elimination diagram"
+          ],
+          "motion": "Static",
+          "overlay_text": "Zero Matrix Multiplication"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "scientist pointing at whiteboard equations",
+      "alternate_search_queries": [
+        "researcher explaining diagram on glass"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "वैज्ञानिक दल ने दो दशमलव सात अरब पैरामीटर तक के ऐसे मॉडल तैयार किए हैं जो इस जटिल प्रक्रिया के बिना भी पारंपरिक मॉडल की तरह बेहतरीन प्रदर्शन करने में सक्षम हैं।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s43588-026-01089-4/figures/1",
+      "shots": [
+        {
+          "shot_id": "s6_1",
+          "script_text": "वैज्ञानिक दल ने दो दशमलव सात अरब पैरामीटर तक के ऐसे मॉडल तैयार किए हैं",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "High-tech computer performance benchmark graphs displayed on a dark monitoring screen showing 2.7 billion parameter models.",
+          "search_queries": [
+            "AI model parameter benchmark graph",
+            "large language model performance chart"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "computer performance charts data",
+            "AI benchmark statistics screen"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "2.7 Billion Parameters"
+        },
+        {
+          "shot_id": "s6_2",
+          "script_text": "जो इस जटिल प्रक्रिया के बिना भी पारंपरिक मॉडल की तरह बेहतरीन प्रदर्शन करने में सक्षम हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Smooth glowing network lines pulsing efficiently with high speed data transfer without lag.",
+          "search_queries": [
+            "fast data transmission network glowing",
+            "efficient neural network processing"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "fast digital network pulses",
+            "smooth data flow animation"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "Equivalent Performance"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "AI model parameter benchmark graph",
+      "alternate_search_queries": [
+        "large language model performance chart"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "जब इन नए मॉडलों को विशेष न्यूरोमॉर्फिक हार्डवेयर पर तैनात किया गया तब उन्होंने पारंपरिक मॉडल की तुलना में उल्लेखनीय रूप से कम ऊर्जा का उपयोग किया।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s43588-026-01089-4/figures/1",
+      "shots": [
+        {
+          "shot_id": "s7_1",
+          "script_text": "जब इन नए मॉडलों को विशेष न्यूरोमॉर्फिक हार्डवेयर पर तैनात किया गया",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Close-up macro photo of a neuromorphic computer chip circuit board with biological brain-inspired architecture.",
+          "search_queries": [
+            "neuromorphic hardware microchip close up",
+            "brain inspired computer chip architecture"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "advanced microchip processor macro",
+            "neuromorphic processor hardware"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "Neuromorphic Hardware"
+        },
+        {
+          "shot_id": "s7_2",
+          "script_text": "तब उन्होंने पारंपरिक मॉडल की तुलना में उल्लेखनीय रूप से कम ऊर्जा का उपयोग किया।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Low power green glowing indicator lights on an advanced hardware circuit board demonstrating energy efficiency.",
+          "search_queries": [
+            "low energy green indicator hardware",
+            "energy efficient electronics server"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "green power efficiency led lights",
+            "low power computer hardware"
+          ],
+          "motion": "Static",
+          "overlay_text": "Significantly Less Energy"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "neuromorphic hardware microchip close up",
+      "alternate_search_queries": [
+        "brain inspired computer chip architecture"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "ग्राफिक्स प्रोसेसिंग यूनिट पर परीक्षण के दौरान अनुकूलित कार्यान्वयन ने प्रशिक्षण के समय मेमोरी के उपयोग में काफी कमी दर्ज की।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s43588-026-01089-4/figures/1",
+      "shots": [
+        {
+          "shot_id": "s8_1",
+          "script_text": "ग्राफिक्स प्रोसेसिंग यूनिट पर परीक्षण के दौरान",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Modern high-end graphics processing unit GPU installed inside a powerful computer rig with cooling fans.",
+          "search_queries": [
+            "computer graphics processing unit GPU hardware",
+            "GPU cooling fan computer hardware"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "graphics card installed in PC",
+            "GPU hardware server component"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "Graphics Processing Unit (GPU)"
+        },
+        {
+          "shot_id": "s8_2",
+          "script_text": "अनुकूलित कार्यान्वयन ने प्रशिक्षण के समय मेमोरी के उपयोग में काफी कमी दर्ज की।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Data analysis dashboard graph showing a sharp downward trend line representing reduced memory usage.",
+          "search_queries": [
+            "data dashboard chart decreasing metrics",
+            "memory usage reduction graph"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "analytics graph showing reduction",
+            "computer monitoring software metrics"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "Lower Memory Usage"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "computer graphics processing unit GPU hardware",
+      "alternate_search_queries": [
+        "GPU cooling fan computer hardware"
+      ]
+    },
+    {
+      "scene_no": 9,
+      "narration_excerpt": "इसके अलावा मल्टी-चिप न्यूरोमॉर्फिक प्रणाली पर चलाने पर इन मॉडलों ने तेज गति से डेटा उत्पन्न किया और पारंपरिक बेसलाइन की तुलना में बेहद कम ऊर्जा खपत की।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s43588-026-01089-4/figures/1",
+      "shots": [
+        {
+          "shot_id": "s9_1",
+          "script_text": "इसके अलावा मल्टी-चिप न्यूरोमॉर्फिक प्रणाली पर चलाने पर",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Multi-chip neuromorphic hardware processor system connected with intricate optical fiber wiring.",
+          "search_queries": [
+            "multi-chip neuromorphic processor system",
+            "advanced computer chip array wiring"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "hardware multi chip server unit",
+            "neuromorphic circuit board system"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "Multi-Chip System"
+        },
+        {
+          "shot_id": "s9_2",
+          "script_text": "इन मॉडलों ने तेज गति से डेटा उत्पन्न किया और पारंपरिक बेसलाइन की तुलना में बेहद कम ऊर्जा खपत की।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "High speed data streams rushing through fiber optic cables with brilliant blue and purple flashes.",
+          "search_queries": [
+            "high speed data throughput fiber optics",
+            "fast data generation glowing streams"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "fiber optic speed light animation",
+            "fast data processing glowing effect"
+          ],
+          "motion": "Fast zoom",
+          "overlay_text": "High Throughput, Low Power"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "multi-chip neuromorphic processor system",
+      "alternate_search_queries": [
+        "advanced computer chip array wiring"
+      ]
+    },
+    {
+      "scene_no": 10,
+      "narration_excerpt": "यह तकनीक भविष्य में ऊर्जा कुशल और तेज कृत्रिम बुद्धिमत्ता प्रणालियों के विकास का मार्ग प्रशस्त करती है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s43588-026-01089-4/figures/1",
+      "shots": [
+        {
+          "shot_id": "s10_1",
+          "script_text": "यह तकनीक भविष्य में ऊर्जा कुशल और तेज कृत्रिम बुद्धिमत्ता",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Futuristic clean energy city skyline glowing with green digital lights representing sustainable AI technology.",
+          "search_queries": [
+            "futuristic green energy smart city",
+            "sustainable technology digital city animation"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "green tech futuristic city animation",
+            "sustainable AI future concept"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "Energy Efficient Future"
+        },
+        {
+          "shot_id": "s10_2",
+          "script_text": "प्रणालियों के विकास का मार्ग प्रशस्त करती है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Abstract futuristic highway made of glowing light particles leading towards a bright horizon.",
+          "search_queries": [
+            "futuristic highway glowing light path",
+            "pathway to future technology innovation"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "futuristic digital pathway concept",
+            "innovation road forward graphics"
+          ],
+          "motion": "Static",
+          "overlay_text": "Next-Gen AI Systems"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "futuristic green energy smart city",
+      "alternate_search_queries": [
+        "sustainable technology digital city animation"
+      ]
+    },
+    {
+      "scene_no": 11,
+      "narration_excerpt": "हालांकि यह तकनीक अभी शुरुआती चरण में है लेकिन इसके परिणाम आने वाले समय में कंप्यूटिंग की दुनिया बदलने की पूरी क्षमता रखते हैं।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s43588-026-01089-4/figures/1",
+      "shots": [
+        {
+          "shot_id": "s11_1",
+          "script_text": "हालांकि यह तकनीक अभी शुरुआती चरण में है",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Close-up of a microchip prototype in a cleanroom laboratory with a researcher examining it through a microscope.",
+          "search_queries": [
+            "microchip prototype in cleanroom laboratory",
+            "scientist examining semiconductor chip early stage"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "laboratory chip testing early phase",
+            "semiconductor R&D cleanroom"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "Early Stage Research"
+        },
+        {
+          "shot_id": "s11_2",
+          "script_text": "लेकिन इसके परिणाम आने वाले समय में कंप्यूटिंग की दुनिया बदलने की पूरी क्षमता रखते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Dynamic transforming geometric digital globe spinning and glowing brightly to show global technological revolution.",
+          "search_queries": [
+            "digital globe spinning technological revolution",
+            "futuristic computing world transformation animation"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "global tech transformation animation",
+            "future computing revolution graphic"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "Changing Computing Forever"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "microchip prototype in cleanroom laboratory",
+      "alternate_search_queries": [
+        "scientist examining semiconductor chip early stage"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "server rack thermal imaging",
+    "expanding neural network layers",
+    "computer memory ram sticks glowing",
+    "Nature Computational Science journal website",
+    "mathematical equation crossed out checkmark",
+    "AI model parameter benchmark graph",
+    "neuromorphic hardware microchip close up",
+    "computer graphics processing unit GPU hardware",
+    "multi-chip neuromorphic processor system",
+    "futuristic highway glowing light path",
+    "microchip prototype in cleanroom laboratory"
+  ],
+  "video_search_queries": [
+    "AI neural network glowing brain",
+    "coding scrolling on screen",
+    "matrix multiplication math grid",
+    "scientists collaborating on computer",
+    "scientist pointing at whiteboard equations",
+    "fast data transmission network glowing",
+    "low energy green indicator hardware",
+    "data dashboard chart decreasing metrics",
+    "high speed data throughput fiber optics",
+    "futuristic green energy smart city",
+    "digital globe spinning technological revolution"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
