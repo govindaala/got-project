@@ -1,0 +1,35 @@
+{
+  "topic": "MatMul-free language modeling on neuromorphic hardware",
+  "title": "बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत",
+  "narration": "क्या आप जानते हैं कि वर्तमान कृत्रिम बुद्धिमत्ता मॉडल सबसे ज्यादा ऊर्जा किस काम में खर्च करते हैं? आधुनिक बड़े भाषा मॉडल अपनी कार्यप्रणाली के दौरान लगातार भारी मात्रा में मैट्रिक्स गुणा यानी मैट्रिक्स मल्टिप्लिकेशन करते हैं। जैसे जैसे ये मॉडल आकार में बड़े होते जाते हैं इनकी कंप्यूटिंग और मेमोरी की मांग बहुत अधिक बढ़ती जाती है। हाल ही में नेचर कम्प्यूटेशनल साइंस में प्रकाशित एक नए शोध में वैज्ञानिकों ने इस समस्या का एक अनूठा समाधान खोज निकाला है। शोधकर्ताओं ने साबित कर दिया है कि बड़े भाषा मॉडल को काम करने के लिए मैट्रिक्स गुणा की कोई आवश्यकता नहीं है। वैज्ञानिक दल ने दो दशमलव सात अरब पैरामीटर तक के ऐसे मॉडल तैयार किए हैं जो इस जटिल प्रक्रिया के बिना भी पारंपरिक मॉडल की तरह बेहतरीन प्रदर्शन करने में सक्षम हैं। जब इन नए मॉडलों को विशेष न्यूरोमॉर्फिक हार्डवेयर पर तैनात किया गया तब उन्होंने पारंपरिक मॉडल की तुलना में उल्लेखनीय रूप से कम ऊर्जा का उपयोग किया। ग्राफिक्स प्रोसेसिंग यूनिट पर परीक्षण के दौरान अनुकूलित कार्यान्वयन ने प्रशिक्षण के समय मेमोरी के उपयोग में काफी कमी दर्ज की। इसके अलावा मल्टी-चिप न्यूरोमॉर्फिक प्रणाली पर चलाने पर इन मॉडलों ने तेज गति से डेटा उत्पन्न किया और पारंपरिक बेसलाइन की तुलना में बेहद कम ऊर्जा खपत की। यह तकनीक भविष्य में ऊर्जा कुशल और तेज कृत्रिम बुद्धिमत्ता प्रणालियों के विकास का मार्ग प्रशस्त करती है। हालांकि यह तकनीक अभी शुरुआती चरण में है लेकिन इसके परिणाम आने वाले समय में कंप्यूटिंग की दुनिया बदलने की पूरी क्षमता रखते हैं।",
+  "caption": "मैट्रिक्स गुणा के बिना चलने वाले नए एआई मॉडल बचाएंगे भारी बिजली। जानिए कैसे न्यूरोमॉर्फिक हार्डवेयर पर आधारित यह तकनीक भविष्य के कंप्यूटरों की कार्यक्षमता और ऊर्जा बचत को पूरी तरह बदल सकती है। आपकी इस नई तकनीक के बारे में क्या राय है? कमेंट में बताएं।",
+  "hashtags": [
+    "#ArtificialIntelligence",
+    "#NeuromorphicComputing",
+    "#MachineLearning",
+    "#TechNews",
+    "#FutureTech",
+    "#ComputerScience"
+  ],
+  "seo_keywords": [
+    "MatMul-free language models",
+    "neuromorphic hardware",
+    "artificial intelligence research",
+    "energy efficient AI",
+    "large language models",
+    "Nature Computational Science",
+    "कंप्यूटेशनल विज्ञान",
+    "कृत्रिम बुद्धिमत्ता"
+  ],
+  "source_notes": "Rui-Jie Zhu et al. published in Nature Computational Science on 16 December 2026 regarding scalable MatMul-free language modeling on neuromorphic hardware.",
+  "source_urls": [
+    "https://www.nature.com/articles/s43588-026-01089-4"
+  ],
+  "visual_search_queries": [],
+  "science_branch_id": "interdisciplinary_emerging",
+  "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+  "science_subbranch": "कम्प्यूटेशनल विज्ञान",
+  "model_used": "gemini-3.5-flash-lite",
+  "narration_word_count": 253,
+  "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words"
+}
