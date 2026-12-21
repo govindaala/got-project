@@ -946,6 +946,19 @@
         "https://www.nature.com/articles/s41467-026-81273-2"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार",
+      "topic_category": "घूंटरू सुअर का जीनोम डिकोड",
+      "science_branch_id": "agriculture_food",
+      "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+      "science_subbranch": "पशु आनुवंशिकी",
+      "title": "भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार",
+      "selected_at": "2026-12-21T12:40:01.356874+00:00",
+      "source_urls": [
+        "https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
