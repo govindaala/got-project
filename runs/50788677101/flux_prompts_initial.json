@@ -1,0 +1,69 @@
+{
+  "result": {
+    "visual_style": "clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, clear 3D illustrative scenes, full-bleed vertical 9:16 framing, no text of any kind, no cinematic styling, flat even explanatory lighting, restrained educational color palette",
+    "continuity_guide": "Maintain a consistent matte 3D educational infographic aesthetic across all shots, utilizing a restrained color palette of slate gray, soft blue, muted teal, and warm terracotta accents. Ensure all elements are presented as clean isometric or orthographic 3D models with smooth matte surfaces, soft ambient occlusion lighting, and no lens flares, post-processing filters, or text overlays.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot1",
+        "image_prompt": "A clean 3D educational isometric diagram featuring an artificial neural network with glowing nodes and interconnecting pathways in a vertical 9:16 framing. The foreground shows neatly arranged computational nodes pausing and stuttering during data updates, rendered with matte surfaces in slate gray and muted teal against a solid neutral white background. The midground exhibits data packets freezing mid-flow across geometric paths, while the background maintains a minimalist clean surface. The lighting is bright, even, and diffuse, casting soft contact shadows with no dramatic rim lighting or cinematic effects, ensuring an objective scientific infographic appearance."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot2",
+        "image_prompt": "An abstract 3D cutaway cross-section illustrating internal model dynamics and data flow inside a stylized processor block within a vertical 9:16 composition. The foreground displays structured pathways where internal data currents flow through matte gray and soft blue channels. The midground reveals micro-architectural feedback loops moving in rhythmic patterns, while the background remains an uncluttered solid white plane. The lighting is completely flat and evenly distributed across all surfaces, utilizing a restrained educational palette without any glossy reflections, photorealistic textures, or textual elements."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot1",
+        "image_prompt": "A scientific 3D educational visualization of human brain connectomics and dynamic electrical impulses firing across neural pathways in a vertical 9:16 full-bleed frame. The foreground showcases a stylized cutaway section of neural bundles with matte terracotta and soft blue nodes firing structured signals. The midground depicts dense interconnecting networks transitioning smoothly near a phase boundary, set against a pristine matte background. The lighting is soft, even, and explanatory, avoiding any cinematic contrast or glare, maintaining clean 3D infographic conventions throughout."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot2",
+        "image_prompt": "A clean 3D isometric diagram depicting the critical dynamics framework within deep neural networks, tailored for a vertical 9:16 framing. The foreground highlights structured layers of artificial neurons aligning precisely along a central equilibrium axis. The midground presents geometric vector flows connecting different network tiers using matte surfaces in muted teal and soft gray. The background is a stark, clean, neutral white plane. The lighting is completely even and shadow-diffused, ensuring a clear educational presentation with zero text or photorealistic effects."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot1",
+        "image_prompt": "A 3D educational data analysis graph showing performance metrics across eighty pretrained deep learning models over a decade, rendered in a vertical 9:16 composition. The foreground features ascending geometric columns with matte surfaces in slate gray and soft terracotta representing historical model iterations. The midground displays a structured grid mapping performance trends over time against a clean white background. The lighting is simple, even, and overhead, producing uniform illumination across all matte bars with no lens flares or decorative elements."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot2",
+        "image_prompt": "A 3D isometric animation frame showing network nodes aligning closer to a critical equilibrium point on a scientific grid within a vertical 9:16 layout. The foreground displays scattered computational nodes converging systematically toward a central glowing convergence line. The midground consists of clean geometric coordinate axes rendered in matte gray and muted teal against a solid background. The lighting is flat, bright, and completely uniform, providing a clear pedagogical view without any cinematic grading or textual labels."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot1",
+        "image_prompt": "A performance curve chart rendered as a clean 3D educational infographic in a vertical 9:16 frame, illustrating model accuracy spikes near criticality. The foreground presents a smooth, matte-finished mathematical curve rising sharply in soft blue against a neutral white grid. The midground shows structured data point markers clustered near the optimal phase boundary. The background is completely clean and uncluttered. The lighting is even and diffuse across all surfaces, avoiding shadows or highlights that would distract from the functional diagrammatic design."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot2",
+        "image_prompt": "A scientific 3D plot illustrating enhanced learning speed and accuracy during critical dynamics training, set in a vertical 9:16 composition. The foreground features interconnected modular network blocks with matte terracotta and soft teal surfaces exhibiting synchronized activity waves. The midground displays parallel data progression streams moving upward along a structured axis against a neutral white background. The lighting is simple, flat, and shadowless, maintaining a clean educational infographic aesthetic with zero typography or realistic textures."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot1",
+        "image_prompt": "An abstract 3D visualization of synthetic data generation and models drifting away from a stable critical equilibrium, composed in a vertical 9:16 layout. The foreground shows geometric network clusters separating and dispersing across matte gray coordinate planes. The midground reveals divergent vector lines moving away from a central stability zone against a clean white background. The lighting is even and explanatory, casting soft diffuse tones across all matte surfaces without any cinematic effects, film grain, or embedded text."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot2",
+        "image_prompt": "A 3D educational graph highlighting model collapse and performance degradation when network dynamics depart from criticality, framed in vertical 9:16. The foreground features descending geometric performance bars rendered in muted terracotta and slate gray. The midground presents a structural degradation pathway on a clean isometric grid against a neutral white background. The lighting is flat, bright, and uniform, ensuring that every structural element is clearly visible with no dramatic contrast or decorative visual embellishments."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_shot1",
+        "image_prompt": "A balanced neural network structure working harmoniously with dynamic energy flows in a 3D simulation, presented in vertical 9:16 full-bleed format. The foreground highlights an intricate cutaway cross-section of interconnected nodes with matte surfaces in soft blue and muted teal. The midground shows steady, orderly energy streams circulating evenly throughout the architectural framework against a solid neutral white background. The lighting is simple, even, and diffuse, producing a clean educational infographic style free of cinematic lighting or labels."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_shot2",
+        "image_prompt": "A futuristic resilient smart AI ecosystem graphic representing stable and robust future technology, rendered as a clean 3D isometric diagram in vertical 9:16. The foreground displays an interconnected, robust cluster of geometric nodes in matte slate gray and soft terracotta locked in a stable equilibrium. The midground features harmonious organizational layers supporting structured pathways against a minimalist white background. The lighting is completely flat and explanatory, ensuring an objective, professional scientific presentation without any text or cinematic styles."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
