@@ -1,0 +1,1402 @@
+{
+  "script": {
+    "topic": "नया द्वीप जंगल और पक्षी संरक्षण",
+    "title": "कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी",
+    "narration": "क्या आप जानते हैं कि इंसानों द्वारा लगाए गए शुरुआती पेड़ों के बाद, प्रकृति खुद कैसे एक विशाल और घना जंगल तैयार कर देती है? हाल ही में शेफ़ील्ड विश्वविद्यालय और ज़ूलॉजिकल सोसाइटी ऑफ़ लंदन के वैज्ञानिकों ने इस दिलचस्प विषय पर एक नया अध्ययन किया है। शोधकर्ताओं ने पाया कि न्युज़ीलैंड के टिरिटी मटांगी द्वीप पर करीब चालीस साल पहले वालंटियरों ने लगभग दो लाख अस्सी हज़ार पेड़ और झाड़ियाँ लगाई थीं। इसके बाद पक्षियों द्वारा बीजों के फैलाव जैसी प्राकृतिक प्रक्रियाओं ने इस इलाके को एक घने जंगल में बदल दिया। अध्ययन के अनुसार इस नए जंगल का ऊपरी हिस्सा अब मूल रूप से लगाए गए पेड़ों से केवल सात प्रतिशत ही मेल खाता है। वैज्ञानिकों ने यह भी पाया कि इस तरह बने ऊँचे और घने प्राकृतिक जंगल की वजह से वहाँ के संकटग्रस्त हीही पक्षी अधिक अंडे देने और अपने चूजों को सुरक्षित पालने में कामयाब हो रहे हैं। इस शोध से यह संकेत मिलता है कि बड़े पैमाने पर पर्यावरण सुधार के लिए हर तरह की मूल प्रजाति के पौधे खुद लगाना ज़रूरी नहीं है। शुरुआत में कुछ मज़दूरी और तेज़ी से बढ़ने वालेnative पेड़ लगाकर और बाद में प्राकृतिक बहाली को सुरक्षा देकर, प्रकृति खुद इस काम को पूरा कर सकती है। यह खोज हमें यह सिखाती है कि जंगल बचाने और बढ़ाने में प्राकृतिक तौर-तरीके कितने असरदार साबित हो सकते हैं।",
+    "caption": "क्या प्राकृतिक तरीकों से जंगल खुद अपनी पुरानी रौनक वापस पा सकते हैं? जानिए कैसे न्युज़ीलैंड में प्राकृतिक रूप से विकसित हुए घने जंगलों ने संकटग्रस्त हीही पक्षियों की आबादी को बचाने में मदद की है। सरल हिंदी में जानिए इस ताज़ा वैज्ञानिक अध्ययन के मुख्य निष्कर्ष और पर्यावरण संरक्षण की नई उम्मीद।",
+    "hashtags": [
+      "#सरकषणवजञन",
+      "#परयवरण",
+      "#वनरकषण",
+      "#जववजञन",
+      "#nature",
+      "#conservation",
+      "#science"
+    ],
+    "seo_keywords": [
+      "संरक्षण विज्ञान",
+      "प्राकृतिक जंगल",
+      "पक्षी संरक्षण",
+      "पर्यावरण बहाली",
+      "टिरिटी मटांगी द्वीप"
+    ],
+    "source_notes": "University of Sheffield and ZSL study published in December 2026 regarding natural forest regeneration and endangered bird populations.",
+    "source_urls": [
+      "https://sheffield.ac.uk/news/endangered-birds-thrive-nature-boosts-decades-long-new-zealand-reforestation-project"
+    ],
+    "visual_search_queries": [],
+    "science_branch_id": "natural_sciences",
+    "science_branch": "प्राकृतिक विज्ञान",
+    "science_subbranch": "संरक्षण विज्ञान",
+    "model_used": "gemini-3.5-flash-lite",
+    "narration_word_count": 228,
+    "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "verdict": "The script is factually accurate, directly supported by the provided research and model review, coherent in Hindi, and does not exaggerate or overstate uncertainty.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_recorded": true,
+    "visual_plan": {
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "क्या आप जानते हैं कि इंसानों द्वारा लगाए गए शुरुआती पेड़ों के बाद, प्रकृति खुद कैसे एक विशाल और घना जंगल तैयार कर देती है?",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1511497584788-876761142212?auto=format&fit=crop&w=800&q=80",
+          "shots": [
+            {
+              "shot_id": "shot_1_1",
+              "script_text": "क्या आप जानते हैं कि इंसानों द्वारा लगाए गए शुरुआती पेड़ों के बाद,",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "A close-up shot of young tree saplings planted in rich soil in a forest.",
+              "search_queries": [
+                "planted tree saplings soil",
+                "young forest plantation ground"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pexels"
+              ],
+              "fallback_queries": [
+                "forest tree planting",
+                "nature sapling growth"
+              ],
+              "motion": "Slow zoom in",
+              "overlay_text": "प्राकृतिक जंगल का रहस्य",
+              "image_prompt": "A clean 3D educational close-up shot of young tree saplings planted carefully in rich, dark brown soil inside a controlled experimental forest plot. The foreground features detailed green leaves on slender stems, the midground displays moist soil beds with soft organic textures, and the background shows a blurred green nursery boundary. The lighting is bright, even, and diffuse without harsh shadows. The color palette consists of natural earthy browns and vibrant matte greens, rendered in a clean 3D illustrative style optimized for vertical 9:16 framing with absolutely no text, letters, or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_1_2",
+              "script_text": "प्रकृति खुद कैसे एक विशाल और घना जंगल तैयार कर देती है?",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "A wide drone shot revealing a vast, dense, green forest canopy stretching over hills.",
+              "search_queries": [
+                "dense green forest drone",
+                "vast natural canopy aerial"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pexels"
+              ],
+              "fallback_queries": [
+                "lush green forest",
+                "natural jungle aerial view"
+              ],
+              "motion": "Pan forward",
+              "overlay_text": "प्रकृति की खुद की बहाली",
+              "image_prompt": "A clean 3D educational wide drone-style aerial shot revealing a vast, dense, green forest canopy stretching across rolling hills and valleys. The foreground features the upper layer of closely packed tree crowns, the midground displays rolling forested terrain under gentle daylight, and the background shows distant misty horizon lines. The lighting is even and natural, casting soft ambient illumination over the entire landscape. The color palette relies on muted matte greens and earthy tones, presented in a clean 3D illustrative format with vertical 9:16 framing and no text, numbers, or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "planted tree saplings soil",
+          "alternate_search_queries": [
+            "young forest plantation ground"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "हाल ही में शेफ़ील्ड विश्वविद्यालय और ज़ूलॉजिकल सोसाइटी ऑफ़ लंदन के वैज्ञानिकों ने इस दिलचस्प विषय पर एक नया अध्ययन किया है।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80",
+          "shots": [
+            {
+              "shot_id": "shot_2_1",
+              "script_text": "हाल ही में शेफ़ील्ड विश्वविद्यालय और ज़ूलॉजिकल सोसाइटी ऑफ़ लंदन के वैज्ञानिकों ने",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "A scientist in a laboratory studying ecological samples and data on a screen.",
+              "search_queries": [
+                "scientist studying ecology data",
+                "researchers examining forest study"
+              ],
+              "preferred_sources": [
+                "University Research Archives",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "biology research lab",
+                "environmental scientist working"
+              ],
+              "motion": "Subtle push in",
+              "overlay_text": "नया वैज्ञानिक अध्ययन",
+              "image_prompt": "A clean 3D educational medium shot of a scientific researcher in a modern laboratory setting examining ecological data and forest models. The foreground includes a stylized desk with scientific instruments, the midground features a focused scientist analyzing a digital display, and the background shows clean laboratory shelves with research equipment. The lighting is bright, even, and shadowless, highlighting the matte surfaces of the instruments and room. The color palette uses soft blues, grays, and natural wood tones, built in a clean 3D illustrative style for vertical 9:16 framing without any text or symbols. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_2_2",
+              "script_text": "इस दिलचस्प विषय पर एक नया अध्ययन किया है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "A close-up of a scientific research paper or article on forest regeneration.",
+              "search_queries": [
+                "scientific research document",
+                "ecology study publication paper"
+              ],
+              "preferred_sources": [
+                "University Sheffield News",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "research study report",
+                "scientific journal page"
+              ],
+              "motion": "Static with slight pan",
+              "overlay_text": "शेफ़ील्ड और ZSL शोध",
+              "image_prompt": "A clean 3D educational close-up shot focusing on a stylized scientific research report detailing forest regeneration and ecosystem metrics. The foreground displays clean paper pages with abstract graphical patterns, the midground features organized data layouts without legible text, and the background shows a neat wooden desktop surface. The lighting is even and flat, designed for educational clarity. The color palette employs muted off-whites, grays, and subtle greens, rendered in a clean 3D illustrative design with vertical 9:16 framing and absolute absence of text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "scientist studying ecology data",
+          "alternate_search_queries": [
+            "researchers examining forest study"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "शोधकर्ताओं ने पाया कि न्युज़ीलैंड के टिरिटी मटांगी द्वीप पर करीब चालीस साल पहले वालंटियरों ने लगभग दो लाख अस्सी हज़ार पेड़ और झाड़ियाँ लगाई थीं।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+          "shots": [
+            {
+              "shot_id": "shot_3_1",
+              "script_text": "शोधकर्ताओं ने पाया कि न्युज़ीलैंड के टिरिटी मटांगी द्वीप पर",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "An aerial view of a lush green island surrounded by blue ocean water representing New Zealand.",
+              "search_queries": [
+                "lush green island aerial",
+                "New Zealand island coast"
+              ],
+              "preferred_sources": [
+                "Pexels",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "island sanctuary nature",
+                "coastal green island"
+              ],
+              "motion": "Slow pan",
+              "overlay_text": "टिरिटी मटांगी द्वीप",
+              "image_prompt": "A clean 3D educational aerial view of a lush green island surrounded by calm blue ocean water, representing an ecological sanctuary. The foreground showcases sandy coastal edges and shallow turquoise water, the midground reveals dense interior vegetation, and the background fades into a clean blue sea horizon. The lighting is bright and even, simulating clear daytime conditions. The color palette utilizes rich blues and vibrant matte greens, created in a clean 3D illustrative style for vertical 9:16 framing with no text, titles, or watermarks. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_3_2",
+              "script_text": "करीब चालीस साल पहले वालंटियरों ने लगभग दो लाख अस्सी हज़ार पेड़ और झाड़ियाँ लगाई थीं।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Archival photo style image of volunteers planting small trees in a field.",
+              "search_queries": [
+                "volunteers planting trees historical",
+                "reforestation volunteers field work"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Getty Images"
+              ],
+              "fallback_queries": [
+                "people planting saplings",
+                "community tree planting"
+              ],
+              "motion": "Zoom out",
+              "overlay_text": "2,80,000 पेड़ लगाए गए",
+              "image_prompt": "A clean 3D educational illustrative scene depicting historical volunteer tree planting activity on an open field. The foreground features stylized figures placing small saplings into dug soil pits, the midground displays rows of planted young trees, and the background shows an open grassy landscape under a soft sky. The lighting is uniform and bright, avoiding harsh educational shadows. The color palette consists of earthy browns, muted yellows, and soft greens, executed in a clean 3D educational style with vertical 9:16 framing and zero text or UI. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "lush green island aerial",
+          "alternate_search_queries": [
+            "New Zealand island coast"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "इसके बाद पक्षियों द्वारा बीजों के फैलाव जैसी प्राकृतिक प्रक्रियाओं ने इस इलाके को एक घने जंगल में बदल दिया।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1444858291040-58f756a3bdd6?auto=format&fit=crop&w=800&q=80",
+          "shots": [
+            {
+              "shot_id": "shot_4_1",
+              "script_text": "इसके बाद पक्षियों द्वारा बीजों के फैलाव जैसी प्राकृतिक प्रक्रियाओं ने",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "A native bird carrying a seed in its beak while perched on a branch.",
+              "search_queries": [
+                "bird eating seed branch",
+                "wild bird seed dispersal"
+              ],
+              "preferred_sources": [
+                "Pexels",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "bird on tree branch",
+                "wildlife nature bird"
+              ],
+              "motion": "Slight pan",
+              "overlay_text": "प्राकृतिक बीज फैलाव",
+              "image_prompt": "A clean 3D educational close-up shot of a native bird perched on a sturdy tree branch, holding a seed in its beak. The foreground highlights the detailed texture of the bird's feathers and the seed, the midground shows a textured wooden branch covered in matte moss, and the background displays soft blurred foliage. The lighting is even and natural, illuminating the subject clearly. The color palette features natural browns, soft grays, and muted greens, rendered in a clean 3D illustrative style tailored for vertical 9:16 framing with no text or typography. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_4_2",
+              "script_text": "इस इलाके को एक घने जंगल में बदल दिया।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "A time-lapse style or smooth tracking shot through a dense, thriving green forest.",
+              "search_queries": [
+                "dense thriving forest tracking",
+                "lush green jungle trees"
+              ],
+              "preferred_sources": [
+                "Pexels",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "thick forest canopy",
+                "natural woodland growth"
+              ],
+              "motion": "Forward tracking",
+              "overlay_text": "घना जंगल तैयार",
+              "image_prompt": "A clean 3D educational tracking shot moving smoothly through a dense, thriving green forest environment. The foreground features overlapping branches and vibrant leaves passing by, the midground shows thick tree trunks and undergrowth, and the background reveals deep woodland depths. The lighting is soft and evenly distributed through the canopy layers. The color palette relies on deep forest greens, rich browns, and soft earthy tones, built in a clean 3D illustrative style with vertical 9:16 framing and no text, legends, or borders. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "bird eating seed branch",
+          "alternate_search_queries": [
+            "wild bird seed dispersal"
+          ]
+        },
+        {
+          "scene_no": 5,
+          "narration_excerpt": "अध्ययन के अनुसार इस नए जंगल का ऊपरी हिस्सा अब मूल रूप से लगाए गए पेड़ों से केवल सात प्रतिशत ही मेल खाता है।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=800&q=80",
+          "shots": [
+            {
+              "shot_id": "shot_5_1",
+              "script_text": "अध्ययन के अनुसार इस नए जंगल का ऊपरी हिस्सा",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Looking up through tall tree trunks toward a bright, dense canopy of leaves.",
+              "search_queries": [
+                "tall tree canopy looking up",
+                "forest upper canopy sunlight"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pexels"
+              ],
+              "fallback_queries": [
+                "woodland canopy view",
+                "forest trees upward"
+              ],
+              "motion": "Tilt up",
+              "overlay_text": "जंगल का ऊपरी हिस्सा",
+              "image_prompt": "A clean 3D educational low-angle shot looking upward through tall tree trunks toward a bright, dense canopy of leaves. The foreground displays sturdy vertical bark surfaces, the midground shows branching pathways overhead, and the background features layered foliage filtering soft daylight. The lighting is even, bright, and diffuse, creating a natural upward perspective. The color palette uses rich browns and varied shades of matte green, presented in a clean 3D illustrative design with vertical 9:16 framing and completely free of text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_5_2",
+              "script_text": "अब मूल रूप से लगाए गए पेड़ों से केवल सात प्रतिशत ही मेल खाता है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Infographic style graphic showing a 7 percent comparison metric among forest species.",
+              "search_queries": [
+                "statistical percentage infographic forest",
+                "data comparison chart 7 percent"
+              ],
+              "preferred_sources": [
+                "Custom Graphic",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "science data chart",
+                "research statistics graph"
+              ],
+              "motion": "Static graphic zoom",
+              "overlay_text": "केवल 7% समानता",
+              "image_prompt": "A clean 3D educational infographic diagram illustrating ecological species comparison metrics through geometric volumes. The foreground features a minimalist comparison bar, the midground shows abstract structural proportion blocks, and the background is a clean, neutral studio plane. The lighting is flat and even to emphasize diagrammatic clarity. The color palette consists of soft grays, matte blues, and muted greens, rendered in a clean 3D illustrative style for vertical 9:16 framing with absolute zero text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "tall tree canopy looking up",
+          "alternate_search_queries": [
+            "forest upper canopy sunlight"
+          ]
+        },
+        {
+          "scene_no": 6,
+          "narration_excerpt": "वैज्ञानिकों ने यह भी पाया कि इस तरह बने ऊँचे और घने प्राकृतिक जंगल की वजह से वहाँ के संकटग्रस्त हीही पक्षी अधिक अंडे देने और अपने चूजों को सुरक्षित पालने में कामयाब हो रहे हैं।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1555169062-013471b5ba9b?auto=format&fit=crop&w=800&q=80",
+          "shots": [
+            {
+              "shot_id": "shot_6_1",
+              "script_text": "वैज्ञानिकों ने यह भी पाया कि इस तरह बने ऊँचे और घने प्राकृतिक जंगल की वजह से",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "A rare endangered forest bird perched on a mossy tree branch in New Zealand.",
+              "search_queries": [
+                "endangered New Zealand bird branch",
+                "rare forest bird wildlife"
+              ],
+              "preferred_sources": [
+                "Pexels",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "wild bird in tree",
+                "forest bird sanctuary"
+              ],
+              "motion": "Slow pan",
+              "overlay_text": "संकटग्रस्त हीही पक्षी",
+              "image_prompt": "A clean 3D educational medium shot of a rare endangered forest bird perched peacefully on a mossy tree branch in a native sanctuary. The foreground displays detailed moss textures on aged wood, the midground features the distinct bird specimen, and the background shows a softly blurred natural woodland. The lighting is even and gentle, ensuring clear visibility of all anatomical details. The color palette employs earthy browns, muted olive greens, and soft grays, constructed in a clean 3D illustrative style with vertical 9:16 framing and no text elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_6_2",
+              "script_text": "वहाँ के संकटग्रस्त हीही पक्षी अधिक अंडे देने और अपने चूजों को सुरक्षित पालने में कामयाब हो रहे हैं।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "A close-up of baby birds in a secure nest inside a leafy tree.",
+              "search_queries": [
+                "baby birds in nest safe",
+                "chicks in tree nest nature"
+              ],
+              "preferred_sources": [
+                "Pexels",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "birds nesting safely",
+                "chicks being fed nest"
+              ],
+              "motion": "Zoom in",
+              "overlay_text": "सुरक्षित पलते चूजे",
+              "image_prompt": "A clean 3D educational close-up shot of baby birds resting securely inside a well-constructed nest nestled within leafy branches. The foreground highlights the delicate form of the nest and nestlings, the midground shows protective surrounding foliage, and the background provides a gentle, out-of-focus forest depth. The lighting is soft, warm, and evenly dispersed. The color palette features natural straw browns, soft beiges, and vibrant matte greens, rendered in a clean 3D illustrative style optimized for vertical 9:16 framing with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "endangered New Zealand bird branch",
+          "alternate_search_queries": [
+            "rare forest bird wildlife"
+          ]
+        },
+        {
+          "scene_no": 7,
+          "narration_excerpt": "इस शोध से यह संकेत मिलता है कि बड़े पैमाने पर पर्यावरण सुधार के लिए हर तरह की मूल प्रजाति के पौधे खुद लगाना ज़रूरी नहीं है।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=800&q=80",
+          "shots": [
+            {
+              "shot_id": "shot_7_1",
+              "script_text": "इस शोध से यह संकेत मिलता है कि बड़े पैमाने पर पर्यावरण सुधार के लिए",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "A wide angle view of an ecological conservation area with diverse green vegetation.",
+              "search_queries": [
+                "environmental restoration ecology wide",
+                "conservation area green plants"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pexels"
+              ],
+              "fallback_queries": [
+                "ecological landscape view",
+                "nature conservation greenery"
+              ],
+              "motion": "Pan right",
+              "overlay_text": "पर्यावरण सुधार की नई राह",
+              "image_prompt": "A clean 3D educational wide-angle view of a broad ecological conservation area featuring diverse green vegetation and rolling terrain. The foreground presents rich ground cover plants, the midground displays mixed patches of shrubs and developing trees, and the background shows distant ecological zones under an open sky. The lighting is even and bright across the whole landscape. The color palette consists of natural earthy browns and varied matte greens, built in a clean 3D illustrative style for vertical 9:16 framing without any text, logos, or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_7_2",
+              "script_text": "हर तरह की मूल प्रजाति के पौधे खुद लगाना ज़रूरी नहीं है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "A diverse variety of small green plants growing together in natural soil.",
+              "search_queries": [
+                "diverse native plant species soil",
+                "wild growing green flora"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pexels"
+              ],
+              "fallback_queries": [
+                "various plant species",
+                "natural green vegetation"
+              ],
+              "motion": "Static zoom in",
+              "overlay_text": "सारे पौधे लगाना जरूरी नहीं",
+              "image_prompt": "A clean 3D educational macro shot of a diverse variety of small green plants sprouting together in natural forest soil. The foreground features detailed young stems and tiny leaves, the midground shows rich soil particles and organic matter, and the background fades into soft neutral tones. The lighting is flat, even, and clear. The color palette relies on natural browns and fresh matte greens, executed in a clean 3D illustrative design with vertical 9:16 framing and zero text or numbers. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "environmental restoration ecology wide",
+          "alternate_search_queries": [
+            "conservation area green plants"
+          ]
+        },
+        {
+          "scene_no": 8,
+          "narration_excerpt": "शुरुआत में कुछ मज़दूरी और तेज़ी से बढ़ने वाले native पेड़ लगाकर और बाद में प्राकृतिक बहाली को सुरक्षा देकर, प्रकृति खुद इस काम को पूरा कर सकती है।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=800&q=80",
+          "shots": [
+            {
+              "shot_id": "shot_8_1",
+              "script_text": "शुरुआत में कुछ मज़दूरी और तेज़ी से बढ़ने वाले native पेड़ लगाकर",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Fast growing young green tree saplings thriving in sunlight.",
+              "search_queries": [
+                "fast growing native trees sunlight",
+                "young forest plantation sun"
+              ],
+              "preferred_sources": [
+                "Pexels",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "growing green saplings",
+                "early stage reforestation"
+              ],
+              "motion": "Slow zoom in",
+              "overlay_text": "तेज़ी से बढ़ने वाले पेड़",
+              "image_prompt": "A clean 3D educational close-up shot of fast-growing young green tree saplings thriving under direct, soft sunlight. The foreground displays vigorous leaf structures, the midground shows healthy upright stems rooted in damp soil, and the background features a bright, clean environmental backdrop. The lighting is even and bright, simulating optimal growing conditions. The color palette employs vibrant matte greens and warm earthy browns, rendered in a clean 3D illustrative style tailored for vertical 9:16 framing with no text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_8_2",
+              "script_text": "और बाद में प्राकृतिक बहाली को सुरक्षा देकर, प्रकृति खुद इस काम को पूरा कर सकती है.",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "A protected green forest sanctuary showing vibrant and healthy natural growth.",
+              "search_queries": [
+                "protected natural forest sanctuary",
+                "vibrant healthy woodland growth"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pexels"
+              ],
+              "fallback_queries": [
+                "natural forest recovery",
+                "protected ecosystem green"
+              ],
+              "motion": "Pull back",
+              "overlay_text": "प्रकृति खुद पूरा करती है काम",
+              "image_prompt": "A clean 3D educational medium shot of a protected green forest sanctuary showcasing vibrant and healthy natural growth. The foreground features undisturbed underbrush and flowering plants, the midground displays established trees forming a continuous canopy, and the background shows deep woodland interiors. The lighting is diffuse and even, highlighting natural textures without heavy shadows. The color palette features rich earthy tones and deep matte greens, built in a clean 3D illustrative style with vertical 9:16 framing and no text elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "fast growing native trees sunlight",
+          "alternate_search_queries": [
+            "young forest plantation sun"
+          ]
+        },
+        {
+          "scene_no": 9,
+          "narration_excerpt": "यह खोज हमें यह सिखाती है कि जंगल बचाने और बढ़ाने में प्राकृतिक तौर-तरीके कितने असरदार साबित हो सकते हैं।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80",
+          "shots": [
+            {
+              "shot_id": "shot_9_1",
+              "script_text": "यह खोज हमें यह सिखाती है कि जंगल बचाने और बढ़ाने में",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Sunlight rays piercing through a magnificent green forest canopy.",
+              "search_queries": [
+                "sunlight rays through forest canopy",
+                "magical forest morning light"
+              ],
+              "preferred_sources": [
+                "Pexels",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "sunbeams in forest",
+                "natural woodland sunlight"
+              ],
+              "motion": "Tilt down",
+              "overlay_text": "जंगल बचाने के तरीके",
+              "image_prompt": "A clean 3D educational downward-tilted shot showing magnificent green forest canopy layers with soft volumetric light rays filtering through. The foreground highlights upper leaf clusters, the midground reveals dense branching networks, and the background shows lower shaded forest floors. The lighting is even and warm, creating a serene atmospheric effect. The color palette consists of soft golden hues and rich matte greens, rendered in a clean 3D illustrative format optimized for vertical 9:16 framing with absolutely no text or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_9_2",
+              "script_text": "प्राकृतिक तौर-तरीके कितने असरदार साबित हो सकते हैं।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "A stunning wide landscape of a thriving natural forest ecosystem under a bright sky.",
+              "search_queries": [
+                "thriving natural forest ecosystem wide",
+                "healthy green woodland landscape"
+              ],
+              "preferred_sources": [
+                "Pexels",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "beautiful green forest view",
+                "sustainable nature landscape"
+              ],
+              "motion": "Slow forward pan",
+              "overlay_text": "प्राकृतिक बहाली की शक्ति",
+              "image_prompt": "A clean 3D educational wide landscape shot of a thriving natural forest ecosystem under a bright, clear sky. The foreground shows a balanced mix of native flora and fertile ground, the midground features a continuous dense forest expanse, and the background displays a calm horizon line. The lighting is bright, uniform, and clear. The color palette utilizes natural earth tones, sky blues, and lush matte greens, created in a clean 3D illustrative style for vertical 9:16 framing with zero text, borders, or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "sunlight rays through forest canopy",
+          "alternate_search_queries": [
+            "magical forest morning light"
+          ]
+        }
+      ],
+      "image_search_queries": [
+        "scientist studying ecology data",
+        "scientific research document",
+        "volunteers planting trees historical",
+        "statistical percentage infographic forest",
+        "diverse native plant species soil"
+      ],
+      "video_search_queries": [
+        "planted tree saplings soil",
+        "dense green forest drone",
+        "lush green island aerial",
+        "bird eating seed branch",
+        "dense thriving forest tracking",
+        "tall tree canopy looking up",
+        "endangered New Zealand bird branch",
+        "baby birds in nest safe",
+        "environmental restoration ecology wide",
+        "fast growing native trees sunlight",
+        "protected natural forest sanctuary",
+        "sunlight rays through forest canopy",
+        "thriving natural forest ecosystem wide"
+      ],
+      "fallback_search_queries": [],
+      "model_used": "gemini-3.5-flash-lite",
+      "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Maintain a consistent 3D educational visual aesthetic throughout all scenes, utilizing matte surfaces, clean muted color palettes, and clear isometric or close-up illustrative framing tailored for vertical 9:16 aspect ratios without any text elements.",
+      "prompt_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "Photoelectrocatalytic plastic upcycling for biocatalytic CO>2> reduction\n      -  Korea Advanced Institute of Science and Technology",
+        "url": "https://pure.kaist.ac.kr/en/publications/photoelectrocatalytic-plastic-upcycling-for-biocatalytic-cosub2su/",
+        "published_date": "2026-12-15T00:00:00.000Z",
+        "text": "Photoelectrocatalytic plastic upcycling for biocatalytic CO>2> reduction - Korea Advanced Institute of Science and Technology\n\n# Photoelectrocatalytic plastic upcycling for biocatalytic CO<sub>2</sub> reduction\n\n- Chung Hyeon Lee\n- , Chang Hyun Kim\n- , Choyeon Lee\n- , Sanghyeon Park\n- , Chan Woo Lee\n- , Jong Min Yuk\n- , Yong Hwan Kim\n- , Chan Beum Park\n\n- Department of Materials Science & Engineering\n\n- Korea Advanced Institute of Science and Technology\n- Ulsan National Institute of Science and Technology\n- Korea Institute of Energy Research\n\nResearch output: Contribution to journal › Article › peer-review\n\n## Abstract\n\nPhotoelectrocatalytic upcycling of CO<sub>2</sub> and plastic wastes continues to be an effective approach to reducing the global carbon footprint and generating value-added fuels. However, simultaneous and selective conversion of these carbon wastes imposes high energy demands in the reforming process. Here, we report a sustainable and chemoselective waste-to-formate production platform that couples biocatalytic CO<sub>2</sub> fixation with photoelectrocatalytic polyethylene terephthalate (PET) plastic upcycling. In-situ spectroscopic analysis and density functional theory (DFT) calculations reveal that the Ni redox cycle (Ni<sup>2+</sup>→Ni<sup>3+/4+</sup>) in a Ni(OH)<sub>2</sub>-deposited hematite-based photoanode (i) selectively converts the hydrolyzed PET to formate and (ii) accelerates extraction of electrons from ethylene glycol (EG) in hydrolyzed PET. The PET-derived electrons on a carbon-based cathode activate a formate dehydrogenase via an ethyl v"
+      },
+      {
+        "title": "Microbial iron metabolism couples abiotic oxidation to plastic biodegradation | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-81071-w",
+        "published_date": "2026-12-16T00:00:00.000Z",
+        "text": "Microbial iron metabolism couples abiotic oxidation to plastic biodegradation | Nature Communications\n\n- Article\n- Open access\n- Published: 16 December 2026\n\n# Microbial iron metabolism couples abiotic oxidation to plastic biodegradation\n\n- Wei Huang<sup>1, 2</sup><sup> na1</sup>, \n- Xiaoxu Sun ORCID: orcid.org/0000-0003-2640-2369<sup>2, 3</sup><sup> na1</sup>, \n- Tianle Kong<sup>2</sup>, \n- Duanyi Huang<sup>2, 4</sup>, \n- Yubo Cao<sup>2, 3</sup>, \n- Yize Wang<sup>2, 3</sup>, \n- Ying Huang<sup>2, 3</sup>, \n- Baoqin Li<sup>2, 3</sup>, \n- Andreas Kappler ORCID: orcid.org/0000-0002-3558-9500<sup>5, 6, 7</sup>, \n- Max M. Häggblom ORCID: orcid.org/0000-0001-6307-7863<sup>8</sup>, \n- Fangbai Li<sup>2, 3</sup>, \n- Xin Zhang<sup>1</sup>, \n- Kai Jiang<sup>1</sup> & \n- …\n- Weimin Sun ORCID: orcid.org/0000-0002-7197-7973<sup>1, 2, 3, 9</sup>\n\n## Abstract\n\nPlastic contamination has created a persistent anthropogenic carbon pool in agricultural soils, yet the mechanisms governing its turnover remain poorly resolved. Abiotic oxidation initiates polymer depolymerization, whereas microbial metabolism enables complete mineralization, but their coupling in soils remains unclear. Here, we propose a mechanistic model linking abiotic oxidation and biological degradation of polyethylene (PE), leading to accelerated plastic transformation. Siderophore-related metabolism contributed to reactive Fe(II) maintenance, potentially supporting Fenton-like PE oxidation, while iron amendments promoted plastisphere colonization and depolymerization-associated enzymatic activities. In pure cultures, represen"
+      },
+      {
+        "title": "Endangered birds thrive as nature boosts decades-long New Zealand reforestation project | News | The University of Sheffield",
+        "url": "https://sheffield.ac.uk/news/endangered-birds-thrive-nature-boosts-decades-long-new-zealand-reforestation-project",
+        "published_date": "2026-12-03T00:00:00.000Z",
+        "text": "Endangered birds thrive as nature boosts decades-long New Zealand reforestation project | News | The University of Sheffield\n\n3 December 2026 \n\n# Endangered birds thrive as nature boosts decades-long New Zealand reforestation project\n\nDecades after volunteers planted nearly 280,000 trees to kick-start the regeneration of an island sanctuary, nature has stepped in to help finish the job, creating a towering forest canopy where an endangered bird now thrives. \n\nCredit: Martin Sanders\n\n- More than 40 years after volunteers began replanting nearly 280,000 trees and shrubs on Aotearoa New Zealand’s Tiritiri Matangi Island, natural processes like birds dispersing seeds have helped transform the forest, which now shares just seven per cent similarity with the species originally planted\n- A new study co-led by the University of Sheffield and ZSL (Zoological Society of London) found that the resulting taller, denser, naturally regenerated upper canopy is the primary factor helping threatened hihi birds hatch more eggs and raise more chicks\n- The findings suggest large-scale restoration projects do not need to be held back by limited access to a wide range of native tree species: planting a smaller mix of hardy, fast-growing native trees to kick-start recovery - and protecting natural regeneration afterward - allows nature to complete the job\n\nDecades after volunteers planted nearly 280,000 trees to kick-start the regeneration of an island sanctuary, nature has stepped in to help finish the job, creating a towering forest canopy where an endangered bird now thrives.\n\nThe new study, w"
+      },
+      {
+        "title": "Climate projections identify refugia for deep-sea corals in the Red Sea | CCMAR",
+        "url": "https://ccmar.ualg.pt/en/news/climate-projections-identify-refugia-deep-sea-corals-red-sea",
+        "published_date": "2026-12-07T12:00:00.000Z",
+        "text": "Climate projections identify refugia for deep-sea corals in the Red Sea | CCMAR\n\n# Climate projections identify refugia for deep-sea corals in the Red Sea\n\n Published on 07.12.2026 \n\nAn international study involving CCMAR combines seafloor imagery from the Red Sea with computational models to estimate where four groups of deep-sea corals could continue to thrive by the end of the century. The findings, published in the journal Global Change Biology, identify approximately 17,000 km² of seabed as a priority for conservation.\n\nIn the Red Sea, water temperatures remain above 21°C even at depths of several hundred metres. In most oceans, temperatures at a depth of 1,000 metres rarely exceed 5°C. Deep-sea corals form habitats that support rich biodiversity and help retain and recycle organic matter in the deep ocean. They inhabit historically stable environments, grow slowly and reproduce at low rates, making them particularly vulnerable to rapid change. As the ocean warms, which areas will continue to provide suitable conditions for these corals?\n\nAn international team led by King Abdullah University of Science and Technology (KAUST) in Saudi Arabia, with the participation of Jorge Assis, a researcher at the Centre of Marine Sciences (CCMAR), set out to answer this question for four groups of corals. For the first time, the team mapped areas of suitable habitat for these corals across the entire Red Sea basin.\n\n###### How do scientists study corals hundreds of metres below the surface?\n\nBetween 2020 and 2023, six oceanographic expeditions recorded footage along 325 underwater t"
+      },
+      {
+        "title": "University of Glasgow - University news - Modelling a comeback for Scotland’s threatened capercaillie",
+        "url": "https://www.gla.ac.uk/news/headline_1306855_en.html",
+        "published_date": "2026-12-16T00:00:00.000Z",
+        "text": "University of Glasgow - University news - Modelling a comeback for Scotland’s threatened capercaillie \n\n## Modelling a comeback for Scotland’s threatened capercaillie \n\nPublished: 16 December 2026\n\nResearchers are using advanced mathematical and statistical modelling to identify the most effective ways to help save Scotland’s dwindling capercaillie population\n\nResearchers are using advanced mathematical and statistical modelling to identify the most effective ways to help save Scotland’s dwindling capercaillie population.\n\nThe study, led by the University of Glasgow and published in the Journal of Applied Ecology, found that combining two conservation interventions in particular – fence removal and diversionary feeding – may lead to long-term population recovery for one of Scotland’s most precious species. The research also confirmed that the Scotland’s capercaillie population had continued to decline between 1990 and 2023, despite efforts to save them.\n\nThe study demonstrated how complex techniques, such as computational predictive population modelling, can help guide conservation efforts, by piecing together the population’s current status and predicting the outcomes of alternative interventions. \n\nThe modelling approach already forms a key component of Scotland’s Capercaillie Emergency Plan 2025 - 2030 (led by NatureScot & Cairngorms National Park Authority), and will inform the plan's Scientific Advisory Group, which brings together researchers and conservation specialists. Together, the model and Emergency Plan provide a framework for translating scientific evidence in"
+      },
+      {
+        "title": "Climatic constraints intensify towards species’ equatorward range limits in terrestrial mammals | Nature Ecology & Evolution",
+        "url": "https://www.nature.com/articles/s41559-026-03239-3",
+        "published_date": "2026-12-09T00:00:00.000Z",
+        "text": "Climatic constraints intensify towards species’ equatorward range limits in terrestrial mammals | Nature Ecology & Evolution\n\n- Article\n- Published: 09 December 2026\n\n# Climatic constraints intensify towards species’ equatorward range limits in terrestrial mammals\n\n- Eduardo Arlé ORCID: orcid.org/0000-0003-4776-6161<sup>1</sup>, \n- Dino Biancolini ORCID: orcid.org/0000-0002-7707-4900<sup>2</sup>, \n- Shahar Chaikin ORCID: orcid.org/0000-0003-1352-9432<sup>3</sup> & \n- …\n- Jonathan Belmaker<sup>1, 4</sup>\n\n## Abstract\n\nClimate is a fundamental driver of species’ geographic ranges, yet broad-scale tests of whether climatic constraints are strongest near range limits remain rare. Here we quantify local climatic constraints across space. We estimate these local effects by decomposing ecological niche model predictions using SHapley Additive exPlanations for 905 terrestrial mammal species. Our results show that climatic influence on species distributions is non-stationary, systematically intensifying near range edges and weakening towards range centres. These patterns are particularly pronounced at equatorward range edges, where warmer long-term minimum and mean temperatures are associated with reduced predicted suitability, suggesting that equatorward-edge populations are less adapted to buffer climatic stress and therefore more sensitive to climatic change. Accounting for spatial variation in climatic constraints may improve predictions of how species will respond to climate change across their ranges.\n\nFig. 1: Expected patterns of climatic variable importance across species’ r"
+      },
+      {
+        "title": "Under-ice habitat enables survival of Arctic zooplankton during the polar night | Nature Ecology & Evolution",
+        "url": "https://www.nature.com/articles/s41559-026-03220-0",
+        "published_date": "2026-12-04T00:00:00.000Z",
+        "text": "Under-ice habitat enables survival of Arctic zooplankton during the polar night | Nature Ecology & Evolution\n\n- Article\n- Open access\n- Published: 04 December 2026\n\n# Under-ice habitat enables survival of Arctic zooplankton during the polar night\n\n- Astrid Cornils ORCID: orcid.org/0000-0003-4536-9015<sup>1</sup><sup> na1</sup>, \n- Hauke Flores ORCID: orcid.org/0000-0003-1617-5449<sup>1</sup><sup> na1</sup>, \n- Kim Julie Wermeyer<sup>1</sup>, \n- Philipp Anhaus ORCID: orcid.org/0000-0002-0671-8545<sup>2, 3</sup>, \n- Carin J. Ashjian ORCID: orcid.org/0000-0002-7894-1519<sup>4</sup>, \n- Robert G. Campbell ORCID: orcid.org/0000-0002-3710-9750<sup>5</sup>, \n- Giulia Castellani ORCID: orcid.org/0000-0001-6151-015X<sup>1, 6</sup>, \n- Celia Gelfman ORCID: orcid.org/0000-0002-3523-5702<sup>5</sup>, \n- Nicole Hildebrandt ORCID: orcid.org/0000-0003-0555-3096<sup>1</sup>, \n- Clara J. M. Hoppe ORCID: orcid.org/0000-0002-2509-0546<sup>7</sup>, \n- Christian Katlein<sup>2</sup>, \n- Nadine Knüppel<sup>1</sup>, \n- Serdar Sakinan<sup>8</sup>, \n- Fokje L. Schaafsma ORCID: orcid.org/0000-0002-8945-2868<sup>8</sup>, \n- Katrin Schmidt ORCID: orcid.org/0000-0002-6488-623X<sup>9</sup>, \n- Katyanne M. Shoemaker ORCID: orcid.org/0000-0002-5129-2387<sup>5</sup>, \n- Martina Vortkamp<sup>1</sup> & \n- …\n- Barbara Niehoff ORCID: orcid.org/0000-0002-7483-9373<sup>1</sup>\n\n## Abstract\n\nIn the Central Arctic Ocean, the consequences of sea-ice decline for zooplankton survival, the taxonomic composition and the role of the under-ice community in carbon turnover during the polar night remain poorly understood, l"
+      },
+      {
+        "title": "Top predator contributes synergies of biodiversity and ecosystem service but depends on efficient governance",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/",
+        "published_date": "2026-12-02T00:00:00.000Z",
+        "text": "# Top predator contributes synergies of biodiversity and ecosystem service but depends on efficient governance\n\nScience Advances. Published: 2026-12-02. 0 citations.\n\n## Identifiers\n\n- DOI: https://doi.org/10.1126/sciadv.aej1024\n- PMID: 43124166\n- PMCID: PMC13826963\n\n## Abstract\n\nTop-predator conservation is widely expected to benefit biodiversity and human well-being, but its broader ecological outcomes remain poorly understood across contrasting environmental and governance contexts. Here, focusing on the tiger (Panthera tigris), we integrate multisource spatial data across the International Union for Conservation of Nature-defined tiger range to evaluate three ecosystem services-carbon sequestration, habitat quality, and water retention-and their synergies with biodiversity. Using country-stratified propensity score matching, we find that environmentally comparable tiger range areas support higher ecosystem services than nonrange forests and contain 3.9 to 5.3 times greater proportions of synergy hotspots. Persistent tiger range areas maintain the highest service levels, whereas areas newly identified as a tiger range after 2015 show increased carbon sequestration. An independent analysis of tiger-density sampling sites further links biodiversity-ecosystem service synergies to tiger populations. These synergies are associated with distinct ecological and anthropogenic factors: Carbon-biodiversity synergy is most strongly associated with vegetation greenness, habitat quality-biodiversity synergy with lower human pressure, and water-biodiversity synergy with the forest ver"
+      },
+      {
+        "title": "Conserved candidate extracellular electron transfer machinery is widespread and transcriptionally active across deep peat profiles | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-80363-5",
+        "published_date": "2026-12-14T00:00:00.000Z",
+        "text": "Conserved candidate extracellular electron transfer machinery is widespread and transcriptionally active across deep peat profiles | Nature Communications\n\n- Article\n- Open access\n- Published: 14 December 2026\n\n# Conserved candidate extracellular electron transfer machinery is widespread and transcriptionally active across deep peat profiles\n\n- Giulia Fiorito ORCID: orcid.org/0009-0007-1242-4782<sup>1</sup>, \n- Taylor Priest ORCID: orcid.org/0000-0003-4173-8354<sup>1, 2</sup>, \n- Bledina Dede<sup>1</sup>, \n- Hanna Zehnle<sup>1</sup><sup> nAff3</sup>, \n- Martin H. Schroth<sup>1</sup>, \n- Michael Sander ORCID: orcid.org/0000-0003-3383-2041<sup>1</sup> & \n- …\n- Marie C. Schoelmerich ORCID: orcid.org/0000-0001-7679-0043<sup>1</sup>\n\n## Abstract\n\nNorthern peatlands store approximately one-third of global soil organic carbon, yet the anaerobic respiratory pathways governing carbon turnover remain unclear. In ombrotrophic bogs, the scarcity of inorganic terminal electron acceptors (TEAs) and high CO<sub>2</sub>:CH<sub>4</sub> ratios indicate that methanogenesis alone cannot account for the observed CO<sub>2</sub> production. Peat particulate organic matter (POM) has been proposed as an alternative TEA, but the distribution and in situ expression of candidate extracellular electron transfer (EET) machinery required to use such extracellular TEAs remain unknown. Using depth-resolved metagenomics and metatranscriptomics across peat profiles from four ombrotrophic Swedish bogs, we identified conserved, structurally and transcriptionally supported candidate EET machinery in dominant ye"
+      },
+      {
+        "title": "The super El Niño is spurring an ‘unprecedented’ surge of CO2 in Earth’s atmosphere | Nature",
+        "url": "https://www.nature.com/articles/d41586-026-04094-9",
+        "published_date": "2026-12-18T00:00:00.000Z",
+        "text": "The super El Niño is spurring an ‘unprecedented’ surge of CO2 in Earth’s atmosphere | Nature\n\n- NEWS EXPLAINER\n- 18 December 2026\n\n# The super El Niño is spurring an ‘unprecedented’ surge of CO<sub>2</sub> in Earth’s atmosphere\n\n Hot and dry conditions are weakening ecosystems’ ability to take up the greenhouse gas — a pattern that could worsen as temperatures rise. \n\nBy\n\n- James Dinneen\n\n1. James Dinneen\n\nView author publications\n\n Search author on: PubMed Google Scholar \n\nFirefighters work to extinguish a peatland fire in Indonesia in August. Credit: Muhammad Fajri/NurPhoto via Getty\n\nCarbon dioxide has been accumulating in Earth’s atmosphere at record rates since August — almost double the average pace for the past decade, according to satellite measurements of the greenhouse gas. Researchers say that this surge in CO<sub>2</sub> is not the result of a jump in fossil-fuel emissions, but is being caused by the current record-breaking El Niño in combination with climate change. Together, they are weakening Earth’s ability to remove CO<sub>2</sub> from the atmosphere, raising the spectre of problems for Earth’s carbon cycle in the future, as the climate gets even hotter.\n\nIt’s not shocking that CO<sub>2</sub> is rising right now, says Eric Morgan, a climate scientist at the Scripps Institution of Oceanography in La Jolla, California. El Niño climate events — which are marked by unusually warm waters in the central and eastern tropical Pacific Ocean — usually quench the ability of Earth’s land-based ecosystems, including its forests, to remove CO<sub>2</sub> from the atmosph"
+      }
+    ],
+    "excluded_recent_topics": [
+      "धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | https://pure.kaist.ac.kr/en/publications/photoelectrocatalytic-plastic-upcycling-for-biocatalytic-cosub2su/",
+      "सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | https://www.nature.com/articles/s41467-026-79967-8",
+      "कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | https://www.nature.com/articles/s41928-026-01755-5",
+      "बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | https://pubmed.ncbi.nlm.nih.gov/43197851/",
+      "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | https://www.nature.com/articles/s41563-026-02805-1",
+      "मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | https://www.pnas.org/doi/full/10.1073/pnas.2610278123",
+      "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | https://www.nature.com/articles/s41467-026-81180-6",
+      "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | https://www.nature.com/articles/s41598-026-80608-9",
+      "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg",
+      "तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | https://www.nature.com/articles/s41550-026-03022-1",
+      "समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | https://www.nature.com/articles/s41467-026-79807-9",
+      "बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | https://www.nature.com/articles/s43588-026-01089-4",
+      "बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/",
+      "मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos",
+      "क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/",
+      "पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | https://www.nature.com/articles/s41467-026-80461-4",
+      "इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | https://www.nature.com/articles/s43588-026-01111-9",
+      "एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | https://www.nature.com/articles/s41592-026-03388-0",
+      "सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | https://www.nature.com/articles/s41467-026-81238-5",
+      "क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | https://pmc.ncbi.nlm.nih.gov/articles/PMC13875322/",
+      "प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | https://www.science.org/doi/10.1126/sciadv.aej6537",
+      "मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/",
+      "पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | https://www.pnas.org/doi/10.1073/pnas.2623677123",
+      "डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | https://www.nature.com/articles/s41467-026-79645-9",
+      "अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | https://www.nature.com/articles/s41467-026-81273-2",
+      "भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | https://www.nature.com/articles/s41591-026-04764-1",
+      "भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | https://www.nature.com/articles/s42003-026-11522-z",
+      "यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | https://www.nature.com/articles/s41538-026-01283-8"
+    ],
+    "selected_branch": {
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch_group": "environment",
+      "science_subbranch": "संरक्षण विज्ञान"
+    },
+    "model_review": {
+      "supported_findings": [
+        "Over 40 years after volunteers planted nearly 280,000 trees and shrubs on Tiritiri Matangi Island, natural processes like seed dispersal by birds transformed the forest canopy (Sheffield news, 2026-12-03).",
+        "A study co-led by the University of Sheffield and ZSL found that a taller, denser, naturally regenerated upper canopy helps threatened hihi birds hatch more eggs and raise more chicks (Sheffield news, 2026-12-03).",
+        "Researchers using mathematical and statistical modeling found that combining fence removal and diversionary feeding may lead to long-term population recovery for Scotland's capercaillie (University of Glasgow, 2026-12-16).",
+        "Scotland's capercaillie population continued to decline between 1990 and 2023 despite ongoing conservation efforts (University of Glasgow, 2026-12-16).",
+        "Tiger range areas support higher ecosystem services than nonrange forests and contain 3.9 to 5.3 times greater proportions of synergy hotspots, according to country-stratified propensity score matching (Science Advances, 2026-12-02)."
+      ],
+      "uncertain_or_unverified": [
+        "Long-term real-world effectiveness of the proposed capercaillie interventions beyond predictive mathematical models.",
+        "Exact causal breakdown of the relative contributions of individual tree species planted versus natural regeneration in every stage of the Tiritiri Matangi Island ecosystem."
+      ],
+      "source_quality_notes": [
+        "University press releases and peer-reviewed articles from December 2026 provide contemporary institutional findings.",
+        "Some summaries omit specific sample sizes or direct numerical datasets, relying on reported statistical conclusions from models."
+      ],
+      "contradictions": [],
+      "safe_topic_angle": "Recent studies in conservation science demonstrate that combining natural regeneration, targeted ecological interventions, and effective habitat protection can support threatened bird populations and enhance ecosystem services.",
+      "model_used": "gemini-3.5-flash-lite"
+    }
+  },
+  "visual_plan": {
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "क्या आप जानते हैं कि इंसानों द्वारा लगाए गए शुरुआती पेड़ों के बाद, प्रकृति खुद कैसे एक विशाल और घना जंगल तैयार कर देती है?",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1511497584788-876761142212?auto=format&fit=crop&w=800&q=80",
+        "shots": [
+          {
+            "shot_id": "shot_1_1",
+            "script_text": "क्या आप जानते हैं कि इंसानों द्वारा लगाए गए शुरुआती पेड़ों के बाद,",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "A close-up shot of young tree saplings planted in rich soil in a forest.",
+            "search_queries": [
+              "planted tree saplings soil",
+              "young forest plantation ground"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pexels"
+            ],
+            "fallback_queries": [
+              "forest tree planting",
+              "nature sapling growth"
+            ],
+            "motion": "Slow zoom in",
+            "overlay_text": "प्राकृतिक जंगल का रहस्य",
+            "image_prompt": "A clean 3D educational close-up shot of young tree saplings planted carefully in rich, dark brown soil inside a controlled experimental forest plot. The foreground features detailed green leaves on slender stems, the midground displays moist soil beds with soft organic textures, and the background shows a blurred green nursery boundary. The lighting is bright, even, and diffuse without harsh shadows. The color palette consists of natural earthy browns and vibrant matte greens, rendered in a clean 3D illustrative style optimized for vertical 9:16 framing with absolutely no text, letters, or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_1_2",
+            "script_text": "प्रकृति खुद कैसे एक विशाल और घना जंगल तैयार कर देती है?",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "A wide drone shot revealing a vast, dense, green forest canopy stretching over hills.",
+            "search_queries": [
+              "dense green forest drone",
+              "vast natural canopy aerial"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pexels"
+            ],
+            "fallback_queries": [
+              "lush green forest",
+              "natural jungle aerial view"
+            ],
+            "motion": "Pan forward",
+            "overlay_text": "प्रकृति की खुद की बहाली",
+            "image_prompt": "A clean 3D educational wide drone-style aerial shot revealing a vast, dense, green forest canopy stretching across rolling hills and valleys. The foreground features the upper layer of closely packed tree crowns, the midground displays rolling forested terrain under gentle daylight, and the background shows distant misty horizon lines. The lighting is even and natural, casting soft ambient illumination over the entire landscape. The color palette relies on muted matte greens and earthy tones, presented in a clean 3D illustrative format with vertical 9:16 framing and no text, numbers, or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "planted tree saplings soil",
+        "alternate_search_queries": [
+          "young forest plantation ground"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "हाल ही में शेफ़ील्ड विश्वविद्यालय और ज़ूलॉजिकल सोसाइटी ऑफ़ लंदन के वैज्ञानिकों ने इस दिलचस्प विषय पर एक नया अध्ययन किया है।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80",
+        "shots": [
+          {
+            "shot_id": "shot_2_1",
+            "script_text": "हाल ही में शेफ़ील्ड विश्वविद्यालय और ज़ूलॉजिकल सोसाइटी ऑफ़ लंदन के वैज्ञानिकों ने",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "A scientist in a laboratory studying ecological samples and data on a screen.",
+            "search_queries": [
+              "scientist studying ecology data",
+              "researchers examining forest study"
+            ],
+            "preferred_sources": [
+              "University Research Archives",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "biology research lab",
+              "environmental scientist working"
+            ],
+            "motion": "Subtle push in",
+            "overlay_text": "नया वैज्ञानिक अध्ययन",
+            "image_prompt": "A clean 3D educational medium shot of a scientific researcher in a modern laboratory setting examining ecological data and forest models. The foreground includes a stylized desk with scientific instruments, the midground features a focused scientist analyzing a digital display, and the background shows clean laboratory shelves with research equipment. The lighting is bright, even, and shadowless, highlighting the matte surfaces of the instruments and room. The color palette uses soft blues, grays, and natural wood tones, built in a clean 3D illustrative style for vertical 9:16 framing without any text or symbols. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_2_2",
+            "script_text": "इस दिलचस्प विषय पर एक नया अध्ययन किया है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "A close-up of a scientific research paper or article on forest regeneration.",
+            "search_queries": [
+              "scientific research document",
+              "ecology study publication paper"
+            ],
+            "preferred_sources": [
+              "University Sheffield News",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "research study report",
+              "scientific journal page"
+            ],
+            "motion": "Static with slight pan",
+            "overlay_text": "शेफ़ील्ड और ZSL शोध",
+            "image_prompt": "A clean 3D educational close-up shot focusing on a stylized scientific research report detailing forest regeneration and ecosystem metrics. The foreground displays clean paper pages with abstract graphical patterns, the midground features organized data layouts without legible text, and the background shows a neat wooden desktop surface. The lighting is even and flat, designed for educational clarity. The color palette employs muted off-whites, grays, and subtle greens, rendered in a clean 3D illustrative design with vertical 9:16 framing and absolute absence of text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "scientist studying ecology data",
+        "alternate_search_queries": [
+          "researchers examining forest study"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "शोधकर्ताओं ने पाया कि न्युज़ीलैंड के टिरिटी मटांगी द्वीप पर करीब चालीस साल पहले वालंटियरों ने लगभग दो लाख अस्सी हज़ार पेड़ और झाड़ियाँ लगाई थीं।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+        "shots": [
+          {
+            "shot_id": "shot_3_1",
+            "script_text": "शोधकर्ताओं ने पाया कि न्युज़ीलैंड के टिरिटी मटांगी द्वीप पर",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "An aerial view of a lush green island surrounded by blue ocean water representing New Zealand.",
+            "search_queries": [
+              "lush green island aerial",
+              "New Zealand island coast"
+            ],
+            "preferred_sources": [
+              "Pexels",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "island sanctuary nature",
+              "coastal green island"
+            ],
+            "motion": "Slow pan",
+            "overlay_text": "टिरिटी मटांगी द्वीप",
+            "image_prompt": "A clean 3D educational aerial view of a lush green island surrounded by calm blue ocean water, representing an ecological sanctuary. The foreground showcases sandy coastal edges and shallow turquoise water, the midground reveals dense interior vegetation, and the background fades into a clean blue sea horizon. The lighting is bright and even, simulating clear daytime conditions. The color palette utilizes rich blues and vibrant matte greens, created in a clean 3D illustrative style for vertical 9:16 framing with no text, titles, or watermarks. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_3_2",
+            "script_text": "करीब चालीस साल पहले वालंटियरों ने लगभग दो लाख अस्सी हज़ार पेड़ और झाड़ियाँ लगाई थीं।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Archival photo style image of volunteers planting small trees in a field.",
+            "search_queries": [
+              "volunteers planting trees historical",
+              "reforestation volunteers field work"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Getty Images"
+            ],
+            "fallback_queries": [
+              "people planting saplings",
+              "community tree planting"
+            ],
+            "motion": "Zoom out",
+            "overlay_text": "2,80,000 पेड़ लगाए गए",
+            "image_prompt": "A clean 3D educational illustrative scene depicting historical volunteer tree planting activity on an open field. The foreground features stylized figures placing small saplings into dug soil pits, the midground displays rows of planted young trees, and the background shows an open grassy landscape under a soft sky. The lighting is uniform and bright, avoiding harsh educational shadows. The color palette consists of earthy browns, muted yellows, and soft greens, executed in a clean 3D educational style with vertical 9:16 framing and zero text or UI. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "lush green island aerial",
+        "alternate_search_queries": [
+          "New Zealand island coast"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "इसके बाद पक्षियों द्वारा बीजों के फैलाव जैसी प्राकृतिक प्रक्रियाओं ने इस इलाके को एक घने जंगल में बदल दिया।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1444858291040-58f756a3bdd6?auto=format&fit=crop&w=800&q=80",
+        "shots": [
+          {
+            "shot_id": "shot_4_1",
+            "script_text": "इसके बाद पक्षियों द्वारा बीजों के फैलाव जैसी प्राकृतिक प्रक्रियाओं ने",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "A native bird carrying a seed in its beak while perched on a branch.",
+            "search_queries": [
+              "bird eating seed branch",
+              "wild bird seed dispersal"
+            ],
+            "preferred_sources": [
+              "Pexels",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "bird on tree branch",
+              "wildlife nature bird"
+            ],
+            "motion": "Slight pan",
+            "overlay_text": "प्राकृतिक बीज फैलाव",
+            "image_prompt": "A clean 3D educational close-up shot of a native bird perched on a sturdy tree branch, holding a seed in its beak. The foreground highlights the detailed texture of the bird's feathers and the seed, the midground shows a textured wooden branch covered in matte moss, and the background displays soft blurred foliage. The lighting is even and natural, illuminating the subject clearly. The color palette features natural browns, soft grays, and muted greens, rendered in a clean 3D illustrative style tailored for vertical 9:16 framing with no text or typography. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_4_2",
+            "script_text": "इस इलाके को एक घने जंगल में बदल दिया।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "A time-lapse style or smooth tracking shot through a dense, thriving green forest.",
+            "search_queries": [
+              "dense thriving forest tracking",
+              "lush green jungle trees"
+            ],
+            "preferred_sources": [
+              "Pexels",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "thick forest canopy",
+              "natural woodland growth"
+            ],
+            "motion": "Forward tracking",
+            "overlay_text": "घना जंगल तैयार",
+            "image_prompt": "A clean 3D educational tracking shot moving smoothly through a dense, thriving green forest environment. The foreground features overlapping branches and vibrant leaves passing by, the midground shows thick tree trunks and undergrowth, and the background reveals deep woodland depths. The lighting is soft and evenly distributed through the canopy layers. The color palette relies on deep forest greens, rich browns, and soft earthy tones, built in a clean 3D illustrative style with vertical 9:16 framing and no text, legends, or borders. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "bird eating seed branch",
+        "alternate_search_queries": [
+          "wild bird seed dispersal"
+        ]
+      },
+      {
+        "scene_no": 5,
+        "narration_excerpt": "अध्ययन के अनुसार इस नए जंगल का ऊपरी हिस्सा अब मूल रूप से लगाए गए पेड़ों से केवल सात प्रतिशत ही मेल खाता है।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=800&q=80",
+        "shots": [
+          {
+            "shot_id": "shot_5_1",
+            "script_text": "अध्ययन के अनुसार इस नए जंगल का ऊपरी हिस्सा",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Looking up through tall tree trunks toward a bright, dense canopy of leaves.",
+            "search_queries": [
+              "tall tree canopy looking up",
+              "forest upper canopy sunlight"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pexels"
+            ],
+            "fallback_queries": [
+              "woodland canopy view",
+              "forest trees upward"
+            ],
+            "motion": "Tilt up",
+            "overlay_text": "जंगल का ऊपरी हिस्सा",
+            "image_prompt": "A clean 3D educational low-angle shot looking upward through tall tree trunks toward a bright, dense canopy of leaves. The foreground displays sturdy vertical bark surfaces, the midground shows branching pathways overhead, and the background features layered foliage filtering soft daylight. The lighting is even, bright, and diffuse, creating a natural upward perspective. The color palette uses rich browns and varied shades of matte green, presented in a clean 3D illustrative design with vertical 9:16 framing and completely free of text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_5_2",
+            "script_text": "अब मूल रूप से लगाए गए पेड़ों से केवल सात प्रतिशत ही मेल खाता है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Infographic style graphic showing a 7 percent comparison metric among forest species.",
+            "search_queries": [
+              "statistical percentage infographic forest",
+              "data comparison chart 7 percent"
+            ],
+            "preferred_sources": [
+              "Custom Graphic",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "science data chart",
+              "research statistics graph"
+            ],
+            "motion": "Static graphic zoom",
+            "overlay_text": "केवल 7% समानता",
+            "image_prompt": "A clean 3D educational infographic diagram illustrating ecological species comparison metrics through geometric volumes. The foreground features a minimalist comparison bar, the midground shows abstract structural proportion blocks, and the background is a clean, neutral studio plane. The lighting is flat and even to emphasize diagrammatic clarity. The color palette consists of soft grays, matte blues, and muted greens, rendered in a clean 3D illustrative style for vertical 9:16 framing with absolute zero text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "tall tree canopy looking up",
+        "alternate_search_queries": [
+          "forest upper canopy sunlight"
+        ]
+      },
+      {
+        "scene_no": 6,
+        "narration_excerpt": "वैज्ञानिकों ने यह भी पाया कि इस तरह बने ऊँचे और घने प्राकृतिक जंगल की वजह से वहाँ के संकटग्रस्त हीही पक्षी अधिक अंडे देने और अपने चूजों को सुरक्षित पालने में कामयाब हो रहे हैं।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1555169062-013471b5ba9b?auto=format&fit=crop&w=800&q=80",
+        "shots": [
+          {
+            "shot_id": "shot_6_1",
+            "script_text": "वैज्ञानिकों ने यह भी पाया कि इस तरह बने ऊँचे और घने प्राकृतिक जंगल की वजह से",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "A rare endangered forest bird perched on a mossy tree branch in New Zealand.",
+            "search_queries": [
+              "endangered New Zealand bird branch",
+              "rare forest bird wildlife"
+            ],
+            "preferred_sources": [
+              "Pexels",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "wild bird in tree",
+              "forest bird sanctuary"
+            ],
+            "motion": "Slow pan",
+            "overlay_text": "संकटग्रस्त हीही पक्षी",
+            "image_prompt": "A clean 3D educational medium shot of a rare endangered forest bird perched peacefully on a mossy tree branch in a native sanctuary. The foreground displays detailed moss textures on aged wood, the midground features the distinct bird specimen, and the background shows a softly blurred natural woodland. The lighting is even and gentle, ensuring clear visibility of all anatomical details. The color palette employs earthy browns, muted olive greens, and soft grays, constructed in a clean 3D illustrative style with vertical 9:16 framing and no text elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_6_2",
+            "script_text": "वहाँ के संकटग्रस्त हीही पक्षी अधिक अंडे देने और अपने चूजों को सुरक्षित पालने में कामयाब हो रहे हैं।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "A close-up of baby birds in a secure nest inside a leafy tree.",
+            "search_queries": [
+              "baby birds in nest safe",
+              "chicks in tree nest nature"
+            ],
+            "preferred_sources": [
+              "Pexels",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "birds nesting safely",
+              "chicks being fed nest"
+            ],
+            "motion": "Zoom in",
+            "overlay_text": "सुरक्षित पलते चूजे",
+            "image_prompt": "A clean 3D educational close-up shot of baby birds resting securely inside a well-constructed nest nestled within leafy branches. The foreground highlights the delicate form of the nest and nestlings, the midground shows protective surrounding foliage, and the background provides a gentle, out-of-focus forest depth. The lighting is soft, warm, and evenly dispersed. The color palette features natural straw browns, soft beiges, and vibrant matte greens, rendered in a clean 3D illustrative style optimized for vertical 9:16 framing with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "endangered New Zealand bird branch",
+        "alternate_search_queries": [
+          "rare forest bird wildlife"
+        ]
+      },
+      {
+        "scene_no": 7,
+        "narration_excerpt": "इस शोध से यह संकेत मिलता है कि बड़े पैमाने पर पर्यावरण सुधार के लिए हर तरह की मूल प्रजाति के पौधे खुद लगाना ज़रूरी नहीं है।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=800&q=80",
+        "shots": [
+          {
+            "shot_id": "shot_7_1",
+            "script_text": "इस शोध से यह संकेत मिलता है कि बड़े पैमाने पर पर्यावरण सुधार के लिए",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "A wide angle view of an ecological conservation area with diverse green vegetation.",
+            "search_queries": [
+              "environmental restoration ecology wide",
+              "conservation area green plants"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pexels"
+            ],
+            "fallback_queries": [
+              "ecological landscape view",
+              "nature conservation greenery"
+            ],
+            "motion": "Pan right",
+            "overlay_text": "पर्यावरण सुधार की नई राह",
+            "image_prompt": "A clean 3D educational wide-angle view of a broad ecological conservation area featuring diverse green vegetation and rolling terrain. The foreground presents rich ground cover plants, the midground displays mixed patches of shrubs and developing trees, and the background shows distant ecological zones under an open sky. The lighting is even and bright across the whole landscape. The color palette consists of natural earthy browns and varied matte greens, built in a clean 3D illustrative style for vertical 9:16 framing without any text, logos, or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_7_2",
+            "script_text": "हर तरह की मूल प्रजाति के पौधे खुद लगाना ज़रूरी नहीं है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "A diverse variety of small green plants growing together in natural soil.",
+            "search_queries": [
+              "diverse native plant species soil",
+              "wild growing green flora"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pexels"
+            ],
+            "fallback_queries": [
+              "various plant species",
+              "natural green vegetation"
+            ],
+            "motion": "Static zoom in",
+            "overlay_text": "सारे पौधे लगाना जरूरी नहीं",
+            "image_prompt": "A clean 3D educational macro shot of a diverse variety of small green plants sprouting together in natural forest soil. The foreground features detailed young stems and tiny leaves, the midground shows rich soil particles and organic matter, and the background fades into soft neutral tones. The lighting is flat, even, and clear. The color palette relies on natural browns and fresh matte greens, executed in a clean 3D illustrative design with vertical 9:16 framing and zero text or numbers. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "environmental restoration ecology wide",
+        "alternate_search_queries": [
+          "conservation area green plants"
+        ]
+      },
+      {
+        "scene_no": 8,
+        "narration_excerpt": "शुरुआत में कुछ मज़दूरी और तेज़ी से बढ़ने वाले native पेड़ लगाकर और बाद में प्राकृतिक बहाली को सुरक्षा देकर, प्रकृति खुद इस काम को पूरा कर सकती है।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=800&q=80",
+        "shots": [
+          {
+            "shot_id": "shot_8_1",
+            "script_text": "शुरुआत में कुछ मज़दूरी और तेज़ी से बढ़ने वाले native पेड़ लगाकर",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Fast growing young green tree saplings thriving in sunlight.",
+            "search_queries": [
+              "fast growing native trees sunlight",
+              "young forest plantation sun"
+            ],
+            "preferred_sources": [
+              "Pexels",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "growing green saplings",
+              "early stage reforestation"
+            ],
+            "motion": "Slow zoom in",
+            "overlay_text": "तेज़ी से बढ़ने वाले पेड़",
+            "image_prompt": "A clean 3D educational close-up shot of fast-growing young green tree saplings thriving under direct, soft sunlight. The foreground displays vigorous leaf structures, the midground shows healthy upright stems rooted in damp soil, and the background features a bright, clean environmental backdrop. The lighting is even and bright, simulating optimal growing conditions. The color palette employs vibrant matte greens and warm earthy browns, rendered in a clean 3D illustrative style tailored for vertical 9:16 framing with no text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_8_2",
+            "script_text": "और बाद में प्राकृतिक बहाली को सुरक्षा देकर, प्रकृति खुद इस काम को पूरा कर सकती है.",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "A protected green forest sanctuary showing vibrant and healthy natural growth.",
+            "search_queries": [
+              "protected natural forest sanctuary",
+              "vibrant healthy woodland growth"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pexels"
+            ],
+            "fallback_queries": [
+              "natural forest recovery",
+              "protected ecosystem green"
+            ],
+            "motion": "Pull back",
+            "overlay_text": "प्रकृति खुद पूरा करती है काम",
+            "image_prompt": "A clean 3D educational medium shot of a protected green forest sanctuary showcasing vibrant and healthy natural growth. The foreground features undisturbed underbrush and flowering plants, the midground displays established trees forming a continuous canopy, and the background shows deep woodland interiors. The lighting is diffuse and even, highlighting natural textures without heavy shadows. The color palette features rich earthy tones and deep matte greens, built in a clean 3D illustrative style with vertical 9:16 framing and no text elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "fast growing native trees sunlight",
+        "alternate_search_queries": [
+          "young forest plantation sun"
+        ]
+      },
+      {
+        "scene_no": 9,
+        "narration_excerpt": "यह खोज हमें यह सिखाती है कि जंगल बचाने और बढ़ाने में प्राकृतिक तौर-तरीके कितने असरदार साबित हो सकते हैं।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80",
+        "shots": [
+          {
+            "shot_id": "shot_9_1",
+            "script_text": "यह खोज हमें यह सिखाती है कि जंगल बचाने और बढ़ाने में",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Sunlight rays piercing through a magnificent green forest canopy.",
+            "search_queries": [
+              "sunlight rays through forest canopy",
+              "magical forest morning light"
+            ],
+            "preferred_sources": [
+              "Pexels",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "sunbeams in forest",
+              "natural woodland sunlight"
+            ],
+            "motion": "Tilt down",
+            "overlay_text": "जंगल बचाने के तरीके",
+            "image_prompt": "A clean 3D educational downward-tilted shot showing magnificent green forest canopy layers with soft volumetric light rays filtering through. The foreground highlights upper leaf clusters, the midground reveals dense branching networks, and the background shows lower shaded forest floors. The lighting is even and warm, creating a serene atmospheric effect. The color palette consists of soft golden hues and rich matte greens, rendered in a clean 3D illustrative format optimized for vertical 9:16 framing with absolutely no text or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_9_2",
+            "script_text": "प्राकृतिक तौर-तरीके कितने असरदार साबित हो सकते हैं।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "A stunning wide landscape of a thriving natural forest ecosystem under a bright sky.",
+            "search_queries": [
+              "thriving natural forest ecosystem wide",
+              "healthy green woodland landscape"
+            ],
+            "preferred_sources": [
+              "Pexels",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "beautiful green forest view",
+              "sustainable nature landscape"
+            ],
+            "motion": "Slow forward pan",
+            "overlay_text": "प्राकृतिक बहाली की शक्ति",
+            "image_prompt": "A clean 3D educational wide landscape shot of a thriving natural forest ecosystem under a bright, clear sky. The foreground shows a balanced mix of native flora and fertile ground, the midground features a continuous dense forest expanse, and the background displays a calm horizon line. The lighting is bright, uniform, and clear. The color palette utilizes natural earth tones, sky blues, and lush matte greens, created in a clean 3D illustrative style for vertical 9:16 framing with zero text, borders, or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "sunlight rays through forest canopy",
+        "alternate_search_queries": [
+          "magical forest morning light"
+        ]
+      }
+    ],
+    "image_search_queries": [
+      "scientist studying ecology data",
+      "scientific research document",
+      "volunteers planting trees historical",
+      "statistical percentage infographic forest",
+      "diverse native plant species soil"
+    ],
+    "video_search_queries": [
+      "planted tree saplings soil",
+      "dense green forest drone",
+      "lush green island aerial",
+      "bird eating seed branch",
+      "dense thriving forest tracking",
+      "tall tree canopy looking up",
+      "endangered New Zealand bird branch",
+      "baby birds in nest safe",
+      "environmental restoration ecology wide",
+      "fast growing native trees sunlight",
+      "protected natural forest sanctuary",
+      "sunlight rays through forest canopy",
+      "thriving natural forest ecosystem wide"
+    ],
+    "fallback_search_queries": [],
+    "model_used": "gemini-3.5-flash-lite",
+    "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Maintain a consistent 3D educational visual aesthetic throughout all scenes, utilizing matte surfaces, clean muted color palettes, and clear isometric or close-up illustrative framing tailored for vertical 9:16 aspect ratios without any text elements.",
+    "prompt_model": "gemini-3.5-flash-lite"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "shot_1_1",
+      "image_prompt": "A clean 3D educational close-up shot of young tree saplings planted carefully in rich, dark brown soil inside a controlled experimental forest plot. The foreground features detailed green leaves on slender stems, the midground displays moist soil beds with soft organic textures, and the background shows a blurred green nursery boundary. The lighting is bright, even, and diffuse without harsh shadows. The color palette consists of natural earthy browns and vibrant matte greens, rendered in a clean 3D illustrative style optimized for vertical 9:16 framing with absolutely no text, letters, or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "क्या आप जानते हैं कि इंसानों द्वारा लगाए गए शुरुआती पेड़ों के बाद,",
+      "visual_description": "A close-up shot of young tree saplings planted in rich soil in a forest.",
+      "duration_seconds": 4.0,
+      "motion": "Slow zoom in"
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "shot_1_2",
+      "image_prompt": "A clean 3D educational wide drone-style aerial shot revealing a vast, dense, green forest canopy stretching across rolling hills and valleys. The foreground features the upper layer of closely packed tree crowns, the midground displays rolling forested terrain under gentle daylight, and the background shows distant misty horizon lines. The lighting is even and natural, casting soft ambient illumination over the entire landscape. The color palette relies on muted matte greens and earthy tones, presented in a clean 3D illustrative format with vertical 9:16 framing and no text, numbers, or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "प्रकृति खुद कैसे एक विशाल और घना जंगल तैयार कर देती है?",
+      "visual_description": "A wide drone shot revealing a vast, dense, green forest canopy stretching over hills.",
+      "duration_seconds": 4.0,
+      "motion": "Pan forward"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "shot_2_1",
+      "image_prompt": "A clean 3D educational medium shot of a scientific researcher in a modern laboratory setting examining ecological data and forest models. The foreground includes a stylized desk with scientific instruments, the midground features a focused scientist analyzing a digital display, and the background shows clean laboratory shelves with research equipment. The lighting is bright, even, and shadowless, highlighting the matte surfaces of the instruments and room. The color palette uses soft blues, grays, and natural wood tones, built in a clean 3D illustrative style for vertical 9:16 framing without any text or symbols. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हाल ही में शेफ़ील्ड विश्वविद्यालय और ज़ूलॉजिकल सोसाइटी ऑफ़ लंदन के वैज्ञानिकों ने",
+      "visual_description": "A scientist in a laboratory studying ecological samples and data on a screen.",
+      "duration_seconds": 4.0,
+      "motion": "Subtle push in"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "shot_2_2",
+      "image_prompt": "A clean 3D educational close-up shot focusing on a stylized scientific research report detailing forest regeneration and ecosystem metrics. The foreground displays clean paper pages with abstract graphical patterns, the midground features organized data layouts without legible text, and the background shows a neat wooden desktop surface. The lighting is even and flat, designed for educational clarity. The color palette employs muted off-whites, grays, and subtle greens, rendered in a clean 3D illustrative design with vertical 9:16 framing and absolute absence of text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस दिलचस्प विषय पर एक नया अध्ययन किया है।",
+      "visual_description": "A close-up of a scientific research paper or article on forest regeneration.",
+      "duration_seconds": 4.0,
+      "motion": "Static with slight pan"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "shot_3_1",
+      "image_prompt": "A clean 3D educational aerial view of a lush green island surrounded by calm blue ocean water, representing an ecological sanctuary. The foreground showcases sandy coastal edges and shallow turquoise water, the midground reveals dense interior vegetation, and the background fades into a clean blue sea horizon. The lighting is bright and even, simulating clear daytime conditions. The color palette utilizes rich blues and vibrant matte greens, created in a clean 3D illustrative style for vertical 9:16 framing with no text, titles, or watermarks. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "शोधकर्ताओं ने पाया कि न्युज़ीलैंड के टिरिटी मटांगी द्वीप पर",
+      "visual_description": "An aerial view of a lush green island surrounded by blue ocean water representing New Zealand.",
+      "duration_seconds": 4.0,
+      "motion": "Slow pan"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "shot_3_2",
+      "image_prompt": "A clean 3D educational illustrative scene depicting historical volunteer tree planting activity on an open field. The foreground features stylized figures placing small saplings into dug soil pits, the midground displays rows of planted young trees, and the background shows an open grassy landscape under a soft sky. The lighting is uniform and bright, avoiding harsh educational shadows. The color palette consists of earthy browns, muted yellows, and soft greens, executed in a clean 3D educational style with vertical 9:16 framing and zero text or UI. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "करीब चालीस साल पहले वालंटियरों ने लगभग दो लाख अस्सी हज़ार पेड़ और झाड़ियाँ लगाई थीं।",
+      "visual_description": "Archival photo style image of volunteers planting small trees in a field.",
+      "duration_seconds": 4.0,
+      "motion": "Zoom out"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "shot_4_1",
+      "image_prompt": "A clean 3D educational close-up shot of a native bird perched on a sturdy tree branch, holding a seed in its beak. The foreground highlights the detailed texture of the bird's feathers and the seed, the midground shows a textured wooden branch covered in matte moss, and the background displays soft blurred foliage. The lighting is even and natural, illuminating the subject clearly. The color palette features natural browns, soft grays, and muted greens, rendered in a clean 3D illustrative style tailored for vertical 9:16 framing with no text or typography. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इसके बाद पक्षियों द्वारा बीजों के फैलाव जैसी प्राकृतिक प्रक्रियाओं ने",
+      "visual_description": "A native bird carrying a seed in its beak while perched on a branch.",
+      "duration_seconds": 4.0,
+      "motion": "Slight pan"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "shot_4_2",
+      "image_prompt": "A clean 3D educational tracking shot moving smoothly through a dense, thriving green forest environment. The foreground features overlapping branches and vibrant leaves passing by, the midground shows thick tree trunks and undergrowth, and the background reveals deep woodland depths. The lighting is soft and evenly distributed through the canopy layers. The color palette relies on deep forest greens, rich browns, and soft earthy tones, built in a clean 3D illustrative style with vertical 9:16 framing and no text, legends, or borders. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस इलाके को एक घने जंगल में बदल दिया।",
+      "visual_description": "A time-lapse style or smooth tracking shot through a dense, thriving green forest.",
+      "duration_seconds": 4.0,
+      "motion": "Forward tracking"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "shot_5_1",
+      "image_prompt": "A clean 3D educational low-angle shot looking upward through tall tree trunks toward a bright, dense canopy of leaves. The foreground displays sturdy vertical bark surfaces, the midground shows branching pathways overhead, and the background features layered foliage filtering soft daylight. The lighting is even, bright, and diffuse, creating a natural upward perspective. The color palette uses rich browns and varied shades of matte green, presented in a clean 3D illustrative design with vertical 9:16 framing and completely free of text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "अध्ययन के अनुसार इस नए जंगल का ऊपरी हिस्सा",
+      "visual_description": "Looking up through tall tree trunks toward a bright, dense canopy of leaves.",
+      "duration_seconds": 4.0,
+      "motion": "Tilt up"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "shot_5_2",
+      "image_prompt": "A clean 3D educational infographic diagram illustrating ecological species comparison metrics through geometric volumes. The foreground features a minimalist comparison bar, the midground shows abstract structural proportion blocks, and the background is a clean, neutral studio plane. The lighting is flat and even to emphasize diagrammatic clarity. The color palette consists of soft grays, matte blues, and muted greens, rendered in a clean 3D illustrative style for vertical 9:16 framing with absolute zero text, numbers, or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "अब मूल रूप से लगाए गए पेड़ों से केवल सात प्रतिशत ही मेल खाता है।",
+      "visual_description": "Infographic style graphic showing a 7 percent comparison metric among forest species.",
+      "duration_seconds": 4.0,
+      "motion": "Static graphic zoom"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "shot_6_1",
+      "image_prompt": "A clean 3D educational medium shot of a rare endangered forest bird perched peacefully on a mossy tree branch in a native sanctuary. The foreground displays detailed moss textures on aged wood, the midground features the distinct bird specimen, and the background shows a softly blurred natural woodland. The lighting is even and gentle, ensuring clear visibility of all anatomical details. The color palette employs earthy browns, muted olive greens, and soft grays, constructed in a clean 3D illustrative style with vertical 9:16 framing and no text elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वैज्ञानिकों ने यह भी पाया कि इस तरह बने ऊँचे और घने प्राकृतिक जंगल की वजह से",
+      "visual_description": "A rare endangered forest bird perched on a mossy tree branch in New Zealand.",
+      "duration_seconds": 4.0,
+      "motion": "Slow pan"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "shot_6_2",
+      "image_prompt": "A clean 3D educational close-up shot of baby birds resting securely inside a well-constructed nest nestled within leafy branches. The foreground highlights the delicate form of the nest and nestlings, the midground shows protective surrounding foliage, and the background provides a gentle, out-of-focus forest depth. The lighting is soft, warm, and evenly dispersed. The color palette features natural straw browns, soft beiges, and vibrant matte greens, rendered in a clean 3D illustrative style optimized for vertical 9:16 framing with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वहाँ के संकटग्रस्त हीही पक्षी अधिक अंडे देने और अपने चूजों को सुरक्षित पालने में कामयाब हो रहे हैं।",
+      "visual_description": "A close-up of baby birds in a secure nest inside a leafy tree.",
+      "duration_seconds": 4.0,
+      "motion": "Zoom in"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "shot_7_1",
+      "image_prompt": "A clean 3D educational wide-angle view of a broad ecological conservation area featuring diverse green vegetation and rolling terrain. The foreground presents rich ground cover plants, the midground displays mixed patches of shrubs and developing trees, and the background shows distant ecological zones under an open sky. The lighting is even and bright across the whole landscape. The color palette consists of natural earthy browns and varied matte greens, built in a clean 3D illustrative style for vertical 9:16 framing without any text, logos, or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस शोध से यह संकेत मिलता है कि बड़े पैमाने पर पर्यावरण सुधार के लिए",
+      "visual_description": "A wide angle view of an ecological conservation area with diverse green vegetation.",
+      "duration_seconds": 4.0,
+      "motion": "Pan right"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "shot_7_2",
+      "image_prompt": "A clean 3D educational macro shot of a diverse variety of small green plants sprouting together in natural forest soil. The foreground features detailed young stems and tiny leaves, the midground shows rich soil particles and organic matter, and the background fades into soft neutral tones. The lighting is flat, even, and clear. The color palette relies on natural browns and fresh matte greens, executed in a clean 3D illustrative design with vertical 9:16 framing and zero text or numbers. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हर तरह की मूल प्रजाति के पौधे खुद लगाना ज़रूरी नहीं है।",
+      "visual_description": "A diverse variety of small green plants growing together in natural soil.",
+      "duration_seconds": 4.0,
+      "motion": "Static zoom in"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "shot_8_1",
+      "image_prompt": "A clean 3D educational close-up shot of fast-growing young green tree saplings thriving under direct, soft sunlight. The foreground displays vigorous leaf structures, the midground shows healthy upright stems rooted in damp soil, and the background features a bright, clean environmental backdrop. The lighting is even and bright, simulating optimal growing conditions. The color palette employs vibrant matte greens and warm earthy browns, rendered in a clean 3D illustrative style tailored for vertical 9:16 framing with no text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "शुरुआत में कुछ मज़दूरी और तेज़ी से बढ़ने वाले native पेड़ लगाकर",
+      "visual_description": "Fast growing young green tree saplings thriving in sunlight.",
+      "duration_seconds": 4.0,
+      "motion": "Slow zoom in"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "shot_8_2",
+      "image_prompt": "A clean 3D educational medium shot of a protected green forest sanctuary showcasing vibrant and healthy natural growth. The foreground features undisturbed underbrush and flowering plants, the midground displays established trees forming a continuous canopy, and the background shows deep woodland interiors. The lighting is diffuse and even, highlighting natural textures without heavy shadows. The color palette features rich earthy tones and deep matte greens, built in a clean 3D illustrative style with vertical 9:16 framing and no text elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "और बाद में प्राकृतिक बहाली को सुरक्षा देकर, प्रकृति खुद इस काम को पूरा कर सकती है.",
+      "visual_description": "A protected green forest sanctuary showing vibrant and healthy natural growth.",
+      "duration_seconds": 4.0,
+      "motion": "Pull back"
+    },
+    {
+      "scene_no": 9,
+      "shot_id": "shot_9_1",
+      "image_prompt": "A clean 3D educational downward-tilted shot showing magnificent green forest canopy layers with soft volumetric light rays filtering through. The foreground highlights upper leaf clusters, the midground reveals dense branching networks, and the background shows lower shaded forest floors. The lighting is even and warm, creating a serene atmospheric effect. The color palette consists of soft golden hues and rich matte greens, rendered in a clean 3D illustrative format optimized for vertical 9:16 framing with absolutely no text or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "यह खोज हमें यह सिखाती है कि जंगल बचाने और बढ़ाने में",
+      "visual_description": "Sunlight rays piercing through a magnificent green forest canopy.",
+      "duration_seconds": 4.0,
+      "motion": "Tilt down"
+    },
+    {
+      "scene_no": 9,
+      "shot_id": "shot_9_2",
+      "image_prompt": "A clean 3D educational wide landscape shot of a thriving natural forest ecosystem under a bright, clear sky. The foreground shows a balanced mix of native flora and fertile ground, the midground features a continuous dense forest expanse, and the background displays a calm horizon line. The lighting is bright, uniform, and clear. The color palette utilizes natural earth tones, sky blues, and lush matte greens, created in a clean 3D illustrative style for vertical 9:16 framing with zero text, borders, or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "प्राकृतिक तौर-तरीके कितने असरदार साबित हो सकते हैं।",
+      "visual_description": "A stunning wide landscape of a thriving natural forest ecosystem under a bright sky.",
+      "duration_seconds": 4.0,
+      "motion": "Slow forward pan"
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}
