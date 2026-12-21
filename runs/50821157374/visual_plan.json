@@ -1,0 +1,311 @@
+{
+  "topic": "dengue control wolbachia deployment",
+  "title": "डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि इंडोनेशिया के योग्याकार्टा शहर में डेंगु बुखार को रोकने के लिए एक अनोखा और जैविक तरीका अपनाया गया है? हाल ही में नेचर मेडिसिन पत्रिका में प्रकाशित एक नए शोध से यह बात सामने आई है।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41591-026-04764-1"
+      ],
+      "shots": [
+        {
+          "shot_id": "s1_shot1",
+          "script_text": "क्या आपको पता है कि इंडोनेशिया के योग्याकार्टा शहर में डेंगु बुखार को रोकने के लिए एक अनोखा और जैविक तरीका अपनाया गया है?",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Aerial panoramic shot of Yogyakarta city in Indonesia with tropical green landscape and urban setting.",
+          "search_queries": [
+            "Yogyakarta city aerial view",
+            "Indonesia tropical city landscape",
+            "urban cityscape Indonesia"
+          ],
+          "preferred_sources": [
+            "Nature Medicine",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "city aerial view footage",
+            "indonesia urban landscape"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "योग्याकार्टा में डेंगु पर नया प्रयोग"
+        },
+        {
+          "shot_id": "s1_shot2",
+          "script_text": "हाल ही में नेचर मेडिसिन पत्रिका में प्रकाशित एक नए शोध से यह बात सामने आई है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Close up shot of scientific journal page or digital screen showing Nature Medicine logo and article title.",
+          "search_queries": [
+            "Nature Medicine journal article",
+            "scientific research publication screen",
+            "medical journal page layout"
+          ],
+          "preferred_sources": [
+            "Nature Medicine"
+          ],
+          "fallback_queries": [
+            "scientific journal abstract",
+            "medical research paper"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "Nature Medicine शोध"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "Yogyakarta city aerial view",
+      "alternate_search_queries": [
+        "Indonesia tropical city landscape",
+        "urban cityscape Indonesia"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "इस अध्ययन में वैज्ञानिकों ने लंबे समय तक यह परखा कि शहर भर में वॉल्बाचिया नामक बैक्टीरिया वाले मच्छरों को छोड़ने से डेंगु के मामलों पर क्या असर पड़ता है। शोधकर्ताओं ने पाया कि इस विशेष बैक्टीरिया यानी डब्लू-मेल स्ट्रेन से संक्रमित एडीज एजिप्टी मच्छरों की आबादी तैयार करने से डेंगु के प्रसार में उल्लेखनीय कमी आई है।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41591-026-04764-1"
+      ],
+      "shots": [
+        {
+          "shot_id": "s2_shot1",
+          "script_text": "इस अध्ययन में वैज्ञानिकों ने लंबे समय तक यह परखा कि शहर भर में वॉल्बाचिया नामक बैक्टीरिया वाले मच्छरों को छोड़ने से डेंगु के मामलों पर क्या असर पड़ता है।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "Microscopic concept art illustration showing Wolbachia bacteria inside mosquito cells.",
+          "search_queries": [
+            "Wolbachia bacteria microscopic view",
+            "mosquito cells infected bacteria",
+            "wMel strain microscopy graphic"
+          ],
+          "preferred_sources": [
+            "Nature Medicine"
+          ],
+          "fallback_queries": [
+            "microscopic cellular bacteria",
+            "scientific cell illustration"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "वॉल्बाचिया बैक्टीरिया"
+        },
+        {
+          "shot_id": "s2_shot2",
+          "script_text": "शोधकर्ताओं ने पाया कि इस विशेष बैक्टीरिया यानी डब्लू-मेल स्ट्रेन से संक्रमित एडीज एजिप्टी मच्छरों की आबादी तैयार करने से डेंगु के प्रसार में उल्लेखनीय कमी आई है।",
+          "duration_seconds": 6.0,
+          "asset_type": "video",
+          "visual_description": "Macro video shot of Aedes aegypti mosquito resting on a green leaf.",
+          "search_queries": [
+            "Aedes aegypti mosquito macro",
+            "mosquito on green leaf",
+            "dengue vector mosquito closeup"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "mosquito macro video",
+            "insect close up footage"
+          ],
+          "motion": "Panning left",
+          "overlay_text": "एडीज एजिप्टी मच्छर"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Wolbachia bacteria microscopic view",
+      "alternate_search_queries": [
+        "mosquito cells infected bacteria",
+        "wMel strain microscopy graphic"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "वैज्ञानिकों का मानना है कि यह तरीका शहरों में डेंगु जैसी गंभीर बीमारी के खिलाफ एक दीर्घकालिक और टिकाऊ उपाय साबित हो सकता है। यह तकनीक मच्छरों के भीतर ही वायरस को पनपने से रोकती है जिससे इंसानों में संक्रमण का खतरा काफी हद तक कम हो जाता है।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41591-026-04764-1"
+      ],
+      "shots": [
+        {
+          "shot_id": "s3_shot1",
+          "script_text": "वैज्ञानिकों का मानना है कि यह तरीका शहरों में डेंगु जैसी गंभीर बीमारी के खिलाफ एक दीर्घकालिक और टिकाऊ उपाय साबित हो सकता है।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "Scientific graph visualization illustrating a significant decrease in dengue incidence over years.",
+          "search_queries": [
+            "dengue decline chart graph",
+            "epidemiology surveillance statistics",
+            "disease reduction data plot"
+          ],
+          "preferred_sources": [
+            "Nature Medicine"
+          ],
+          "fallback_queries": [
+            "scientific statistics graph",
+            "health data chart"
+          ],
+          "motion": "Static zoom",
+          "overlay_text": "दीर्घकालिक और टिकाऊ उपाय"
+        },
+        {
+          "shot_id": "s3_shot2",
+          "script_text": "यह तकनीक मच्छरों के भीतर ही वायरस को पनपने से रोकती है जिससे इंसानों में संक्रमण का खतरा काफी हद तक कम हो जाता है।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "3D medical animation diagram showing virus blocking mechanism inside insect vector.",
+          "search_queries": [
+            "virus blocking mechanism animation",
+            "cellular infection prevention graphic",
+            "mosquito virus inhibition diagram"
+          ],
+          "preferred_sources": [
+            "Nature Medicine"
+          ],
+          "fallback_queries": [
+            "medical 3d animation virus",
+            "biological inhibition process"
+          ],
+          "motion": "Dynamic rotation",
+          "overlay_text": "वायरस का फैलाव रुकता है"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "dengue decline chart graph",
+      "alternate_search_queries": [
+        "epidemiology surveillance statistics",
+        "disease reduction data plot"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "शुरुआती आंकड़ों और व्यापक निगरानी के आधार पर शोधकर्ताओं ने यह निष्कर्ष निकाला है कि जैविक नियंत्रण के यह उपाय भविष्य की महामारी से निपटने में बेहद मददगार हो सकते हैं। हालांकि इस तकनीक को पूरी दुनिया के हर क्षेत्र में लागू करने से पहले स्थानीय पारिस्थितिकी पर इसके प्रभावों का और अधिक अध्ययन करना जरूरी है।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41591-026-04764-1"
+      ],
+      "shots": [
+        {
+          "shot_id": "s4_shot1",
+          "script_text": "शुरुआती आंकड़ों और व्यापक निगरानी के आधार पर शोधकर्ताओं ने यह निष्कर्ष निकाला है कि जैविक नियंत्रण के यह उपाय भविष्य की महामारी से निपटने में बेहद मददगार हो सकते हैं।",
+          "duration_seconds": 6.0,
+          "asset_type": "video",
+          "visual_description": "Scientists working in a modern biomedical laboratory looking at data analytics on screens.",
+          "search_queries": [
+            "scientists in biomedical lab",
+            "epidemiology research team working",
+            "medical researchers data analysis"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "laboratory science team",
+            "researchers working lab"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "जैविक नियंत्रण के उपाय"
+        },
+        {
+          "shot_id": "s4_shot2",
+          "script_text": "हालांकि इस तकनीक को पूरी दुनिया के हर क्षेत्र में लागू करने से पहले स्थानीय पारिस्थितिकी पर इसके प्रभावों का और अधिक अध्ययन करना जरूरी है।",
+          "duration_seconds": 6.0,
+          "asset_type": "video",
+          "visual_description": "Ecology field research shot with lush tropical green forests and environmental study equipment.",
+          "search_queries": [
+            "ecological field research tropical",
+            "environmental study nature forest",
+            "local ecosystem monitoring outdoors"
+          ],
+          "preferred_sources": [
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "ecology research nature",
+            "environmental science forest"
+          ],
+          "motion": "Slow zoom out",
+          "overlay_text": "पारिस्थितिकी अध्ययन जरूरी"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "scientists in biomedical lab",
+      "alternate_search_queries": [
+        "epidemiology research team working",
+        "medical researchers data analysis"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "फिर भी वर्तमान परिणाम इस बात की ओर इशारा करते हैं कि प्रकृति के नियमों का उपयोग करके ही हम कई जटिल स्वास्थ्य समस्याओं का सुरक्षित समाधान ढूंढ सकते हैं और सार्वजनिक स्वास्थ्य को सुरक्षित बना सकते हैं।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41591-026-04764-1"
+      ],
+      "shots": [
+        {
+          "shot_id": "s5_shot1",
+          "script_text": "फिर भी वर्तमान परिणाम इस बात की ओर इशारा करते हैं कि प्रकृति के नियमों का उपयोग करके ही हम कई जटिल स्वास्थ्य समस्याओं का सुरक्षित समाधान ढूंढ सकते हैं",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "Conceptual image of natural balance and modern science combining healthy green foliage with glowing digital research elements.",
+          "search_queries": [
+            "nature and science biotech concept",
+            "sustainable health solution graphic",
+            "green science innovation visual"
+          ],
+          "preferred_sources": [
+            "Nature Medicine"
+          ],
+          "fallback_queries": [
+            "nature biotech concept",
+            "science innovation abstract"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "प्रकृति के नियमों का उपयोग"
+        },
+        {
+          "shot_id": "s5_shot2",
+          "script_text": "और सार्वजनिक स्वास्थ्य को सुरक्षित बना सकते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Happy and healthy diverse community people walking in a sunny park setting representing safe public health.",
+          "search_queries": [
+            "healthy community public health",
+            "people walking in park sun",
+            "safe public health lifestyle"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "happy community park",
+            "public health lifestyle"
+          ],
+          "motion": "Slow pan",
+          "overlay_text": "सुरक्षित सार्वजनिक स्वास्थ्य"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "nature and science biotech concept",
+      "alternate_search_queries": [
+        "sustainable health solution graphic",
+        "green science innovation visual"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "Nature Medicine journal article",
+    "Wolbachia bacteria microscopic view",
+    "dengue decline chart graph",
+    "virus blocking mechanism animation",
+    "nature and science biotech concept"
+  ],
+  "video_search_queries": [
+    "Yogyakarta city aerial view",
+    "Aedes aegypti mosquito macro",
+    "scientists in biomedical lab",
+    "ecological field research tropical",
+    "healthy community public health"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
