@@ -1760,16 +1760,10 @@ def render(script: dict, media: list[dict], audio_path: Path):
     for i in range(1,len(sequence)):
         nxt=f"[vx{i}]"; filters.append(f"{current}{labels[i]}xfade=transition={transitions[(i-1)%len(transitions)]}:duration={transition}:offset={max(0.1,offset-transition):.3f}{nxt}")
         current=nxt; offset+=sequence[i][2]-transition
-    subtitle_path = audio_path.with_suffix(".srt")
-    if subtitle_path.is_file():
-        subtitle_file = str(subtitle_path.resolve()).replace("\\", "\\\\").replace(":", "\\:")
-        subtitle_style = "FontName=Noto Sans Devanagari,FontSize=20,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101010,BorderStyle=1,Outline=2,Shadow=1,Alignment=2,MarginV=170"
-        filters.append(f"{current}subtitles=filename='{subtitle_file}':force_style='{subtitle_style}',format=yuv420p[vout]")
-        print("TRANSCRIPTION_SUBTITLES_BURNED_IN:", subtitle_path, flush=True)
-    else:
-        filters.append(f"{current}format=yuv420p[vout]")
-        print("TRANSCRIPTION_SUBTITLES_MISSING: rendered without text overlay", flush=True)
-    print("SHOT_OVERLAY_TEXT_DISABLED: narration transcription is the only permitted text layer", flush=True)
+    # Keep the rendered picture completely free of text: no subtitles,
+    # captions, titles, labels, or other text overlays are added to the video.
+    filters.append(f"{current}format=yuv420p[vout]")
+    print("ALL_VIDEO_TEXT_OVERLAYS_DISABLED: clean visuals only", flush=True)
     command=["ffmpeg","-y","-hide_banner","-loglevel","error",*inputs,"-filter_complex",";".join(filters),
              "-map","[vout]","-map",f"{len(sequence)}:a:0","-shortest","-c:v","libx264","-preset","veryfast",
              "-crf","23","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-movflags","+faststart",str(target)]
