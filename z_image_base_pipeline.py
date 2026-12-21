@@ -107,79 +107,39 @@ def _gemini_client():
 
 
 def _model_routes(task: str) -> list[tuple[str, str]]:
-    """Small, task-specific Gemini/NVIDIA routes optimized for fast completion."""
-    task = (task or "storyboard").lower()
-    priorities = {
-        "research_review": [("gemini", "gemini-3.5-flash-lite"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
-        "narration": [("gemini", "gemini-3.8-flash"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
-        "storyboard": [("gemini", "gemini-3.8-flash"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
-        "image_prompt": [("gemini", "gemini-3.5-flash-lite"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
-        "image_prompt_review": [("nvidia", "nvidia/nemotron-3.5-super-vl-120b-a12b"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
-        "image_prompt_revision": [("gemini", "gemini-3.5-flash-lite"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
-        "qa": [("nvidia", "nvidia/nemotron-3.5-super-vl-120b-a12b"), ("gemini", "gemini-3.8-flash")],
-    }
-    configured = {
-        "gemini": bool(os.getenv("GEMINI_API_KEY", "").strip()),
-        "nvidia": bool(os.getenv("NVIDIA_API_KEY", "").strip()),
-    }
-    routes = [(provider, model) for provider, model in priorities.get(task, priorities["storyboard"]) if configured[provider]]
-    if not routes:
-        raise RuntimeError("No configured Gemini/NVIDIA model route. Set GEMINI_API_KEY or NVIDIA_API_KEY.")
-    return routes
+    """Use only the two requested Gemini models, in the same order for every task."""
+    return [
+        ("gemini", "gemini-3.5-flash-lite"),
+        ("gemini", "gemini-3.5-flash"),
+    ]
+
 
 def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict, str]:
-    """Try task-fit models with no request timeout and immediate error retries.
+    """Keep retrying this exact unfinished model step, alternating Gemini models.
 
-    Transient errors get three immediate attempts per model; permanent HTTP errors
-    switch to the next model immediately. After three failures, switch providers.
+    Each model receives three immediate attempts. When both models fail, start
+    another circle for this same prompt only. Completed research/storyboard/
+    rendering steps are outside this loop and are never restarted here.
     """
+    if not os.getenv("GEMINI_API_KEY", "").strip():
+        raise RuntimeError("GEMINI_API_KEY is missing; both configured Gemini models require it.")
     routes = _model_routes(task)
-    if not any(os.getenv(name, "").strip() for name in ("GEMINI_API_KEY", "NVIDIA_API_KEY")):
-        raise RuntimeError("No model API key configured: GEMINI_API_KEY or NVIDIA_API_KEY is required.")
-    max_circles = 1  # One bounded pass; do not repeat the full fallback chain.
-    permanently_unavailable = set()
-    for cycle in range(1, max_circles + 1):
-        print(f"MODEL_{label}_CIRCLE_START:", cycle, "of", max_circles, "task", task, "routes", len(routes), flush=True)
+    cycle = 0
+    while True:
+        cycle += 1
+        print(f"MODEL_{label}_CIRCLE_START:", cycle, "task", task,
+              "routes", [model for _, model in routes], flush=True)
         for provider, model in routes:
-            if (provider, model) in permanently_unavailable:
-                print("MODEL_ROUTE_SKIPPED_PERMANENTLY_UNAVAILABLE:", provider, model, flush=True)
-                continue
-            if provider == "gemini" and not os.getenv("GEMINI_API_KEY", "").strip():
-                print("MODEL_ROUTE_SKIPPED_NO_KEY:", provider, model, flush=True)
-                continue
-            if provider == "nvidia" and not os.getenv("NVIDIA_API_KEY", "").strip():
-                print("MODEL_ROUTE_SKIPPED_NO_KEY:", provider, model, flush=True)
-                continue
             for attempt in range(1, 4):
                 client = None
                 try:
-                    if provider == "gemini":
-                        client = _gemini_client()
-                        result = client.models.generate_content(
-                            model=model,
-                            contents=prompt,
-                            config=types.GenerateContentConfig(response_mime_type="application/json"),
-                        )
-                        raw = (result.text or "").strip()
-                    else:
-                        if provider == "nvidia":
-                            endpoint = "https://integrate.api.nvidia.com/v1/chat/completions"
-                            api_key = os.environ["NVIDIA_API_KEY"].strip()
-                        else:
-                            raise ValueError(f"Unsupported model provider: {provider}")
-                        response = requests.post(
-                            endpoint,
-                            headers={"Authorization": "Bearer " + api_key,
-                                     "Content-Type": "application/json"},
-                            json={"model": model, "messages": [
-                                {"role": "system", "content": "Return one valid JSON object only. No Markdown fences."},
-                                {"role": "user", "content": prompt}],
-                                "temperature": 0.7, "top_p": 0.9, "max_tokens": 12000,
-                                "response_format": {"type": "json_object"}},
-                        )
-                        response.raise_for_status()
-                        payload = response.json()
-                        raw = str(payload["choices"][0]["message"]["content"] or "").strip()
+                    client = _gemini_client()
+                    result = client.models.generate_content(
+                        model=model,
+                        contents=prompt,
+                        config=types.GenerateContentConfig(response_mime_type="application/json"),
+                    )
+                    raw = (result.text or "").strip()
                     if not raw:
                         raise ValueError("Model returned an empty response.")
                     parsed = json.loads(raw)
@@ -192,20 +152,11 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                     response = getattr(exc, "response", None)
                     status = (getattr(response, "status_code", None) or getattr(exc, "code", None)
                               or getattr(exc, "status_code", None) or getattr(exc, "status", None))
-                    try:
-                        status = int(status) if status is not None else None
-                    except (TypeError, ValueError):
-                        status = None
-                    permanent = status in {400, 401, 403, 404, 410}
-                    print(f"MODEL_{label}_FAILED:", provider, model, "circle", cycle,
+                    print(f"MODEL_{label}_FAILED:", model, "circle", cycle,
                           "attempt", attempt, "of 3", "status", status,
-                          "permanent=", permanent, type(exc).__name__, str(exc)[:220], flush=True)
-                    if permanent:
-                        permanently_unavailable.add((provider, model))
-                        print(f"MODEL_{label}_PERMANENT_ERROR_SKIP_MODEL:", provider, model, status, flush=True)
-                        break
+                          type(exc).__name__, str(exc)[:220], flush=True)
                     if attempt < 3:
-                        print(f"MODEL_{label}_IMMEDIATE_RETRY:", provider, model,
+                        print(f"MODEL_{label}_IMMEDIATE_RETRY:", model,
                               "next_attempt", attempt + 1, flush=True)
                 finally:
                     if client is not None:
@@ -216,12 +167,11 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                             except Exception as close_exc:
                                 print("GEMINI_CLIENT_CLOSE_WARNING:", type(close_exc).__name__,
                                       str(close_exc)[:160], flush=True)
-            print(f"MODEL_{label}_SWITCHING_MODEL:", provider, model,
-                  "after failure or 3 failed attempts", flush=True)
-        if cycle < max_circles:
-            print(f"MODEL_{label}_ALL_ROUTES_FAILED_RESTARTING_CIRCLE:", cycle, flush=True)
-    raise RuntimeError(f"All configured model routes failed for {label} after {max_circles} bounded circles.")
-
+            print(f"MODEL_{label}_SWITCHING_MODEL:", model,
+                  "after 3 failed attempts", flush=True)
+        print(f"MODEL_{label}_CYCLE_COMPLETE_RETRYING_SAME_STEP:", cycle,
+              "completed_steps_will_not_restart", flush=True)
+        time.sleep(5)
 
 def review_research(research: dict) -> dict:
     """Review Exa evidence and flag uncertainty without adding unsupported facts."""
