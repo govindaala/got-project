@@ -1,0 +1,43 @@
+{
+  "topic": "misinformation detection and collaboration",
+  "title": "मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच",
+  "narration": "क्या आप जानते हैं कि अकेले काम करने के मुकाबले आपस में चर्चा करके किसी झूठी खबर को पहचानना कितना आसान हो जाता है? आज की इस डिजिटल दुनिया में इंटरनेट पर गलत जानकारियां बहुत तेजी से फैलती हैं। इन झूठी खबरों से मुकाबला करने के लिए आमतौर पर दो तरीके अपनाए जाते हैं। पहला तरीका पेशेवर तथ्य जांचकर्ताओं की विशेषज्ञता पर भरोसा करना है। दूसरा तरीका आम लोगों के अलग-अलग बयानों को एक साथ जोड़कर सामूहिक राय बनाना है। लेकिन वैज्ञानिकों ने यह समझने की कोशिश की है कि क्या सिर्फ राय जोड़ने के अलावा आपसी बातचीत और सहयोग से भी कोई बड़ा बदलाव आ सकता है। इस विषय पर हाल ही में हुए एक वैज्ञानिक शोध में दिलचस्प नतीजे सामने आए हैं। शोधकर्ताओं ने प्रतिभागियों को समाचारों की हेडलाइन दिखाई और उनसे उनकी सटीकता पर राय मांगी। एक स्थिति में लोगों ने स्वतंत्र रूप से अपनी राय दी। दूसरी स्थिति में लोगों ने आपस में चर्चा करके एक साझा जवाब तैयार किया। परिणामों से पता चला कि आपस में चर्चा करने वाले समूहों ने झूठी खबरों को पकड़ने में अकेले काम करने वाले लोगों से दोगुनी सटीकता दिखाई। इसका मतलब यह है कि जब दो लोग मिलकर किसी विषय पर आपस में बात करते हैं तो उनका फैसला अकेले काम करने वाले चार अलग-अलग लोगों के बराबर सटीक होता है। यह अध्ययन हमें यह सिखाता है कि गलत सूचनाओं से निपटने के लिए सामूहिक सहयोग एक बेहद असरदार और किफायती तरीका साबित हो सकता है।",
+  "caption": "क्या मिलकर काम करने से झूठी खबरों को आसानी से पकड़ा जा सकता है? जानिए विज्ञान का नया सच। #गलतसूचना #विज्ञान #संचारविज्ञान #सोशलमीडिया #शोध #ScienceNews #HindiScience",
+  "hashtags": [
+    "#गलतसचन",
+    "#वजञन",
+    "#सचरवजञन",
+    "#सशलमडय",
+    "#शध",
+    "#ScienceNews",
+    "#HindiScience"
+  ],
+  "seo_keywords": [
+    "misinformation detection",
+    "collaboration",
+    "social media fake news",
+    "संचार विज्ञान",
+    "झूठी खबरें",
+    "वैज्ञानिक शोध",
+    "सामूहिक निर्णय"
+  ],
+  "source_notes": "Research examined the benefits of collaboration on misinformation detection by comparing nominal groups and interacting groups.",
+  "source_urls": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/"
+  ],
+  "visual_search_queries": [],
+  "science_branch_id": "social_behavioral_sciences",
+  "science_branch": "सामाजिक एवं व्यवहार विज्ञान",
+  "science_subbranch": "संचार विज्ञान",
+  "model_used": "gemini-3.5-flash-lite",
+  "narration_word_count": 247,
+  "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "verdict": "The script accurately reflects the provided research on collaboration and misinformation detection without exaggeration or unsupported claims.",
+    "model_used": "gemini-3.5-flash-lite"
+  },
+  "topic_history_recorded": true
+}
