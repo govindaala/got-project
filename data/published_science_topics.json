@@ -959,6 +959,19 @@
         "https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर",
+      "topic_category": "dengue control wolbachia deployment",
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch": "महामारी विज्ञान",
+      "title": "डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर",
+      "selected_at": "2026-12-21T14:22:54.334886+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41591-026-04764-1"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
