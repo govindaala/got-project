@@ -17,6 +17,18 @@ def main():
     st=subprocess.run(["kaggle","datasets","status",dataset],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
     if st.returncode==0: run(["kaggle","datasets","version","-p",root,"-m",a.title+" input refresh","--dir-mode","zip"])
     else: run(["kaggle","datasets","create","-p",root,"-r","zip"])
+    # Dataset creation/versioning can return before the files are visible to kernel push.
+    expected_files={p.name for p in root.iterdir() if p.is_file() and p.name!="dataset-metadata.json"}
+    for attempt in range(1,31):
+        ds=subprocess.run(["kaggle","datasets","files",dataset],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+        visible=ds.stdout.lower()
+        if ds.returncode==0 and all(name.lower() in visible for name in expected_files):
+            print("KAGGLE_DATASET_READY",dataset,flush=True)
+            break
+        print(f"KAGGLE_DATASET_WAIT {attempt}/30: {ds.stdout.strip()}",flush=True)
+        time.sleep(10)
+    else:
+        raise SystemExit("Kaggle dataset did not become visible with all uploaded input files")
     import shutil
     kd=pathlib.Path("kaggle-kernel"); kd.mkdir(exist_ok=True); shutil.copy2(a.notebook,kd/"notebook.ipynb")
     meta={"id":f"{user}/{a.kernel_slug}","title":a.title,"code_file":"notebook.ipynb","language":"python","kernel_type":"notebook","is_private":True,"enable_gpu":True,"enable_internet":True,"dataset_sources":[dataset],"competition_sources":[],"kernel_sources":[]}
