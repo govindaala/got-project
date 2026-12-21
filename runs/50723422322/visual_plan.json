@@ -1,0 +1,486 @@
+{
+  "topic": "artificial intelligence powered medical imaging",
+  "title": "एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि हमारे शरीर की जीवित कोशिकाओं के भीतर चल रही रासायनिक प्रक्रियाओं को बिना किसी नुकसान के त्रिआयामी रूप में देखना अब संभव हो गया है?",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&auto=format&fit=crop&q=60",
+      "shots": [
+        {
+          "shot_id": "s1_1",
+          "script_text": "क्या आपको पता है कि हमारे शरीर की जीवित कोशिकाओं",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Microscopic view of living human cells moving and interacting in a 3D culture environment with vibrant glowing textures.",
+          "search_queries": [
+            "living cells microscopic view",
+            "3D cell biology animation",
+            "human cell structure close up"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5",
+            "Nature Methods Supplementary"
+          ],
+          "fallback_queries": [
+            "cells under microscope",
+            "biology animation cellular motion"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "जीवित कोशिकाओं का नया रहस्य"
+        },
+        {
+          "shot_id": "s1_2",
+          "script_text": "के भीतर चल रही रासायनिक प्रक्रियाओं को बिना किसी नुकसान के त्रिआयामी रूप में देखना अब संभव हो गया है?",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A 3D volumetric rendering of intracellular chemical processes and metabolic activity inside a single cell.",
+          "search_queries": [
+            "3D volumetric cell imaging",
+            "intracellular metabolic activity",
+            "label free cell microscopy"
+          ],
+          "preferred_sources": [
+            "Nature Methods",
+            "Science Source",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "cell metabolism 3D render",
+            "microscopic chemical processes"
+          ],
+          "motion": "Pan right with slight rotation",
+          "overlay_text": "त्रिआयामी (3D) इमेजिंग तकनीक"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "living cells microscopic view",
+      "alternate_search_queries": [
+        "3D cell biology animation",
+        "human cell structure close up"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "नेचर मेथड्स जर्नल में प्रकाशित एक नए शोध के अनुसार वैज्ञानिकों ने एक ऐसी उन्नत इमेजिंग तकनीक विकसित की है जो कृत्रिम बुद्धिमत्ता की मदद से जीवित कोशिकाओं के भीतर की गतिविधियों और चयापचय को एक साथ माप सकती है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1507668077129-56e32842fceb?w=800&auto=format&fit=crop&q=60",
+      "shots": [
+        {
+          "shot_id": "s2_1",
+          "script_text": "नेचर मेथड्स जर्नल में प्रकाशित एक नए शोध के अनुसार वैज्ञानिकों ने एक ऐसी उन्नत इमेजिंग तकनीक विकसित की है",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Screenshot of the Nature Methods scientific paper highlighting deep learning-enabled label-free multimodal volumetric imaging.",
+          "search_queries": [
+            "Nature Methods journal paper screenshot",
+            "scientific research publication interface",
+            "biomedical imaging research article"
+          ],
+          "preferred_sources": [
+            "Nature Publishing Group",
+            "Internal Research Database"
+          ],
+          "fallback_queries": [
+            "scientific journal abstract",
+            "nature methods article view"
+          ],
+          "motion": "Static zoom on paper title",
+          "overlay_text": "नेचर मेथड्स में प्रकाशित शोध"
+        },
+        {
+          "shot_id": "s2_2",
+          "script_text": "जो कृत्रिम बुद्धिमत्ता की मदद से जीवित कोशिकाओं के भीतर की गतिविधियों और चयापचय को एक साथ माप सकती है।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Artificial intelligence neural network overlay processing live cellular motion and cellular metabolism data in real time.",
+          "search_queries": [
+            "AI neural network biomedical data processing",
+            "artificial intelligence in microscopy",
+            "cellular metabolism mapping AI"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "AI technology animation medical",
+            "neural network data stream"
+          ],
+          "motion": "Fast pan down",
+          "overlay_text": "एआई आधारित मेटाबॉलिज्म मापन"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Nature Methods journal paper screenshot",
+      "alternate_search_queries": [
+        "scientific research publication interface",
+        "biomedical imaging research article"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "अभी तक कोशिकाओं के भीतर होने वाली हलचल और उनके रासायनिक संगठन को अलग-अलग देखना बेहद कठिन था क्योंकि हर प्रक्रिया का पैमाना और तरीका अलग होता है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1576086213369-97a306d36557?w=800&auto=format&fit=crop&q=60",
+      "shots": [
+        {
+          "shot_id": "s3_1",
+          "script_text": "अभी तक कोशिकाओं के भीतर होने वाली हलचल और उनके रासायनिक संगठन",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Complex multi-layered microscope graphic showing blurred and uncalibrated cellular components.",
+          "search_queries": [
+            "complex cellular structure microscopy",
+            "confusing biological data chart",
+            "unresolved microscopic image"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Adobe Stock"
+          ],
+          "fallback_queries": [
+            "microscope focus problem",
+            "blurry cellular imagery"
+          ],
+          "motion": "Slight zoom out",
+          "overlay_text": "पारंपरिक जटिलताएँ"
+        },
+        {
+          "shot_id": "s3_2",
+          "script_text": "को अलग-अलग देखना बेहद कठिन था क्योंकि हर प्रक्रिया का पैमाना और तरीका अलग होता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Split screen animation showing contrasting scales of cellular motion versus chemical composition analysis.",
+          "search_queries": [
+            "split screen scientific data analysis",
+            "cellular scale comparison animation",
+            "biomedical measurement scales"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "data comparison graphics medical",
+            "different scales science animation"
+          ],
+          "motion": "Horizontal pan",
+          "overlay_text": "अलग-अलग पैमाने और तरीके"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "complex cellular structure microscopy",
+      "alternate_search_queries": [
+        "confusing biological data chart",
+        "unresolved microscopic image"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इस नई प्रणाली में डायनेमिक ऑप्टिकल कोहरेंस टोमोग्राफी और रमन स्कैटरिंग जैसी कई इमेजिंग विधियों को एक साथ जोड़ा गया है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=800&auto=format&fit=crop&q=60",
+      "shots": [
+        {
+          "shot_id": "s4_1",
+          "script_text": "इस नई प्रणाली में डायनेमिक ऑप्टिकल कोहरेंस टोमोग्राफी",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Optical coherence tomography laser scanner analyzing sample layers with high precision light beams.",
+          "search_queries": [
+            "optical coherence tomography laser scan",
+            "OCT imaging equipment optics",
+            "laser scanning microscope optics"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Science Photo Library"
+          ],
+          "fallback_queries": [
+            "laser optical scanner lab",
+            "spectroscopy equipment animation"
+          ],
+          "motion": "Dynamic push in",
+          "overlay_text": "ऑप्टिकल कोहरेंस टोमोग्राफी"
+        },
+        {
+          "shot_id": "s4_2",
+          "script_text": "और रमन स्कैटरिंग जैसी कई इमेजिंग विधियों को एक साथ जोड़ा गया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Raman scattering spectrum graphic showing molecular fingerprint peaks and laser light interaction.",
+          "search_queries": [
+            "Raman scattering spectrum analysis",
+            "molecular spectroscopy peak graph",
+            "laser scattering scientific diagram"
+          ],
+          "preferred_sources": [
+            "Wikimedia Commons",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "spectroscopy chart chemistry",
+            "molecular scattering diagram"
+          ],
+          "motion": "Slow tilt up",
+          "overlay_text": "रमन स्कैटरिंग तकनीक"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "optical coherence tomography laser scan",
+      "alternate_search_queries": [
+        "OCT imaging equipment optics",
+        "laser scanning microscope optics"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इसके साथ ही इसमें एक विशेष कृत्रिम बुद्धिमत्ता आधारित सॉफ्टवेयर का इस्तेमाल किया गया है जो छवियों से शोर को हटाकर उन्हें बहुत साफ और सटीक बनाता है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop&q=60",
+      "shots": [
+        {
+          "shot_id": "s5_1",
+          "script_text": "इसके साथ ही इसमें एक विशेष कृत्रिम बुद्धिमत्ता आधारित सॉफ्टवेयर का इस्तेमाल किया गया है",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "AI code execution screen with machine learning models processing image denoising algorithms.",
+          "search_queries": [
+            "AI software interface image denoising",
+            "machine learning image processing code",
+            "neural network filter algorithm animation"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "programming code screen AI",
+            "software data processing interface"
+          ],
+          "motion": "Smooth pan across code",
+          "overlay_text": "एआई आधारित सॉफ्टवेयर"
+        },
+        {
+          "shot_id": "s5_2",
+          "script_text": "जो छवियों से शोर को हटाकर उन्हें बहुत साफ और सटीक बनाता है।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Before and after comparison of a noisy microscopic cell image transformed into a crystal clear high-resolution scan.",
+          "search_queries": [
+            "image denoising before after comparison",
+            "microscope image enhancement AI",
+            "sharp cell microscopy rendering"
+          ],
+          "preferred_sources": [
+            "Nature Methods",
+            "Science Photo Library"
+          ],
+          "fallback_queries": [
+            "denoising algorithm image filter",
+            "clear microscopy image"
+          ],
+          "motion": "Wipe transition from blur to sharp",
+          "overlay_text": "अति-स्पष्ट और सटीक छवियां"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "AI software interface image denoising",
+      "alternate_search_queries": [
+        "machine learning image processing code",
+        "neural network filter algorithm animation"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "वैज्ञानिकों का यह मॉडल कोशिकाओं को बिना किसी कृत्रिम रंग या लेबल के सीधे स्कैन कर सकता है जिससे उनके अंदरूनी हिस्से की सूक्ष्म जानकारियां स्पष्ट रूप से सामने आती हैं।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&auto=format&fit=crop&q=60",
+      "shots": [
+        {
+          "shot_id": "s6_1",
+          "script_text": "वैज्ञानिकों का यह मॉडल कोशिकाओं को बिना किसी कृत्रिम रंग या लेबल के सीधे स्कैन कर सकता है",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Label-free live cell scanning animation showing laser beam passing through transparent natural cellular structures without dyes.",
+          "search_queries": [
+            "label free live cell scanning",
+            "transparent cell laser microscopy",
+            "unstained cell imaging animation"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "cell scanning laser microscope",
+            "label free imaging method"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "बिना किसी कृत्रिम रंग के स्कैन"
+        },
+        {
+          "shot_id": "s6_2",
+          "script_text": "जिससे उनके अंदरूनी हिस्से की सूक्ष्म जानकारियां स्पष्ट रूप से सामने आती हैं।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "High resolution subcellular structures clearly revealed in detailed 3D optical slices.",
+          "search_queries": [
+            "subcellular structure detailed scan",
+            "intracellular high resolution microscopy",
+            "organelle imaging in live cells"
+          ],
+          "preferred_sources": [
+            "Nature Methods",
+            "Science Source"
+          ],
+          "fallback_queries": [
+            "organelle closeup microscope",
+            "cell interior details"
+          ],
+          "motion": "Rotate 360 degrees slowly",
+          "overlay_text": "सूक्ष्म अंदरूनी जानकारियां"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "label free live cell scanning",
+      "alternate_search_queries": [
+        "transparent cell laser microscopy",
+        "unstained cell imaging animation"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "शोधकर्ताओं का मानना है कि इस तकनीक से भविष्य में बीमारियों की शुरुआती अवस्था में पहचान करने और नई दवाओं के विकास में बड़ी मदद मिलेगी।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=800&auto=format&fit=crop&q=60",
+      "shots": [
+        {
+          "shot_id": "s7_1",
+          "script_text": "शोधकर्ताओं का मानना है कि इस तकनीक से भविष्य में बीमारियों की शुरुआती अवस्था में पहचान करने",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Medical diagnostics interface displaying early disease detection indicators in cellular tissue samples.",
+          "search_queries": [
+            "early disease detection medical technology",
+            "medical diagnostic interface animation",
+            "cellular disease screening AI"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "disease detection scanner screen",
+            "medical laboratory futuristic monitor"
+          ],
+          "motion": "Pan across medical diagnostics dashboard",
+          "overlay_text": "शुरुआती अवस्था में बीमारी की पहचान"
+        },
+        {
+          "shot_id": "s7_2",
+          "script_text": "और नई दवाओं के विकास में बड़ी मदद मिलेगी।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Pharmaceutical drug development research lab with molecular compound modeling and testing graphics.",
+          "search_queries": [
+            "pharmaceutical drug development research lab",
+            "molecular drug discovery graphics",
+            "medicine research laboratory equipment"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "drug discovery lab research",
+            "medical science laboratory"
+          ],
+          "motion": "Zoom into molecular model",
+          "overlay_text": "नई दवाओं के विकास में मदद"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "early disease detection medical technology",
+      "alternate_search_queries": [
+        "medical diagnostic interface animation",
+        "cellular disease screening AI"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "यह खोज चिकित्सा विज्ञान और कोशिका जीवविज्ञान के क्षेत्र में एक महत्वपूर्ण कदम है जो हमें जीवन की सूक्ष्मतम इकाइयों को करीब से समझने का नया अवसर देती है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=800&auto=format&fit=crop&q=60",
+      "shots": [
+        {
+          "shot_id": "s8_1",
+          "script_text": "यह खोज चिकित्सा विज्ञान और कोशिका जीवविज्ञान के क्षेत्र में एक महत्वपूर्ण कदम है",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Futuristic medical science laboratory showing glowing cellular networks and biomedical advancements.",
+          "search_queries": [
+            "biomedical science technological breakthrough",
+            "advanced medical laboratory animation",
+            "cell biology scientific innovation"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "medical breakthrough animation",
+            "science technology visual background"
+          ],
+          "motion": "Dynamic forward movement",
+          "overlay_text": "चिकित्सा विज्ञान में एक नया कदम"
+        },
+        {
+          "shot_id": "s8_2",
+          "script_text": "जो हमें जीवन की सूक्ष्मतम इकाइयों को करीब से समझने का नया अवसर देती है।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Stunning close-up artistic representation of vibrant glowing microscopic life units and cellular harmony.",
+          "search_queries": [
+            "glowing microscopic life units",
+            "cellular harmony biology art",
+            "subcellular universe visualization"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Adobe Stock"
+          ],
+          "fallback_queries": [
+            "microscopic beauty cell structure",
+            "cellular universe glowing"
+          ],
+          "motion": "Slow gentle zoom out",
+          "overlay_text": "जीवन की सूक्ष्मतम इकाइयों का रहस्य"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "biomedical science technological breakthrough",
+      "alternate_search_queries": [
+        "advanced medical laboratory animation",
+        "cell biology scientific innovation"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "3D volumetric cell imaging",
+    "Nature Methods journal paper screenshot",
+    "complex cellular structure microscopy",
+    "Raman scattering spectrum analysis",
+    "image denoising before after comparison",
+    "subcellular structure detailed scan",
+    "pharmaceutical drug development research lab",
+    "glowing microscopic life units"
+  ],
+  "video_search_queries": [
+    "living cells microscopic view",
+    "AI neural network biomedical data processing",
+    "split screen scientific data analysis",
+    "optical coherence tomography laser scan",
+    "AI software interface image denoising",
+    "label free live cell scanning",
+    "early disease detection medical technology",
+    "biomedical science technological breakthrough"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
