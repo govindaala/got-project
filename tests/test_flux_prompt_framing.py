@@ -146,6 +146,15 @@ class FluxPromptFramingTests(unittest.TestCase):
         self.assertGreaterEqual(len(prompt), 300)
         self.assertGreaterEqual(len(prompt.split()), 40)
 
+    def test_kaggle_dataset_and_kernel_slugs_are_unique_per_workflow_attempt(self):
+        from pathlib import Path
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/space-reels-parallel-production.yml").read_text()
+        for prefix in ("got-flux-images", "got-chatterbox-voice"):
+            expected = f"{prefix}-${{{{ github.run_id }}}}-${{{{ github.run_attempt }}}}"
+            self.assertIn(expected, workflow)
+        self.assertNotIn("got-flux-images-${{{{ github.run_number }}}}", workflow)
+        self.assertNotIn("got-chatterbox-voice-${{{{ github.run_number }}}}", workflow)
+
 
 if __name__ == "__main__":
     unittest.main()
