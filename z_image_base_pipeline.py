@@ -697,30 +697,36 @@ def discover_unique_script(published_history: list[dict] | None = None) -> tuple
         print("RESEARCH_REVIEW_SKIPPED: completed checkpoint already exists", flush=True)
     research = reviewed
 
-    script = load_checkpoint("approved_script")
+    script = load_checkpoint("draft_script")
     if script is None:
         script = make_script(research, history)
-        script = qa_script(script, research)
+        save_checkpoint("draft_script", script)
+    else:
+        print("NARRATION_GENERATION_SKIPPED: completed checkpoint already exists", flush=True)
+
+    approved = load_checkpoint("approved_script")
+    if approved is None:
+        approved = qa_script(script, research)
         try:
-            record_topic_selection(script)
-            script["topic_history_recorded"] = True
+            record_topic_selection(approved)
+            approved["topic_history_recorded"] = True
         except Exception as history_exc:
             if "already exists in generated-topic history" in str(history_exc).lower():
                 raise
-            script["topic_history_pending"] = True
-            script["topic_history_error"] = f"{type(history_exc).__name__}: {str(history_exc)[:300]}"
-            pending = {"title": script.get("title", ""), "topic": script.get("topic", ""),
-                       "source_urls": script.get("source_urls", []),
-                       "error": script["topic_history_error"], "status": "history_write_pending"}
+            approved["topic_history_pending"] = True
+            approved["topic_history_error"] = f"{type(history_exc).__name__}: {str(history_exc)[:300]}"
+            pending = {"title": approved.get("title", ""), "topic": approved.get("topic", ""),
+                       "source_urls": approved.get("source_urls", []),
+                       "error": approved["topic_history_error"], "status": "history_write_pending"}
             OUT.mkdir(parents=True, exist_ok=True)
             (OUT / "topic_history_pending.json").write_text(
                 json.dumps(pending, ensure_ascii=False, indent=2), encoding="utf-8")
             print("TOPIC_HISTORY_WRITE_PENDING_CONTINUING_WITH_APPROVED_SCRIPT:",
                   pending["error"], flush=True)
-        save_checkpoint("approved_script", script)
+        save_checkpoint("approved_script", approved)
     else:
-        print("SCRIPT_AND_QA_SKIPPED: completed checkpoint already exists", flush=True)
-    return research, script
+        print("SCRIPT_QA_AND_HISTORY_SKIPPED: completed checkpoint already exists", flush=True)
+    return research, approved
 
 def nasa_items(query: str, media_type: str, page: int = 1):
     data = get_json(NASA_SEARCH, params={"q": query, "media_type": media_type, "page_size": 100, "page": page})
