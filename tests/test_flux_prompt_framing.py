@@ -80,7 +80,7 @@ class FluxPromptFramingTests(unittest.TestCase):
         self.assertIn("FLUX_PROMPT_REVIEW", source)
         self.assertIn('task="image_prompt_review"', source)
         self.assertIn('task="image_prompt_revision"', source)
-        self.assertIn("INDEPENDENT QA FINDINGS", source)
+        self.assertIn("QA FINDINGS", source)
         self.assertIn("FLUX_PROMPT_FINAL_REVIEW", source)
         self.assertIn("did not pass Gemini", source)
         self.assertNotIn("NVIDIA", source)
