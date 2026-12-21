@@ -81,6 +81,14 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertIn("PARALLEL_RENDER_COMPLETE", workflow)
         self.assertNotIn("shutil.copy2(video,p.OUT/'final_space_reel.mp4')", workflow)
 
+
+    def test_renderer_disables_every_text_overlay(self):
+        source = (ROOT / "z_image_base_pipeline.py").read_text(encoding="utf-8")
+        render_source = source[source.index("def render("):source.index("\ndef main():", source.index("def render("))]
+        self.assertNotIn("subtitles=", render_source)
+        self.assertNotIn("drawtext=", render_source)
+        self.assertIn("ALL_VIDEO_TEXT_OVERLAYS_DISABLED", render_source)
+
     def test_legacy_combined_workflows_cannot_be_manually_dispatched(self):
         legacy_paths = (
             ".github/workflows/space-reels-production.yml",
