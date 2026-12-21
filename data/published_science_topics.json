@@ -920,6 +920,19 @@
         "https://www.pnas.org/doi/10.1073/pnas.2623677123"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका",
+      "topic_category": "deep learning criticality and continual learning",
+      "science_branch_id": "formal_sciences",
+      "science_branch": "औपचारिक विज्ञान",
+      "science_subbranch": "जटिलता विज्ञान",
+      "title": "डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका",
+      "selected_at": "2026-12-21T11:18:03.193582+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41467-026-79645-9"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
