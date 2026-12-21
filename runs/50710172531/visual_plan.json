@@ -1,0 +1,440 @@
+{
+  "topic": "tiger-conservation-ecosystem-services",
+  "title": "बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि बाघों की मौजूदगी सिर्फ उनकी अपनी प्रजाति को नहीं बल्कि पूरे जंगल के पर्यावरण को मजबूत बनाती है?",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1534188331034-754876b5d923"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "क्या आप जानते हैं कि बाघों की मौजूदगी सिर्फ उनकी अपनी प्रजाति को नहीं...",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "A majestic tiger walking through a dense, green forest canopy with soft natural sunlight filtering through leaves.",
+          "search_queries": [
+            "wild tiger walking forest",
+            "tiger in natural habitat",
+            "majestic tiger jungle prowl"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "tiger walking grass",
+            "wildlife forest footage"
+          ],
+          "motion": "slow zoom in",
+          "overlay_text": "बाघ और जंगल का रिश्ता"
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "...बल्कि पूरे जंगल के पर्यावरण को मजबूत बनाती है?",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Wide panoramic shot of a lush green tropical rainforest ecosystem teeming with diverse flora and fauna.",
+          "search_queries": [
+            "lush tropical rainforest ecosystem",
+            "dense green jungle drone",
+            "healthy forest nature view"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "green forest landscape",
+            "nature ecosystem aerial"
+          ],
+          "motion": "pan right",
+          "overlay_text": "मजबूत पर्यावरण"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "wild tiger walking forest",
+      "alternate_search_queries": [
+        "tiger in natural habitat",
+        "majestic tiger jungle prowl"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में हुए एक नए वैज्ञानिक अध्ययन में यह बात सामने आई है कि जिन इलाकों में बाघों की संख्या सुरक्षित और स्थिर रहती है वहाँ पारिस्थितिक तंत्र की सेवाएं कहीं अधिक बेहतर तरीके से काम करती हैं।",
+      "article_screenshot_collage": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/bin/image"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "हाल ही में हुए एक नए वैज्ञानिक अध्ययन में यह बात सामने आई है...",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "A clean scientific graph overlay on a blurred background of forest research data mapping.",
+          "search_queries": [
+            "scientific study graph data",
+            "ecology research chart map",
+            "science data visualization"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "PMC open access"
+          ],
+          "fallback_queries": [
+            "research statistics graph",
+            "scientific report graphic"
+          ],
+          "motion": "zoom out",
+          "overlay_text": "नया वैज्ञानिक अध्ययन"
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "...कि जिन इलाकों में बाघों की संख्या सुरक्षित और स्थिर रहती है वहाँ पारिस्थितिक तंत्र की सेवाएं कहीं अधिक बेहतर तरीके से काम करती हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Healthy dense forest ecosystem with thriving vegetation and sunlight highlighting rich biodiversity.",
+          "search_queries": [
+            "stable tiger range forest",
+            "thriving ecosystem forest view",
+            "biodiverse forest environment"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "green jungle ecosystem",
+            "natural forest canopy"
+          ],
+          "motion": "smooth tracking shot",
+          "overlay_text": "स्थिर बाघ संख्या और पारिस्थितिकी"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "scientific study graph data",
+      "alternate_search_queries": [
+        "ecology research chart map",
+        "science data visualization"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "शोधकर्ताओं ने अंतरराष्ट्रीय स्तर पर बाघों के पाए जाने वाले क्षेत्रों के आंकड़ों का विश्लेषण किया और पाया कि इन संरक्षित क्षेत्रों में कार्बन का भंडारण और पानी को रोकने की क्षमता उन जंगलों से काफी ज्यादा होती है जहाँ बाघ नहीं पाए जाते।",
+      "article_screenshot_collage": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/bin/image"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "शोधकर्ताओं ने अंतरराष्ट्रीय स्तर पर बाघों के पाए जाने वाले क्षेत्रों के आंकड़ों का विश्लेषण किया...",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Global map highlighting conservation ranges with analytical data points and spatial distribution overlays.",
+          "search_queries": [
+            "global spatial data analysis",
+            "conservation range map research",
+            "ecological data mapping"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "PMC"
+          ],
+          "fallback_queries": [
+            "world map analytics",
+            "spatial data research"
+          ],
+          "motion": "subtle zoom",
+          "overlay_text": "अंतरराष्ट्रीय आंकड़ों का विश्लेषण"
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "...और पाया कि इन संरक्षित क्षेत्रों में कार्बन का भंडारण और पानी को रोकने की क्षमता उन जंगलों से काफी ज्यादा होती है जहाँ बाघ नहीं पाए जाते।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Rainforest streams flowing through thick green vegetation representing high water retention and carbon storage.",
+          "search_queries": [
+            "forest water retention stream",
+            "carbon storage forest ecosystem",
+            "nature stream flowing trees"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "forest river stream",
+            "green woodland water"
+          ],
+          "motion": "pan left",
+          "overlay_text": "कार्बन और जल संरक्षण"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "global spatial data analysis",
+      "alternate_search_queries": [
+        "conservation range map research",
+        "ecological data mapping"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इस अध्ययन के अनुसार बाघों के पर्यावास क्षेत्रों में जैव विविधता और पर्यावरणीय फायदों के मिलने की संभावना लगभग तीन से पाँच गुना तक अधिक होती है।",
+      "article_screenshot_collage": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/bin/image"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "इस अध्ययन के अनुसार बाघों के पर्यावास क्षेत्रों में...",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Close up of diverse wildlife habitat showing rich foliage, insects, and birds in a protected forest.",
+          "search_queries": [
+            "tiger habitat biodiversity forest",
+            "rich wildlife habitat nature",
+            "protected forest foliage"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "jungle wildlife habitat",
+            "forest flora fauna"
+          ],
+          "motion": "zoom in",
+          "overlay_text": "पर्यावास क्षेत्र"
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "...जैव विविधता और पर्यावरणीय फायदों के मिलने की संभावना लगभग तीन से पाँच गुना तक अधिक होती है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Infographic text highlight showing 3.9 to 5.3 times synergy hotspot proportion increase.",
+          "search_queries": [
+            "biodiversity synergy hotspots chart",
+            "ecological synergy statistics",
+            "environmental benefits infographic"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "PMC"
+          ],
+          "fallback_queries": [
+            "science research chart",
+            "data percentage graphic"
+          ],
+          "motion": "static with pulse",
+          "overlay_text": "3 से 5 गुना अधिक फायदे"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "tiger habitat biodiversity forest",
+      "alternate_search_queries": [
+        "rich wildlife habitat nature",
+        "protected forest foliage"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "वैज्ञानिक इस स्थिति को पारिस्थितिक तंत्र के तालमेल से जोड़कर देखते हैं जहाँ शीर्ष शिकारी की मौजूदगी जंगल की पूरी खाद्य श्रृंखला और वनस्पतियों को संतुलित रखती है।",
+      "article_screenshot_collage": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/bin/image"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "वैज्ञानिक इस स्थिति को पारिस्थितिक तंत्र के तालमेल से जोड़कर देखते हैं...",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Apex predator tiger resting alert in tall savanna grass demonstrating top-down ecological regulation.",
+          "search_queries": [
+            "apex predator tiger alert",
+            "top predator in ecosystem",
+            "tiger wildlife observation"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "wild tiger resting",
+            "predator in jungle"
+          ],
+          "motion": "slow pan",
+          "overlay_text": "पारिस्थितिक तंत्र का तालमेल"
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "...जहाँ शीर्ष शिकारी की मौजूदगी जंगल की पूरी खाद्य श्रृंखला और वनस्पतियों को संतुलित रखती है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Complex food web illustration transitioning into lush balanced forest vegetation and plants.",
+          "search_queries": [
+            "forest food chain balance",
+            "balanced ecosystem vegetation",
+            "flora and fauna balance"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "balanced nature habitat",
+            "forest food web"
+          ],
+          "motion": "zoom out",
+          "overlay_text": "संतुलित खाद्य श्रृंखला"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "apex predator tiger alert",
+      "alternate_search_queries": [
+        "top predator in ecosystem",
+        "tiger wildlife observation"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "हालांकि शोधकर्ता यह भी स्पष्ट करते हैं कि इन सकारात्मक परिणामों को बनाए रखने के लिए प्रभावी प्रशासनिक नीतियां और मानवीय दखल को कम रखना बेहद जरूरी है।",
+      "article_screenshot_collage": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/bin/image"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_6_1",
+          "script_text": "हालांकि शोधकर्ता यह भी स्पष्ट करते हैं कि इन सकारात्मक परिणामों को बनाए रखने के लिए...",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Park rangers patrolling a dense forest boundary checking on wildlife conservation areas.",
+          "search_queries": [
+            "forest conservation governance",
+            "wildlife rangers patrol forest",
+            "efficient environmental governance"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "forest protection patrol",
+            "conservation management"
+          ],
+          "motion": "tracking shot",
+          "overlay_text": "प्रभावी प्रशासनिक नीतियां"
+        },
+        {
+          "shot_id": "shot_6_2",
+          "script_text": "...प्रभावी प्रशासनिक नीतियां और मानवीय दखल को कम रखना बेहद जरूरी है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Signage and boundary markers separating pristine wild forest reserve from urban areas, reducing human pressure.",
+          "search_queries": [
+            "low human pressure reserve",
+            "wildlife reserve boundary sign",
+            "protected area forest barrier"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "forest boundary protection",
+            "nature reserve sign"
+          ],
+          "motion": "pan right",
+          "overlay_text": "मानवीय दखल कम करना"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "forest conservation governance",
+      "alternate_search_queries": [
+        "wildlife rangers patrol forest",
+        "efficient environmental governance"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "कुल मिलाकर यह खोज हमें बताती है कि वन्यजीवों का संरक्षण केवल जीवों को बचाने का प्रयास नहीं है बल्कि यह हमारी पृथ्वी के जलवायु संतुलन के लिए भी एक अहम कदम है।",
+      "article_screenshot_collage": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/bin/image"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_7_1",
+          "script_text": "कुल मिलाकर यह खोज हमें बताती है कि वन्यजीवों का संरक्षण केवल जीवों को बचाने का प्रयास नहीं है...",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Stunning cinematic drone shot of a vast green forest landscape stretching to the horizon under a bright sky.",
+          "search_queries": [
+            "cinematic forest landscape drone",
+            "vast green earth wilderness",
+            "global wildlife conservation"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "forest aerial view",
+            "green wilderness landscape"
+          ],
+          "motion": "slow aerial zoom",
+          "overlay_text": "वन्यजीव संरक्षण"
+        },
+        {
+          "shot_id": "shot_7_2",
+          "script_text": "...बल्कि यह हमारी पृथ्वी के जलवायु संतुलन के लिए भी एक अहम कदम है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Sun rays glowing through healthy trees on Earth with a vibrant atmosphere representing climate balance.",
+          "search_queries": [
+            "earth climate balance nature",
+            "sunlight through forest canopy",
+            "global climate action forest"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "climate balance earth forest",
+            "sunlit green canopy"
+          ],
+          "motion": "zoom out to finish",
+          "overlay_text": "जलवायु संतुलन"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "cinematic forest landscape drone",
+      "alternate_search_queries": [
+        "vast green earth wilderness",
+        "global wildlife conservation"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "scientific study graph data",
+    "global spatial data analysis",
+    "biodiversity synergy hotspots chart"
+  ],
+  "video_search_queries": [
+    "wild tiger walking forest",
+    "lush tropical rainforest ecosystem",
+    "stable tiger range forest",
+    "forest water retention stream",
+    "tiger habitat biodiversity forest",
+    "apex predator tiger alert",
+    "forest food chain balance",
+    "forest conservation governance",
+    "low human pressure reserve",
+    "cinematic forest landscape drone",
+    "earth climate balance nature"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
