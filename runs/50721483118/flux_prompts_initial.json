@@ -1,0 +1,104 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16 framing. Absolutely NO text of any kind: no letters, numbers, labels, captions, titles, legends, logos, watermarks, borders, or UI. Restrained palette with soft educational lighting and even explanatory illumination.",
+    "continuity_guide": "Maintain consistent botanical color palettes (deep matte greens, muted midnight blues for night scenes, soft slate gray backgrounds), clean matte textures on all 3D cell components, consistent scale across plant chloroplast structures, and unified vertical 9:16 framing with soft even diffuse lighting.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_1",
+        "image_prompt": "A close up vertical 9:16 shot of vibrant green plant leaves resting gently under a soft, diffuse moonlight glow in a tranquil night setting. The foreground features detailed matte-textured green leaf veins, midground shows overlapping foliage casting soft shadows, and the background is a dark, clean, muted blue night atmosphere. Simple, even explanatory soft lighting illuminates the leaf surface, creating a calm and scientifically grounded mood with completely matte surfaces and a restrained color palette."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_2",
+        "image_prompt": "A microscopic view educational 3D illustration showing the interior of a plant cell undergoing a subtle internal transformation during the night. The vertical 9:16 composition features clean matte organelles in the foreground, an active transforming cellular network in the midground, and a neutral dark blue cellular fluid background. Simple even illumination highlights the internal structures with matte surfaces, avoiding any text, labels, or glossy reflections, maintaining a strict scientific infographic aesthetic."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_1",
+        "image_prompt": "A clean 3D educational infographic scene representing scientific research findings, rendered in vertical 9:16 format with zero text or letters. The foreground displays abstract paper documents and research motifs with matte textures, the midground features clean geometric data visualization nodes, and the background is a solid muted slate gray. Soft, even, explanatory studio lighting illuminates the entire layout, emphasizing matte surfaces and a restrained color palette without any numbers, titles, or UI overlays."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_2",
+        "image_prompt": "A 3D educational cutaway cross-section of a plant cell focusing on the chloroplast transitioning during the night. The vertical 9:16 composition places the outer cell wall in the foreground, the chloroplast organelle in sharp focus in the midground, and a clean dark background. Even explanatory lighting highlights the internal membranes undergoing transformation with completely matte surfaces, a restrained color palette, and absolute absence of text or labels."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_3",
+        "image_prompt": "A precise 3D scientific illustration in vertical 9:16 format showing flat thylakoid membranes transforming into a complex, curved cubic gyroid structure. The foreground features traditional flat membrane layers, the midground shows the dynamic structural bending into cubic geometry, and the background is a clean matte dark blue space. Simple even explanatory lighting illuminates the matte surfaces with a restrained color palette, completely devoid of any letters, numbers, or annotations."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_1",
+        "image_prompt": "A high magnification 3D educational diagram showing the newly discovered gyrobody cubic membrane inside a plant chloroplast. The vertical 9:16 shot features detailed porous cubic structures in the foreground and midground, set against a clean, muted dark background. Soft, even, explanatory lighting casts gentle shadows across the matte surfaces, highlighting the intricate geometry with a restrained color palette and no text or labels."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_2",
+        "image_prompt": "A 3D animated educational cutaway cross-section illustrating photosynthesis light reactions occurring inside chloroplast thylakoids. The vertical 9:16 composition highlights active molecular energy pathways in the foreground and midground, with a clean dark background. Simple even lighting illuminates the matte surfaces of the protein complexes and lipid bilayers, maintaining a restrained color palette and strict absence of typography or numbers."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_3",
+        "image_prompt": "A clean 3D isometric diagram of traditional parallel lamellar thylakoid membranes inside a plant chloroplast. The vertical 9:16 scene presents neatly stacked parallel membrane layers in the foreground and midground, set against a clean matte gray background. Even explanatory lighting highlights the uniform spacing of the layers using matte surfaces, a restrained color palette, and zero text or annotations."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_1",
+        "image_prompt": "A clean 3D educational illustrative scene of an Arabidopsis thaliana plant growing in a controlled laboratory setting. The vertical 9:16 frame displays detailed green rosette leaves in the foreground, a structured growth pot in the midground, and a clean, muted laboratory background. Simple even lighting illuminates the matte surfaces of the plant and equipment, maintaining a restrained color palette and absolute absence of labels or text."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_2",
+        "image_prompt": "A 3D educational cutaway cross-section of a mature plant leaf cell structure under confocal microscopy style visualization. The vertical 9:16 layout features cellular walls in the foreground, structured mature chloroplasts in the midground, and a clean dark background. Even explanatory lighting reveals the internal organelle arrangement with matte surfaces, a restrained color palette, and zero text or UI elements."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_3",
+        "image_prompt": "A 3D educational time-lapse style illustration showing the transition from evening twilight into a dark night environment over green plant leaves. The vertical 9:16 composition features matte green foliage in the foreground, a deepening shadow gradient in the midground, and a clean dark blue night sky background. Soft, even, explanatory lighting creates a natural nocturnal mood with matte surfaces and a restrained color palette, completely free of text."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_1",
+        "image_prompt": "A clean 3D biochemical pathway diagram illustrating protein phosphorylation reduction in plant cells. The vertical 9:16 graphic displays interconnected molecular nodes and protein chains in the foreground and midground, set against a clean matte background. Simple even lighting highlights the matte surfaces of each chemical component with a restrained color palette, completely devoid of any letters, numbers, or descriptive text."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_2",
+        "image_prompt": "A 3D molecular structure illustration showing membrane lipids and curvature-inducing lipid molecules. The vertical 9:16 shot features detailed phospholipid bilayer cross-sections in the foreground and midground, set against a clean matte dark background. Even explanatory lighting illuminates the spherical lipid heads and hydrophobic tails with matte surfaces, a restrained color palette, and absolute absence of labels or text."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_1",
+        "image_prompt": "A clean 3D educational illustrative scene depicting scientists observing plant samples under laboratory microscopes. The vertical 9:16 composition features scientific instruments and matte models in the foreground, research workstations in the midground, and a clean laboratory wall background. Simple even explanatory lighting illuminates the scene with matte surfaces, a restrained color palette, and zero text or watermarks."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_2",
+        "image_prompt": "A 3D educational structural diagram representing cellular energy balance and stable membrane structures during the night. The vertical 9:16 graphic displays balanced geometric shapes and stable cubic membrane grids in the foreground and midground, set against a clean dark background. Even explanatory lighting highlights the matte surfaces with a restrained color palette, containing no text, numbers, or labels."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_1",
+        "image_prompt": "A 3D educational illustration depicting a sunrise time-lapse over a green plant field with bright morning light. The vertical 9:16 scene features dew-covered green plant leaves in the foreground, rolling agricultural beds in the midground, and a soft morning sky gradient in the background. Simple even lighting illuminates the matte foliage with a restrained color palette, completely free of any text, logos, or UI elements."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_2",
+        "image_prompt": "A 3D educational cutaway cross-section showing a healthy green chloroplast returning to its normal daytime lamellar structure in sunlight. The vertical 9:16 composition features restored parallel thylakoid membranes in the foreground and midground, set against a clean bright background. Even explanatory lighting highlights the matte surfaces of the functional organelle with a restrained color palette and zero text or labels."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_1",
+        "image_prompt": "A clean 3D educational infographic collage of botany and cell biology research equipment alongside plant sample models. The vertical 9:16 layout features analytical tools in the foreground, cell diagrams in the midground, and a clean neutral background. Simple even lighting highlights the matte surfaces of all elements with a restrained color palette, entirely free of letters, numbers, or text overlays."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_2",
+        "image_prompt": "A futuristic 3D abstract glowing plant cell network representing scientific discovery and innovation in botany. The vertical 9:16 composition features interconnected cellular nodes in the foreground, expanding structural pathways in the midground, and a clean dark background. Even explanatory lighting illuminates the matte and softly glowing surfaces with a restrained color palette, containing absolute zero text, labels, or watermarks."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
