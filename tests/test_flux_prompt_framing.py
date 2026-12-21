@@ -149,7 +149,7 @@ class FluxPromptFramingTests(unittest.TestCase):
     def test_kaggle_submission_uses_known_stable_successful_kernel_ids(self):
         from pathlib import Path
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/space-reels-parallel-production.yml").read_text()
-        self.assertIn('--dataset-slug got-flux-images-50720240049-1 --kernel-slug got-flux2-image-10 --title "GOT FLUX2 Image 10"', workflow)
+        self.assertIn('--dataset-slug got-flux-images-50720240049-1 --kernel-slug got-flux2-image-generation --title "GOT FLUX2 Image Generation"', workflow)
         self.assertIn('--dataset-slug got-space-reel-chatterbox-input --kernel-slug got-science-reel-chatterbox --title "GOT Science Reel Chatterbox"', workflow)
 
     def test_kaggle_submissions_are_sequential_but_gpu_jobs_remain_parallel(self):
