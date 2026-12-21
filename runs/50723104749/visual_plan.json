@@ -1,0 +1,520 @@
+{
+  "topic": "competition belief over reward human ai",
+  "title": "इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि किसी प्रतियोगिता में तुरंत मिलने वाला बड़ा इनाम अक्सर हमारे सबसे अच्छे फैसले को बिगाड़ सकता है?",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s43588-026-01111-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "क्या आपको पता है कि किसी प्रतियोगिता में",
+          "duration_seconds": 2.5,
+          "asset_type": "video",
+          "visual_description": "Close-up of a human hand making a strategic move on a competitive game board with glowing indicators.",
+          "search_queries": [
+            "human making strategic choice",
+            "competitive game decision making",
+            "hand playing strategic board game"
+          ],
+          "preferred_sources": [
+            "Nature Computational Science",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "person thinking strategy",
+            "game move close up"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "बड़ा इनाम या सही फैसला?"
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "तुरंत मिलने वाला बड़ा इनाम अक्सर हमारे सबसे अच्छे फैसले को बिगाड़ सकता है?",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "A split graphic showing a shiny golden coin on one side and a distorted brain network path on the other.",
+          "search_queries": [
+            "reward bias brain infographic",
+            "high payoff bias concept",
+            "instant reward vs strategy"
+          ],
+          "preferred_sources": [
+            "Nature Computational Science",
+            "Freepik"
+          ],
+          "fallback_queries": [
+            "gold coin distraction concept",
+            "brain decision error"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "तत्कालिक लाभ"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "human making strategic choice",
+      "alternate_search_queries": [
+        "competitive game decision making",
+        "hand playing strategic board game"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में नेचर कंप्यूटेशनल साइंस में पब्लिश एक दिलचस्प शोध में वैज्ञानिकों ने इस बात का खुलासा किया है कि इंसान और कृत्रिम बुद्धिमत्ता दोनों ही रणनीतिक मुकाबलों के दौरान किस तरह से गलतियां करते हैं।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s43588-026-01111-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "हाल ही में नेचर कंप्यूटेशनल साइंस में पब्लिश एक दिलचस्प शोध में",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Screenshot of the Nature Computational Science journal paper heading showing study on human and AI competition.",
+          "search_queries": [
+            "Nature Computational Science journal paper",
+            "belief over reward article screenshot",
+            "scientific study human AI competition"
+          ],
+          "preferred_sources": [
+            "Nature Computational Science"
+          ],
+          "fallback_queries": [
+            "scientific research publication screen",
+            "academic journal interface"
+          ],
+          "motion": "Static zoom",
+          "overlay_text": "Nature Computational Science"
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "वैज्ञानिकों ने इस बात का खुलासा किया है कि इंसान और कृत्रिम बुद्धिमत्ता दोनों ही रणनीतिक मुकाबलों के दौरान किस तरह से गलतियां करते हैं।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Animation depicting a human brain waveform connecting with an AI neural network node making a miscalculation.",
+          "search_queries": [
+            "human and ai neural network interaction",
+            "artificial intelligence strategic error",
+            "cognitive mistake human machine"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "ai versus human brain animation",
+            "neural network computation error"
+          ],
+          "motion": "Smooth pan left",
+          "overlay_text": "इंसान और एआई की गलतियाँ"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Nature Computational Science journal paper",
+      "alternate_search_queries": [
+        "belief over reward article screenshot",
+        "scientific study human AI competition"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "शोधकर्ताओं ने एक नया दो खिलाड़ियों वाला कॉम्पिटेटीव गेम डिजाइन किया था जिसमें एक खास रणनीति छिपी थी। इस खेल के नियम ऐसे थे कि जो कदम देखने में सबसे ज्यादा फायदेमंद लगता था और जिससे तुरंत सबसे बड़ा इनाम मिल सकता था, वह असल में लंबे समय की जीत के लिए सही रणनीति नहीं था।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s43588-026-01111-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "शोधकर्ताओं ने एक नया दो खिलाड़ियों वाला कॉम्पिटेटीव गेम डिजाइन किया था जिसमें एक खास रणनीति छिपी थी।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Diagram of a two-player strategic game showing asymmetric pathways and reward contingencies.",
+          "search_queries": [
+            "two player competitive game diagram",
+            "strategic reverse reward contingency game",
+            "game theory decision tree"
+          ],
+          "preferred_sources": [
+            "Nature Computational Science"
+          ],
+          "fallback_queries": [
+            "strategic game flowchart",
+            "decision matrix graphic"
+          ],
+          "motion": "Fade in",
+          "overlay_text": "दो खिलाड़ियों का खास खेल"
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "इस खेल के नियम ऐसे थे कि जो कदम देखने में सबसे ज्यादा फायदेमंद लगता था और जिससे तुरंत सबसे बड़ा इनाम मिल सकता था,",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Close up of a glowing high-payoff reward icon tempting a player on a digital screen.",
+          "search_queries": [
+            "high payoff bias option interface",
+            "lucrative reward temptation animation",
+            "immediate payout game design"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Nature Computational Science"
+          ],
+          "fallback_queries": [
+            "shiny bonus option game",
+            "tempting reward pointer"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "तुरंत मिलने वाला बड़ा इनाम"
+        },
+        {
+          "shot_id": "shot_3_3",
+          "script_text": "वह असल में लंबे समय की जीत के लिए सही रणनीति नहीं था।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Graphic showing a misleading short-term peak path versus a optimal long-term strategic curve.",
+          "search_queries": [
+            "short term reward vs long term strategy",
+            "suboptimal high payoff path graph",
+            "strategic optimality versus reward"
+          ],
+          "preferred_sources": [
+            "Freepik",
+            "Nature Computational Science"
+          ],
+          "fallback_queries": [
+            "long term goal graphic",
+            "strategy vs reward chart"
+          ],
+          "motion": "Pan down",
+          "overlay_text": "लंबी जीत बनाम तात्कालिक लाभ"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "two player competitive game diagram",
+      "alternate_search_queries": [
+        "strategic reverse reward contingency game",
+        "game theory decision tree"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इस स्थिति का सामना करने वाले खिलाड़ियों को अपनी चालें बहुत सोच-समझकर चलनी पड़ती थीं। वैज्ञानिक अध्ययन के दौरान जब इंसानों और मशीनों को इस खेल में उतारा गया तो एक हैरान करने वाली बात सामने आई।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s43588-026-01111-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "इस स्थिति का सामना करने वाले खिलाड़ियों को अपनी चालें बहुत सोच-समझकर चलनी पड़ती थीं।",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Player staring intensely at a complex decision interface while calculating moves.",
+          "search_queries": [
+            "person calculating strategic game moves",
+            "thoughtful decision making experiment",
+            "strategic inference player focus"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "focused player screen",
+            "thinking about next move"
+          ],
+          "motion": "Slow zoom",
+          "overlay_text": "सोच-समझकर चाल चलना"
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "वैज्ञानिक अध्ययन के दौरान जब इंसानों और मशीनों को इस खेल में उतारा गया तो एक हैरान करने वाली बात सामने आई।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Conceptual illustration showing human user and machine interface side by side in a lab study setup.",
+          "search_queries": [
+            "human and machine experimental setup",
+            "behavioral science lab human ai study",
+            "interactive game testing participants"
+          ],
+          "preferred_sources": [
+            "Nature Computational Science",
+            "Freepik"
+          ],
+          "fallback_queries": [
+            "laboratory human machine test",
+            "scientific experiment participants"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "एक हैरान करने वाली बात"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "person calculating strategic game moves",
+      "alternate_search_queries": [
+        "thoughtful decision making experiment",
+        "strategic inference player focus"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "खिलाड़ियों के पास खेल को समझने की अच्छी समझ थी और वे अपने विरोधियों की सोच का अंदाजा भी लगा पा रहे थे, फिर भी वे बड़े इनाम के लालच से खुद को नहीं बचा पाए।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s43588-026-01111-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "खिलाड़ियों के पास खेल को समझने की अच्छी समझ थी और वे अपने विरोधियों की सोच का अंदाजा भी लगा पा रहे थे,",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Animated representation of higher-order belief tracking between competing players.",
+          "search_queries": [
+            "strategic learning sophistication belief",
+            "opponent modeling game theory animation",
+            "mentalizing about opponent moves"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Nature Computational Science"
+          ],
+          "fallback_queries": [
+            "opponent thinking analysis",
+            "strategy prediction graphic"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "विरोधियों की सोच का अंदाजा"
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "फिर भी वे बड़े इनाम के लालच से खुद को नहीं बचा पाए।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Graphic highlighting high-payoff bias overpowering logical strategic choices in an experimental trial.",
+          "search_queries": [
+            "high payoff bias experimental results",
+            "reward temptation overriding logic",
+            "decision distortion graph"
+          ],
+          "preferred_sources": [
+            "Nature Computational Science"
+          ],
+          "fallback_queries": [
+            "temptation overriding strategy",
+            "bias error chart"
+          ],
+          "motion": "Static zoom",
+          "overlay_text": "इनाम का लालच"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "strategic learning sophistication belief",
+      "alternate_search_queries": [
+        "opponent modeling game theory animation",
+        "mentalizing about opponent moves"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "इनाम की चमक इतनी तेज होती है कि वह इंसान के दिमाग की रणनीतिक सोच पर भारी पड़ जाती है। खिलाड़ी तुरंत मिलने वाले मुनाफे की तरफ आकर्षित हो जाते हैं और अपनी सोच को सही से अपडेट नहीं कर पाते हैं।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s43588-026-01111-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_6_1",
+          "script_text": "इनाम की चमक इतनी तेज होती है कि वह इंसान के दिमाग की रणनीतिक सोच पर भारी पड़ जाती है।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Visual effect of a bright golden flash overwhelming neural pathways in a human brain model.",
+          "search_queries": [
+            "reward saliency brain neural flash",
+            "payoff bias overwhelming strategic thinking",
+            "bright reward distraction animation"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "brain overwhelmed by reward",
+            "flashy prize distraction"
+          ],
+          "motion": "Fast pan left",
+          "overlay_text": "दिमाग की सोच पर भारी"
+        },
+        {
+          "shot_id": "shot_6_2",
+          "script_text": "खिलाड़ी तुरंत मिलने वाले मुनाफे की तरफ आकर्षित हो जाते हैं और अपनी सोच को सही से अपडेट नहीं कर पाते हैं।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Diagram showing belief-updating distortion and impaired learning loops during competitive gameplay.",
+          "search_queries": [
+            "belief updating distortion graph",
+            "learning constraint high payoff bias",
+            "cognitive update failure model"
+          ],
+          "preferred_sources": [
+            "Nature Computational Science",
+            "Freepik"
+          ],
+          "fallback_queries": [
+            "learning distortion diagram",
+            "cognitive update error"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "सोच अपडेट न कर पाना"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "reward saliency brain neural flash",
+      "alternate_search_queries": [
+        "payoff bias overwhelming strategic thinking",
+        "bright reward distraction animation"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "इस वजह से वे कई बार पिछड़ जाते हैं और मात खा जाते हैं। यह शोध हमें यह समझने में मदद करता है कि जब बात प्रतिस्पर्धा की हो तो हमारा दिमाग पुरस्कार की ओर ज्यादा आकर्षित होता है।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s43588-026-01111-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_7_1",
+          "script_text": "इस वजह से वे कई बार पिछड़ जाते हैं और मात खा जाते हैं।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Digital game board showing a player falling behind in rank due to suboptimal reward choices.",
+          "search_queries": [
+            "player lagging behind in ranking",
+            "suboptimal performance in game experiment",
+            "failing strategy outcome graphic"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Nature Computational Science"
+          ],
+          "fallback_queries": [
+            "losing game round animation",
+            "ranking drop indicator"
+          ],
+          "motion": "Pan down",
+          "overlay_text": "प्रतियोगिता में पिछड़ना"
+        },
+        {
+          "shot_id": "shot_7_2",
+          "script_text": "यह शोध हमें यह समझने में मदद करता है कि जब बात प्रतिस्पर्धा की हो तो हमारा दिमाग पुरस्कार की ओर ज्यादा आकर्षित होता है।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Infographic summarizing cognitive bias toward rewards during competitive tasks.",
+          "search_queries": [
+            "cognitive bias toward reward infographic",
+            "competition reward attraction summary",
+            "behavioral science reward saliency chart"
+          ],
+          "preferred_sources": [
+            "Nature Computational Science",
+            "Freepik"
+          ],
+          "fallback_queries": [
+            "reward attraction brain summary",
+            "behavioral study chart"
+          ],
+          "motion": "Slow zoom",
+          "overlay_text": "पुरस्कार की ओर आकर्षण"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "player lagging behind in ranking",
+      "alternate_search_queries": [
+        "suboptimal performance in game experiment",
+        "failing strategy outcome graphic"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "भले ही हम तार्किक रूप से सब कुछ जानते हों, लेकिन तुरंत मिलने वाले लाभ का आकर्षण हमारी समझ को सीमित कर देता है। भविष्य में और निष्पक्ष प्रणालियों को डिजाइन करने के लिए इस संज्ञानात्मक स्वभाव को समझना बहुत जरूरी है।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s43588-026-01111-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_8_1",
+          "script_text": "भले ही हम तार्किक रूप से सब कुछ जानते हों, लेकिन तुरंत मिलने वाले लाभ का आकर्षण हमारी समझ को सीमित कर देता है।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Close up of a logical logic node being eclipsed by a bright instant-gratification flash.",
+          "search_queries": [
+            "logical knowledge limited by immediate reward",
+            "cognitive limitation instant gain animation",
+            "rational thinking constrained by bonus"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "logical thought limited by reward",
+            "instant gain constraint graphic"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "समझ का सीमित होना"
+        },
+        {
+          "shot_id": "shot_8_2",
+          "script_text": "भविष्य में और निष्पक्ष प्रणालियों को डिजाइन करने के लिए इस संज्ञानात्मक स्वभाव को समझना बहुत जरूरी है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Futuristic blueprint graphic showing design of fair and adaptive AI systems based on cognitive research findings.",
+          "search_queries": [
+            "fair and adaptive system design blueprint",
+            "cognitive trait research future AI",
+            "ethical algorithmic design framework"
+          ],
+          "preferred_sources": [
+            "Nature Computational Science",
+            "Freepik"
+          ],
+          "fallback_queries": [
+            "adaptive system architecture design",
+            "fair ai framework graphic"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "निष्पक्ष प्रणालियों का डिज़ाइन"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "logical knowledge limited by immediate reward",
+      "alternate_search_queries": [
+        "cognitive limitation instant gain animation",
+        "rational thinking constrained by bonus"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "reward bias brain infographic",
+    "Nature Computational Science journal paper",
+    "two player competitive game diagram",
+    "short term reward vs long term strategy",
+    "human and machine experimental setup",
+    "high payoff bias experimental results",
+    "belief updating distortion graph",
+    "cognitive bias toward reward infographic",
+    "fair and adaptive system design blueprint"
+  ],
+  "video_search_queries": [
+    "human making strategic choice",
+    "human and ai neural network interaction",
+    "high payoff bias option interface",
+    "person calculating strategic game moves",
+    "strategic learning sophistication belief",
+    "reward saliency brain neural flash",
+    "player lagging behind in ranking",
+    "logical knowledge limited by immediate reward"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
