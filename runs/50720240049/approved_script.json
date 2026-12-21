@@ -1,0 +1,44 @@
+{
+  "topic": "social-learning-inequality",
+  "title": "क्या दूसरों की नकल करना हमेशा फायदेमंद होता है",
+  "narration": "क्या आपको पता है कि दूसरों के फैसलों की नकल करना हर बार समझदारी भरा कदम नहीं होता है? इंसानों और कई अन्य जीवों में यह आम प्रवृत्ति होती है कि वे जोखिम भरे कामों में सफलता पाने के लिए दूसरों के अनुभवों और व्यवहार का सहारा लेते हैं। इसे सामाजिक सीखना कहा जाता है। वैज्ञानिक लंबे समय से यह मानते आए हैं कि अकेले सीखने की तुलना में दूसरों से सीखना आमतौर पर बेहतर फैसले लेने में मदद करता है। लेकिन हाल ही में रॉयल सोसाइटी ओपन साइंस में पब्लिश एक नए अध्ययन में इस स्थापित धारणा के बारे में कुछ चौंकाने वाली बातें सामने आई हैं। शोधकर्ताओं ने एक एजेंट आधारित मॉडल की मदद से यह समझने की कोशिश की कि जब फैसले पिछले परिणामों पर निर्भर करते हैं और सफलता खुद को और आगे बढ़ाती है, तब सामाजिक सीखने का क्या असर होता है। इस परिकल्पना के तहत की गई सिमुलेशन से पता चला कि वित्तीय निवेश या जीवन के विकास जैसे मामलों में, जहां पिछली सफलता आगे के रास्तों को तय करती है, वहां दूसरों की नकल करने के लगभग सभी तरीके प्रदर्शन को गिरा सकते हैं। ऐसे हालातों में बिना सोचे-समझे दूसरों की नकल करने से न केवल फैसले कमजोर होते हैं बल्कि समाज में असमानता भी तेजी से बढ़ने लगती है। इस अध्ययन में यह भी सामने आया कि केवल एकरूपता यानी conformity ही इसका इकलौता अपवाद थी जो कुछ हद तक संतुलन बना पाई। हालांकि यह अभी शुरुआती मॉडल आधारित शोध है जिस पर वास्तविक इंसानी दुनिया में और अधिक परीक्षण किया जाना बाकी है। फिर भी यह खोज हमें यह सोचने पर मजबूर करती है कि भीड़ का हिस्सा बनने से पहले हमें अपने फैसलों के असर को गहराई से परखना चाहिए।",
+  "caption": "सामाजिक सीखना और असमानता: क्या दूसरों की नकल करना हमेशा फायदेमंद होता है? जानिए नए वैज्ञानिक शोध का सच। क्या आप भी भीड़ के हिसाब से फैसले लेते हैं या अपनी सोच पर भरोसा रखते हैं? कमेंट में बताएं।",
+  "hashtags": [
+    "#SocialLearning",
+    "#BehavioralScience",
+    "#Economics",
+    "#Inequality",
+    "#ScienceNews",
+    "#Research",
+    "#वजञन",
+    "#Reels"
+  ],
+  "seo_keywords": [
+    "social learning",
+    "decision making",
+    "economic inequality",
+    "behavioral science",
+    "social behavior",
+    "रॉयल सोसाइटी",
+    "सामाजिक सीखना"
+  ],
+  "source_notes": "Study published in Royal Society Open Science on December 16, 2026, by Paul K. Bergmann and Dominik Deffner regarding social learning and inequality in multiplicative environments.",
+  "source_urls": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/"
+  ],
+  "visual_search_queries": [],
+  "science_branch_id": "social_behavioral_sciences",
+  "science_branch": "सामाजिक एवं व्यवहार विज्ञान",
+  "science_subbranch": "अर्थशास्त्र",
+  "model_used": "gemini-3.5-flash-lite",
+  "narration_word_count": 290,
+  "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "verdict": "The script is factual, fully supported by the research, appropriately reflects the study's model-based limitations and uncertainties, answers the opening question, and is coherent in Hindi.",
+    "model_used": "gemini-3.5-flash-lite"
+  },
+  "topic_history_recorded": true
+}
