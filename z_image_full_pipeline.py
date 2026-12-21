@@ -115,7 +115,7 @@ def build():
             "foreground/midground/background, simple even explanatory lighting, matte surfaces, restrained "
             "palette, and continuity only where needed. Use clean 3D educational infographic style, isometric "
             "diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative "
-            "scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text, letters, numbers, labels, captions, "
+            "scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text, letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. "
             "titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, "
             "dramatic rim lighting, film grain or lens flare. Do not invent scientific details. Ensure every prompt matches its matching narration beat. Silently correct weak prompts before returning. Return every "
             "scene_no and shot_id exactly once. Return strict JSON only: visual_style, continuity_guide, prompts; "
@@ -184,7 +184,7 @@ def build():
             final_review["model_used"] = final_model
             base.save_checkpoint("flux_prompt_final_review", final_review)
         if (not final_review.get("approved") or final_review.get("issues")):
-            raise RuntimeError("Revised FLUX prompts did not pass final Gemini review; checkpoints retained.")
+            raise RuntimeError("Revised FLUX prompts did not pass the final independent Gemini review; checkpoints retained.")
         returned = revised["prompts"]
         prompt_model = f"{prompt_model} + reviewed:{review_model} + revised:{revision_model} + final_reviewed:{final_review.get('model_used','')}"
 
