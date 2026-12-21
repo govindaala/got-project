@@ -163,7 +163,7 @@ def build():
                 "background and absolutely no text/logos. Use precise compact English. Return strict JSON with "
                 "visual_style, continuity_guide, prompts.\nSHOT JOBS:\n" + json.dumps(jobs, ensure_ascii=False)
                 + "\nORIGINAL PROMPTS:\n" + json.dumps(returned, ensure_ascii=False)
-                + "\nQA FINDINGS:\n" + json.dumps(review["issues"], ensure_ascii=False)
+                + "\nINDEPENDENT QA FINDINGS:\n" + json.dumps(review["issues"], ensure_ascii=False)
             )
             revised, revision_model = base._generate_json(revision_prompt, "FLUX_PROMPT_REVISION", task="image_prompt_revision")
             if not isinstance(revised.get("prompts"), list):
