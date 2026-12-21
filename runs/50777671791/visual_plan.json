@@ -1,0 +1,307 @@
+{
+  "topic": "पवन ऊर्जा पार्कों में बिजली उत्पादन और वायु प्रवाह का नया मॉडल",
+  "title": "पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि विशाल पवन ऊर्जा पार्कों में अचानक बनने वाली हवा की लहरें बिजली की ग्रिड को अस्थिर कर सकती हैं? हाल ही में प्रकाशित एक नए वैज्ञानिक अध्ययन से यह बात सामने आई है कि पवन ऊर्जा संयंत्रों से मिलने वाली बिजली के उतार-चढ़ाव को अब बेहतर तरीके से समझा जा सकता है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=1080&auto=format&fit=crop",
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "क्या आप जानते हैं कि विशाल पवन ऊर्जा पार्कों में अचानक बनने वाली हवा की लहरें बिजली की ग्रिड को अस्थिर कर सकती हैं?",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A wide aerial shot of a large commercial wind farm with gigantic turbines spinning dynamically against a cloudy sky, illustrating atmospheric wind fluctuations.",
+          "search_queries": [
+            "giant wind farm aerial view",
+            "turbines spinning in wind",
+            "wind energy power fluctuations"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "wind power generation",
+            "renewable energy turbines"
+          ],
+          "motion": "Zoom in slowly towards the central wind turbine.",
+          "overlay_text": "पवन ऊर्जा और ग्रिड अस्थिरता"
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "हाल ही में प्रकाशित एक नए वैज्ञानिक अध्ययन से यह बात सामने आई है कि पवन ऊर्जा संयंत्रों से मिलने वाली बिजली के उतार-चढ़ाव को अब बेहतर तरीके से समझा जा सकता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Digital scientific visualization or academic paper layout regarding wind farm atmospheric boundary layer and power fluctuation spectra.",
+          "search_queries": [
+            "scientific study wind power fluctuation",
+            "PNAS wind farm research paper",
+            "atmospheric boundary layer study"
+          ],
+          "preferred_sources": [
+            "PNAS",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "scientific research graphic",
+            "wind energy study"
+          ],
+          "motion": "Pan down across the academic paper text and charts.",
+          "overlay_text": "नया वैज्ञानिक अध्ययन"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "giant wind farm aerial view",
+      "alternate_search_queries": [
+        "turbines spinning in wind",
+        "wind energy power fluctuations"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "वैज्ञानिकों ने पाया है कि वायुमंडल की निचली सीमा और हवा के बहाव का भौतिक विज्ञान इन उतार-चढ़ाव के पैटर्न का सटीक अनुमान लगाने में मदद कर सकता है। इस शोध के अनुसार वायुमंडलीय स्थितियों और टरबाइन की विशेषताओं का अध्ययन करके बिजली की आवृत्तियों के स्पेक्ट्रम का पूर्वानुमान लगाना संभव है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1509391365360-b4991475c879?q=80&w=1080&auto=format&fit=crop",
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "वैज्ञानिकों ने पाया है कि वायुमंडल की निचली सीमा और हवा के बहाव का भौतिक विज्ञान इन उतार-चढ़ाव के पैटर्न का सटीक अनुमान लगाने में मदद कर सकता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Close-up cinematic shot of wind turbine blades cutting through air flow with visible particle animation or simulation lines showing lower atmospheric boundary layer.",
+          "search_queries": [
+            "wind turbine airflow simulation",
+            "atmospheric boundary layer physics",
+            "turbulent boundary layer wind flow"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "wind flow aerodynamics",
+            "turbine blade animation"
+          ],
+          "motion": "Tracking shot moving along the rotating blade.",
+          "overlay_text": "हवा के बहाव का भौतिक विज्ञान"
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "इस शोध के अनुसार वायुमंडलीय स्थितियों और टरबाइन की विशेषताओं का अध्ययन करके बिजली की आवृत्तियों के स्पेक्ट्रम का पूर्वानुमान लगाना संभव है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Graph showing frequency spectrum and power fluctuation curves derived from atmospheric conditions and turbine characteristics.",
+          "search_queries": [
+            "power fluctuation frequency spectrum graph",
+            "wind farm power spectrum physics",
+            "turbulent flow spectrum data"
+          ],
+          "preferred_sources": [
+            "PNAS",
+            "Nature"
+          ],
+          "fallback_queries": [
+            "scientific data chart",
+            "energy frequency graph"
+          ],
+          "motion": "Subtle zoom in on the fluctuation peak curves.",
+          "overlay_text": "आवृत्तियों का पूर्वानुमान"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "wind turbine airflow simulation",
+      "alternate_search_queries": [
+        "atmospheric boundary layer physics",
+        "turbulent boundary layer wind flow"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "जब हवा टरबाइनों के बीच से गुजरती है तो वहां बनने वाले भंवर और अशांत प्रवाह बिजली के उत्पादन में समय-समय पर बदलाव लाते हैं। पारंपरिक रूप से इन उतार-चढ़ाव का सटीक आकलन करने के लिए बड़े और जटिल सिमुलेशन की आवश्यकता होती थी जो काफी समय लेते हैं।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=1080&auto=format&fit=crop",
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "जब हवा टरबाइनों के बीच से गुजरती है तो वहां बनने वाले भंवर और अशांत प्रवाह बिजली के उत्पादन में समय-समय पर बदलाव लाते हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Fluid dynamics animation showing turbulent wakes and vortices swirling behind wind turbine rotors in a multi-turbine array.",
+          "search_queries": [
+            "wind turbine wake vortices simulation",
+            "turbulent flow behind turbines",
+            "fluid dynamics wind farm wakes"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "turbine wake effects",
+            "wind vortex simulation"
+          ],
+          "motion": "Pan across the interacting turbine wake flows.",
+          "overlay_text": "भंवर और अशांत प्रवाह"
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "पारंपरिक रूप से इन उतार-चढ़ाव का सटीक आकलन करने के लिए बड़े और जटिल सिमुलेशन की आवश्यकता होती थी जो काफी समय लेते हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Complex supercomputer screen rendering heavy computational fluid dynamics meshes and lengthy simulation grids.",
+          "search_queries": [
+            "complex computer fluid simulation",
+            "high performance computing CFD mesh",
+            "heavy wind turbine simulation"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "supercomputer data processing",
+            "scientific simulation software"
+          ],
+          "motion": "Slow tilt down from server rack to simulation render.",
+          "overlay_text": "जटिल सिमुलेशन प्रक्रिया"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "wind turbine wake vortices simulation",
+      "alternate_search_queries": [
+        "turbulent flow behind turbines",
+        "fluid dynamics wind farm wakes"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "नए वैचारिक मॉडल के माध्यम से शोधकर्ताओं ने दिखाया है कि स्थापित तरल गतिशीलता के सिद्धांतों का उपयोग करके सीधे वायुमंडलीय आंकड़ों से ये अनुमान लगाए जा सकते हैं। इस प्रक्रिया से यह समझने में आसानी होती है कि नवीकरणीय ऊर्जा स्रोतों को मुख्य बिजली ग्रिड के साथ कैसे जोड़ा जाए।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1080&auto=format&fit=crop",
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "नए वैचारिक मॉडल के माध्यम से शोधकर्ताओं ने दिखाया है कि स्थापित तरल गतिशीलता के सिद्धांतों का उपयोग करके सीधे वायुमंडलीय आंकड़ों से ये अनुमान लगाए जा सकते हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Clean, modern animated schematic showing fluid mechanics principles directly converting atmospheric data into power predictions.",
+          "search_queries": [
+            "fluid mechanics analytical model animation",
+            "atmospheric data predictive model",
+            "theoretical fluid dynamics wind model"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "scientific analysis animation",
+            "physics math formulas floating"
+          ],
+          "motion": "Smooth zoom into the analytical schematic data stream.",
+          "overlay_text": "नया वैचारिक मॉडल"
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "इस प्रक्रिया से यह समझने में आसानी होती है कि नवीकरणीय ऊर्जा स्रोतों को मुख्य बिजली ग्रिड के साथ कैसे जोड़ा जाए।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Modern electrical power substation interconnected with large wind farm transmission lines and smart grid control displays.",
+          "search_queries": [
+            "smart electrical grid integration renewable",
+            "wind farm power substation connection",
+            "renewable energy grid integration"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "power transmission lines grid",
+            "electrical substation technology"
+          ],
+          "motion": "Pan right across the high-voltage electrical grid infrastructure.",
+          "overlay_text": "मुख्य बिजली ग्रिड से जुड़ाव"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "fluid mechanics analytical model animation",
+      "alternate_search_queries": [
+        "atmospheric data predictive model",
+        "theoretical fluid dynamics wind model"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "यह शुरुआती सैद्धांतिक मॉडल और वायुगतिकी का एक संयोजन है जो भविष्य की ऊर्जा प्रणालियों के लिए बेहद उपयोगी साबित हो सकता है। पवन ऊर्जा के क्षेत्र में यह दृष्टिकोण ग्रिड संतुलन को बनाए रखने और ऊर्जा आपूर्ति को अधिक विश्वसनीय बनाने की दिशा में एक महत्वपूर्ण कदम है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=1080&auto=format&fit=crop",
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "यह शुरुआती सैद्धांतिक मॉडल और वायुगतिकी का एक संयोजन है जो भविष्य की ऊर्जा प्रणालियों के लिए बेहद उपयोगी साबित हो सकता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Futuristic sunset view of a sustainable green energy wind farm with clean aesthetic and glowing aerodynamic flow lines.",
+          "search_queries": [
+            "sustainable future energy wind farm",
+            "clean renewable energy sunset",
+            "futuristic wind turbines technology"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "wind energy landscape sunset",
+            "green technology future"
+          ],
+          "motion": "Cinematic pan up towards the glowing horizon.",
+          "overlay_text": "भविष्य की ऊर्जा प्रणालियाँ"
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "पवन ऊर्जा के क्षेत्र में यह दृष्टिकोण ग्रिड संतुलन को बनाए रखने और ऊर्जा आपूर्ति को अधिक विश्वसनीय बनाने की दिशा में एक महत्वपूर्ण कदम है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Grid control room monitor showing balanced power load distribution curves and stable energy transmission metrics.",
+          "search_queries": [
+            "power grid balance control room screen",
+            "energy supply reliability monitoring dashboard",
+            "smart grid management center"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "power plant control dashboard",
+            "energy distribution screen"
+          ],
+          "motion": "Zoom in towards the stable energy output graph.",
+          "overlay_text": "ग्रिड संतुलन और विश्वसनीयता"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "sustainable future energy wind farm",
+      "alternate_search_queries": [
+        "clean renewable energy sunset",
+        "futuristic wind turbines technology"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "scientific study wind power fluctuation",
+    "power fluctuation frequency spectrum graph",
+    "complex computer fluid simulation",
+    "smart electrical grid integration renewable",
+    "power grid balance control room screen"
+  ],
+  "video_search_queries": [
+    "giant wind farm aerial view",
+    "wind turbine airflow simulation",
+    "wind turbine wake vortices simulation",
+    "fluid mechanics analytical model animation",
+    "sustainable future energy wind farm"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
