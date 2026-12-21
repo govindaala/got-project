@@ -67,6 +67,13 @@ def _enforce_educational_style(value: str) -> str:
 
 def build():
     OUT.mkdir(parents=True, exist_ok=True)
+    cached = base.load_checkpoint("production_input")
+    cached_path = OUT / "production_input.json"
+    if isinstance(cached, dict) and cached.get("jobs"):
+        cached_path.write_text(json.dumps(cached, ensure_ascii=False, indent=2), encoding="utf-8")
+        print("PRODUCTION_INPUT_SKIPPED: completed checkpoint already exists", flush=True)
+        return cached_path
+
     history = base.load_published_history()
     research, script = base.discover_unique_script(history)
     plan = base.make_visual_plan(script, research)
@@ -91,114 +98,96 @@ def build():
             shot["shot_id"] = shot_id
             shot["asset_type"] = "image"
             jobs.append({
-                "scene_no": scene_no,
-                "shot_id": shot_id,
+                "scene_no": scene_no, "shot_id": shot_id,
                 "script_text": _clean(shot.get("script_text") or scene.get("narration_excerpt")),
                 "visual_description": _clean(shot.get("visual_description") or scene.get("visual_description")),
                 "duration_seconds": float(shot.get("duration_seconds") or 6),
                 "motion": shot.get("motion") or "slow_zoom_in"
             })
 
-    # Ask Gemini for image-making instructions, not a second story. Every prompt is
-    # tied to the exact narration beat and visual description for its shot.
-    prompt = (
-        "ROLE: FLUX.2 Klein 4B visual prompt engineer for a research-grounded Hindi science video. "
-        "The supplied Hindi narration is the source of truth. Your job is NOT to rewrite the story; "
-        "translate each shot's intended meaning into one image-model-ready prompt in precise English. "
-        "Use compact technical/telegraphic phrasing, not literary prose or keyword soup. Target roughly "
-        "45-95 words when that is enough; use more only when essential facts or continuity require it. "
-        "For every shot specify: (1) exact visible subject and one frozen action/state; "
-        "(2) essential setting and scientifically supported objects; (3) shot size, viewpoint and "
-        "camera angle; (4) clear foreground/midground/background or equivalent spatial layout; "
-        "(5) simple, even explanatory lighting, matte surfaces and a restrained colour palette; "
-        "(6) continuity details only where a subject/location recurs. Make the central action instantly "
-        "readable at phone size. Use a clean 3D educational infographic / scientific explainer style: "
-        "isometric educational diagrams for systems and processes; 3D cutaway cross-sections for hidden "
-        "structures; simple colour-coded layers where they clarify the science; uncluttered clean background. "
-        "Choose the diagram form only when it accurately explains the narration; use a clear 3D illustrative "
-        "scene for events that are better shown as scenes. Keep one coherent full-bleed vertical 9:16 image. "
-        "The generated image must contain NO text of any kind: no letters, words, numbers, labels, captions, "
-        "titles, legends, arrows with text, logos, watermark, border or UI. Do not render typography; all "
-        "Hindi titles, labels, callouts, arrows and subtitles are reserved for the later video-rendering stage. "
-        "Avoid cinematic/film styling, photorealistic-photo styling, dramatic rim lighting, film grain, "
-        "lens flares, poster layouts, collage, split-screen, charts with text, vague adjectives, redundant "
-        "phrases, conflicting instructions, tiny incidental details and invented decorations. Never add "
-        "a scientific claim, mechanism, species, instrument, place or result unsupported by the supplied "
-        "shot and research. If conceptual, make it an educational 3D illustration, not claimed photographic "
-        "evidence. Do not invent missing story details; express uncertainty conservatively. "
-        "Before returning, internally verify for EACH prompt: it depicts the matching narration beat; "
-        "subject/action are unambiguous; the visual is scientifically plausible; camera and composition "
-        "are usable; no contradiction or irrelevant detail remains; recurring visual identity is stable. "
-        "Silently correct weak prompts before returning. Do not return a review, score, rejection list or "
-        "second-stage approval request. Preserve exact scene_no and shot_id and return every supplied ID "
-        "exactly once. Return strict JSON only: visual_style, continuity_guide, prompts; each prompt item "
-        "contains scene_no, shot_id, image_prompt. Do not change or expose the Hindi narration.\n"
-        "SHOT JOBS:\n" + json.dumps(jobs, ensure_ascii=False) +
-        "\nRESEARCH EVIDENCE (use only to check factual plausibility):\n" +
-        json.dumps(research, ensure_ascii=False) +
-        "\nSTORY TOPIC AND TITLE:\n" +
-        json.dumps({"topic": script.get("topic"), "title": script.get("title")}, ensure_ascii=False)
-    )
-    result, model = base._generate_json(prompt, "FLUX2_KLEIN_PROMPTS", task="image_prompt")
-    returned = result.get("prompts")
-    if not isinstance(returned, list):
-        raise RuntimeError("Gemini image prompts are not a JSON list.")
+    result = base.load_checkpoint("flux_prompts_initial")
+    if not isinstance(result, dict):
+        prompt = (
+            "ROLE: FLUX.2 Klein 4B visual prompt engineer for a research-grounded Hindi science video. "
+            "The supplied Hindi narration is the source of truth. Translate each shot's intended meaning "
+            "into one image-model-ready prompt in precise English. Use compact technical/telegraphic phrasing. "
+            "Specify exact visible subject/action, scientifically supported setting, shot size/viewpoint, "
+            "foreground/midground/background, simple even explanatory lighting, matte surfaces, restrained "
+            "palette, and continuity only where needed. Use clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, "
+            "diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative "
+            "scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. "
+            "titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, "
+            "dramatic rim lighting, film grain or lens flare. Do not invent scientific details. Ensure every prompt matches its matching narration beat. Silently correct weak prompts before returning. Return every "
+            "scene_no and shot_id exactly once. Return strict JSON only: visual_style, continuity_guide, prompts; "
+            "each prompt has scene_no, shot_id, image_prompt.\nSHOT JOBS:\n"
+            + json.dumps(jobs, ensure_ascii=False)
+            + "\nRESEARCH:\n" + json.dumps(research, ensure_ascii=False)
+            + "\nSTORY:\n" + json.dumps({"topic": script.get("topic"), "title": script.get("title")}, ensure_ascii=False)
+        )
+        result, prompt_model = base._generate_json(prompt, "FLUX2_KLEIN_PROMPTS", task="image_prompt")
+        if not isinstance(result.get("prompts"), list):
+            raise RuntimeError("Gemini image prompts are not a JSON list.")
+        save = {"result": result, "model": prompt_model}
+        base.save_checkpoint("flux_prompts_initial", save)
+    else:
+        result, prompt_model = result["result"], result["model"]
+        print("FLUX_PROMPT_GENERATION_SKIPPED: completed checkpoint already exists", flush=True)
+    returned = result["prompts"]
 
-    # Independent NVIDIA review against the source shot jobs and research.
-    review_prompt = (
-        "You are an independent senior visual QA reviewer for FLUX.2 Klein educational images. "
-        "Review every prompt against its exact shot job and supplied research. Check narration-beat "
-        "match, scientific plausibility, one clear subject/action, camera and spatial composition, "
-        "educational 3D diagram style, matte surfaces, clean background, no cinematic/photorealistic "
-        "photo styling, no text/labels/logos/watermarks/borders/UI, and no unsupported details. "
-        "Return strict JSON only with approved (boolean) and issues (array). Each issue identifies "
-        "scene_no, shot_id and a specific correction. If all pass, approved=true and issues=[]. "
-        "Do not assume detailed prompts are correct.\\nSHOT JOBS:\\n"
-        + json.dumps(jobs, ensure_ascii=False)
-        + "\\nGEMINI PROMPTS:\\n" + json.dumps(returned, ensure_ascii=False)
-        + "\\nRESEARCH:\\n" + json.dumps(research, ensure_ascii=False)
-    )
-    review, reviewer_model = base._generate_json(
-        review_prompt, "FLUX_PROMPT_INDEPENDENT_REVIEW", task="image_prompt_review"
-    )
-    if not isinstance(review.get("approved"), bool) or not isinstance(review.get("issues"), list):
-        raise RuntimeError("NVIDIA FLUX prompt review returned an invalid review schema.")
-    print("FLUX_PROMPT_INDEPENDENT_REVIEW:", reviewer_model,
-          "approved=", review["approved"], "issues=", len(review["issues"]), flush=True)
+    review = base.load_checkpoint("flux_prompt_review")
+    if not isinstance(review, dict):
+        review_prompt = (
+            "You are an independent QA reviewer for FLUX educational images. Review every prompt against "
+            "its exact shot job and research. Check narration match, scientific plausibility, one clear subject/action, "
+            "camera/composition, educational 3D style, matte surfaces, clean background, no cinematic/photo styling, "
+            "no text/logos/watermarks/UI and no unsupported detail. Return strict JSON with approved boolean and issues array. "
+            "If all pass, approved=true and issues=[].\nSHOT JOBS:\n" + json.dumps(jobs, ensure_ascii=False)
+            + "\nPROMPTS:\n" + json.dumps(returned, ensure_ascii=False)
+            + "\nRESEARCH:\n" + json.dumps(research, ensure_ascii=False)
+        )
+        review, review_model = base._generate_json(review_prompt, "FLUX_PROMPT_INDEPENDENT_REVIEW", task="image_prompt_review")
+        review["model_used"] = review_model
+        if not isinstance(review.get("approved"), bool) or not isinstance(review.get("issues"), list):
+            raise RuntimeError("Gemini FLUX prompt review returned an invalid schema.")
+        base.save_checkpoint("flux_prompt_review", review)
+    else:
+        review_model = review.get("model_used", "")
+        print("FLUX_PROMPT_REVIEW_SKIPPED: completed checkpoint already exists", flush=True)
 
     if not review["approved"] or review["issues"]:
-        revision_prompt = (
-            "Revise the supplied FLUX image prompts using the independent QA findings. "
-            "Keep every scene_no and shot_id exactly once. Preserve the narration beat, scientific "
-            "accuracy, educational 3D diagram/cutaway style where appropriate, matte surfaces, clean "
-            "background, and absolutely no text or logos. Use precise compact English technical phrasing. "
-            "Do not add unsupported details. Return strict JSON only with visual_style, continuity_guide, "
-            "prompts; each prompt item contains scene_no, shot_id, image_prompt.\\nSHOT JOBS:\\n"
-            + json.dumps(jobs, ensure_ascii=False)
-            + "\\nORIGINAL PROMPTS:\\n" + json.dumps(returned, ensure_ascii=False)
-            + "\\nINDEPENDENT QA FINDINGS:\\n" + json.dumps(review["issues"], ensure_ascii=False)
-            + "\\nRESEARCH:\\n" + json.dumps(research, ensure_ascii=False)
-        )
-        revised, revision_model = base._generate_json(
-            revision_prompt, "FLUX_PROMPT_REVISION", task="image_prompt_revision"
-        )
-        revised_prompts = revised.get("prompts")
-        if not isinstance(revised_prompts, list):
-            raise RuntimeError("Gemini FLUX prompt revision did not return a prompt list.")
-        final_review_prompt = review_prompt.replace(
-            json.dumps(returned, ensure_ascii=False),
-            json.dumps(revised_prompts, ensure_ascii=False),
-        )
-        final_review, final_reviewer_model = base._generate_json(
-            final_review_prompt, "FLUX_PROMPT_FINAL_REVIEW", task="image_prompt_review"
-        )
-        if (not isinstance(final_review.get("approved"), bool)
-                or not isinstance(final_review.get("issues"), list)
-                or not final_review["approved"] or final_review["issues"]):
-            raise RuntimeError("Revised FLUX prompts did not pass the final independent NVIDIA review.")
-        returned = revised_prompts
-        model = (f"{model} + reviewed:{reviewer_model} + revised:{revision_model} "
-                 f"+ final_reviewed:{final_reviewer_model}")
+        revised = base.load_checkpoint("flux_prompts_revised")
+        if not isinstance(revised, dict):
+            revision_prompt = (
+                "Revise these FLUX image prompts using the QA findings. Preserve every scene_no and shot_id exactly once, "
+                "the narration beat, scientific accuracy, educational 3D diagram/cutaway style, matte surfaces, clean "
+                "background and absolutely no text/logos. Use precise compact English. Return strict JSON with "
+                "visual_style, continuity_guide, prompts.\nSHOT JOBS:\n" + json.dumps(jobs, ensure_ascii=False)
+                + "\nORIGINAL PROMPTS:\n" + json.dumps(returned, ensure_ascii=False)
+                + "\nINDEPENDENT QA FINDINGS:\n" + json.dumps(review["issues"], ensure_ascii=False)
+            )
+            revised, revision_model = base._generate_json(revision_prompt, "FLUX_PROMPT_REVISION", task="image_prompt_revision")
+            if not isinstance(revised.get("prompts"), list):
+                raise RuntimeError("Gemini FLUX prompt revision did not return a prompt list.")
+            base.save_checkpoint("flux_prompts_revised", {"result": revised, "model": revision_model})
+        else:
+            revised, revision_model = revised["result"], revised["model"]
+        final_review = base.load_checkpoint("flux_prompt_final_review")
+        if not isinstance(final_review, dict):
+            final_prompt = (
+                "Independently verify revised FLUX prompts against jobs and research. Return strict JSON "
+                "with approved boolean and issues array; approve only if all prompts pass scientific, visual, "
+                "composition, and no-text requirements.\nJOBS:\n" + json.dumps(jobs, ensure_ascii=False)
+                + "\nREVISED PROMPTS:\n" + json.dumps(revised["prompts"], ensure_ascii=False)
+                + "\nRESEARCH:\n" + json.dumps(research, ensure_ascii=False)
+            )
+            final_review, final_model = base._generate_json(final_prompt, "FLUX_PROMPT_FINAL_REVIEW", task="image_prompt_review")
+            final_review["model_used"] = final_model
+            base.save_checkpoint("flux_prompt_final_review", final_review)
+        if (not final_review.get("approved") or final_review.get("issues")):
+            raise RuntimeError("Revised FLUX prompts did not pass the final independent Gemini review; checkpoints retained.")
+        returned = revised["prompts"]
+        prompt_model = f"{prompt_model} + reviewed:{review_model} + revised:{revision_model} + final_reviewed:{final_review.get('model_used','')}"
+
     lookup = {}
     for item in returned:
         if not isinstance(item, dict):
@@ -218,40 +207,35 @@ def build():
             value = lookup[(no, str(shot["shot_id"]))]
             if len(value.split()) < 45 or len(value) < 300:
                 raise RuntimeError(f"Prompt is too short to communicate the shot clearly: scene {no}, shot {shot['shot_id']}")
-            # Do not discard an otherwise valid, detailed shot because the model
-            # omitted one literal camera/framing keyword. Complete those cues
-            # deterministically so FLUX receives a fully specified prompt.
             value = _complete_prompt_framing(value, str(shot["shot_id"]))
             value = _enforce_educational_style(value)
             shot["image_prompt"] = value
 
     plan["visual_style"] = "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images"
     plan["continuity_guide"] = _clean(result.get("continuity_guide")) or "Keep recurring subjects and locations visually consistent."
-    plan["prompt_model"] = model
+    plan["prompt_model"] = prompt_model
     script["visual_plan"] = plan
-
     final_jobs = []
     for scene in scenes:
         for shot in scene.get("shots", []):
             final_jobs.append({
-                "scene_no": int(scene.get("scene_no")),
-                "shot_id": str(shot["shot_id"]),
+                "scene_no": int(scene.get("scene_no")), "shot_id": str(shot["shot_id"]),
                 "image_prompt": shot["image_prompt"],
                 "visual_description": shot.get("visual_description", ""),
                 "duration_seconds": float(shot.get("duration_seconds") or 6),
                 "motion": shot.get("motion", "slow_zoom_in")
             })
     package = {
-        "script": script, "research": research, "visual_plan": plan,
-        "jobs": final_jobs,
+        "script": script, "research": research, "visual_plan": plan, "jobs": final_jobs,
         "settings": {"enable_chatterbox": os.getenv("CHATTERBOX_ENABLED", "true").lower() == "true"}
     }
-    (OUT / "production_input.json").write_text(json.dumps(package, ensure_ascii=False, indent=2), encoding="utf-8")
+    cached_path.write_text(json.dumps(package, ensure_ascii=False, indent=2), encoding="utf-8")
     (OUT / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
     (OUT / "visual_plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("FULL_SYSTEM_READY scenes=", len(scenes), "shots=", len(final_jobs), "prompt_model=", model, flush=True)
+    base.save_checkpoint("production_input", package)
+    print("FULL_SYSTEM_READY scenes=", len(scenes), "shots=", len(final_jobs), "prompt_model=", prompt_model, flush=True)
     print("IMAGE_SEARCH_DISABLED: all shot images are generated by FLUX.2 Klein.", flush=True)
-    return OUT / "production_input.json"
+    return cached_path
 
 if __name__ == "__main__":
     build()

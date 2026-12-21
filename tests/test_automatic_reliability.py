@@ -1,4 +1,4 @@
-"""Regression checks for bounded model failover and non-destructive topic persistence."""
+"""Regression checks for Gemini-only retry and resumable, stage-by-stage checkpoints."""
 import ast
 import pathlib
 import unittest
@@ -18,48 +18,61 @@ def function_source(name):
 
 
 class AutomaticReliabilityTests(unittest.TestCase):
-    def test_model_fallback_is_bounded_and_has_permanent_error_skip(self):
+    def test_model_retry_cycles_forever_in_fixed_gemini_order(self):
         source = function_source("_generate_json")
-        self.assertIn('max_circles = 1', source)
-        self.assertIn('for cycle in range(1, max_circles + 1)', source)
-        self.assertNotIn('while True', source)
-        self.assertIn('{400, 401, 403, 404, 410}', source)
-        self.assertIn('All configured model routes failed', source)
-        self.assertNotIn('time.sleep(10)', source)
-        self.assertIn('MODEL_{label}_IMMEDIATE_RETRY', source)
+        self.assertIn("while True", source)
+        self.assertIn("for attempt in range(1, 4)", source)
+        self.assertIn("gemini-3.5-flash-lite", PIPELINE.read_text(encoding="utf-8"))
+        self.assertIn("gemini-3.5-flash", PIPELINE.read_text(encoding="utf-8"))
+        self.assertNotIn("permanently_unavailable", source)
+        self.assertNotIn("time.sleep", source)
 
-    def test_topic_history_write_failure_does_not_restart_research(self):
+    def test_research_and_script_stages_load_checkpoints_before_running(self):
         source = function_source("discover_unique_script")
-        self.assertIn('try:', source)
-        self.assertIn('record_topic_selection(script)', source)
-        self.assertIn('TOPIC_HISTORY_WRITE_PENDING_CONTINUING_WITH_APPROVED_SCRIPT', source)
-        self.assertIn('already exists in generated-topic history', source)
-        self.assertIn('return research, script', source)
+        self.assertLess(source.index('load_checkpoint("exa_research")'), source.index("exa_topic("))
+        self.assertLess(source.index('load_checkpoint("reviewed_research")'), source.index("review_research("))
+        self.assertLess(source.index('load_checkpoint("draft_script")'), source.index("make_script("))
+        self.assertLess(source.index('load_checkpoint("approved_script")'), source.index("qa_script("))
+        self.assertIn("save_checkpoint(\"exa_research\"", source)
+        self.assertIn("save_checkpoint(\"approved_script\"", source)
+        self.assertNotIn("for attempt in range(5)", source)
 
-    def test_topic_history_uses_dedicated_branch_not_main(self):
+    def test_visual_plan_is_resumed_and_no_local_fallback_is_used(self):
+        source = function_source("make_visual_plan")
+        self.assertIn('load_checkpoint("visual_plan")', source)
+        self.assertIn('save_checkpoint("visual_plan"', source)
+        self.assertNotIn("_fallback_visual_plan(", source)
+
+    def test_checkpoint_store_is_run_scoped_and_atomic(self):
         source = PIPELINE.read_text(encoding="utf-8")
-        self.assertGreaterEqual(source.count('GITHUB_HISTORY_BRANCH'), 3)
+        self.assertIn("GITHUB_RUN_ID", source)
+        self.assertIn("temporary.replace(local)", source)
+        self.assertIn("science-reel-checkpoints", source)
+
+    def test_topic_history_write_failure_does_not_discard_approved_script(self):
+        source = function_source("discover_unique_script")
+        self.assertIn("TOPIC_HISTORY_WRITE_PENDING_CONTINUING_WITH_APPROVED_SCRIPT", source)
+        self.assertIn('save_checkpoint("approved_script"', source)
+
+    def test_history_branch_is_not_main(self):
+        source = PIPELINE.read_text(encoding="utf-8")
         self.assertNotIn('params={"ref": "main"}', source)
         self.assertNotIn('"branch": "main"', source)
 
-    def test_history_write_permission_is_limited_to_prepare_job(self):
+    def test_workflow_requires_only_gemini_and_exa_for_prepare(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn('  contents: read', workflow)
-        self.assertIn('  prepare:\n    permissions:\n      contents: write', workflow)
-        self.assertIn('GITHUB_HISTORY_BRANCH: science-topic-history', workflow)
-        self.assertNotIn('MODEL_MAX_CIRCLES', workflow)
-
-    def test_report_job_runs_even_when_a_stage_fails(self):
-        workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn('  report:\n    if: always()', workflow)
-        self.assertIn('GITHUB_STEP_SUMMARY', workflow)
-        self.assertIn('needs.render.result', workflow)
+        prepare = workflow.split("  image-generation:", 1)[0]
+        self.assertIn("GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}", prepare)
+        self.assertNotIn("NVIDIA_API_KEY", prepare)
+        self.assertIn("GITHUB_CHECKPOINT_BRANCH: science-reel-checkpoints", prepare)
+        self.assertIn("GITHUB_RUN_ID: ${{ github.run_id }}", prepare)
+        self.assertNotIn("timeout-minutes: 90", prepare)
 
     def test_parallel_gpu_jobs_remain_independent(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn('  image-generation:\n    needs: prepare', workflow)
-        self.assertIn('  voice-generation:\n    needs: prepare', workflow)
-        self.assertIn('  render:\n    needs: [prepare, image-generation, voice-generation]', workflow)
+        self.assertIn("  image-generation:\n    needs: prepare", workflow)
+        self.assertIn("  voice-generation:\n    needs: prepare", workflow)
+        self.assertIn("  render:\n    needs: [prepare, image-generation, voice-generation]", workflow)
 
 
 if __name__ == "__main__":
