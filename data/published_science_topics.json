@@ -751,6 +751,19 @@
         "https://www.nature.com/articles/s41467-026-79807-9"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत",
+      "topic_category": "MatMul-free language modeling on neuromorphic hardware",
+      "science_branch_id": "interdisciplinary_emerging",
+      "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+      "science_subbranch": "कम्प्यूटेशनल विज्ञान",
+      "title": "बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत",
+      "selected_at": "2026-12-21T01:35:23.565791+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s43588-026-01089-4"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
