@@ -777,6 +777,19 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य",
+      "topic_category": "मानव मस्तिष्क का सेल-टाइप रिसॉल्व्ड लिगैंड-रिसेप्टर कनेक्टोम",
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch": "संज्ञानात्मक तंत्रिका विज्ञान",
+      "title": "मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य",
+      "selected_at": "2026-12-21T02:40:42.339189+00:00",
+      "source_urls": [
+        "https://www.science.org/doi/10.1126/sciadv.aef9922"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
