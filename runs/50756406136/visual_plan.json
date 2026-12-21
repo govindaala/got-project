@@ -1,0 +1,553 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि वैज्ञानिक अब प्रकाश के कणों और अलग-अलग परमाणुओं को आपस में सीधे जोड़ने में कामयाब हो गए हैं?",
+      "article_screenshot_collage": [
+        "https://www.science.org/doi/10.1126/sciadv.aej6537"
+      ],
+      "shots": [
+        {
+          "shot_id": "s1_1",
+          "script_text": "क्या आप जानते हैं कि वैज्ञानिक अब प्रकाश के कणों",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "A close-up animation of light particles or photons glowing in abstract space.",
+          "search_queries": [
+            "glowing light particles animation",
+            "photons moving in space"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "abstract light particles",
+            "quantum light concept"
+          ],
+          "motion": "zoom in",
+          "overlay_text": "प्रकाश और परमाणु"
+        },
+        {
+          "shot_id": "s1_2",
+          "script_text": "और अलग-अलग परमाणुओं को आपस में सीधे जोड़ने में कामयाब हो गए हैं?",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "An illustrative conceptual render showing individual atoms linked together by beams of light.",
+          "search_queries": [
+            "atoms connected by light",
+            "quantum atomic linkage"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Science Source"
+          ],
+          "fallback_queries": [
+            "atomic lattice render",
+            "quantum physics illustration"
+          ],
+          "motion": "pan right",
+          "overlay_text": "सीधे जुड़ने में सफलता"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "glowing light particles animation",
+      "alternate_search_queries": [
+        "photons moving in space"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में विज्ञान पत्रिका साइंस एडवांसेज में प्रकाशित एक नए शोध में यह कमाल दिखाया गया है। इस अध्ययन के अनुसार शोधकर्ताओं ने एक ऑप्टिकल नैनोफाइबर और लगभग एक सौ पचपन व्यक्तिगत रूप से नियंत्रित किए जाने वाले परमाणुओं के बीच एक प्रभावी क्वांटम इंटरफेस तैयार किया है।",
+      "article_screenshot_collage": [
+        "https://www.science.org/doi/10.1126/sciadv.aej6537"
+      ],
+      "shots": [
+        {
+          "shot_id": "s2_1",
+          "script_text": "हाल ही में विज्ञान पत्रिका साइंस एडवांसेज में प्रकाशित एक नए शोध में यह कमाल दिखाया गया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Screenshot of the Science Advances journal article title page highlighting the 2026 publication.",
+          "search_queries": [
+            "Science Advances journal paper",
+            "scientific research publication page"
+          ],
+          "preferred_sources": [
+            "Science.org"
+          ],
+          "fallback_queries": [
+            "academic journal article",
+            "research paper screenshot"
+          ],
+          "motion": "static zoom",
+          "overlay_text": "Science Advances शोध"
+        },
+        {
+          "shot_id": "s2_2",
+          "script_text": "इस अध्ययन के अनुसार शोधकर्ताओं ने एक ऑप्टिकल नैनोफाइबर",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Macro video of an optical fiber cable glowing with fine light transmission inside a laboratory.",
+          "search_queries": [
+            "optical fiber laboratory close up",
+            "nanofiber optic cable glowing"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Envato Elements"
+          ],
+          "fallback_queries": [
+            "fiber optic cable experiment",
+            "laser light in fiber"
+          ],
+          "motion": "pan left",
+          "overlay_text": "ऑप्टिकल नैनोफाइबर"
+        },
+        {
+          "shot_id": "s2_3",
+          "script_text": "और लगभग एक सौ पचपन व्यक्तिगत रूप से नियंत्रित किए जाने वाले परमाणुओं के बीच एक प्रभावी क्वांटम इंटरफेस तैयार किया है।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Illustrative graphic showing an array of individual control points representing 155 atoms near a nanofiber.",
+          "search_queries": [
+            "addressable atomic array illustration",
+            "quantum interface atoms nanofiber"
+          ],
+          "preferred_sources": [
+            "Science Source",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "atom array graphic",
+            "quantum optics diagram"
+          ],
+          "motion": "zoom in",
+          "overlay_text": "155 व्यक्तिगत परमाणु"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Science Advances journal paper",
+      "alternate_search_queries": [
+        "scientific research publication page"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "क्वांटम तकनीक की दुनिया में प्रकाश के कणों और परमाणुओं का सटीक तालमेल बिठाना एक पुरानी चुनौती रहा है। इस शोध में वैज्ञानिकों ने लगभग दो सौ ऑप्टिकल ट्वीज़र स्पॉट्स का उपयोग करके इन परमाणुओं को सफलतापूर्वक फंसाया।",
+      "article_screenshot_collage": [
+        "https://www.science.org/doi/10.1126/sciadv.aej6537"
+      ],
+      "shots": [
+        {
+          "shot_id": "s3_1",
+          "script_text": "क्वांटम तकनीक की दुनिया में प्रकाश के कणों और परमाणुओं का सटीक तालमेल बिठाना एक पुरानी चुनौती रहा है।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Animation depicting complex quantum waves and atomic lattices colliding and failing to sync.",
+          "search_queries": [
+            "quantum physics laboratory challenge animation",
+            "complex atomic simulation graphics"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "abstract quantum computing loop",
+            "scientific challenge animation"
+          ],
+          "motion": "pan right",
+          "overlay_text": "एक पुरानी चुनौती"
+        },
+        {
+          "shot_id": "s3_2",
+          "script_text": "इस शोध में वैज्ञानिकों ने लगभग दो सौ ऑप्टिकल ट्वीज़र स्पॉट्स का उपयोग करके इन परमाणुओं को सफलतापूर्वक फंसाया।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Illustrative concept art of optical tweezers trapping microscopic atomic particles in a grid.",
+          "search_queries": [
+            "optical tweezer atom trapping diagram",
+            "laser optical tweezers graphic"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Science Source"
+          ],
+          "fallback_queries": [
+            "laser trap illustration",
+            "optical lattice setup"
+          ],
+          "motion": "zoom in",
+          "overlay_text": "200 ऑप्टिकल ट्वीज़र स्पॉट्स"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "quantum physics laboratory challenge animation",
+      "alternate_search_queries": [
+        "complex atomic simulation graphics"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इन परमाणुओं का जीवनकाल चार सौ साठ मिलीसेकंड तक दर्ज किया गया जो इस तरह के प्रयोगों के लिए एक महत्वपूर्ण उपलब्धि है।",
+      "article_screenshot_collage": [
+        "https://www.science.org/doi/10.1126/sciadv.aej6537"
+      ],
+      "shots": [
+        {
+          "shot_id": "s4_1",
+          "script_text": "इन परमाणुओं का जीवनकाल चार सौ साठ मिलीसेकंड तक दर्ज किया गया",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Close-up illustrative graphic showing a timer counting milliseconds alongside stable trapped atom states.",
+          "search_queries": [
+            "atomic lifetime measurement graph",
+            "millisecond timer laboratory graphics"
+          ],
+          "preferred_sources": [
+            "Science Source",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "scientific measurement timer",
+            "experimental data plot"
+          ],
+          "motion": "pan left",
+          "overlay_text": "460 मिलीसेकंड जीवनकाल"
+        },
+        {
+          "shot_id": "s4_2",
+          "script_text": "जो इस तरह के प्रयोगों के लिए एक महत्वपूर्ण उपलब्धि है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Futuristic laboratory displays showing successful quantum data readouts blinking green.",
+          "search_queries": [
+            "laboratory data success readout",
+            "quantum experiment success indicators"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Envato Elements"
+          ],
+          "fallback_queries": [
+            "tech lab monitors",
+            "successful experiment graphics"
+          ],
+          "motion": "zoom in",
+          "overlay_text": "महत्वपूर्ण उपलब्धि"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "atomic lifetime measurement graph",
+      "alternate_search_queries": [
+        "millisecond timer laboratory graphics"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इस नैनोफाइबर प्लेटफॉर्म के माध्यम से वैज्ञानिक अब प्रकाश और पदार्थ के आपसी संबंधों को और गहराई से समझ पा रहे हैं।",
+      "article_screenshot_collage": [
+        "https://www.science.org/doi/10.1126/sciadv.aej6537"
+      ],
+      "shots": [
+        {
+          "shot_id": "s5_1",
+          "script_text": "इस नैनोफाइबर प्लेटफॉर्म के माध्यम से वैज्ञानिक अब प्रकाश और पदार्थ के आपसी संबंधों को",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Close-up macro shot of optical instruments and laser equipment inside an advanced photonics lab.",
+          "search_queries": [
+            "photonics lab optical equipment",
+            "laser physics laboratory setup"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "physics lab instruments",
+            "optical table research"
+          ],
+          "motion": "pan right",
+          "overlay_text": "नैनोफाइबर प्लेटफॉर्म"
+        },
+        {
+          "shot_id": "s5_2",
+          "script_text": "और गहराई से समझ पा रहे हैं।",
+          "duration_seconds": 2.5,
+          "asset_type": "image",
+          "visual_description": "Detailed conceptual rendering of light interacting with matter at the nanometer scale.",
+          "search_queries": [
+            "light matter interaction nanoscience",
+            "quantum optics Nanofiber graphic"
+          ],
+          "preferred_sources": [
+            "Science Source",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "nanophotonics illustration",
+            "quantum interaction art"
+          ],
+          "motion": "zoom in",
+          "overlay_text": "प्रकाश और पदार्थ का संबंध"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "photonics lab optical equipment",
+      "alternate_search_queries": [
+        "laser physics laboratory setup"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "इस खोज का यह अर्थ बिल्कुल नहीं है कि व्यावहारिक क्वांटम कंप्यूटर रातों-रात बाजार में आ जाएंगे।",
+      "article_screenshot_collage": [
+        "https://www.science.org/doi/10.1126/sciadv.aej6537"
+      ],
+      "shots": [
+        {
+          "shot_id": "s6_1",
+          "script_text": "इस खोज का यह अर्थ बिल्कुल नहीं है कि व्यावहारिक क्वांटम कंप्यूटर",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Conceptual illustration of a futuristic quantum computer processor unit in a cryogenic chamber.",
+          "search_queries": [
+            "quantum computer processor unit",
+            "cryogenic quantum computer hardware"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "quantum hardware render",
+            "superconducting processor"
+          ],
+          "motion": "static zoom",
+          "overlay_text": "क्वांटम कंप्यूटर"
+        },
+        {
+          "shot_id": "s6_2",
+          "script_text": "रातों-रात बाजार में आ जाएंगे।",
+          "duration_seconds": 2.5,
+          "asset_type": "video",
+          "visual_description": "Time-lapse video of a modern high-tech research facility turning down lights, signifying ongoing long-term work.",
+          "search_queries": [
+            "research facility time lapse",
+            "laboratory corridor empty lights"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Envato Elements"
+          ],
+          "fallback_queries": [
+            "tech lab night",
+            "scientific research hallway"
+          ],
+          "motion": "pan left",
+          "overlay_text": "अभी समय है"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "quantum computer processor unit",
+      "alternate_search_queries": [
+        "cryogenic quantum computer hardware"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "यह शोध अभी शुरुआती और प्रयोगात्मक चरण में है जो भविष्य के बड़े और आपस में जुड़े क्वांटम नेटवर्क का रास्ता साफ करता है।",
+      "article_screenshot_collage": [
+        "https://www.science.org/doi/10.1126/sciadv.aej6537"
+      ],
+      "shots": [
+        {
+          "shot_id": "s7_1",
+          "script_text": "यह शोध अभी शुरुआती और प्रयोगात्मक चरण में है",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Scientist adjusting equipment on an optical bench in a dimly lit research laboratory.",
+          "search_queries": [
+            "scientist working optical bench lab",
+            "experimental physics research setup"
+          ],
+          "preferred_sources": [
+            "Science Source",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "physics researcher lab",
+            "optical table alignment"
+          ],
+          "motion": "zoom in",
+          "overlay_text": "प्रयोगात्मक चरण"
+        },
+        {
+          "shot_id": "s7_2",
+          "script_text": "जो भविष्य के बड़े और आपस में जुड़े क्वांटम नेटवर्क का रास्ता साफ करता है।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Animation of glowing global nodes connecting via fiber-optic lines forming a futuristic quantum internet network.",
+          "search_queries": [
+            "quantum network nodes animation",
+            "global quantum internet communication"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "interconnected fiber network",
+            "quantum communication grid"
+          ],
+          "motion": "pan right",
+          "overlay_text": "क्वांटम नेटवर्क"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "scientist working optical bench lab",
+      "alternate_search_queries": [
+        "experimental physics research setup"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "आने वाले समय में इस तकनीक की मदद से वितरित क्वांटम कंप्यूटिंग और सुरक्षित संचार प्रणालियों को विकसित करने में बड़ी मदद मिल सकती है।",
+      "article_screenshot_collage": [
+        "https://www.science.org/doi/10.1126/sciadv.aej6537"
+      ],
+      "shots": [
+        {
+          "shot_id": "s8_1",
+          "script_text": "आने वाले समय में इस तकनीक की मदद से वितरित क्वांटम कंप्यूटिंग",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Conceptual graphic of distributed quantum computing clusters communicating over laser links.",
+          "search_queries": [
+            "distributed quantum computing nodes",
+            "quantum cluster network graphic"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Science Source"
+          ],
+          "fallback_queries": [
+            "quantum computing system graphic",
+            "networked supercomputers"
+          ],
+          "motion": "zoom in",
+          "overlay_text": "वितरित क्वांटम कंप्यूटिंग"
+        },
+        {
+          "shot_id": "s8_2",
+          "script_text": "और सुरक्षित संचार प्रणालियों को विकसित करने में बड़ी मदद मिल सकती है।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Digital security lock animation overlaid on a glowing fiber optic communication stream.",
+          "search_queries": [
+            "quantum encryption secure communication animation",
+            "secure data transmission fiber optic"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "quantum cryptography concept",
+            "secure network data flow"
+          ],
+          "motion": "pan left",
+          "overlay_text": "सुरक्षित संचार प्रणाली"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "distributed quantum computing nodes",
+      "alternate_search_queries": [
+        "quantum cluster network graphic"
+      ]
+    },
+    {
+      "scene_no": 9,
+      "narration_excerpt": "विज्ञान की यह प्रगति दर्शाती है कि सूक्ष्म स्तर पर कणों को नियंत्रित करने की हमारी क्षमता लगातार बढ़ती जा रही है।",
+      "article_screenshot_collage": [
+        "https://www.science.org/doi/10.1126/sciadv.aej6537"
+      ],
+      "shots": [
+        {
+          "shot_id": "s9_1",
+          "script_text": "विज्ञान की यह प्रगति दर्शाती है कि सूक्ष्म स्तर पर कणों को नियंत्रित करने की",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Cinematic macro shot of microscopic particle manipulation simulation in a high-tech lab.",
+          "search_queries": [
+            "microscopic particle control lab",
+            "quantum science particle motion"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Envato Elements"
+          ],
+          "fallback_queries": [
+            "subatomic particle simulation",
+            "advanced physics lab visual"
+          ],
+          "motion": "zoom in",
+          "overlay_text": "सूक्ष्म स्तर पर नियंत्रण"
+        },
+        {
+          "shot_id": "s9_2",
+          "script_text": "हमारी क्षमता लगातार बढ़ती जा रही है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Inspiring graphic showing ascending graphs and bright light burst representing scientific progress in quantum tech.",
+          "search_queries": [
+            "scientific progress quantum technology graphic",
+            "future technology innovation banner"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Science Source"
+          ],
+          "fallback_queries": [
+            "science breakthrough concept",
+            "future tech success illustration"
+          ],
+          "motion": "static zoom",
+          "overlay_text": "बढ़ती क्षमता"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "microscopic particle control lab",
+      "alternate_search_queries": [
+        "quantum science particle motion"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "atoms connected by light",
+    "Science Advances journal paper",
+    "addressable atomic array illustration",
+    "optical tweezer atom trapping diagram",
+    "atomic lifetime measurement graph",
+    "light matter interaction nanoscience",
+    "quantum computer processor unit",
+    "scientist working optical bench lab",
+    "distributed quantum computing nodes",
+    "scientific progress quantum technology graphic"
+  ],
+  "video_search_queries": [
+    "glowing light particles animation",
+    "optical fiber laboratory close up",
+    "quantum physics laboratory challenge animation",
+    "laboratory data success readout",
+    "photonics lab optical equipment",
+    "research facility time lapse",
+    "quantum network nodes animation",
+    "quantum encryption secure communication animation",
+    "microscopic particle control lab"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
