@@ -331,7 +331,7 @@ jobs:
       - name: Publish completed Reel to configured Facebook Page
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
-          FB_PAGE_ID: '300322056968342'
+          FB_PAGE_ID: '116287034717040'
         run: |
           set -euo pipefail
           test -n "$FB_TOKEN" || (echo "::error::FB_TOKEN missing in YT_TOKEN_ID" && exit 1)
@@ -389,7 +389,7 @@ jobs:
           SUPABASE_API_KEY: ${{ secrets.SUPABAS_API_KEY }}
           SUPABASE_BUCKET: 'science-reels-temp'
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
-          FB_PAGE_ID: '300322056968342'
+          FB_PAGE_ID: '116287034717040'
           IG_USER_ID: '17841440365887391'
           IG_USERNAME: 'sciencewala479'
         run: |
