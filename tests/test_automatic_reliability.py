@@ -1,4 +1,4 @@
-"""Regression checks for bounded model failover and non-destructive topic persistence."""
+"""Regression checks for alternating Gemini failover and resumable topic persistence."""
 import ast
 import pathlib
 import unittest
@@ -18,15 +18,15 @@ def function_source(name):
 
 
 class AutomaticReliabilityTests(unittest.TestCase):
-    def test_model_fallback_is_bounded_and_has_permanent_error_skip(self):
+    def test_model_fallback_alternates_forever_without_restarting_prior_stages(self):
         source = function_source("_generate_json")
-        self.assertIn('max_circles = 1', source)
-        self.assertIn('for cycle in range(1, max_circles + 1)', source)
-        self.assertNotIn('while True', source)
-        self.assertIn('{400, 401, 403, 404, 410}', source)
-        self.assertIn('All configured model routes failed', source)
-        self.assertNotIn('time.sleep(10)', source)
-        self.assertIn('MODEL_{label}_IMMEDIATE_RETRY', source)
+        self.assertIn('while True', source)
+        self.assertIn('("gemini", "gemini-3.5-flash-lite")', function_source("_model_routes"))
+        self.assertIn('("gemini", "gemini-3.5-flash")', function_source("_model_routes"))
+        self.assertIn('for attempt in range(1, 4)', source)
+        self.assertIn('MODEL_{label}_CYCLE_COMPLETE_RETRYING_SAME_STEP', source)
+        self.assertIn('time.sleep(5)', source)
+        self.assertNotIn('NVIDIA_API_KEY', source)
 
     def test_topic_history_write_failure_does_not_restart_research(self):
         source = function_source("discover_unique_script")

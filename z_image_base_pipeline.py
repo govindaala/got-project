@@ -107,79 +107,39 @@ def _gemini_client():
 
 
 def _model_routes(task: str) -> list[tuple[str, str]]:
-    """Small, task-specific Gemini/NVIDIA routes optimized for fast completion."""
-    task = (task or "storyboard").lower()
-    priorities = {
-        "research_review": [("gemini", "gemini-3.5-flash-lite"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
-        "narration": [("gemini", "gemini-3.8-flash"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
-        "storyboard": [("gemini", "gemini-3.8-flash"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
-        "image_prompt": [("gemini", "gemini-3.5-flash-lite"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
-        "image_prompt_review": [("nvidia", "nvidia/nemotron-3.5-super-vl-120b-a12b"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
-        "image_prompt_revision": [("gemini", "gemini-3.5-flash-lite"), ("nvidia", "nvidia/nemotron-3.5-lightning-30b-a3b")],
-        "qa": [("nvidia", "nvidia/nemotron-3.5-super-vl-120b-a12b"), ("gemini", "gemini-3.8-flash")],
-    }
-    configured = {
-        "gemini": bool(os.getenv("GEMINI_API_KEY", "").strip()),
-        "nvidia": bool(os.getenv("NVIDIA_API_KEY", "").strip()),
-    }
-    routes = [(provider, model) for provider, model in priorities.get(task, priorities["storyboard"]) if configured[provider]]
-    if not routes:
-        raise RuntimeError("No configured Gemini/NVIDIA model route. Set GEMINI_API_KEY or NVIDIA_API_KEY.")
-    return routes
+    """Use only the two requested Gemini models, in the same order for every task."""
+    return [
+        ("gemini", "gemini-3.5-flash-lite"),
+        ("gemini", "gemini-3.5-flash"),
+    ]
+
 
 def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict, str]:
-    """Try task-fit models with no request timeout and immediate error retries.
+    """Keep retrying this exact unfinished model step, alternating Gemini models.
 
-    Transient errors get three immediate attempts per model; permanent HTTP errors
-    switch to the next model immediately. After three failures, switch providers.
+    Each model receives three immediate attempts. When both models fail, start
+    another circle for this same prompt only. Completed research/storyboard/
+    rendering steps are outside this loop and are never restarted here.
     """
+    if not os.getenv("GEMINI_API_KEY", "").strip():
+        raise RuntimeError("GEMINI_API_KEY is missing; both configured Gemini models require it.")
     routes = _model_routes(task)
-    if not any(os.getenv(name, "").strip() for name in ("GEMINI_API_KEY", "NVIDIA_API_KEY")):
-        raise RuntimeError("No model API key configured: GEMINI_API_KEY or NVIDIA_API_KEY is required.")
-    max_circles = 1  # One bounded pass; do not repeat the full fallback chain.
-    permanently_unavailable = set()
-    for cycle in range(1, max_circles + 1):
-        print(f"MODEL_{label}_CIRCLE_START:", cycle, "of", max_circles, "task", task, "routes", len(routes), flush=True)
+    cycle = 0
+    while True:
+        cycle += 1
+        print(f"MODEL_{label}_CIRCLE_START:", cycle, "task", task,
+              "routes", [model for _, model in routes], flush=True)
         for provider, model in routes:
-            if (provider, model) in permanently_unavailable:
-                print("MODEL_ROUTE_SKIPPED_PERMANENTLY_UNAVAILABLE:", provider, model, flush=True)
-                continue
-            if provider == "gemini" and not os.getenv("GEMINI_API_KEY", "").strip():
-                print("MODEL_ROUTE_SKIPPED_NO_KEY:", provider, model, flush=True)
-                continue
-            if provider == "nvidia" and not os.getenv("NVIDIA_API_KEY", "").strip():
-                print("MODEL_ROUTE_SKIPPED_NO_KEY:", provider, model, flush=True)
-                continue
             for attempt in range(1, 4):
                 client = None
                 try:
-                    if provider == "gemini":
-                        client = _gemini_client()
-                        result = client.models.generate_content(
-                            model=model,
-                            contents=prompt,
-                            config=types.GenerateContentConfig(response_mime_type="application/json"),
-                        )
-                        raw = (result.text or "").strip()
-                    else:
-                        if provider == "nvidia":
-                            endpoint = "https://integrate.api.nvidia.com/v1/chat/completions"
-                            api_key = os.environ["NVIDIA_API_KEY"].strip()
-                        else:
-                            raise ValueError(f"Unsupported model provider: {provider}")
-                        response = requests.post(
-                            endpoint,
-                            headers={"Authorization": "Bearer " + api_key,
-                                     "Content-Type": "application/json"},
-                            json={"model": model, "messages": [
-                                {"role": "system", "content": "Return one valid JSON object only. No Markdown fences."},
-                                {"role": "user", "content": prompt}],
-                                "temperature": 0.7, "top_p": 0.9, "max_tokens": 12000,
-                                "response_format": {"type": "json_object"}},
-                        )
-                        response.raise_for_status()
-                        payload = response.json()
-                        raw = str(payload["choices"][0]["message"]["content"] or "").strip()
+                    client = _gemini_client()
+                    result = client.models.generate_content(
+                        model=model,
+                        contents=prompt,
+                        config=types.GenerateContentConfig(response_mime_type="application/json"),
+                    )
+                    raw = (result.text or "").strip()
                     if not raw:
                         raise ValueError("Model returned an empty response.")
                     parsed = json.loads(raw)
@@ -192,20 +152,11 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                     response = getattr(exc, "response", None)
                     status = (getattr(response, "status_code", None) or getattr(exc, "code", None)
                               or getattr(exc, "status_code", None) or getattr(exc, "status", None))
-                    try:
-                        status = int(status) if status is not None else None
-                    except (TypeError, ValueError):
-                        status = None
-                    permanent = status in {400, 401, 403, 404, 410}
-                    print(f"MODEL_{label}_FAILED:", provider, model, "circle", cycle,
+                    print(f"MODEL_{label}_FAILED:", model, "circle", cycle,
                           "attempt", attempt, "of 3", "status", status,
-                          "permanent=", permanent, type(exc).__name__, str(exc)[:220], flush=True)
-                    if permanent:
-                        permanently_unavailable.add((provider, model))
-                        print(f"MODEL_{label}_PERMANENT_ERROR_SKIP_MODEL:", provider, model, status, flush=True)
-                        break
+                          type(exc).__name__, str(exc)[:220], flush=True)
                     if attempt < 3:
-                        print(f"MODEL_{label}_IMMEDIATE_RETRY:", provider, model,
+                        print(f"MODEL_{label}_IMMEDIATE_RETRY:", model,
                               "next_attempt", attempt + 1, flush=True)
                 finally:
                     if client is not None:
@@ -216,12 +167,11 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                             except Exception as close_exc:
                                 print("GEMINI_CLIENT_CLOSE_WARNING:", type(close_exc).__name__,
                                       str(close_exc)[:160], flush=True)
-            print(f"MODEL_{label}_SWITCHING_MODEL:", provider, model,
-                  "after failure or 3 failed attempts", flush=True)
-        if cycle < max_circles:
-            print(f"MODEL_{label}_ALL_ROUTES_FAILED_RESTARTING_CIRCLE:", cycle, flush=True)
-    raise RuntimeError(f"All configured model routes failed for {label} after {max_circles} bounded circles.")
-
+            print(f"MODEL_{label}_SWITCHING_MODEL:", model,
+                  "after 3 failed attempts", flush=True)
+        print(f"MODEL_{label}_CYCLE_COMPLETE_RETRYING_SAME_STEP:", cycle,
+              "completed_steps_will_not_restart", flush=True)
+        time.sleep(5)
 
 def review_research(research: dict) -> dict:
     """Review Exa evidence and flag uncertainty without adding unsupported facts."""
@@ -651,52 +601,110 @@ def qa_script(script: dict, research: dict) -> dict:
 
 
 def discover_unique_script(published_history: list[dict] | None = None) -> tuple[dict, dict]:
+    """Resume saved Exa research and approved script instead of restarting completed stages."""
     history = published_history or []
+    checkpoint_dir = OUT / "checkpoints"
+    checkpoint_dir.mkdir(parents=True, exist_ok=True)
+    research_path = checkpoint_dir / "00_topic_research.json"
+    script_path = checkpoint_dir / "00_approved_script.json"
+
+    def save(path: Path, value: dict) -> None:
+        temporary = path.with_suffix(path.suffix + ".tmp")
+        temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
+        temporary.replace(path)
+        print("CHECKPOINT_SAVED:", path.name, flush=True)
+
+    def persist_history(script: dict) -> None:
+        try:
+            record_topic_selection(script)
+        except Exception as history_exc:
+            message = str(history_exc).lower()
+            if "already exists in generated-topic history" in message:
+                raise
+            OUT.mkdir(parents=True, exist_ok=True)
+            pending = {
+                "title": script.get("title", ""),
+                "topic": script.get("topic", ""),
+                "source_urls": script.get("source_urls", []),
+                "error": f"{type(history_exc).__name__}: {str(history_exc)[:300]}",
+                "status": "history_write_pending",
+            }
+            (OUT / "topic_history_pending.json").write_text(
+                json.dumps(pending, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+            script["topic_history_pending"] = True
+            print("TOPIC_HISTORY_WRITE_PENDING_CONTINUING_WITH_APPROVED_SCRIPT:",
+                  pending["error"], flush=True)
+
+    # If script QA had already completed, only finish the pending history write.
+    if script_path.is_file() and research_path.is_file():
+        saved = json.loads(script_path.read_text(encoding="utf-8"))
+        research, script = saved["research"], saved["script"]
+        if not saved.get("history_saved", False):
+            try:
+                persist_history(script)
+            except Exception as exc:
+                if "already exists in generated-topic history" not in str(exc).lower():
+                    raise
+                print("TOPIC_HISTORY_ALREADY_SAVED_BEFORE_RESTART:", script.get("title", ""), flush=True)
+            saved["history_saved"] = True
+            save(script_path, saved)
+        print("CHECKPOINT_RESUMED: approved research and script; no earlier step restarted", flush=True)
+        return research, script
+
     last = None
-    rejected_candidates = []
     attempted_branches = set()
+    rejected_candidates = []
     for attempt in range(5):
         try:
-            excluded = [{"topic": x.get("topic", ""), "title": x.get("title", ""),
-                         "source_urls": x.get("source_urls", [])}
-                        for x in history if isinstance(x, dict)] + rejected_candidates
-            selected_branch = choose_science_branch(history, attempted_branches)
-            attempted_branches.add(selected_branch["science_branch_id"])
-            print("SCIENCE_BRANCH_SELECTED:", selected_branch["science_branch"], "/", selected_branch["science_subbranch"], flush=True)
-            research = exa_topic(excluded, selected_branch)
-            research = review_research(research)
+            if research_path.is_file():
+                research = json.loads(research_path.read_text(encoding="utf-8"))
+                print("CHECKPOINT_RESUMED: Exa research and evidence review", flush=True)
+            else:
+                excluded = [{"topic": x.get("topic", ""), "title": x.get("title", ""),
+                             "source_urls": x.get("source_urls", [])}
+                            for x in history if isinstance(x, dict)] + rejected_candidates
+                selected_branch = choose_science_branch(history, attempted_branches)
+                attempted_branches.add(selected_branch["science_branch_id"])
+                print("SCIENCE_BRANCH_SELECTED:", selected_branch["science_branch"],
+                      "/", selected_branch["science_subbranch"], flush=True)
+                research = exa_topic(excluded, selected_branch)
+                research = review_research(research)
+                save(research_path, research)
+
+            # Script and final QA can be retried using the exact same saved research.
             script = make_script(research, history)
             script = qa_script(script, research)
+            save(script_path, {"research": research, "script": script, "history_saved": False})
             try:
-                record_topic_selection(script)
+                persist_history(script)
             except Exception as history_exc:
-                # A duplicate is a content rejection, not a persistence outage.
                 if "already exists in generated-topic history" in str(history_exc).lower():
-                    raise
-                # A persistence outage must never discard an already researched and QA-approved script.
-                OUT.mkdir(parents=True, exist_ok=True)
-                pending = {
-                    "title": script.get("title", ""),
-                    "topic": script.get("topic", ""),
-                    "source_urls": script.get("source_urls", []),
-                    "error": f"{type(history_exc).__name__}: {str(history_exc)[:300]}",
-                    "status": "history_write_pending",
-                }
-                (OUT / "topic_history_pending.json").write_text(
-                    json.dumps(pending, ensure_ascii=False, indent=2), encoding="utf-8"
-                )
-                script["topic_history_pending"] = True
-                print("TOPIC_HISTORY_WRITE_PENDING_CONTINUING_WITH_APPROVED_SCRIPT:", pending["error"], flush=True)
+                    script_path.unlink(missing_ok=True)
+                    research_path.unlink(missing_ok=True)
+                    rejected_candidates.extend(
+                        str(x.get("title", "")) for x in research.get("results", []) if x.get("title")
+                    )
+                    print("DUPLICATE_TOPIC_REJECTED: clearing only rejected candidate checkpoints", flush=True)
+                    continue
+                raise
+            save(script_path, {"research": research, "script": script, "history_saved": True})
             return research, script
         except Exception as exc:
             last = exc
-            print("TOPIC_DISCOVERY_RETRY:", attempt + 1, type(exc).__name__, str(exc)[:220], flush=True)
+            print("SCRIPT_STAGE_RETRY_USING_SAVED_RESEARCH:", attempt + 1,
+                  type(exc).__name__, str(exc)[:220], flush=True)
             if "previously published" in str(exc).lower() or "near-duplicate" in str(exc).lower():
-                rejected_candidates.extend(str(x.get("title", "")) for x in research.get("results", [])
-                                           if x.get("title")) if "research" in locals() else None
+                research_path.unlink(missing_ok=True)
+                script_path.unlink(missing_ok=True)
+                rejected_candidates.extend(
+                    str(x.get("title", "")) for x in research.get("results", [])
+                    if isinstance(x, dict) and x.get("title")
+                ) if "research" in locals() else None
+                continue
             if attempt < 4:
-                time.sleep(10)
-    raise RuntimeError("Could not discover a new, non-duplicate science topic and valid narration after 5 fresh research rounds.") from last
+                time.sleep(5)
+    raise RuntimeError("Could not complete the script/QA stage using the saved research after 5 attempts.") from last
 
 def nasa_items(query: str, media_type: str, page: int = 1):
     data = get_json(NASA_SEARCH, params={"q": query, "media_type": media_type, "page_size": 100, "page": page})
