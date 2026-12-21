@@ -1,0 +1,104 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean light background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes. Full-bleed vertical 9:16 aspect ratio. Restrained color palette with matte textures. Simple even explanatory lighting with soft shadows. No cinematic styling, photorealistic photo look, dramatic rim lighting, film grain, or lens flare. Absolutely NO text, letters, numbers, labels, captions, titles, legends, logos, watermarks, borders, or UI of any kind.",
+    "continuity_guide": "Maintain consistent lighting, matte surface finishes, and clean studio backgrounds across all shots. Use a restrained, scientifically accurate color palette featuring neutral light grays, soft blues, and muted greens, accented with controlled bursts of cyan and amber to indicate optical pathways and atomic states. Keep compositions strictly vertical 9:16, utilizing isometric and clear cutaway perspectives for optimal educational clarity.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_1",
+        "image_prompt": "A close-up vertical 9:16 3D educational illustration showing a stream of individual glowing light particles or photons moving through an abstract quantum space. The setting is a clean minimalist scientific void with a soft neutral gray background. The camera angle is a direct close-up shot focused sharply on the glowing photon nodes. The composition features individual energy packets in the foreground and midground, moving along an invisible linear track against a smooth matte background. The lighting is simple, even, and diffuse, casting soft ambient glows. All surfaces are matte with a restrained palette of soft blues and muted whites. No text or symbols are present."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_2",
+        "image_prompt": "An illustrative conceptual 3D render in a vertical 9:16 aspect ratio showing individual spherical atoms linked directly together by distinct beams of light. The scene is set in an isometric educational diagram space with a clean matte light gray backdrop. The camera is positioned at a medium isometric viewpoint, capturing the interaction clearly. The foreground displays glowing atomic spheres, the midground shows connecting light beams acting as physical bridges, and the background remains a smooth empty plane. The lighting is bright, even, and shadowless to emphasize structural relationships. Matte surfaces feature a restrained palette of teal, gray, and pale orange. Absolutely no text, labels, or numbers appear anywhere."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_1",
+        "image_prompt": "A clean 3D educational infographic graphic in a vertical 9:16 format depicting an abstract digital publication document symbol floating in a minimal research laboratory setting. The camera maintains a static straight-on medium shot viewpoint. In the foreground, a stylized digital interface plate rests neatly; in the midground, geometric research data blocks glow softly; and in the background, a flat matte wall provides clean separation. The lighting is soft, even, and completely shadow-free. Surfaces are entirely matte with a restrained color palette of slate gray, white, and subtle blue tones. No letters, journal titles, or typography are present on the visual elements."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_2",
+        "image_prompt": "A macro educational 3D cross-section illustration in vertical 9:16 framing showing an optical fiber cable transmitting fine beams of light within a controlled laboratory environment. The camera angle is a close-up macro viewpoint angled slightly downward. The foreground features the cutaway sheath of the fiber optic strand, the midground shows the glowing core carrying light paths, and the background is a clean matte workbench surface. The lighting is even and explanatory, highlighting internal structures without harsh glares. All elements have matte finishes with a restrained palette of charcoal, cool blue, and silver. No text, watermark, or UI elements are included."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_3",
+        "image_prompt": "An illustrative 3D isometric diagram in vertical 9:16 format showing a precise grid array of controlled atomic points positioned directly alongside a central optical nanofiber strand. The camera angle is an elevated isometric view. In the foreground, individual optical tweezer trapping points are visible; in the midground, the central nanofiber runs longitudinally; and in the background, a pale matte plane completes the composition. The lighting is uniform and educational, illuminating every component evenly. Surfaces are strictly matte, rendered in a restrained palette of soft grays, cyan, and muted yellow. No labels, numbers, or text of any kind are included."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_1",
+        "image_prompt": "A 3D educational animation frame in a vertical 9:16 aspect ratio depicting complex quantum waves and atomic lattices colliding and failing to synchronize properly. The camera is positioned at a medium wide angle view. The foreground features scattered wave patterns, the midground shows mismatched atomic grids, and the background is a neutral matte gray backdrop. The lighting is clean, even, and functional. All surfaces are matte with a restrained color palette of muted red, slate gray, and soft blue to indicate misalignment. Absolutely no text, annotations, or symbols are visible in the frame."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_2",
+        "image_prompt": "An illustrative conceptual 3D cutaway scene in vertical 9:16 format showing optical tweezers successfully trapping microscopic atomic particles within a structured spatial grid. The camera angle is a close-up isometric view. The foreground displays focused laser converging spots, the midground contains trapped spherical atoms arranged in neat rows, and the background consists of a clean matte laboratory frame. The lighting is even and explanatory, casting soft ambient diffusion across all nodes. Surfaces are matte with a restrained palette of cool white, indigo, and pale green. No text, markers, or labels are present."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_1",
+        "image_prompt": "A close-up vertical 9:16 3D educational graphic illustrating stable trapped atomic states alongside an abstract timer interface representation. The camera viewpoint is a straight-on macro shot. In the foreground, stable glowing atomic spheres remain locked in position; in the midground, a clean circular progress indicator rings the structure; and in the background, a matte light gray surface provides high contrast. The lighting is simple, even, and shadowless. All materials feature matte finishes with a restrained color palette of mint green, gray, and soft white. No numbers, digits, or text characters are rendered anywhere."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_2",
+        "image_prompt": "A futuristic laboratory equipment display rendered in a clean 3D isometric style with vertical 9:16 framing, showing successful quantum data readouts. The camera angle is a medium eye-level view. The foreground features modular electronic racks, the midground shows glowing status indicator lights blinking softly in green, and the background is a clean matte lab wall. The lighting is even, clinical, and shadow-free. Surfaces are matte with a restrained palette of dark gray, teal, and soft green highlights. Absolutely no text, readouts, letters, or numbers appear on the display panels."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_1",
+        "image_prompt": "A close-up vertical 9:16 macro shot of advanced optical instruments and laser equipment components inside a clean photonics research laboratory. The camera is positioned at a close-up angle facing an optical bench. In the foreground, precision lenses and mirrors are arranged; in the midground, optical fiber connections run neatly; and in the background, a matte scientific workbench fills the space. The lighting is even, diffuse, and explanatory, avoiding cinematic shadows. All surfaces are matte with a restrained palette of metallic gray, blue, and white. No labels, logos, or text are included."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_2",
+        "image_prompt": "A detailed conceptual 3D rendering in vertical 9:16 format showing light interacting with atomic matter at the nanometer scale. The camera angle is an extreme close-up macro perspective. The foreground features interacting photon streams and atomic lattices, the midground shows energy transfer fields, and the background is a neutral matte void. The lighting is uniform and explanatory, highlighting microscopic structures clearly. Surfaces are matte with a restrained palette of soft violet, cyan, and light gray. No text, symbols, or captions are present in the image."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_1",
+        "image_prompt": "A conceptual 3D educational cutaway illustration in vertical 9:16 format showing a futuristic quantum computer processor unit housed inside a stylized cryogenic chamber. The camera angle is a medium isometric cutaway view. The foreground displays cooling shield layers, the midground reveals the central gold-plated quantum processor chip, and the background is a clean matte laboratory interior. The lighting is even, soft, and diffuse. All surfaces feature matte finishes with a restrained palette of brushed gold, cool silver, and light gray. No text, brand names, or numbers are displayed."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_2",
+        "image_prompt": "A 3D educational illustration in vertical 9:16 framing depicting a modern high-tech research facility interior with lights softly dimming, symbolizing ongoing long-term developmental work. The camera angle is a wide static shot. In the foreground, empty experimental workbenches stand neatly; in the midground, high-tech equipment racks rest quietly; and in the background, a matte facility wall stretches upward. The lighting is dim, even, and subdued without dramatic harsh contrasts. Surfaces are entirely matte with a restrained color palette of deep slate, charcoal, and muted blue. No text or watermarks are present."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_1",
+        "image_prompt": "A 3D educational illustration in vertical 9:16 format showing a researcher figure adjusting precision equipment on an optical bench inside a simplified research laboratory. The camera angle is a medium shot viewed from the side. In the foreground, optical mounts and laser alignment tools sit on the bench; in the midground, the stylized scientific figure interacts with the setup; and in the background, a clean matte laboratory wall is visible. The lighting is even, warm, and functional. All surfaces are matte with a restrained palette of neutral gray, blue, and white. Absolutely no text or labels are visible."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_2",
+        "image_prompt": "An isometric 3D educational diagram in vertical 9:16 format depicting glowing global nodes connecting via fiber-optic lines to form a futuristic quantum internet network. The camera viewpoint is an elevated high-angle isometric shot. The foreground shows regional server clusters, the midground displays interconnecting glowing light pathways across a grid globe, and the background is a clean matte space. The lighting is uniform, bright, and explanatory. Surfaces are matte with a restrained palette of soft blue, white, and teal. No text, geographical names, or labels are included."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_1",
+        "image_prompt": "A conceptual 3D infographic illustration in vertical 9:16 format showing distributed quantum computing clusters communicating over laser links. The camera angle is a medium isometric view. In the foreground, independent processing units are arranged; in the midground, visible laser beams link the clusters together in a network topology; and in the background, a clean matte plane provides structure. The lighting is even, bright, and shadow-free. All surfaces have matte finishes with a restrained palette of slate gray, cyan, and pale violet. No text or symbols appear anywhere."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_2",
+        "image_prompt": "A 3D educational cutaway diagram in vertical 9:16 format illustrating a digital security lock structure overlaid on a glowing fiber optic communication stream. The camera viewpoint is a close-up isometric perspective. The foreground features layered data stream channels, the midground shows an interlocking geometric security barrier representation, and the background is a smooth matte surface. The lighting is clean, even, and functional. Surfaces are strictly matte with a restrained color palette of navy blue, white, and soft amber highlights. No letters, lock symbols, or text are present."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "s9_1",
+        "image_prompt": "A close-up 3D educational illustration in vertical 9:16 format showing microscopic particle manipulation simulation inside a high-tech laboratory environment. The camera angle is a macro close-up view. In the foreground, individual particles are being guided by optical tweezers; in the midground, reaction chambers are visible in cutaway view; and in the background, a matte laboratory panel stands clear. The lighting is even, diffuse, and explanatory. All surfaces are matte with a restrained palette of cool gray, soft blue, and white. No text, numbers, or overlays are included."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "s9_2",
+        "image_prompt": "An inspiring 3D educational infographic in vertical 9:16 format showing ascending abstract geometric graph bars and a clean bright light burst representing scientific progress in quantum technology. The camera angle is a medium straight-on view. In the foreground, rising structural bars are visible; in the midground, a central illumination point radiates soft light; and in the background, a clean matte wall provides separation. The lighting is even, bright, and harmonious. All surfaces are matte with a restrained color palette of soft gray, teal, and pale yellow. Absolutely no text, labels, or numbers are present."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
