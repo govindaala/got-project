@@ -370,9 +370,147 @@ jobs:
           print('FACEBOOK_PAGE_REEL_PUBLISHED',vid,json.dumps(done)[:1000],flush=True)
           PY
 
+
+  publish-instagram-sciencewala:
+    needs: publish-facebook-page
+    if: ${{ inputs.publish == true && needs.publish-facebook-page.result == 'success' }}
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: got-parallel-final-${{ github.run_number }}
+          path: space_reels_output
+      - name: Upload the same rendered Reel to private Supabase Storage and publish to Instagram
+        env:
+          SUPABASE_URL: 'https://ogzrrejtjueeqfedtecv.supabase.co'
+          SUPABASE_API_KEY: ${{ secrets.SUPABAS_API_KEY }}
+          SUPABASE_BUCKET: 'science-reels-temp'
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          FB_PAGE_ID: '300322056968342'
+          IG_USER_ID: '17841440365887391'
+          IG_USERNAME: 'sciencewala479'
+        run: |
+          set -euo pipefail
+          test -n "$SUPABASE_API_KEY" || (echo "::error::SUPABAS_API_KEY missing from repository secrets" && exit 1)
+          test -n "$FB_TOKEN" || (echo "::error::FB_TOKEN missing in YT_TOKEN_ID" && exit 1)
+          python -m pip install --disable-pip-version-check requests
+          python - <<'PY'
+          import os, pathlib, json, time, uuid, requests
+          base=os.environ["SUPABASE_URL"].rstrip("/")
+          key=os.environ["SUPABASE_API_KEY"].strip()
+          bucket=os.environ["SUPABASE_BUCKET"]
+          page_id=os.environ["FB_PAGE_ID"]
+          ig_id=os.environ["IG_USER_ID"]
+          expected_username=os.environ["IG_USERNAME"].lower()
+          root=pathlib.Path("space_reels_output")
+          video=root/"final_space_reel.mp4"
+          script=json.loads((root/"script.json").read_text(encoding="utf-8"))
+          if not video.is_file() or video.stat().st_size < 100000:
+              raise SystemExit("Final Reel missing or too small; Instagram upload refused.")
+          caption=(str(script.get("caption","")).strip()+"\n\n"+" ".join(script.get("hashtags",[]))).strip()
+          if not caption or len(caption)>2200:
+              raise SystemExit("Instagram caption is empty or exceeds 2200 characters.")
+          session=requests.Session()
+          storage_headers={"apikey":key,"Authorization":"Bearer "+key}
+          graph="https://graph.facebook.com/v27.0"
+          def checked(response,label):
+              try: data=response.json()
+              except Exception: data={"raw":response.text[:1200]}
+              if not response.ok:
+                  raise RuntimeError(f"{label} HTTP {response.status_code}: {json.dumps(data,ensure_ascii=False)[:1600]}")
+              return data
+          def graph_get(path,token,**params):
+              params["access_token"]=token
+              return checked(session.get(graph+path,params=params,timeout=(20,60)),"Meta GET "+path)
+          def graph_post(path,**data):
+              return checked(session.post(graph+path,data=data,timeout=(30,180)),"Meta POST "+path)
+          # Resolve the Page Access Token and confirm this exact Page is linked to the intended IG account.
+          accounts=graph_get("/me/accounts",os.environ["FB_TOKEN"],fields="id,name,access_token,tasks",limit=100)
+          pages=[p for p in accounts.get("data",[]) if str(p.get("id"))==page_id]
+          if len(pages)!=1: raise RuntimeError(f"Expected exactly one accessible Facebook Page {page_id}; found {len(pages)}.")
+          page=pages[0]; page_token=str(page.get("access_token","")).strip()
+          if not page_token: raise RuntimeError("Meta did not return a Page Access Token.")
+          tasks=page.get("tasks") or []
+          if tasks and not any(str(x).upper() in {"CREATE_CONTENT","MANAGE"} for x in tasks):
+              raise RuntimeError("Facebook Page token lacks publishing permission: "+str(tasks))
+          linked=None
+          for edge in ("instagram_business_account","connected_instagram_account"):
+              obj=graph_get("/"+page_id,page_token,fields=f"{edge}{{id,username}}").get(edge) or {}
+              if str(obj.get("id",""))==ig_id and str(obj.get("username","")).lower()==expected_username:
+                  linked=obj; break
+          if linked is None:
+              raise RuntimeError("Configured Facebook Page is not linked to the expected Instagram account @"+expected_username)
+          print("INSTAGRAM_TARGET_CONFIRMED:",linked.get("username"),linked.get("id"),"Page",page_id,flush=True)
+          # Ensure a private bucket exists. Existing bucket settings are not changed.
+          create=session.post(base+"/storage/v1/bucket",headers={**storage_headers,"Content-Type":"application/json"},
+              json={"id":bucket,"name":bucket,"public":False,"file_size_limit":524288000,"allowed_mime_types":["video/mp4"]},timeout=(20,60))
+          if create.status_code not in (200,201,409):
+              # Supabase may return 400 for an already-existing bucket; verify it before proceeding.
+              verify=session.get(base+"/storage/v1/bucket/"+bucket,headers=storage_headers,timeout=(20,60))
+              if not verify.ok:
+                  raise RuntimeError("Could not create or verify private Supabase bucket: HTTP "+str(create.status_code)+" "+create.text[:1000])
+          elif create.status_code==409:
+              verify=session.get(base+"/storage/v1/bucket/"+bucket,headers=storage_headers,timeout=(20,60))
+              if not verify.ok: raise RuntimeError("Bucket already exists but could not be verified: "+verify.text[:1000])
+          object_path="instagram/"+time.strftime("%Y/%m/%d")+"/"+uuid.uuid4().hex+".mp4"
+          encoded="/".join(requests.utils.quote(part,safe="") for part in object_path.split("/"))
+          object_url=f"{base}/storage/v1/object/{bucket}/{encoded}"
+          signed_url=None
+          try:
+              with video.open("rb") as stream:
+                  uploaded=session.post(object_url,headers={**storage_headers,"Content-Type":"video/mp4","x-upsert":"false"},data=stream,timeout=(30,1800))
+              checked(uploaded,"Supabase video upload")
+              print("SUPABASE_VIDEO_UPLOAD_OK bytes=",video.stat().st_size,flush=True)
+              signed=checked(session.post(f"{base}/storage/v1/object/sign/{bucket}/{encoded}",
+                  headers={**storage_headers,"Content-Type":"application/json"},
+                  json={"expiresIn":3600},timeout=(20,60)),"Supabase signed URL")
+              raw=signed.get("signedURL") or signed.get("signedUrl")
+              if not raw: raise RuntimeError("Supabase did not return a signed video URL.")
+              if raw.startswith("http://") or raw.startswith("https://"): signed_url=raw
+              elif raw.startswith("/storage/v1/"): signed_url=base+raw
+              elif raw.startswith("/"): signed_url=base+"/storage/v1"+raw
+              else: signed_url=base+"/storage/v1/"+raw.lstrip("/")
+              # Verify that Meta can fetch the signed URL without Supabase credentials.
+              probe=session.get(signed_url,stream=True,timeout=(20,90))
+              if not probe.ok: raise RuntimeError("Signed video URL is not publicly fetchable: HTTP "+str(probe.status_code))
+              first=next(probe.iter_content(1024),b"")
+              probe.close()
+              if not first: raise RuntimeError("Signed video URL returned an empty response.")
+              print("SUPABASE_SIGNED_URL_FETCH_TEST_PASS",flush=True)
+              created=checked(session.post(f"{graph}/{ig_id}/media",data={
+                  "media_type":"REELS","video_url":signed_url,"caption":caption,
+                  "share_to_feed":"true","access_token":page_token},timeout=(30,120)),"Instagram Reel container creation")
+              creation_id=str(created.get("id","")).strip()
+              if not creation_id: raise RuntimeError("Meta returned no Instagram media container ID.")
+              print("INSTAGRAM_CONTAINER_CREATED:",creation_id,flush=True)
+              status="UNKNOWN"
+              for attempt in range(1,61):
+                  state=graph_get("/"+creation_id,page_token,fields="status_code,status")
+                  status=str(state.get("status_code","UNKNOWN")).upper()
+                  print(f"INSTAGRAM_CONTAINER_STATUS {attempt}/60:",status,state.get("status",""),flush=True)
+                  if status=="FINISHED": break
+                  if status in {"ERROR","EXPIRED"}:
+                      raise RuntimeError("Instagram container "+status+": "+str(state.get("status",""))[:1000])
+                  if attempt<60: time.sleep(10)
+              if status!="FINISHED": raise RuntimeError("Instagram container did not reach FINISHED within 10 minutes.")
+              published=graph_post("/"+ig_id+"/media_publish",creation_id=creation_id,access_token=page_token)
+              media_id=str(published.get("id","")).strip()
+              if not media_id: raise RuntimeError("Instagram publish returned no media ID.")
+              print("INSTAGRAM_REEL_PUBLISHED:",media_id,"@"+expected_username,flush=True)
+          finally:
+              # Delete the temporary object after success or failure; cleanup errors remain visible.
+              deleted=session.delete(object_url,headers=storage_headers,timeout=(20,90))
+              if deleted.status_code not in (200,204,404):
+                  raise RuntimeError("Instagram step ended, but temporary Supabase object cleanup failed: HTTP "+str(deleted.status_code)+" "+deleted.text[:1000])
+              print("SUPABASE_TEMP_VIDEO_CLEANUP_OK",flush=True)
+          PY
+
   report:
     if: always()
-    needs: [prepare, image-generation, voice-generation, render, publish-facebook-page]
+    needs: [prepare, image-generation, voice-generation, render, publish-facebook-page, publish-instagram-sciencewala]
     runs-on: ubuntu-latest
     steps:
       - name: Write automatic pipeline result summary
@@ -382,6 +520,7 @@ jobs:
           VOICE_RESULT: ${{ needs.voice-generation.result }}
           RENDER_RESULT: ${{ needs.render.result }}
           PUBLISH_RESULT: ${{ needs.publish-facebook-page.result }}
+          INSTAGRAM_RESULT: ${{ needs.publish-instagram-sciencewala.result }}
         run: |
           {
             echo "## GOT Science Reel — automatic run report"
@@ -392,8 +531,9 @@ jobs:
             echo "| Chatterbox voice generation | $VOICE_RESULT |"
             echo "| Final render | $RENDER_RESULT |"
             echo "| Facebook Page publishing | $PUBLISH_RESULT |"
+            echo "| Instagram @sciencewala479 publishing (after Facebook) | $INSTAGRAM_RESULT |"
           } >> "$GITHUB_STEP_SUMMARY"
-          if [[ "$PREPARE_RESULT" != "success" || "$IMAGE_RESULT" != "success" || "$VOICE_RESULT" != "success" || "$RENDER_RESULT" != "success" || "$PUBLISH_RESULT" == "failure" || "$PUBLISH_RESULT" == "cancelled" ]]; then
+          if [[ "$PREPARE_RESULT" != "success" || "$IMAGE_RESULT" != "success" || "$VOICE_RESULT" != "success" || "$RENDER_RESULT" != "success" || "$PUBLISH_RESULT" == "failure" || "$PUBLISH_RESULT" == "cancelled" || "$INSTAGRAM_RESULT" == "failure" || "$INSTAGRAM_RESULT" == "cancelled" ]]; then
             echo "::error::One or more required production stages failed. See the stage summary above."
             exit 1
           fi
