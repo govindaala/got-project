@@ -205,10 +205,15 @@ def build():
         no = int(scene.get("scene_no") or 0)
         for shot in scene.get("shots", []):
             value = lookup[(no, str(shot["shot_id"]))]
-            if len(value.split()) < 45 or len(value) < 300:
-                raise RuntimeError(f"Prompt is too short to communicate the shot clearly: scene {no}, shot {shot['shot_id']}")
+            # Normalize first: Gemini may return a concise but relevant prompt.
+            # Deterministic framing and the mandatory educational-style contract
+            # expand it before the final FLUX-readiness length check.
             value = _complete_prompt_framing(value, str(shot["shot_id"]))
             value = _enforce_educational_style(value)
+            if len(value.split()) < 45 or len(value) < 300:
+                raise RuntimeError(
+                    f"Normalized FLUX prompt is still too short: scene {no}, shot {shot['shot_id']}"
+                )
             shot["image_prompt"] = value
 
     plan["visual_style"] = "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images"
