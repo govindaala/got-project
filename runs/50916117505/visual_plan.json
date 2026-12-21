@@ -1,0 +1,514 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि इंसानों द्वारा लगाए गए शुरुआती पेड़ों के बाद, प्रकृति खुद कैसे एक विशाल और घना जंगल तैयार कर देती है?",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1511497584788-876761142212?auto=format&fit=crop&w=800&q=80",
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "क्या आप जानते हैं कि इंसानों द्वारा लगाए गए शुरुआती पेड़ों के बाद,",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A close-up shot of young tree saplings planted in rich soil in a forest.",
+          "search_queries": [
+            "planted tree saplings soil",
+            "young forest plantation ground"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "forest tree planting",
+            "nature sapling growth"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "प्राकृतिक जंगल का रहस्य"
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "प्रकृति खुद कैसे एक विशाल और घना जंगल तैयार कर देती है?",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A wide drone shot revealing a vast, dense, green forest canopy stretching over hills.",
+          "search_queries": [
+            "dense green forest drone",
+            "vast natural canopy aerial"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "lush green forest",
+            "natural jungle aerial view"
+          ],
+          "motion": "Pan forward",
+          "overlay_text": "प्रकृति की खुद की बहाली"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "planted tree saplings soil",
+      "alternate_search_queries": [
+        "young forest plantation ground"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में शेफ़ील्ड विश्वविद्यालय और ज़ूलॉजिकल सोसाइटी ऑफ़ लंदन के वैज्ञानिकों ने इस दिलचस्प विषय पर एक नया अध्ययन किया है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80",
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "हाल ही में शेफ़ील्ड विश्वविद्यालय और ज़ूलॉजिकल सोसाइटी ऑफ़ लंदन के वैज्ञानिकों ने",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A scientist in a laboratory studying ecological samples and data on a screen.",
+          "search_queries": [
+            "scientist studying ecology data",
+            "researchers examining forest study"
+          ],
+          "preferred_sources": [
+            "University Research Archives",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "biology research lab",
+            "environmental scientist working"
+          ],
+          "motion": "Subtle push in",
+          "overlay_text": "नया वैज्ञानिक अध्ययन"
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "इस दिलचस्प विषय पर एक नया अध्ययन किया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A close-up of a scientific research paper or article on forest regeneration.",
+          "search_queries": [
+            "scientific research document",
+            "ecology study publication paper"
+          ],
+          "preferred_sources": [
+            "University Sheffield News",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "research study report",
+            "scientific journal page"
+          ],
+          "motion": "Static with slight pan",
+          "overlay_text": "शेफ़ील्ड और ZSL शोध"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "scientist studying ecology data",
+      "alternate_search_queries": [
+        "researchers examining forest study"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "शोधकर्ताओं ने पाया कि न्युज़ीलैंड के टिरिटी मटांगी द्वीप पर करीब चालीस साल पहले वालंटियरों ने लगभग दो लाख अस्सी हज़ार पेड़ और झाड़ियाँ लगाई थीं।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "शोधकर्ताओं ने पाया कि न्युज़ीलैंड के टिरिटी मटांगी द्वीप पर",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "An aerial view of a lush green island surrounded by blue ocean water representing New Zealand.",
+          "search_queries": [
+            "lush green island aerial",
+            "New Zealand island coast"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "island sanctuary nature",
+            "coastal green island"
+          ],
+          "motion": "Slow pan",
+          "overlay_text": "टिरिटी मटांगी द्वीप"
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "करीब चालीस साल पहले वालंटियरों ने लगभग दो लाख अस्सी हज़ार पेड़ और झाड़ियाँ लगाई थीं।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Archival photo style image of volunteers planting small trees in a field.",
+          "search_queries": [
+            "volunteers planting trees historical",
+            "reforestation volunteers field work"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "people planting saplings",
+            "community tree planting"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "2,80,000 पेड़ लगाए गए"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "lush green island aerial",
+      "alternate_search_queries": [
+        "New Zealand island coast"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इसके बाद पक्षियों द्वारा बीजों के फैलाव जैसी प्राकृतिक प्रक्रियाओं ने इस इलाके को एक घने जंगल में बदल दिया।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1444858291040-58f756a3bdd6?auto=format&fit=crop&w=800&q=80",
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "इसके बाद पक्षियों द्वारा बीजों के फैलाव जैसी प्राकृतिक प्रक्रियाओं ने",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A native bird carrying a seed in its beak while perched on a branch.",
+          "search_queries": [
+            "bird eating seed branch",
+            "wild bird seed dispersal"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "bird on tree branch",
+            "wildlife nature bird"
+          ],
+          "motion": "Slight pan",
+          "overlay_text": "प्राकृतिक बीज फैलाव"
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "इस इलाके को एक घने जंगल में बदल दिया।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A time-lapse style or smooth tracking shot through a dense, thriving green forest.",
+          "search_queries": [
+            "dense thriving forest tracking",
+            "lush green jungle trees"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "thick forest canopy",
+            "natural woodland growth"
+          ],
+          "motion": "Forward tracking",
+          "overlay_text": "घना जंगल तैयार"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "bird eating seed branch",
+      "alternate_search_queries": [
+        "wild bird seed dispersal"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "अध्ययन के अनुसार इस नए जंगल का ऊपरी हिस्सा अब मूल रूप से लगाए गए पेड़ों से केवल सात प्रतिशत ही मेल खाता है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=800&q=80",
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "अध्ययन के अनुसार इस नए जंगल का ऊपरी हिस्सा",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Looking up through tall tree trunks toward a bright, dense canopy of leaves.",
+          "search_queries": [
+            "tall tree canopy looking up",
+            "forest upper canopy sunlight"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "woodland canopy view",
+            "forest trees upward"
+          ],
+          "motion": "Tilt up",
+          "overlay_text": "जंगल का ऊपरी हिस्सा"
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "अब मूल रूप से लगाए गए पेड़ों से केवल सात प्रतिशत ही मेल खाता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Infographic style graphic showing a 7 percent comparison metric among forest species.",
+          "search_queries": [
+            "statistical percentage infographic forest",
+            "data comparison chart 7 percent"
+          ],
+          "preferred_sources": [
+            "Custom Graphic",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "science data chart",
+            "research statistics graph"
+          ],
+          "motion": "Static graphic zoom",
+          "overlay_text": "केवल 7% समानता"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "tall tree canopy looking up",
+      "alternate_search_queries": [
+        "forest upper canopy sunlight"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "वैज्ञानिकों ने यह भी पाया कि इस तरह बने ऊँचे और घने प्राकृतिक जंगल की वजह से वहाँ के संकटग्रस्त हीही पक्षी अधिक अंडे देने और अपने चूजों को सुरक्षित पालने में कामयाब हो रहे हैं।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1555169062-013471b5ba9b?auto=format&fit=crop&w=800&q=80",
+      "shots": [
+        {
+          "shot_id": "shot_6_1",
+          "script_text": "वैज्ञानिकों ने यह भी पाया कि इस तरह बने ऊँचे और घने प्राकृतिक जंगल की वजह से",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A rare endangered forest bird perched on a mossy tree branch in New Zealand.",
+          "search_queries": [
+            "endangered New Zealand bird branch",
+            "rare forest bird wildlife"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "wild bird in tree",
+            "forest bird sanctuary"
+          ],
+          "motion": "Slow pan",
+          "overlay_text": "संकटग्रस्त हीही पक्षी"
+        },
+        {
+          "shot_id": "shot_6_2",
+          "script_text": "वहाँ के संकटग्रस्त हीही पक्षी अधिक अंडे देने और अपने चूजों को सुरक्षित पालने में कामयाब हो रहे हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A close-up of baby birds in a secure nest inside a leafy tree.",
+          "search_queries": [
+            "baby birds in nest safe",
+            "chicks in tree nest nature"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "birds nesting safely",
+            "chicks being fed nest"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "सुरक्षित पलते चूजे"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "endangered New Zealand bird branch",
+      "alternate_search_queries": [
+        "rare forest bird wildlife"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "इस शोध से यह संकेत मिलता है कि बड़े पैमाने पर पर्यावरण सुधार के लिए हर तरह की मूल प्रजाति के पौधे खुद लगाना ज़रूरी नहीं है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=800&q=80",
+      "shots": [
+        {
+          "shot_id": "shot_7_1",
+          "script_text": "इस शोध से यह संकेत मिलता है कि बड़े पैमाने पर पर्यावरण सुधार के लिए",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A wide angle view of an ecological conservation area with diverse green vegetation.",
+          "search_queries": [
+            "environmental restoration ecology wide",
+            "conservation area green plants"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "ecological landscape view",
+            "nature conservation greenery"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "पर्यावरण सुधार की नई राह"
+        },
+        {
+          "shot_id": "shot_7_2",
+          "script_text": "हर तरह की मूल प्रजाति के पौधे खुद लगाना ज़रूरी नहीं है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A diverse variety of small green plants growing together in natural soil.",
+          "search_queries": [
+            "diverse native plant species soil",
+            "wild growing green flora"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "various plant species",
+            "natural green vegetation"
+          ],
+          "motion": "Static zoom in",
+          "overlay_text": "सारे पौधे लगाना जरूरी नहीं"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "environmental restoration ecology wide",
+      "alternate_search_queries": [
+        "conservation area green plants"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "शुरुआत में कुछ मज़दूरी और तेज़ी से बढ़ने वाले native पेड़ लगाकर और बाद में प्राकृतिक बहाली को सुरक्षा देकर, प्रकृति खुद इस काम को पूरा कर सकती है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=800&q=80",
+      "shots": [
+        {
+          "shot_id": "shot_8_1",
+          "script_text": "शुरुआत में कुछ मज़दूरी और तेज़ी से बढ़ने वाले native पेड़ लगाकर",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Fast growing young green tree saplings thriving in sunlight.",
+          "search_queries": [
+            "fast growing native trees sunlight",
+            "young forest plantation sun"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "growing green saplings",
+            "early stage reforestation"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "तेज़ी से बढ़ने वाले पेड़"
+        },
+        {
+          "shot_id": "shot_8_2",
+          "script_text": "और बाद में प्राकृतिक बहाली को सुरक्षा देकर, प्रकृति खुद इस काम को पूरा कर सकती है.",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A protected green forest sanctuary showing vibrant and healthy natural growth.",
+          "search_queries": [
+            "protected natural forest sanctuary",
+            "vibrant healthy woodland growth"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "natural forest recovery",
+            "protected ecosystem green"
+          ],
+          "motion": "Pull back",
+          "overlay_text": "प्रकृति खुद पूरा करती है काम"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "fast growing native trees sunlight",
+      "alternate_search_queries": [
+        "young forest plantation sun"
+      ]
+    },
+    {
+      "scene_no": 9,
+      "narration_excerpt": "यह खोज हमें यह सिखाती है कि जंगल बचाने और बढ़ाने में प्राकृतिक तौर-तरीके कितने असरदार साबित हो सकते हैं।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80",
+      "shots": [
+        {
+          "shot_id": "shot_9_1",
+          "script_text": "यह खोज हमें यह सिखाती है कि जंगल बचाने और बढ़ाने में",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Sunlight rays piercing through a magnificent green forest canopy.",
+          "search_queries": [
+            "sunlight rays through forest canopy",
+            "magical forest morning light"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "sunbeams in forest",
+            "natural woodland sunlight"
+          ],
+          "motion": "Tilt down",
+          "overlay_text": "जंगल बचाने के तरीके"
+        },
+        {
+          "shot_id": "shot_9_2",
+          "script_text": "प्राकृतिक तौर-तरीके कितने असरदार साबित हो सकते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A stunning wide landscape of a thriving natural forest ecosystem under a bright sky.",
+          "search_queries": [
+            "thriving natural forest ecosystem wide",
+            "healthy green woodland landscape"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "beautiful green forest view",
+            "sustainable nature landscape"
+          ],
+          "motion": "Slow forward pan",
+          "overlay_text": "प्राकृतिक बहाली की शक्ति"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "sunlight rays through forest canopy",
+      "alternate_search_queries": [
+        "magical forest morning light"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "scientist studying ecology data",
+    "scientific research document",
+    "volunteers planting trees historical",
+    "statistical percentage infographic forest",
+    "diverse native plant species soil"
+  ],
+  "video_search_queries": [
+    "planted tree saplings soil",
+    "dense green forest drone",
+    "lush green island aerial",
+    "bird eating seed branch",
+    "dense thriving forest tracking",
+    "tall tree canopy looking up",
+    "endangered New Zealand bird branch",
+    "baby birds in nest safe",
+    "environmental restoration ecology wide",
+    "fast growing native trees sunlight",
+    "protected natural forest sanctuary",
+    "sunlight rays through forest canopy",
+    "thriving natural forest ecosystem wide"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
