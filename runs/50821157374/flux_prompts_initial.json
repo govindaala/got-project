@@ -1,0 +1,59 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions, titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare.",
+    "continuity_guide": "Maintain a consistent 3D educational infographic art direction with soft diffuse lighting, flat matte textures, restrained color palettes dominated by muted greens, clinical blues, and soft neutrals, and vertical 9:16 framing across all shots.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot1",
+        "image_prompt": "An isometric 3D architectural and landscape model of a dense tropical city resembling Yogyakarta, featuring stylized minimalist buildings, lush green trees, and winding streets, set against a clean solid background. The composition uses an elevated high-angle vertical 9:16 framing, showing a detailed midground urban grid and foreground park areas. The lighting is bright, even, and shadowless, casting no dramatic highlights. The color palette is restrained, consisting of matte earthy greens, soft concrete grays, and muted teal tones, entirely free of any text, labels, or UI elements."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot2",
+        "image_prompt": "A close-up 3D illustrative model of an open scientific research journal resting on a clean flat surface, rendered in an isometric infographic style with soft matte surfaces. The camera angle is positioned from a high vertical viewpoint in 9:16 full-bleed framing, focusing on blank abstract pages with geometric placeholder layouts in the midground. The foreground displays a minimalist wooden desk texture, while the background remains a solid neutral tone. The lighting is completely flat, even, and diffuse with no glare or shadows, utilizing a muted palette of off-whites, charcoal grays, and pale blues without any visible text."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot1",
+        "image_prompt": "A highly detailed 3D cutaway cross-section diagram of an insect cellular structure showing microscopic spherical Wolbachia bacteria nestled inside host organelles. The shot size is an extreme macro view from a top-down vertical 9:16 perspective, with the cellular membrane occupying the foreground and midground, and internal cytoplasm filling the background. The lighting is completely uniform and shadowless, illuminating the matte-textured organic forms in a restrained palette of pale greens, soft blues, and muted yellows, completely devoid of any text, letters, numbers, or labels."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot2",
+        "image_prompt": "An isometric 3D illustration of a stylized Aedes aegypti mosquito resting on the matte surface of a broad tropical leaf. The camera angle is a close-up macro shot with a vertical 9:16 full-bleed composition, where the insect and leaf dominate the foreground and midground against a clean, solid, light-gray background. The lighting is soft, even, and diffuse, revealing the matte textures of the insect exoskeleton and leaf veins. The color palette is restrained and natural, featuring muted forest greens and charcoal blacks without any text, watermarks, or UI elements."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot1",
+        "image_prompt": "A clean 3D isometric data visualization graph rendered as a series of minimalist rising and falling bars representing epidemiological trends over time. The shot is framed in a vertical 9:16 aspect ratio with a wide-angle view, placing the data columns in the midground against a smooth, solid-colored background. The foreground is kept empty to maintain visual clarity. The lighting is flat, bright, and even, completely avoiding any dramatic shadows. The color palette relies on restrained matte tones of slate blue, muted teal, and soft gray, containing zero text, numbers, or axis labels."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot2",
+        "image_prompt": "A 3D medical animation cutaway diagram illustrating a biological defense mechanism inside an insect vector where spherical bacterial elements block viral particle replication. The camera viewpoint is a mid-range isometric vertical 9:16 composition, centering the microscopic interaction in the midground with surrounding cellular fluid in the foreground and background. The lighting is even, diffuse, and shadowless, highlighting matte-textured cellular structures. The color palette is strictly restrained to muted medical blues, soft purples, and pale grays, completely free of any text or annotations."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot1",
+        "image_prompt": "An isometric 3D illustration of a modern biomedical research laboratory interior featuring stylized scientists working around minimalist analytical workstations. The shot size is a medium vertical 9:16 framing, capturing researchers in the midground alongside abstract computer screens and lab benches, with a clean solid background. The foreground shows an uncluttered laboratory floor. The lighting is bright, even, and shadowless, utilizing a restrained color palette of matte whites, clinical blues, and soft grays, with absolute absence of any text or UI elements."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot2",
+        "image_prompt": "A wide-angle 3D isometric environmental ecology field research scene featuring stylized dense tropical rainforest canopies and minimalist scientific study equipment stationed on platforms. The camera viewpoint is a top-down vertical 9:16 framing, positioning the forest ecosystem across the midground and background, with a clean neutral gradient above. The lighting is completely flat, soft, and shadowless, rendering all natural elements in matte finishes. The color palette consists of restrained earth tones, deep forest greens, and muted browns, containing no text of any kind."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot1",
+        "image_prompt": "A conceptual 3D isometric infographic illustration blending natural organic foliage with geometric digital research elements to symbolize the balance between nature and science. The shot is composed in a vertical 9:16 full-bleed view, with the harmonious natural and technological elements filling the midground against a solid clean background. The lighting is bright, uniform, and shadowless, emphasizing matte surfaces. The color palette is restrained to soft organic greens, matte silvers, and calm teal tones, completely devoid of any text or graphical labels."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot2",
+        "image_prompt": "An isometric 3D illustrative scene depicting a diverse group of stylized community figures walking along a clean park pathway under a soft sunny sky, representing safe public health. The shot size is a medium vertical 9:16 framing, with the figures positioned in the midground against a minimalist landscape background and open foreground. The lighting is completely even, soft, and shadowless, casting no harsh glares. The color palette is restrained and pleasant, utilizing matte tones of warm beige, soft green, and muted sky blue, with zero text or UI."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
