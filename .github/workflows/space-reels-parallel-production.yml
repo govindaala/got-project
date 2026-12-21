@@ -92,6 +92,11 @@ jobs:
           pathlib.Path('parallel_input/script.json').write_text(json.dumps(script,ensure_ascii=False,indent=2),encoding='utf-8')
           print('PARALLEL_INPUT_READY scenes=',len(package['visual_plan']['scenes']),'shots=',len(jobs))
           PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: got-parallel-input-${{ github.run_number }}
+          path: parallel_input/
+          retention-days: 2
       - name: Clear successful checkpoints or prepare the cache directory after failure
         if: always()
         run: |
@@ -104,11 +109,6 @@ jobs:
         with:
           path: z_image_output/checkpoints/
           key: science-reel-checkpoints-${{ github.ref_name }}-${{ github.run_id }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: got-parallel-input-${{ github.run_number }}
-          path: parallel_input/
-          retention-days: 2
 
   image-generation:
     needs: prepare
