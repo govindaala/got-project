@@ -855,6 +855,19 @@
         "https://www.nature.com/articles/s41592-026-03388-0"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान",
+      "topic_category": "सॉलिड-स्टेट बैटरी में लिथियम डेंड्राइट समस्या का समाधान",
+      "science_branch_id": "engineering_technology",
+      "science_branch": "अभियांत्रिकी एवं प्रौद्योगिकी",
+      "science_subbranch": "ऊर्जा भंडारण",
+      "title": "सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान",
+      "selected_at": "2026-12-21T04:58:36.417801+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41467-026-81238-5"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
