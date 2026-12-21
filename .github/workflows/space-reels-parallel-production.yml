@@ -113,7 +113,8 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$KAGGLE_USERNAME"; test -n "$KAGGLE_CREDENTIAL"
-          python -m pip install --disable-pip-version-check kaggle
+          # Kaggle CLI 2.2.5 imports six without declaring it; install it explicitly.
+          python -m pip install --disable-pip-version-check kaggle six
           mkdir -p "$HOME/.kaggle"
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then
             printf '%s' "$KAGGLE_CREDENTIAL" > "$HOME/.kaggle/access_token"; chmod 600 "$HOME/.kaggle/access_token"; export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"
@@ -169,7 +170,8 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$KAGGLE_USERNAME"; test -n "$KAGGLE_CREDENTIAL"
-          python -m pip install --disable-pip-version-check kaggle
+          # Kaggle CLI 2.2.5 imports six without declaring it; install it explicitly.
+          python -m pip install --disable-pip-version-check kaggle six
           mkdir -p "$HOME/.kaggle"
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then
             printf '%s' "$KAGGLE_CREDENTIAL" > "$HOME/.kaggle/access_token"; chmod 600 "$HOME/.kaggle/access_token"; export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"
