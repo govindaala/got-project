@@ -66,6 +66,7 @@ class AutomaticReliabilityTests(unittest.TestCase):
         self.assertNotIn("NVIDIA_API_KEY", prepare)
         self.assertIn("GITHUB_CHECKPOINT_BRANCH: science-reel-checkpoints", prepare)
         self.assertIn("GITHUB_RUN_ID: ${{ github.run_id }}", prepare)
+        self.assertNotIn("timeout-minutes: 90", prepare)
 
     def test_parallel_gpu_jobs_remain_independent(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
