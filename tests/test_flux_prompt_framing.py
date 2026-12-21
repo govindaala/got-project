@@ -55,7 +55,7 @@ class FluxPromptFramingTests(unittest.TestCase):
         self.assertIn("FLUX.2 Klein 4B visual prompt engineer", source)
         self.assertIn("matching narration beat", source)
         self.assertIn("Silently correct weak prompts", source)
-        self.assertIn("compact technical/telegraphic phrasing", source)
+        self.assertIn("Keep wording efficient but NEVER make it too short", source)
         self.assertIn("matching narration beat", source)
         self.assertIn("Silently correct weak prompts", source)
         self.assertIn("_enforce_educational_style(value)", source)
