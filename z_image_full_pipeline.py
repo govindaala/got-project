@@ -110,10 +110,16 @@ def build():
         prompt = (
             "ROLE: FLUX.2 Klein 4B visual prompt engineer for a research-grounded Hindi science video. "
             "The supplied Hindi narration is the source of truth. Translate each shot's intended meaning "
-            "into one image-model-ready prompt in precise English. Use compact technical/telegraphic phrasing. "
-            "Specify exact visible subject/action, scientifically supported setting, shot size/viewpoint, "
-            "foreground/midground/background, simple even explanatory lighting, matte surfaces, restrained "
-            "palette, and continuity only where needed. Use clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, "
+            "into one complete image-model-ready prompt in precise English. Keep wording efficient but NEVER make it too short. "
+            "IMPORTANT PER-SHOT LENGTH: write 60-90 meaningful English words for EVERY image_prompt; absolute minimum "
+            "is 45 words AND 300 characters. Do not rely on later code to expand an incomplete prompt. "
+            "Before returning JSON, count each prompt and rewrite any prompt below either minimum. "
+            "Each prompt must independently describe: (1) exact visible subject and physical action, "
+            "(2) scientifically supported setting and relevant details, (3) shot size and camera viewpoint, "
+            "(4) foreground, midground and background composition, (5) simple even explanatory lighting, "
+            "(6) matte surfaces and restrained palette, and (7) vertical 9:16 framing. "
+            "Use compact technical English, but include enough concrete visual detail for FLUX.2 Klein to render "
+            "the intended shot without guessing. Use clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, "
             "diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative "
             "scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. "
             "titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, "
@@ -140,7 +146,8 @@ def build():
             "You are an independent QA reviewer for FLUX educational images. Review every prompt against "
             "its exact shot job and research. Check narration match, scientific plausibility, one clear subject/action, "
             "camera/composition, educational 3D style, matte surfaces, clean background, no cinematic/photo styling, "
-            "no text/logos/watermarks/UI and no unsupported detail. Return strict JSON with approved boolean and issues array. "
+            "no text/logos/watermarks/UI, no unsupported detail, and prompt completeness. Flag any image_prompt under "
+            "45 words or 300 characters; target 60-90 meaningful words per shot. Return strict JSON with approved boolean and issues array. "
             "If all pass, approved=true and issues=[].\nSHOT JOBS:\n" + json.dumps(jobs, ensure_ascii=False)
             + "\nPROMPTS:\n" + json.dumps(returned, ensure_ascii=False)
             + "\nRESEARCH:\n" + json.dumps(research, ensure_ascii=False)
@@ -160,7 +167,10 @@ def build():
             revision_prompt = (
                 "Revise these FLUX image prompts using the QA findings. Preserve every scene_no and shot_id exactly once, "
                 "the narration beat, scientific accuracy, educational 3D diagram/cutaway style, matte surfaces, clean "
-                "background and absolutely no text/logos. Use precise compact English. Return strict JSON with "
+                "background and absolutely no text/logos. Each image_prompt MUST be 60-90 meaningful English words, "
+                "and MUST be at least 45 words AND 300 characters. Expand every short prompt with concrete shot-specific "
+                "subject/action, setting, camera viewpoint, spatial composition, lighting and material details; do not "
+                "use generic filler. Count and correct each prompt before returning. Use precise compact English. Return strict JSON with "
                 "visual_style, continuity_guide, prompts.\nSHOT JOBS:\n" + json.dumps(jobs, ensure_ascii=False)
                 + "\nORIGINAL PROMPTS:\n" + json.dumps(returned, ensure_ascii=False)
                 + "\nINDEPENDENT QA FINDINGS:\n" + json.dumps(review["issues"], ensure_ascii=False)
@@ -205,10 +215,15 @@ def build():
         no = int(scene.get("scene_no") or 0)
         for shot in scene.get("shots", []):
             value = lookup[(no, str(shot["shot_id"]))]
-            if len(value.split()) < 45 or len(value) < 300:
-                raise RuntimeError(f"Prompt is too short to communicate the shot clearly: scene {no}, shot {shot['shot_id']}")
+            # Normalize first: Gemini may return a concise but relevant prompt.
+            # Deterministic framing and the mandatory educational-style contract
+            # expand it before the final FLUX-readiness length check.
             value = _complete_prompt_framing(value, str(shot["shot_id"]))
             value = _enforce_educational_style(value)
+            if len(value.split()) < 45 or len(value) < 300:
+                raise RuntimeError(
+                    f"Normalized FLUX prompt is still too short: scene {no}, shot {shot['shot_id']}"
+                )
             shot["image_prompt"] = value
 
     plan["visual_style"] = "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images"

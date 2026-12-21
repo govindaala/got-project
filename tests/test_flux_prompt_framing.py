@@ -55,7 +55,7 @@ class FluxPromptFramingTests(unittest.TestCase):
         self.assertIn("FLUX.2 Klein 4B visual prompt engineer", source)
         self.assertIn("matching narration beat", source)
         self.assertIn("Silently correct weak prompts", source)
-        self.assertIn("compact technical/telegraphic phrasing", source)
+        self.assertIn("Keep wording efficient but NEVER make it too short", source)
         self.assertIn("matching narration beat", source)
         self.assertIn("Silently correct weak prompts", source)
         self.assertIn("_enforce_educational_style(value)", source)
@@ -85,6 +85,28 @@ class FluxPromptFramingTests(unittest.TestCase):
         self.assertIn("INDEPENDENT QA FINDINGS", source)
         self.assertIn("FLUX_PROMPT_FINAL_REVIEW", source)
         self.assertIn("did not pass the final independent Gemini review", source)
+
+    def test_generation_and_revision_prompts_require_minimum_detail_upfront(self):
+        import inspect
+        source = inspect.getsource(pipeline.build)
+        self.assertIn("60-90 meaningful English words", source)
+        self.assertIn("absolute minimum", source)
+        self.assertIn("45 words AND 300 characters", source)
+        self.assertIn("count each prompt and rewrite any prompt below either minimum", source)
+        self.assertIn("Count and correct each prompt before returning", source)
+        self.assertIn("Flag any image_prompt under", source)
+
+    def test_build_normalizes_short_gemini_prompts_before_length_validation(self):
+        import inspect
+        source = inspect.getsource(pipeline.build)
+        framing = source.index("_complete_prompt_framing(value")
+        style = source.index("_enforce_educational_style(value)")
+        length_check = source.index("if len(value.split()) < 45")
+        assignment = source.index('shot["image_prompt"] = value')
+        self.assertLess(framing, style)
+        self.assertLess(style, length_check)
+        self.assertLess(length_check, assignment)
+        self.assertIn("Normalized FLUX prompt is still too short", source)
 
     def test_short_but_clear_prompt_is_not_rejected_by_old_word_cap(self):
         prompt = (
