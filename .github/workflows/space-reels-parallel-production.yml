@@ -92,11 +92,11 @@ jobs:
           path: parallel_input/
           retention-days: 2
 
-  image-generation:
+  submit-kaggle:
     needs: prepare
     runs-on: ubuntu-latest
     environment: YT_TOKEN_ID
-    timeout-minutes: 390
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -105,7 +105,19 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: got-parallel-input-${{ github.run_number }}
-          path: image-input
+          path: parallel-input
+      - name: Prepare isolated image and voice input folders
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+          mkdir -p image-input voice-input
+          cp parallel-input/production_input.json image-input/
+          cp parallel-input/production_input.json voice-input/
+          cp parallel-input/script.json voice-input/
+          ffmpeg -y -hide_banner -loglevel error -i aavaj.mp3 -ss 0 -t 12 -ac 1 -ar 24000 voice-input/voice_reference.wav
+          test -s image-input/production_input.json
+          test -s voice-input/script.json
+          test -s voice-input/voice_reference.wav
       - name: Configure Kaggle API
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
@@ -113,7 +125,6 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$KAGGLE_USERNAME"; test -n "$KAGGLE_CREDENTIAL"
-          # Kaggle CLI 2.2.5 imports six without declaring it; install it explicitly.
           python -m pip install --disable-pip-version-check kaggle six
           mkdir -p "$HOME/.kaggle"
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then
@@ -128,14 +139,62 @@ jobs:
             export KAGGLE_KEY="$KAGGLE_CREDENTIAL"
           fi
           kaggle quota
-      - name: Run image-only FLUX.2 Klein notebook on Kaggle
+      - name: Submit FLUX kernel first
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
         run: |
           set -euo pipefail
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
-          python scripts/run_kaggle_notebook.py --notebook notebooks/flux2_klein_image_only.ipynb --input-dir image-input --output-dir image-output --dataset-slug got-flux-images-${{ github.run_id }}-${{ github.run_attempt }} --kernel-slug got-flux-images-${{ github.run_id }}-${{ github.run_attempt }} --title got-flux-images-${{ github.run_id }}-${{ github.run_attempt }}
+          python scripts/run_kaggle_notebook.py --notebook notebooks/flux2_klein_image_only.ipynb --input-dir image-input --output-dir image-output --dataset-slug got-flux-images-50720240049-1 --kernel-slug got-flux2-image-10 --title "GOT FLUX2 Image 10" --submit-only
+      - name: Submit Chatterbox kernel second (after FLUX submission is accepted)
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
+        run: |
+          set -euo pipefail
+          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
+          python scripts/run_kaggle_notebook.py --notebook notebooks/chatterbox_hindi_voice_only.ipynb --input-dir voice-input --output-dir voice-output --dataset-slug got-space-reel-chatterbox-input --kernel-slug got-science-reel-chatterbox --title "GOT Science Reel Chatterbox" --submit-only
+
+  image-generation:
+    needs: [prepare, submit-kaggle]
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 390
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Configure Kaggle API
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
+        run: |
+          set -euo pipefail
+          test -n "$KAGGLE_USERNAME"; test -n "$KAGGLE_CREDENTIAL"
+          python -m pip install --disable-pip-version-check kaggle six
+          mkdir -p "$HOME/.kaggle"
+          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then
+            printf '%s' "$KAGGLE_CREDENTIAL" > "$HOME/.kaggle/access_token"; chmod 600 "$HOME/.kaggle/access_token"; export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"
+          else
+            python - <<'PY'
+          import json,os
+          p=os.path.expanduser('~/.kaggle/kaggle.json')
+          with open(p,'w') as f: json.dump({'username':os.environ['KAGGLE_USERNAME'],'key':os.environ['KAGGLE_CREDENTIAL']},f)
+          os.chmod(p,0o600)
+          PY
+            export KAGGLE_KEY="$KAGGLE_CREDENTIAL"
+          fi
+          kaggle quota
+      - name: Wait for FLUX kernel and download images
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
+        run: |
+          set -euo pipefail
+          if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
+          python scripts/run_kaggle_notebook.py --notebook notebooks/flux2_klein_image_only.ipynb --input-dir image-input --output-dir image-output --dataset-slug got-flux-images-50720240049-1 --kernel-slug got-flux2-image-10 --title "GOT FLUX2 Image 10" --wait-only
           test -n "$(find image-output -name z_image_manifest.json -print -quit)"
       - uses: actions/upload-artifact@v4
         with:
@@ -144,7 +203,7 @@ jobs:
           retention-days: 2
 
   voice-generation:
-    needs: prepare
+    needs: [prepare, submit-kaggle]
     runs-on: ubuntu-latest
     environment: YT_TOKEN_ID
     timeout-minutes: 390
@@ -153,16 +212,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - uses: actions/download-artifact@v4
-        with:
-          name: got-parallel-input-${{ github.run_number }}
-          path: voice-input
-      - name: Prepare Chatterbox voice reference
-        run: |
-          set -euo pipefail
-          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
-          ffmpeg -y -hide_banner -loglevel error -i aavaj.mp3 -ss 0 -t 12 -ac 1 -ar 24000 voice-input/voice_reference.wav
-          test -s voice-input/script.json; test -s voice-input/voice_reference.wav
       - name: Configure Kaggle API
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
@@ -170,7 +219,6 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$KAGGLE_USERNAME"; test -n "$KAGGLE_CREDENTIAL"
-          # Kaggle CLI 2.2.5 imports six without declaring it; install it explicitly.
           python -m pip install --disable-pip-version-check kaggle six
           mkdir -p "$HOME/.kaggle"
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then
@@ -185,14 +233,14 @@ jobs:
             export KAGGLE_KEY="$KAGGLE_CREDENTIAL"
           fi
           kaggle quota
-      - name: Run voice-only Chatterbox notebook on Kaggle
+      - name: Wait for Chatterbox kernel and download voice
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_CREDENTIAL: ${{ secrets.KAGGLE_KEY1 }}
         run: |
           set -euo pipefail
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
-          python scripts/run_kaggle_notebook.py --notebook notebooks/chatterbox_hindi_voice_only.ipynb --input-dir voice-input --output-dir voice-output --dataset-slug got-chatterbox-voice-${{ github.run_id }}-${{ github.run_attempt }} --kernel-slug got-chatterbox-voice-${{ github.run_id }}-${{ github.run_attempt }} --title got-chatterbox-voice-${{ github.run_id }}-${{ github.run_attempt }}
+          python scripts/run_kaggle_notebook.py --notebook notebooks/chatterbox_hindi_voice_only.ipynb --input-dir voice-input --output-dir voice-output --dataset-slug got-space-reel-chatterbox-input --kernel-slug got-science-reel-chatterbox --title "GOT Science Reel Chatterbox" --wait-only
           test -n "$(find voice-output -name narration.wav -print -quit)"
           test -n "$(find voice-output -name narration.srt -print -quit)"
           test -n "$(find voice-output -name audio_manifest.json -print -quit)"
