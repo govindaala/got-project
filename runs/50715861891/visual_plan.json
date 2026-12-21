@@ -1,0 +1,449 @@
+{
+  "topic": "मानव मस्तिष्क का सेल-टाइप रिसॉल्व्ड लिगैंड-रिसेप्टर कनेक्टोम",
+  "title": "मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि हमारे मस्तिष्क के विभिन्न हिस्से आपस में संवाद करने के लिए किस आणविक भाषा का इस्तेमाल करते हैं?",
+      "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "shots": [
+        {
+          "shot_id": "s1_sh1",
+          "script_text": "क्या आप जानते हैं कि हमारे मस्तिष्क के विभिन्न हिस्से",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "A glowing, highly detailed 3D rendering of a human brain rotating smoothly against a dark, futuristic background with subtle neural electrical pulses.",
+          "search_queries": [
+            "3D human brain glowing neural network",
+            "rotating human brain scientific visualization",
+            "brain network electrical pulses video"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5",
+            "Science Advances"
+          ],
+          "fallback_queries": [
+            "brain animation glowing",
+            "neural network background"
+          ],
+          "motion": "Smooth 360-degree slow rotation with dynamic lighting highlights",
+          "overlay_text": "मस्तिष्क की आणविक भाषा"
+        },
+        {
+          "shot_id": "s1_sh2",
+          "script_text": "आपस में संवाद करने के लिए किस आणविक भाषा का इस्तेमाल करते हैं?",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Microscopic view of neurons communicating via chemical neurotransmitters and receptor sites at synapse junctions, rendered in vibrant neon colors.",
+          "search_queries": [
+            "neuron synapse chemical communication microscopic",
+            "neurotransmitter receptor molecular signaling art",
+            "brain cells communicating close up"
+          ],
+          "preferred_sources": [
+            "Science Source",
+            "Getty Images",
+            "Biomedia"
+          ],
+          "fallback_queries": [
+            "neuron synapses microscopic view",
+            "brain cellular communication"
+          ],
+          "motion": "Subtle zoom-in effect towards receptor sites with pulsing light particles",
+          "overlay_text": "कोशिकाओं के बीच संवाद"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "3D human brain glowing neural network",
+      "alternate_search_queries": [
+        "rotating human brain scientific visualization",
+        "brain network electrical pulses video"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में हुए एक वैज्ञानिक अध्ययन में मानव मस्तिष्क का एक सेल-टाइप रिसॉल्व्ड लिगैंड-रिसेप्टर कनेक्टोम तैयार किया गया है। वैज्ञानिकों ने एक सौ नौ मस्तिष्क क्षेत्रों और इकतीस विभिन्न प्रकार की कोशिकाओं के सिंगल-न्यूक्लियस ट्रांसक्रिप्टोमिक्स डेटा का एकीकरण किया है।",
+      "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "shots": [
+        {
+          "shot_id": "s2_sh1",
+          "script_text": "हाल ही में हुए एक वैज्ञानिक अध्ययन में मानव मस्तिष्क का एक सेल-टाइप रिसॉल्व्ड लिगैंड-रिसेप्टर कनेक्टोम तैयार किया गया है।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Screenshot excerpt from the Science Advances research paper showing high-level graphical abstract of the cell-type-resolved ligand-receptor connectome.",
+          "search_queries": [
+            "Science Advances brain connectome paper figure",
+            "cell type resolved ligand receptor connectome chart",
+            "human brain molecular map study"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "PMC Open Access"
+          ],
+          "fallback_queries": [
+            "scientific paper data chart brain",
+            "connectome research diagram"
+          ],
+          "motion": "Pan across the research paper graphic from left to right",
+          "overlay_text": "नया सेल-टाइप कनेक्टोम मैप"
+        },
+        {
+          "shot_id": "s2_sh2",
+          "script_text": "वैज्ञानिकों ने एक सौ नौ मस्तिष्क क्षेत्रों और इकतीस विभिन्न प्रकार की कोशिकाओं के सिंगल-न्यूक्लियस ट्रांसक्रिप्टोमिक्स डेटा का एकीकरण किया है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Complex genomic data visualization nodes mapping across 109 brain regions and 31 cell types in a 3D interactive matrix interface.",
+          "search_queries": [
+            "genomic data network visualization 3D",
+            "single nucleus transcriptomics data integration animation",
+            "brain cell types mapping nodes graph"
+          ],
+          "preferred_sources": [
+            "Nature Video",
+            "Science Videos",
+            "Vimeo"
+          ],
+          "fallback_queries": [
+            "data network node animation",
+            "transcriptomics data graph"
+          ],
+          "motion": "Dynamic camera tracking through a floating cloud of multi-colored data points representing cell types",
+          "overlay_text": "109 क्षेत्र और 31 कोशिका प्रकार"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Science Advances brain connectome paper figure",
+      "alternate_search_queries": [
+        "cell type resolved ligand receptor connectome chart",
+        "human brain molecular map study"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इसके माध्यम से यह मैप किया गया है कि कोशिकाएं लिगैंड-रिसेप्टर मध्यस्थता वाले संकेतों के जरिए एक-दूसरे से कैसे संवाद करती हैं।",
+      "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "shots": [
+        {
+          "shot_id": "s3_sh1",
+          "script_text": "इसके माध्यम से यह मैप किया गया है कि कोशिकाएं लिगैंड-रिसेप्टर मध्यस्थता वाले संकेतों के जरिए",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Detailed molecular diagram illustrating ligand molecules binding to specific cell surface receptors, triggering intracellular signal transduction.",
+          "search_queries": [
+            "ligand receptor binding mechanism diagram",
+            "cell surface receptor signaling pathway illustration",
+            "molecular interaction cell membrane graphic"
+          ],
+          "preferred_sources": [
+            "BioRender",
+            "Science Photo Library"
+          ],
+          "fallback_queries": [
+            "ligand receptor interaction diagram",
+            "cell signaling molecular graphic"
+          ],
+          "motion": "Slow inward pan focusing directly on the binding site",
+          "overlay_text": "लिगैंड-रिसेप्टर संकेत"
+        },
+        {
+          "shot_id": "s3_sh2",
+          "script_text": "एक-दूसरे से कैसे संवाद करती हैं।",
+          "duration_seconds": 2.5,
+          "asset_type": "video",
+          "visual_description": "Animation of electrochemical signals jumping across multiple cellular pathways inside brain tissue networks.",
+          "search_queries": [
+            "cellular signal transmission animation brain",
+            "neurons firing pathways video",
+            "molecular communication network brain"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "brain electrical signal animation",
+            "neurons connecting video"
+          ],
+          "motion": "Fast forward flow of light particles along axonal pathways",
+          "overlay_text": "आपसी संवाद की प्रक्रिया"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "ligand receptor binding mechanism diagram",
+      "alternate_search_queries": [
+        "cell surface receptor signaling pathway illustration",
+        "molecular interaction cell membrane graphic"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इस शोध से यह पता चलता है कि मस्तिष्क की संरचनात्मक कनेक्टिविटी मुख्य रूप से ग्रोथ-फैक्टर और एक्सॉन-गाइडेंस प्रोग्राम्स से समझी जा सकती है। वहीं दूसरी ओर मस्तिष्क की कार्यात्मक कनेक्टिविटी को जीएबीएर्जिक इनहिबिसन और न्योपेप्टाइड सिग्नलिंग द्वारा बेहतर ढंग से समझाया गया है।",
+      "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "shots": [
+        {
+          "shot_id": "s4_sh1",
+          "script_text": "इस शोध से यह पता चलता है कि मस्तिष्क की संरचनात्मक कनेक्टिविटी मुख्य रूप से ग्रोथ-फैक्टर और एक्सॉन-गाइडेंस प्रोग्राम्स से समझी जा सकती है।",
+          "duration_seconds": 5.5,
+          "asset_type": "video",
+          "visual_description": "Microscopic visualization of growing axon fibers and nerve pathways extending and wiring within neural tissue structure.",
+          "search_queries": [
+            "axon guidance growth cones microscopic video",
+            "neural wiring structural connectivity brain",
+            "axon growth development animation"
+          ],
+          "preferred_sources": [
+            "Science Video Library",
+            "Nature Research"
+          ],
+          "fallback_queries": [
+            "neuron growth animation",
+            "axon guidance video"
+          ],
+          "motion": "Tracking shot following the tip of a growing axon extension",
+          "overlay_text": "संरचनात्मक कनेक्टिविटी और एक्सॉन-गाइडेंस"
+        },
+        {
+          "shot_id": "s4_sh2",
+          "script_text": "वहीं दूसरी ओर मस्तिष्क की कार्यात्मक कनेक्टिविटी को जीएबीएर्जिक इनहिबिसन और न्योपेप्टाइड सिग्नलिंग द्वारा बेहतर ढंग से समझाया गया है।",
+          "duration_seconds": 5.5,
+          "asset_type": "video",
+          "visual_description": "Functional MRI-style colorful activation patterns spreading across brain hemispheres highlighting synchronized neural networks.",
+          "search_queries": [
+            "functional brain connectivity fMRI animation",
+            "neural synchrony gamma inhibition brain",
+            "neuropeptide signaling functional network video"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "functional brain scan animation",
+            "neural network activity video"
+          ],
+          "motion": "Pulsing wave of color transitioning across different cortical regions",
+          "overlay_text": "कार्यात्मक कनेक्टिविटी और जीएबीएर्जिक सिग्नलिंग"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "axon guidance growth cones microscopic video",
+      "alternate_search_queries": [
+        "neural wiring structural connectivity brain",
+        "axon growth development animation"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "जब वैज्ञानिकों ने इस नए फ्रेमवर्क को अल्जाइमर रोग के दौर से गुजर रहे एक सौ ग्यारह व्यक्तियों पर लागू किया तो एक दिलचस्प बात सामने आई। उन्होंने पाया कि मस्तिष्क में आणविक संचार का वैश्विक नुकसान नहीं होता बल्कि एक चयनात्मक और लक्षित व्यवधान होता है।",
+      "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "shots": [
+        {
+          "shot_id": "s5_sh1",
+          "script_text": "जब वैज्ञानिकों ने इस नए फ्रेमवर्क को अल्जाइमर रोग के दौर से गुजर रहे एक सौ ग्यारह व्यक्तियों पर लागू किया तो एक दिलचस्प बात सामने आई।",
+          "duration_seconds": 5.5,
+          "asset_type": "image",
+          "visual_description": "Comparative anatomical illustration showing healthy brain tissue versus brain tissue affected by Alzheimer's degeneration with plaque formation.",
+          "search_queries": [
+            "Alzheimer brain degeneration comparison illustration",
+            "healthy vs Alzheimer brain medical graphic",
+            "neurodegenerative brain pathology chart"
+          ],
+          "preferred_sources": [
+            "NIH Medical Arts",
+            "Science Photo Library",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "Alzheimer brain scan comparison",
+            "brain disease illustration"
+          ],
+          "motion": "Side-to-side comparison wipe transition with slow zoom",
+          "overlay_text": "अल्जाइमर रोग और नया फ्रेमवर्क"
+        },
+        {
+          "shot_id": "s5_sh2",
+          "script_text": "उन्होंने पाया कि मस्तिष्क में आणविक संचार का वैश्विक नुकसान नहीं होता बल्कि एक चयनात्मक और लक्षित व्यवधान होता है।",
+          "duration_seconds": 5.5,
+          "asset_type": "video",
+          "visual_description": "Abstract visualization of a complex neural network where specific local nodes experience selective disruption while other paths remain intact.",
+          "search_queries": [
+            "selective neural network disruption animation",
+            "brain molecular communication failure targeted video",
+            "localized brain network degeneration graphic"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "network disruption animation",
+            "neural degeneration simulation"
+          ],
+          "motion": "Highlighting specific glowing nodes turning dim while others stay bright",
+          "overlay_text": "चयनात्मक और लक्षित व्यवधान"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Alzheimer brain degeneration comparison illustration",
+      "alternate_search_queries": [
+        "healthy vs Alzheimer brain medical graphic",
+        "neurodegenerative brain pathology chart"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "यह व्यवधान मुख्य रूप से थैलेमिक एक्साइटेटरी न्यूरॉन्स, ओलिगोडेंड्रसाइट प्रिकॉर्सर सेल्स और प्रीफ्रंटल-मेडियल-टेम्पोरल कोऑर्डिनेशन पर केंद्रित होता है।",
+      "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "shots": [
+        {
+          "shot_id": "s6_sh1",
+          "script_text": "यह व्यवधान मुख्य रूप से थैलेमिक एक्साइटेटरी न्यूरॉन्स, ओलिगोडेंड्रसाइट प्रिकॉर्सर सेल्स",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Cellular morphology diagram of thalamic excitatory neurons and oligodendrocyte precursor cells in human brain tissue.",
+          "search_queries": [
+            "thalamic excitatory neurons histology illustration",
+            "oligodendrocyte precursor cells microscopic structure",
+            "brain cell types morphology diagram"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "PubMed Central"
+          ],
+          "fallback_queries": [
+            "neuron cell histology image",
+            "brain tissue cells diagram"
+          ],
+          "motion": "Slow pan and scan over cell structure highlights",
+          "overlay_text": "थैलेमिक न्यूरॉन्स और ओलिगोडेंड्रसाइट्स"
+        },
+        {
+          "shot_id": "s6_sh2",
+          "script_text": "और प्रीफ्रंटल-मेडियल-टेम्पोरल कोऑर्डिनेशन पर केंद्रित होता है.",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "MRI functional heat map highlighting prefrontal and medial-temporal lobe coordination networks in the human brain.",
+          "search_queries": [
+            "prefrontal medial temporal lobe fMRI coordination",
+            "brain lobe network connection MRI scan",
+            "temporal and prefrontal cortex activation video"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock",
+            "Science Video Library"
+          ],
+          "fallback_queries": [
+            "brain lobe MRI animation",
+            "prefrontal cortex scan video"
+          ],
+          "motion": "Rotating brain model highlighting prefrontal and temporal areas in glowing red and blue",
+          "overlay_text": "प्रीफ्रंटल-टेम्पोरल कोऑर्डिनेशन"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "thalamic excitatory neurons histology illustration",
+      "alternate_search_queries": [
+        "oligodendrocyte precursor cells microscopic structure",
+        "brain cell types morphology diagram"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "यह नया कनेक्टोम मानव मस्तिष्क के नेटवर्क संगठन के आणविक आधार को समझने और न्यूरोलॉजिकल विकारों के अध्ययन के लिए एक मजबूत ढांचा प्रदान करता है।",
+      "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "shots": [
+        {
+          "shot_id": "s7_sh1",
+          "script_text": "यह नया कनेक्टोम मानव मस्तिष्क के नेटवर्क संगठन के आणविक आधार को समझने",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Cinematic animation of a complete whole-brain molecular network glowing with interconnected paths in high-resolution detail.",
+          "search_queries": [
+            "whole brain molecular network cinematic animation",
+            "human connectome 3D grid visualization",
+            "brain wiring network model science video"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock",
+            "Nature Video"
+          ],
+          "fallback_queries": [
+            "brain connectome animation",
+            "neural network 3D video"
+          ],
+          "motion": "Camera soaring through an intricate 3D web of brain connections",
+          "overlay_text": "मस्तिष्क नेटवर्क का आणविक आधार"
+        },
+        {
+          "shot_id": "s7_sh2",
+          "script_text": "और न्यूरोलॉजिकल विकारों के अध्ययन के लिए एक मजबूत ढांचा प्रदान करता है।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Futuristic scientific laboratory environment with digital brain mapping interfaces displayed on holographic screens for neurological research.",
+          "search_queries": [
+            "neurological research laboratory holographic brain display",
+            "neuroscience futuristic lab computer interface",
+            "brain disorder study digital framework"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "neuroscience research lab screen",
+            "medical technology brain mapping"
+          ],
+          "motion": "Subtle light glints reflecting across holographic interface panels",
+          "overlay_text": "न्यूरोलॉजिकल विकारों का नया ढांचा"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "whole brain molecular network cinematic animation",
+      "alternate_search_queries": [
+        "human connectome 3D grid visualization",
+        "brain wiring network model science video"
+      ]
+    }
+  ],
+  "caption": "मानव मस्तिष्क का नया आणविक नक्शा तैयार किया गया है जो न्यूरल संचार और अल्जाइमर रोग से जुड़े बदलावों को समझने में मदद करता है। क्या आप सोचते हैं कि भविष्य में इन आणविक नक्शों से मानसिक बीमारियों का इलाज आसान होगा? अपनी राय नीचे टिप्पणी में साझा करें।",
+  "hashtags": [
+    "#मस्तिष्क",
+    "#तंत्रिका_विज्ञान",
+    "#अल्जाइमर",
+    "#Neuroscience",
+    "#BrainMapping",
+    "#HealthScience",
+    "#ReelScience"
+  ],
+  "seo_keywords": [
+    "मानव मस्तिष्क कनेक्टोम",
+    "अल्जाइमर रोग न्यूरल संचार",
+    "सेल-टाइप रिसॉल्व्ड कनेक्टोम",
+    "मस्तिष्क आणविक नक्शा",
+    "न्यूरोसाइंस शोध दो हजार छब्बीस"
+  ],
+  "image_search_queries": [
+    "neuron synapse chemical communication microscopic",
+    "Science Advances brain connectome paper figure",
+    "ligand receptor binding mechanism diagram",
+    "Alzheimer brain degeneration comparison illustration",
+    "thalamic excitatory neurons histology illustration",
+    "neurological research laboratory holographic brain display"
+  ],
+  "video_search_queries": [
+    "3D human brain glowing neural network",
+    "genomic data network visualization 3D",
+    "cellular signal transmission animation brain",
+    "axon guidance growth cones microscopic video",
+    "functional brain connectivity fMRI animation",
+    "selective neural network disruption animation",
+    "prefrontal medial temporal lobe fMRI coordination",
+    "whole brain molecular network cinematic animation"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
