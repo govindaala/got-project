@@ -57,15 +57,16 @@ jobs:
         env:
           EXA_AI: ${{ secrets.EXA_AI }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           GH_HISTORY_TOKEN: ${{ github.token }}
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_HISTORY_BRANCH: science-topic-history
+          GITHUB_CHECKPOINT_BRANCH: science-reel-checkpoints
+          GITHUB_RUN_ID: ${{ github.run_id }}
           CHATTERBOX_ENABLED: 'false'
         run: |
           set -euo pipefail
-          test -n "$EXA_AI"; if [[ -z "$GEMINI_API_KEY" && -z "$NVIDIA_API_KEY" ]]; then echo "::error::At least one free model API key is required"; exit 1; fi
+          test -n "$EXA_AI"; test -n "$GEMINI_API_KEY" || (echo "::error::GEMINI_API_KEY missing in YT_TOKEN_ID" && exit 1)
           python -m py_compile z_image_base_pipeline.py z_image_full_pipeline.py
           python - <<'PY'
           import json,pathlib
