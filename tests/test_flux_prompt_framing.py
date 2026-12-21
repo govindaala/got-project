@@ -152,8 +152,8 @@ class FluxPromptFramingTests(unittest.TestCase):
         for prefix in ("got-flux-images", "got-chatterbox-voice"):
             expected = f"{prefix}-${{{{ github.run_id }}}}-${{{{ github.run_attempt }}}}"
             self.assertIn(expected, workflow)
-        self.assertNotIn("got-flux-images-${{{{ github.run_number }}}}", workflow)
-        self.assertNotIn("got-chatterbox-voice-${{{{ github.run_number }}}}", workflow)
+        self.assertNotIn("got-flux-images-${{ github.run_number }}", workflow)
+        self.assertNotIn("got-chatterbox-voice-${{ github.run_number }}", workflow)
 
 
 if __name__ == "__main__":
