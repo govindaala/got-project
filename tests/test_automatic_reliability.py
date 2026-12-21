@@ -70,8 +70,8 @@ class AutomaticReliabilityTests(unittest.TestCase):
 
     def test_parallel_gpu_jobs_remain_independent(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("  image-generation:\n    needs: prepare", workflow)
-        self.assertIn("  voice-generation:\n    needs: prepare", workflow)
+        self.assertIn("  image-generation:\n    needs: [prepare, submit-kaggle]", workflow)
+        self.assertIn("  voice-generation:\n    needs: [prepare, submit-kaggle]", workflow)
         self.assertIn("  render:\n    needs: [prepare, image-generation, voice-generation]", workflow)
 
 
