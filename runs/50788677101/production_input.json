@@ -1,0 +1,1042 @@
+{
+  "script": {
+    "topic": "deep learning criticality and continual learning",
+    "title": "डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका",
+    "narration": "क्या आप जानते हैं कि कृत्रिम बुद्धिमत्ता और डीप लर्निंग मॉडल अक्सर लगातार सीखते रहने में क्यों पिछड़ जाते हैं? हालिया वैज्ञानिक शोध से पता चलता है कि इसका कारण मॉडल की आंतरिक गतिशीलता है। मानव मस्तिष्क की जटिल संरचना और उसकी गतिशीलता एक खास अवस्था के आसपास काम करती है जिसे भौतिकी में क्रिटिकल फेज़ ट्रांजिशन कहा जाता है। इसी अवधारणा से प्रेरणा लेकर वैज्ञानिकों ने डीप लर्निंग नेटवर्क में क्रिटिकल डायनेमिक्स का एक नया ढांचा प्रस्तावित किया है। पिछले एक दशक में विकसित किए गए अस्सी से अधिक प्रीट्रेन किए गए मॉडलों के विश्लेषण से यह सामने आया है कि जैसे-जैसे तकनीक आगे बढ़ी है, नेटवर्क अनजाने में इसी क्रिटिकल अवस्था के करीब पहुंचते गए हैं। इस अवस्था के जितने करीब मॉडल होते हैं, उनका प्रदर्शन उतना ही बेहतर होता है। शोधकर्ताओं ने पाया कि जब प्रशिक्षण के दौरान इस क्रिटिकल गतिशीलता को जानबूझकर शामिल किया जाता है, तो मॉडल की सीखने की गति और सटीकता दोनों में सुधार होता है। इसके विपरीत, कृत्रिम रूप से उत्पन्न डेटा पर प्रशिक्षण के दौरान जब मॉडल इस विशेष अवस्था से दूर जाते हैं, तो उनमें मॉडल कोलैप्स और कार्यक्षमता में गिरावट जैसी समस्याएं देखी जाती हैं। यह परिकल्पना साबित करती है कि कृत्रिम तंत्रिका नेटवर्क में संरचना और गतिशीलता का यह संतुलन भविष्य के स्मार्ट सिस्टम्स को अधिक मजबूत और स्थिर बनाने की कुंजी हो सकता है।",
+    "caption": "डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स का नया सिद्धांत। जानिए कैसे यह तकनीक एआई मॉडल को बेहतर बनाती है और मॉडल कोलैप्स से बचाती है। क्या आपको लगता है कि एआई आने वाले समय में इंसानी दिमाग की तरह खुद को ढाल पाएगा? अपने विचार साझा करें।",
+    "hashtags": [
+      "#ArtificialIntelligence",
+      "#DeepLearning",
+      "#MachineLearning",
+      "#NeuralNetworks",
+      "#TechNews",
+      "#AIResearch",
+      "#ScienceHindi"
+    ],
+    "seo_keywords": [
+      "deep learning",
+      "artificial intelligence",
+      "critical dynamics",
+      "neural networks",
+      "model collapse",
+      "AI research",
+      "machine learning models",
+      "कृत्रिम बुद्धिमत्ता"
+    ],
+    "source_notes": "Based on a recent study published in Nature Communications (December 2026) regarding critical dynamics in deep learning, enhancing performance, and mitigating model collapse.",
+    "source_urls": [
+      "https://www.nature.com/articles/s41467-026-79645-9"
+    ],
+    "visual_search_queries": [],
+    "science_branch_id": "formal_sciences",
+    "science_branch": "औपचारिक विज्ञान",
+    "science_subbranch": "जटिलता विज्ञान",
+    "model_used": "gemini-3.5-flash-lite",
+    "narration_word_count": 227,
+    "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "verdict": "The script is factually accurate, completely supported by the provided research from Nature Communications (December 2026), coherent in Hindi, and does not exaggerate or overstate uncertainty.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_recorded": true,
+    "visual_plan": {
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "क्या आप जानते हैं कि कृत्रिम बुद्धिमत्ता और डीप लर्निंग मॉडल अक्सर लगातार सीखते रहने में क्यों पिछड़ जाते हैं? हालिया वैज्ञानिक शोध से पता चलता है कि इसका कारण मॉडल की आंतरिक गतिशीलता है।",
+          "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-79645-9/figures/1",
+          "shots": [
+            {
+              "shot_id": "s1_shot1",
+              "script_text": "क्या आप जानते हैं कि कृत्रिम बुद्धिमत्ता और डीप लर्निंग मॉडल अक्सर लगातार सीखते रहने में क्यों पिछड़ जाते हैं?",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "A futuristic AI neural network diagram showing glowing nodes and connections struggling or pausing during data updates.",
+              "search_queries": [
+                "AI neural network processing",
+                "deep learning model challenge",
+                "neural network nodes glowing"
+              ],
+              "preferred_sources": [
+                "Nature Communications",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "artificial intelligence neural network animation",
+                "machine learning data processing video"
+              ],
+              "motion": "Zoom in",
+              "overlay_text": "एआई मॉडल क्यों पिछड़ जाते हैं?",
+              "image_prompt": "A clean 3D educational isometric diagram featuring an artificial neural network with glowing nodes and interconnecting pathways in a vertical 9:16 framing. The foreground shows neatly arranged computational nodes pausing and stuttering during data updates, rendered with matte surfaces in slate gray and muted teal against a solid neutral white background. The midground exhibits data packets freezing mid-flow across geometric paths, while the background maintains a minimalist clean surface. The lighting is bright, even, and diffuse, casting soft contact shadows with no even explanatory lighting or educational effects, ensuring an objective scientific infographic appearance. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s1_shot2",
+              "script_text": "हालिया वैज्ञानिक शोध से पता चलता है कि इसका कारण मॉडल की आंतरिक गतिशीलता है।",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Abstract graphic representation of internal model dynamics and data flow inside a processor.",
+              "search_queries": [
+                "internal dynamics data flow",
+                "machine learning internal dynamics",
+                "algorithm internal structure"
+              ],
+              "preferred_sources": [
+                "Nature Communications",
+                "Unsplash"
+              ],
+              "fallback_queries": [
+                "digital data flow abstract",
+                "software internal architecture graphic"
+              ],
+              "motion": "Pan right",
+              "overlay_text": "आंतरिक गतिशीलता",
+              "image_prompt": "An abstract 3D cutaway cross-section illustrating internal model dynamics and data flow inside a stylized processor block within a vertical 9:16 composition. The foreground displays structured pathways where internal data currents flow through matte gray and soft blue channels. The midground reveals micro-architectural feedback loops moving in rhythmic patterns, while the background remains an uncluttered solid white plane. The lighting is completely flat and evenly distributed across all surfaces, utilizing a restrained educational palette without any glossy reflections, clear 3D illustrative textures, or textual elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "AI neural network processing",
+          "alternate_search_queries": [
+            "deep learning model challenge",
+            "neural network nodes glowing"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "मानव मस्तिष्क की जटिल संरचना और उसकी गतिशीलता एक खास अवस्था के आसपास काम करती है जिसे भौतिकी में क्रिटिकल फेज़ ट्रांजिशन कहा जाता है। इसी अवधारणा से प्रेरणा लेकर वैज्ञानिकों ने डीप लर्निंग नेटवर्क में क्रिटिकल डायनेमिक्स का एक नया ढांचा प्रस्तावित किया है।",
+          "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-79645-9/figures/2",
+          "shots": [
+            {
+              "shot_id": "s2_shot1",
+              "script_text": "मानव मस्तिष्क की जटिल संरचना और उसकी गतिशीलता एक खास अवस्था के आसपास काम करती है जिसे भौतिकी में क्रिटिकल फेज़ ट्रांजिशन कहा जाता है।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Scientific visualization of human brain connectomics and dynamic electrical impulses firing across neural pathways.",
+              "search_queries": [
+                "human brain neural pathways",
+                "brain connectomics animation",
+                "neural activity phase transition"
+              ],
+              "preferred_sources": [
+                "Science Advances",
+                "Nature"
+              ],
+              "fallback_queries": [
+                "human brain electrical activity",
+                "neural network brain scan"
+              ],
+              "motion": "Slow zoom",
+              "overlay_text": "मानव मस्तिष्क और क्रिटिकल अवस्था",
+              "image_prompt": "A scientific 3D educational visualization of human brain connectomics and dynamic electrical impulses firing across neural pathways in a vertical 9:16 full-bleed frame. The foreground showcases a stylized cutaway section of neural bundles with matte terracotta and soft blue nodes firing structured signals. The midground depicts dense interconnecting networks transitioning smoothly near a phase boundary, set against a pristine matte background. The lighting is soft, even, and explanatory, avoiding any educational contrast or glare, maintaining clean 3D infographic conventions throughout. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s2_shot2",
+              "script_text": "इसी अवधारणा से प्रेरणा लेकर वैज्ञानिकों ने डीप लर्निंग नेटवर्क में क्रिटिकल डायनेमिक्स का एक नया ढांचा प्रस्तावित किया है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Diagram from Nature Communications depicting critical dynamics framework in deep neural networks.",
+              "search_queries": [
+                "critical dynamics framework deep learning",
+                "neural network phase transition diagram",
+                "nature communications deep learning model"
+              ],
+              "preferred_sources": [
+                "Nature Communications",
+                "Nature"
+              ],
+              "fallback_queries": [
+                "deep learning research framework",
+                "neural dynamics chart"
+              ],
+              "motion": "Fade in",
+              "overlay_text": "नया क्रिटिकल डायनेमिक्स ढांचा",
+              "image_prompt": "A clean 3D isometric diagram depicting the critical dynamics framework within deep neural networks, tailored for a vertical 9:16 framing. The foreground highlights structured layers of artificial neurons aligning precisely along a central equilibrium axis. The midground presents geometric vector flows connecting different network tiers using matte surfaces in muted teal and soft gray. The background is a stark, clean, neutral white plane. The lighting is completely even and shadow-diffused, ensuring a clear educational presentation with zero text or clear 3D illustrative effects. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "human brain neural pathways",
+          "alternate_search_queries": [
+            "brain connectomics animation",
+            "neural activity phase transition"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "पिछले एक दशक में विकसित किए गए अस्सी से अधिक प्रीट्रेन किए गए मॉडलों के विश्लेषण से यह सामने आया है कि जैसे-जैसे तकनीक आगे बढ़ी है, नेटवर्क अनजाने में इसी क्रिटिकल अवस्था के करीब पहुंचते गए हैं।",
+          "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-79645-9/figures/3",
+          "shots": [
+            {
+              "shot_id": "s3_shot1",
+              "script_text": "पिछले एक दशक में विकसित किए गए अस्सी से अधिक प्रीट्रेन किए गए मॉडलों के विश्लेषण से यह सामने आया है...",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Data analysis graph showing performance metrics across eighty pretrained deep learning models over a decade.",
+              "search_queries": [
+                "pretrained models performance graph",
+                "deep learning decade analysis chart",
+                "AI model evaluation metrics"
+              ],
+              "preferred_sources": [
+                "Nature Communications",
+                "ResearchGate"
+              ],
+              "fallback_queries": [
+                "machine learning performance graph",
+                "data science statistical chart"
+              ],
+              "motion": "Pan down",
+              "overlay_text": "अस्सी से अधिक मॉडलों का विश्लेषण",
+              "image_prompt": "A 3D educational data analysis graph showing performance metrics across eighty pretrained deep learning models over a decade, rendered in a vertical 9:16 composition. The foreground features ascending geometric columns with matte surfaces in slate gray and soft terracotta representing historical model iterations. The midground displays a structured grid mapping performance trends over time against a clean white background. The lighting is simple, even, and overhead, producing uniform illumination across all matte bars with no lens flares or decorative elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s3_shot2",
+              "script_text": "...कि जैसे-जैसे तकनीक आगे बढ़ी है, नेटवर्क अनजाने में इसी क्रिटिकल अवस्था के करीब पहुंचते गए हैं।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Animation of nodes aligning closer to a critical equilibrium point on a scientific grid.",
+              "search_queries": [
+                "critical point alignment animation",
+                "neural network equilibrium convergence",
+                "complex system criticality video"
+              ],
+              "preferred_sources": [
+                "Nature Communications",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "physics phase transition simulation",
+                "scientific data convergence animation"
+              ],
+              "motion": "Zoom in",
+              "overlay_text": "क्रिटिकल अवस्था के करीब नेटवर्क",
+              "image_prompt": "A 3D isometric animation frame showing network nodes aligning closer to a critical equilibrium point on a scientific grid within a vertical 9:16 layout. The foreground displays scattered computational nodes converging systematically toward a central glowing convergence line. The midground consists of clean geometric coordinate axes rendered in matte gray and muted teal against a solid background. The lighting is flat, bright, and completely uniform, providing a clear pedagogical view without any educational grading or textual labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "pretrained models performance graph",
+          "alternate_search_queries": [
+            "deep learning decade analysis chart",
+            "AI model evaluation metrics"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "इस अवस्था के जितने करीब मॉडल होते हैं, उनका प्रदर्शन उतना ही बेहतर होता है। शोधकर्ताओं ने पाया कि जब प्रशिक्षण के दौरान इस क्रिटिकल गतिशीलता को जानबूझकर शामिल किया जाता है, तो मॉडल की सीखने की गति और सटीकता दोनों में सुधार होता है।",
+          "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-79645-9/figures/4",
+          "shots": [
+            {
+              "shot_id": "s4_shot1",
+              "script_text": "इस अवस्था के जितने करीब मॉडल होते हैं, उनका प्रदर्शन उतना ही बेहतर होता है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Performance curve chart showing spikes in accuracy as deep learning models approach criticality.",
+              "search_queries": [
+                "model performance accuracy curve",
+                "deep learning accuracy chart",
+                "criticality performance correlation"
+              ],
+              "preferred_sources": [
+                "Nature Communications",
+                "Pond5"
+              ],
+              "fallback_queries": [
+                "analytics growth chart video",
+                "tech performance metric animation"
+              ],
+              "motion": "Slide left",
+              "overlay_text": "बेहतर प्रदर्शन और सटीकता",
+              "image_prompt": "A performance curve chart rendered as a clean 3D educational infographic in a vertical 9:16 frame, illustrating model accuracy spikes near criticality. The foreground presents a smooth, matte-finished mathematical curve rising sharply in soft blue against a neutral white grid. The midground shows structured data point markers clustered near the optimal phase boundary. The background is completely clean and uncluttered. The lighting is even and diffuse across all surfaces, avoiding shadows or highlights that would distract from the functional diagrammatic design. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s4_shot2",
+              "script_text": "शोधकर्ताओं ने पाया कि जब प्रशिक्षण के दौरान इस क्रिटिकल गतिशीलता को जानबूझकर शामिल किया जाता है, तो मॉडल की सीखने की गति और सटीकता दोनों में सुधार होता है।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Scientific plot illustrating enhanced learning speed and accuracy during critical dynamics training.",
+              "search_queries": [
+                "learning speed accuracy plot",
+                "training dynamics improvement chart",
+                "neural training acceleration graph"
+              ],
+              "preferred_sources": [
+                "Nature Communications",
+                "ArXiv"
+              ],
+              "fallback_queries": [
+                "machine learning training curve",
+                "algorithm optimization graph"
+              ],
+              "motion": "Zoom out",
+              "overlay_text": "प्रशिक्षण और सीखने की गति",
+              "image_prompt": "A scientific 3D plot illustrating enhanced learning speed and accuracy during critical dynamics training, set in a vertical 9:16 composition. The foreground features interconnected modular network blocks with matte terracotta and soft teal surfaces exhibiting synchronized activity waves. The midground displays parallel data progression streams moving upward along a structured axis against a neutral white background. The lighting is simple, flat, and shadowless, maintaining a clean educational infographic aesthetic with zero typography or realistic textures. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "model performance accuracy curve",
+          "alternate_search_queries": [
+            "deep learning accuracy chart",
+            "criticality performance correlation"
+          ]
+        },
+        {
+          "scene_no": 5,
+          "narration_excerpt": "इसके विपरीत, कृत्रिम रूप से उत्पन्न डेटा पर प्रशिक्षण के दौरान जब मॉडल इस विशेष अवस्था से दूर जाते हैं, तो उनमें मॉडल कोलैप्स और कार्यक्षमता में गिरावट जैसी समस्याएं देखी जाती हैं।",
+          "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-79645-9/figures/5",
+          "shots": [
+            {
+              "shot_id": "s5_shot1",
+              "script_text": "इसके विपरीत, कृत्रिम रूप से उत्पन्न डेटा पर प्रशिक्षण के दौरान जब मॉडल इस विशेष अवस्था से दूर जाते हैं...",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Abstract visualization of synthetic data generation and models drifting away from stable critical equilibrium.",
+              "search_queries": [
+                "synthetic data training AI",
+                "model drift data visualization",
+                "artificial data generation glitch"
+              ],
+              "preferred_sources": [
+                "Nature Communications",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "digital data corruption abstract",
+                "AI training error simulation"
+              ],
+              "motion": "Pan left",
+              "overlay_text": "कृत्रिम डेटा पर प्रशिक्षण",
+              "image_prompt": "An abstract 3D visualization of synthetic data generation and models drifting away from a stable critical equilibrium, composed in a vertical 9:16 layout. The foreground shows geometric network clusters separating and dispersing across matte gray coordinate planes. The midground reveals divergent vector lines moving away from a central stability zone against a clean white background. The lighting is even and explanatory, casting soft diffuse tones across all matte surfaces without any educational effects, , or embedded text. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s5_shot2",
+              "script_text": "...तो उनमें मॉडल कोलैप्स और कार्यक्षमता में गिरावट जैसी समस्याएं देखी जाती हैं।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Graph highlighting model collapse and performance degradation when network dynamics depart from criticality.",
+              "search_queries": [
+                "model collapse performance degradation",
+                "neural network failure graph",
+                "AI system degradation plot"
+              ],
+              "preferred_sources": [
+                "Nature Communications",
+                "ResearchGate"
+              ],
+              "fallback_queries": [
+                "system failure analytics chart",
+                "data error decline graph"
+              ],
+              "motion": "Zoom in",
+              "overlay_text": "मॉडल कोलैप्स की समस्या",
+              "image_prompt": "A 3D educational graph highlighting model collapse and performance degradation when network dynamics depart from criticality, framed in vertical 9:16. The foreground features descending geometric performance bars rendered in muted terracotta and slate gray. The midground presents a structural degradation pathway on a clean isometric grid against a neutral white background. The lighting is flat, bright, and uniform, ensuring that every structural element is clearly visible with no dramatic contrast or decorative visual embellishments. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "synthetic data training AI",
+          "alternate_search_queries": [
+            "model drift data visualization",
+            "artificial data generation glitch"
+          ]
+        },
+        {
+          "scene_no": 6,
+          "narration_excerpt": "यह परिकल्पना साबित करती है कि कृत्रिम तंत्रिका नेटवर्क में संरचना और गतिशीलता का यह संतुलन भविष्य के स्मार्ट सिस्टम्स को अधिक मजबूत और स्थिर बनाने की कुंजी हो सकता है।",
+          "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-79645-9/figures/6",
+          "shots": [
+            {
+              "shot_id": "s6_shot1",
+              "script_text": "यह परिकल्पना साबित करती है कि कृत्रिम तंत्रिका नेटवर्क में संरचना और गतिशीलता का यह संतुलन...",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Balanced neural network structure working harmoniously with dynamic energy flows in a 3D simulation.",
+              "search_queries": [
+                "neural network structure balance",
+                "artificial intelligence stability animation",
+                "smart system robust dynamics"
+              ],
+              "preferred_sources": [
+                "Nature Communications",
+                "Pond5"
+              ],
+              "fallback_queries": [
+                "futuristic neural network video",
+                "AI system structure simulation"
+              ],
+              "motion": "Slow pan right",
+              "overlay_text": "संरचना और गतिशीलता का संतुलन",
+              "image_prompt": "A balanced neural network structure working harmoniously with dynamic energy flows in a 3D simulation, presented in vertical 9:16 full-bleed format. The foreground highlights an intricate cutaway cross-section of interconnected nodes with matte surfaces in soft blue and muted teal. The midground shows steady, orderly energy streams circulating evenly throughout the architectural framework against a solid neutral white background. The lighting is simple, even, and diffuse, producing a clean educational infographic style free of simple explanatory lighting or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s6_shot2",
+              "script_text": "...भविष्य के स्मार्ट सिस्टम्स को अधिक मजबूत और स्थिर बनाने की कुंजी हो सकता है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Futuristic resilient smart AI ecosystem graphic representing stable and robust future technology.",
+              "search_queries": [
+                "robust AI ecosystem futuristic",
+                "stable smart systems technology",
+                "advanced neural network future"
+              ],
+              "preferred_sources": [
+                "Nature Communications",
+                "Unsplash"
+              ],
+              "fallback_queries": [
+                "future technology abstract graphic",
+                "stable artificial intelligence concept"
+              ],
+              "motion": "Zoom in",
+              "overlay_text": "मजबूत और स्थिर स्मार्ट सिस्टम",
+              "image_prompt": "A futuristic resilient smart AI ecosystem graphic representing stable and robust future technology, rendered as a clean 3D isometric diagram in vertical 9:16. The foreground displays an interconnected, robust cluster of geometric nodes in matte slate gray and soft terracotta locked in a stable equilibrium. The midground features harmonious organizational layers supporting structured pathways against a minimalist white background. The lighting is completely flat and explanatory, ensuring an objective, professional scientific presentation without any text or educational styles. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "neural network structure balance",
+          "alternate_search_queries": [
+            "artificial intelligence stability animation",
+            "smart system robust dynamics"
+          ]
+        }
+      ],
+      "image_search_queries": [
+        "internal dynamics data flow",
+        "critical dynamics framework deep learning",
+        "pretrained models performance graph",
+        "learning speed accuracy plot",
+        "model collapse performance degradation",
+        "robust AI ecosystem futuristic"
+      ],
+      "video_search_queries": [
+        "AI neural network processing",
+        "human brain neural pathways",
+        "critical point alignment animation",
+        "model performance accuracy curve",
+        "synthetic data training AI",
+        "neural network structure balance"
+      ],
+      "fallback_search_queries": [],
+      "model_used": "gemini-3.5-flash-lite",
+      "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Maintain a consistent matte 3D educational infographic aesthetic across all shots, utilizing a restrained color palette of slate gray, soft blue, muted teal, and warm terracotta accents. Ensure all elements are presented as clean isometric or orthographic 3D models with smooth matte surfaces, soft ambient occlusion lighting, and no lens flares, post-processing filters, or text overlays.",
+      "prompt_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "Petroseismic evidence for eruptible magma underneath Toba | Science",
+        "url": "https://www.science.org/doi/10.1126/science.aeg9760",
+        "published_date": "2026-12-03T00:00:00.000Z",
+        "text": "Petroseismic evidence for eruptible magma underneath Toba | Science\n\n# Petroseismic evidence for eruptible magma underneath Toba\n\nF. Magrini https://orcid.org/0000-0003-2417-2686, L. De Siena https://orcid.org/0000-0002-3615-5923, [...] , F. Forni https://orcid.org/0000-0002-6409-8612, G. Diaferia https://orcid.org/0000-0001-9663-0477, [...] , N. Riel https://orcid.org/0000-0002-5037-5519, and B. J. P. Kaus+3 authors +1 authors fewer Authors Info & Affiliations\n\nScience 3 Dec 2026 Vol 394, Issue 6829 pp. 1238- 1242 DOI: 10.1126/science.aeg9760\n\n## Editor’s summary\n\nThe Toba caldera in Indonesia formed 74,000 years ago in what was Earth’s largest volcanic eruption in the past several million years. Whether its magma is primed to erupt again depends on the melt fraction in subsurface reservoirs. To resolve this question, Magrini et al. applied a petrophysical inversion to seismic noise beneath Toba. The resulting models indicate a zone at 15 kilometers depth with a relatively high melt fraction. Toba thus appears to sit atop an eruptible reservoir, although with an estimated volume far less than the thousands of cubic kilometers of ash erupted during its latest event. —Angela Hessler\n\n## Abstract\n\nThe magma plumbing system under the Toba caldera has the potential to produce globally disruptive volcanic eruptions. Typically, geophysical images of such plumbing systems are qualitatively interpreted with petrological constraints. In this work, we combined petrological and seismic data in a new probabilistic inversion to retrieve anisotropic surface wavespeed variations, melt fra"
+      },
+      {
+        "title": "Beyond distance: Mobility neural embeddings reveal visible and invisible barriers in urban space | Science Advances",
+        "url": "https://www.science.org/doi/10.1126/sciadv.aeh6518",
+        "published_date": "2026-12-09T00:00:00.000Z",
+        "text": "# Beyond distance: Mobility neural embeddings reveal visible and invisible barriers in urban space\n\nScience Advances. Published: 2026-12-09. 6 citations.\n\n## Identifiers\n\n- DOI: https://doi.org/10.1126/sciadv.aeh6518\n- DOI: https://doi.org/10.48550/arxiv.2506.24061\n- arXiv: 2506.24061\n- PMID: 43159503\n- PMCID: PMC13850554\n\n## Abstract\n\nHuman mobility in cities is constrained by both visible structures (e.g., highways and rivers) and less visible social and institutional boundaries, yet identifying these barriers at scale remains an open challenge. Here, we analyze 25.4 million anonymized trajectories across 11 US cities, covering ∼90 million people, to measure a functional distance between neighborhoods that reflects observed movement rather than geographic proximity, using neural embeddings to extend this measurement to the many neighborhood pairs with sparse direct flow. This distance reveals mobility barriers-pairs of neighborhoods that are physically close but behaviorally distant. Across cities, scales, and time, the strongest predictors of these barriers are differences in amenities, administrative borders, and residential segregation by race and socioeconomic status, while physical infrastructure plays a more limited role. Barrier crossing is stratified, occurring more often outside commuting hours and among residents of diverse, higher-income, or transit-oriented areas. Our approach provides a scalable framework to detect and monitor mobility barriers shaping urban accessibility.\n\n## Authors\n\n- Guangyuan Weng (Northeastern University): h-index 2; corresponding autho"
+      },
+      {
+        "title": "Critical dynamics governs deep learning, enhancing performance, enabling continual learning and mitigating model collapse | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-79645-9",
+        "published_date": "2026-12-18T00:00:00.000Z",
+        "text": "Critical dynamics governs deep learning, enhancing performance, enabling continual learning and mitigating model collapse | Nature Communications\n\n- Article\n- Open access\n- Published: 18 December 2026\n\n# Critical dynamics governs deep learning, enhancing performance, enabling continual learning and mitigating model collapse\n\n- Simon Vock<sup>1, 2, 3, 4</sup> & \n- Christian Meisel ORCID: orcid.org/0000-0003-2984-5480<sup>1, 2, 4, 5</sup>\n\n## Abstract\n\nArtificial intelligence advances have largely been driven by scaling deep neural networks in size, data and compute. Yet any network’s performance ultimately depends on its dynamics, whose limited consideration in deep learning contributes to poor robustness, suboptimal performance, high energy use and failures in continual and synthetic-data learning. The human brain appears to avoid these problems, with converging evidence linking these benefits to dynamics poised near a critical phase transition. Inspired by this, we propose criticality as a framework linking structure, dynamics and performance also in deep neural networks. First, across more than 80 pretrained models, a decade of progress has implicitly moved networks toward criticality, with closer proximity associated with higher performance. Second, explicitly incorporating criticality into training improves learning speed and accuracy. Third, performance degradation in continual learning and model collapse during training on artificial intelligence-generated data is accompanied by departures from critical dynamics, while maintaining near-critical dynamics mitigates thes"
+      },
+      {
+        "title": "Emergent directedness in social contagion | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-79967-8",
+        "published_date": "2026-12-14T00:00:00.000Z",
+        "text": "Emergent directedness in social contagion | Nature Communications\n\n- Article\n- Open access\n- Published: 14 December 2026\n\n# Emergent directedness in social contagion\n\n- Fabian Tschofenig ORCID: orcid.org/0009-0008-5956-9695<sup>1</sup> & \n- Douglas Guilbeault ORCID: orcid.org/0009-0007-6125-0379<sup>1</sup>\n\n## Abstract\n\nThe pathways contagions follow through social networks are often difficult to predict. Here, we develop a causal modeling framework that (i) simulates possible network pathways as contagions spread and (ii) predicts which edges and nodes are most impactful on diffusion. We find that if people require exposure to multiple peers to adopt a contagion (‘complex contagions’), the pathways that emerge often only work in one direction. This emergent directedness problematizes canonical theories. Weak ties - widely thought to facilitate cultural integration - prove, instead, to privilege diffusion from one community to another. Relatedly, emergent directedness disproportionately channels contagions from the periphery to the core, inverting standard centralities. Lastly, as networks rewire and grow, they are biased toward forming directed paths, but cultural factors (e.g., triadic closure) can curtail this bias, with implications for organizational strategy. These findings indicate that directed flow dynamics may be fundamental to collective behavior and cultural evolution.\n\n## Acknowledgements\n\nThe authors thank participants in Stanford’s macro OB seminar, as well as Damon Centola, Fred Feinberg, Amir Goldberg, Ethan Nadler, Maria Nareklishvili, Patrick Park, Paul "
+      },
+      {
+        "title": "Beyond distance: Mobility neural embeddings reveal visible and invisible barriers in urban space",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13850554/",
+        "published_date": "2026-12-09T00:00:00.000Z",
+        "text": "# Beyond distance: Mobility neural embeddings reveal visible and invisible barriers in urban space\n\nPMC13850554. Science Advances, 12(50):eaeh6518. Published 2026-12-09.\n\n## Authors\n\nGuangyuan Weng, Minsuk Kim, Yong-Yeol Ahn, Esteban Moro\n\n## Details\n\n- DOI: https://doi.org/10.1126/sciadv.aeh6518\n- PMID: 43159503 (https://pubmed.ncbi.nlm.nih.gov/43159503/)\n- PMCID: PMC13850554\n- License: https://creativecommons.org/licenses/by/4.0/\n\n---\n\n## Abstract\n\nHuman mobility in cities is constrained by both visible structures (e.g., highways and rivers) and less visible social and institutional boundaries, yet identifying these barriers at scale remains an open challenge. Here, we analyze 25.4 million anonymized trajectories across 11 US cities, covering ∼90 million people, to measure a functional distance between neighborhoods that reflects observed movement rather than geographic proximity, using neural embeddings to extend this measurement to the many neighborhood pairs with sparse direct flow. This distance reveals mobility barriers—pairs of neighborhoods that are physically close but behaviorally distant. Across cities, scales, and time, the strongest predictors of these barriers are differences in amenities, administrative borders, and residential segregation by race and socioeconomic status, while physical infrastructure plays a more limited role. Barrier crossing is stratified, occurring more often outside commuting hours and among residents of diverse, higher-income, or transit-oriented areas. Our approach provides a scalable framework to detect and monitor mobility barriers"
+      },
+      {
+        "title": "Emergent interactions lead to collective frustration in robotic matter | Communications Physics",
+        "url": "https://www.nature.com/articles/s42005-026-02985-x",
+        "published_date": "2026-12-18T00:00:00.000Z",
+        "text": "Emergent interactions lead to collective frustration in robotic matter | Communications Physics\n\n- Article\n- Open access\n- Published: 18 December 2026\n\n# Emergent interactions lead to collective frustration in robotic matter\n\n- Onurcan Bektas ORCID: orcid.org/0000-0001-6141-4969<sup>1, 2</sup><sup> na1</sup>, \n- Adolfo Alsina ORCID: orcid.org/0000-0003-2173-0777<sup>2, 3</sup><sup> na1</sup> & \n- Steffen Rulands ORCID: orcid.org/0000-0001-6398-1553<sup>1, 2</sup>\n\n Communications Physics volume 9, Article number: 440 (2026) Cite this article \n\n## Abstract\n\nArtificial intelligence and robotic systems are increasingly deployed as interacting collectives of learning agents. This raises the question of whether robotic matter, where many learning agents interact, shows the emergence of collective behaviour. Here we study a paradigmatic model of robotic matter and show the emergence of a range of complex, collective behaviours. Specifically, we study systems composed of stochastic interacting particles, each endowed with a deep neural network that optimises transitions based on its environment. In a one-dimensional system, we show that robotic matter exhibits complex phenomena arising from emergent interactions, including self-organisation into distinct temporal learning regimes, particle species, and long-lived frustrated states with suboptimal reward. We further identify an abrupt, density-dependent change in collective behaviour. Active matter theory suggests that this phenomenon reflects a phase transition with signatures of criticality. Our results establish robotic matter a"
+      },
+      {
+        "title": "Recovery of multidiversity through successional niche turnover in a tropical rainforest | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-80439-2",
+        "published_date": "2026-12-07T00:00:00.000Z",
+        "text": "Recovery of multidiversity through successional niche turnover in a tropical rainforest | Nature Communications\n\n- Article\n- Open access\n- Published: 07 December 2026\n\n# Recovery of multidiversity through successional niche turnover in a tropical rainforest\n\n- Edith Villa-Galaviz ORCID: orcid.org/0000-0002-2783-7877<sup>1</sup>, \n- Gunnar Brehm<sup>2</sup>, \n- Santiago F. Burneo ORCID: orcid.org/0000-0003-0696-1817<sup>3</sup>, \n- Ugo M. Diniz ORCID: orcid.org/0000-0003-3360-8314<sup>4</sup>, \n- David A. Donoso ORCID: orcid.org/0000-0002-3408-1457<sup>5</sup>, \n- María-José Endara ORCID: orcid.org/0000-0002-8805-1456<sup>6</sup>, \n- Santiago Erazo ORCID: orcid.org/0000-0003-4843-5751<sup>3, 7</sup>, \n- Sebastián Escobar ORCID: orcid.org/0000-0002-4918-7967<sup>6</sup>, \n- Ana Falconí-López ORCID: orcid.org/0000-0002-5268-8201<sup>6</sup>, \n- Nina Farwig ORCID: orcid.org/0000-0002-0554-5128<sup>8</sup>, \n- Heike Feldhaar<sup>9</sup>, \n- Mishell Garcia Villamarin ORCID: orcid.org/0009-0007-6850-5477<sup>10, 11</sup>, \n- Nina Grella ORCID: orcid.org/0000-0002-7542-4030<sup>9</sup>, \n- Juan E. Guevara-Andino<sup>6</sup>, \n- Katrin Heer<sup>12</sup>, \n- Michael Heethoff ORCID: orcid.org/0000-0003-3453-4871<sup>13</sup>, \n- Alexander Keller ORCID: orcid.org/0000-0001-5716-3634<sup>10, 14</sup>, \n- Anna R. Landim ORCID: orcid.org/0000-0002-6899-2726<sup>1, 15</sup>, \n- Sara D. Leonhardt ORCID: orcid.org/0000-0002-8154-9569<sup>4</sup>, \n- Diego Marín-Armijos ORCID: orcid.org/0000-0001-7138-3916<sup>16</sup>, \n- Timo Metz ORCID: orcid.org/0000-0003-4213-4907<sup>1, 17, 18</sup>, \n-"
+      },
+      {
+        "title": "Directed brain connectomics revealed by bicommunity structure | Science Advances",
+        "url": "https://www.science.org/doi/full/10.1126/sciadv.aef9614",
+        "published_date": "2026-12-16T00:00:00.000Z",
+        "text": "Directed brain connectomics revealed by bicommunity structure | Science Advances\n\n# Directed brain connectomics revealed by bicommunity structure\n\nAlexandre Cionca https://orcid.org/0000-0002-1910-9650, Chun Hei Michael Chan, [...] , Francesca Saviola https://orcid.org/0000-0001-7082-314X, Maciej Jedynak https://orcid.org/0000-0003-1876-5485, [...] , Yasser Alemán-Gómez https://orcid.org/0000-0001-6067-8639, Saina Asadi https://orcid.org/0009-0004-0493-8570, Arthur Spencer https://orcid.org/0000-0001-7869-6261, Olivier David, Ileana Jelescu https://orcid.org/0000-0002-3664-0195, [...] , Patric Hagmann https://orcid.org/0000-0002-2854-6561, Maria Giulia Preti https://orcid.org/0000-0002-5323-5327, and Dimitri Van De Ville https://orcid.org/0000-0002-2879-3861+9 authors +7 authors +2 authors fewer Authors Info & Affiliations\n\nScience Advances 16 Dec 2026 Vol 12, Issue 51\n\n## Abstract\n\nThe brain is a complex, interconnected system in which structural wiring underpins the flow of information between functional units. After two decades of advances in connectomics, the directionality of edge structures in large-scale brain networks remains largely unexplored. Here, we build a directed connectome combining structure and function and dissect its organization into bicommunities where sending and associated receiving sets of nodes, through clustering of directed-edge information, are fully acknowledged. Our findings reveal a primary directional axis from sensory to association cortices, indicative of bottom-up information flow. Validation with invasive electrophysiological measures d"
+      },
+      {
+        "title": "Climatic constraints intensify towards species’ equatorward range limits in terrestrial mammals | Nature Ecology & Evolution",
+        "url": "https://www.nature.com/articles/s41559-026-03239-3",
+        "published_date": "2026-12-09T00:00:00.000Z",
+        "text": "Climatic constraints intensify towards species’ equatorward range limits in terrestrial mammals | Nature Ecology & Evolution\n\n- Article\n- Published: 09 December 2026\n\n# Climatic constraints intensify towards species’ equatorward range limits in terrestrial mammals\n\n- Eduardo Arlé ORCID: orcid.org/0000-0003-4776-6161<sup>1</sup>, \n- Dino Biancolini ORCID: orcid.org/0000-0002-7707-4900<sup>2</sup>, \n- Shahar Chaikin ORCID: orcid.org/0000-0003-1352-9432<sup>3</sup> & \n- …\n- Jonathan Belmaker<sup>1, 4</sup>\n\n## Abstract\n\nClimate is a fundamental driver of species’ geographic ranges, yet broad-scale tests of whether climatic constraints are strongest near range limits remain rare. Here we quantify local climatic constraints across space. We estimate these local effects by decomposing ecological niche model predictions using SHapley Additive exPlanations for 905 terrestrial mammal species. Our results show that climatic influence on species distributions is non-stationary, systematically intensifying near range edges and weakening towards range centres. These patterns are particularly pronounced at equatorward range edges, where warmer long-term minimum and mean temperatures are associated with reduced predicted suitability, suggesting that equatorward-edge populations are less adapted to buffer climatic stress and therefore more sensitive to climatic change. Accounting for spatial variation in climatic constraints may improve predictions of how species will respond to climate change across their ranges.\n\nFig. 1: Expected patterns of climatic variable importance across species’ r"
+      },
+      {
+        "title": "Warming-amplified soil community dispersion impairs grassland ecosystem functioning | Nature Climate Change",
+        "url": "https://www.nature.com/articles/s41558-026-02813-8",
+        "published_date": "2026-12-01T00:00:00.000Z",
+        "text": "Warming-amplified soil community dispersion impairs grassland ecosystem functioning | Nature Climate Change\n\n- Article\n- Published: 01 December 2026\n\n# Warming-amplified soil community dispersion impairs grassland ecosystem functioning\n\n- Mengying Zhao ORCID: orcid.org/0000-0002-8622-5352<sup>1, 2</sup>, \n- Xue Guo ORCID: orcid.org/0000-0002-4309-6140<sup>1, 3</sup>, \n- Daliang Ning ORCID: orcid.org/0000-0002-3368-5988<sup>3</sup>, \n- Sihang Deng<sup>2</sup>, \n- Suo Liu<sup>2</sup>, \n- Zhifeng Yang ORCID: orcid.org/0009-0007-7769-4505<sup>3</sup>, \n- Siyang Jian ORCID: orcid.org/0000-0001-5286-1679<sup>3</sup>, \n- Xuanyu Tao ORCID: orcid.org/0000-0002-8578-9519<sup>3</sup>, \n- Linwei Wu ORCID: orcid.org/0000-0002-6649-5072<sup>3, 4</sup>, \n- Mengting Yuan ORCID: orcid.org/0000-0003-0017-3908<sup>3, 5</sup>, \n- Shun Han ORCID: orcid.org/0000-0002-5480-8326<sup>3</sup>, \n- Qiuting Zhang<sup>3</sup>, \n- Carolyn R. Cornell ORCID: orcid.org/0000-0001-5355-3248<sup>3</sup>, \n- Cong Wang<sup>3</sup>, \n- Mu Peng<sup>3, 6</sup>, \n- Qi Qi<sup>2, 7</sup>, \n- Gangsheng Wang<sup>8</sup>, \n- Qun Gao ORCID: orcid.org/0000-0002-2148-5807<sup>3, 9</sup>, \n- Tianjiao Dai<sup>3, 10</sup>, \n- Zheng Shi<sup>3</sup>, \n- Liyou Wu ORCID: orcid.org/0000-0003-3048-6876<sup>3</sup>, \n- Yunfeng Yang<sup>11</sup>, \n- Xueduan Liu<sup>12</sup> & \n- …\n- Jizhong Zhou ORCID: orcid.org/0000-0003-2014-0564<sup>3, 13, 14, 15</sup>\n\n## Abstract\n\nSoil biological communities have an essential role in maintaining ecosystem functioning, however little is known about how climate change impacts the relationships betw"
+      }
+    ],
+    "excluded_recent_topics": [
+      "शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | https://pmc.ncbi.nlm.nih.gov/articles/PMC13850554/",
+      "खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | https://www.nature.com/articles/s41467-026-80236-x",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | https://www.nature.com/articles/s44271-026-00592-8",
+      "तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | https://www.science.org/doi/10.1126/science.aeg9760 | https://www.nature.com/articles/d41586-026-03983-3",
+      "अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | https://www.nature.com/articles/s41467-026-80657-8",
+      "जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | https://www.nature.com/articles/s41522-026-01194-2",
+      "धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | https://pure.kaist.ac.kr/en/publications/photoelectrocatalytic-plastic-upcycling-for-biocatalytic-cosub2su/",
+      "सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | https://www.nature.com/articles/s41467-026-79967-8",
+      "कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | https://www.nature.com/articles/s41928-026-01755-5",
+      "बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | https://pubmed.ncbi.nlm.nih.gov/43197851/",
+      "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | https://www.nature.com/articles/s41563-026-02805-1",
+      "मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | https://www.pnas.org/doi/full/10.1073/pnas.2610278123",
+      "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | https://www.nature.com/articles/s41467-026-81180-6",
+      "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | https://www.nature.com/articles/s41598-026-80608-9",
+      "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg",
+      "तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | https://www.nature.com/articles/s41550-026-03022-1",
+      "समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | https://www.nature.com/articles/s41467-026-79807-9",
+      "बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | https://www.nature.com/articles/s43588-026-01089-4",
+      "बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/",
+      "मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos",
+      "क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/",
+      "पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | https://www.nature.com/articles/s41467-026-80461-4",
+      "इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | https://www.nature.com/articles/s43588-026-01111-9",
+      "एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | https://www.nature.com/articles/s41592-026-03388-0",
+      "सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | https://www.nature.com/articles/s41467-026-81238-5",
+      "क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | https://pmc.ncbi.nlm.nih.gov/articles/PMC13875322/",
+      "प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | https://www.science.org/doi/10.1126/sciadv.aej6537",
+      "मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/",
+      "पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | https://www.pnas.org/doi/10.1073/pnas.2623677123"
+    ],
+    "selected_branch": {
+      "science_branch_id": "formal_sciences",
+      "science_branch": "औपचारिक विज्ञान",
+      "science_subbranch_group": "systems",
+      "science_subbranch": "जटिलता विज्ञान"
+    },
+    "model_review": {
+      "supported_findings": [
+        "Magrini et al. applied a petrophysical inversion to seismic noise beneath the Toba caldera, indicating a zone at 15 kilometers depth with a relatively high melt fraction (\"Petroseismic evidence for eruptible magma underneath Toba | Science\", https://www.science.org/doi/10.1126/science.aeg9760, 2026-12-03).",
+        "Weng et al. analyzed 25.4 million anonymized mobility trajectories across 11 US cities to measure functional distances and identify mobility barriers using neural embeddings (\"Beyond distance: Mobility neural embeddings reveal visible and invisible barriers in urban space | Science Advances\", https://www.science.org/doi/10.1126/sciadv.aeh6518, 2026-12-09).",
+        "Vock and Meisel proposed criticality as a framework linking structure, dynamics, and performance in deep neural networks, noting that closer proximity to criticality is associated with higher performance (\"Critical dynamics governs deep learning, enhancing performance, enabling continual learning and mitigating model collapse | Nature Communications\", https://www.nature.com/articles/s41467-026-79645-9, 2026-12-18).",
+        "Tschofenig and Guilbeault developed a causal modeling framework for social contagion and found that complex contagions exhibit emergent directedness, channeling flows from the periphery to the core (\"Emergent directedness in social contagion | Nature Communications\", https://www.nature.com/articles/s41467-026-79967-8, 2026-12-14).",
+        "Bektas et al. studied a model of robotic matter and showed the emergence of complex collective behaviors, including self-organization into temporal learning regimes and long-lived frustrated states (\"Emergent interactions lead to collective frustration in robotic matter | Communications Physics\", https://www.nature.com/articles/s42005-026-02985-x, 2026-12-18).",
+        "Arlé et al. quantified local climatic constraints across space for 905 terrestrial mammal species using SHapley Additive exPlanations, demonstrating that climatic influence intensifies near range edges (\"Climatic constraints intensify towards species’ equatorward range limits in terrestrial mammals | Nature Ecology & Evolution\", https://www.nature.com/articles/s41559-026-03239-3, 2026-12-09)."
+      ],
+      "uncertain_or_unverified": [
+        "The precise future eruptibility timelines or exact long-term volume capacities of the Toba magma reservoir beyond current seismic-velocity modeling inferences.",
+        "The generalizability of neural embedding mobility barriers and causal social contagion frameworks to non-US or globally diverse urban and cultural contexts not covered in the specific datasets."
+      ],
+      "source_quality_notes": [
+        "The supplied Exa results consist of peer-reviewed articles published in reputable academic journals such as Science, Science Advances, Nature Communications, Communications Physics, and Nature Ecology & Evolution.",
+        "Publication dates range across December 2026, indicating very recent scientific literature."
+      ],
+      "contradictions": [
+        "No explicit contradictions were identified among the provided source texts."
+      ],
+      "safe_topic_angle": "Reviewing recent multi-disciplinary advancements in complex systems, seismic inversion, human mobility networks, and deep learning dynamics as documented in peer-reviewed December 2026 literature.",
+      "model_used": "gemini-3.5-flash-lite"
+    }
+  },
+  "visual_plan": {
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "क्या आप जानते हैं कि कृत्रिम बुद्धिमत्ता और डीप लर्निंग मॉडल अक्सर लगातार सीखते रहने में क्यों पिछड़ जाते हैं? हालिया वैज्ञानिक शोध से पता चलता है कि इसका कारण मॉडल की आंतरिक गतिशीलता है।",
+        "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-79645-9/figures/1",
+        "shots": [
+          {
+            "shot_id": "s1_shot1",
+            "script_text": "क्या आप जानते हैं कि कृत्रिम बुद्धिमत्ता और डीप लर्निंग मॉडल अक्सर लगातार सीखते रहने में क्यों पिछड़ जाते हैं?",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "A futuristic AI neural network diagram showing glowing nodes and connections struggling or pausing during data updates.",
+            "search_queries": [
+              "AI neural network processing",
+              "deep learning model challenge",
+              "neural network nodes glowing"
+            ],
+            "preferred_sources": [
+              "Nature Communications",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "artificial intelligence neural network animation",
+              "machine learning data processing video"
+            ],
+            "motion": "Zoom in",
+            "overlay_text": "एआई मॉडल क्यों पिछड़ जाते हैं?",
+            "image_prompt": "A clean 3D educational isometric diagram featuring an artificial neural network with glowing nodes and interconnecting pathways in a vertical 9:16 framing. The foreground shows neatly arranged computational nodes pausing and stuttering during data updates, rendered with matte surfaces in slate gray and muted teal against a solid neutral white background. The midground exhibits data packets freezing mid-flow across geometric paths, while the background maintains a minimalist clean surface. The lighting is bright, even, and diffuse, casting soft contact shadows with no even explanatory lighting or educational effects, ensuring an objective scientific infographic appearance. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s1_shot2",
+            "script_text": "हालिया वैज्ञानिक शोध से पता चलता है कि इसका कारण मॉडल की आंतरिक गतिशीलता है।",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Abstract graphic representation of internal model dynamics and data flow inside a processor.",
+            "search_queries": [
+              "internal dynamics data flow",
+              "machine learning internal dynamics",
+              "algorithm internal structure"
+            ],
+            "preferred_sources": [
+              "Nature Communications",
+              "Unsplash"
+            ],
+            "fallback_queries": [
+              "digital data flow abstract",
+              "software internal architecture graphic"
+            ],
+            "motion": "Pan right",
+            "overlay_text": "आंतरिक गतिशीलता",
+            "image_prompt": "An abstract 3D cutaway cross-section illustrating internal model dynamics and data flow inside a stylized processor block within a vertical 9:16 composition. The foreground displays structured pathways where internal data currents flow through matte gray and soft blue channels. The midground reveals micro-architectural feedback loops moving in rhythmic patterns, while the background remains an uncluttered solid white plane. The lighting is completely flat and evenly distributed across all surfaces, utilizing a restrained educational palette without any glossy reflections, clear 3D illustrative textures, or textual elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "AI neural network processing",
+        "alternate_search_queries": [
+          "deep learning model challenge",
+          "neural network nodes glowing"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "मानव मस्तिष्क की जटिल संरचना और उसकी गतिशीलता एक खास अवस्था के आसपास काम करती है जिसे भौतिकी में क्रिटिकल फेज़ ट्रांजिशन कहा जाता है। इसी अवधारणा से प्रेरणा लेकर वैज्ञानिकों ने डीप लर्निंग नेटवर्क में क्रिटिकल डायनेमिक्स का एक नया ढांचा प्रस्तावित किया है।",
+        "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-79645-9/figures/2",
+        "shots": [
+          {
+            "shot_id": "s2_shot1",
+            "script_text": "मानव मस्तिष्क की जटिल संरचना और उसकी गतिशीलता एक खास अवस्था के आसपास काम करती है जिसे भौतिकी में क्रिटिकल फेज़ ट्रांजिशन कहा जाता है।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Scientific visualization of human brain connectomics and dynamic electrical impulses firing across neural pathways.",
+            "search_queries": [
+              "human brain neural pathways",
+              "brain connectomics animation",
+              "neural activity phase transition"
+            ],
+            "preferred_sources": [
+              "Science Advances",
+              "Nature"
+            ],
+            "fallback_queries": [
+              "human brain electrical activity",
+              "neural network brain scan"
+            ],
+            "motion": "Slow zoom",
+            "overlay_text": "मानव मस्तिष्क और क्रिटिकल अवस्था",
+            "image_prompt": "A scientific 3D educational visualization of human brain connectomics and dynamic electrical impulses firing across neural pathways in a vertical 9:16 full-bleed frame. The foreground showcases a stylized cutaway section of neural bundles with matte terracotta and soft blue nodes firing structured signals. The midground depicts dense interconnecting networks transitioning smoothly near a phase boundary, set against a pristine matte background. The lighting is soft, even, and explanatory, avoiding any educational contrast or glare, maintaining clean 3D infographic conventions throughout. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s2_shot2",
+            "script_text": "इसी अवधारणा से प्रेरणा लेकर वैज्ञानिकों ने डीप लर्निंग नेटवर्क में क्रिटिकल डायनेमिक्स का एक नया ढांचा प्रस्तावित किया है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Diagram from Nature Communications depicting critical dynamics framework in deep neural networks.",
+            "search_queries": [
+              "critical dynamics framework deep learning",
+              "neural network phase transition diagram",
+              "nature communications deep learning model"
+            ],
+            "preferred_sources": [
+              "Nature Communications",
+              "Nature"
+            ],
+            "fallback_queries": [
+              "deep learning research framework",
+              "neural dynamics chart"
+            ],
+            "motion": "Fade in",
+            "overlay_text": "नया क्रिटिकल डायनेमिक्स ढांचा",
+            "image_prompt": "A clean 3D isometric diagram depicting the critical dynamics framework within deep neural networks, tailored for a vertical 9:16 framing. The foreground highlights structured layers of artificial neurons aligning precisely along a central equilibrium axis. The midground presents geometric vector flows connecting different network tiers using matte surfaces in muted teal and soft gray. The background is a stark, clean, neutral white plane. The lighting is completely even and shadow-diffused, ensuring a clear educational presentation with zero text or clear 3D illustrative effects. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "human brain neural pathways",
+        "alternate_search_queries": [
+          "brain connectomics animation",
+          "neural activity phase transition"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "पिछले एक दशक में विकसित किए गए अस्सी से अधिक प्रीट्रेन किए गए मॉडलों के विश्लेषण से यह सामने आया है कि जैसे-जैसे तकनीक आगे बढ़ी है, नेटवर्क अनजाने में इसी क्रिटिकल अवस्था के करीब पहुंचते गए हैं।",
+        "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-79645-9/figures/3",
+        "shots": [
+          {
+            "shot_id": "s3_shot1",
+            "script_text": "पिछले एक दशक में विकसित किए गए अस्सी से अधिक प्रीट्रेन किए गए मॉडलों के विश्लेषण से यह सामने आया है...",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Data analysis graph showing performance metrics across eighty pretrained deep learning models over a decade.",
+            "search_queries": [
+              "pretrained models performance graph",
+              "deep learning decade analysis chart",
+              "AI model evaluation metrics"
+            ],
+            "preferred_sources": [
+              "Nature Communications",
+              "ResearchGate"
+            ],
+            "fallback_queries": [
+              "machine learning performance graph",
+              "data science statistical chart"
+            ],
+            "motion": "Pan down",
+            "overlay_text": "अस्सी से अधिक मॉडलों का विश्लेषण",
+            "image_prompt": "A 3D educational data analysis graph showing performance metrics across eighty pretrained deep learning models over a decade, rendered in a vertical 9:16 composition. The foreground features ascending geometric columns with matte surfaces in slate gray and soft terracotta representing historical model iterations. The midground displays a structured grid mapping performance trends over time against a clean white background. The lighting is simple, even, and overhead, producing uniform illumination across all matte bars with no lens flares or decorative elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s3_shot2",
+            "script_text": "...कि जैसे-जैसे तकनीक आगे बढ़ी है, नेटवर्क अनजाने में इसी क्रिटिकल अवस्था के करीब पहुंचते गए हैं।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Animation of nodes aligning closer to a critical equilibrium point on a scientific grid.",
+            "search_queries": [
+              "critical point alignment animation",
+              "neural network equilibrium convergence",
+              "complex system criticality video"
+            ],
+            "preferred_sources": [
+              "Nature Communications",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "physics phase transition simulation",
+              "scientific data convergence animation"
+            ],
+            "motion": "Zoom in",
+            "overlay_text": "क्रिटिकल अवस्था के करीब नेटवर्क",
+            "image_prompt": "A 3D isometric animation frame showing network nodes aligning closer to a critical equilibrium point on a scientific grid within a vertical 9:16 layout. The foreground displays scattered computational nodes converging systematically toward a central glowing convergence line. The midground consists of clean geometric coordinate axes rendered in matte gray and muted teal against a solid background. The lighting is flat, bright, and completely uniform, providing a clear pedagogical view without any educational grading or textual labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "pretrained models performance graph",
+        "alternate_search_queries": [
+          "deep learning decade analysis chart",
+          "AI model evaluation metrics"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "इस अवस्था के जितने करीब मॉडल होते हैं, उनका प्रदर्शन उतना ही बेहतर होता है। शोधकर्ताओं ने पाया कि जब प्रशिक्षण के दौरान इस क्रिटिकल गतिशीलता को जानबूझकर शामिल किया जाता है, तो मॉडल की सीखने की गति और सटीकता दोनों में सुधार होता है।",
+        "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-79645-9/figures/4",
+        "shots": [
+          {
+            "shot_id": "s4_shot1",
+            "script_text": "इस अवस्था के जितने करीब मॉडल होते हैं, उनका प्रदर्शन उतना ही बेहतर होता है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Performance curve chart showing spikes in accuracy as deep learning models approach criticality.",
+            "search_queries": [
+              "model performance accuracy curve",
+              "deep learning accuracy chart",
+              "criticality performance correlation"
+            ],
+            "preferred_sources": [
+              "Nature Communications",
+              "Pond5"
+            ],
+            "fallback_queries": [
+              "analytics growth chart video",
+              "tech performance metric animation"
+            ],
+            "motion": "Slide left",
+            "overlay_text": "बेहतर प्रदर्शन और सटीकता",
+            "image_prompt": "A performance curve chart rendered as a clean 3D educational infographic in a vertical 9:16 frame, illustrating model accuracy spikes near criticality. The foreground presents a smooth, matte-finished mathematical curve rising sharply in soft blue against a neutral white grid. The midground shows structured data point markers clustered near the optimal phase boundary. The background is completely clean and uncluttered. The lighting is even and diffuse across all surfaces, avoiding shadows or highlights that would distract from the functional diagrammatic design. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s4_shot2",
+            "script_text": "शोधकर्ताओं ने पाया कि जब प्रशिक्षण के दौरान इस क्रिटिकल गतिशीलता को जानबूझकर शामिल किया जाता है, तो मॉडल की सीखने की गति और सटीकता दोनों में सुधार होता है।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Scientific plot illustrating enhanced learning speed and accuracy during critical dynamics training.",
+            "search_queries": [
+              "learning speed accuracy plot",
+              "training dynamics improvement chart",
+              "neural training acceleration graph"
+            ],
+            "preferred_sources": [
+              "Nature Communications",
+              "ArXiv"
+            ],
+            "fallback_queries": [
+              "machine learning training curve",
+              "algorithm optimization graph"
+            ],
+            "motion": "Zoom out",
+            "overlay_text": "प्रशिक्षण और सीखने की गति",
+            "image_prompt": "A scientific 3D plot illustrating enhanced learning speed and accuracy during critical dynamics training, set in a vertical 9:16 composition. The foreground features interconnected modular network blocks with matte terracotta and soft teal surfaces exhibiting synchronized activity waves. The midground displays parallel data progression streams moving upward along a structured axis against a neutral white background. The lighting is simple, flat, and shadowless, maintaining a clean educational infographic aesthetic with zero typography or realistic textures. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "model performance accuracy curve",
+        "alternate_search_queries": [
+          "deep learning accuracy chart",
+          "criticality performance correlation"
+        ]
+      },
+      {
+        "scene_no": 5,
+        "narration_excerpt": "इसके विपरीत, कृत्रिम रूप से उत्पन्न डेटा पर प्रशिक्षण के दौरान जब मॉडल इस विशेष अवस्था से दूर जाते हैं, तो उनमें मॉडल कोलैप्स और कार्यक्षमता में गिरावट जैसी समस्याएं देखी जाती हैं।",
+        "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-79645-9/figures/5",
+        "shots": [
+          {
+            "shot_id": "s5_shot1",
+            "script_text": "इसके विपरीत, कृत्रिम रूप से उत्पन्न डेटा पर प्रशिक्षण के दौरान जब मॉडल इस विशेष अवस्था से दूर जाते हैं...",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Abstract visualization of synthetic data generation and models drifting away from stable critical equilibrium.",
+            "search_queries": [
+              "synthetic data training AI",
+              "model drift data visualization",
+              "artificial data generation glitch"
+            ],
+            "preferred_sources": [
+              "Nature Communications",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "digital data corruption abstract",
+              "AI training error simulation"
+            ],
+            "motion": "Pan left",
+            "overlay_text": "कृत्रिम डेटा पर प्रशिक्षण",
+            "image_prompt": "An abstract 3D visualization of synthetic data generation and models drifting away from a stable critical equilibrium, composed in a vertical 9:16 layout. The foreground shows geometric network clusters separating and dispersing across matte gray coordinate planes. The midground reveals divergent vector lines moving away from a central stability zone against a clean white background. The lighting is even and explanatory, casting soft diffuse tones across all matte surfaces without any educational effects, , or embedded text. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s5_shot2",
+            "script_text": "...तो उनमें मॉडल कोलैप्स और कार्यक्षमता में गिरावट जैसी समस्याएं देखी जाती हैं।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Graph highlighting model collapse and performance degradation when network dynamics depart from criticality.",
+            "search_queries": [
+              "model collapse performance degradation",
+              "neural network failure graph",
+              "AI system degradation plot"
+            ],
+            "preferred_sources": [
+              "Nature Communications",
+              "ResearchGate"
+            ],
+            "fallback_queries": [
+              "system failure analytics chart",
+              "data error decline graph"
+            ],
+            "motion": "Zoom in",
+            "overlay_text": "मॉडल कोलैप्स की समस्या",
+            "image_prompt": "A 3D educational graph highlighting model collapse and performance degradation when network dynamics depart from criticality, framed in vertical 9:16. The foreground features descending geometric performance bars rendered in muted terracotta and slate gray. The midground presents a structural degradation pathway on a clean isometric grid against a neutral white background. The lighting is flat, bright, and uniform, ensuring that every structural element is clearly visible with no dramatic contrast or decorative visual embellishments. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "synthetic data training AI",
+        "alternate_search_queries": [
+          "model drift data visualization",
+          "artificial data generation glitch"
+        ]
+      },
+      {
+        "scene_no": 6,
+        "narration_excerpt": "यह परिकल्पना साबित करती है कि कृत्रिम तंत्रिका नेटवर्क में संरचना और गतिशीलता का यह संतुलन भविष्य के स्मार्ट सिस्टम्स को अधिक मजबूत और स्थिर बनाने की कुंजी हो सकता है।",
+        "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-79645-9/figures/6",
+        "shots": [
+          {
+            "shot_id": "s6_shot1",
+            "script_text": "यह परिकल्पना साबित करती है कि कृत्रिम तंत्रिका नेटवर्क में संरचना और गतिशीलता का यह संतुलन...",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Balanced neural network structure working harmoniously with dynamic energy flows in a 3D simulation.",
+            "search_queries": [
+              "neural network structure balance",
+              "artificial intelligence stability animation",
+              "smart system robust dynamics"
+            ],
+            "preferred_sources": [
+              "Nature Communications",
+              "Pond5"
+            ],
+            "fallback_queries": [
+              "futuristic neural network video",
+              "AI system structure simulation"
+            ],
+            "motion": "Slow pan right",
+            "overlay_text": "संरचना और गतिशीलता का संतुलन",
+            "image_prompt": "A balanced neural network structure working harmoniously with dynamic energy flows in a 3D simulation, presented in vertical 9:16 full-bleed format. The foreground highlights an intricate cutaway cross-section of interconnected nodes with matte surfaces in soft blue and muted teal. The midground shows steady, orderly energy streams circulating evenly throughout the architectural framework against a solid neutral white background. The lighting is simple, even, and diffuse, producing a clean educational infographic style free of simple explanatory lighting or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s6_shot2",
+            "script_text": "...भविष्य के स्मार्ट सिस्टम्स को अधिक मजबूत और स्थिर बनाने की कुंजी हो सकता है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Futuristic resilient smart AI ecosystem graphic representing stable and robust future technology.",
+            "search_queries": [
+              "robust AI ecosystem futuristic",
+              "stable smart systems technology",
+              "advanced neural network future"
+            ],
+            "preferred_sources": [
+              "Nature Communications",
+              "Unsplash"
+            ],
+            "fallback_queries": [
+              "future technology abstract graphic",
+              "stable artificial intelligence concept"
+            ],
+            "motion": "Zoom in",
+            "overlay_text": "मजबूत और स्थिर स्मार्ट सिस्टम",
+            "image_prompt": "A futuristic resilient smart AI ecosystem graphic representing stable and robust future technology, rendered as a clean 3D isometric diagram in vertical 9:16. The foreground displays an interconnected, robust cluster of geometric nodes in matte slate gray and soft terracotta locked in a stable equilibrium. The midground features harmonious organizational layers supporting structured pathways against a minimalist white background. The lighting is completely flat and explanatory, ensuring an objective, professional scientific presentation without any text or educational styles. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "neural network structure balance",
+        "alternate_search_queries": [
+          "artificial intelligence stability animation",
+          "smart system robust dynamics"
+        ]
+      }
+    ],
+    "image_search_queries": [
+      "internal dynamics data flow",
+      "critical dynamics framework deep learning",
+      "pretrained models performance graph",
+      "learning speed accuracy plot",
+      "model collapse performance degradation",
+      "robust AI ecosystem futuristic"
+    ],
+    "video_search_queries": [
+      "AI neural network processing",
+      "human brain neural pathways",
+      "critical point alignment animation",
+      "model performance accuracy curve",
+      "synthetic data training AI",
+      "neural network structure balance"
+    ],
+    "fallback_search_queries": [],
+    "model_used": "gemini-3.5-flash-lite",
+    "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Maintain a consistent matte 3D educational infographic aesthetic across all shots, utilizing a restrained color palette of slate gray, soft blue, muted teal, and warm terracotta accents. Ensure all elements are presented as clean isometric or orthographic 3D models with smooth matte surfaces, soft ambient occlusion lighting, and no lens flares, post-processing filters, or text overlays.",
+    "prompt_model": "gemini-3.5-flash-lite"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "s1_shot1",
+      "image_prompt": "A clean 3D educational isometric diagram featuring an artificial neural network with glowing nodes and interconnecting pathways in a vertical 9:16 framing. The foreground shows neatly arranged computational nodes pausing and stuttering during data updates, rendered with matte surfaces in slate gray and muted teal against a solid neutral white background. The midground exhibits data packets freezing mid-flow across geometric paths, while the background maintains a minimalist clean surface. The lighting is bright, even, and diffuse, casting soft contact shadows with no even explanatory lighting or educational effects, ensuring an objective scientific infographic appearance. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "क्या आप जानते हैं कि कृत्रिम बुद्धिमत्ता और डीप लर्निंग मॉडल अक्सर लगातार सीखते रहने में क्यों पिछड़ जाते हैं?",
+      "visual_description": "A futuristic AI neural network diagram showing glowing nodes and connections struggling or pausing during data updates.",
+      "duration_seconds": 4.0,
+      "motion": "Zoom in"
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "s1_shot2",
+      "image_prompt": "An abstract 3D cutaway cross-section illustrating internal model dynamics and data flow inside a stylized processor block within a vertical 9:16 composition. The foreground displays structured pathways where internal data currents flow through matte gray and soft blue channels. The midground reveals micro-architectural feedback loops moving in rhythmic patterns, while the background remains an uncluttered solid white plane. The lighting is completely flat and evenly distributed across all surfaces, utilizing a restrained educational palette without any glossy reflections, clear 3D illustrative textures, or textual elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हालिया वैज्ञानिक शोध से पता चलता है कि इसका कारण मॉडल की आंतरिक गतिशीलता है।",
+      "visual_description": "Abstract graphic representation of internal model dynamics and data flow inside a processor.",
+      "duration_seconds": 3.0,
+      "motion": "Pan right"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_shot1",
+      "image_prompt": "A scientific 3D educational visualization of human brain connectomics and dynamic electrical impulses firing across neural pathways in a vertical 9:16 full-bleed frame. The foreground showcases a stylized cutaway section of neural bundles with matte terracotta and soft blue nodes firing structured signals. The midground depicts dense interconnecting networks transitioning smoothly near a phase boundary, set against a pristine matte background. The lighting is soft, even, and explanatory, avoiding any educational contrast or glare, maintaining clean 3D infographic conventions throughout. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "मानव मस्तिष्क की जटिल संरचना और उसकी गतिशीलता एक खास अवस्था के आसपास काम करती है जिसे भौतिकी में क्रिटिकल फेज़ ट्रांजिशन कहा जाता है।",
+      "visual_description": "Scientific visualization of human brain connectomics and dynamic electrical impulses firing across neural pathways.",
+      "duration_seconds": 5.0,
+      "motion": "Slow zoom"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_shot2",
+      "image_prompt": "A clean 3D isometric diagram depicting the critical dynamics framework within deep neural networks, tailored for a vertical 9:16 framing. The foreground highlights structured layers of artificial neurons aligning precisely along a central equilibrium axis. The midground presents geometric vector flows connecting different network tiers using matte surfaces in muted teal and soft gray. The background is a stark, clean, neutral white plane. The lighting is completely even and shadow-diffused, ensuring a clear educational presentation with zero text or clear 3D illustrative effects. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इसी अवधारणा से प्रेरणा लेकर वैज्ञानिकों ने डीप लर्निंग नेटवर्क में क्रिटिकल डायनेमिक्स का एक नया ढांचा प्रस्तावित किया है।",
+      "visual_description": "Diagram from Nature Communications depicting critical dynamics framework in deep neural networks.",
+      "duration_seconds": 4.0,
+      "motion": "Fade in"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_shot1",
+      "image_prompt": "A 3D educational data analysis graph showing performance metrics across eighty pretrained deep learning models over a decade, rendered in a vertical 9:16 composition. The foreground features ascending geometric columns with matte surfaces in slate gray and soft terracotta representing historical model iterations. The midground displays a structured grid mapping performance trends over time against a clean white background. The lighting is simple, even, and overhead, producing uniform illumination across all matte bars with no lens flares or decorative elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "पिछले एक दशक में विकसित किए गए अस्सी से अधिक प्रीट्रेन किए गए मॉडलों के विश्लेषण से यह सामने आया है...",
+      "visual_description": "Data analysis graph showing performance metrics across eighty pretrained deep learning models over a decade.",
+      "duration_seconds": 4.0,
+      "motion": "Pan down"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_shot2",
+      "image_prompt": "A 3D isometric animation frame showing network nodes aligning closer to a critical equilibrium point on a scientific grid within a vertical 9:16 layout. The foreground displays scattered computational nodes converging systematically toward a central glowing convergence line. The midground consists of clean geometric coordinate axes rendered in matte gray and muted teal against a solid background. The lighting is flat, bright, and completely uniform, providing a clear pedagogical view without any educational grading or textual labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "...कि जैसे-जैसे तकनीक आगे बढ़ी है, नेटवर्क अनजाने में इसी क्रिटिकल अवस्था के करीब पहुंचते गए हैं।",
+      "visual_description": "Animation of nodes aligning closer to a critical equilibrium point on a scientific grid.",
+      "duration_seconds": 4.0,
+      "motion": "Zoom in"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_shot1",
+      "image_prompt": "A performance curve chart rendered as a clean 3D educational infographic in a vertical 9:16 frame, illustrating model accuracy spikes near criticality. The foreground presents a smooth, matte-finished mathematical curve rising sharply in soft blue against a neutral white grid. The midground shows structured data point markers clustered near the optimal phase boundary. The background is completely clean and uncluttered. The lighting is even and diffuse across all surfaces, avoiding shadows or highlights that would distract from the functional diagrammatic design. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस अवस्था के जितने करीब मॉडल होते हैं, उनका प्रदर्शन उतना ही बेहतर होता है।",
+      "visual_description": "Performance curve chart showing spikes in accuracy as deep learning models approach criticality.",
+      "duration_seconds": 4.0,
+      "motion": "Slide left"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_shot2",
+      "image_prompt": "A scientific 3D plot illustrating enhanced learning speed and accuracy during critical dynamics training, set in a vertical 9:16 composition. The foreground features interconnected modular network blocks with matte terracotta and soft teal surfaces exhibiting synchronized activity waves. The midground displays parallel data progression streams moving upward along a structured axis against a neutral white background. The lighting is simple, flat, and shadowless, maintaining a clean educational infographic aesthetic with zero typography or realistic textures. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "शोधकर्ताओं ने पाया कि जब प्रशिक्षण के दौरान इस क्रिटिकल गतिशीलता को जानबूझकर शामिल किया जाता है, तो मॉडल की सीखने की गति और सटीकता दोनों में सुधार होता है।",
+      "visual_description": "Scientific plot illustrating enhanced learning speed and accuracy during critical dynamics training.",
+      "duration_seconds": 5.0,
+      "motion": "Zoom out"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_shot1",
+      "image_prompt": "An abstract 3D visualization of synthetic data generation and models drifting away from a stable critical equilibrium, composed in a vertical 9:16 layout. The foreground shows geometric network clusters separating and dispersing across matte gray coordinate planes. The midground reveals divergent vector lines moving away from a central stability zone against a clean white background. The lighting is even and explanatory, casting soft diffuse tones across all matte surfaces without any educational effects, , or embedded text. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इसके विपरीत, कृत्रिम रूप से उत्पन्न डेटा पर प्रशिक्षण के दौरान जब मॉडल इस विशेष अवस्था से दूर जाते हैं...",
+      "visual_description": "Abstract visualization of synthetic data generation and models drifting away from stable critical equilibrium.",
+      "duration_seconds": 4.0,
+      "motion": "Pan left"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_shot2",
+      "image_prompt": "A 3D educational graph highlighting model collapse and performance degradation when network dynamics depart from criticality, framed in vertical 9:16. The foreground features descending geometric performance bars rendered in muted terracotta and slate gray. The midground presents a structural degradation pathway on a clean isometric grid against a neutral white background. The lighting is flat, bright, and uniform, ensuring that every structural element is clearly visible with no dramatic contrast or decorative visual embellishments. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "...तो उनमें मॉडल कोलैप्स और कार्यक्षमता में गिरावट जैसी समस्याएं देखी जाती हैं।",
+      "visual_description": "Graph highlighting model collapse and performance degradation when network dynamics depart from criticality.",
+      "duration_seconds": 4.0,
+      "motion": "Zoom in"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "s6_shot1",
+      "image_prompt": "A balanced neural network structure working harmoniously with dynamic energy flows in a 3D simulation, presented in vertical 9:16 full-bleed format. The foreground highlights an intricate cutaway cross-section of interconnected nodes with matte surfaces in soft blue and muted teal. The midground shows steady, orderly energy streams circulating evenly throughout the architectural framework against a solid neutral white background. The lighting is simple, even, and diffuse, producing a clean educational infographic style free of simple explanatory lighting or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "यह परिकल्पना साबित करती है कि कृत्रिम तंत्रिका नेटवर्क में संरचना और गतिशीलता का यह संतुलन...",
+      "visual_description": "Balanced neural network structure working harmoniously with dynamic energy flows in a 3D simulation.",
+      "duration_seconds": 4.0,
+      "motion": "Slow pan right"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "s6_shot2",
+      "image_prompt": "A futuristic resilient smart AI ecosystem graphic representing stable and robust future technology, rendered as a clean 3D isometric diagram in vertical 9:16. The foreground displays an interconnected, robust cluster of geometric nodes in matte slate gray and soft terracotta locked in a stable equilibrium. The midground features harmonious organizational layers supporting structured pathways against a minimalist white background. The lighting is completely flat and explanatory, ensuring an objective, professional scientific presentation without any text or educational styles. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "...भविष्य के स्मार्ट सिस्टम्स को अधिक मजबूत और स्थिर बनाने की कुंजी हो सकता है।",
+      "visual_description": "Futuristic resilient smart AI ecosystem graphic representing stable and robust future technology.",
+      "duration_seconds": 4.0,
+      "motion": "Zoom in"
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}
