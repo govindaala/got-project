@@ -1,0 +1,534 @@
+{
+  "topic": "misinformation detection and collaboration",
+  "title": "मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि अकेले काम करने के मुकाबले आपस में चर्चा करके किसी झूठी खबर को पहचानना कितना आसान हो जाता है?",
+      "article_screenshot_collage": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/"
+      ],
+      "shots": [
+        {
+          "shot_id": "s1_shot1",
+          "script_text": "क्या आप जानते हैं कि अकेले काम करने के मुकाबले",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "A person looking thoughtful and confused while scrolling through a smartphone showing chaotic social media feeds.",
+          "search_queries": [
+            "person confused smartphone social media",
+            "scrolling fake news phone close"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "person looking at phone screen",
+            "digital screen confusion concept"
+          ],
+          "motion": "Zoom In",
+          "overlay_text": "अकेले बनाम समूह चर्चा"
+        },
+        {
+          "shot_id": "s1_shot2",
+          "script_text": "आपस में चर्चा करके किसी झूठी खबर को पहचानना कितना आसान हो जाता है?",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Two people discussing and analyzing news headlines on a laptop screen collaboratively in a bright modern office.",
+          "search_queries": [
+            "people collaborating discussing laptop",
+            "team analyzing news together"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Envato"
+          ],
+          "fallback_queries": [
+            "group discussion office work",
+            "people talking over screen"
+          ],
+          "motion": "Pan Right",
+          "overlay_text": "झूठी खबर पहचानना आसान"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "person confused smartphone social media",
+      "alternate_search_queries": [
+        "scrolling fake news phone close"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "आज की इस डिजिटल दुनिया में इंटरनेट पर गलत जानकारियां बहुत तेजी से फैलती हैं। इन झूठी खबरों से मुकाबला करने के लिए आमतौर पर दो तरीके अपनाए जाते हैं।",
+      "article_screenshot_collage": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/"
+      ],
+      "shots": [
+        {
+          "shot_id": "s2_shot1",
+          "script_text": "आज की इस डिजिटल दुनिया में इंटरनेट पर गलत जानकारियां बहुत तेजी से फैलती हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Digital network abstract animation showing glowing red nodes and lines spreading rapidly across a global map.",
+          "search_queries": [
+            "fake news network spread animation",
+            "digital misinformation spreading fast"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "abstract data network red",
+            "internet misinformation concept"
+          ],
+          "motion": "Zoom Out",
+          "overlay_text": "तेजी से फैलती गलत जानकारी"
+        },
+        {
+          "shot_id": "s2_shot2",
+          "script_text": "इन झूठी खबरों से मुकाबला करने के लिए आमतौर पर दो तरीके अपनाए जाते हैं।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "An infographic graphic split into two distinct paths representing different methods of fact-checking.",
+          "search_queries": [
+            "two pathways infographic concept",
+            "decision methods choice graphic"
+          ],
+          "preferred_sources": [
+            "Freepik",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "two options concept icon",
+            "comparison graphic layout"
+          ],
+          "motion": "Static with Fade",
+          "overlay_text": "दो मुख्य तरीके"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "fake news network spread animation",
+      "alternate_search_queries": [
+        "digital misinformation spreading fast"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "पहला तरीका पेशेवर तथ्य जांचकर्ताओं की विशेषज्ञता पर भरोसा करना है। दूसरा तरीका आम लोगों के अलग-अलग बयानों को एक साथ जोड़कर सामूहिक राय बनाना है।",
+      "article_screenshot_collage": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/"
+      ],
+      "shots": [
+        {
+          "shot_id": "s3_shot1",
+          "script_text": "पहला तरीका पेशेवर तथ्य जांचकर्ताओं की विशेषज्ञता पर भरोसा करना है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A professional fact-checker closely reviewing documents and verifying digital articles on multiple computer monitors.",
+          "search_queries": [
+            "professional fact checker screens",
+            "journalist verifying news data"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Envato"
+          ],
+          "fallback_queries": [
+            "researcher analyzing data desk",
+            "expert fact checking"
+          ],
+          "motion": "Pan Left",
+          "overlay_text": "पेशेवर तथ्य जांच"
+        },
+        {
+          "shot_id": "s3_shot2",
+          "script_text": "दूसरा तरीका आम लोगों के अलग-अलग बयानों को एक साथ जोड़कर सामूहिक राय बनाना है।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Multiple user icons and data points merging together into a single unified crowd wisdom pool graphic.",
+          "search_queries": [
+            "crowd wisdom data aggregation concept",
+            "people opinions merging animation"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "crowdsourcing data connection",
+            "collective opinion concept"
+          ],
+          "motion": "Zoom In",
+          "overlay_text": "सामूहिक राय (Crowd Wisdom)"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "professional fact checker screens",
+      "alternate_search_queries": [
+        "journalist verifying news data"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "लेकिन वैज्ञानिकों ने यह समझने की कोशिश की है कि क्या सिर्फ राय जोड़ने के अलावा आपसी बातचीत और सहयोग से भी कोई बड़ा बदलाव आ सकता है।",
+      "article_screenshot_collage": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/"
+      ],
+      "shots": [
+        {
+          "shot_id": "s4_shot1",
+          "script_text": "लेकिन वैज्ञानिकों ने यह समझने की कोशिश की है कि क्या सिर्फ राय जोड़ने के अलावा",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Scientists in a behavioral lab reviewing research notes and discussing experimental design parameters.",
+          "search_queries": [
+            "behavioral scientists laboratory meeting",
+            "researchers discussing data charts"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "scientists working in lab",
+            "academic research discussion"
+          ],
+          "motion": "Zoom Out",
+          "overlay_text": "वैज्ञानिकों का नया सवाल"
+        },
+        {
+          "shot_id": "s4_shot2",
+          "script_text": "आपसी बातचीत और सहयोग से भी कोई बड़ा बदलाव आ सकता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "An interactive group of diverse people talking, pointing at notes, and collaborating actively around a table.",
+          "search_queries": [
+            "diverse group collaborating table",
+            "people interacting team brainstorming"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Envato"
+          ],
+          "fallback_queries": [
+            "team brainstorming session",
+            "collaborative discussion group"
+          ],
+          "motion": "Pan Right",
+          "overlay_text": "आपसी बातचीत और सहयोग"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "behavioral scientists laboratory meeting",
+      "alternate_search_queries": [
+        "researchers discussing data charts"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इस विषय पर हाल ही में हुए एक वैज्ञानिक शोध में दिलचस्प नतीजे सामने आए हैं। शोधकर्ताओं ने प्रतिभागियों को समाचारों की हेडलाइन दिखाई और उनसे उनकी सटीकता पर राय मांगी।",
+      "article_screenshot_collage": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/"
+      ],
+      "shots": [
+        {
+          "shot_id": "s5_shot1",
+          "script_text": "इस विषय पर हाल ही में हुए एक वैज्ञानिक शोध में दिलचस्प नतीजे सामने आए हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Screenshot snippet highlighting the study title 'Collaboration enhances misinformation detection' from PMC research paper.",
+          "search_queries": [
+            "scientific study abstract screenshot",
+            "research paper publication view"
+          ],
+          "preferred_sources": [
+            "PMC",
+            "PubMed Central"
+          ],
+          "fallback_queries": [
+            "academic paper abstract text",
+            "research findings document"
+          ],
+          "motion": "Static with Zoom",
+          "overlay_text": "नवीनतम वैज्ञानिक शोध"
+        },
+        {
+          "shot_id": "s5_shot2",
+          "script_text": "शोधकर्ताओं ने प्रतिभागियों को समाचारों की हेडलाइन दिखाई और उनसे उनकी सटीकता पर राय मांगी।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "A study participant reading news headlines displayed on a computer screen and evaluating their accuracy.",
+          "search_queries": [
+            "participant evaluating news headlines screen",
+            "study experiment news rating"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "person testing on computer",
+            "headline accuracy experiment"
+          ],
+          "motion": "Zoom In",
+          "overlay_text": "हेडलाइन सटीकता परीक्षण"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "scientific study abstract screenshot",
+      "alternate_search_queries": [
+        "research paper publication view"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "एक स्थिति में लोगों ने स्वतंत्र रूप से अपनी राय दी। दूसरी स्थिति में लोगों ने आपस में चर्चा करके एक साझा जवाब तैयार किया।",
+      "article_screenshot_collage": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/"
+      ],
+      "shots": [
+        {
+          "shot_id": "s6_shot1",
+          "script_text": "एक स्थिति में लोगों ने स्वतंत्र रूप से अपनी राय दी।",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "An individual working independently at a desk typing answers on a laptop with focused expression.",
+          "search_queries": [
+            "person working independently laptop",
+            "individual user typing desk"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Envato"
+          ],
+          "fallback_queries": [
+            "solo work computer desk",
+            "independent evaluation concept"
+          ],
+          "motion": "Pan Left",
+          "overlay_text": "स्वतंत्र राय (Nominal Groups)"
+        },
+        {
+          "shot_id": "s6_shot2",
+          "script_text": "दूसरी स्थिति में लोगों ने आपस में चर्चा करके एक साझा जवाब तैयार किया।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A pair of participants actively discussing and aligning on a shared response together.",
+          "search_queries": [
+            "pair discussing shared response together",
+            "people talking reaching consensus"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "two people talking collaboration",
+            "group consensus discussion"
+          ],
+          "motion": "Zoom In",
+          "overlay_text": "साझा जवाब (Interacting Groups)"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "person working independently laptop",
+      "alternate_search_queries": [
+        "individual user typing desk"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "परिणामों से पता चला कि आपस में चर्चा करने वाले समूहों ने झूठी खबरों को पकड़ने में अकेले काम करने वाले लोगों से दोगुनी सटीकता दिखाई।",
+      "article_screenshot_collage": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/"
+      ],
+      "shots": [
+        {
+          "shot_id": "s7_shot1",
+          "script_text": "परिणामों से पता चला कि आपस में चर्चा करने वाले समूहों ने",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Data chart graph graphic illustrating the performance comparison between nominal and interacting groups from PMC13873938.",
+          "search_queries": [
+            "research data graph accuracy comparison",
+            "study results chart visualization"
+          ],
+          "preferred_sources": [
+            "PMC",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "scientific chart analytics graph",
+            "bar chart research results"
+          ],
+          "motion": "Static with Fade",
+          "overlay_text": "शोध परिणाम"
+        },
+        {
+          "shot_id": "s7_shot2",
+          "script_text": "झूठी खबरों को पकड़ने में अकेले काम करने वाले लोगों से दोगुनी सटीकता दिखाई।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "An animation showing a performance metric meter jumping to double accuracy level with celebratory highlights.",
+          "search_queries": [
+            "accuracy meter double increase animation",
+            "performance metric growth chart"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Envato"
+          ],
+          "fallback_queries": [
+            "growth statistics graphic animation",
+            "success metric visual"
+          ],
+          "motion": "Zoom In",
+          "overlay_text": "दोगुनी सटीकता (2x Accuracy)"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "research data graph accuracy comparison",
+      "alternate_search_queries": [
+        "study results chart visualization"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "इसका मतलब यह है कि जब दो लोग मिलकर किसी विषय पर आपस में बात करते हैं तो उनका फैसला अकेले काम करने वाले चार अलग-अलग लोगों के बराबर सटीक होता है।",
+      "article_screenshot_collage": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/"
+      ],
+      "shots": [
+        {
+          "shot_id": "s8_shot1",
+          "script_text": "इसका मतलब यह है कि जब दो लोग मिलकर किसी विषय पर आपस में बात करते हैं",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Two individuals having an engaging, productive conversation across a minimalist wooden table.",
+          "search_queries": [
+            "two people talking engaging conversation",
+            "pair discussion science collaboration"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Envato"
+          ],
+          "fallback_queries": [
+            "two colleagues talking office",
+            "conversation between two people"
+          ],
+          "motion": "Pan Right",
+          "overlay_text": "दो लोगों की बातचीत"
+        },
+        {
+          "shot_id": "s8_shot2",
+          "script_text": "तो उनका फैसला अकेले काम करने वाले चार अलग-अलग लोगों के बराबर सटीक होता है।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "A split-screen comparison showing two collaborating people on one side equalizing four separate individuals on the other.",
+          "search_queries": [
+            "comparison graphic two versus four people",
+            "equivalence statistics graphic animation"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Envato"
+          ],
+          "fallback_queries": [
+            "comparison infographic layout",
+            "four versus two balance scale"
+          ],
+          "motion": "Zoom Out",
+          "overlay_text": "2 बनाम 4 लोगों की सटीकता"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "two people talking engaging conversation",
+      "alternate_search_queries": [
+        "pair discussion science collaboration"
+      ]
+    },
+    {
+      "scene_no": 9,
+      "narration_excerpt": "यह अध्ययन हमें यह सिखाता है कि गलत सूचनाओं से निपटने के लिए सामूहिक सहयोग एक बेहद असरदार और किफायती तरीका साबित हो सकता है।",
+      "article_screenshot_collage": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/"
+      ],
+      "shots": [
+        {
+          "shot_id": "s9_shot1",
+          "script_text": "यह अध्ययन हमें यह सिखाता है कि गलत सूचनाओं से निपटने के लिए",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A diverse team of people smiling and working together harmoniously with digital devices.",
+          "search_queries": [
+            "diverse team working together successfully",
+            "collaborative community happy people"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "teamwork success collaboration",
+            "people working together positively"
+          ],
+          "motion": "Pan Left",
+          "overlay_text": "अध्ययन का निष्कर्ष"
+        },
+        {
+          "shot_id": "s9_shot2",
+          "script_text": "सामूहिक सहयोग एक बेहद असरदार और किफायती तरीका साबित हो सकता है।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "A glowing network of connected individuals glowing brightly, symbolizing effective and scalable collective intelligence.",
+          "search_queries": [
+            "collective intelligence network glowing animation",
+            "scalable collaborative solution concept"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Envato"
+          ],
+          "fallback_queries": [
+            "glowing social network connection",
+            "community power digital animation"
+          ],
+          "motion": "Zoom In",
+          "overlay_text": "असरदार और किफायती तरीका"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "diverse team working together successfully",
+      "alternate_search_queries": [
+        "collaborative community happy people"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "two pathways infographic concept",
+    "scientific study abstract screenshot",
+    "research data graph accuracy comparison"
+  ],
+  "video_search_queries": [
+    "person confused smartphone social media",
+    "people collaborating discussing laptop",
+    "fake news network spread animation",
+    "professional fact checker screens",
+    "crowd wisdom data aggregation concept",
+    "behavioral scientists laboratory meeting",
+    "diverse group collaborating table",
+    "participant evaluating news headlines screen",
+    "person working independently laptop",
+    "pair discussing shared response together",
+    "accuracy meter double increase animation",
+    "two people talking engaging conversation",
+    "comparison graphic two versus four people",
+    "diverse team working together successfully",
+    "collective intelligence network glowing animation"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
