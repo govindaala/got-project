@@ -1,0 +1,307 @@
+{
+  "topic": "social-learning-inequality",
+  "title": "क्या दूसरों की नकल करना हमेशा फायदेमंद होता है",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि दूसरों के फैसलों की नकल करना हर बार समझदारी भरा कदम नहीं होता है? इंसानों और कई अन्य जीवों में यह आम प्रवृत्ति होती है कि वे जोखिम भरे कामों में सफलता पाने के लिए दूसरों के अनुभवों और व्यवहार का सहारा लेते हैं। इसे सामाजिक सीखना कहा जाता है।",
+      "article_screenshot_collage": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/bin/placeholder1.jpg",
+      "shots": [
+        {
+          "shot_id": "s1_shot1",
+          "script_text": "क्या आपको पता है कि दूसरों के फैसलों की नकल करना हर बार समझदारी भरा कदम नहीं होता है?",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Close up of a person looking confused at a crossroads with multiple directional arrows.",
+          "search_queries": [
+            "person confused at crossroads",
+            "decision making dilemma video",
+            "choosing direction concept"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "confused human thinking",
+            "making tough choices"
+          ],
+          "motion": "Zoom in slightly to emphasize the dilemma.",
+          "overlay_text": "नकल करना समझदारी?"
+        },
+        {
+          "shot_id": "s1_shot2",
+          "script_text": "इंसानों और कई अन्य जीवों में यह आम प्रवृत्ति होती है कि वे जोखिम भरे कामों में सफलता पाने के लिए दूसरों के अनुभवों और व्यवहार का सहारा लेते हैं। इसे सामाजिक सीखना कहा जाता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "A group of people walking together in the same direction on a busy city street, illustrating collective behavior.",
+          "search_queries": [
+            "crowd walking same direction",
+            "social learning human behavior",
+            "group following leader"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "people walking in crowd",
+            "collective human action"
+          ],
+          "motion": "Pan right across the moving crowd.",
+          "overlay_text": "सामाजिक सीखना"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "person confused at crossroads",
+      "alternate_search_queries": [
+        "decision making dilemma video",
+        "choosing direction concept"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "वैज्ञानिक लंबे समय से यह मानते आए हैं कि अकेले सीखने की तुलना में दूसरों से सीखना आमतौर पर बेहतर फैसले लेने में मदद करता है। लेकिन हाल ही में रॉयल सोसाइटी ओपन साइंस में पब्लिश एक नए अध्ययन में इस स्थापित धारणा के बारे में कुछ चौंकाने वाली बातें सामने आई हैं।",
+      "article_screenshot_collage": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/bin/abstract.jpg",
+      "shots": [
+        {
+          "shot_id": "s2_shot1",
+          "script_text": "वैज्ञानिक लंबे समय से यह मानते आए हैं कि अकेले सीखने की तुलना में दूसरों से सीखना आमतौर पर बेहतर फैसले लेने में मदद करता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Scientists working in a behavioral laboratory analyzing data on computer screens.",
+          "search_queries": [
+            "scientists analyzing data lab",
+            "behavioral science research",
+            "researchers working together"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "science laboratory research",
+            "data analysis computers"
+          ],
+          "motion": "Static shot with subtle background motion blur.",
+          "overlay_text": "पारंपरिक वैज्ञानिक धारणा"
+        },
+        {
+          "shot_id": "s2_shot2",
+          "script_text": "लेकिन हाल ही में रॉयल सोसाइटी ओपन साइंस में पब्लिश एक नए अध्ययन में इस स्थापित धारणा के बारे में कुछ चौंकाने वाली बातें सामने आई हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Screenshot overlay of the Royal Society Open Science journal paper titled Social learning undermines performance.",
+          "search_queries": [
+            "Royal Society Open Science journal",
+            "scientific paper study screenshot",
+            "behavioral science publication"
+          ],
+          "preferred_sources": [
+            "PMC NCBI",
+            "Royal Society Publishing"
+          ],
+          "fallback_queries": [
+            "academic journal article",
+            "research paper screenshot"
+          ],
+          "motion": "Slow vertical scroll down the research abstract text.",
+          "overlay_text": "रॉयल सोसाइटी नया अध्ययन"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "scientists analyzing data lab",
+      "alternate_search_queries": [
+        "behavioral science research",
+        "researchers working together"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "शोधकर्ताओं ने एक एजेंट आधारित मॉडल की मदद से यह समझने की कोशिश की कि जब फैसले पिछले परिणामों पर निर्भर करते हैं और सफलता खुद को और आगे बढ़ाती है, तब सामाजिक सीखने का क्या असर होता है। इस परिकल्पना के तहत की गई सिमुलेशन से पता चला कि वित्तीय निवेश या जीवन के विकास जैसे मामलों में, जहां पिछली सफलता आगे के रास्तों को तय करती है, वहां दूसरों की नकल करने के लगभग सभी तरीके प्रदर्शन को गिरा सकते हैं।",
+      "article_screenshot_collage": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/bin/model.jpg",
+      "shots": [
+        {
+          "shot_id": "s3_shot1",
+          "script_text": "शोधकर्ताओं ने एक एजेंट आधारित मॉडल की मदद से यह समझने की कोशिश की कि जब फैसले पिछले परिणामों पर निर्भर करते हैं और सफलता खुद को और आगे बढ़ाती है, तब सामाजिक सीखने का क्या असर होता है।",
+          "duration_seconds": 6.0,
+          "asset_type": "video",
+          "visual_description": "Computer simulation graphs and network nodes connecting dynamically in a scientific model visualization.",
+          "search_queries": [
+            "agent based model simulation",
+            "network nodes data visualization",
+            "complex system simulation graph"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "scientific computer simulation",
+            "data network graph"
+          ],
+          "motion": "Dynamic zoom into expanding network nodes.",
+          "overlay_text": "एजेंट-आधारित सिमुलेशन मॉडल"
+        },
+        {
+          "shot_id": "s3_shot2",
+          "script_text": "इस परिकल्पना के तहत की गई सिमुलेशन से पता चला कि वित्तीय निवेश या जीवन के विकास जैसे मामलों में, जहां पिछली सफलता आगे के रास्तों को तय करती है, वहां दूसरों की नकल करने के लगभग सभी तरीके प्रदर्शन को गिरा सकते हैं।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "Stock market trading charts dropping sharply, indicating poor performance and financial risk.",
+          "search_queries": [
+            "stock market crash graph",
+            "financial investment risk chart",
+            "declining economic graph"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "financial charts falling",
+            "economic loss visualization"
+          ],
+          "motion": "Fast downward pan along the falling trend line.",
+          "overlay_text": "नकल से घटता प्रदर्शन"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "agent based model simulation",
+      "alternate_search_queries": [
+        "network nodes data visualization",
+        "complex system simulation graph"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "ऐसे हालातों में बिना सोचे-समझे दूसरों की नकल करने से न केवल फैसले कमजोर होते हैं बल्कि समाज में असमानता भी तेजी से बढ़ने लगती है। इस अध्ययन में यह भी सामने आया कि केवल एकरूपता यानी conformity ही इसका इकलौता अपवाद थी जो कुछ हद तक संतुलन बना पाई।",
+      "article_screenshot_collage": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/bin/inequality.jpg",
+      "shots": [
+        {
+          "shot_id": "s4_shot1",
+          "script_text": "ऐसे हालातों में बिना सोचे-समझे दूसरों की नकल करने से न केवल फैसले कमजोर होते हैं बल्कि समाज में असमानता भी तेजी से बढ़ने लगती है।",
+          "duration_seconds": 6.0,
+          "asset_type": "video",
+          "visual_description": "Visual representation of growing economic disparity using stacked blocks or unequal wealth distribution graphics.",
+          "search_queries": [
+            "economic inequality wealth gap",
+            "social inequality concept video",
+            "disparity in society graph"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "wealth inequality graphic",
+            "unequal distribution visual"
+          ],
+          "motion": "Tilt up to reveal widening gaps between bars.",
+          "overlay_text": "बढ़ती सामाजिक असमानता"
+        },
+        {
+          "shot_id": "s4_shot2",
+          "script_text": "इस अध्ययन में यह भी सामने आया कि केवल एकरूपता यानी conformity ही इसका इकलौता अपवाद थी जो कुछ हद तक संतुलन बना पाई।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "A balanced scale icon overlaid on abstract network connections showing conformity dynamics.",
+          "search_queries": [
+            "conformity balance social science",
+            "balanced scale icon concept",
+            "social alignment equilibrium"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Freepik"
+          ],
+          "fallback_queries": [
+            "balance scale graphic",
+            "social equilibrium concept"
+          ],
+          "motion": "Subtle pulsing zoom on the center scale.",
+          "overlay_text": "एकरूपता (Conformity) का संतुलन"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "economic inequality wealth gap",
+      "alternate_search_queries": [
+        "social inequality concept video",
+        "disparity in society graph"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "हालांकि यह अभी शुरुआती मॉडल आधारित शोध है जिस पर वास्तविक इंसानी दुनिया में और अधिक परीक्षण किया जाना बाकी है। फिर भी यह खोज हमें यह सोचने पर मजबूर करती है कि भीड़ का हिस्सा बनने से पहले हमें अपने फैसलों के असर को गहराई से परखना चाहिए।",
+      "article_screenshot_collage": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/bin/conclusion.jpg",
+      "shots": [
+        {
+          "shot_id": "s5_shot1",
+          "script_text": "हालांकि यह अभी शुरुआती मॉडल आधारित शोध है जिस पर वास्तविक इंसानी दुनिया में और अधिक परीक्षण किया जाना बाकी है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "A researcher looking thoughtfully out a large office window overlooking a busy city.",
+          "search_queries": [
+            "researcher thinking looking window",
+            "scientist contemplative city view",
+            "thoughtful person urban backdrop"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "person thinking near window",
+            "contemplative professional urban"
+          ],
+          "motion": "Slow dolly back from the window.",
+          "overlay_text": "शुरुआती मॉडल आधारित शोध"
+        },
+        {
+          "shot_id": "s5_shot2",
+          "script_text": "फिर भी यह खोज हमें यह सोचने पर मजबूर करती है कि भीड़ का हिस्सा बनने से पहले हमें अपने फैसलों के असर को गहराई से परखना चाहिए।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Silhouette of a single person standing apart from a large moving crowd in opposite direction.",
+          "search_queries": [
+            "standing out from crowd",
+            "individual thinking differently concept",
+            "unique person walking against crowd"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "walking against the crowd",
+            "independent thinker silhouette"
+          ],
+          "motion": "Slow zoom in on the independent figure.",
+          "overlay_text": "भीड़ से अलग सोचें!"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "researcher thinking looking window",
+      "alternate_search_queries": [
+        "scientist contemplative city view",
+        "thoughtful person urban backdrop"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "crowd walking same direction",
+    "Royal Society Open Science journal",
+    "stock market crash graph",
+    "conformity balance social science",
+    "standing out from crowd"
+  ],
+  "video_search_queries": [
+    "person confused at crossroads",
+    "scientists analyzing data lab",
+    "agent based model simulation",
+    "economic inequality wealth gap",
+    "researcher thinking looking window"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
