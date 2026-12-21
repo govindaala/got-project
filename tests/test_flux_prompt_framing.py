@@ -53,6 +53,8 @@ class FluxPromptFramingTests(unittest.TestCase):
         import inspect
         source = inspect.getsource(pipeline.build)
         self.assertIn("FLUX.2 Klein 4B visual prompt engineer", source)
+        self.assertIn("matching narration beat", source)
+        self.assertIn("Silently correct weak prompts", source)
         self.assertIn("compact technical/telegraphic phrasing", source)
         self.assertIn("matching narration beat", source)
         self.assertIn("Silently correct weak prompts", source)
