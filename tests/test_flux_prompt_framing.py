@@ -86,6 +86,16 @@ class FluxPromptFramingTests(unittest.TestCase):
         self.assertIn("FLUX_PROMPT_FINAL_REVIEW", source)
         self.assertIn("did not pass the final independent Gemini review", source)
 
+    def test_generation_and_revision_prompts_require_minimum_detail_upfront(self):
+        import inspect
+        source = inspect.getsource(pipeline.build)
+        self.assertIn("60-90 meaningful English words", source)
+        self.assertIn("absolute minimum", source)
+        self.assertIn("45 words AND 300 characters", source)
+        self.assertIn("count each prompt and rewrite any prompt below either minimum", source)
+        self.assertIn("Count and correct each prompt before returning", source)
+        self.assertIn("Flag any image_prompt under", source)
+
     def test_build_normalizes_short_gemini_prompts_before_length_validation(self):
         import inspect
         source = inspect.getsource(pipeline.build)
