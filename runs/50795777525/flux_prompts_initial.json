@@ -1,0 +1,74 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style with isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean backgrounds, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes with restrained color palettes and full-bleed vertical 9:16 framing. Absolutely NO text, letters, numbers, labels, captions, watermarks, borders, or UI elements.",
+    "continuity_guide": "Maintain consistent matte 3D visual styling, restrained educational color palette, even explanatory lighting, and vertical 9:16 composition across all shots.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot1",
+        "image_prompt": "A 3D educational infographic globe viewed from a direct overhead vertical 9:16 camera angle, featuring glowing data nodes and interconnected pathways across continents. The matte surface globe transitions smoothly from a cold ice-blue color scheme in the foreground to warm terracotta highlights in the background, illustrating global health variations. Foreground features a close-up network junction, midground displays glowing continental landmasses, and background presents a clean neutral dark gray gradient. Simple even explanatory lighting illuminates the scene uniformly without dramatic shadows. The color palette is restrained and matte, utilizing soft blues, muted grays, and warm orange highlights."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot2",
+        "image_prompt": "An isometric 3D educational diagram rendered in a clean minimalist style, viewed from a straight-on vertical 9:16 angle. The scene displays a stylized academic research document model floating in the center, featuring abstract geometric representations of scientific graphs and multi-nation study data structures without any readable text or characters. Foreground contains a neat stack of matte paper layers, midground shows the primary research document block with subtle embossed graphical lines, and background consists of a clean solid off-white studio surface. Simple even explanatory studio lighting casts soft diffuse shadows. Matte surfaces throughout with a restrained palette of slate gray, cream, and muted teal."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot1",
+        "image_prompt": "A 3D educational data visualization scene viewed from a wide vertical 9:16 camera angle, showcasing rising numerical pillar graphics and glowing demographic blocks representing over three hundred thousand individuals across fifty-eight nations. Foreground features ascending translucent pillars, midground displays clustered population data nodes connected by thin geometric lines, and background presents an expansive matte dark blue grid plane. Simple even explanatory lighting casts gentle ambient illumination across all elements. Matte textures on all architectural and data surfaces, utilizing a restrained color palette of soft turquoise, muted navy blue, and pale silver."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot1",
+        "image_prompt": "An illustrative 3D split-screen conceptual artwork viewed from a balanced vertical 9:16 angle, depicting a stylized human figure sitting alone in a minimalist room on one side, paired with glowing health risk indicator diagrams on the other side. Foreground shows a clean minimalist floor plane, midground features the solitary 3D character figure with soft ambient glow indicators, and background presents a structured architectural wall with muted paneling. Simple even explanatory lighting provides balanced illumination across both frame halves. Matte surfaces with a restrained color palette featuring soft terracotta, matte charcoal gray, and muted slate blue."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot2",
+        "image_prompt": "A 3D isometric community model viewed from an elevated vertical 9:16 camera angle, showing diverse groups of stylized geometric human figures interacting dynamically in interconnected public spaces, illustrating cultural variations in social connectivity. Foreground features clustered gathering plazas, midground displays interacting community pods connected by flowing pathways, and background exhibits soft architectural structures with clean lines. Simple even explanatory lighting illuminates the entire public gathering space evenly. Matte surfaces throughout with a restrained, harmonious palette of warm amber, soft sage green, and muted gray."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot1",
+        "image_prompt": "A warmly lit 3D architectural diorama viewed from a vertical 9:16 perspective, depicting a traditional close-knit community gathering harmoniously in a central courtyard setting. Foreground features a low stone-textured seating perimeter, midground displays multiple stylized figures engaged in close communal interaction, and background shows warm textured structural walls with arched openings. Simple even explanatory lighting casts soft, warm, shadow-diffused light across the scene. Matte surfaces with a restrained palette dominated by warm terracotta, earthy clay tones, and soft cream."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot2",
+        "image_prompt": "A 3D comparative chart graphic rendered in a clean infographic style, viewed from a direct vertical 9:16 angle, illustrating buffered health risk levels across different societal structures. Foreground displays baseline comparative metric bars, midground shows dual-pathway divergence diagrams representing collectivist versus individualistic societal frameworks, and background features a clean matte gray backdrop grid. Simple even explanatory lighting provides clear visual contrast without glare. Matte surfaces with a restrained color palette consisting of muted teal, soft coral, and slate gray."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot1",
+        "image_prompt": "A peaceful 3D interior scene viewed from a vertical 9:16 camera angle, featuring a stylized human figure sitting calmly and contentedly alone in a bright, well-proportioned minimalist room. Foreground shows a clean polished wooden floor texture, midground features the relaxed figure seated on a simple geometric sofa looking serene, and background displays large minimalist windows framing a soft abstract sky. Simple even explanatory lighting fills the room with gentle natural illumination. Matte surfaces throughout with a restrained, calming palette of soft beige, warm wood tones, and pale blue."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot2",
+        "image_prompt": "A conceptual 3D split graphic viewed from a vertical 9:16 perspective, contrasting physical spatial isolation on one side with internal emotional feelings represented by glowing neural network patterns on the other side. Foreground features a clean dividing geometric plane, midground shows a solitary physical figure juxtaposed with an internal glowing psychological structure, and background consists of a neutral matte studio backdrop. Simple even explanatory lighting highlights both conceptual halves equally. Matte surfaces with a restrained palette of cool slate blue and warm amber highlights."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_shot1",
+        "image_prompt": "An intricate 3D isometric network diagram viewed from a vertical 9:16 angle, representing interconnected neural and social network nodes that link individual health parameters directly with wider societal structures. Foreground features glowing individual nodal points, midground displays complex branching pathways connecting to larger community clusters, and background presents an expansive matte dark field with faint grid lines. Simple even explanatory lighting illuminates the network pathways uniformly. Matte surfaces with a restrained palette of electric cyan, soft purple, and deep navy blue."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_shot2",
+        "image_prompt": "A 3D illustrative collage viewed from a vertical 9:16 perspective, showing diverse global communities overlapping with abstract cultural symbols and interconnected health parameter diagrams. Foreground features layered translucent cultural geometric shapes, midground displays diverse community interaction hubs linked by data streams, and background exhibits a soft global map contour. Simple even explanatory lighting provides balanced illumination across all overlapping collage layers. Matte surfaces with a restrained, vibrant palette of teal, warm orange, and muted gray."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_shot1",
+        "image_prompt": "A modern 3D public health strategy dashboard viewed from a vertical 9:16 angle, featuring interactive data visualizers, population health trend graphs, and global demographic mapping elements. Foreground features control interface modules, midground displays dynamic 3D data graphs showing strategic health metrics, and background presents a structured matte control panel surface. Simple even explanatory lighting casts a clean, professional studio glow. Matte surfaces throughout with a restrained palette of cool gray, professional blue, and accent turquoise."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_shot2",
+        "image_prompt": "A supportive community care concept art rendered in 3D, viewed from a vertical 9:16 camera angle, illustrating timely intervention and mental health assistance pathways within a structured social environment. Foreground features welcoming architectural entry elements, midground shows stylized figures assisting one another in a supportive gathering space, and background presents a warm, safe community pavilion structure. Simple even explanatory lighting bathes the intervention scene in soft, hopeful illumination. Matte surfaces with a restrained palette of gentle green, warm wood tones, and soft white."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
