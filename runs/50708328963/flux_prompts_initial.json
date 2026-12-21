@@ -1,0 +1,119 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, clear 3D illustrative scenes, full-bleed vertical 9:16 aspect ratio, restrained palette, even explanatory lighting, absolute absence of any text, letters, numbers, watermarks, or UI.",
+    "continuity_guide": "Maintain a consistent high-tech corporate blue and clean white color palette across all technical and architectural scenes, with vibrant accent colors (neon green, electric blue) reserved strictly for energy flow, data streams, and active computation pathways.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_1",
+        "image_prompt": "Isometric 3D cutaway cross-section of a glowing digital human brain hologram suspended against a clean matte dark grey background, fine electrical pulses flowing through neural pathways representing artificial intelligence data processing, matte surfaces, soft even explanatory lighting, vertical 9:16."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_2",
+        "image_prompt": "3D educational infographic diagram of computer server racks viewed from a straight-on angle, thermal heat dissipation shown as bright red and orange gradient mapping over matte metallic surfaces, clean light grey background, even lighting, vertical 9:16."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_1",
+        "image_prompt": "Isometric 3D software development lab setup with multiple dark matte computer monitors displaying abstract rows of clean syntax code blocks, soft ambient glow, clean light grey background, flat matte surfaces, vertical 9:16."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_2",
+        "image_prompt": "Isometric 3D educational diagram of a large digital grid of mathematical symbols and numeric matrices multiplying in vertical layers, connected by glowing neon lines, matte surfaces, clean dark background, even lighting, vertical 9:16."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_1",
+        "image_prompt": "Isometric 3D structural diagram of expanding neural network layers growing progressively larger and more interconnected, clean matte plastic nodes and connecting links, soft neutral background, even studio lighting, vertical 9:16."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_2",
+        "image_prompt": "Macro 3D cutaway cross-section of high-end computer RAM memory sticks slotting into a motherboard, internal circuitry highlighted with bright data transfer light bars, matte metallic and polymer surfaces, clean background, vertical 9:16."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_1",
+        "image_prompt": "Isometric 3D digital tablet resting on a clean minimalist desk, displaying a stylized academic journal layout with abstract structural charts, matte surfaces, neutral light grey background, even lighting, vertical 9:16."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_2",
+        "image_prompt": "3D illustrative scene of a diverse team of abstract minimalist figures collaborating around a glowing interactive digital display showing advanced algorithm charts, clean lab environment, matte surfaces, vertical 9:16."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_1",
+        "image_prompt": "Isometric 3D educational scene of a researcher pointing at complex flowchart diagrams displayed on a clean glass whiteboard in a modern laboratory, matte surfaces, bright neutral background, even lighting, vertical 9:16."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_2",
+        "image_prompt": "Isometric 3D conceptual infographic diagram showing matrix multiplication mathematical symbols being cleanly crossed out with a glowing green checkmark symbol, matte surfaces, clean dark background, even lighting, vertical 9:16."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_1",
+        "image_prompt": "Isometric 3D data monitoring screen displaying high-tech computer performance benchmark graphs depicting parameter scaling up to 2.7 billion, matte dark display panel, clean background, even studio lighting, vertical 9:16."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_2",
+        "image_prompt": "Isometric 3D network architecture diagram showing smooth glowing network lines pulsing efficiently with high-speed data transfer across optimized paths, clean matte surfaces, neutral background, vertical 9:16."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_1",
+        "image_prompt": "Close-up macro 3D cutaway cross-section of a neuromorphic computer chip circuit board featuring biological brain-inspired parallel architecture, matte green and gold surfaces, clean background, even overhead lighting, vertical 9:16."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_2",
+        "image_prompt": "Macro shot of an advanced hardware circuit board featuring low-power green glowing indicator lights demonstrating minimal energy output, matte dark surface, clean background, even lighting, vertical 9:16."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_1",
+        "image_prompt": "Isometric 3D cutaway cross-section of a modern high-end graphics processing unit GPU installed inside a powerful computer rig with detailed cooling fins, matte metallic casing, clean background, vertical 9:16."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_2",
+        "image_prompt": "Isometric 3D data analysis dashboard graph displaying a sharp downward trend line representing reduced memory usage, matte interface design, clean light background, even lighting, vertical 9:16."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "s9_1",
+        "image_prompt": "Isometric 3D hardware system diagram showing a multi-chip neuromorphic processor array connected with intricate optical fiber wiring, matte surfaces, clean dark background, even studio lighting, vertical 9:16."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "s9_2",
+        "image_prompt": "Isometric 3D abstract diagram showing high-speed data streams rushing through fiber optic cables with brilliant blue and purple flashes of light, matte surfaces, clean dark background, even lighting, vertical 9:16."
+      },
+      {
+        "scene_no": 10,
+        "shot_id": "s10_1",
+        "image_prompt": "Isometric 3D futuristic clean energy city skyline glowing with soft green digital lights representing sustainable AI technology, matte architectural models, clean neutral background, even lighting, vertical 9:16."
+      },
+      {
+        "scene_no": 10,
+        "shot_id": "s10_2",
+        "image_prompt": "Isometric 3D abstract graphic of a futuristic highway made of glowing light particles leading towards a bright minimalist horizon, matte surfaces, clean dark background, even lighting, vertical 9:16."
+      },
+      {
+        "scene_no": 11,
+        "shot_id": "s11_1",
+        "image_prompt": "Close-up 3D cutaway cross-section of a microchip prototype in a cleanroom laboratory setting with a research microscope lens hovering above, matte surfaces, clean white background, even lighting, vertical 9:16."
+      },
+      {
+        "scene_no": 11,
+        "shot_id": "s11_2",
+        "image_prompt": "Isometric 3D dynamic transforming geometric digital globe spinning and glowing brightly with cyan and white particles to show global technological evolution, matte surfaces, clean dark background, vertical 9:16."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
