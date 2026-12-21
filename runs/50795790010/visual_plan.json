@@ -1,0 +1,541 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि भारत के एक अनोखे स्वदेशी सुअर का पूरा डीएनए कोड वैज्ञानिकों ने सुलझा लिया है?",
+      "article_screenshot_collage": "https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "क्या आप जानते हैं कि भारत के एक अनोखे स्वदेशी सुअर",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Close-up portrait of an indigenous black pig showing distinct features against a rural background.",
+          "search_queries": [
+            "indigenous black pig india",
+            "native pig breed portrait",
+            "ghoongroo pig face close up"
+          ],
+          "preferred_sources": [
+            "ICAR Official Site",
+            "Agricultural Photo Archives"
+          ],
+          "fallback_queries": [
+            "black pig farm india",
+            "domestic pig breed photo"
+          ],
+          "motion": "Zoom in slowly on the pig's face.",
+          "overlay_text": "भारत का अनोखा स्वदेशी सुअर"
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "का पूरा डीएनए कोड वैज्ञानिकों ने सुलझा लिया है?",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Digital animation of DNA double helix strands glowing and spinning on a dark background.",
+          "search_queries": [
+            "dna double helix glowing animation",
+            "genome sequencing abstract graphics",
+            "dna strand decoding motion"
+          ],
+          "preferred_sources": [
+            "Stock Video Library",
+            "Scientific Animation Database"
+          ],
+          "fallback_queries": [
+            "genetics code background",
+            "scientific dna animation"
+          ],
+          "motion": "Pan across rotating DNA strands.",
+          "overlay_text": "डीएनए कोड डिकोड"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "indigenous black pig india",
+      "alternate_search_queries": [
+        "native pig breed portrait",
+        "ghoongroo pig face close up"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "असम के गुवाहाटी में स्थित राष्ट्रीय सुअर अनुसंधान केंद्र के वैज्ञानिकों ने देश की पहली पंजीकृत सुअर नस्ल घूंटरू का पूरा जीनोम सीक्वेंस सफलतापूर्वक डिकोड कर लिया है।",
+      "article_screenshot_collage": "https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "असम के गुवाहाटी में स्थित राष्ट्रीय सुअर अनुसंधान केंद्र के वैज्ञानिकों ने",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Exterior view of a modern agricultural research laboratory building in India with green surroundings.",
+          "search_queries": [
+            "icar research institute building india",
+            "agricultural laboratory guwahati",
+            "nrc on pig campus building"
+          ],
+          "preferred_sources": [
+            "ICAR NRC on Pig Portal",
+            "Institutional Image Gallery"
+          ],
+          "fallback_queries": [
+            "science research lab india",
+            "agricultural university building"
+          ],
+          "motion": "Static establishing shot with subtle pan.",
+          "overlay_text": "राष्ट्रीय सुअर अनुसंधान केंद्र, गुवाहाटी"
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "देश की पहली पंजीकृत सुअर नस्ल घूंटरू का पूरा जीनोम सीक्वेंस सफलतापूर्वक डिकोड कर लिया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Scientists working in a molecular biology lab analyzing genomic data on computer screens.",
+          "search_queries": [
+            "scientists analyzing genome data lab",
+            "bioinformatics DNA sequencing screen",
+            "molecular biology research india"
+          ],
+          "preferred_sources": [
+            "Science Lab Stock Footage",
+            "Genomics Research Archives"
+          ],
+          "fallback_queries": [
+            "laboratory computer analysis",
+            "genetic sequencing research"
+          ],
+          "motion": "Fast push-in toward the computer monitor showing genetic data.",
+          "overlay_text": "घूंटरू सुअर का जीनोम सीक्वेंस डिकोड"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "icar research institute building india",
+      "alternate_search_queries": [
+        "agricultural laboratory guwahati",
+        "nrc on pig campus building"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इस महत्वपूर्ण वैज्ञानिक उपलब्धि का डेटा अंतरराष्ट्रीय ग्लोबल रिपॉजिटरी में भी जमा कर दिया गया है।",
+      "article_screenshot_collage": "https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "इस महत्वपूर्ण वैज्ञानिक उपलब्धि का डेटा",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Screenshot of NCBI database portal showing genomic repository sequence submission details.",
+          "search_queries": [
+            "ncbi database gene repository screen",
+            "genomic data submission portal",
+            "scientific repository database"
+          ],
+          "preferred_sources": [
+            "NCBI GenBank",
+            "ICAR Research Report"
+          ],
+          "fallback_queries": [
+            "scientific data database web",
+            "gene sequence record screen"
+          ],
+          "motion": "Smooth vertical scroll down the database webpage.",
+          "overlay_text": "ग्लोबल रिपॉजिटरी डेटा जमा"
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "अंतरराष्ट्रीय ग्लोबल रिपॉजिटरी में भी जमा कर दिया गया है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Abstract globe animation with interconnected glowing nodes representing global data sharing.",
+          "search_queries": [
+            "global data network animation globe",
+            "international scientific database connection",
+            "world map digital network nodes"
+          ],
+          "preferred_sources": [
+            "Stock Video Library",
+            "Tech Motion Graphics"
+          ],
+          "fallback_queries": [
+            "global network animation",
+            "digital world map connection"
+          ],
+          "motion": "Slow rotation of the digital globe.",
+          "overlay_text": "अंतरराष्ट्रीय डेटाबेस में प्रविष्टि"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "ncbi database gene repository screen",
+      "alternate_search_queries": [
+        "genomic data submission portal",
+        "scientific repository database"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "पश्चिम बंगाल से ताल्लुक रखने वाली यह नस्ल अपनी काली त्वचा, लटके हुए बड़े कानों और बुलडॉग जैसे चेहरे के लिए पहचानी जाती है।",
+      "article_screenshot_collage": "https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "पश्चिम बंगाल से ताल्लुक रखने वाली यह नस्ल",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Map of India highlighting West Bengal and eastern states where the Ghoongroo breed is found.",
+          "search_queries": [
+            "west bengal map highlight india",
+            "eastern india map geography",
+            "state map west bengal region"
+          ],
+          "preferred_sources": [
+            "Cartography Archives",
+            "Geographical Map Sources"
+          ],
+          "fallback_queries": [
+            "india map states vector",
+            "west bengal location map"
+          ],
+          "motion": "Zoom into West Bengal region on the map.",
+          "overlay_text": "मूल निवास: पश्चिम बंगाल"
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "अपनी काली त्वचा, लटके हुए बड़े कानों और बुलडॉग जैसे चेहरे के लिए पहचानी जाती है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Detailed shot of a Ghoongroo pig showing its black skin and drooping ears.",
+          "search_queries": [
+            "ghoongroo pig black skin drooping ears",
+            "indigenous pig physical features",
+            "native pig breed eastern india"
+          ],
+          "preferred_sources": [
+            "ICAR Photo Repository",
+            "Animal Breed Database"
+          ],
+          "fallback_queries": [
+            "black domestic pig breed",
+            "farm pig close up"
+          ],
+          "motion": "Pan slowly across the pig's physical features.",
+          "overlay_text": "विशिष्ट शारीरिक विशेषताएं"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "west bengal map highlight india",
+      "alternate_search_queries": [
+        "eastern india map geography",
+        "state map west bengal region"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "ग्रामीण इलाकों और पूर्वोत्तर के राज्यों में छोटे किसान इस नस्ल को इसके शांत स्वभाव और कम चारे में भी आसानी से पलने-बढ़ने की खूबी के कारण बहुत पसंद करते हैं।",
+      "article_screenshot_collage": "https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "ग्रामीण इलाकों और पूर्वोत्तर के राज्यों में छोटे किसान",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Rural Indian farmer feeding livestock in a village setting in northeastern India.",
+          "search_queries": [
+            "indian rural farmer livestock feeding",
+            "northeast india village agriculture",
+            "smallholder farmer pig farming"
+          ],
+          "preferred_sources": [
+            "Agricultural Extension Media",
+            "Rural India Stock Photos"
+          ],
+          "fallback_queries": [
+            "farmer with animals village",
+            "rural agriculture india"
+          ],
+          "motion": "Slow tilt up from ground to farmer.",
+          "overlay_text": "ग्रामीण इलाकों के छोटे किसान"
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "इस नस्ल को इसके शांत स्वभाव और कम चारे में भी आसानी से पलने-बढ़ने की खूबी के कारण बहुत पसंद करते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Pigs feeding peacefully on a small sustainable rural farm yard.",
+          "search_queries": [
+            "pigs feeding on farm yard",
+            "sustainable livestock farming India",
+            "rural pig husbandry video"
+          ],
+          "preferred_sources": [
+            "Agricultural Stock Video",
+            "Farming Documentaries"
+          ],
+          "fallback_queries": [
+            "farm animals eating feed",
+            "pig farm daily routine"
+          ],
+          "motion": "Gentle horizontal pan across the farm scene.",
+          "overlay_text": "कम चारे में आसान पालन-पोषण"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "indian rural farmer livestock feeding",
+      "alternate_search_queries": [
+        "northeast india village agriculture",
+        "smallholder farmer pig farming"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "इस शोध के जरिए वैज्ञानिकों का उद्देश्य देश की स्वदेशी पशु आनुवंशिक संपदा का संरक्षण करना और भविष्य में इस नस्ल की उत्पादकता, बीमारी से लड़ने की क्षमता और अलग-अलग मौसम में टिके रहने की ताक़त को और बेहतर बनाना है।",
+      "article_screenshot_collage": "https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "shots": [
+        {
+          "shot_id": "shot_6_1",
+          "script_text": "इस शोध के जरिए वैज्ञानिकों का उद्देश्य देश की स्वदेशी पशु आनुवंशिक संपदा का संरक्षण करना",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Scientist examining biological samples in an advanced agricultural biotechnology laboratory.",
+          "search_queries": [
+            "agricultural biotechnology research lab",
+            "animal genetics scientist working",
+            "veterinary science laboratory india"
+          ],
+          "preferred_sources": [
+            "ICAR Science Gallery",
+            "Veterinary Research Labs"
+          ],
+          "fallback_queries": [
+            "science laboratory research",
+            "biotechnology lab work"
+          ],
+          "motion": "Slow zoom in on the scientist's workspace.",
+          "overlay_text": "आनुवंशिक संपदा का संरक्षण"
+        },
+        {
+          "shot_id": "shot_6_2",
+          "script_text": "और भविष्य में इस नस्ल की उत्पादकता, बीमारी से लड़ने की क्षमता और अलग-अलग मौसम में टिके रहने की ताक़त को और बेहतर बनाना है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Dynamic digital graphics overlay showing DNA sequencing charts and climate adaptability metrics.",
+          "search_queries": [
+            "climate resilience genetic data graphics",
+            "livestock disease resistance animation",
+            "scientific data graphs motion"
+          ],
+          "preferred_sources": [
+            "Scientific Animation Library",
+            "Tech Data Graphics"
+          ],
+          "fallback_queries": [
+            "genomic traits analysis animation",
+            "biology data charts"
+          ],
+          "motion": "Tracking shot moving forward through data visualization layers.",
+          "overlay_text": "उत्पादकता और रोग प्रतिरोधक क्षमता"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "agricultural biotechnology research lab",
+      "alternate_search_queries": [
+        "animal genetics scientist working",
+        "veterinary science laboratory india"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "यह डेटा शोधकर्ताओं को यह समझने में भी मदद करेगा कि कैसे ये जानवर कठिन परिस्थितियों में खुद को ढाल लेते हैं।",
+      "article_screenshot_collage": "https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "shots": [
+        {
+          "shot_id": "shot_7_1",
+          "script_text": "यह डेटा शोधकर्ताओं को यह समझने में मदद करेगा",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Researchers discussing genomic charts and analytical data reports in a conference room.",
+          "search_queries": [
+            "researchers discussing data charts meeting",
+            "scientists reviewing research report",
+            "bioinformatics team analysis"
+          ],
+          "preferred_sources": [
+            "Research Institution Archive",
+            "Academic Stock Photos"
+          ],
+          "fallback_queries": [
+            "science team meeting review",
+            "data analysis discussion"
+          ],
+          "motion": "Subtle panning shot across the discussion table.",
+          "overlay_text": "शोधकर्ताओं का विश्लेषण"
+        },
+        {
+          "shot_id": "shot_7_2",
+          "script_text": "कि कैसे ये जानवर कठिन परिस्थितियों में खुद को ढाल लेते हैं।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Herd of pigs navigating diverse natural weather environments and terrain.",
+          "search_queries": [
+            "animals adapting to harsh climate nature",
+            "livestock in changing weather conditions",
+            "farm animals outdoor resilience"
+          ],
+          "preferred_sources": [
+            "Wildlife and Farm Documentaries",
+            "Nature Stock Video"
+          ],
+          "fallback_queries": [
+            "animals in nature landscape",
+            "livestock weather adaptation"
+          ],
+          "motion": "Slow pan across animals moving through natural terrain.",
+          "overlay_text": "कठिन परिस्थितियों में अनुकूलन"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "researchers discussing data charts meeting",
+      "alternate_search_queries": [
+        "scientists reviewing research report",
+        "bioinformatics team analysis"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "हालांकि इस शुरुआती जीनोम अनुक्रमण से सीधे तौर पर व्यावसायिक लाभ मिलने की परिकल्पना अभी शुरुआती दौर में है, लेकिन यह मील का पत्थर पशु विज्ञान के क्षेत्र में एक नया रास्ता खोलता है.",
+      "article_screenshot_collage": "https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "shots": [
+        {
+          "shot_id": "shot_8_1",
+          "script_text": "हालांकि इस शुरुआती जीनोम अनुक्रमण से सीधे तौर पर व्यावसायिक लाभ मिलने की परिकल्पना अभी शुरुआती दौर में है,",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Close-up of scientific sequencing equipment running genetic analysis tests.",
+          "search_queries": [
+            "dna sequencer machine laboratory",
+            "genetic testing equipment lab",
+            "genomics sequencing hardware"
+          ],
+          "preferred_sources": [
+            "Laboratory Equipment Stock",
+            "Scientific Instruments Gallery"
+          ],
+          "fallback_queries": [
+            "high tech lab machine",
+            "scientific hardware device"
+          ],
+          "motion": "Slow zoom in on blinking indicator lights of the lab equipment.",
+          "overlay_text": "शुरुआती जीनोम अनुक्रमण"
+        },
+        {
+          "shot_id": "shot_8_2",
+          "script_text": "लेकिन यह मील का पत्थर पशु विज्ञान के क्षेत्र में एक नया रास्ता खोलता है.",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Cinematic lighting over a research facility highlighting milestone achievement in animal science.",
+          "search_queries": [
+            "milestone scientific achievement animation",
+            "breakthrough in veterinary science",
+            "futuristic livestock research lab"
+          ],
+          "preferred_sources": [
+            "Science Documentaries",
+            "Motion Graphics Archive"
+          ],
+          "fallback_queries": [
+            "science breakthrough concept",
+            "research milestone visual"
+          ],
+          "motion": "Forward tracking shot through a modern lit hallway.",
+          "overlay_text": "पशु विज्ञान में नया मील का पत्थर"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "dna sequencer machine laboratory",
+      "alternate_search_queries": [
+        "genetic testing equipment lab",
+        "genomics sequencing hardware"
+      ]
+    },
+    {
+      "scene_no": 9,
+      "narration_excerpt": "ऐसे में क्या आपको लगता है कि पारंपरिक नस्लों के संरक्षण से हमारे किसानों की आजीविका सुरक्षित हो पाएगी? अपनी राय हमें कमेंट में जरूर बताएं।",
+      "article_screenshot_collage": "https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "shots": [
+        {
+          "shot_id": "shot_9_1",
+          "script_text": "ऐसे में क्या आपको लगता है कि पारंपरिक नस्लों के संरक्षण से हमारे किसानों की आजीविका सुरक्षित हो पाएगी?",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Friendly Indian farmer smiling in a lush green agricultural field.",
+          "search_queries": [
+            "happy indian farmer in field",
+            "rural farmer livelihood india",
+            "sustainable agriculture portrait"
+          ],
+          "preferred_sources": [
+            "Agricultural Photo Library",
+            "Rural India Media"
+          ],
+          "fallback_queries": [
+            "farmer smiling portrait",
+            "agriculture worker india"
+          ],
+          "motion": "Gentle zoom in towards the farmer's face.",
+          "overlay_text": "क्या किसानों की आजीविका सुरक्षित होगी?"
+        },
+        {
+          "shot_id": "shot_9_2",
+          "script_text": "अपनी राय हमें कमेंट में जरूर बताएं।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Engagement call-to-action graphic overlay with comment icon on a textured science background.",
+          "search_queries": [
+            "social media comment icon animation",
+            "interactive audience feedback graphic",
+            "science channel call to action"
+          ],
+          "preferred_sources": [
+            "Motion Graphics Templates",
+            "Social Media Assets"
+          ],
+          "fallback_queries": [
+            "comment prompt graphic",
+            "social engagement animation"
+          ],
+          "motion": "Pulsing animation of the comment icon with floating text particles.",
+          "overlay_text": "अपनी राय हमें कमेंट में बताएं"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "happy indian farmer in field",
+      "alternate_search_queries": [
+        "rural farmer livelihood india",
+        "sustainable agriculture portrait"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "indigenous black pig india",
+    "icar research institute building india",
+    "ncbi database gene repository screen",
+    "west bengal map highlight india",
+    "ghoongroo pig black skin drooping ears",
+    "indian rural farmer livestock feeding",
+    "agricultural biotechnology research lab",
+    "researchers discussing data charts meeting",
+    "dna sequencer machine laboratory",
+    "happy indian farmer in field"
+  ],
+  "video_search_queries": [
+    "dna double helix glowing animation",
+    "scientists analyzing genome data lab",
+    "global data network animation globe",
+    "pigs feeding on farm yard",
+    "climate resilience genetic data graphics",
+    "animals adapting to harsh climate nature",
+    "milestone scientific achievement animation",
+    "social media comment icon animation"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
