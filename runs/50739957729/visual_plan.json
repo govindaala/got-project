@@ -1,0 +1,303 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि इंसानी दिमाग दूसरों के बर्ताव को कैसे समझता है? वैज्ञानिक लंबे समय से मानते आए हैं कि सामाजिक दुनिया को समझने और दूसरों के मन की बात भांपने के लिए दिमाग के अलग-अलग हिस्से तय बंटे हुए हैं।",
+      "article_screenshot_collage": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13875322/bin/embed/graphic-1.jpg",
+      "shots": [
+        {
+          "shot_id": "s1_sh1",
+          "script_text": "क्या आपको पता है कि इंसानी दिमाग दूसरों के बर्ताव को कैसे समझता है?",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Close up of a human head silhouette with glowing neural networks mapping social interactions.",
+          "search_queries": [
+            "human brain social behavior",
+            "neural network social interaction",
+            "brain activity human connection"
+          ],
+          "preferred_sources": [
+            "PMC",
+            "Nature"
+          ],
+          "fallback_queries": [
+            "brain scanning social cues",
+            "cognitive neuroscience animation"
+          ],
+          "motion": "zoom in slowly",
+          "overlay_text": "दिमाग दूसरों का बर्ताव कैसे समझता है?"
+        },
+        {
+          "shot_id": "s1_sh2",
+          "script_text": "वैज्ञानिक लंबे समय से मानते आए हैं कि सामाजिक दुनिया को समझने और दूसरों के मन की बात भांपने के लिए दिमाग के अलग-अलग हिस्से तय बंटे हुए हैं।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "3D render of a human brain highlighting distinct regional divisions for social perception and mentalizing.",
+          "search_queries": [
+            "brain regions social perception",
+            "mentalizing brain network",
+            "divided brain regions pnas"
+          ],
+          "preferred_sources": [
+            "PMC",
+            "Science"
+          ],
+          "fallback_queries": [
+            "brain functional regions",
+            "neuroscience brain anatomy"
+          ],
+          "motion": "pan left to right",
+          "overlay_text": "दिमाग के बंटे हुए हिस्से"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "human brain social behavior",
+      "alternate_search_queries": [
+        "neural network social interaction",
+        "brain activity human connection"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "यानी जब हम किसी की हरकत देखते हैं, तो एक खास हिस्सा काम करता है और जब हम उसके विचारों या इरादों के बारे में सोचते हैं, तो दूसरा हिस्सा सक्रिय होता है। इसे न्यूरोसाइंस की भाषा में कार्यों का सख्त विभाजन कहा जाता है।",
+      "article_screenshot_collage": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13875322/bin/embed/graphic-2.jpg",
+      "shots": [
+        {
+          "shot_id": "s2_sh1",
+          "script_text": "यानी जब हम किसी की हरकत देखते हैं, तो एक खास हिस्सा काम करता है और जब हम उसके विचारों या इरादों के बारे में सोचते हैं, तो दूसरा हिस्सा सक्रिय होता है।",
+          "duration_seconds": 7.0,
+          "asset_type": "video",
+          "visual_description": "fMRI scan animation showing alternating activation in visual perception and higher-order mentalizing regions.",
+          "search_queries": [
+            "fmri scan social perception",
+            "brain mentalizing activation",
+            "neural division of labor"
+          ],
+          "preferred_sources": [
+            "PMC",
+            "Nature Neuroscience"
+          ],
+          "fallback_queries": [
+            "functional MRI brain scan",
+            "brain region lighting up"
+          ],
+          "motion": "smooth push in",
+          "overlay_text": "कार्यों का सख्त विभाजन"
+        },
+        {
+          "shot_id": "s2_sh2",
+          "script_text": "इसे न्यूरोसाइंस की भाषा में कार्यों का सख्त विभाजन कहा जाता है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Scientific diagram illustrating segregated pathways for bottom-up perception and top-down inference.",
+          "search_queries": [
+            "strict division labor brain",
+            "social brain segregation model",
+            "neuroscience theoretical model"
+          ],
+          "preferred_sources": [
+            "PMC"
+          ],
+          "fallback_queries": [
+            "brain modularity diagram",
+            "cognitive architecture chart"
+          ],
+          "motion": "static with pulse effect",
+          "overlay_text": "Strict Division of Labor"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "fmri scan social perception",
+      "alternate_search_queries": [
+        "brain mentalizing activation",
+        "neural division of labor"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "लेकिन हाल ही में पीएनएएस जर्नल में छपे एक नए शोध ने इस पुरानी थ्योरी को चुनौती दे दी है। शोधकर्ताओं ने बॉटम-अप सामाजिक धारणा और जनरेटिव सोशल इन्फेरेंस यानी मानसिक गणनाओं के दो अलग-अलग मॉडल्स का परीक्षण किया।",
+      "article_screenshot_collage": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13875322/",
+      "shots": [
+        {
+          "shot_id": "s3_sh1",
+          "script_text": "लेकिन हाल ही में पीएनएएस जर्नल में छपे एक नए शोध ने इस पुरानी थ्योरी को चुनौती दे दी है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Screenshot of the PNAS journal article titled 'Bottom-up and generative computations uniquely explain neural responses across distinct social brain regions.'",
+          "search_queries": [
+            "PNAS journal article social brain",
+            "Malik et al PNAS 2026",
+            "social brain research paper"
+          ],
+          "preferred_sources": [
+            "PMC"
+          ],
+          "fallback_queries": [
+            "scientific journal publication",
+            "pnas study screenshot"
+          ],
+          "motion": "zoom into title text",
+          "overlay_text": "नया पीएनएएस शोध"
+        },
+        {
+          "shot_id": "s3_sh2",
+          "script_text": "शोधकर्ताओं ने बॉटम-अप सामाजिक धारणा और जनरेटिव सोशल इन्फेरेंस यानी मानसिक गणनाओं के दो अलग-अलग मॉडल्स का परीक्षण किया।",
+          "duration_seconds": 7.0,
+          "asset_type": "video",
+          "visual_description": "Animated computational models comparing bottom-up social perception and generative mental inference streams.",
+          "search_queries": [
+            "bottom up social perception model",
+            "generative social inference",
+            "neural computation models"
+          ],
+          "preferred_sources": [
+            "PMC",
+            "Science Advances"
+          ],
+          "fallback_queries": [
+            "computational neuroscience model",
+            "ai cognitive model animation"
+          ],
+          "motion": "pan right",
+          "overlay_text": "दो अलग-अलग मॉडल्स का परीक्षण"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "PNAS journal article social brain",
+      "alternate_search_queries": [
+        "Malik et al PNAS 2026",
+        "social brain research paper"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "उन्होंने पाया कि जब लोग सामाजिक मेल-जोल के वीडियो देखते हैं, तो दोनों ही तरह के मॉडल दिमाग के दोनों क्षेत्रों में गतिविधि को समान रूप से समझाते हैं। इसका मतलब यह है कि दिमाग के ये हिस्से पूरी तरह से अलग काम नहीं करते, बल्कि आपस में मिलकर जटिल सामाजिक संकेतों को प्रोसेस करते हैं।",
+      "article_screenshot_collage": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13875322/bin/embed/graphic-3.jpg",
+      "shots": [
+        {
+          "shot_id": "s4_sh1",
+          "script_text": "उन्होंने पाया कि जब लोग सामाजिक मेल-जोल के वीडियो देखते हैं, तो दोनों ही तरह के मॉडल दिमाग के दोनों क्षेत्रों में गतिविधि को समान रूप से समझाते हैं।",
+          "duration_seconds": 7.0,
+          "asset_type": "video",
+          "visual_description": "Split screen showing subjects watching social interaction videos alongside overlapping neural activation graphs.",
+          "search_queries": [
+            "social interaction video stimuli",
+            "neural activity overlapping models",
+            "brain response social video"
+          ],
+          "preferred_sources": [
+            "PMC",
+            "Nature"
+          ],
+          "fallback_queries": [
+            "watching video fMRI experiment",
+            "social neuroscience testing"
+          ],
+          "motion": "zoom out",
+          "overlay_text": "समान रूप से समझाते हैं मॉडल"
+        },
+        {
+          "shot_id": "s4_sh2",
+          "script_text": "इसका मतलब यह है कि दिमाग के ये हिस्से पूरी तरह से अलग काम नहीं करते, बल्कि आपस में मिलकर जटिल सामाजिक संकेतों को प्रोसेस करते हैं।",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_description": "Graphic showing interconnected brain nodes working together synchronously for complex social cue processing.",
+          "search_queries": [
+            "interconnected brain regions social",
+            "neural network working together",
+            "complex social signal processing"
+          ],
+          "preferred_sources": [
+            "PMC",
+            "Science"
+          ],
+          "fallback_queries": [
+            "brain network synchronization",
+            "neurological cooperation diagram"
+          ],
+          "motion": "pulse zoom",
+          "overlay_text": "आपस में मिलकर करते हैं काम"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "social interaction video stimuli",
+      "alternate_search_queries": [
+        "neural activity overlapping models",
+        "brain response social video"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "हालांकि यह अभी शुरुआती शोध है और इसके दायरे को समझने के लिए अभी और अध्ययन की आवश्यकता है, लेकिन यह खोज हमारे सामाजिक मस्तिष्क की कार्यप्रणाली के बारे में पुरानी धारणाओं को बदलने की ओर इशारा करती है।",
+      "article_screenshot_collage": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13875322/",
+      "shots": [
+        {
+          "shot_id": "s5_sh1",
+          "script_text": "हालांकि यह अभी शुरुआती शोध है और इसके दायरे को समझने के लिए अभी और अध्ययन की आवश्यकता है,",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "A researcher analyzing brain scan data on a futuristic monitor, highlighting ongoing neuroscientific study.",
+          "search_queries": [
+            "neuroscience research lab analysis",
+            "brain scan data analysis",
+            "future neuroscience study"
+          ],
+          "preferred_sources": [
+            "PMC",
+            "Nature Neuroscience"
+          ],
+          "fallback_queries": [
+            "scientist looking at data",
+            "brain research laboratory"
+          ],
+          "motion": "pan left",
+          "overlay_text": "शुरुआती शोध और आगे के अध्ययन"
+        },
+        {
+          "shot_id": "s5_sh2",
+          "script_text": "लेकिन यह खोज हमारे सामाजिक मस्तिष्क की कार्यप्रणाली के बारे में पुरानी धारणाओं को बदलने की ओर इशारा करती है।",
+          "duration_seconds": 6.0,
+          "asset_type": "video",
+          "visual_description": "Dynamic transition of a brain network glowing brightly, symbolizing a shift in scientific understanding.",
+          "search_queries": [
+            "social brain theory shift",
+            "neuroscience paradigm change",
+            "brain network glowing animation"
+          ],
+          "preferred_sources": [
+            "PMC",
+            "Science"
+          ],
+          "fallback_queries": [
+            "brain evolution animation",
+            "scientific breakthrough visualization"
+          ],
+          "motion": "fast zoom in",
+          "overlay_text": "पुरानी धारणाओं में बदलाव"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "neuroscience research lab analysis",
+      "alternate_search_queries": [
+        "brain scan data analysis",
+        "future neuroscience study"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "brain regions social perception",
+    "strict division labor brain",
+    "PNAS journal article social brain",
+    "interconnected brain regions social",
+    "neuroscience research lab analysis"
+  ],
+  "video_search_queries": [
+    "human brain social behavior",
+    "fmri scan social perception",
+    "bottom up social perception model",
+    "social interaction video stimuli",
+    "social brain theory shift"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
