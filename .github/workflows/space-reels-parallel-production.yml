@@ -146,7 +146,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
-          python scripts/run_kaggle_notebook.py --notebook notebooks/flux2_klein_image_only.ipynb --input-dir image-input --output-dir image-output --dataset-slug got-flux-images-50720240049-1 --kernel-slug got-flux2-image-10 --title "GOT FLUX2 Image 10" --submit-only
+          python scripts/run_kaggle_notebook.py --notebook notebooks/flux2_klein_image_only.ipynb --input-dir image-input --output-dir image-output --dataset-slug got-flux-images-50720240049-1 --kernel-slug got-flux2-image-generation --title "GOT FLUX2 Image Generation" --submit-only
       - name: Submit Chatterbox kernel second (after FLUX submission is accepted)
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
@@ -194,7 +194,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$KAGGLE_CREDENTIAL" == KGAT_* ]]; then export KAGGLE_API_TOKEN="$KAGGLE_CREDENTIAL"; else export KAGGLE_KEY="$KAGGLE_CREDENTIAL"; fi
-          python scripts/run_kaggle_notebook.py --notebook notebooks/flux2_klein_image_only.ipynb --input-dir image-input --output-dir image-output --dataset-slug got-flux-images-50720240049-1 --kernel-slug got-flux2-image-10 --title "GOT FLUX2 Image 10" --wait-only
+          python scripts/run_kaggle_notebook.py --notebook notebooks/flux2_klein_image_only.ipynb --input-dir image-input --output-dir image-output --dataset-slug got-flux-images-50720240049-1 --kernel-slug got-flux2-image-generation --title "GOT FLUX2 Image Generation" --wait-only
           test -n "$(find image-output -name z_image_manifest.json -print -quit)"
       - uses: actions/upload-artifact@v4
         with:
