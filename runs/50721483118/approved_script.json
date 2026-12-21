@@ -1,0 +1,45 @@
+{
+  "topic": "पत्तियों के क्लोरोप्लास्ट में मिली अनूठी क्यूबिक झिल्ली की संरचना",
+  "title": "पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप",
+  "narration": "क्या आपको पता है कि पौधों की पत्तियां रात के समय अपनी आंतरिक संरचना में एक अनोखा बदलाव लाती हैं? हाल ही में हुए एक वैज्ञानिक शोध से पता चला है कि पौधों की कोशिकाओं के भीतर मौजूद क्लोरोप्लास्ट रात के समय अपनी सपाट परतों को एक त्रिआयामी और घुमावदार क्यूबिक संरचना में बदल सकते हैं। इस विशेष संरचना को वैज्ञानिकों ने जाइरोबॉडी नाम दिया है। पादप कोशिकाओं के भीतर प्रकाश संश्लेषण की प्रक्रिया चलाने वाले क्लोरोप्लास्ट को लंबे समय से केवल समानांतर झिल्ली परतों वाला माना जाता था। लेकिन नए अध्ययन के अनुसार अरबिडोप्सिस थालिया पौधों की परिपक्व पत्तियों में यह नई झिल्ली व्यवस्था देखी गई है जो रात के अंधेरे में स्वतः बनती है। इस प्रक्रिया के पीछे प्रोटीन फास्फोराइलेशन में कमी और वसा अणुओं के अनुपात में होने वाला बदलाव मुख्य कारक माना जाता है। वैज्ञानिकों की इस परिकल्पना के अनुसार यह अनोखा बदलाव रात के वक्त ऊर्जा संतुलन और झिल्ली की स्थिरता बनाए रखने में मदद करता है। हैरान करने वाली बात यह है कि यह विशेष संरचना दिन निकलते ही फिर से अपनी सामान्य अवस्था में लौट आती है और पौधे के प्रकाश संश्लेषण तंत्र को कोई नुकसान नहीं पहुंचता है। वनस्पति विज्ञान और कोशिका विज्ञान की यह खोज भविष्य में पादप जीवों की आंतरिक कार्यप्रणाली को समझने के नए रास्ते खोलती है।",
+  "caption": "कोशिका विज्ञान की नई खोज में वैज्ञानिकों ने पौधों की पत्तियों के क्लोरोप्लास्ट में एक अनोखी क्यूबिक झिल्ली संरचना देखी है। क्या पौधे रात में अपनी आंतरिक दुनिया पूरी तरह बदल लेते हैं? जानिए इस रोमांचक शोध के बारे में।",
+  "hashtags": [
+    "#पदপवजञन",
+    "#कशकवजञन",
+    "#वजञन",
+    "#biology",
+    "#botany",
+    "#science",
+    "#Reels"
+  ],
+  "seo_keywords": [
+    "क्लोरोप्लास्ट संरचना",
+    "पादप कोशिका विज्ञान",
+    "पत्तियों की आंतरिक संरचना",
+    "कोशिका झिल्ली शोध",
+    "वानस्पतिक खोज",
+    "प्रकाश संश्लेषण",
+    "जीव विज्ञान"
+  ],
+  "source_notes": [
+    "Mature plant chloroplasts can form gyroid cubic membranes | Nature Communications | Published: 05 December 2026"
+  ],
+  "source_urls": [
+    "https://www.nature.com/articles/s41467-026-80461-4"
+  ],
+  "visual_search_queries": [],
+  "science_branch_id": "natural_sciences",
+  "science_branch": "प्राकृतिक विज्ञान",
+  "science_subbranch": "भौतिक रसायन",
+  "model_used": "gemini-3.5-flash-lite",
+  "narration_word_count": 218,
+  "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "verdict": "The script is factually accurate, directly supported by the provided Nature Communications research, properly answers the opening question, avoids exaggerating uncertainty, and is written in clear and coherent Hindi.",
+    "model_used": "gemini-3.5-flash-lite"
+  },
+  "topic_history_recorded": true
+}
