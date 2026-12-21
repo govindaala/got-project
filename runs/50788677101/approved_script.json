@@ -1,0 +1,44 @@
+{
+  "topic": "deep learning criticality and continual learning",
+  "title": "डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका",
+  "narration": "क्या आप जानते हैं कि कृत्रिम बुद्धिमत्ता और डीप लर्निंग मॉडल अक्सर लगातार सीखते रहने में क्यों पिछड़ जाते हैं? हालिया वैज्ञानिक शोध से पता चलता है कि इसका कारण मॉडल की आंतरिक गतिशीलता है। मानव मस्तिष्क की जटिल संरचना और उसकी गतिशीलता एक खास अवस्था के आसपास काम करती है जिसे भौतिकी में क्रिटिकल फेज़ ट्रांजिशन कहा जाता है। इसी अवधारणा से प्रेरणा लेकर वैज्ञानिकों ने डीप लर्निंग नेटवर्क में क्रिटिकल डायनेमिक्स का एक नया ढांचा प्रस्तावित किया है। पिछले एक दशक में विकसित किए गए अस्सी से अधिक प्रीट्रेन किए गए मॉडलों के विश्लेषण से यह सामने आया है कि जैसे-जैसे तकनीक आगे बढ़ी है, नेटवर्क अनजाने में इसी क्रिटिकल अवस्था के करीब पहुंचते गए हैं। इस अवस्था के जितने करीब मॉडल होते हैं, उनका प्रदर्शन उतना ही बेहतर होता है। शोधकर्ताओं ने पाया कि जब प्रशिक्षण के दौरान इस क्रिटिकल गतिशीलता को जानबूझकर शामिल किया जाता है, तो मॉडल की सीखने की गति और सटीकता दोनों में सुधार होता है। इसके विपरीत, कृत्रिम रूप से उत्पन्न डेटा पर प्रशिक्षण के दौरान जब मॉडल इस विशेष अवस्था से दूर जाते हैं, तो उनमें मॉडल कोलैप्स और कार्यक्षमता में गिरावट जैसी समस्याएं देखी जाती हैं। यह परिकल्पना साबित करती है कि कृत्रिम तंत्रिका नेटवर्क में संरचना और गतिशीलता का यह संतुलन भविष्य के स्मार्ट सिस्टम्स को अधिक मजबूत और स्थिर बनाने की कुंजी हो सकता है।",
+  "caption": "डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स का नया सिद्धांत। जानिए कैसे यह तकनीक एआई मॉडल को बेहतर बनाती है और मॉडल कोलैप्स से बचाती है। क्या आपको लगता है कि एआई आने वाले समय में इंसानी दिमाग की तरह खुद को ढाल पाएगा? अपने विचार साझा करें।",
+  "hashtags": [
+    "#ArtificialIntelligence",
+    "#DeepLearning",
+    "#MachineLearning",
+    "#NeuralNetworks",
+    "#TechNews",
+    "#AIResearch",
+    "#ScienceHindi"
+  ],
+  "seo_keywords": [
+    "deep learning",
+    "artificial intelligence",
+    "critical dynamics",
+    "neural networks",
+    "model collapse",
+    "AI research",
+    "machine learning models",
+    "कृत्रिम बुद्धिमत्ता"
+  ],
+  "source_notes": "Based on a recent study published in Nature Communications (December 2026) regarding critical dynamics in deep learning, enhancing performance, and mitigating model collapse.",
+  "source_urls": [
+    "https://www.nature.com/articles/s41467-026-79645-9"
+  ],
+  "visual_search_queries": [],
+  "science_branch_id": "formal_sciences",
+  "science_branch": "औपचारिक विज्ञान",
+  "science_subbranch": "जटिलता विज्ञान",
+  "model_used": "gemini-3.5-flash-lite",
+  "narration_word_count": 227,
+  "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "verdict": "The script is factually accurate, completely supported by the provided research from Nature Communications (December 2026), coherent in Hindi, and does not exaggerate or overstate uncertainty.",
+    "model_used": "gemini-3.5-flash-lite"
+  },
+  "topic_history_recorded": true
+}
