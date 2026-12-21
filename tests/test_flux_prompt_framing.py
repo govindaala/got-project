@@ -86,6 +86,18 @@ class FluxPromptFramingTests(unittest.TestCase):
         self.assertIn("FLUX_PROMPT_FINAL_REVIEW", source)
         self.assertIn("did not pass the final independent Gemini review", source)
 
+    def test_build_normalizes_short_gemini_prompts_before_length_validation(self):
+        import inspect
+        source = inspect.getsource(pipeline.build)
+        framing = source.index("_complete_prompt_framing(value")
+        style = source.index("_enforce_educational_style(value)")
+        length_check = source.index("if len(value.split()) < 45")
+        assignment = source.index('shot["image_prompt"] = value')
+        self.assertLess(framing, style)
+        self.assertLess(style, length_check)
+        self.assertLess(length_check, assignment)
+        self.assertIn("Normalized FLUX prompt is still too short", source)
+
     def test_short_but_clear_prompt_is_not_rejected_by_old_word_cap(self):
         prompt = (
             "Close-up, eye-level view of a researcher holding a transparent sample vial; "
