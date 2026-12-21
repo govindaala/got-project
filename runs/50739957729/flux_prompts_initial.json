@@ -1,0 +1,59 @@
+{
+  "result": {
+    "visual_style": "clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes, vertical 9:16 framing, no text of any kind, no cinematic styling",
+    "continuity_guide": "consistent pastel-slate matte palette with teal and warm amber accent nodes, isometric perspective, soft even studio lighting without harsh shadows",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_sh1",
+        "image_prompt": "A vertical 9:16 isometric 3D educational infographic shot of a translucent human head silhouette rendered in matte light-gray material, featuring a glowing teal neural network tracing social interaction pathways across the brain structure. The setting is a clean minimalist studio with a soft off-white background and diffuse even lighting. In the foreground, a subtle network node pulses gently. In the midground, the detailed silhouette showcases clean matte surfaces and a restrained pastel palette with teal and warm amber accents. The camera viewpoint is a centered eye-level view with a slow vertical push-in."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_sh2",
+        "image_prompt": "A vertical 9:16 3D cutaway cross-section of a human brain rendered in clean matte pastel tones, highlighting distinct regional divisions in contrasting teal and amber for social perception and mentalizing functions. The setting is a sterile scientific studio with an even white background and flat educational lighting. In the foreground, floating network nodes define regional boundaries. In the midground, the anatomical cutaway cleanly separates functional zones with matte textures. In the background, subtle grid lines anchor the isometric composition. The camera viewpoint is a straight-on vertical framing executing a smooth horizontal pan from left to right."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_sh1",
+        "image_prompt": "A vertical 9:16 isometric 3D diagram illustrating an fMRI scan conceptualization with alternating activation pulses in visual perception regions and higher-order mentalizing zones using teal and amber lighting effects. The setting features a clean matte studio background with diffuse, shadowless illumination. In the foreground, abstract data planes show signal waves. In the midground, a stylized brain model exhibits glowing volumetric activity pulses. In the background, subtle geometric structures provide depth. The camera viewpoint is a fixed vertical 9:16 angle with a slow, continuous push-in toward the central brain model."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_sh2",
+        "image_prompt": "A vertical 9:16 scientific 3D infographic diagram showing segregated pathways for bottom-up perception and top-down inference using clean geometric flowchart nodes connected by glowing lines. The setting is a minimal matte environment with a clean light-gray backdrop and even educational lighting. In the foreground, distinct input channels feed into parallel processing tracks. In the midground, color-coded matte pathways clearly divide information flow. In the background, subtle alignment grids maintain structure. The camera viewpoint is a static vertical top-down isometric shot with a gentle pulsing highlight effect on the active nodes."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_sh1",
+        "image_prompt": "A vertical 9:16 isometric 3D educational scene depicting an academic journal research paper representation rendered as a clean matte document floating above a structured neural network model. The setting is a bright, minimalist scientific workstation with an off-white backdrop and even studio lighting. In the foreground, abstract paper edges feature embossed matte surfaces. In the midground, a glowing research data graph links directly to a simplified 3D brain graphic. In the background, clean geometric blocks provide architectural context. The camera viewpoint is a centered vertical frame with a slow, steady zoom toward the central document element."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_sh2",
+        "image_prompt": "A vertical 9:16 3D animated computational model comparing bottom-up social perception and generative mental inference streams through parallel glowing data tracks. The setting is a clean, matte-finished educational lab environment with a neutral background and flat, even lighting. In the foreground, dual data streams flow synchronously through pastel-colored conduits. In the midground, intersecting nodes demonstrate computational processing pathways with teal and amber highlights. In the background, faint structural wireframes maintain spatial depth. The camera viewpoint is a vertical isometric angle with a smooth horizontal pan across the comparative model streams."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_sh1",
+        "image_prompt": "A vertical 9:16 isometric 3D split-screen infographic showing stylized subjects observing social interaction visual cues alongside overlapping neural activation graphs. The setting is a clean studio environment with a soft matte white background and uniform, shadowless lighting. In the foreground, minimalist avatar figures interact within a simple abstract space. In the midground, dual curved graph planes display synchronized activation curves in teal and orange. In the background, neutral geometric panels frame the composition. The camera viewpoint is a vertical frame executing a controlled, smooth zoom-out to reveal the full comparison."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_sh2",
+        "image_prompt": "A vertical 9:16 3D educational graphic illustrating interconnected brain network nodes working together synchronously to process complex social cues within a unified neural framework. The setting is a minimalist scientific studio with a clean pastel background and soft, even illumination. In the foreground, glowing connection bridges link multiple brain regions. In the midground, matte-finished neural nodes pulse in unison with harmonious teal light patterns. In the background, subtle depth layers maintain a clean aesthetic. The camera viewpoint is a vertical center shot with a rhythmic pulse-zoom effect."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_sh1",
+        "image_prompt": "A vertical 9:16 isometric 3D scene of a researcher workstation featuring a clean matte monitor displaying brain scan data analytics and ongoing neuroscientific study metrics. The setting is a minimalist laboratory with a soft off-white backdrop and flat, even educational lighting. In the foreground, a stylized ergonomic desk holds a matte-textured computer display. In the midground, glowing data visualizations map active neural pathways in pastel teal and amber. In the background, clean architectural shelving units stay out of focus. The camera viewpoint is a vertical frame executing a slow pan from left to right."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_sh2",
+        "image_prompt": "A vertical 9:16 3D abstract transition scene featuring a comprehensive brain network glowing brightly with a shifting pattern of pastel teal and warm amber nodes, symbolizing an evolutionary shift in scientific understanding. The setting is a clean, minimalist studio with a neutral matte background and bright, even illumination. In the foreground, microscopic neural connections expand outward. In the midground, the central brain structure undergoes a wave of illumination transforming its active pathways. In the background, clean gradient planes provide depth. The camera viewpoint is a vertical center framing with a fast, dynamic zoom-in toward the glowing core."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
