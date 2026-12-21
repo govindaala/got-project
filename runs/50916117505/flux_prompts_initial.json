@@ -1,0 +1,99 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare.",
+    "continuity_guide": "Maintain a consistent 3D educational visual aesthetic throughout all scenes, utilizing matte surfaces, clean muted color palettes, and clear isometric or close-up illustrative framing tailored for vertical 9:16 aspect ratios without any text elements.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A clean 3D educational close-up shot of young tree saplings planted carefully in rich, dark brown soil inside a controlled experimental forest plot. The foreground features detailed green leaves on slender stems, the midground displays moist soil beds with soft organic textures, and the background shows a blurred green nursery boundary. The lighting is bright, even, and diffuse without harsh shadows. The color palette consists of natural earthy browns and vibrant matte greens, rendered in a clean 3D illustrative style optimized for vertical 9:16 framing with absolutely no text, letters, or labels."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "A clean 3D educational wide drone-style aerial shot revealing a vast, dense, green forest canopy stretching across rolling hills and valleys. The foreground features the upper layer of closely packed tree crowns, the midground displays rolling forested terrain under gentle daylight, and the background shows distant misty horizon lines. The lighting is even and natural, casting soft ambient illumination over the entire landscape. The color palette relies on muted matte greens and earthy tones, presented in a clean 3D illustrative format with vertical 9:16 framing and no text, numbers, or UI."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "A clean 3D educational medium shot of a scientific researcher in a modern laboratory setting examining ecological data and forest models. The foreground includes a stylized desk with scientific instruments, the midground features a focused scientist analyzing a digital display, and the background shows clean laboratory shelves with research equipment. The lighting is bright, even, and shadowless, highlighting the matte surfaces of the instruments and room. The color palette uses soft blues, grays, and natural wood tones, built in a clean 3D illustrative style for vertical 9:16 framing without any text or symbols."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A clean 3D educational close-up shot focusing on a stylized scientific research report detailing forest regeneration and ecosystem metrics. The foreground displays clean paper pages with abstract graphical patterns, the midground features organized data layouts without legible text, and the background shows a neat wooden desktop surface. The lighting is even and flat, designed for educational clarity. The color palette employs muted off-whites, grays, and subtle greens, rendered in a clean 3D illustrative design with vertical 9:16 framing and absolute absence of text or labels."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "A clean 3D educational aerial view of a lush green island surrounded by calm blue ocean water, representing an ecological sanctuary. The foreground showcases sandy coastal edges and shallow turquoise water, the midground reveals dense interior vegetation, and the background fades into a clean blue sea horizon. The lighting is bright and even, simulating clear daytime conditions. The color palette utilizes rich blues and vibrant matte greens, created in a clean 3D illustrative style for vertical 9:16 framing with no text, titles, or watermarks."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "A clean 3D educational illustrative scene depicting historical volunteer tree planting activity on an open field. The foreground features stylized figures placing small saplings into dug soil pits, the midground displays rows of planted young trees, and the background shows an open grassy landscape under a soft sky. The lighting is uniform and bright, avoiding harsh cinematic shadows. The color palette consists of earthy browns, muted yellows, and soft greens, executed in a clean 3D educational style with vertical 9:16 framing and zero text or UI."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "A clean 3D educational close-up shot of a native bird perched on a sturdy tree branch, holding a seed in its beak. The foreground highlights the detailed texture of the bird's feathers and the seed, the midground shows a textured wooden branch covered in matte moss, and the background displays soft blurred foliage. The lighting is even and natural, illuminating the subject clearly. The color palette features natural browns, soft grays, and muted greens, rendered in a clean 3D illustrative style tailored for vertical 9:16 framing with no text or typography."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "A clean 3D educational tracking shot moving smoothly through a dense, thriving green forest environment. The foreground features overlapping branches and vibrant leaves passing by, the midground shows thick tree trunks and undergrowth, and the background reveals deep woodland depths. The lighting is soft and evenly distributed through the canopy layers. The color palette relies on deep forest greens, rich browns, and soft earthy tones, built in a clean 3D illustrative style with vertical 9:16 framing and no text, legends, or borders."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "A clean 3D educational low-angle shot looking upward through tall tree trunks toward a bright, dense canopy of leaves. The foreground displays sturdy vertical bark surfaces, the midground shows branching pathways overhead, and the background features layered foliage filtering soft daylight. The lighting is even, bright, and diffuse, creating a natural upward perspective. The color palette uses rich browns and varied shades of matte green, presented in a clean 3D illustrative design with vertical 9:16 framing and completely free of text."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "A clean 3D educational infographic diagram illustrating ecological species comparison metrics through geometric volumes. The foreground features a minimalist comparison bar, the midground shows abstract structural proportion blocks, and the background is a clean, neutral studio plane. The lighting is flat and even to emphasize diagrammatic clarity. The color palette consists of soft grays, matte blues, and muted greens, rendered in a clean 3D illustrative style for vertical 9:16 framing with absolute zero text, numbers, or labels."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "A clean 3D educational medium shot of a rare endangered forest bird perched peacefully on a mossy tree branch in a native sanctuary. The foreground displays detailed moss textures on aged wood, the midground features the distinct bird specimen, and the background shows a softly blurred natural woodland. The lighting is even and gentle, ensuring clear visibility of all anatomical details. The color palette employs earthy browns, muted olive greens, and soft grays, constructed in a clean 3D illustrative style with vertical 9:16 framing and no text elements."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_2",
+        "image_prompt": "A clean 3D educational close-up shot of baby birds resting securely inside a well-constructed nest nestled within leafy branches. The foreground highlights the delicate form of the nest and nestlings, the midground shows protective surrounding foliage, and the background provides a gentle, out-of-focus forest depth. The lighting is soft, warm, and evenly dispersed. The color palette features natural straw browns, soft beiges, and vibrant matte greens, rendered in a clean 3D illustrative style optimized for vertical 9:16 framing with no text."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_1",
+        "image_prompt": "A clean 3D educational wide-angle view of a broad ecological conservation area featuring diverse green vegetation and rolling terrain. The foreground presents rich ground cover plants, the midground displays mixed patches of shrubs and developing trees, and the background shows distant ecological zones under an open sky. The lighting is even and bright across the whole landscape. The color palette consists of natural earthy browns and varied matte greens, built in a clean 3D illustrative style for vertical 9:16 framing without any text, logos, or UI."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_2",
+        "image_prompt": "A clean 3D educational macro shot of a diverse variety of small green plants sprouting together in natural forest soil. The foreground features detailed young stems and tiny leaves, the midground shows rich soil particles and organic matter, and the background fades into soft neutral tones. The lighting is flat, even, and clear. The color palette relies on natural browns and fresh matte greens, executed in a clean 3D illustrative design with vertical 9:16 framing and zero text or numbers."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_8_1",
+        "image_prompt": "A clean 3D educational close-up shot of fast-growing young green tree saplings thriving under direct, soft sunlight. The foreground displays vigorous leaf structures, the midground shows healthy upright stems rooted in damp soil, and the background features a bright, clean environmental backdrop. The lighting is even and bright, simulating optimal growing conditions. The color palette employs vibrant matte greens and warm earthy browns, rendered in a clean 3D illustrative style tailored for vertical 9:16 framing with no text or labels."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_8_2",
+        "image_prompt": "A clean 3D educational medium shot of a protected green forest sanctuary showcasing vibrant and healthy natural growth. The foreground features undisturbed underbrush and flowering plants, the midground displays established trees forming a continuous canopy, and the background shows deep woodland interiors. The lighting is diffuse and even, highlighting natural textures without heavy shadows. The color palette features rich earthy tones and deep matte greens, built in a clean 3D illustrative style with vertical 9:16 framing and no text elements."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "shot_9_1",
+        "image_prompt": "A clean 3D educational downward-tilted shot showing magnificent green forest canopy layers with soft volumetric light rays filtering through. The foreground highlights upper leaf clusters, the midground reveals dense branching networks, and the background shows lower shaded forest floors. The lighting is even and warm, creating a serene atmospheric effect. The color palette consists of soft golden hues and rich matte greens, rendered in a clean 3D illustrative format optimized for vertical 9:16 framing with absolutely no text or watermarks."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "shot_9_2",
+        "image_prompt": "A clean 3D educational wide landscape shot of a thriving natural forest ecosystem under a bright, clear sky. The foreground shows a balanced mix of native flora and fertile ground, the midground features a continuous dense forest expanse, and the background displays a calm horizon line. The lighting is bright, uniform, and clear. The color palette utilizes natural earth tones, sky blues, and lush matte greens, created in a clean 3D illustrative style for vertical 9:16 framing with zero text, borders, or UI."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
