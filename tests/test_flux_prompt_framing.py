@@ -68,6 +68,14 @@ class FluxPromptFramingTests(unittest.TestCase):
         final_jobs = source.split("final_jobs = []", 1)[1]
         self.assertIn('"script_text": _shot_narration(shot, scene)', final_jobs)
 
+    def test_both_production_kaggle_install_steps_include_six(self):
+        from pathlib import Path
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/space-reels-parallel-production.yml").read_text()
+        install_lines = [line.strip() for line in workflow.splitlines()
+                         if "pip install --disable-pip-version-check kaggle" in line]
+        self.assertEqual(len(install_lines), 2)
+        self.assertTrue(all(line.endswith("kaggle six") for line in install_lines))
+
     def test_prompt_engineering_contract_is_present(self):
         import inspect
         source = inspect.getsource(pipeline.build)
