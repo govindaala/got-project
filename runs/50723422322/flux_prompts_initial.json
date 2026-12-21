@@ -1,0 +1,89 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare.",
+    "continuity_guide": "Maintain a consistent medical science aesthetic with flat matte surfaces, a restrained color palette featuring teal, soft gray, pale blue, and warm orange accents. Ensure uniform 9:16 vertical composition across all shots with clear foreground, midground, and background separation, and simple even explanatory lighting without harsh shadows or lens flares.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_1",
+        "image_prompt": "A close-up 3D isometric educational diagram showing living human cells moving and interacting inside a structured 3D culture environment. The exact visible subject is a collection of translucent cell membranes with organic internal structures gently shifting position. The scientifically supported setting is a laboratory incubator culture dish rendered in clean minimalist style. The shot size is medium close-up from a slightly elevated vertical 9:16 viewpoint. The foreground features smooth culture matrix fibers, the midground displays interacting cellular spheres, and the background is a solid soft gray matte surface. The lighting is simple, flat, and even, providing clear visibility without dramatic shadows. The surfaces are entirely matte with a restrained palette of pale teal, soft white, and muted gray, perfectly tailored for a vertical 9:16 educational science infographic."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_2",
+        "image_prompt": "A detailed 3D cutaway cross-section of a single living human cell, revealing complex intracellular chemical processes and metabolic activity inside. The exact visible subject is an open cellular membrane showcasing biochemical pathways, enzyme reactions, and molecular movement within cytoplasm. The scientifically supported setting is an advanced cellular biology laboratory model rendered in an instructional 3D asset style. The shot size is tight macro close-up from a vertical 9:16 angle. The foreground shows the sliced outer membrane edge, the midground highlights active organelles and metabolic filaments, and the background remains a neutral matte studio void. The lighting is bright, even, and shadowless to ensure maximum educational clarity. All surfaces are completely matte with a restrained color palette of soft blue, cream, and muted coral, framed strictly in vertical 9:16."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_1",
+        "image_prompt": "An isometric 3D educational infographic representation of a scientific research paper abstract, focusing on deep learning-enabled label-free multimodal volumetric imaging. The exact visible subject is a stylized digital document graphic with floating data nodes and volumetric scan slices. The scientifically supported setting is a modern academic publishing visual layout rendered in clean 3D graphics. The shot size is medium vertical shot framed in 9:16. The foreground features stylized academic journal pages, the midground displays layered volumetric scan wireframes, and the background is a solid pale gray matte plane. The lighting is uniform, flat, and shadow-free. The surfaces are strictly matte with a restrained palette of slate blue, white, and soft teal, adhering to a professional educational standard without any text or symbols."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_2",
+        "image_prompt": "A sophisticated 3D isometric diagram of an artificial intelligence neural network overlay processing live cellular motion and metabolism data in real time. The exact visible subject is an intricate web of glowing interconnected nodes overlaying transparent cellular structures. The scientifically supported setting is a biomedical data processing visualization environment. The shot size is a medium vertical 9:16 composition. The foreground shows abstract data stream pathways, the midground features active neural network layers interacting with cellular models, and the background is a clean matte dark gray wall. The lighting is even, diffuse, and explanatory. The surfaces are entirely matte with a restrained palette of teal, soft orange, and slate gray, completely free of any text, numbers, or UI elements."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_1",
+        "image_prompt": "A complex multi-layered microscopic graphic showing blurred, uncalibrated cellular components in an educational 3D format. The exact visible subject is a collection of overlapping, indistinct cellular structures with ambiguous optical boundaries. The scientifically supported setting is a traditional microscopy analysis stage rendered in a simplified 3D instructional style. The shot size is a wide vertical 9:16 view. The foreground features out-of-focus subcellular particles, the midground contains dense clustered cellular masses, and the background is a clean, uniform matte surface. The lighting is flat and neutral to emphasize the lack of clarity in older imaging methods. The materials are matte with a restrained palette of muted olive, pale gray, and dusty blue."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_2",
+        "image_prompt": "A 3D split-screen comparative educational diagram showing contrasting scales of cellular motion versus chemical composition analysis. The exact visible subject is a partitioned spatial layout where one side displays mechanical displacement vectors and the other shows chemical concentration gradients. The scientifically supported setting is a comparative biomedical analysis workstation rendered in clean 3D isometric style. The shot size is a full-bleed vertical 9:16 framing. The foreground features a subtle dividing line between analysis zones, the midground contains distinct physical versus chemical indicators, and the background is a flat matte neutral gray. The lighting is bright, even, and shadowless. All surfaces are matte with a restrained palette of soft teal, muted orange, and pale slate."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_1",
+        "image_prompt": "A 3D cutaway cross-section of an optical coherence tomography scanner analyzing biological sample layers with precision light beams. The exact visible subject is a compact optical scanner head emitting clean parallel light waves directed at a layered tissue sample. The scientifically supported setting is a specialized biophotonics laboratory bench rendered in clean instructional 3D graphics. The shot size is a medium vertical 9:16 view. The foreground features optical emitter lenses, the midground displays coherent light paths penetrating tissue layers, and the background is a solid matte gray studio backdrop. The lighting is simple, even, and explanatory without glare or lens flare. The surfaces are entirely matte with a restrained palette of soft blue, white, and pale gray."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_2",
+        "image_prompt": "An isometric 3D educational diagram depicting Raman scattering spectrum molecular fingerprint peaks and laser light interaction. The exact visible subject is a structured wave frequency graph interacting with vibrating molecular bond models. The scientifically supported setting is a molecular spectroscopy analysis platform rendered in clean 3D matte graphics. The shot size is a vertical 9:16 composition. The foreground shows incoming monochromatic light beams, the midground features undulating spectral curves and atomic bonds, and the background is a clean matte background. The lighting is uniform, flat, and shadow-free. The materials are strictly matte with a restrained palette of teal, soft yellow, and neutral gray, with absolute absence of labels."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_1",
+        "image_prompt": "A 3D isometric educational illustration of an artificial intelligence code execution environment with machine learning algorithms processing image denoising. The exact visible subject is a series of stacked translucent algorithmic processing blocks sorting matrix arrays. The scientifically supported setting is a computational bioinformatics lab rendered in clean 3D style. The shot size is a vertical 9:16 frame. The foreground features abstract computational data blocks, the midground displays cascading filter layers processing visual data, and the background is a solid matte gray plane. The lighting is even, diffuse, and neutral. The surfaces are matte with a restrained palette of pale blue, soft teal, and dark slate gray, containing no text, numbers, or UI elements."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_2",
+        "image_prompt": "A side-by-side comparative 3D educational model showing a noisy microscopic cell image transforming into a crystal-clear high-resolution scan. The exact visible subject is a dual-pane scientific view where the left side presents a hazy, pixelated cellular structure and the right side reveals sharp subcellular organelles. The scientifically supported setting is a digital image processing evaluation screen rendered in clean 3D graphics. The shot size is a vertical 9:16 framing. The foreground shows a smooth transition zone between blurry and sharp regions, the midground features cellular membranes, and the background is a matte neutral backdrop. The lighting is flat, bright, and even. All surfaces are matte with a restrained color palette of soft gray, clean white, and muted teal."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_1",
+        "image_prompt": "An isometric 3D educational cutaway diagram showing label-free live cell scanning where a clean laser beam passes through transparent natural cellular structures without any artificial dyes. The exact visible subject is an unstained cellular geometry intersected by a precise optical scan plane. The scientifically supported setting is an advanced non-invasive microscopy stage rendered in 3D infographic style. The shot size is a vertical 9:16 composition. The foreground features an unobstructed optical path, the midground presents clear unlabelled cellular cytoplasm and nucleus, and the background is a solid matte gray surface. The lighting is simple, even, and explanatory. The materials are entirely matte with a restrained palette of pale blue, soft cream, and muted gray."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_2",
+        "image_prompt": "A detailed 3D cutaway cross-section of subcellular structures clearly revealed in high-resolution optical slices. The exact visible subject is an intricately layered internal cell architecture showing mitochondria, endoplasmic reticulum, and nuclear membranes in clear relief. The scientifically supported setting is a high-magnification cellular biology educational model. The shot size is a tight vertical 9:16 macro view. The foreground features sliced cross-section planes, the midground displays distinct interconnected organelles, and the background is a neutral matte void. The lighting is bright, flat, and shadow-free for maximum clarity. All surfaces are matte with a restrained palette of teal, soft orange, and pale gray, completely free of text or watermarks."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_1",
+        "image_prompt": "An isometric 3D educational dashboard displaying early disease detection indicators within cellular tissue samples. The exact visible subject is a structured clinical diagnostics interface layout mapping healthy versus anomalous cellular zones using subtle color shifts. The scientifically supported setting is a medical research analytics workstation rendered in clean 3D graphics. The shot size is a vertical 9:16 frame. The foreground features abstract tissue sampling wells, the midground shows diagnostic indicator grids, and the background is a solid matte gray plane. The lighting is even, diffuse, and shadowless. The surfaces are strictly matte with a restrained palette of soft blue, muted red, and neutral gray, containing no text, numbers, or UI."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_2",
+        "image_prompt": "A 3D educational cutaway scene of a pharmaceutical drug development research laboratory featuring molecular compound modeling and testing graphics. The exact visible subject is a set of interacting molecular structures and small molecule drug candidates fitting into biological target receptors. The scientifically supported setting is a molecular pharmacology discovery lab rendered in clean 3D style. The shot size is a vertical 9:16 composition. The foreground features active binding site models, the midground displays complex chemical compound geometries, and the background is a clean matte studio backdrop. The lighting is simple, flat, and explanatory. All materials are matte with a restrained palette of teal, soft gold, and slate gray."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_1",
+        "image_prompt": "A futuristic medical science laboratory model rendered in clean 3D isometric style, showing glowing cellular networks and biomedical advancements. The exact visible subject is an interconnected network of biological units and diagnostic instrumentation nodes. The scientifically supported setting is an advanced biomedical research facility visualized as an instructional infographic. The shot size is a vertical 9:16 frame. The foreground features structured laboratory benches, the midground displays floating cellular network connections, and the background is a solid matte neutral gray wall. The lighting is uniform, bright, and shadow-free. The surfaces are entirely matte with a restrained color palette of pale blue, soft teal, and muted gray, completely devoid of any text or labels."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_2",
+        "image_prompt": "A stunning close-up artistic 3D educational representation of vibrant microscopic life units and cellular harmony. The exact visible subject is a collection of perfectly balanced, healthy cells interacting smoothly within a natural micro-environment. The scientifically supported setting is a fundamental biology education model rendered with clean matte aesthetics. The shot size is a vertical 9:16 composition. The foreground features gentle cellular membranes, the midground highlights harmonious internal cytoplasmic flow, and the background is a clean matte gradient. The lighting is even, soft, and explanatory. All surfaces are strictly matte with a restrained palette of soft teal, pale cream, and muted gray, ensuring an immaculate educational presentation without any text."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
