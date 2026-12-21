@@ -75,6 +75,12 @@ class ParallelPipelineContractTests(unittest.TestCase):
         self.assertNotIn(r"code='\\n'.join", workflow)
 
 
+    def test_render_does_not_copy_mp4_onto_itself(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn("video=p.render(script,assets,wav)", workflow)
+        self.assertIn("PARALLEL_RENDER_COMPLETE", workflow)
+        self.assertNotIn("shutil.copy2(video,p.OUT/'final_space_reel.mp4')", workflow)
+
     def test_legacy_combined_workflows_cannot_be_manually_dispatched(self):
         legacy_paths = (
             ".github/workflows/space-reels-production.yml",
