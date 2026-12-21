@@ -1,0 +1,1476 @@
+{
+  "script": {
+    "topic": "Talagrand's convexity conjecture solved in multidimensional chaos",
+    "title": "गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम",
+    "narration": "क्या आप जानते हैं कि क्या बहुत बड़े और बिखरे हुए गणितीय आंकड़ों के बीच भी कोई छिपा हुआ क्रम या नियम हो सकता है जिसे ढूंढना असंभव माना जाता था? गणितज्ञों की एक टीम ने इस दशकों पुरानी पहेली को सुलझा लिया है और एक बहुत बड़ी सफलता हासिल की है। यह खोज फ्रांसीसी गणितज्ञ मिशेल तालाग्रैंड द्वारा नब्बे के दशक में रखी गई एक प्रसिद्ध गणितीय परिकल्पना से जुड़ी हुई है। इस जटिल समस्या में गणितज्ञों का उद्देश्य यादृच्छिक बिंदुओं के विशाल समूहों को बार-बार जोड़कर उनके भीतर किसी बड़े समतल या उत्तल आकार को खोजना था। गणित की भाषा में एक ऐसे आकार को उत्तल कहा जाता है जिसके किन्हीं भी दो बिंदुओं को मिलाने वाली सीधी रेखा हमेशा उसी दायरे के भीतर ही रहती है। हालांकि सामान्य तौर पर बेतरतीब बिंदुओं के किसी भी बड़े सेट में कोई खास ढांचा या नियमितता नजर नहीं आती है। इसके बावजूद नई रिसर्च में वैज्ञानिकों ने साबित कर दिखाया है कि इस तरह की विशाल अव्यवस्था के भीतर भी एक निश्चित और सुंदर गणितीय क्रम मौजूद होता है। शोधकर्ताओं ने जटिल गणनाओं के जरिए यह सिद्ध किया कि अव्यवस्थित बिंदुओं के विशाल ढेर में से एक व्यवस्थित और खास संरचना को बाहर निकाला जा सकता है। यह नई सफलता न केवल शुद्ध गणित के क्षेत्र में एक बहुत बड़ा मील का पत्थर साबित हुई है बल्कि भविष्य में जटिल डेटा विश्लेषण और सैद्धांतिक अनुसंधान के कई नए रास्ते भी खोलती है।",
+    "caption": "गणितज्ञों ने सुलझाई दशकों पुरानी तालाग्रैंड परिकल्पना, अशांत और बिखरे हुए आंकड़ों के भीतर खोज निकाला छिपा हुआ क्रम। जानिए इस अनोखी गणितीय खोज के बारे में। #गणित #विज्ञान #शोध #Mathematics #ScienceNews #Research #Conjecture",
+    "hashtags": [
+      "#गणत",
+      "#वजञन",
+      "#शध",
+      "#Mathematics",
+      "#ScienceNews",
+      "#Research",
+      "#Conjecture"
+    ],
+    "seo_keywords": [
+      "गणितीय खोज",
+      "तालाग्रैंड परिकल्पना",
+      "Talagrand's convexity conjecture",
+      "मैथमेटिक्स रिसर्च",
+      "गणित की पहेली",
+      "अशांत डेटा",
+      "शोध समाचार"
+    ],
+    "source_notes": "Caltech-led team of mathematicians solved Talagrand's convexity conjecture, proving order exists within multidimensional chaos and large random sets of points.",
+    "source_urls": [
+      "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+    ],
+    "visual_search_queries": [],
+    "science_branch_id": "formal_sciences",
+    "science_branch": "औपचारिक विज्ञान",
+    "science_subbranch": "ज्यामिति",
+    "model_used": "gemini-3.5-flash-lite",
+    "narration_word_count": 242,
+    "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "verdict": "The script accurately and factually reflects the Caltech news release regarding the solution to Talagrand's convexity conjecture, with coherent Hindi narration and appropriate tone.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_recorded": true,
+    "visual_plan": {
+      "topic": "Talagrand's convexity conjecture solved in multidimensional chaos",
+      "title": "गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम",
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "क्या आप जानते हैं कि क्या बहुत बड़े और बिखरे हुए गणितीय आंकड़ों के बीच भी कोई छिपा हुआ क्रम या नियम हो सकता है जिसे ढूंढना असंभव माना जाता था?",
+          "article_screenshot_collage": [
+            "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+          ],
+          "shots": [
+            {
+              "shot_id": "shot_1_1",
+              "script_text": "क्या आप जानते हैं कि क्या बहुत बड़े और बिखरे हुए",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "A dark 3D space filled with chaotic, random glowing dots and data points swirling around randomly.",
+              "search_queries": [
+                "chaotic random data points",
+                "scattered abstract nodes",
+                "multidimensional chaos visual"
+              ],
+              "preferred_sources": [
+                "Caltech News",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "abstract chaos animation",
+                "random particle cloud"
+              ],
+              "motion": "Fast zoom-in through a chaotic cloud of glowing points.",
+              "overlay_text": "बिखरे हुए गणितीय आंकड़े",
+              "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic shot of a dark space filled with chaotic, random glowing dots and data points swirling around randomly in a vast multidimensional void. The foreground features scattered tiny cyan particles, the midground displays a dense turbulent cloud of disorganized white nodes, and the background is a smooth matte dark slate gray gradient surface. The lighting is simple, even, and shadowless, illuminating the chaotic motion evenly across the frame. The color palette relies on muted dark blues, soft cyan highlights, and pale gray matte surfaces. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_1_2",
+              "script_text": "गणितीय आंकड़ों के बीच भी कोई छिपा हुआ क्रम या नियम हो सकता है जिसे ढूंढना असंभव माना जाता था?",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "An illustrative image showing random points slowly aligning into a subtle geometric grid structure.",
+              "search_queries": [
+                "hidden mathematical pattern",
+                "order in chaos abstract",
+                "geometric order discovery"
+              ],
+              "preferred_sources": [
+                "Caltech News"
+              ],
+              "fallback_queries": [
+                "geometric alignment abstract",
+                "structured nodes graph"
+              ],
+              "motion": "Pan right revealing structure emerging from random dots.",
+              "overlay_text": "छिपा हुआ क्रम",
+              "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic shot showing random glowing points slowly aligning into a subtle geometric grid structure against a dark matte background. The foreground has fading unstructured particles, the midground features glowing nodes snapping into neat intersecting grid lines, and the background consists of a clean matte navy plane. The lighting is flat, even, and explanatory, highlighting the emergence of order without harsh shadows. The color palette uses matte navy blue, clean white geometric structures, and soft amber accents for the aligning grid. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "chaotic random data points",
+          "alternate_search_queries": [
+            "scattered abstract nodes",
+            "multidimensional chaos visual"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "गणितज्ञों की एक टीम ने इस दशकों पुरानी पहेली को सुलझा लिया है और एक बहुत बड़ी सफलता हासिल की है।",
+          "article_screenshot_collage": [
+            "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+          ],
+          "shots": [
+            {
+              "shot_id": "shot_2_1",
+              "script_text": "गणितज्ञों की एक टीम ने इस दशकों पुरानी पहेली को सुलझा लिया है",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Portrait of mathematicians working together on complex chalkboard equations in a university lab.",
+              "search_queries": [
+                "mathematicians working on chalkboard",
+                "research team equations",
+                "caltech math researchers"
+              ],
+              "preferred_sources": [
+                "Caltech News",
+                "University Press"
+              ],
+              "fallback_queries": [
+                "scientists solving equation",
+                "math research group"
+              ],
+              "motion": "Subtle zoom in on the researchers.",
+              "overlay_text": "दशकों पुरानी पहेली",
+              "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic portrait of mathematicians working together on complex chalkboard equations in a university lab setting. The foreground displays minimalist desk outlines, the midground features stylized 3D illustrative figures of researchers collaborating near a large matte blackboard covered in abstract mathematical curves, and the background is a neutral matte gray laboratory wall. The lighting is bright, even, and diffuse, casting no harsh shadows. The color palette is restrained, featuring slate gray, muted wood tones, and soft chalk-white lines. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_2_2",
+              "script_text": "और एक बहुत बड़ी सफलता हासिल की है।",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Close-up shot of mathematical proofs and symbols glowing on a dark screen or chalkboard.",
+              "search_queries": [
+                "complex math formulas glowing",
+                "math breakthrough equations",
+                "advanced calculus proof"
+              ],
+              "preferred_sources": [
+                "Caltech News"
+              ],
+              "fallback_queries": [
+                "math symbols animation",
+                "scientific equations background"
+              ],
+              "motion": "Tilt down along complex mathematical equations.",
+              "overlay_text": "बड़ी सफलता",
+              "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic close-up shot of mathematical proofs and symbols glowing softly on a dark screen or chalkboard surface. The foreground shows crisp edge details of abstract algebraic curves, the midground exhibits dense layers of mathematical symbols glowing in soft cyan, and the background is a matte dark blue plane. The lighting is even and completely shadowless, designed for maximum clarity. The color palette is strictly restrained to deep navy blue, matte black, and glowing cyan white lines. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "mathematicians working on chalkboard",
+          "alternate_search_queries": [
+            "research team equations",
+            "caltech math researchers"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "यह खोज फ्रांसीसी गणितज्ञ मिशेल तालाग्रैंड द्वारा नब्बे के दशक में रखी गई एक प्रसिद्ध गणितीय परिकल्पना से जुड़ी हुई है।",
+          "article_screenshot_collage": [
+            "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+          ],
+          "shots": [
+            {
+              "shot_id": "shot_3_1",
+              "script_text": "यह खोज फ्रांसीसी गणितज्ञ मिशेल तालाग्रैंड द्वारा",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Archival photo or portrait representation of mathematician Michel Talagrand.",
+              "search_queries": [
+                "Michel Talagrand mathematician",
+                "Abel prize winner Talagrand",
+                "French mathematician portrait"
+              ],
+              "preferred_sources": [
+                "Wikimedia Commons",
+                "Caltech News"
+              ],
+              "fallback_queries": [
+                "mathematician portrait",
+                "science award winner"
+              ],
+              "motion": "Static framing with gentle light sweep across the portrait.",
+              "overlay_text": "मिशेल तालाग्रैंड",
+              "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic portrait representation of a mathematician inspired by historical archives, rendered in a clean geometric 3D style. The foreground features a minimalist desk surface with a matte finish, the midground displays a stylized 3D bust of a scholar with neutral expression against a plain background, and the background is a flat matte charcoal wall. The lighting is soft, even, and omnidirectional with zero even explanatory lighting. The color palette uses muted charcoal, soft beige, and understated navy tones. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_3_2",
+              "script_text": "नब्बे के दशक में रखी गई एक प्रसिद्ध गणितीय परिकल्पना से जुड़ी हुई है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Vintage 1990s style digital clock or abstract retro computer interface overlaying math equations.",
+              "search_queries": [
+                "1990s mathematics abstract",
+                "retro computer math grid",
+                "historical mathematical conjecture"
+              ],
+              "preferred_sources": [
+                "Caltech News"
+              ],
+              "fallback_queries": [
+                "retro tech grid",
+                "vintage science interface"
+              ],
+              "motion": "Slow horizontal pan across a retro-styled grid.",
+              "overlay_text": "नब्बे का दशक",
+              "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic shot of a vintage 1990s style digital clock and abstract retro computer interface overlaying mathematical equations. The foreground features minimalist pixelated grid lines, the midground shows a clean 3D render of retro computer housing combined with mathematical curves, and the background is a solid matte dark teal plane. The lighting is simple, even, and shadowless. The color palette utilizes muted teal, pale amber digital accents, and matte gray surfaces. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "Michel Talagrand mathematician",
+          "alternate_search_queries": [
+            "Abel prize winner Talagrand",
+            "French mathematician portrait"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "इस जटिल समस्या में गणितज्ञों का उद्देश्य यादृच्छिक बिंदुओं के विशाल समूहों को बार-बार जोड़कर उनके भीतर किसी बड़े समतल या उत्तल आकार को खोजना था।",
+          "article_screenshot_collage": [
+            "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+          ],
+          "shots": [
+            {
+              "shot_id": "shot_4_1",
+              "script_text": "इस जटिल समस्या में गणितज्ञों का उद्देश्य यादृच्छिक बिंदुओं के विशाल समूहों को बार-बार जोड़कर",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Animation showing random points connecting with lines in a complex multidimensional network.",
+              "search_queries": [
+                "random points connecting lines",
+                "multidimensional point cloud network",
+                "geometric summation animation"
+              ],
+              "preferred_sources": [
+                "Caltech News",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "network connecting dots",
+                "complex geometric nodes"
+              ],
+              "motion": "Rotating 3D camera view around connecting point clusters.",
+              "overlay_text": "बिंदुओं के विशाल समूह",
+              "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic animation showing random points connecting with thin lines in a complex multidimensional network. The foreground contains floating scattered data debris, the midground features an intricate web of interconnected glowing nodes forming multidimensional clusters, and the background is a dark matte indigo backdrop. The lighting is flat, even, and explanatory with no educational lens effects. The color palette consists of deep indigo, soft white connection lines, and pale blue nodes. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_4_2",
+              "script_text": "उनके भीतर किसी बड़े समतल या उत्तल आकार को खोजना था।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "3D render of a convex geometric shape like an ellipsoid emerging from a cloud of disorganized particles.",
+              "search_queries": [
+                "convex shape geometry 3d",
+                "ellipsoid form abstract",
+                "convexity conjecture visualization"
+              ],
+              "preferred_sources": [
+                "Caltech News"
+              ],
+              "fallback_queries": [
+                "geometric solid shape",
+                "convex polygon render"
+              ],
+              "motion": "Slow rotation of the convex solid shape.",
+              "overlay_text": "उत्तल आकार",
+              "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic render of a smooth convex geometric shape like an ellipsoid emerging from a cloud of disorganized particles. The foreground shows fading grey particle dust, the midground features a solid, smooth golden-yellow ellipsoid cleanly cutting through the particle cloud, and the background is a matte dark navy void. The lighting is even and diffused across all surfaces, ensuring clear visibility of the convex form. The color palette features matte dark navy, soft grey, and warm golden yellow. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "random points connecting lines",
+          "alternate_search_queries": [
+            "multidimensional point cloud network",
+            "geometric summation animation"
+          ]
+        },
+        {
+          "scene_no": 5,
+          "narration_excerpt": "गणित की भाषा में एक ऐसे आकार को उत्तल कहा जाता है जिसके किन्हीं भी दो बिंदुओं को मिलाने वाली सीधी रेखा हमेशा उसी दायरे के भीतर ही रहती है।",
+          "article_screenshot_collage": [
+            "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+          ],
+          "shots": [
+            {
+              "shot_id": "shot_5_1",
+              "script_text": "गणित की भाषा में एक ऐसे आकार को उत्तल कहा जाता है",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Clean geometric diagram demonstrating a convex shape (like a sphere) with a straight line connecting two interior points staying completely inside.",
+              "search_queries": [
+                "convex shape diagram math",
+                "convexity geometric definition",
+                "convex vs concave shape geometry"
+              ],
+              "preferred_sources": [
+                "Caltech News",
+                "Math textbook source"
+              ],
+              "fallback_queries": [
+                "geometry diagram convex",
+                "math shape illustration"
+              ],
+              "motion": "Static clean shot with highlight on the interior line segment.",
+              "overlay_text": "उत्तल आकार की परिभाषा",
+              "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic clean geometric diagram demonstrating a convex shape like a sphere with a straight line connecting two interior points staying completely inside. The foreground features clean framing space, the midground displays a translucent matte sphere with a bright contrasting internal straight line segment, and the background is a solid matte light gray plane. The lighting is bright, even, and shadowless. The color palette is minimal, utilizing matte light gray, translucent cyan, and a bold coral red interior line. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_5_2",
+              "script_text": "जिसके किन्हीं भी दो बिंदुओं को मिलाने वाली सीधी रेखा हमेशा उसी दायरे के भीतर ही रहती है।",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Interactive animation of a line moving across a smooth convex ellipsoid, showing the segment staying entirely inside.",
+              "search_queries": [
+                "line inside convex shape animation",
+                "convexity math demonstration",
+                "geometric line segment interior"
+              ],
+              "preferred_sources": [
+                "Caltech News"
+              ],
+              "fallback_queries": [
+                "geometry animation line inside",
+                "shape interior line"
+              ],
+              "motion": "Smooth rotation highlighting the interior line segment.",
+              "overlay_text": "दायरे के भीतर रेखा",
+              "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic interactive animation view of a line moving across a smooth convex ellipsoid, showing the segment staying entirely inside the solid shape. The foreground has subtle alignment vectors, the midground presents a clean matte ellipsoid with an internal moving line segment highlighted clearly, and the background is a matte neutral gray canvas. The lighting is uniform and shadowless for clarity. The color palette includes matte gray, soft white, and vibrant teal for the active interior segment. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "convex shape diagram math",
+          "alternate_search_queries": [
+            "convexity geometric definition",
+            "convex vs concave shape geometry"
+          ]
+        },
+        {
+          "scene_no": 6,
+          "narration_excerpt": "हालांकि सामान्य तौर पर बेतरतीब बिंदुओं के किसी भी बड़े सेट में कोई खास ढांचा या नियमितता नजर नहीं आती है।",
+          "article_screenshot_collage": [
+            "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+          ],
+          "shots": [
+            {
+              "shot_id": "shot_6_1",
+              "script_text": "हालांकि सामान्य तौर पर बेतरतीब बिंदुओं के किसी भी बड़े सेट में",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "A dense, completely chaotic scatter plot of gray and red dots with zero visible pattern or order.",
+              "search_queries": [
+                "random scatter plot chaos",
+                "unstructured data points",
+                "chaotic particle cloud"
+              ],
+              "preferred_sources": [
+                "Caltech News",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "scattered dots abstract",
+                "random data particles"
+              ],
+              "motion": "Jittery, random camera movement over the chaotic cloud.",
+              "overlay_text": "बेतरतीब बिंदु",
+              "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic scatter plot of dense, completely chaotic gray and red dots with zero visible pattern or order. The foreground features scattered individual points, the midground displays a high-density cloud of disordered gray dots interspersed with random red points, and the background is a flat matte black plane. The lighting is flat and even across the entire scatter field. The color palette is restricted to matte black, neutral gray, and flat muted red. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_6_2",
+              "script_text": "कोई खास ढांचा या नियमितता नजर नहीं आती है।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "A close-up view of a messy cluster of random data nodes showing high entropy and disorder.",
+              "search_queries": [
+                "high entropy data chaos",
+                "disordered network nodes",
+                "unstructured random set"
+              ],
+              "preferred_sources": [
+                "Caltech News"
+              ],
+              "fallback_queries": [
+                "disorganized data points",
+                "messy graph nodes"
+              ],
+              "motion": "Slow zoom out to show the complete lack of structure.",
+              "overlay_text": "कोई नियमितता नहीं",
+              "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic close-up view of a messy cluster of random data nodes showing high entropy and disorder. The foreground features out-of-focus solitary data specks, the midground shows a jagged, highly irregular clump of intersecting lines and random nodes, and the background is a dark matte charcoal surface. The lighting is even and completely shadowless. The color palette consists of dark charcoal, pale gray, and muted rust orange dots. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "random scatter plot chaos",
+          "alternate_search_queries": [
+            "unstructured data points",
+            "chaotic particle cloud"
+          ]
+        },
+        {
+          "scene_no": 7,
+          "narration_excerpt": "इसके बावजूद नई रिसर्च में वैज्ञानिकों ने साबित कर दिखाया है कि इस तरह की विशाल अव्यवस्था के भीतर भी एक निश्चित और सुंदर गणितीय क्रम मौजूद होता है।",
+          "article_screenshot_collage": [
+            "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+          ],
+          "shots": [
+            {
+              "shot_id": "shot_7_1",
+              "script_text": "इसके बावजूद नई रिसर्च में वैज्ञानिकों ने साबित कर दिखाया है",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Transition animation where chaotic dots suddenly snap into a glowing, beautiful geometric symmetry.",
+              "search_queries": [
+                "chaos to order transition animation",
+                "symmetry emerging from random points",
+                "mathematical order discovered"
+              ],
+              "preferred_sources": [
+                "Caltech News",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "abstract order animation",
+                "geometric transformation"
+              ],
+              "motion": "Fast transition from chaos to structured geometry.",
+              "overlay_text": "अव्यवस्था के भीतर क्रम",
+              "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic transition animation where chaotic dots suddenly snap into a glowing, beautiful geometric symmetry. The foreground shows dispersing chaotic debris, the midground reveals precise symmetrical polygons snapping into alignment, and the background is a clean matte deep blue plane. The lighting is uniform, flat, and explanatory. The color palette uses deep matte blue, clean white geometry, and soft cyan alignment flashes. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_7_2",
+              "script_text": "कि इस तरह की विशाल अव्यवस्था के भीतर भी एक निश्चित और सुंदर गणितीय क्रम मौजूद होता है।",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "A glowing, highly intricate multidimensional geometric lattice representing hidden order in complex data.",
+              "search_queries": [
+                "multidimensional geometric lattice",
+                "complex mathematical symmetry",
+                "structured crystal geometry"
+              ],
+              "preferred_sources": [
+                "Caltech News"
+              ],
+              "fallback_queries": [
+                "geometric lattice structure",
+                "abstract mathematical beauty"
+              ],
+              "motion": "Gentle 3D rotation showcasing the intricate lattice.",
+              "overlay_text": "सुंदर गणितीय क्रम",
+              "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic showing a glowing, highly intricate multidimensional geometric lattice representing hidden order in complex data. The foreground features minimalist grid guidelines, the midground displays a complex recursive polyhedral lattice structure with matte surfaces, and the background is a solid matte dark indigo field. The lighting is even, diffuse, and shadowless. The color palette is clean, featuring dark indigo, matte white surfaces, and glowing soft blue edges. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "chaos to order transition animation",
+          "alternate_search_queries": [
+            "symmetry emerging from random points",
+            "mathematical order discovered"
+          ]
+        },
+        {
+          "scene_no": 8,
+          "narration_excerpt": "शोधकर्ताओं ने जटिल गणनाओं के जरिए यह सिद्ध किया कि अव्यवस्थित बिंदुओं के विशाल ढेर में से एक व्यवस्थित और खास संरचना को बाहर निकाला जा सकता है।",
+          "article_screenshot_collage": [
+            "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+          ],
+          "shots": [
+            {
+              "shot_id": "shot_8_1",
+              "script_text": "शोधकर्ताओं ने जटिल गणनाओं के जरिए यह सिद्ध किया",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Advanced algorithmic calculations scrolling across a dark screen with geometric wireframes highlighting specific zones.",
+              "search_queries": [
+                "complex mathematical calculations screen",
+                "algorithm wireframe analysis",
+                "scientific computing visualization"
+              ],
+              "preferred_sources": [
+                "Caltech News",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "code and math calculations",
+                "data analysis screen"
+              ],
+              "motion": "Pan up through glowing computational layers.",
+              "overlay_text": "जटिल गणनाएँ",
+              "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic showing advanced algorithmic calculations scrolling across a dark screen with geometric wireframes highlighting specific zones. The foreground features faint grid lines, the midground displays stacked layers of transparent computational planes and wireframe polyhedra, and the background is a matte dark slate background. The lighting is flat, even, and shadowless. The color palette consists of matte slate, clean white lines, and muted cyan highlights. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_8_2",
+              "script_text": "कि अव्यवस्थित बिंदुओं के विशाल ढेर में से एक व्यवस्थित और खास संरचना को बाहर निकाला जा सकता है।",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "An isolated, perfectly structured golden convex polyhedron standing out from a dark background of tiny grey debris dots.",
+              "search_queries": [
+                "structured shape from chaos image",
+                "golden polyhedron isolated",
+                "geometric structure extraction"
+              ],
+              "preferred_sources": [
+                "Caltech News"
+              ],
+              "fallback_queries": [
+                "geometric shape gold render",
+                "structured crystal form"
+              ],
+              "motion": "Slow zoom in on the golden polyhedron.",
+              "overlay_text": "खास संरचना",
+              "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic of an isolated, perfectly structured golden convex polyhedron standing out clearly from a dark background of tiny grey debris dots. The foreground features scattered tiny grey matte dots, the midground presents a flawless matte golden polyhedron with crisp clean edges, and the background is a solid matte dark gray plane. The lighting is even, diffuse, and shadowless. The color palette utilizes matte dark gray, tiny grey specks, and a rich matte golden yellow. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "complex mathematical calculations screen",
+          "alternate_search_queries": [
+            "algorithm wireframe analysis",
+            "scientific computing visualization"
+          ]
+        },
+        {
+          "scene_no": 9,
+          "narration_excerpt": "यह नई सफलता न केवल शुद्ध गणित के क्षेत्र में एक बहुत बड़ा मील का पत्थर साबित हुई है बल्कि भविष्य में जटिल डेटा विश्लेषण और सैद्धांतिक अनुसंधान के कई नए रास्ते भी खोलती है.",
+          "article_screenshot_collage": [
+            "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+          ],
+          "shots": [
+            {
+              "shot_id": "shot_9_1",
+              "script_text": "यह नई सफलता न केवल शुद्ध गणित के क्षेत्र में एक बहुत बड़ा मील का पत्थर साबित हुई है",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "A futuristic digital dashboard showing interconnected nodes and data streams flowing seamlessly.",
+              "search_queries": [
+                "futuristic data analytics dashboard",
+                "complex data streams network",
+                "advanced research visualization"
+              ],
+              "preferred_sources": [
+                "Caltech News",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "digital data network",
+                "futuristic tech background"
+              ],
+              "motion": "Forward tracking shot through glowing data corridors.",
+              "overlay_text": "मील का पत्थर",
+              "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic futuristic digital dashboard showing interconnected nodes and data streams flowing seamlessly. The foreground has clean geometric boundary lines, the midground displays a structured network of nodes and connecting pathways rendered in matte surfaces, and the background is a flat matte deep blue canvas. The lighting is uniform, bright, and shadowless. The color palette features matte deep blue, clean white nodes, and soft teal data streams. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_9_2",
+              "script_text": "बल्कि भविष्य में जटिल डेटा विश्लेषण और सैद्धांतिक अनुसंधान के कई नए रास्ते भी खोलती है।",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "A vibrant digital landscape of geometric pathways and light bridges extending into the horizon, symbolizing future research paths.",
+              "search_queries": [
+                "future research pathways abstract",
+                "scientific discovery horizon",
+                "advanced theoretical science concept"
+              ],
+              "preferred_sources": [
+                "Caltech News"
+              ],
+              "fallback_queries": [
+                "futuristic science horizon",
+                "abstract technology pathways"
+              ],
+              "motion": "Slow forward zoom into the luminous horizon.",
+              "overlay_text": "नए रास्ते",
+              "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic vibrant digital landscape of geometric pathways and light bridges extending into a clean horizon, symbolizing future research paths. The foreground features a structured starting platform made of matte blocks, the midground displays receding geometric pathways and ascending lattice bridges, and the background is a clean matte horizon line. The lighting is flat, even, and shadowless across the entire scene. The color palette utilizes matte indigo, clean white paths, and soft amber horizon highlights. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "futuristic data analytics dashboard",
+          "alternate_search_queries": [
+            "complex data streams network",
+            "advanced research visualization"
+          ]
+        }
+      ],
+      "image_search_queries": [
+        "hidden mathematical pattern",
+        "mathematicians working on chalkboard",
+        "Michel Talagrand mathematician",
+        "convex shape geometry 3d",
+        "convex shape diagram math",
+        "high entropy data chaos",
+        "multidimensional geometric lattice",
+        "structured shape from chaos image",
+        "future research pathways abstract"
+      ],
+      "video_search_queries": [
+        "chaotic random data points",
+        "complex math formulas glowing",
+        "1990s mathematics abstract",
+        "random points connecting lines",
+        "line inside convex shape animation",
+        "random scatter plot chaos",
+        "chaos to order transition animation",
+        "complex mathematical calculations screen",
+        "futuristic data analytics dashboard"
+      ],
+      "fallback_search_queries": [],
+      "model_used": "gemini-3.5-flash-lite",
+      "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Maintain a consistent matte color palette across all scenes with deep navy and slate grey backgrounds, accented by glowing cyan, soft amber, and muted white geometric elements. Ensure lighting is uniform, soft, and shadowless, characteristic of high-end educational 3D vector animations.",
+      "prompt_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "Conditional squeezing of a mechanical oscillator approaching the quantum regime | Nature Physics",
+        "url": "https://www.nature.com/articles/s41567-026-03537-4",
+        "published_date": "2026-12-07T00:00:00.000Z",
+        "text": "Conditional squeezing of a mechanical oscillator approaching the quantum regime | Nature Physics\n\n- Article\n- Published: 07 December 2026\n\n# Conditional squeezing of a mechanical oscillator approaching the quantum regime\n\n- Benjamin B. Lane<sup>1</sup><sup> na1</sup>, \n- Junxin Chen<sup>1</sup><sup> na1</sup>, \n- Ronald E. Pagano ORCID: orcid.org/0000-0001-8362-0130<sup>2</sup>, \n- Scott Aronson<sup>2</sup>, \n- Garrett D. Cole ORCID: orcid.org/0000-0001-7149-3218<sup>3</sup>, \n- Xinghui Yin ORCID: orcid.org/0009-0003-9398-6058<sup>1</sup>, \n- Vivishek Sudhir<sup>1, 4</sup>, \n- Thomas R. Corbitt ORCID: orcid.org/0000-0002-5520-8541<sup>2</sup> & \n- …\n- Nergis Mavalvala ORCID: orcid.org/0000-0003-0219-9706<sup>1</sup>\n\n## Abstract\n\nSqueezed mechanical states have reduced noise in one degree of freedom at the expense of increased noise in its conjugate variable. They are an important resource for quantum-enhanced sensing and are a readily accessible non-classical state for probing fundamental decoherence mechanisms in macroscopic objects. It has been predicted that a mechanical oscillator can be prepared in a quantum squeezed state if it is continuously measured at a rate faster than its resonance frequency. However, the experimental feasibility of this protocol has remained uncertain because of the difficulty in combining low-frequency oscillators with sufficiently strong readout capabilities. Here we demonstrate that careful selection of parameters in an optomechanical system, combined with optimal filtering techniques, enables the preparation of a 50 ng GaAs cantilever in a"
+      },
+      {
+        "title": "Entire curves on surfaces of general type",
+        "url": "https://arxiv.org/abs/2612.24584",
+        "published_date": "2026-12-15T00:00:00.000Z",
+        "text": "# Entire curves on surfaces of general type\n\narXiv. Published: 2026-12-15. Preprint. 0 citations.\n\n## Identifiers\n\n- DOI: https://doi.org/10.48550/arxiv.2612.24584\n- arXiv: 2612.24584\n\n## Abstract\n\nWe prove the Green--Griffiths--Lang conjecture for smooth complex projective surfaces of general type. The images of all nonconstant entire curves form a finite union of rational and elliptic curves. From a Zariski dense entire curve we would obtain, by lifting and averaging disks, a measured family of leaves of a foliation. Almost every marked point would lie on a leaf biholomorphic to $\\mathbb{C}$, with disk area asymptotic to a positive multiple of the radius. A parallel flag would force the circular mean of the log norm of every nonzero parallel normal vector to grow at least linearly. For one such vector, comparison with nearby leaves makes even the mean of the positive part sublinear along dyadic radii.\n\n## Authors\n\n- Bin Guo\n- Lei Hou\n- Song-Yan Xie\n\n## Topics\n\n- Algebraic Geometry and Number Theory\n- Meromorphic and Entire Functions\n- Geometry and complex manifolds\n\n---\n\n## Abstract\n\nWe prove the Green–Griffiths–Lang conjecture for smooth complex projective surfaces of general type. The images of all nonconstant entire curves form a finite union of rational and elliptic curves. From a Zariski dense entire curve we would obtain, by lifting and averaging disks, a measured family of leaves of a foliation. Almost every marked point would lie on a leaf biholomorphic to $\\mathbb{C}$, with disk area asymptotic to a positive multiple of the radius. A parallel flag would force the"
+      },
+      {
+        "title": "Multiscale wrinkling and folding dynamics in epithelial shells | Nature",
+        "url": "https://www.nature.com/articles/s41586-026-11377-8",
+        "published_date": "2026-12-09T00:00:00.000Z",
+        "text": "Multiscale wrinkling and folding dynamics in epithelial shells | Nature\n\n- Article\n- Open access\n- Published: 09 December 2026\n\n# Multiscale wrinkling and folding dynamics in epithelial shells\n\n- Nimesh Chahare ORCID: orcid.org/0000-0003-3210-6777<sup>1, 2</sup>, \n- Adam Ouzeri<sup>2</sup><sup> na1</sup>, \n- Thomas Wilson<sup>1</sup><sup> na1</sup>, \n- Pradeep K. Bal ORCID: orcid.org/0000-0001-7408-0996<sup>2</sup><sup> na1</sup>, \n- Tom Golde ORCID: orcid.org/0000-0002-3288-5646<sup>1</sup>, \n- Guillermo Vilanova ORCID: orcid.org/0000-0002-9650-0602<sup>2</sup>, \n- Özge Özgüç ORCID: orcid.org/0000-0002-1545-1715<sup>1</sup>, \n- Pau Pujol-Vives<sup>1</sup>, \n- Pere Roca-Cusachs ORCID: orcid.org/0000-0001-6947-961X<sup>1, 3</sup>, \n- Xavier Trepat ORCID: orcid.org/0000-0002-7621-5214<sup>1, 4, 5</sup> & \n- …\n- Marino Arroyo ORCID: orcid.org/0000-0003-1647-940X<sup>1, 2, 6</sup>\n\n## Abstract\n\nThin shells buckle and wrinkle when compressed<sup>1</sup>. Although this behaviour is generally detrimental in engineering<sup>2</sup>, it has been widely implicated in epithelial morphogenesis and patterning during development<sup>3, 4, 5, 6</sup>. Yet the mechanisms governing buckling of active viscoelastic shells such as epithelia remain unclear. Here we delineate these mechanisms by combining an experimental system for controlled sculpting and deflation of epithelial shells with a three-dimensional computational model linking cytoskeletal dynamics to tissue mechanics. Experiments and simulations across several orders of magnitude in time and space reveal how cytoskeletal contractili"
+      },
+      {
+        "title": "Monotile kirigami | npj Metamaterials",
+        "url": "https://www.nature.com/articles/s44455-026-00050-9",
+        "published_date": "2026-12-14T00:00:00.000Z",
+        "text": "Monotile kirigami | npj Metamaterials\n\n- Article\n- Open access\n- Published: 14 December 2026\n\n# Monotile kirigami\n\n- Hugo Hiu Chak Cheng<sup>1</sup> & \n- Gary P. T. Choi ORCID: orcid.org/0000-0001-5407-9111<sup>1</sup>\n\n npj Metamaterials volume 2, Article number: 39 (2026) Cite this article \n\n## Abstract\n\nKirigami, the art of paper cutting, has been widely used in the modern design of mechanical metamaterials. In recent years, many kirigami-based metamaterials have been designed based on different planar tiling patterns and applied to different science and engineering problems. However, it is natural to ask whether one can create deployable kirigami structures based on the simplest forms of tilings, namely the monotile patterns. In this work, we answer this question by proving the existence of periodic and aperiodic monotile kirigami structures via explicit constructions. In particular, we present a comprehensive collection of periodic monotile kirigami structures covering all 17 wallpaper groups and aperiodic monotile kirigami structures covering various quasicrystal patterns as well as polykite tilings. We further perform theoretical and computational analyses of monotile kirigami patterns in terms of their shape and size changes under deployment. Altogether, our work paves a new way for the design and analysis of a wider range of shape-morphing metamaterials.\n\n## Introduction\n\nKirigami, the traditional paper-cutting art, has inspired the design of many modern mechanical metamaterials<sup>1, 2, 3, 4, 5</sup>. In particular, by introducing cuts on a sheet of material, one"
+      },
+      {
+        "title": "Operator Language Model: a world model of PDEs with the precision of numerical solvers",
+        "url": "https://arxiv.org/html/2612.22806",
+        "published_date": "2026-12-14T17:57:26.000Z",
+        "text": "# Operator Language Model: a world model of PDEs with the precision of numerical solvers\n\narXiv:2612.22806. cs.LG, cs.AI, cs.NA, math.NA, physics.comp-ph. Submitted 2026-12-14.\n\n## Details\n\n- License: http://arxiv.org/licenses/nonexclusive-distrib/1.0/\n\n## Abstract\n\nPartial differential equations (PDEs) express the laws of nature, which reach us in many forms: written descriptions, sparse measurements, and example solutions. Obtaining PDE solutions from these forms requires experts or large language models (LLMs) to write dedicated code for every problem, a costly and error-prone process. Here we introduce the operator language model (OLM), a world model of PDEs that obtains solutions across 30 families of equations directly from written descriptions, sparse measurements, or a few examples. Trained under a joint-embedding predictive architecture (JEPA), OLM learns an operator latent space that organizes itself by the characteristics of the equations without any labels. Since this space identifies the governing equation of each problem, OLM operates as a predictor-corrector: it returns a fast prediction, which a classical solver then corrects by imposing the identified equation, lowering the error from a few percent to as low as $10^{-11}$. This scheme can be read as a Bayesian update, in which the operator latent space is the prior over PDEs and the solver gives the posterior. As a result, OLM reaches solver precision at a small fraction of the time and cost of frontier LLM agents, identifies the equation even when it changes in time, recovers coupled fields that were never"
+      },
+      {
+        "title": "Science’s 2026 Breakthrough of the Year: AI transforms math | Science | AAAS",
+        "url": "https://www.science.org/content/article/breakthrough-2026",
+        "published_date": "2026-12-17T00:00:00.000Z",
+        "text": "Science’s 2026 Breakthrough of the Year: AI transforms math | Science | AAAS\n\nBreakthrough of the year\n\n- 17 Dec 2026 \n- 2:00 PM ET\n\n (Illustration) Adrià Voltà; (Animation) Belirium \n\nA version of this story appeared in Science, Vol 394, Issue 6830. Download PDF\n\n## 2026 Breakthrough of the year\n\n### Math’s metamorphosis\n\n The AI revolution in math is Science’s 2026 Breakthrough of the Year \n\n By Tom Howarth \n\nWatching artificial intelligence (AI) learn math has been a bit like watching a child grow up. Only a few years ago, chatbots couldn’t reliably count the Rs in the word “strawberry.” In 2024, a Google DeepMind system earned a silver medal–level score at the International Mathematical Olympiad, an elite contest for high school students. A year later, models won gold, writing proofs in plain English. This year, the prodigy left school, skipped college, and began to upend the field.\n\nIt’s undeniable that AI has now arrived at the frontier of research math. Although impressive results came thick and fast from the year’s beginning, September marked the start of a blizzard of landmark proofs. OpenAI claimed to have solved the Navier-Stokes problem, one of seven $1 million Millennium Prize Problems. Next, it dumped 722 AI-generated manuscripts onto the internet in a single evening, with results ranging from Ph.D. project fodder to major breakthroughs. Soon after, OpenAI and Anthropic independently reported a refutation of the exponential time hypothesis (ETH), a 27-year-old pillar of theoretical computer science, among other results. All of that in just 48 days.\n\nAlone, suc"
+      },
+      {
+        "title": "Mechanically assisted symmetry reconstruction for extraordinary piezoelectricity | Science",
+        "url": "https://www.science.org/doi/10.1126/science.aeg6262",
+        "published_date": "2026-12-10T00:00:00.000Z",
+        "text": "# Mechanically assisted symmetry reconstruction for extraordinary piezoelectricity\n\nScience. Published: 2026-12-10. 2 citations.\n\n## Identifiers\n\n- DOI: https://doi.org/10.1126/science.aeg6262\n- DOI: https://doi.org/10.48550/arxiv.2603.00740\n- arXiv: 2603.00740\n- PMID: 43165661\n\n## Abstract\n\nActive crystal symmetry and phase control in relaxor ferroelectrics were achieved through mechanically assisted poling guided by thermodynamics and phase-field modeling. This approach yielded extraordinary piezoelectric coefficients (about 5000 and 11,700 picometers per volt at 24° and 54°C, respectively), together with approximately 65% optical transmittance in a classic relaxor ferroelectric, Pb(Mg1/3Nb2/3)O3-PbTiO3. Mechanical suppression of undesirable phases stabilized a reconstructed symmetry with highly ordered domains, as verified by multiple characterization techniques. The strategy was validated across several distinct ferroelectric systems. To demonstrate its practical utility, we fabricated a transparent, dual-modal, wearable sensor integrating continuous blood pressure monitoring through piezoelectricity with photoplethysmographic peripheral oxygen saturation detection, enabling high-fidelity physiological tracking.\n\n## Authors\n\n- Jinhui Fan (Harbin Institute of Technology): h-index 14\n- Xiaoyan Lu (Harbin Institute of Technology): h-index 1; corresponding author\n- Chonghe Wang (Peking University): h-index 18\n- Yunpeng Ma (State Key Laboratory of New Ceramics and Fine Processing)\n- Zijian Hong (State Key Laboratory of Silicon Materials): h-index 45\n- Yuzhao Qi (Harbin Insti"
+      },
+      {
+        "title": "Proving Order Exists in Multidimensional Chaos\n     - \n    \n    www.caltech.edu",
+        "url": "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos",
+        "published_date": "2026-12-05T01:04:00.000Z",
+        "text": "Proving Order Exists in Multidimensional Chaos - www.caltech.edu\n\n# Proving Order Exists in Multidimensional Chaos \n\n December 04, 2026 \n\n Antoine Song and his colleagues solve math's decades-old convexity conjecture \n\nIn the mathematical equivalent of finding a nugget of gold in a pile of pebbles, a Caltech-led team of mathematicians has solved a complex mathematical problem known as Talagrand's convexity conjecture.\n\nThe math problem—first proposed in the 1990s by Michel Talagrand, a French mathematician who later won the Abel Prize, one of math's most prestigious awards—involves repeatedly adding up a large set of points with the goal of finding at least one large convex shape inside the sum. In math, a convex shape is one in which a line connecting two points in the set, or shape, remains in the set. A full moon is convex, for example, but a crescent moon is not because a line connecting the tips of the crescent would go outside the moon. Cubes, ellipsoids, and other roundish shapes are also convex.\n\nTo a mathematician, a random large set of points has little structure, whereas a convex set has a lot. So, the fact that one can sift through large sets to find \"gold\"—the convex set—is quite surprising.\n\n\"The problem is to find regularity inside potentially very irregular large sets,\" says Professor of Mathematics Antoine Song, the principal mathematician behind the new solution to Talagrand's conjecture. Song worked on the problem with his graduate student Dongming (Merrick) Hua, in addition to Stefan Tudose, a graduate student at Princeton University. Their results have "
+      },
+      {
+        "title": "Chow rings and Hodge theory of Bruhat intervals",
+        "url": "https://arxiv.org/abs/2612.10756",
+        "published_date": "2026-12-07T10:10:31.000Z",
+        "text": "# Chow rings and Hodge theory of Bruhat intervals\n\narXiv:2612.10756. math.CO, math.AG, math.RT. Submitted 2026-12-07. Latest version v2, 2026-12-16.\n\n## Details\n\n- License: http://arxiv.org/licenses/nonexclusive-distrib/1.0/\n\n## Abstract\n\nWe compute an explicit presentation for the equivariant cohomology of the Chow quotient of a closed Richardson variety by the principal one-parameter subgroup. The divisor generators are indexed by the elements of the corresponding open Bruhat interval. We then introduce the equivariant Chow ring of a Bruhat interval in an arbitrary Coxeter system and prove that it is Cohen--Macaulay by constructing a homogeneous basis indexed by paths in the Bruhat graph. The Hilbert series of its Artinian reduction, which we call the Chow ring of a Bruhat interval, is the Coxeter Chow polynomial introduced by Ferroni, Matherne, and Vecchi. As a byproduct, we deduce the combinatorial invariance of the Coxeter Chow polynomials of Bruhat intervals, or equivalently, the combinatorial invariance of the Kazhdan--Lusztig polynomials. Furthermore, we prove that the Chow ring of a Bruhat interval in an arbitrary Coxeter system satisfies Poincar\\'e duality, the hard Lefschetz theorem, and the Hodge--Riemann relations.\n\n## Authors\n\nYibo Gao, Tao Gui, Shixuan Zeng, Shanwei Zhang\n\n## Versions\n\n- v1: 2026-12-07\n- v2: 2026-12-16\n\n---\n\nFull text of v2.\n\n## Abstract.\n\nWe compute an explicit presentation for the equivariant cohomology of the Chow quotient of a closed Richardson variety by the principal one-parameter subgroup. The divisor generators are indexed by the elem"
+      },
+      {
+        "title": "Multiplicative decomposition theorem via deformation quantizations",
+        "url": "https://arxiv.org/html/2612.10076",
+        "published_date": "2026-12-06T22:46:52.000Z",
+        "text": "# Multiplicative decomposition theorem via deformation quantizations\n\narXiv:2612.10076. math.AG. Submitted 2026-12-06.\n\n## Details\n\n- License: http://creativecommons.org/licenses/by/4.0/\n\n## Abstract\n\nIn this paper, we study the interaction between the decomposition theorem and cup-product for abelian fibrations. For dualizable abelian fibrations, we introduce a purity condition for the convolution object and prove it implies the existence of a multiplicative decomposition. This provides a framework unifying abelian schemes and Lagrangian fibrations. For many Lagrangian fibrations, using techniques from deformation quantization in noncommutative geometry, we prove convolution purity and thus construct a multiplicative decomposition. Our applications include the following. (a) We prove that the cohomology of the compactified Jacobian associated with a planar singularity is a bigraded algebra splitting the perverse filtration, confirming a conjecture of Maulik-Yun. (b) We show that distinct fine compactified Jacobians associated with a locally planar reduced curve share isomorphic cohomology rings, confirming a conjecture of Bae-Maulik-Shen-Yin. (c) We give an explicit presentation of the compactified Jacobian associated with a homogeneous singularity, confirming and enhancing a conjecture of Oblomkov-Yun.\n\n## Authors\n\nDavesh Maulik, Junliang Shen, Qizheng Yin\n\n## Versions\n\n- v1: 2026-12-06\n\n---\n\nFull text of v1.\n\n## 0. Introduction\n\nThroughout, we work over the complex numbers ${\\mathbb{C}}$.\n\n### 0.1. Multiplicative decomposition theorem\n\nLet $X,Y$ be connected complex mani"
+      }
+    ],
+    "excluded_recent_topics": [
+      "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | https://www.nature.com/articles/s41567-026-03537-4",
+      "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | https://www.science.org/doi/full/10.1126/sciadv.adw1292",
+      "अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | https://pmc.ncbi.nlm.nih.gov/articles/PMC13450700/",
+      "शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | https://pmc.ncbi.nlm.nih.gov/articles/PMC13850554/",
+      "खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | https://www.nature.com/articles/s41467-026-80236-x",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | https://www.nature.com/articles/s44271-026-00592-8",
+      "तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | https://www.science.org/doi/10.1126/science.aeg9760 | https://www.nature.com/articles/d41586-026-03983-3",
+      "अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | https://www.nature.com/articles/s41467-026-80657-8",
+      "जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | https://www.nature.com/articles/s41522-026-01194-2",
+      "धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | https://pure.kaist.ac.kr/en/publications/photoelectrocatalytic-plastic-upcycling-for-biocatalytic-cosub2su/",
+      "सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | https://www.nature.com/articles/s41467-026-79967-8",
+      "कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | https://www.nature.com/articles/s41928-026-01755-5",
+      "बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | https://pubmed.ncbi.nlm.nih.gov/43197851/",
+      "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | https://www.nature.com/articles/s41563-026-02805-1",
+      "मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | https://www.pnas.org/doi/full/10.1073/pnas.2610278123",
+      "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | https://www.nature.com/articles/s41467-026-81180-6",
+      "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | https://www.nature.com/articles/s41598-026-80608-9",
+      "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg",
+      "तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | https://www.nature.com/articles/s41550-026-03022-1",
+      "समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | https://www.nature.com/articles/s41467-026-79807-9",
+      "बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | https://www.nature.com/articles/s43588-026-01089-4",
+      "बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/",
+      "मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | https://www.science.org/doi/10.1126/sciadv.aef9922"
+    ],
+    "selected_branch": {
+      "science_branch_id": "formal_sciences",
+      "science_branch": "औपचारिक विज्ञान",
+      "science_subbranch_group": "mathematics",
+      "science_subbranch": "ज्यामिति"
+    },
+    "model_review": {
+      "supported_findings": [
+        "Bin Guo, Lei Hou, and Song-Yan Xie proved the Green-Griffiths-Lang conjecture for smooth complex projective surfaces of general type, showing that the images of all nonconstant entire curves form a finite union of rational and elliptic curves (https://arxiv.org/abs/2612.24584, published 2026-12-15).",
+        "Antoine Song, Dongming (Merrick) Hua, and Stefan Tudose solved Talagrand's convexity conjecture, proving regularity inside random large sets of points (https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos, published 2026-12-05)."
+      ],
+      "uncertain_or_unverified": [
+        "Claims regarding AI systems solving the Navier-Stokes problem or dumping 722 AI-generated manuscripts in a single evening as reported in the Science article (https://www.science.org/content/article/breakthrough-2026) depend on journalistic reporting of OpenAI/Anthropic claims and lack independent peer-reviewed verification in the primary text."
+      ],
+      "source_quality_notes": [
+        "The source arXiv:2612.24584 is a preprint with 0 citations and has not undergone formal journal peer review yet.",
+        "The Caltech news release provides a summary of mathematical research but lacks full formal technical proofs in the text itself."
+      ],
+      "contradictions": [],
+      "safe_topic_angle": "Recent developments in algebraic geometry and geometric analysis, specifically focusing on proofs of conjectures like the Green-Griffiths-Lang conjecture and Talagrand's convexity conjecture based on preprints and institutional announcements from December 2026.",
+      "model_used": "gemini-3.5-flash-lite"
+    }
+  },
+  "visual_plan": {
+    "topic": "Talagrand's convexity conjecture solved in multidimensional chaos",
+    "title": "गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम",
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "क्या आप जानते हैं कि क्या बहुत बड़े और बिखरे हुए गणितीय आंकड़ों के बीच भी कोई छिपा हुआ क्रम या नियम हो सकता है जिसे ढूंढना असंभव माना जाता था?",
+        "article_screenshot_collage": [
+          "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+        ],
+        "shots": [
+          {
+            "shot_id": "shot_1_1",
+            "script_text": "क्या आप जानते हैं कि क्या बहुत बड़े और बिखरे हुए",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "A dark 3D space filled with chaotic, random glowing dots and data points swirling around randomly.",
+            "search_queries": [
+              "chaotic random data points",
+              "scattered abstract nodes",
+              "multidimensional chaos visual"
+            ],
+            "preferred_sources": [
+              "Caltech News",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "abstract chaos animation",
+              "random particle cloud"
+            ],
+            "motion": "Fast zoom-in through a chaotic cloud of glowing points.",
+            "overlay_text": "बिखरे हुए गणितीय आंकड़े",
+            "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic shot of a dark space filled with chaotic, random glowing dots and data points swirling around randomly in a vast multidimensional void. The foreground features scattered tiny cyan particles, the midground displays a dense turbulent cloud of disorganized white nodes, and the background is a smooth matte dark slate gray gradient surface. The lighting is simple, even, and shadowless, illuminating the chaotic motion evenly across the frame. The color palette relies on muted dark blues, soft cyan highlights, and pale gray matte surfaces. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_1_2",
+            "script_text": "गणितीय आंकड़ों के बीच भी कोई छिपा हुआ क्रम या नियम हो सकता है जिसे ढूंढना असंभव माना जाता था?",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "An illustrative image showing random points slowly aligning into a subtle geometric grid structure.",
+            "search_queries": [
+              "hidden mathematical pattern",
+              "order in chaos abstract",
+              "geometric order discovery"
+            ],
+            "preferred_sources": [
+              "Caltech News"
+            ],
+            "fallback_queries": [
+              "geometric alignment abstract",
+              "structured nodes graph"
+            ],
+            "motion": "Pan right revealing structure emerging from random dots.",
+            "overlay_text": "छिपा हुआ क्रम",
+            "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic shot showing random glowing points slowly aligning into a subtle geometric grid structure against a dark matte background. The foreground has fading unstructured particles, the midground features glowing nodes snapping into neat intersecting grid lines, and the background consists of a clean matte navy plane. The lighting is flat, even, and explanatory, highlighting the emergence of order without harsh shadows. The color palette uses matte navy blue, clean white geometric structures, and soft amber accents for the aligning grid. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "chaotic random data points",
+        "alternate_search_queries": [
+          "scattered abstract nodes",
+          "multidimensional chaos visual"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "गणितज्ञों की एक टीम ने इस दशकों पुरानी पहेली को सुलझा लिया है और एक बहुत बड़ी सफलता हासिल की है।",
+        "article_screenshot_collage": [
+          "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+        ],
+        "shots": [
+          {
+            "shot_id": "shot_2_1",
+            "script_text": "गणितज्ञों की एक टीम ने इस दशकों पुरानी पहेली को सुलझा लिया है",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Portrait of mathematicians working together on complex chalkboard equations in a university lab.",
+            "search_queries": [
+              "mathematicians working on chalkboard",
+              "research team equations",
+              "caltech math researchers"
+            ],
+            "preferred_sources": [
+              "Caltech News",
+              "University Press"
+            ],
+            "fallback_queries": [
+              "scientists solving equation",
+              "math research group"
+            ],
+            "motion": "Subtle zoom in on the researchers.",
+            "overlay_text": "दशकों पुरानी पहेली",
+            "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic portrait of mathematicians working together on complex chalkboard equations in a university lab setting. The foreground displays minimalist desk outlines, the midground features stylized 3D illustrative figures of researchers collaborating near a large matte blackboard covered in abstract mathematical curves, and the background is a neutral matte gray laboratory wall. The lighting is bright, even, and diffuse, casting no harsh shadows. The color palette is restrained, featuring slate gray, muted wood tones, and soft chalk-white lines. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_2_2",
+            "script_text": "और एक बहुत बड़ी सफलता हासिल की है।",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Close-up shot of mathematical proofs and symbols glowing on a dark screen or chalkboard.",
+            "search_queries": [
+              "complex math formulas glowing",
+              "math breakthrough equations",
+              "advanced calculus proof"
+            ],
+            "preferred_sources": [
+              "Caltech News"
+            ],
+            "fallback_queries": [
+              "math symbols animation",
+              "scientific equations background"
+            ],
+            "motion": "Tilt down along complex mathematical equations.",
+            "overlay_text": "बड़ी सफलता",
+            "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic close-up shot of mathematical proofs and symbols glowing softly on a dark screen or chalkboard surface. The foreground shows crisp edge details of abstract algebraic curves, the midground exhibits dense layers of mathematical symbols glowing in soft cyan, and the background is a matte dark blue plane. The lighting is even and completely shadowless, designed for maximum clarity. The color palette is strictly restrained to deep navy blue, matte black, and glowing cyan white lines. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "mathematicians working on chalkboard",
+        "alternate_search_queries": [
+          "research team equations",
+          "caltech math researchers"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "यह खोज फ्रांसीसी गणितज्ञ मिशेल तालाग्रैंड द्वारा नब्बे के दशक में रखी गई एक प्रसिद्ध गणितीय परिकल्पना से जुड़ी हुई है।",
+        "article_screenshot_collage": [
+          "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+        ],
+        "shots": [
+          {
+            "shot_id": "shot_3_1",
+            "script_text": "यह खोज फ्रांसीसी गणितज्ञ मिशेल तालाग्रैंड द्वारा",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Archival photo or portrait representation of mathematician Michel Talagrand.",
+            "search_queries": [
+              "Michel Talagrand mathematician",
+              "Abel prize winner Talagrand",
+              "French mathematician portrait"
+            ],
+            "preferred_sources": [
+              "Wikimedia Commons",
+              "Caltech News"
+            ],
+            "fallback_queries": [
+              "mathematician portrait",
+              "science award winner"
+            ],
+            "motion": "Static framing with gentle light sweep across the portrait.",
+            "overlay_text": "मिशेल तालाग्रैंड",
+            "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic portrait representation of a mathematician inspired by historical archives, rendered in a clean geometric 3D style. The foreground features a minimalist desk surface with a matte finish, the midground displays a stylized 3D bust of a scholar with neutral expression against a plain background, and the background is a flat matte charcoal wall. The lighting is soft, even, and omnidirectional with zero even explanatory lighting. The color palette uses muted charcoal, soft beige, and understated navy tones. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_3_2",
+            "script_text": "नब्बे के दशक में रखी गई एक प्रसिद्ध गणितीय परिकल्पना से जुड़ी हुई है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Vintage 1990s style digital clock or abstract retro computer interface overlaying math equations.",
+            "search_queries": [
+              "1990s mathematics abstract",
+              "retro computer math grid",
+              "historical mathematical conjecture"
+            ],
+            "preferred_sources": [
+              "Caltech News"
+            ],
+            "fallback_queries": [
+              "retro tech grid",
+              "vintage science interface"
+            ],
+            "motion": "Slow horizontal pan across a retro-styled grid.",
+            "overlay_text": "नब्बे का दशक",
+            "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic shot of a vintage 1990s style digital clock and abstract retro computer interface overlaying mathematical equations. The foreground features minimalist pixelated grid lines, the midground shows a clean 3D render of retro computer housing combined with mathematical curves, and the background is a solid matte dark teal plane. The lighting is simple, even, and shadowless. The color palette utilizes muted teal, pale amber digital accents, and matte gray surfaces. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "Michel Talagrand mathematician",
+        "alternate_search_queries": [
+          "Abel prize winner Talagrand",
+          "French mathematician portrait"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "इस जटिल समस्या में गणितज्ञों का उद्देश्य यादृच्छिक बिंदुओं के विशाल समूहों को बार-बार जोड़कर उनके भीतर किसी बड़े समतल या उत्तल आकार को खोजना था।",
+        "article_screenshot_collage": [
+          "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+        ],
+        "shots": [
+          {
+            "shot_id": "shot_4_1",
+            "script_text": "इस जटिल समस्या में गणितज्ञों का उद्देश्य यादृच्छिक बिंदुओं के विशाल समूहों को बार-बार जोड़कर",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Animation showing random points connecting with lines in a complex multidimensional network.",
+            "search_queries": [
+              "random points connecting lines",
+              "multidimensional point cloud network",
+              "geometric summation animation"
+            ],
+            "preferred_sources": [
+              "Caltech News",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "network connecting dots",
+              "complex geometric nodes"
+            ],
+            "motion": "Rotating 3D camera view around connecting point clusters.",
+            "overlay_text": "बिंदुओं के विशाल समूह",
+            "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic animation showing random points connecting with thin lines in a complex multidimensional network. The foreground contains floating scattered data debris, the midground features an intricate web of interconnected glowing nodes forming multidimensional clusters, and the background is a dark matte indigo backdrop. The lighting is flat, even, and explanatory with no educational lens effects. The color palette consists of deep indigo, soft white connection lines, and pale blue nodes. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_4_2",
+            "script_text": "उनके भीतर किसी बड़े समतल या उत्तल आकार को खोजना था।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "3D render of a convex geometric shape like an ellipsoid emerging from a cloud of disorganized particles.",
+            "search_queries": [
+              "convex shape geometry 3d",
+              "ellipsoid form abstract",
+              "convexity conjecture visualization"
+            ],
+            "preferred_sources": [
+              "Caltech News"
+            ],
+            "fallback_queries": [
+              "geometric solid shape",
+              "convex polygon render"
+            ],
+            "motion": "Slow rotation of the convex solid shape.",
+            "overlay_text": "उत्तल आकार",
+            "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic render of a smooth convex geometric shape like an ellipsoid emerging from a cloud of disorganized particles. The foreground shows fading grey particle dust, the midground features a solid, smooth golden-yellow ellipsoid cleanly cutting through the particle cloud, and the background is a matte dark navy void. The lighting is even and diffused across all surfaces, ensuring clear visibility of the convex form. The color palette features matte dark navy, soft grey, and warm golden yellow. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "random points connecting lines",
+        "alternate_search_queries": [
+          "multidimensional point cloud network",
+          "geometric summation animation"
+        ]
+      },
+      {
+        "scene_no": 5,
+        "narration_excerpt": "गणित की भाषा में एक ऐसे आकार को उत्तल कहा जाता है जिसके किन्हीं भी दो बिंदुओं को मिलाने वाली सीधी रेखा हमेशा उसी दायरे के भीतर ही रहती है।",
+        "article_screenshot_collage": [
+          "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+        ],
+        "shots": [
+          {
+            "shot_id": "shot_5_1",
+            "script_text": "गणित की भाषा में एक ऐसे आकार को उत्तल कहा जाता है",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Clean geometric diagram demonstrating a convex shape (like a sphere) with a straight line connecting two interior points staying completely inside.",
+            "search_queries": [
+              "convex shape diagram math",
+              "convexity geometric definition",
+              "convex vs concave shape geometry"
+            ],
+            "preferred_sources": [
+              "Caltech News",
+              "Math textbook source"
+            ],
+            "fallback_queries": [
+              "geometry diagram convex",
+              "math shape illustration"
+            ],
+            "motion": "Static clean shot with highlight on the interior line segment.",
+            "overlay_text": "उत्तल आकार की परिभाषा",
+            "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic clean geometric diagram demonstrating a convex shape like a sphere with a straight line connecting two interior points staying completely inside. The foreground features clean framing space, the midground displays a translucent matte sphere with a bright contrasting internal straight line segment, and the background is a solid matte light gray plane. The lighting is bright, even, and shadowless. The color palette is minimal, utilizing matte light gray, translucent cyan, and a bold coral red interior line. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_5_2",
+            "script_text": "जिसके किन्हीं भी दो बिंदुओं को मिलाने वाली सीधी रेखा हमेशा उसी दायरे के भीतर ही रहती है।",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Interactive animation of a line moving across a smooth convex ellipsoid, showing the segment staying entirely inside.",
+            "search_queries": [
+              "line inside convex shape animation",
+              "convexity math demonstration",
+              "geometric line segment interior"
+            ],
+            "preferred_sources": [
+              "Caltech News"
+            ],
+            "fallback_queries": [
+              "geometry animation line inside",
+              "shape interior line"
+            ],
+            "motion": "Smooth rotation highlighting the interior line segment.",
+            "overlay_text": "दायरे के भीतर रेखा",
+            "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic interactive animation view of a line moving across a smooth convex ellipsoid, showing the segment staying entirely inside the solid shape. The foreground has subtle alignment vectors, the midground presents a clean matte ellipsoid with an internal moving line segment highlighted clearly, and the background is a matte neutral gray canvas. The lighting is uniform and shadowless for clarity. The color palette includes matte gray, soft white, and vibrant teal for the active interior segment. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "convex shape diagram math",
+        "alternate_search_queries": [
+          "convexity geometric definition",
+          "convex vs concave shape geometry"
+        ]
+      },
+      {
+        "scene_no": 6,
+        "narration_excerpt": "हालांकि सामान्य तौर पर बेतरतीब बिंदुओं के किसी भी बड़े सेट में कोई खास ढांचा या नियमितता नजर नहीं आती है।",
+        "article_screenshot_collage": [
+          "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+        ],
+        "shots": [
+          {
+            "shot_id": "shot_6_1",
+            "script_text": "हालांकि सामान्य तौर पर बेतरतीब बिंदुओं के किसी भी बड़े सेट में",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "A dense, completely chaotic scatter plot of gray and red dots with zero visible pattern or order.",
+            "search_queries": [
+              "random scatter plot chaos",
+              "unstructured data points",
+              "chaotic particle cloud"
+            ],
+            "preferred_sources": [
+              "Caltech News",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "scattered dots abstract",
+              "random data particles"
+            ],
+            "motion": "Jittery, random camera movement over the chaotic cloud.",
+            "overlay_text": "बेतरतीब बिंदु",
+            "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic scatter plot of dense, completely chaotic gray and red dots with zero visible pattern or order. The foreground features scattered individual points, the midground displays a high-density cloud of disordered gray dots interspersed with random red points, and the background is a flat matte black plane. The lighting is flat and even across the entire scatter field. The color palette is restricted to matte black, neutral gray, and flat muted red. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_6_2",
+            "script_text": "कोई खास ढांचा या नियमितता नजर नहीं आती है।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "A close-up view of a messy cluster of random data nodes showing high entropy and disorder.",
+            "search_queries": [
+              "high entropy data chaos",
+              "disordered network nodes",
+              "unstructured random set"
+            ],
+            "preferred_sources": [
+              "Caltech News"
+            ],
+            "fallback_queries": [
+              "disorganized data points",
+              "messy graph nodes"
+            ],
+            "motion": "Slow zoom out to show the complete lack of structure.",
+            "overlay_text": "कोई नियमितता नहीं",
+            "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic close-up view of a messy cluster of random data nodes showing high entropy and disorder. The foreground features out-of-focus solitary data specks, the midground shows a jagged, highly irregular clump of intersecting lines and random nodes, and the background is a dark matte charcoal surface. The lighting is even and completely shadowless. The color palette consists of dark charcoal, pale gray, and muted rust orange dots. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "random scatter plot chaos",
+        "alternate_search_queries": [
+          "unstructured data points",
+          "chaotic particle cloud"
+        ]
+      },
+      {
+        "scene_no": 7,
+        "narration_excerpt": "इसके बावजूद नई रिसर्च में वैज्ञानिकों ने साबित कर दिखाया है कि इस तरह की विशाल अव्यवस्था के भीतर भी एक निश्चित और सुंदर गणितीय क्रम मौजूद होता है।",
+        "article_screenshot_collage": [
+          "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+        ],
+        "shots": [
+          {
+            "shot_id": "shot_7_1",
+            "script_text": "इसके बावजूद नई रिसर्च में वैज्ञानिकों ने साबित कर दिखाया है",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Transition animation where chaotic dots suddenly snap into a glowing, beautiful geometric symmetry.",
+            "search_queries": [
+              "chaos to order transition animation",
+              "symmetry emerging from random points",
+              "mathematical order discovered"
+            ],
+            "preferred_sources": [
+              "Caltech News",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "abstract order animation",
+              "geometric transformation"
+            ],
+            "motion": "Fast transition from chaos to structured geometry.",
+            "overlay_text": "अव्यवस्था के भीतर क्रम",
+            "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic transition animation where chaotic dots suddenly snap into a glowing, beautiful geometric symmetry. The foreground shows dispersing chaotic debris, the midground reveals precise symmetrical polygons snapping into alignment, and the background is a clean matte deep blue plane. The lighting is uniform, flat, and explanatory. The color palette uses deep matte blue, clean white geometry, and soft cyan alignment flashes. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_7_2",
+            "script_text": "कि इस तरह की विशाल अव्यवस्था के भीतर भी एक निश्चित और सुंदर गणितीय क्रम मौजूद होता है।",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "A glowing, highly intricate multidimensional geometric lattice representing hidden order in complex data.",
+            "search_queries": [
+              "multidimensional geometric lattice",
+              "complex mathematical symmetry",
+              "structured crystal geometry"
+            ],
+            "preferred_sources": [
+              "Caltech News"
+            ],
+            "fallback_queries": [
+              "geometric lattice structure",
+              "abstract mathematical beauty"
+            ],
+            "motion": "Gentle 3D rotation showcasing the intricate lattice.",
+            "overlay_text": "सुंदर गणितीय क्रम",
+            "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic showing a glowing, highly intricate multidimensional geometric lattice representing hidden order in complex data. The foreground features minimalist grid guidelines, the midground displays a complex recursive polyhedral lattice structure with matte surfaces, and the background is a solid matte dark indigo field. The lighting is even, diffuse, and shadowless. The color palette is clean, featuring dark indigo, matte white surfaces, and glowing soft blue edges. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "chaos to order transition animation",
+        "alternate_search_queries": [
+          "symmetry emerging from random points",
+          "mathematical order discovered"
+        ]
+      },
+      {
+        "scene_no": 8,
+        "narration_excerpt": "शोधकर्ताओं ने जटिल गणनाओं के जरिए यह सिद्ध किया कि अव्यवस्थित बिंदुओं के विशाल ढेर में से एक व्यवस्थित और खास संरचना को बाहर निकाला जा सकता है।",
+        "article_screenshot_collage": [
+          "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+        ],
+        "shots": [
+          {
+            "shot_id": "shot_8_1",
+            "script_text": "शोधकर्ताओं ने जटिल गणनाओं के जरिए यह सिद्ध किया",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Advanced algorithmic calculations scrolling across a dark screen with geometric wireframes highlighting specific zones.",
+            "search_queries": [
+              "complex mathematical calculations screen",
+              "algorithm wireframe analysis",
+              "scientific computing visualization"
+            ],
+            "preferred_sources": [
+              "Caltech News",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "code and math calculations",
+              "data analysis screen"
+            ],
+            "motion": "Pan up through glowing computational layers.",
+            "overlay_text": "जटिल गणनाएँ",
+            "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic showing advanced algorithmic calculations scrolling across a dark screen with geometric wireframes highlighting specific zones. The foreground features faint grid lines, the midground displays stacked layers of transparent computational planes and wireframe polyhedra, and the background is a matte dark slate background. The lighting is flat, even, and shadowless. The color palette consists of matte slate, clean white lines, and muted cyan highlights. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_8_2",
+            "script_text": "कि अव्यवस्थित बिंदुओं के विशाल ढेर में से एक व्यवस्थित और खास संरचना को बाहर निकाला जा सकता है।",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "An isolated, perfectly structured golden convex polyhedron standing out from a dark background of tiny grey debris dots.",
+            "search_queries": [
+              "structured shape from chaos image",
+              "golden polyhedron isolated",
+              "geometric structure extraction"
+            ],
+            "preferred_sources": [
+              "Caltech News"
+            ],
+            "fallback_queries": [
+              "geometric shape gold render",
+              "structured crystal form"
+            ],
+            "motion": "Slow zoom in on the golden polyhedron.",
+            "overlay_text": "खास संरचना",
+            "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic of an isolated, perfectly structured golden convex polyhedron standing out clearly from a dark background of tiny grey debris dots. The foreground features scattered tiny grey matte dots, the midground presents a flawless matte golden polyhedron with crisp clean edges, and the background is a solid matte dark gray plane. The lighting is even, diffuse, and shadowless. The color palette utilizes matte dark gray, tiny grey specks, and a rich matte golden yellow. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "complex mathematical calculations screen",
+        "alternate_search_queries": [
+          "algorithm wireframe analysis",
+          "scientific computing visualization"
+        ]
+      },
+      {
+        "scene_no": 9,
+        "narration_excerpt": "यह नई सफलता न केवल शुद्ध गणित के क्षेत्र में एक बहुत बड़ा मील का पत्थर साबित हुई है बल्कि भविष्य में जटिल डेटा विश्लेषण और सैद्धांतिक अनुसंधान के कई नए रास्ते भी खोलती है.",
+        "article_screenshot_collage": [
+          "https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos"
+        ],
+        "shots": [
+          {
+            "shot_id": "shot_9_1",
+            "script_text": "यह नई सफलता न केवल शुद्ध गणित के क्षेत्र में एक बहुत बड़ा मील का पत्थर साबित हुई है",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "A futuristic digital dashboard showing interconnected nodes and data streams flowing seamlessly.",
+            "search_queries": [
+              "futuristic data analytics dashboard",
+              "complex data streams network",
+              "advanced research visualization"
+            ],
+            "preferred_sources": [
+              "Caltech News",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "digital data network",
+              "futuristic tech background"
+            ],
+            "motion": "Forward tracking shot through glowing data corridors.",
+            "overlay_text": "मील का पत्थर",
+            "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic futuristic digital dashboard showing interconnected nodes and data streams flowing seamlessly. The foreground has clean geometric boundary lines, the midground displays a structured network of nodes and connecting pathways rendered in matte surfaces, and the background is a flat matte deep blue canvas. The lighting is uniform, bright, and shadowless. The color palette features matte deep blue, clean white nodes, and soft teal data streams. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_9_2",
+            "script_text": "बल्कि भविष्य में जटिल डेटा विश्लेषण और सैद्धांतिक अनुसंधान के कई नए रास्ते भी खोलती है।",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "A vibrant digital landscape of geometric pathways and light bridges extending into the horizon, symbolizing future research paths.",
+            "search_queries": [
+              "future research pathways abstract",
+              "scientific discovery horizon",
+              "advanced theoretical science concept"
+            ],
+            "preferred_sources": [
+              "Caltech News"
+            ],
+            "fallback_queries": [
+              "futuristic science horizon",
+              "abstract technology pathways"
+            ],
+            "motion": "Slow forward zoom into the luminous horizon.",
+            "overlay_text": "नए रास्ते",
+            "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic vibrant digital landscape of geometric pathways and light bridges extending into a clean horizon, symbolizing future research paths. The foreground features a structured starting platform made of matte blocks, the midground displays receding geometric pathways and ascending lattice bridges, and the background is a clean matte horizon line. The lighting is flat, even, and shadowless across the entire scene. The color palette utilizes matte indigo, clean white paths, and soft amber horizon highlights. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "futuristic data analytics dashboard",
+        "alternate_search_queries": [
+          "complex data streams network",
+          "advanced research visualization"
+        ]
+      }
+    ],
+    "image_search_queries": [
+      "hidden mathematical pattern",
+      "mathematicians working on chalkboard",
+      "Michel Talagrand mathematician",
+      "convex shape geometry 3d",
+      "convex shape diagram math",
+      "high entropy data chaos",
+      "multidimensional geometric lattice",
+      "structured shape from chaos image",
+      "future research pathways abstract"
+    ],
+    "video_search_queries": [
+      "chaotic random data points",
+      "complex math formulas glowing",
+      "1990s mathematics abstract",
+      "random points connecting lines",
+      "line inside convex shape animation",
+      "random scatter plot chaos",
+      "chaos to order transition animation",
+      "complex mathematical calculations screen",
+      "futuristic data analytics dashboard"
+    ],
+    "fallback_search_queries": [],
+    "model_used": "gemini-3.5-flash-lite",
+    "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Maintain a consistent matte color palette across all scenes with deep navy and slate grey backgrounds, accented by glowing cyan, soft amber, and muted white geometric elements. Ensure lighting is uniform, soft, and shadowless, characteristic of high-end educational 3D vector animations.",
+    "prompt_model": "gemini-3.5-flash-lite"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "shot_1_1",
+      "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic shot of a dark space filled with chaotic, random glowing dots and data points swirling around randomly in a vast multidimensional void. The foreground features scattered tiny cyan particles, the midground displays a dense turbulent cloud of disorganized white nodes, and the background is a smooth matte dark slate gray gradient surface. The lighting is simple, even, and shadowless, illuminating the chaotic motion evenly across the frame. The color palette relies on muted dark blues, soft cyan highlights, and pale gray matte surfaces. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "क्या आप जानते हैं कि क्या बहुत बड़े और बिखरे हुए",
+      "visual_description": "A dark 3D space filled with chaotic, random glowing dots and data points swirling around randomly.",
+      "duration_seconds": 3.5,
+      "motion": "Fast zoom-in through a chaotic cloud of glowing points."
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "shot_1_2",
+      "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic shot showing random glowing points slowly aligning into a subtle geometric grid structure against a dark matte background. The foreground has fading unstructured particles, the midground features glowing nodes snapping into neat intersecting grid lines, and the background consists of a clean matte navy plane. The lighting is flat, even, and explanatory, highlighting the emergence of order without harsh shadows. The color palette uses matte navy blue, clean white geometric structures, and soft amber accents for the aligning grid. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "गणितीय आंकड़ों के बीच भी कोई छिपा हुआ क्रम या नियम हो सकता है जिसे ढूंढना असंभव माना जाता था?",
+      "visual_description": "An illustrative image showing random points slowly aligning into a subtle geometric grid structure.",
+      "duration_seconds": 4.0,
+      "motion": "Pan right revealing structure emerging from random dots."
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "shot_2_1",
+      "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic portrait of mathematicians working together on complex chalkboard equations in a university lab setting. The foreground displays minimalist desk outlines, the midground features stylized 3D illustrative figures of researchers collaborating near a large matte blackboard covered in abstract mathematical curves, and the background is a neutral matte gray laboratory wall. The lighting is bright, even, and diffuse, casting no harsh shadows. The color palette is restrained, featuring slate gray, muted wood tones, and soft chalk-white lines. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "गणितज्ञों की एक टीम ने इस दशकों पुरानी पहेली को सुलझा लिया है",
+      "visual_description": "Portrait of mathematicians working together on complex chalkboard equations in a university lab.",
+      "duration_seconds": 4.0,
+      "motion": "Subtle zoom in on the researchers."
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "shot_2_2",
+      "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic close-up shot of mathematical proofs and symbols glowing softly on a dark screen or chalkboard surface. The foreground shows crisp edge details of abstract algebraic curves, the midground exhibits dense layers of mathematical symbols glowing in soft cyan, and the background is a matte dark blue plane. The lighting is even and completely shadowless, designed for maximum clarity. The color palette is strictly restrained to deep navy blue, matte black, and glowing cyan white lines. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "और एक बहुत बड़ी सफलता हासिल की है।",
+      "visual_description": "Close-up shot of mathematical proofs and symbols glowing on a dark screen or chalkboard.",
+      "duration_seconds": 3.0,
+      "motion": "Tilt down along complex mathematical equations."
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "shot_3_1",
+      "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic portrait representation of a mathematician inspired by historical archives, rendered in a clean geometric 3D style. The foreground features a minimalist desk surface with a matte finish, the midground displays a stylized 3D bust of a scholar with neutral expression against a plain background, and the background is a flat matte charcoal wall. The lighting is soft, even, and omnidirectional with zero even explanatory lighting. The color palette uses muted charcoal, soft beige, and understated navy tones. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "यह खोज फ्रांसीसी गणितज्ञ मिशेल तालाग्रैंड द्वारा",
+      "visual_description": "Archival photo or portrait representation of mathematician Michel Talagrand.",
+      "duration_seconds": 4.0,
+      "motion": "Static framing with gentle light sweep across the portrait."
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "shot_3_2",
+      "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic shot of a vintage 1990s style digital clock and abstract retro computer interface overlaying mathematical equations. The foreground features minimalist pixelated grid lines, the midground shows a clean 3D render of retro computer housing combined with mathematical curves, and the background is a solid matte dark teal plane. The lighting is simple, even, and shadowless. The color palette utilizes muted teal, pale amber digital accents, and matte gray surfaces. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "नब्बे के दशक में रखी गई एक प्रसिद्ध गणितीय परिकल्पना से जुड़ी हुई है।",
+      "visual_description": "Vintage 1990s style digital clock or abstract retro computer interface overlaying math equations.",
+      "duration_seconds": 4.0,
+      "motion": "Slow horizontal pan across a retro-styled grid."
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "shot_4_1",
+      "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic animation showing random points connecting with thin lines in a complex multidimensional network. The foreground contains floating scattered data debris, the midground features an intricate web of interconnected glowing nodes forming multidimensional clusters, and the background is a dark matte indigo backdrop. The lighting is flat, even, and explanatory with no educational lens effects. The color palette consists of deep indigo, soft white connection lines, and pale blue nodes. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस जटिल समस्या में गणितज्ञों का उद्देश्य यादृच्छिक बिंदुओं के विशाल समूहों को बार-बार जोड़कर",
+      "visual_description": "Animation showing random points connecting with lines in a complex multidimensional network.",
+      "duration_seconds": 4.5,
+      "motion": "Rotating 3D camera view around connecting point clusters."
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "shot_4_2",
+      "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic render of a smooth convex geometric shape like an ellipsoid emerging from a cloud of disorganized particles. The foreground shows fading grey particle dust, the midground features a solid, smooth golden-yellow ellipsoid cleanly cutting through the particle cloud, and the background is a matte dark navy void. The lighting is even and diffused across all surfaces, ensuring clear visibility of the convex form. The color palette features matte dark navy, soft grey, and warm golden yellow. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "उनके भीतर किसी बड़े समतल या उत्तल आकार को खोजना था।",
+      "visual_description": "3D render of a convex geometric shape like an ellipsoid emerging from a cloud of disorganized particles.",
+      "duration_seconds": 4.0,
+      "motion": "Slow rotation of the convex solid shape."
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "shot_5_1",
+      "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic clean geometric diagram demonstrating a convex shape like a sphere with a straight line connecting two interior points staying completely inside. The foreground features clean framing space, the midground displays a translucent matte sphere with a bright contrasting internal straight line segment, and the background is a solid matte light gray plane. The lighting is bright, even, and shadowless. The color palette is minimal, utilizing matte light gray, translucent cyan, and a bold coral red interior line. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "गणित की भाषा में एक ऐसे आकार को उत्तल कहा जाता है",
+      "visual_description": "Clean geometric diagram demonstrating a convex shape (like a sphere) with a straight line connecting two interior points staying completely inside.",
+      "duration_seconds": 3.5,
+      "motion": "Static clean shot with highlight on the interior line segment."
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "shot_5_2",
+      "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic interactive animation view of a line moving across a smooth convex ellipsoid, showing the segment staying entirely inside the solid shape. The foreground has subtle alignment vectors, the midground presents a clean matte ellipsoid with an internal moving line segment highlighted clearly, and the background is a matte neutral gray canvas. The lighting is uniform and shadowless for clarity. The color palette includes matte gray, soft white, and vibrant teal for the active interior segment. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "जिसके किन्हीं भी दो बिंदुओं को मिलाने वाली सीधी रेखा हमेशा उसी दायरे के भीतर ही रहती है।",
+      "visual_description": "Interactive animation of a line moving across a smooth convex ellipsoid, showing the segment staying entirely inside.",
+      "duration_seconds": 4.5,
+      "motion": "Smooth rotation highlighting the interior line segment."
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "shot_6_1",
+      "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic scatter plot of dense, completely chaotic gray and red dots with zero visible pattern or order. The foreground features scattered individual points, the midground displays a high-density cloud of disordered gray dots interspersed with random red points, and the background is a flat matte black plane. The lighting is flat and even across the entire scatter field. The color palette is restricted to matte black, neutral gray, and flat muted red. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हालांकि सामान्य तौर पर बेतरतीब बिंदुओं के किसी भी बड़े सेट में",
+      "visual_description": "A dense, completely chaotic scatter plot of gray and red dots with zero visible pattern or order.",
+      "duration_seconds": 4.0,
+      "motion": "Jittery, random camera movement over the chaotic cloud."
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "shot_6_2",
+      "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic close-up view of a messy cluster of random data nodes showing high entropy and disorder. The foreground features out-of-focus solitary data specks, the midground shows a jagged, highly irregular clump of intersecting lines and random nodes, and the background is a dark matte charcoal surface. The lighting is even and completely shadowless. The color palette consists of dark charcoal, pale gray, and muted rust orange dots. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "कोई खास ढांचा या नियमितता नजर नहीं आती है।",
+      "visual_description": "A close-up view of a messy cluster of random data nodes showing high entropy and disorder.",
+      "duration_seconds": 3.5,
+      "motion": "Slow zoom out to show the complete lack of structure."
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "shot_7_1",
+      "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic transition animation where chaotic dots suddenly snap into a glowing, beautiful geometric symmetry. The foreground shows dispersing chaotic debris, the midground reveals precise symmetrical polygons snapping into alignment, and the background is a clean matte deep blue plane. The lighting is uniform, flat, and explanatory. The color palette uses deep matte blue, clean white geometry, and soft cyan alignment flashes. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इसके बावजूद नई रिसर्च में वैज्ञानिकों ने साबित कर दिखाया है",
+      "visual_description": "Transition animation where chaotic dots suddenly snap into a glowing, beautiful geometric symmetry.",
+      "duration_seconds": 4.0,
+      "motion": "Fast transition from chaos to structured geometry."
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "shot_7_2",
+      "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic showing a glowing, highly intricate multidimensional geometric lattice representing hidden order in complex data. The foreground features minimalist grid guidelines, the midground displays a complex recursive polyhedral lattice structure with matte surfaces, and the background is a solid matte dark indigo field. The lighting is even, diffuse, and shadowless. The color palette is clean, featuring dark indigo, matte white surfaces, and glowing soft blue edges. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "कि इस तरह की विशाल अव्यवस्था के भीतर भी एक निश्चित और सुंदर गणितीय क्रम मौजूद होता है।",
+      "visual_description": "A glowing, highly intricate multidimensional geometric lattice representing hidden order in complex data.",
+      "duration_seconds": 4.5,
+      "motion": "Gentle 3D rotation showcasing the intricate lattice."
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "shot_8_1",
+      "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic showing advanced algorithmic calculations scrolling across a dark screen with geometric wireframes highlighting specific zones. The foreground features faint grid lines, the midground displays stacked layers of transparent computational planes and wireframe polyhedra, and the background is a matte dark slate background. The lighting is flat, even, and shadowless. The color palette consists of matte slate, clean white lines, and muted cyan highlights. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "शोधकर्ताओं ने जटिल गणनाओं के जरिए यह सिद्ध किया",
+      "visual_description": "Advanced algorithmic calculations scrolling across a dark screen with geometric wireframes highlighting specific zones.",
+      "duration_seconds": 4.0,
+      "motion": "Pan up through glowing computational layers."
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "shot_8_2",
+      "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic of an isolated, perfectly structured golden convex polyhedron standing out clearly from a dark background of tiny grey debris dots. The foreground features scattered tiny grey matte dots, the midground presents a flawless matte golden polyhedron with crisp clean edges, and the background is a solid matte dark gray plane. The lighting is even, diffuse, and shadowless. The color palette utilizes matte dark gray, tiny grey specks, and a rich matte golden yellow. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "कि अव्यवस्थित बिंदुओं के विशाल ढेर में से एक व्यवस्थित और खास संरचना को बाहर निकाला जा सकता है।",
+      "visual_description": "An isolated, perfectly structured golden convex polyhedron standing out from a dark background of tiny grey debris dots.",
+      "duration_seconds": 4.5,
+      "motion": "Slow zoom in on the golden polyhedron."
+    },
+    {
+      "scene_no": 9,
+      "shot_id": "shot_9_1",
+      "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic futuristic digital dashboard showing interconnected nodes and data streams flowing seamlessly. The foreground has clean geometric boundary lines, the midground displays a structured network of nodes and connecting pathways rendered in matte surfaces, and the background is a flat matte deep blue canvas. The lighting is uniform, bright, and shadowless. The color palette features matte deep blue, clean white nodes, and soft teal data streams. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "यह नई सफलता न केवल शुद्ध गणित के क्षेत्र में एक बहुत बड़ा मील का पत्थर साबित हुई है",
+      "visual_description": "A futuristic digital dashboard showing interconnected nodes and data streams flowing seamlessly.",
+      "duration_seconds": 4.5,
+      "motion": "Forward tracking shot through glowing data corridors."
+    },
+    {
+      "scene_no": 9,
+      "shot_id": "shot_9_2",
+      "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic vibrant digital landscape of geometric pathways and light bridges extending into a clean horizon, symbolizing future research paths. The foreground features a structured starting platform made of matte blocks, the midground displays receding geometric pathways and ascending lattice bridges, and the background is a clean matte horizon line. The lighting is flat, even, and shadowless across the entire scene. The color palette utilizes matte indigo, clean white paths, and soft amber horizon highlights. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "बल्कि भविष्य में जटिल डेटा विश्लेषण और सैद्धांतिक अनुसंधान के कई नए रास्ते भी खोलती है।",
+      "visual_description": "A vibrant digital landscape of geometric pathways and light bridges extending into the horizon, symbolizing future research paths.",
+      "duration_seconds": 4.5,
+      "motion": "Slow forward zoom into the luminous horizon."
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}
