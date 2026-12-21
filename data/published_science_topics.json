@@ -764,6 +764,19 @@
         "https://www.nature.com/articles/s43588-026-01089-4"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत",
+      "topic_category": "tiger-conservation-ecosystem-services",
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch": "संरक्षण विज्ञान",
+      "title": "बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत",
+      "selected_at": "2026-12-21T01:51:27.511068+00:00",
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
