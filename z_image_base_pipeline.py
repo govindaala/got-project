@@ -235,8 +235,8 @@ def _generate_json(prompt: str, label: str, task: str = "visual") -> tuple[dict,
                               or getattr(exc, "status_code", None) or getattr(exc, "status", None))
                     print(f"MODEL_{label}_FAILED:", model, "cycle", cycle, "attempt", attempt,
                           "of 3", "status", status, type(exc).__name__, str(exc)[:220], flush=True)
-                    if attempt < 3:
-                        print(f"MODEL_{label}_IMMEDIATE_RETRY:", model, "next_attempt", attempt + 1, flush=True)
+                    print(f"MODEL_{label}_RETRY_WAIT:", model, "seconds", 10, flush=True)
+                    time.sleep(10)
                 finally:
                     if client is not None:
                         close = getattr(client, "close", None)
@@ -479,8 +479,10 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
         "\\nResearch: " + json.dumps(research, ensure_ascii=False) +
         (("\\nSchema correction: " + correction) if correction else "")
     )
-    last = None
-    for attempt in range(1, 4):
+    base_prompt = prompt
+    attempt = 0
+    while True:
+        attempt += 1
         try:
             raw, model = _generate_json(prompt, "VISUAL_PLAN", task="storyboard")
             if isinstance(raw, list): raw = {"scenes": raw}
@@ -488,12 +490,18 @@ def make_visual_plan(script: dict, research: dict, correction: str = "") -> dict
             plan = _normalize_visual_plan(raw)
             plan["model_used"] = model
             save_checkpoint("visual_plan", plan)
+            print("VISUAL_PLAN_VALIDATED:", "attempt", attempt, "model", model, flush=True)
             return plan
         except Exception as exc:
-            last = exc
-            print("VISUAL_PLAN_VALIDATION_RETRY:", attempt, type(exc).__name__, str(exc)[:180], flush=True)
-            prompt += "\\nSchema correction: every scene needs shots; every shot needs 2-4 short search_queries and required fields."
-    raise RuntimeError("Gemini did not return a valid storyboard after 3 schema-correction prompts; prior checkpoints remain saved.") from last
+            print("VISUAL_PLAN_VALIDATION_RETRY:", "attempt", attempt, type(exc).__name__, str(exc)[:220], flush=True)
+            print("VISUAL_PLAN_RETRY_WAIT_SECONDS: 10", flush=True)
+            time.sleep(10)
+            # Keep every retry tied to this run's exact research and approved script.
+            # Ask Gemini to correct only the schema/content error from the last response.
+            prompt = base_prompt + "\\nYour previous storyboard response failed validation: " + str(exc)[:1200] + (
+                "\\nReturn a complete corrected storyboard as strict JSON. Keep every scene directly tied "
+                "to the supplied approved script and research. Do not reuse a generic or prewritten plan."
+            )
 
 def load_published_history() -> list[dict]:
     token = os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN", "")
