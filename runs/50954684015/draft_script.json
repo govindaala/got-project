@@ -1,0 +1,34 @@
+{
+  "topic": "deep-sea-sponges-energy-saving-filter-feeding",
+  "title": "समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा",
+  "narration": "क्या आपको पता है कि समुद्र की अथाह गहराइयों में रहने वाले स्पंज जीव पानी छानने की अपनी प्रक्रिया के दौरान ऊर्जा बचाने के लिए बाहरी धाराओं का उपयोग करते हैं? हाल ही में रॉयल सोसाइटी की पत्रिका प्रोसीडिंग्स बी में पब्लिश एक शोध से यह दिलचस्प बात सामने आई है। स्पंज जीवों के पास विशेष कोशिकाएं होती हैं जो जैविक पंप की तरह काम करती हैं। वैज्ञानिक लंबे समय से यह अनुमान लगाते रहे हैं कि इन जीवों की छिद्रयुक्त और नली जैसी बनावट बाहर बहने वाले पानी की प्राकृतिक धाराओं का फायदा उठा सकती है। इस परिकल्पना के अनुसार जब समुद्र की बाहरी धाराएं इन छिद्रों के आसपास से गुजरती हैं तो पानी बिना किसी अतिरिक्त ऊर्जा खर्च के उनके शरीर के भीतर से गुजरने लगता है। इस पूरी प्रक्रिया को प्रेरित प्रवाह कहा जाता है। गहरे समुद्र में भोजन की तलाश और जीवित रहने के लिए ऊर्जा की एक-एक बूंद कीमती होती है। वैज्ञानिकों ने पाया कि ये जीव परिवेशीय धाराओं के बदलते ही अपनी कार्यप्रणाली में बदलाव करते हैं ताकि उनका ऊर्जा खर्च कम से कम हो सके। हालांकि यह अभी एक परिकल्पना और प्रारंभिक शोध का हिस्सा है लेकिन यह समुद्री जीवों की अद्भुत अनुकूलन क्षमता को समझने में बेहद मददगार है। प्रकृति के ऐसे अनूठे रहस्यों को जानने के लिए विज्ञान से जुड़े रहें।",
+  "caption": "गहरे समुद्र में स्पंज जीवों का अनोखा ऊर्जा बचाने का तरीका। जानिए कैसे समुद्री धाराएं करती हैं इनकी मदद। क्या आपके मन में भी ऐसे जीवों को लेकर कोई सवाल है? कमेंट में जरूर बताएं।",
+  "hashtags": [
+    "#समदरजव",
+    "#MarineBiology",
+    "#ScienceNews",
+    "#DeepSea",
+    "#परकतकवजञन",
+    "#सपज"
+  ],
+  "seo_keywords": [
+    "deep-sea sponges",
+    "filter feeding",
+    "ambient currents",
+    "marine biology",
+    "समुद्री जीव विज्ञान",
+    "स्पंज जीव",
+    "वैज्ञानिक शोध"
+  ],
+  "source_notes": "Research published in Proceedings B | The Royal Society on December 16, 2026, investigating how deep-sea sponges respond to ambient currents to save energy during filter feeding.",
+  "source_urls": [
+    "https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient"
+  ],
+  "visual_search_queries": [],
+  "science_branch_id": "natural_sciences",
+  "science_branch": "प्राकृतिक विज्ञान",
+  "science_subbranch": "समुद्री जीव विज्ञान",
+  "model_used": "gemini-3.5-flash-lite",
+  "narration_word_count": 220,
+  "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words"
+}
