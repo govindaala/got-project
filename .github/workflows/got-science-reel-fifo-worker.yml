@@ -1,0 +1,36 @@
+name: GOT Science Reel — FIFO Queue Worker
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: got-science-reel-fifo-dispatcher
+  cancel-in-progress: false
+jobs:
+  reconcile-and-dispatch:
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install queue client
+        run: python -m pip install --disable-pip-version-check requests
+      - name: Reconcile today's five IST slots and dispatch at most one FIFO Reel
+        env:
+          SUPABASE_URL: https://ogzrrejtjueeqfedtecv.supabase.co
+          SUPABASE_API_KEY: ${{ secrets.SUPABAS_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PRODUCTION_REF: main
+        run: |
+          set -euo pipefail
+          test -n "$SUPABASE_API_KEY" || (echo "::error::SUPABAS_API_KEY missing; queue worker cannot access Supabase" && exit 1)
+          SUPABASE_SERVICE_ROLE_KEY="$SUPABASE_API_KEY" python scripts/got_fifo_worker.py dispatch
