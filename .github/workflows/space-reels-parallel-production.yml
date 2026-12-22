@@ -331,7 +331,7 @@ jobs:
       - name: Publish completed Reel to configured Facebook Page
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
-          FB_PAGE_ID: '116287034717040'
+          FB_PAGE_ID: '300322056968342'
         run: |
           set -euo pipefail
           test -n "$FB_TOKEN" || (echo "::error::FB_TOKEN missing in YT_TOKEN_ID" && exit 1)
@@ -372,8 +372,8 @@ jobs:
 
 
   publish-instagram-sciencewala:
-    needs: publish-facebook-page
-    if: ${{ inputs.publish == true && needs.publish-facebook-page.result == 'success' }}
+    needs: render
+    if: ${{ inputs.publish == true }}
     runs-on: ubuntu-latest
     environment: YT_TOKEN_ID
     timeout-minutes: 45
@@ -531,7 +531,7 @@ jobs:
             echo "| Chatterbox voice generation | $VOICE_RESULT |"
             echo "| Final render | $RENDER_RESULT |"
             echo "| Facebook Page publishing | $PUBLISH_RESULT |"
-            echo "| Instagram @sciencewala479 publishing (after Facebook) | $INSTAGRAM_RESULT |"
+            echo "| Instagram @sciencewala479 publishing (independent destination) | $INSTAGRAM_RESULT |"
           } >> "$GITHUB_STEP_SUMMARY"
           if [[ "$PREPARE_RESULT" != "success" || "$IMAGE_RESULT" != "success" || "$VOICE_RESULT" != "success" || "$RENDER_RESULT" != "success" || "$PUBLISH_RESULT" == "failure" || "$PUBLISH_RESULT" == "cancelled" || "$INSTAGRAM_RESULT" == "failure" || "$INSTAGRAM_RESULT" == "cancelled" ]]; then
             echo "::error::One or more required production stages failed. See the stage summary above."
