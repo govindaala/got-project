@@ -1,0 +1,370 @@
+{
+  "topic": "deep-sea-sponges-energy-saving-filter-feeding",
+  "title": "समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि समुद्र की अथाह गहराइयों में रहने वाले स्पंज जीव पानी छानने की अपनी प्रक्रिया के दौरान ऊर्जा बचाने के लिए बाहरी धाराओं का उपयोग करते हैं?",
+      "article_screenshot_collage": [
+        "https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient"
+      ],
+      "shots": [
+        {
+          "shot_id": "1_1",
+          "script_text": "क्या आपको पता है कि समुद्र की अथाह गहराइयों में रहने वाले स्पंज जीव",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Dark deep sea trench with glowing particles and mysterious underwater trenches.",
+          "search_queries": [
+            "deep sea ocean floor",
+            "dark underwater abyss",
+            "mysterious deep sea"
+          ],
+          "preferred_sources": [
+            "Royal Society",
+            "Marine Biology Archives"
+          ],
+          "fallback_queries": [
+            "ocean trench footage",
+            "deep sea background"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "गहरे समुद्र का रहस्य"
+        },
+        {
+          "shot_id": "1_2",
+          "script_text": "पानी छानने की अपनी प्रक्रिया के दौरान ऊर्जा बचाने के लिए बाहरी धाराओं का उपयोग करते हैं?",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Close up of a deep-sea glass sponge filtering water with gentle ambient ocean currents flowing past.",
+          "search_queries": [
+            "deep sea sponge filter feeding",
+            "glass sponge underwater",
+            "sponge filtering water ocean"
+          ],
+          "preferred_sources": [
+            "Royal Society Proceedings B",
+            "Marine Research footage"
+          ],
+          "fallback_queries": [
+            "deep sea sponge",
+            "sponge filter feeding"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "स्पंज जीव और ऊर्जा बचत"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "deep sea ocean floor",
+      "alternate_search_queries": [
+        "dark underwater abyss",
+        "mysterious deep sea"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में रॉयल सोसाइटी की पत्रिका प्रोसीडिंग्स बी में पब्लिश एक शोध से यह दिलचस्प बात सामने आई है।",
+      "article_screenshot_collage": [
+        "https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient"
+      ],
+      "shots": [
+        {
+          "shot_id": "2_1",
+          "script_text": "हाल ही में रॉयल सोसाइटी की पत्रिका प्रोसीडिंग्स बी में पब्लिश",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Screenshot of the scientific research paper title and journal interface from Proceedings B of the Royal Society.",
+          "search_queries": [
+            "royal society journal paper",
+            "proceedings b scientific article",
+            "deep sea sponge research study"
+          ],
+          "preferred_sources": [
+            "Royal Society Publishing"
+          ],
+          "fallback_queries": [
+            "scientific journal abstract",
+            "research paper screenshot"
+          ],
+          "motion": "Static zoom",
+          "overlay_text": "रॉयल सोसाइटी शोध"
+        },
+        {
+          "shot_id": "2_2",
+          "script_text": "एक शोध से यह दिलचस्प बात सामने आई है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Underwater research submarine lights sweeping across the deep ocean floor habitat.",
+          "search_queries": [
+            "ocean research submersible",
+            "deep sea exploration lights",
+            "marine science expedition"
+          ],
+          "preferred_sources": [
+            "Marine Research Institute"
+          ],
+          "fallback_queries": [
+            "underwater submarine",
+            "ocean exploration"
+          ],
+          "motion": "Gentle drift",
+          "overlay_text": "नया वैज्ञानिक खुलासा"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "royal society journal paper",
+      "alternate_search_queries": [
+        "proceedings b scientific article",
+        "deep sea sponge research study"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "स्पंज जीवों के पास विशेष कोशिकाएं होती हैं जो जैविक पंप की तरह काम करती हैं। वैज्ञानिक लंबे समय से यह अनुमान लगाते रहे हैं कि इन जीवों की छिद्रयुक्त और नली जैसी बनावट बाहर बहने वाले पानी की प्राकृतिक धाराओं का फायदा उठा सकती है।",
+      "article_screenshot_collage": [
+        "https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient"
+      ],
+      "shots": [
+        {
+          "shot_id": "3_1",
+          "script_text": "स्पंज जीवों के पास विशेष कोशिकाएं होती हैं जो जैविक पंप की तरह काम करती हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Microscopic view animation of sponge cells acting like biological pumps moving water particles.",
+          "search_queries": [
+            "sponge cell biological pump",
+            "marine sponge micro structure",
+            "cellular animation sponge"
+          ],
+          "preferred_sources": [
+            "University of Alberta Research",
+            "Royal Society"
+          ],
+          "fallback_queries": [
+            "biological pump cells",
+            "microscopic sponge cells"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "जैविक पंप कोशिकाएं"
+        },
+        {
+          "shot_id": "3_2",
+          "script_text": "वैज्ञानिक लंबे समय से यह अनुमान लगाते रहे हैं कि इन जीवों की छिद्रयुक्त और नली जैसी बनावट बाहर बहने वाले पानी की प्राकृतिक धाराओं का फायदा उठा सकती है।",
+          "duration_seconds": 6.0,
+          "asset_type": "video",
+          "visual_description": "Tubular sponge structure in the deep ocean with ambient water currents flowing smoothly around its porous walls.",
+          "search_queries": [
+            "tubular sponge ocean currents",
+            "porous sponge structure water flow",
+            "deep sea sponge anatomy"
+          ],
+          "preferred_sources": [
+            "Royal Society Publishing"
+          ],
+          "fallback_queries": [
+            "sponge tube structure",
+            "ocean water current flow"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "छिद्रयुक्त नली जैसी बनावट"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "sponge cell biological pump",
+      "alternate_search_queries": [
+        "marine sponge micro structure",
+        "cellular animation sponge"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इस परिकल्पना के अनुसार जब समुद्र की बाहरी धाराएं इन छिद्रों के आसपास से गुजरती हैं तो पानी बिना किसी अतिरिक्त ऊर्जा खर्च के उनके शरीर के भीतर से गुजरने लगता है। इस पूरी प्रक्रिया को प्रेरित प्रवाह कहा जाता है।",
+      "article_screenshot_collage": [
+        "https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient"
+      ],
+      "shots": [
+        {
+          "shot_id": "4_1",
+          "script_text": "इस परिकल्पना के अनुसार जब समुद्र की बाहरी धाराएं इन छिद्रों के आसपास से गुजरती हैं",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Animation showing ocean currents passing over porous sponge body and entering through tiny pores.",
+          "search_queries": [
+            "induced flow sponge current",
+            "ambient current sponge pores",
+            "passive water flow sponge"
+          ],
+          "preferred_sources": [
+            "Royal Society"
+          ],
+          "fallback_queries": [
+            "currents passing sponge",
+            "water flow through pores"
+          ],
+          "motion": "Forward slide",
+          "overlay_text": "बाहरी धाराओं का प्रभाव"
+        },
+        {
+          "shot_id": "4_2",
+          "script_text": "तो पानी बिना किसी अतिरिक्त ऊर्जा खर्च के उनके शरीर के भीतर से गुजरने लगता है। इस पूरी प्रक्रिया को प्रेरित प्रवाह कहा जाता है।",
+          "duration_seconds": 6.0,
+          "asset_type": "video",
+          "visual_description": "Detailed view of water passing effortlessly through a deep sea sponge structure, highlighting the induced flow process.",
+          "search_queries": [
+            "induced flow marine biology",
+            "sponge energy saving water flow",
+            "passive filter feeding sponge"
+          ],
+          "preferred_sources": [
+            "Royal Society Proceedings B"
+          ],
+          "fallback_queries": [
+            "induced flow process",
+            "sponge energy saving"
+          ],
+          "motion": "Smooth zoom out",
+          "overlay_text": "प्रेरित प्रवाह (Induced Flow)"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "induced flow sponge current",
+      "alternate_search_queries": [
+        "ambient current sponge pores",
+        "passive water flow sponge"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "गहरे समुद्र में भोजन की तलाश और जीवित रहने के लिए ऊर्जा की एक-एक बूंद कीमती होती है। वैज्ञानिकों ने पाया कि ये जीव परिवेशीय धाराओं के बदलते ही अपनी कार्यप्रणाली में बदलाव करते हैं ताकि उनका ऊर्जा खर्च कम से कम हो सके।",
+      "article_screenshot_collage": [
+        "https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient"
+      ],
+      "shots": [
+        {
+          "shot_id": "5_1",
+          "script_text": "गहरे समुद्र में भोजन की तलाश और जीवित रहने के लिए ऊर्जा की एक-एक बूंद कीमती होती है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Wide shot of deep sea benthic ecosystem with various organisms surviving in extreme conditions.",
+          "search_queries": [
+            "deep sea benthic ecosystem",
+            "extreme survival deep sea",
+            "marine life deep ocean"
+          ],
+          "preferred_sources": [
+            "Marine Research Archives"
+          ],
+          "fallback_queries": [
+            "deep ocean ecosystem",
+            "marine survival footage"
+          ],
+          "motion": "Slow pan",
+          "overlay_text": "ऊर्जा की एक-एक बूंद कीमती"
+        },
+        {
+          "shot_id": "5_2",
+          "script_text": "वैज्ञानिकों ने पाया कि ये जीव परिवेशीय धाराओं के बदलते ही अपनी कार्यप्रणाली में बदलाव करते हैं ताकि उनका ऊर्जा खर्च कम से कम हो सके।",
+          "duration_seconds": 6.0,
+          "asset_type": "video",
+          "visual_description": "Researchers analyzing deep sea data and sponge response graphs showing energy minimization adjustments.",
+          "search_queries": [
+            "scientists analyzing deep sea data",
+            "marine biology research lab",
+            "sponge ambient current response"
+          ],
+          "preferred_sources": [
+            "University of Alberta",
+            "Royal Society"
+          ],
+          "fallback_queries": [
+            "scientific data analysis",
+            "marine research lab"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "ऊर्जा खर्च में कमी"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "deep sea benthic ecosystem",
+      "alternate_search_queries": [
+        "extreme survival deep sea",
+        "marine life deep ocean"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "हालांकि यह अभी एक परिकल्पना और प्रारंभिक शोध का हिस्सा है लेकिन यह समुद्री जीवों की अद्भुत अनुकूलन क्षमता को समझने में बेहद मददगार है। प्रकृति के ऐसे अनूठे रहस्यों को जानने के लिए विज्ञान से जुड़े रहें।",
+      "article_screenshot_collage": [
+        "https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient"
+      ],
+      "shots": [
+        {
+          "shot_id": "6_1",
+          "script_text": "हालांकि यह अभी एक परिकल्पना और प्रारंभिक शोध का हिस्सा है लेकिन यह समुद्री जीवों की अद्भुत अनुकूलन क्षमता को समझने में बेहद मददगार है।",
+          "duration_seconds": 6.0,
+          "asset_type": "video",
+          "visual_description": "Stunning marine life adaptation showcase with glowing deep sea creatures and diverse sponges.",
+          "search_queries": [
+            "marine adaptation deep sea",
+            "deep sea sponge diversity",
+            "ocean biodiversity research"
+          ],
+          "preferred_sources": [
+            "Royal Society Publishing"
+          ],
+          "fallback_queries": [
+            "marine adaptation",
+            "deep sea life"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "अद्भुत अनुकूलन क्षमता"
+        },
+        {
+          "shot_id": "6_2",
+          "script_text": "प्रकृति के ऐसे अनूठे रहस्यों को जानने के लिए विज्ञान से जुड़े रहें।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Cinematic shot of deep blue ocean waters with sunlight filtering down from the surface.",
+          "search_queries": [
+            "sunlight filtering ocean water",
+            "cinematic deep blue ocean",
+            "science channel outro ocean"
+          ],
+          "preferred_sources": [
+            "Science Media"
+          ],
+          "fallback_queries": [
+            "blue ocean water",
+            "science video background"
+          ],
+          "motion": "Slow zoom out",
+          "overlay_text": "विज्ञान से जुड़े रहें"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "marine adaptation deep sea",
+      "alternate_search_queries": [
+        "deep sea sponge diversity",
+        "ocean biodiversity research"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "royal society journal paper"
+  ],
+  "video_search_queries": [
+    "deep sea ocean floor",
+    "deep sea sponge filter feeding",
+    "ocean research submersible",
+    "sponge cell biological pump",
+    "tubular sponge ocean currents",
+    "induced flow sponge current",
+    "induced flow marine biology",
+    "deep sea benthic ecosystem",
+    "scientists analyzing deep sea data",
+    "marine adaptation deep sea",
+    "sunlight filtering ocean water"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
