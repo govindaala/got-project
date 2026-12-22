@@ -1,0 +1,74 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare.",
+    "continuity_guide": "Consistent 3D educational asset library with soft matte materials, clean vector-like lighting, scientifically accurate molecular geometries, and a distinct orange-blue color palette contrasting planetary haze with laboratory equipment.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "scene_1_shot_1",
+        "image_prompt": "A vertical 9:16 full-bleed 3D educational infographic shot of Saturn with its iconic detailed rings, showing a fast zoom-in trajectory toward its largest golden-hazed moon Titan orbiting in dark space. The foreground features smooth deep space gradients, the midground displays the glowing banded ring system of Saturn, and the background shows distant stars. The lighting is simple, even, and explanatory with uniform ambient illumination. The surfaces are entirely matte with a restrained dark-blue and golden-orange palette. The camera is positioned at a wide angle with a slow forward push-in motion. Absolutely no text, numbers, labels, watermarks, or UI elements are present in the frame."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "scene_1_shot_2",
+        "image_prompt": "A vertical 9:16 full-bleed 3D cutaway cross-section of Titan's atmospheric layers showing parallel UV light beams penetrating the dense orange stratospheric haze and striking micro-ice cloud particles. The foreground shows clean atmospheric boundary lines, the midground displays glowing orange gas layers with suspension particles, and the background reveals deeper planetary strata. The lighting is even and explanatory with downward soft-blue rays simulating ultraviolet light. All surfaces are matte with a restrained palette of amber, burnt orange, and soft violet. The camera angle is straight-on vertical profile. Absolutely no text, letters, numbers, labels, or UI overlays are included."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "scene_1_shot_3",
+        "image_prompt": "A vertical 9:16 full-bleed 3D educational diagram of a strobed cryogenic laboratory setup featuring blue-tinted laser beams illuminating a central experiment chamber. The foreground contains sleek metallic laboratory mounts, the midground highlights the transparent vacuum simulation chamber with glowing blue light paths, and the background is a clean neutral grey laboratory wall. The lighting is even and flat with no dramatic shadows. All surfaces are matte with a restrained palette of slate grey, chrome blue, and matte black. The camera uses a medium shot with a subtle static push-in. Absolutely no text, characters, labels, or logos are visible anywhere."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "scene_2_shot_1",
+        "image_prompt": "A vertical 9:16 full-bleed macro 3D educational close-up shot of acoustic levitation inside a scientific chamber, featuring a tiny, glistening micro-crystal of benzene ice floating completely untouched between dual ultrasonic transducers. The foreground displays the polished transducer tips, the midground focuses on the suspended crystalline particle refracting soft light, and the background shows the blurry interior wall of the cryogenic vessel. The lighting is soft, even, and analytical. Surfaces are matte with a restrained palette of cool silver, ice blue, and charcoal. The camera maintains a macro perspective with a micro-movement floating effect. Absolutely no text, numbers, or UI elements are present."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "scene_2_shot_2",
+        "image_prompt": "A vertical 9:16 full-bleed 3D cutaway diagram of a cryogenic simulation vessel paired with a thermal profile graphic, demonstrating extreme cold temperature simulation conditions mimicking Titan's stratosphere. The foreground shows insulated chamber walls, the midground presents internal cooling channels with glowing cold gradients, and the background features an abstract thermal gradient bar without any numbers or text. The lighting is clean, even, and educational. The surfaces are matte with a restrained palette of icy cyan, deep navy, and matte grey. The camera angle is a stable medium isometric view. Absolutely no text, digits, or labels are permitted."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "scene_3_shot_1",
+        "image_prompt": "A vertical 9:16 full-bleed 3D illustrative scene showing an ultraviolet beam shining onto a suspended frozen benzene crystal, triggering optical luminescence and surface phase transition inside a test chamber. The foreground has alignment optics, the midground features the glowing crystal reacting to the photon beam, and the background is a clean dark enclosure. The lighting is even and instructional with a bright ultraviolet glow contrasted against neutral surroundings. The surfaces are matte with a restrained palette of violet, electric blue, and dark grey. The camera utilizes a close-up tracking angle with a beam flash effect. Absolutely no text, words, or symbols are present."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "scene_3_shot_2",
+        "image_prompt": "A vertical 9:16 full-bleed 3D molecular visualization showing hexagonal benzene ring structures combining into biphenyl and naphthalene polycyclic aromatic hydrocarbon ring chains upon photon absorption. The foreground displays incoming light photons, the midground showcases dynamic molecular bonds linking together, and the background is a clean uniform dark field. The lighting is simple, flat, and explanatory with clear highlights on atomic junctions. The molecular models have matte surfaces with a restrained palette of carbon-grey, hydrogen-white, and amber bond highlights. The camera is positioned at a centered angle with a rotating 3D motion. Absolutely no text, chemical formulas, or labels are included."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "scene_4_shot_1",
+        "image_prompt": "A vertical 9:16 full-bleed microscopic 3D educational cutaway view illustrating small hydrocarbon gases like acetylene and vinyl-acetylene off-gassing from the surface of an icy particle into a vacuum. The foreground shows the textured surface of the benzene ice particle, the midground shows tiny gas molecules dispersing outward, and the background is an empty vacuum chamber gradient. The lighting is even, diffuse, and analytical. The surfaces are matte with a restrained palette of frost white, pale blue, and dark charcoal. The camera uses a macro close-up angle with a slow expanding motion. Absolutely no text, letters, or indicators are present."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "scene_4_shot_2",
+        "image_prompt": "A vertical 9:16 full-bleed sweeping 3D cinematic flight through Titan's glowing orange stratospheric benzene cloud layers illuminated by soft sunlight. The foreground features drifting organic ice crystals, the midground displays dense rolling bands of orange atmospheric aerosol clouds, and the background fades into the vast upper atmosphere. The lighting is even and diffuse sunlight filtering through thick haze. All surfaces are matte with a restrained palette of rich orange, amber, and deep rust. The camera maintains a forward-moving flight angle through the cloud layers. Absolutely no text, watermarks, or UI elements appear anywhere."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "scene_5_shot_1",
+        "image_prompt": "A vertical 9:16 full-bleed 3D educational wide shot depicting organic snowfall and precipitation of heavy aromatic dust particles drifting downward toward Titan's solid icy surface. The foreground shows falling micro-particles passing the camera, the midground displays a steady stream of organic dust settling, and the background reveals the distant cracked icy crust of the moon. The lighting is even and directional from an overhead planetary glow. The surfaces are matte with a restrained palette of burnt sienna, ice blue, and slate grey. The camera uses a high-angle downward tilt following the falling debris. Absolutely no text, numbers, or symbols are included."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "scene_5_shot_2",
+        "image_prompt": "A vertical 9:16 full-bleed 3D schematic infographic diagram of Titan's organic cycle showing atmospheric photochemistry, precipitation, liquid hydrocarbon lakes, and molecular recycling loops in a unified ecosystem view. The foreground displays atmospheric reaction zones, the midground shows precipitation channels, and the background depicts surface hydrocarbon reservoirs. The lighting is flat, even, and educational. All components have matte surfaces with a restrained palette of teal, orange, beige, and dark slate. The camera is positioned in a clean isometric profile view with animated cycle flow paths. Absolutely no text, legends, or labels are present."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "scene_6_shot_1",
+        "image_prompt": "A vertical 9:16 full-bleed high-resolution 3D educational abstract graphic of a scientific publication banner, zooming slightly into a blank date section representing a research journal release. The foreground features clean geometric layout blocks, the midground displays journal section dividers, and the background is a solid muted academic blue surface. The lighting is uniform, even, and flat. All surfaces are matte with a restrained palette of academic navy, crisp white, and subtle grey. The camera angle is a direct vertical crop with a slow digital zoom motion. Absolutely no text, letters, dates, or numbers of any kind are present in the frame."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "scene_6_shot_2",
+        "image_prompt": "A vertical 9:16 full-bleed futuristic 3D conceptual visualization of a single levitated particle illuminated by laser beams, seamlessly merging into a starry deep space astrochemistry backdrop. The foreground displays the focused laser apparatus lines, the midground features the glowing particle reacting, and the background expands into a stylized starfield without any constellations or letters. The lighting is even, luminous, and instructional. All surfaces are matte with a restrained palette of deep space indigo, laser cyan, and sterling silver. The camera uses a medium framing with a slow pull-back zoom out. Absolutely no text, watermarks, or UI elements are included."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
