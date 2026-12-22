@@ -1024,6 +1024,19 @@
         "https://www.science.org/doi/10.1126/sciadv.aef9614"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा",
+      "topic_category": "deep-sea-sponges-energy-saving-filter-feeding",
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch": "समुद्री जीव विज्ञान",
+      "title": "समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा",
+      "selected_at": "2026-12-22T02:31:55.609754+00:00",
+      "source_urls": [
+        "https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
