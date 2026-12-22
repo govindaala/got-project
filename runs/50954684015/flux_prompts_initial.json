@@ -1,0 +1,69 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions, titles, legends, logos, watermarks, borders, or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain, or lens flare.",
+    "continuity_guide": "Maintain a consistent 3D educational infographic aesthetic across all shots with clean matte surfaces, a restrained deep-sea scientific color palette of muted blues, teals, and soft bioluminescent highlights, and precise vertical 9:16 framing without any text overlays.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "1_1",
+        "image_prompt": "A detailed 3D educational infographic vertical 9:16 shot of the deep sea ocean floor trench, featuring matte-textured porous deep-sea glass sponges with glowing micro-particles floating in the ambient dark water. The camera is positioned at a medium eye-level viewpoint, slowly zooming into the abyss. In the foreground, fine suspended particles drift; in the midground, a cluster of cylindrical sponge structures rises; in the background, steep trench walls fade into deep blue shadow. Simple, even explanatory lighting illuminates the scene uniformly with soft teal bioluminescence. Matte surfaces throughout with a restrained palette of dark blues and soft cyan highlights."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "1_2",
+        "image_prompt": "A close-up 3D isometric educational diagram vertical 9:16 shot of a deep-sea glass sponge filtering water, showing gentle ambient ocean currents rendered as smooth curved streamlines flowing past its porous walls. The camera maintains a tight close-up viewpoint, panning slowly to the right. In the foreground, microscopic water flow vectors curve around the sponge exterior; in the midground, the intricate lattice structure of the sponge is clearly visible; in the background, a clean gradient deep ocean backdrop. Simple even explanatory lighting casts soft shadows to emphasize texture. Matte surfaces with a restrained palette of muted blues and soft whites."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "2_1",
+        "image_prompt": "A 3D educational infographic interface representation vertical 9:16 shot depicting a scientific research publication layout with abstract geometric shapes representing academic journals and data sheets. The camera uses a static, straight-on medium viewpoint with a slow, steady zoom. In the foreground, abstract paper and journal node graphics float cleanly; in the midground, structured scientific data blocks are organized symmetrically; in the background, a flat clean matte dark blue plane. Simple, even explanatory lighting provides high clarity without glare. Matte surfaces with a restrained palette of deep navy blue, teal, and slate grey."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "2_2",
+        "image_prompt": "A 3D educational infographic vertical 9:16 shot of an underwater research submarine equipped with soft scanning lights sweeping across a deep ocean floor sponge habitat. The camera is positioned at a wide angle, gently drifting forward. In the foreground, the sleek matte hull of the research vehicle; in the midground, diverse deep-sea sponge colonies resting on the benthic sediment; in the background, dark abyssal plains extending upward. Simple even explanatory lighting from the submarine headlamps uniformly highlights the terrain. Matte surfaces throughout with a restrained palette of muted blue, steel grey, and soft bioluminescent teal."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "3_1",
+        "image_prompt": "A 3D cutaway cross-section animation vertical 9:16 shot of specialized sponge cells functioning as biological pumps inside a porous sponge wall. The camera is positioned in an extreme close-up microscopic viewpoint, executing a slow forward zoom. In the foreground, cellular flagellar chambers actively moving water particles; in the midground, interconnected internal canals channeling fluid flow; in the background, a solid cutaway wall structure. Simple even explanatory lighting illuminates the cellular mechanics clearly. Matte surfaces with a restrained palette of soft turquoise, muted blue, and pale grey."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "3_2",
+        "image_prompt": "A 3D educational infographic vertical 9:16 shot of a tubular sponge structure in the deep ocean, illustrating smooth ambient water currents flowing effortlessly around its porous cylindrical walls. The camera angle is a medium-wide shot panning slowly to the left. In the foreground, transparent fluid stream lines curve past the sponge surface; in the midground, a tall tubular sponge stands upright; in the background, a clean dark blue oceanic gradient. Simple even explanatory lighting ensures all structural details are clearly visible. Matte surfaces with a restrained palette of muted blues and soft teals."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "4_1",
+        "image_prompt": "A 3D educational infographic diagram vertical 9:16 shot showing ocean currents passing over a porous sponge body and entering through tiny outer pores. The camera uses a medium isometric viewpoint with a smooth forward slide motion. In the foreground, animated directional flow arrows sweep across the outer boundary; in the midground, the detailed porous surface of the sponge absorbing fluid vectors; in the background, a clean minimal deep-sea backdrop. Simple even explanatory lighting highlights the fluid dynamics mechanics. Matte surfaces with a restrained palette of deep blue, cyan, and neutral grey."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "4_2",
+        "image_prompt": "A detailed 3D cutaway cross-section vertical 9:16 shot of water passing effortlessly through a deep-sea sponge structure, highlighting the induced flow process without external energy input. The camera is positioned at a medium-close viewpoint with a smooth zoom-out motion. In the foreground, internal fluid channels routing water upward; in the midground, the complete vertical sponge body cut in half; in the background, a dark blue benthic gradient. Simple even explanatory lighting clearly delineates internal pathways. Matte surfaces with a restrained palette of muted teals, dark blues, and soft white highlights."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "5_1",
+        "image_prompt": "A wide 3D educational infographic vertical 9:16 shot of a deep-sea benthic ecosystem showcasing various marine organisms surviving under extreme conditions. The camera uses a wide eye-level viewpoint with a slow, continuous pan. In the foreground, rocky seabed details and small benthic organisms; in the midground, scattered sponge colonies and filter feeders; in the background, towering underwater trench walls fading into the dark water. Simple even explanatory lighting provides clear visibility across the entire scene. Matte surfaces with a restrained palette of deep navy, slate grey, and muted ocean blue."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "5_2",
+        "image_prompt": "A 3D educational infographic vertical 9:16 shot featuring analytical deep-sea data graphs and sponge response curves demonstrating energy minimization adjustments. The camera is set at a direct frontal viewpoint with a slow zoom into the data visualizations. In the foreground, clean mathematical curves and bar charts; in the midground, stylized 3D graphical representations of sponge metabolic activity; in the background, a matte dark blue scientific workspace grid. Simple even explanatory lighting ensures maximum legibility of the graphical elements. Matte surfaces with a restrained palette of dark blue, teal, and soft grey."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "6_1",
+        "image_prompt": "A stunning 3D educational infographic vertical 9:16 shot showcasing marine life adaptation with glowing deep-sea creatures and diverse sponge morphologies. The camera angle is a medium view panning right. In the foreground, delicate sponge structures and small bioluminescent nodes; in the midground, a diverse array of adapted deep-sea organisms; in the background, a deep ocean gradient. Simple even explanatory lighting evenly illuminates the biological forms. Matte surfaces with a restrained palette of rich deep blues, soft cyans, and muted teals."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "6_2",
+        "image_prompt": "A cinematic-style 3D educational infographic vertical 9:16 shot of deep blue ocean waters with soft ambient light filtering down from the distant upper surface. The camera is positioned at a low viewpoint looking upward, executing a slow zoom out. In the foreground, gentle upward-flowing water currents; in the midground, a vast open column of deep ocean water; in the background, a faint upper glow representing the ocean photic zone. Simple even explanatory lighting creates a serene, balanced atmosphere. Matte surfaces with a restrained palette of deep navy blue, soft azure, and pale teal."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
