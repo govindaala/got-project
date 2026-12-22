@@ -1,0 +1,344 @@
+{
+  "topic": "network-science-directed-connectomics",
+  "title": "मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता",
+  "narration": "क्या आपको पता है कि हमारे दिमाग के भीतर सूचनाएं कैसे यात्रा करती हैं? हाल ही में विज्ञान की दुनिया में एक बहुत ही रोमांचक और नया शोध सामने आया है। वैज्ञानिकों ने मस्तिष्क के तंत्रिका तंत्र यानी कनेक्टोम के अध्ययन में एक बहुत बड़ी बात का पता लगाया है। अभी तक वैज्ञानिक यह मानते थे कि मस्तिष्क के नेटवर्क में संकेतों का बहाव दोनों दिशाओं में एक जैसा होता है। लेकिन नए शोध से यह बात पूरी तरह साफ हो गई है कि मस्तिष्क के भीतर संकेतों के बहने की एक तय दिशा होती है। इस अध्ययन के अनुसार मस्तिष्क के संवेदी हिस्सों से सिग्नल निकलकर एसोसिएशन कॉर्टेक्स की तरफ बढ़ते हैं। इसका मतलब यह है कि जानकारी का यह बहाव नीचे से ऊपर की एक खास दिशा में काम करता है। वैज्ञानिकों ने इस जटिल प्रक्रिया को समझने के लिए एक नया तरीका खोजा है। इस नए तरीके में संरचना और कार्य दोनों को एक साथ मिलाकर देखा गया है। इससे यह पता चलता है कि हमारे दिमाग के न्यूरॉन्स किस तरह आपस में जुड़े हुए हैं और कैसे सिग्नल एक जगह से दूसरी जगह तक पहुंचते हैं। इस खोज से आने वाले समय में तंत्रिका विज्ञान और मस्तिष्क की बीमारियों को समझने में बहुत बड़ी मदद मिलने वाली है।",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि हमारे दिमाग के भीतर सूचनाएं कैसे यात्रा करती हैं? हाल ही में विज्ञान की दुनिया में एक बहुत ही रोमांचक और नया शोध सामने आया है।",
+      "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9614",
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "क्या आपको पता है कि हमारे दिमाग के भीतर सूचनाएं कैसे यात्रा करती हैं?",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "A close-up 3D animation of a glowing human brain showing neural electrical signals pulsing across synapses.",
+          "search_queries": [
+            "human brain neural signals",
+            "brain network animation",
+            "neurons firing glowing"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "Stock 3D Brain Animation"
+          ],
+          "fallback_queries": [
+            "brain synapse animation",
+            "neural network glowing"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "दिमाग में सूचनाओं का सफर"
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "हाल ही में विज्ञान की दुनिया में एक बहुत ही रोमांचक और नया शोध सामने आया है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "A stylized research laboratory background with scientific graphs and glowing network connections, illustrative=true.",
+          "search_queries": [
+            "scientific research laboratory graph",
+            "new scientific discovery concept",
+            "modern neuroscience lab"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "Research Stock"
+          ],
+          "fallback_queries": [
+            "science discovery concept",
+            "laboratory research background"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "नया वैज्ञानिक शोध"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "human brain neural signals",
+      "alternate_search_queries": [
+        "brain network animation",
+        "neurons firing glowing"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "वैज्ञानिकों ने मस्तिष्क के तंत्रिका तंत्र यानी कनेक्टोम के अध्ययन में एक बहुत बड़ी बात का पता लगाया है। अभी तक वैज्ञानिक यह मानते थे कि मस्तिष्क के नेटवर्क में संकेतों का बहाव दोनों दिशाओं में एक जैसा होता है।",
+      "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9614",
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "वैज्ञानिकों ने मस्तिष्क के तंत्रिका तंत्र यानी कनेक्टोम के अध्ययन में एक बहुत बड़ी बात का पता लगाया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Scientific diagram of brain connectome mapping complex neural pathways, illustrative=true.",
+          "search_queries": [
+            "brain connectome mapping",
+            "neural connectome diagram",
+            "brain network graph science"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "Neuroscience Journals"
+          ],
+          "fallback_queries": [
+            "connectome network",
+            "brain wiring diagram"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "कनेक्टोम का अध्ययन"
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "अभी तक वैज्ञानिक यह मानते थे कि मस्तिष्क के नेटवर्क में संकेतों का बहाव दोनों दिशाओं में एक जैसा होता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A network diagram showing bidirectional data flow arrows moving back and forth equally between nodes.",
+          "search_queries": [
+            "bidirectional network flow",
+            "symmetric signal flow graph",
+            "network science arrows"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "Network Science Database"
+          ],
+          "fallback_queries": [
+            "two way network flow",
+            "symmetric node connections"
+          ],
+          "motion": "Static with pulse",
+          "overlay_text": "पारंपरिक धारणा: दोनों दिशाओं में बहाव"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "brain connectome mapping",
+      "alternate_search_queries": [
+        "neural connectome diagram",
+        "brain network graph science"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "लेकिन नए शोध से यह बात पूरी तरह साफ हो गई है कि मस्तिष्क के भीतर संकेतों के बहने की एक तय दिशा होती है। इस अध्ययन के अनुसार मस्तिष्क के संवेदी हिस्सों से सिग्नल निकलकर एसोसिएशन कॉर्टेक्स की तरफ बढ़ते हैं।",
+      "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9614",
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "लेकिन नए शोध से यह बात पूरी तरह साफ हो गई है कि मस्तिष्क के भीतर संकेतों के बहने की एक तय दिशा होती है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Brain network animation highlighting unidirectional signal flow moving specifically from one side to another.",
+          "search_queries": [
+            "directed brain network flow",
+            "unidirectional signal flow brain",
+            "science advances connectome"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "Neuroscience Animation"
+          ],
+          "fallback_queries": [
+            "directed network dynamics",
+            "brain signal direction"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "संकेतों के बहने की तय दिशा"
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "इस अध्ययन के अनुसार मस्तिष्क के संवेदी हिस्सों से सिग्नल निकलकर एसोसिएशन कॉर्टेक्स की तरफ बढ़ते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Infographic showing sensory cortex to association cortex pathway in the human brain, illustrative=true.",
+          "search_queries": [
+            "sensory to association cortex",
+            "brain cortex pathways infographic",
+            "sensory cortex brain map"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "Medical Atlas"
+          ],
+          "fallback_queries": [
+            "brain lobes diagram",
+            "cortical regions flow"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "संवेदी हिस्से से एसोसिएशन कॉर्टेक्स"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "directed brain network flow",
+      "alternate_search_queries": [
+        "unidirectional signal flow brain",
+        "science advances connectome"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इसका मतलब यह है कि जानकारी का यह बहाव नीचे से ऊपर की एक खास दिशा में काम करता है। वैज्ञानिकों ने इस जटिल प्रक्रिया को समझने के लिए एक नया तरीका खोजा है।",
+      "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9614",
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "इसका मतलब यह है कि जानकारी का यह बहाव नीचे से ऊपर की एक खास दिशा में काम करता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Vertical ascending pulse animation through brain layers showing bottom-up information flow.",
+          "search_queries": [
+            "bottom up information flow brain",
+            "vertical brain signal flow",
+            "hierarchical brain processing"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "Neuroscience Stock"
+          ],
+          "fallback_queries": [
+            "ascending neural pathways",
+            "brain layer processing"
+          ],
+          "motion": "Tilt up",
+          "overlay_text": "नीचे से ऊपर की खास दिशा"
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "वैज्ञानिकों ने इस जटिल प्रक्रिया को समझने के लिए एक नया तरीका खोजा है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Researchers analyzing complex network models on a digital screen, illustrative=true.",
+          "search_queries": [
+            "scientists analyzing network model",
+            "complex network research lab",
+            "neuroscience data analysis"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "Research Stock"
+          ],
+          "fallback_queries": [
+            "scientists working on computer",
+            "network data visualization"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "शोध का नया तरीका"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "bottom up information flow brain",
+      "alternate_search_queries": [
+        "vertical brain signal flow",
+        "hierarchical brain processing"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इस नए तरीके में संरचना और कार्य दोनों को एक साथ मिलाकर देखा गया है। इससे यह पता चलता है कि हमारे दिमाग के न्यूरॉन्स किस तरह आपस में जुड़े हुए हैं और कैसे सिग्नल एक जगह से दूसरी जगह तक पहुंचते हैं।",
+      "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9614",
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "इस नए तरीके में संरचना और कार्य दोनों को एक साथ मिलाकर देखा गया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Split-screen or integrated view showing brain structural wiring merging with functional activity maps.",
+          "search_queries": [
+            "structure and function brain network",
+            "connectomics structure function integration",
+            "brain structural functional coupling"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "Neuroimaging Database"
+          ],
+          "fallback_queries": [
+            "brain structure function map",
+            "neural coupling animation"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "संरचना और कार्य का मेल"
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "इससे यह पता चलता है कि हमारे दिमाग के न्यूरॉन्स किस तरह आपस में जुड़े हुए हैं और कैसे सिग्नल एक जगह से दूसरी जगह तक पहुंचते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Macro shot of interconnected neuron networks firing electrical impulses sequentially across pathways.",
+          "search_queries": [
+            "neuron network firing sequence",
+            "neural pathway signal transmission",
+            "brain cells connected animation"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "Medical Animation"
+          ],
+          "fallback_queries": [
+            "neurons firing electrical impulses",
+            "synaptic transmission animation"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "न्यूरॉन्स का जुड़ाव और सिग्नल"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "structure and function brain network",
+      "alternate_search_queries": [
+        "connectomics structure function integration",
+        "brain structural functional coupling"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "इस खोज से आने वाले समय में तंत्रिका विज्ञान और मस्तिष्क की बीमारियों को समझने में बहुत बड़ी मदद मिलने वाली है।",
+      "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9614",
+      "shots": [
+        {
+          "shot_id": "shot_6_1",
+          "script_text": "इस खोज से आने वाले समय में तंत्रिका विज्ञान और मस्तिष्क की बीमारियों को समझने में बहुत बड़ी मदद मिलने वाली है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Futuristic neuroscience medical research concept with digital brain model and diagnostic graphs, illustrative=true.",
+          "search_queries": [
+            "future neuroscience medical research",
+            "brain disease diagnosis innovation",
+            "advanced neurology medical tech"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "Medical Tech Stock"
+          ],
+          "fallback_queries": [
+            "brain research medical future",
+            "neurology technology concept"
+          ],
+          "motion": "Static zoom out",
+          "overlay_text": "तंत्रिका विज्ञान में बड़ी मदद"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "future neuroscience medical research",
+      "alternate_search_queries": [
+        "brain disease diagnosis innovation",
+        "advanced neurology medical tech"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "scientific research laboratory graph",
+    "brain connectome mapping",
+    "sensory to association cortex",
+    "scientists analyzing network model",
+    "future neuroscience medical research"
+  ],
+  "video_search_queries": [
+    "human brain neural signals",
+    "bidirectional network flow",
+    "directed brain network flow",
+    "bottom up information flow brain",
+    "structure and function brain network",
+    "neuron network firing sequence"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
