@@ -1,0 +1,69 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style featuring isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, and a clean background. Diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16 framing. Absolutely NO text of any kind: no letters, numbers, labels, captions, titles, legends, logos, watermarks, borders, or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain, or lens flare. Restrained matte color palette with simple even explanatory lighting.",
+    "continuity_guide": "Maintain consistent 3D vector-rendered asset style, matte color palettes featuring soft slate blues, muted teals, warm grays, and subtle coral accents across all scenes. Lighting remains uniform, ambient, and diffuse without harsh shadows or cinematic contrast. Proportions follow an isometric and orthogonal education standard.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_sh1",
+        "image_prompt": "A 3D isometric educational illustration of a powerful tropical cyclone swirling violently over a blue ocean surface with dark matte storm clouds and stylized waves. In the foreground, a detailed cross-section reveals spiraling atmospheric wind bands. Midground shows swirling moisture vortex patterns. Background displays a minimalist gradient sky. Lighting is flat, even, and explanatory, casting soft ambient shadows. Matte surfaces throughout with a restrained palette of deep slate, charcoal gray, and muted ocean blue. Vertical 9:16 framing with complete absence of text, labels, or watermarks."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_sh2",
+        "image_prompt": "A 3D educational infographic scene depicting a scientific research journal interface shown as a clean isometric block model floating in space. In the foreground, abstract paper sheets with matte textures. Midground features geometric representations of scholarly articles on tropical cyclone research. Background consists of a solid neutral light gray matte backdrop. Lighting is soft, even, and perfectly balanced across all surfaces. Color palette uses muted teal, soft white, and charcoal gray. Vertical 9:16 framing with zero text, letters, numbers, or UI elements."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_sh1",
+        "image_prompt": "A 3D isometric data analysis diagram displaying survey graphs and population statistics on stylized digital screens. Foreground shows abstract bar charts and numerical distribution nodes. Midground features interconnected data points representing thousands of surveyed adults across multiple coastal regions. Background is a clean, minimalist off-white studio backdrop. Lighting is bright, even, and shadowless for clarity. Matte plastic surfaces with a restrained palette of slate blue, orange accents, and cool gray. Vertical 9:16 framing with no text, captions, or watermarks."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_sh2",
+        "image_prompt": "A 3D cutaway cross-section of a suburban residential home showing a family preparing emergency supplies before a natural disaster. Foreground details emergency supply kits, water containers, and packed emergency bags. Midground shows stylized human figures securing windows with wooden boards. Background features minimalist neighborhood buildings in a clean matte finish. Lighting is bright, even, and instructional. Restrained palette of warm beige, soft terracotta, and slate gray. Vertical 9:16 framing with absolutely no text, numbers, or logos."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_sh1",
+        "image_prompt": "A 3D isometric illustration of a neighborhood street during an emergency alert where neighbors communicate and help each other pack supplies. Foreground shows stylized low-poly figures interacting near a porch. Midground features modular houses with visible preparedness actions. Background consists of clean, abstract trees and a solid muted sky. Lighting is even, soft, and diffuse across all matte surfaces. Restrained palette of soft teal, muted green, and warm gray. Vertical 9:16 framing with no text, letters, or UI elements."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_sh2",
+        "image_prompt": "A 3D close-up isometric scene focusing on a person holding a stylized smartphone displaying alert icons, while other community members pack emergency bags in the blurred background. Foreground features clean geometric hands and a matte mobile device model. Midground displays interacting figures. Background is a neutral matte gray gradient. Lighting is even, bright, and explanatory. Palette utilizes muted blue, charcoal, and soft orange highlights. Vertical 9:16 framing with absolute zero text, words, or symbols."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_sh1",
+        "image_prompt": "A 3D topographic weather radar map displaying a cyclone intensifying and moving closer to a stylized coastline. Foreground shows detailed isometric terrain contour lines. Midground features concentric storm intensity rings approaching landmass structures. Background is a clean, uniform dark slate matte plane. Lighting is even and ambient with soft glowing indicators. Color palette consists of cool blues, muted greens, and soft coral red warnings. Vertical 9:16 framing with no text, legends, or numbers."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_sh2",
+        "image_prompt": "A 3D isometric street-level scene showing a group of residents coordinating evacuation steps together on a suburban road. Foreground displays stylized figures moving in synchronized direction with emergency utility boxes. Midground features clean geometric houses and modular trees. Background is a neutral light gray backdrop. Lighting is soft, uniform, and shadow-free. Matte surfaces with a restrained palette of pale yellow, slate blue, and warm gray. Vertical 9:16 framing with no text, watermarks, or UI."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_sh1",
+        "image_prompt": "A 3D interior cross-section of a living room showing a family watching a government emergency broadcast on a stylized television screen. Foreground features comfortable minimalist furniture and attentive low-poly figures. Midground highlights the glowing television displaying a broadcasting signal icon. Background is a clean matte living space wall. Lighting is soft, even, and warm. Palette includes muted brown, soft teal, and cool gray. Vertical 9:16 framing with absolute absence of text or captions."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_sh2",
+        "image_prompt": "A 3D isometric board display showing various information cards and warning icons with mixed communication signals. Foreground features geometric instruction cards with distinct warning symbols. Midground shows intersecting pathways of information flow. Background is a solid neutral matte backdrop. Lighting is bright, even, and flat. Matte surfaces with a restrained palette of muted purple, soft yellow, and charcoal gray. Vertical 9:16 framing with no text, letters, or symbols."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_sh1",
+        "image_prompt": "A 3D isometric cutaway command center control room where emergency management officials plan risk communication strategies. Foreground features stylized desks with monitors and communication tools. Midground shows officials collaborating around a large strategic layout table. Background is a clean matte partition wall. Lighting is even, bright, and instructional. Palette consists of deep navy, cool gray, and muted orange. Vertical 9:16 framing with zero text, logos, or UI."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_sh2",
+        "image_prompt": "A 3D isometric scene depicting rescued citizens smiling and safe after a storm, representing successful emergency response and human safety. Foreground shows low-poly figures standing together in a safe community zone. Midground features rebuilt modular houses and clear weather structures. Background is a bright, neutral matte sky box. Lighting is soft, even, and optimistic. Matte surfaces with a restrained palette of welcoming greens, soft blues, and warm earth tones. Vertical 9:16 framing with no text of any kind."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
