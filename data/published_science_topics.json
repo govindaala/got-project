@@ -1063,6 +1063,19 @@
         "https://www.nature.com/articles/s41550-026-03020-3"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "चक्रवात के समय लोग कैसे लेते हैं फैसले",
+      "topic_category": "तूफानी हवाओं और चक्रवात के समय कैसे काम करती है सामाजिक सोच",
+      "science_branch_id": "social_behavioral_sciences",
+      "science_branch": "सामाजिक एवं व्यवहार विज्ञान",
+      "science_subbranch": "संचार विज्ञान",
+      "title": "चक्रवात के समय लोग कैसे लेते हैं फैसले",
+      "selected_at": "2026-12-22T15:27:34.383282+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s43247-026-04288-z"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
