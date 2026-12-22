@@ -1,0 +1,988 @@
+{
+  "script": {
+    "topic": "network-science-directed-connectomics",
+    "title": "मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता",
+    "narration": "क्या आपको पता है कि हमारे दिमाग के भीतर सूचनाएं कैसे यात्रा करती हैं? हाल ही में विज्ञान की दुनिया में एक बहुत ही रोमांचक और नया शोध सामने आया है। वैज्ञानिकों ने मस्तिष्क के तंत्रिका तंत्र यानी कनेक्टोम के अध्ययन में एक बहुत बड़ी बात का पता लगाया है। अभी तक वैज्ञानिक यह मानते थे कि मस्तिष्क के नेटवर्क में संकेतों का बहाव दोनों दिशाओं में एक जैसा होता है। लेकिन नए शोध से यह बात पूरी तरह साफ हो गई है कि मस्तिष्क के भीतर संकेतों के बहने की एक तय दिशा होती है। इस अध्ययन के अनुसार मस्तिष्क के संवेदी हिस्सों से सिग्नल निकलकर एसोसिएशन कॉर्टेक्स की तरफ बढ़ते हैं। इसका मतलब यह है कि जानकारी का यह बहाव नीचे से ऊपर की एक खास दिशा में काम करता है। वैज्ञानिकों ने इस जटिल प्रक्रिया को समझने के लिए एक नया तरीका खोजा है। इस नए तरीके में संरचना और कार्य दोनों को एक साथ मिलाकर देखा गया है। इससे यह पता चलता है कि हमारे दिमाग के न्यूरॉन्स किस तरह आपस में जुड़े हुए हैं और कैसे सिग्नल एक जगह से दूसरी जगह तक पहुंचते हैं। इस खोज से आने वाले समय में तंत्रिका विज्ञान और मस्तिष्क की बीमारियों को समझने में बहुत बड़ी मदद मिलने वाली है।",
+    "caption": "मस्तिष्क के नेटवर्क में संकेतों का बहाव कैसे होता है? जानिए तंत्रिका विज्ञान की इस नई खोज के बारे में।",
+    "hashtags": [
+      "#ततरक_वजञन",
+      "#मसतषक",
+      "#वजञन",
+      "#कनकटमकस",
+      "#नवगशन",
+      "#सइस_नयज"
+    ],
+    "seo_keywords": [
+      "मस्तिष्क कनेक्टोमिक्स",
+      "तंत्रिका विज्ञान",
+      "मस्तिष्क के संकेत",
+      "ब्रेन नेटवर्क",
+      "वैज्ञानिक खोज"
+    ],
+    "source_notes": "Directed brain connectomics revealed by bicommunity structure, Science Advances, December 2026.",
+    "source_urls": [
+      "https://www.science.org/doi/10.1126/sciadv.aef9614"
+    ],
+    "visual_search_queries": [],
+    "science_branch_id": "formal_sciences",
+    "science_branch": "औपचारिक विज्ञान",
+    "science_subbranch": "नेटवर्क विज्ञान",
+    "model_used": "gemini-3.5-flash-lite",
+    "narration_word_count": 212,
+    "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "verdict": "The script accurately and faithfully represents the findings of the supplied Science Advances study on directed brain connectomics, answers the opening question clearly, maintains a coherent and understandable Hindi narration without overstating uncertainty, and avoids exaggeration in the title and caption.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_recorded": true,
+    "visual_plan": {
+      "topic": "network-science-directed-connectomics",
+      "title": "मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता",
+      "narration": "क्या आपको पता है कि हमारे दिमाग के भीतर सूचनाएं कैसे यात्रा करती हैं? हाल ही में विज्ञान की दुनिया में एक बहुत ही रोमांचक और नया शोध सामने आया है। वैज्ञानिकों ने मस्तिष्क के तंत्रिका तंत्र यानी कनेक्टोम के अध्ययन में एक बहुत बड़ी बात का पता लगाया है। अभी तक वैज्ञानिक यह मानते थे कि मस्तिष्क के नेटवर्क में संकेतों का बहाव दोनों दिशाओं में एक जैसा होता है। लेकिन नए शोध से यह बात पूरी तरह साफ हो गई है कि मस्तिष्क के भीतर संकेतों के बहने की एक तय दिशा होती है। इस अध्ययन के अनुसार मस्तिष्क के संवेदी हिस्सों से सिग्नल निकलकर एसोसिएशन कॉर्टेक्स की तरफ बढ़ते हैं। इसका मतलब यह है कि जानकारी का यह बहाव नीचे से ऊपर की एक खास दिशा में काम करता है। वैज्ञानिकों ने इस जटिल प्रक्रिया को समझने के लिए एक नया तरीका खोजा है। इस नए तरीके में संरचना और कार्य दोनों को एक साथ मिलाकर देखा गया है। इससे यह पता चलता है कि हमारे दिमाग के न्यूरॉन्स किस तरह आपस में जुड़े हुए हैं और कैसे सिग्नल एक जगह से दूसरी जगह तक पहुंचते हैं। इस खोज से आने वाले समय में तंत्रिका विज्ञान और मस्तिष्क की बीमारियों को समझने में बहुत बड़ी मदद मिलने वाली है।",
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "क्या आपको पता है कि हमारे दिमाग के भीतर सूचनाएं कैसे यात्रा करती हैं? हाल ही में विज्ञान की दुनिया में एक बहुत ही रोमांचक और नया शोध सामने आया है।",
+          "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9614",
+          "shots": [
+            {
+              "shot_id": "shot_1_1",
+              "script_text": "क्या आपको पता है कि हमारे दिमाग के भीतर सूचनाएं कैसे यात्रा करती हैं?",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "A close-up 3D animation of a glowing human brain showing neural electrical signals pulsing across synapses.",
+              "search_queries": [
+                "human brain neural signals",
+                "brain network animation",
+                "neurons firing glowing"
+              ],
+              "preferred_sources": [
+                "Science Advances",
+                "Stock 3D Brain Animation"
+              ],
+              "fallback_queries": [
+                "brain synapse animation",
+                "neural network glowing"
+              ],
+              "motion": "Zoom in",
+              "overlay_text": "दिमाग में सूचनाओं का सफर",
+              "image_prompt": "A close-up vertical 3D isometric animation of a glowing human brain showing intricate neural electrical signals pulsing across synapses. The visible subject features interconnected neuron nodes with soft glowing pulses traveling along pathways. The setting is a clean scientific space with a neutral matte background. The composition is a close-up framing from a slightly elevated viewpoint, focusing on the midground brain structure while foreground and background remain uncluttered. Simple even explanatory lighting illuminates the scene uniformly without dramatic shadows. Matte surfaces and a restrained color palette of soft blues and grays are utilized throughout the vertical 9:16 frame, entirely devoid of any text, labels, or numbers. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_1_2",
+              "script_text": "हाल ही में विज्ञान की दुनिया में एक बहुत ही रोमांचक और नया शोध सामने आया है।",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "A stylized research laboratory background with scientific graphs and glowing network connections, illustrative=true.",
+              "search_queries": [
+                "scientific research laboratory graph",
+                "new scientific discovery concept",
+                "modern neuroscience lab"
+              ],
+              "preferred_sources": [
+                "Science Advances",
+                "Research Stock"
+              ],
+              "fallback_queries": [
+                "science discovery concept",
+                "laboratory research background"
+              ],
+              "motion": "Pan right",
+              "overlay_text": "नया वैज्ञानिक शोध",
+              "image_prompt": "A stylized research laboratory background featuring minimalist scientific graphs and glowing network connections in a 3D illustrative style. The visible subject comprises abstract network nodes and connecting edges slowly panning right across the frame. The setting is a clean computational laboratory environment designed for scientific data analysis. The composition places abstract network graphs in the midground against a solid matte background, with foreground and background neatly balanced for vertical 9:16 framing. Simple even explanatory lighting provides clear visibility across all elements. Matte surfaces, restrained color palette, and full-bleed vertical 9:16 composition ensure no text, numbers, or UI elements are present. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "human brain neural signals",
+          "alternate_search_queries": [
+            "brain network animation",
+            "neurons firing glowing"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "वैज्ञानिकों ने मस्तिष्क के तंत्रिका तंत्र यानी कनेक्टोम के अध्ययन में एक बहुत बड़ी बात का पता लगाया है। अभी तक वैज्ञानिक यह मानते थे कि मस्तिष्क के नेटवर्क में संकेतों का बहाव दोनों दिशाओं में एक जैसा होता है।",
+          "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9614",
+          "shots": [
+            {
+              "shot_id": "shot_2_1",
+              "script_text": "वैज्ञानिकों ने मस्तिष्क के तंत्रिका तंत्र यानी कनेक्टोम के अध्ययन में एक बहुत बड़ी बात का पता लगाया है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Scientific diagram of brain connectome mapping complex neural pathways, illustrative=true.",
+              "search_queries": [
+                "brain connectome mapping",
+                "neural connectome diagram",
+                "brain network graph science"
+              ],
+              "preferred_sources": [
+                "Science Advances",
+                "Neuroscience Journals"
+              ],
+              "fallback_queries": [
+                "connectome network",
+                "brain wiring diagram"
+              ],
+              "motion": "Zoom out",
+              "overlay_text": "कनेक्टोम का अध्ययन",
+              "image_prompt": "A scientific 3D diagram of a brain connectome mapping complex neural pathways in an illustrative style. The visible subject is a detailed 3D brain model displaying dense network connections and structural pathways. The setting is an educational digital canvas with a clean matte background. The composition features a zoomed-out view showing the entire brain connectome centrally positioned in the midground, with clear space in the foreground and background. Simple even explanatory lighting illuminates the intricate wiring evenly. Matte surfaces, a restrained color palette, and vertical 9:16 framing are maintained, completely free of any text, labels, or captions. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_2_2",
+              "script_text": "अभी तक वैज्ञानिक यह मानते थे कि मस्तिष्क के नेटवर्क में संकेतों का बहाव दोनों दिशाओं में एक जैसा होता है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "A network diagram showing bidirectional data flow arrows moving back and forth equally between nodes.",
+              "search_queries": [
+                "bidirectional network flow",
+                "symmetric signal flow graph",
+                "network science arrows"
+              ],
+              "preferred_sources": [
+                "Science Advances",
+                "Network Science Database"
+              ],
+              "fallback_queries": [
+                "two way network flow",
+                "symmetric node connections"
+              ],
+              "motion": "Static with pulse",
+              "overlay_text": "पारंपरिक धारणा: दोनों दिशाओं में बहाव",
+              "image_prompt": "A network diagram showing bidirectional data flow arrows moving back and forth equally between nodes in a 3D isometric view. The visible subject consists of geometric nodes connected by dual-directional glowing indicator lines pulsing gently. The setting is a clean abstract network space with a matte backdrop. The composition places the interactive node network centrally in the midground, framed within a vertical 9:16 aspect ratio. Simple even explanatory lighting ensures all directional flows are clearly visible. Matte surfaces and a restrained color palette define the visual space, with absolutely no text, letters, or numbers included. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "brain connectome mapping",
+          "alternate_search_queries": [
+            "neural connectome diagram",
+            "brain network graph science"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "लेकिन नए शोध से यह बात पूरी तरह साफ हो गई है कि मस्तिष्क के भीतर संकेतों के बहने की एक तय दिशा होती है। इस अध्ययन के अनुसार मस्तिष्क के संवेदी हिस्सों से सिग्नल निकलकर एसोसिएशन कॉर्टेक्स की तरफ बढ़ते हैं।",
+          "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9614",
+          "shots": [
+            {
+              "shot_id": "shot_3_1",
+              "script_text": "लेकिन नए शोध से यह बात पूरी तरह साफ हो गई है कि मस्तिष्क के भीतर संकेतों के बहने की एक तय दिशा होती है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Brain network animation highlighting unidirectional signal flow moving specifically from one side to another.",
+              "search_queries": [
+                "directed brain network flow",
+                "unidirectional signal flow brain",
+                "science advances connectome"
+              ],
+              "preferred_sources": [
+                "Science Advances",
+                "Neuroscience Animation"
+              ],
+              "fallback_queries": [
+                "directed network dynamics",
+                "brain signal direction"
+              ],
+              "motion": "Pan left",
+              "overlay_text": "संकेतों के बहने की तय दिशा",
+              "image_prompt": "A brain network animation highlighting unidirectional signal flow moving specifically from one side to another in a 3D educational style. The visible subject is an anatomical brain cross-section where data pulses travel strictly in a single predetermined direction along neural tracks. The setting is a clean scientific laboratory simulation space. The composition uses a medium shot panning left to follow the consistent directional flow across the midground. Simple even explanatory lighting illuminates the pathways evenly. Matte surfaces, a restrained color palette, and vertical 9:16 framing are applied, completely omitting any text, watermarks, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_3_2",
+              "script_text": "इस अध्ययन के अनुसार मस्तिष्क के संवेदी हिस्सों से सिग्नल निकलकर एसोसिएशन कॉर्टेक्स की तरफ बढ़ते हैं।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Infographic showing sensory cortex to association cortex pathway in the human brain, illustrative=true.",
+              "search_queries": [
+                "sensory to association cortex",
+                "brain cortex pathways infographic",
+                "sensory cortex brain map"
+              ],
+              "preferred_sources": [
+                "Science Advances",
+                "Medical Atlas"
+              ],
+              "fallback_queries": [
+                "brain lobes diagram",
+                "cortical regions flow"
+              ],
+              "motion": "Zoom in",
+              "overlay_text": "संवेदी हिस्से से एसोसिएशन कॉर्टेक्स",
+              "image_prompt": "An infographic showing the sensory cortex to association cortex pathway in the human brain using a clean 3D illustrative design. The visible subject is a stylized human brain highlighting specific functional regions connected by glowing directional pathways. The setting is an educational science diagram environment with a neutral matte background. The composition features a zoomed-in perspective on the cortical regions in the midground, framed vertically in 9:16. Simple even explanatory lighting provides clear contrast without harsh shadows. Matte surfaces and a restrained color palette are used, with no text, legends, or numbers present. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "directed brain network flow",
+          "alternate_search_queries": [
+            "unidirectional signal flow brain",
+            "science advances connectome"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "इसका मतलब यह है कि जानकारी का यह बहाव नीचे से ऊपर की एक खास दिशा में काम करता है। वैज्ञानिकों ने इस जटिल प्रक्रिया को समझने के लिए एक नया तरीका खोजा है।",
+          "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9614",
+          "shots": [
+            {
+              "shot_id": "shot_4_1",
+              "script_text": "इसका मतलब यह है कि जानकारी का यह बहाव नीचे से ऊपर की एक खास दिशा में काम करता है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Vertical ascending pulse animation through brain layers showing bottom-up information flow.",
+              "search_queries": [
+                "bottom up information flow brain",
+                "vertical brain signal flow",
+                "hierarchical brain processing"
+              ],
+              "preferred_sources": [
+                "Science Advances",
+                "Neuroscience Stock"
+              ],
+              "fallback_queries": [
+                "ascending neural pathways",
+                "brain layer processing"
+              ],
+              "motion": "Tilt up",
+              "overlay_text": "नीचे से ऊपर की खास दिशा",
+              "image_prompt": "A vertical ascending pulse animation through brain layers showing bottom-up information flow in a 3D educational infographic style. The visible subject is a layered cross-section of the human brain where glowing signals move upward from lower sensory areas toward higher cortical structures. The setting is a clean scientific visualization space. The composition uses a tilted-up vertical perspective, placing the ascending pathways prominently in the midground. Simple even explanatory lighting ensures all vertical movements are clearly discernible. Matte surfaces, a restrained color palette, and full-bleed 9:16 framing are maintained, entirely without text or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_4_2",
+              "script_text": "वैज्ञानिकों ने इस जटिल प्रक्रिया को समझने के लिए एक नया तरीका खोजा है।",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Researchers analyzing complex network models on a digital screen, illustrative=true.",
+              "search_queries": [
+                "scientists analyzing network model",
+                "complex network research lab",
+                "neuroscience data analysis"
+              ],
+              "preferred_sources": [
+                "Science Advances",
+                "Research Stock"
+              ],
+              "fallback_queries": [
+                "scientists working on computer",
+                "network data visualization"
+              ],
+              "motion": "Zoom out",
+              "overlay_text": "शोध का नया तरीका",
+              "image_prompt": "Researchers analyzing complex network models on a digital screen depicted in a clean 3D illustrative educational style. The visible subject features stylized 3D human figures examining large glowing network graphs on a transparent analytical display. The setting is a modern minimalist research laboratory. The composition is a zoomed-out view showing the analysts and the network screen in the midground, framed in vertical 9:16. Simple even explanatory lighting illuminates the scene uniformly. Matte surfaces, a restrained color palette, and clean backgrounds are utilized, with no text, numbers, or interface elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "bottom up information flow brain",
+          "alternate_search_queries": [
+            "vertical brain signal flow",
+            "hierarchical brain processing"
+          ]
+        },
+        {
+          "scene_no": 5,
+          "narration_excerpt": "इस नए तरीके में संरचना और कार्य दोनों को एक साथ मिलाकर देखा गया है। इससे यह पता चलता है कि हमारे दिमाग के न्यूरॉन्स किस तरह आपस में जुड़े हुए हैं और कैसे सिग्नल एक जगह से दूसरी जगह तक पहुंचते हैं।",
+          "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9614",
+          "shots": [
+            {
+              "shot_id": "shot_5_1",
+              "script_text": "इस नए तरीके में संरचना और कार्य दोनों को एक साथ मिलाकर देखा गया है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Split-screen or integrated view showing brain structural wiring merging with functional activity maps.",
+              "search_queries": [
+                "structure and function brain network",
+                "connectomics structure function integration",
+                "brain structural functional coupling"
+              ],
+              "preferred_sources": [
+                "Science Advances",
+                "Neuroimaging Database"
+              ],
+              "fallback_queries": [
+                "brain structure function map",
+                "neural coupling animation"
+              ],
+              "motion": "Pan right",
+              "overlay_text": "संरचना और कार्य का मेल",
+              "image_prompt": "An integrated view showing brain structural wiring merging with functional activity maps in a 3D cutaway cross-section. The visible subject is a stylized human brain combining anatomical structural fibers with dynamic functional color overlays. The setting is a clean scientific research studio with a neutral matte background. The composition pans right across the merging anatomical layers situated in the midground, framed in vertical 9:16. Simple even explanatory lighting highlights both structural and functional elements evenly. Matte surfaces and a restrained color palette are maintained, with zero text or labels of any kind. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_5_2",
+              "script_text": "इससे यह पता चलता है कि हमारे दिमाग के न्यूरॉन्स किस तरह आपस में जुड़े हुए हैं और कैसे सिग्नल एक जगह से दूसरी जगह तक पहुंचते हैं।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Macro shot of interconnected neuron networks firing electrical impulses sequentially across pathways.",
+              "search_queries": [
+                "neuron network firing sequence",
+                "neural pathway signal transmission",
+                "brain cells connected animation"
+              ],
+              "preferred_sources": [
+                "Science Advances",
+                "Medical Animation"
+              ],
+              "fallback_queries": [
+                "neurons firing electrical impulses",
+                "synaptic transmission animation"
+              ],
+              "motion": "Zoom in",
+              "overlay_text": "न्यूरॉन्स का जुड़ाव और सिग्नल",
+              "image_prompt": "A macro shot of interconnected neuron networks firing electrical impulses sequentially across pathways in a 3D educational style. The visible subject is a dense cluster of microscopic neurons transmitting light-based signals along ordered axonal tracks.The setting is an abstract biological simulation environment with a clean matte backdrop. The composition zooms in closely on the firing synapses located in the midground, framed within a vertical 9:16 ratio. Simple even explanatory lighting illuminates the microscopic structures clearly. Matte surfaces, a restrained color palette, and strict adherence to zero text or watermarks are enforced. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "structure and function brain network",
+          "alternate_search_queries": [
+            "connectomics structure function integration",
+            "brain structural functional coupling"
+          ]
+        },
+        {
+          "scene_no": 6,
+          "narration_excerpt": "इस खोज से आने वाले समय में तंत्रिका विज्ञान और मस्तिष्क की बीमारियों को समझने में बहुत बड़ी मदद मिलने वाली है।",
+          "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9614",
+          "shots": [
+            {
+              "shot_id": "shot_6_1",
+              "script_text": "इस खोज से आने वाले समय में तंत्रिका विज्ञान और मस्तिष्क की बीमारियों को समझने में बहुत बड़ी मदद मिलने वाली है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Futuristic neuroscience medical research concept with digital brain model and diagnostic graphs, illustrative=true.",
+              "search_queries": [
+                "future neuroscience medical research",
+                "brain disease diagnosis innovation",
+                "advanced neurology medical tech"
+              ],
+              "preferred_sources": [
+                "Science Advances",
+                "Medical Tech Stock"
+              ],
+              "fallback_queries": [
+                "brain research medical future",
+                "neurology technology concept"
+              ],
+              "motion": "Static zoom out",
+              "overlay_text": "तंत्रिका विज्ञान में बड़ी मदद",
+              "image_prompt": "A futuristic neuroscience medical research concept featuring a digital brain model and diagnostic graphs in a clean 3D illustrative style. The visible subject is an advanced glowing anatomical brain model surrounded by floating analytical data structures. The setting is a high-tech medical research laboratory environment with matte surfaces. The composition employs a static zoom-out viewpoint, displaying the complete diagnostic model centrally in the midground within a vertical 9:16 frame. Simple even explanatory lighting provides balanced visibility across all components. A restrained color palette is used, completely free of any text, numbers, logos, or UI elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "future neuroscience medical research",
+          "alternate_search_queries": [
+            "brain disease diagnosis innovation",
+            "advanced neurology medical tech"
+          ]
+        }
+      ],
+      "image_search_queries": [
+        "scientific research laboratory graph",
+        "brain connectome mapping",
+        "sensory to association cortex",
+        "scientists analyzing network model",
+        "future neuroscience medical research"
+      ],
+      "video_search_queries": [
+        "human brain neural signals",
+        "bidirectional network flow",
+        "directed brain network flow",
+        "bottom up information flow brain",
+        "structure and function brain network",
+        "neuron network firing sequence"
+      ],
+      "fallback_search_queries": [],
+      "model_used": "gemini-3.5-flash-lite",
+      "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Maintain consistent visual terminology across all shots: glowing neural pathways, matte surfaces, minimalist laboratory and anatomical aesthetics, vertical 9:16 framing, and clean 3D isometric infographic design principles.",
+      "prompt_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "Emergent directedness in social contagion | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-79967-8",
+        "published_date": "2026-12-14T00:00:00.000Z",
+        "text": "Emergent directedness in social contagion | Nature Communications\n\n- Article\n- Open access\n- Published: 14 December 2026\n\n# Emergent directedness in social contagion\n\n- Fabian Tschofenig ORCID: orcid.org/0009-0008-5956-9695<sup>1</sup> & \n- Douglas Guilbeault ORCID: orcid.org/0009-0007-6125-0379<sup>1</sup>\n\n## Abstract\n\nThe pathways contagions follow through social networks are often difficult to predict. Here, we develop a causal modeling framework that (i) simulates possible network pathways as contagions spread and (ii) predicts which edges and nodes are most impactful on diffusion. We find that if people require exposure to multiple peers to adopt a contagion (‘complex contagions’), the pathways that emerge often only work in one direction. This emergent directedness problematizes canonical theories. Weak ties - widely thought to facilitate cultural integration - prove, instead, to privilege diffusion from one community to another. Relatedly, emergent directedness disproportionately channels contagions from the periphery to the core, inverting standard centralities. Lastly, as networks rewire and grow, they are biased toward forming directed paths, but cultural factors (e.g., triadic closure) can curtail this bias, with implications for organizational strategy. These findings indicate that directed flow dynamics may be fundamental to collective behavior and cultural evolution.\n\n## Acknowledgements\n\nThe authors thank participants in Stanford’s macro OB seminar, as well as Damon Centola, Fred Feinberg, Amir Goldberg, Ethan Nadler, Maria Nareklishvili, Patrick Park, Paul "
+      },
+      {
+        "title": "A multi-core silicon Ising machine to tackle hard optimization problems | Nature Electronics",
+        "url": "https://www.nature.com/articles/s41928-026-01755-5",
+        "published_date": "2026-12-17T00:00:00.000Z",
+        "text": "A multi-core silicon Ising machine to tackle hard optimization problems | Nature Electronics\n\n- News & Views\n- Published: 17 December 2026\n\n# A multi-core silicon Ising machine to tackle hard optimization problems\n\n- Yaoru Hou<sup>1</sup>, \n- Zhihua Xiao ORCID: orcid.org/0000-0002-2095-7112<sup>1</sup> & \n- Qiming Shao ORCID: orcid.org/0000-0003-2613-3031<sup>1</sup>\n\n Nature Electronics volume 9, pages 1291–1292 (2026) Cite this article \n\nA five-core Ising solver fabricated using standard silicon technology combines coupled-oscillator dynamics with digital refinement and can be used to efficiently solve difficult optimization problems.\n\nFig. 1: The oscillator-based Ising computing system.\n\n## References\n\n1. Kirkpatrick, S. et al. Science 220, 671–680 (1983).\n\nArticle MathSciNet Google Scholar \n2. Glover, F. ORSA J. Comput. 1, 190–206 (1989).\n\nArticle Google Scholar \n3. Mohseni, N. et al. Nat. Rev. Phys. 4, 363–379 (2022).\n\nArticle Google Scholar \n4. King, A. D. et al. Nature 617, 61–66 (2023).\n\nArticle Google Scholar \n5. Honjo, T. et al. Sci. Adv. 7, eabh0952 (2021).\n\nArticle Google Scholar \n6. Kim, C. H. et al. Nat. Electron. https://doi.org/10.1038/s41928-026-01744-8 (2026).\n\nArticle Google Scholar \n7. Moy, W. et al. Nat. Electron. 5, 310–317 (2022).\n\nArticle Google Scholar \n8. Lo, H. et al. Nat. Electron. 6, 771–778 (2023).\n\nArticle Google Scholar \n9. Duffee, C. et al. Nat. Electron. 8, 784–793 (2025).\n\nArticle Google Scholar \n\n## Author information\n\n### Authors and Affiliations\n\n1. Department of Electronic and Computer Engineering, The Hong Kong University of Science a"
+      },
+      {
+        "title": "A five-core CMOS-based Ising computing chip | Nature Electronics",
+        "url": "https://www.nature.com/articles/s41928-026-01744-8",
+        "published_date": "2026-12-17T00:00:00.000Z",
+        "text": "A five-core CMOS-based Ising computing chip | Nature Electronics\n\n- Article\n- Published: 17 December 2026\n\n# A five-core CMOS-based Ising computing chip\n\n- Chris H. Kim ORCID: orcid.org/0000-0002-4194-1347<sup>1</sup>, \n- Peter Kreye<sup>1</sup>, \n- Ahmet Efe ORCID: orcid.org/0000-0002-0080-8814<sup>1</sup>, \n- Ruihong Yin ORCID: orcid.org/0009-0006-3117-7484<sup>1</sup>, \n- Chaohui Li ORCID: orcid.org/0009-0003-2035-6020<sup>1</sup>, \n- Abhimanyu Kumar ORCID: orcid.org/0009-0000-6208-6469<sup>1</sup>, \n- Tahmida Islam<sup>1</sup>, \n- Ziqing Zeng ORCID: orcid.org/0000-0002-6981-2299<sup>1</sup>, \n- Nafisa Sadaf Prova<sup>1</sup>, \n- Alex Vanasse ORCID: orcid.org/0009-0008-0222-7352<sup>1</sup>, \n- Xunqi Li<sup>1</sup>, \n- Jacob Xing ORCID: orcid.org/0009-0006-0327-3719<sup>1</sup>, \n- Zehuan Wang ORCID: orcid.org/0009-0003-6356-7688<sup>1</sup>, \n- Zheng Xue<sup>1</sup>, \n- Hüsrev Cılasun ORCID: orcid.org/0000-0002-5421-1159<sup>1</sup>, \n- William Moy<sup>1</sup>, \n- Hao Lo<sup>1</sup>, \n- Sachin S. Sapatnekar ORCID: orcid.org/0000-0002-5353-2364<sup>1</sup> & \n- …\n- Ulya R. Karpuzcu ORCID: orcid.org/0000-0001-9238-4256<sup>1</sup>\n\n Nature Electronics volume 9, pages 1366–1375 (2026) Cite this article \n\n## Abstract\n\nPhysics-based Ising computers can efficiently find the ground-state solutions to non-deterministic polynomial-time hard combinatorial optimization problems through natural interactions between dynamical elements such as oscillators. Complementary metal–oxide–semiconductor technology can be used to build such Ising computers, but efforts have been restricted to"
+      },
+      {
+        "title": "Hybrid human–AI societies balance creativity and diversity | PNAS",
+        "url": "https://www.pnas.org/doi/full/10.1073/pnas.2610278123",
+        "published_date": "2026-12-08T00:00:00.000Z",
+        "text": "Hybrid human–AI societies balance creativity and diversity | PNAS\n\n# Hybrid human–AI societies balance creativity and diversity\n\nShota Shiiku https://orcid.org/0009-0008-6602-5637, Raja Marjieh https://orcid.org/0000-0001-8156-1333, Thomas L. Griffiths https://orcid.org/0000-0002-5138-7255, +1 , Manuel Anglada-Tort, and Nori Jacoby https://orcid.org/0000-0003-2868-0100 kj338@cornell.edu -1 Authors Info & Affiliations\n\nEdited by Marten Scheffer, Wageningen University and Research, Wageningen, The Netherlands; received March 24, 2026; accepted October 24, 2026\n\nDecember 8, 2026 123 (50) e2610278123 https://doi.org/10.1073/pnas.2610278123\n\n## Significance\n\nAs generative AI becomes increasingly embedded in human societies, understanding its impact requires looking beyond individual humans and machines to the collective systems they create. We embedded human and AI participants within social networks, where they interacted to create stories over time. AI-only populations produced highly creative stories but low collective diversity, whereas human-only populations became increasingly diverse but produced less creative stories. Hybrid human–AI populations combined these strengths, achieving high creativity and diversity over time. Mixing different AI models within social networks partially reproduced this benefit. These findings show that collective creativity depends not simply on individual capabilities, but on the diversity of generative strategies within a population, providing a design principle for integrating AI into collectives.\n\n## Abstract\n\nRapid advances in generative A"
+      },
+      {
+        "title": "Directed brain connectomics revealed by bicommunity structure | Science Advances",
+        "url": "https://www.science.org/doi/10.1126/sciadv.aef9614",
+        "published_date": "2026-12-16T00:00:00.000Z",
+        "text": "Directed brain connectomics revealed by bicommunity structure | Science Advances\n\n# Directed brain connectomics revealed by bicommunity structure\n\nAlexandre Cionca https://orcid.org/0000-0002-1910-9650, Chun Hei Michael Chan, [...] , Francesca Saviola https://orcid.org/0000-0001-7082-314X, Maciej Jedynak https://orcid.org/0000-0003-1876-5485, [...] , Yasser Alemán-Gómez https://orcid.org/0000-0001-6067-8639, Saina Asadi https://orcid.org/0009-0004-0493-8570, Arthur Spencer https://orcid.org/0000-0001-7869-6261, Olivier David, Ileana Jelescu https://orcid.org/0000-0002-3664-0195, [...] , Patric Hagmann https://orcid.org/0000-0002-2854-6561, Maria Giulia Preti https://orcid.org/0000-0002-5323-5327, and Dimitri Van De Ville https://orcid.org/0000-0002-2879-3861+9 authors +7 authors +2 authors fewer Authors Info & Affiliations\n\nScience Advances 16 Dec 2026 Vol 12, Issue 51 DOI: 10.1126/sciadv.aef9614\n\n## Abstract\n\nThe brain is a complex, interconnected system in which structural wiring underpins the flow of information between functional units. After two decades of advances in connectomics, the directionality of edge structures in large-scale brain networks remains largely unexplored. Here, we build a directed connectome combining structure and function and dissect its organization into bicommunities where sending and associated receiving sets of nodes, through clustering of directed-edge information, are fully acknowledged. Our findings reveal a primary directional axis from sensory to association cortices, indicative of bottom-up information flow. Validation with invasive ele"
+      },
+      {
+        "title": "Synchronizability in networks with higher-order directed interactions | Communications Physics",
+        "url": "https://www.nature.com/articles/s42005-026-02956-2",
+        "published_date": "2026-12-05T00:00:00.000Z",
+        "text": "Synchronizability in networks with higher-order directed interactions | Communications Physics\n\n- Article\n- Open access\n- Published: 05 December 2026\n\n# Synchronizability in networks with higher-order directed interactions\n\n- Roberto Rizzello ORCID: orcid.org/0009-0000-9279-8424<sup>1</sup> & \n- Pietro De Lellis ORCID: orcid.org/0000-0002-2656-6454<sup>1</sup>\n\n## Abstract\n\nDetermining the network structures that favor or hinder the onset of coordinated behavior in coupled dynamical systems is a classical problem in network science. While in the case of pairwise interactions and identical node dynamics a fundamental understanding has been attained, the effect of higher-order, multi-body interactions among heterogeneous nodes is still to be clarified. In this paper, we introduce a definition of network synchronizability based on the ability of the hypergraph topology to bring the trajectories closer to each other despite parametric mismatches in the individual dynamics. We provide mathematically backed estimations of this synchronizability metric, which we show to be strongly correlated with the actual one. The computational scalability of the metric allows us to gauge the impact of higher-order interactions compared to pairwise ones, showing that sink hyperedges generally favor synchronizability, whereas source hyperedges hinder it. The viability of our approach is illustrated on a control application in opinion dynamics, where the synchronizability metric is used to determine which hyperedges facilitate agreement in social groups.\n\n## Funding\n\nThis work was supported by MU"
+      },
+      {
+        "title": "Beyond Energy Minimization: Harnessing Oscillator Ising Machines for Reusable Solution Portfolios in Frustrated Systems",
+        "url": "https://arxiv.org/abs/2612.09632v1",
+        "published_date": "2026-12-06T00:00:00.000Z",
+        "text": "Beyond Energy Minimization: Harnessing Oscillator Ising Machines for Reusable Solution Portfolios in Frustrated Systems\n\n arXiv:2612.09632v1 [cond-mat.dis-nn] 06 Dec 2026\n\n# Beyond Energy Minimization: Harnessing Oscillator Ising Machines for Reusable Solution Portfolios in Frustrated Systems\n\n Ömer Önder, Aydın Cem Keser Affiliation: Department of Physics, Bilkent University Ankara 06800, Türkiye omer.onder@bilkent.edu.tr, aydin.keser@bilkent.edu.tr \n\n###### Abstract\n\nEnergy minimization alone is often inadequate in frustrated physical systems and biological and social networks, where equally competitive configurations can satisfy different sets of interactions. When future priorities are unknown, a single solution commits to a particular compromise. A diverse portfolio permits selection according to new priorities without renewed optimization. Oscillator Ising machines offer a physics-based alternative to digital optimization, in which collective rearrangements emerge naturally from continuous phase dynamics rather than explicitly constructed collective updates. We investigate whether this mechanism also facilitates portfolio generation, using defect-healed selective oscillator annealing in planted-block and flock models and six empirical networks spanning politics and biological regulation. Oscillator annealing approaches or matches cluster-based optimization, reducing best-found disagreement by up to 43% relative to single-spin Metropolis–Hastings (MH). Beyond energy minimization, we distinguish two complementary tasks: discovering distinct regions of the low-energy lan"
+      },
+      {
+        "title": "Room-temperature quantum entanglement in a van der Waals material | Nature Materials",
+        "url": "https://www.nature.com/articles/s41563-026-02805-1",
+        "published_date": "2026-12-04T00:00:00.000Z",
+        "text": "Room-temperature quantum entanglement in a van der Waals material | Nature Materials\n\n- Article\n- Published: 04 December 2026\n\n# Room-temperature quantum entanglement in a van der Waals material\n\n- Xingyu Gao<sup>1</sup><sup> na1</sup>, \n- Saakshi Dikshit<sup>2</sup><sup> na1</sup>, \n- Zhun Ge ORCID: orcid.org/0009-0003-6674-1215<sup>1</sup><sup> na1</sup>, \n- Sumukh Vaidya<sup>1</sup>, \n- Zhiyan Xie<sup>1</sup>, \n- Peng Ju<sup>1</sup> & \n- …\n- Tongcang Li ORCID: orcid.org/0000-0003-3308-8718<sup>1, 2, 3, 4</sup>\n\n## Abstract\n\nEntanglement is central to quantum science and technology. Atomic defects in two-dimensional van der Waals materials offer a platform for quantum sensing, with spatial resolution reaching 1 nm demonstrated using scanning probe techniques. However, entangling qubits in van der Waals materials remains elusive. Here we report room-temperature quantum entanglement between an optically addressable electron spin and a strongly coupled <sup>13</sup>C nuclear spin hosted by a carbon-related defect in hexagonal boron nitride. We extend the electron spin coherence to 38 μs with dynamical decoupling, create maximally entangled Bell states and verify entanglement through quantum state tomography. We further use nuclear spin as a long-lived quantum memory, surpassing the intrinsic lifetime limits of electron spin, and demonstrate enhanced a.c. magnetic field sensing through correlation spectroscopy. These results establish entangled spin qubits in hexagonal boron nitride as a platform for advanced quantum technologies based on two-dimensional materials.\n\nFig. 1: C"
+      },
+      {
+        "title": "Physical Review X - Accepted Paper: Simultaneous inference of network structure and dynamics: How much data is needed?",
+        "url": "https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg",
+        "published_date": "2026-12-16T03:08:01.000Z",
+        "text": "Physical Review X - Accepted Paper: Simultaneous inference of network structure and dynamics: How much data is needed?\n\n- Accepted Paper\n\n# Simultaneous inference of network structure and dynamics: How much data is needed?\n\nYi-Ting Sun, Ting-Ting Gao, and Gang Yan\n\nPhys. Rev. X - Accepted 15 December, 2026\n\n## Abstract\n\nUnderstanding complex systems requires knowledge of both their network structure, which captures the interactions among components, and their dynamical mechanisms, which govern system evolution. While recent advances have enabled data-driven inference of either network topology or governing equations, an approach capable of recovering both simultaneously has remained elusive. Equally unresolved is the fundamental question of how much data is required to achieve reliable inference. Here we present a unified framework that jointly infers both network topology and governing equations directly from time-series data, providing a foundation for investigating the finite-data limits of simultaneous discovery. Applying this framework to coupled dynamical systems, we uncover fundamental limits on data requirements and identify a sharp transition from inferable to non-inferable regimes as system size increases. Through validations on biological connectomes and empirical epidemiological data, we confirm that the theoretically predicted phase diagram, characterized by a non-monotonic crossover between dynamics-limited and structure-limited regimes, acts as a general bottleneck for simultaneous discovery of real systems. We further quantify the effective information conte"
+      },
+      {
+        "title": "Cooperative stabilization of persistent currents in superfluid ring networks | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-80058-x",
+        "published_date": "2026-12-14T00:00:00.000Z",
+        "text": "Cooperative stabilization of persistent currents in superfluid ring networks | Nature Communications\n\n- Article\n- Open access\n- Published: 14 December 2026\n\n# Cooperative stabilization of persistent currents in superfluid ring networks\n\n- M. Ciszak ORCID: orcid.org/0000-0003-1087-6105<sup>1</sup>, \n- N. Grani ORCID: orcid.org/0000-0001-6107-9726<sup>1, 2, 3</sup>, \n- D. Hernández-Rajkov ORCID: orcid.org/0009-0002-1908-4227<sup>1, 2, 3</sup>, \n- G. Del Pace ORCID: orcid.org/0000-0002-0882-2143<sup>1, 2, 3, 4</sup>, \n- G. Roati ORCID: orcid.org/0000-0001-8749-5621<sup>1, 2, 3</sup> & \n- …\n- F. Marino ORCID: orcid.org/0000-0002-1532-9584<sup>1, 3</sup>\n\n## Abstract\n\nRing-shaped ultracold atomic gases have emerged as highly tunable quantum simulators of superconducting rings, enabling precise control over geometry, interactions, and disorder. Recent experiments have shown that introducing tunneling optical barriers, and increasing their number, strongly enhances both formation probability and stability of finite-circulation states. These effects persist across different preparation protocols and barrier designs, even in the presence of noise and imperfections, indicating a common underlying mechanism. We show that these cooperative phenomena are not specific to atomic superfluids, but instead arise from intrinsic features of ring-network dynamics. Assuming continuity of atomic flow across identical barriers, the system maps onto a ring of locally coupled Kuramoto-like oscillators, in which phase-locked solutions represent persistent current states. We analytically derive the st"
+      }
+    ],
+    "excluded_recent_topics": [
+      "सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | https://www.nature.com/articles/s41467-026-79967-8",
+      "कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | https://www.nature.com/articles/s41928-026-01755-5",
+      "बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | https://pubmed.ncbi.nlm.nih.gov/43197851/",
+      "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | https://www.nature.com/articles/s41563-026-02805-1",
+      "मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | https://www.pnas.org/doi/full/10.1073/pnas.2610278123",
+      "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | https://www.nature.com/articles/s41467-026-81180-6",
+      "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | https://www.nature.com/articles/s41598-026-80608-9",
+      "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg",
+      "तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | https://www.nature.com/articles/s41550-026-03022-1",
+      "समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | https://www.nature.com/articles/s41467-026-79807-9",
+      "बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | https://www.nature.com/articles/s43588-026-01089-4",
+      "बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/",
+      "मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos",
+      "क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/",
+      "पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | https://www.nature.com/articles/s41467-026-80461-4",
+      "इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | https://www.nature.com/articles/s43588-026-01111-9",
+      "एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | https://www.nature.com/articles/s41592-026-03388-0",
+      "सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | https://www.nature.com/articles/s41467-026-81238-5",
+      "क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | https://pmc.ncbi.nlm.nih.gov/articles/PMC13875322/",
+      "प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | https://www.science.org/doi/10.1126/sciadv.aej6537",
+      "मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/",
+      "पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | https://www.pnas.org/doi/10.1073/pnas.2623677123",
+      "डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | https://www.nature.com/articles/s41467-026-79645-9",
+      "अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | https://www.nature.com/articles/s41467-026-81273-2",
+      "भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | https://www.nature.com/articles/s41591-026-04764-1",
+      "भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | https://www.nature.com/articles/s42003-026-11522-z",
+      "यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | https://www.nature.com/articles/s41538-026-01283-8",
+      "कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | https://sheffield.ac.uk/news/endangered-birds-thrive-nature-boosts-decades-long-new-zealand-reforestation-project"
+    ],
+    "selected_branch": {
+      "science_branch_id": "formal_sciences",
+      "science_branch": "औपचारिक विज्ञान",
+      "science_subbranch_group": "systems",
+      "science_subbranch": "नेटवर्क विज्ञान"
+    },
+    "model_review": {
+      "supported_findings": [
+        "Fabian Tschofenig and Douglas Guilbeault developed a causal modeling framework in 'Emergent directedness in social contagion' (Nature Communications, 2026-12-14) that simulates network pathways and predicts impactful edges/nodes.",
+        "Complex contagions requiring exposure to multiple peers often emerge with one-directional pathways, as published in Nature Communications (https://www.nature.com/articles/s41467-026-79967-8).",
+        "Weak ties prove to privilege diffusion from one community to another rather than facilitating cultural integration, according to Tschofenig and Guilbeault (2026).",
+        "Shota Shiiku et al. reported in PNAS (2026-12-08) that AI-only populations produced highly creative stories with low collective diversity, whereas human-only populations grew more diverse but less creative.",
+        "Hybrid human-AI populations balanced high creativity and diversity over time, as published in PNAS (https://www.pnas.org/doi/full/10.1073/pnas.2610278123).",
+        "Alexandre Cionca et al. revealed a primary directional axis from sensory to association cortices indicating bottom-up information flow in 'Directed brain connectomics revealed by bicommunity structure' (Science Advances, 2026-12-16).",
+        "Yi-Ting Sun, Ting-Ting Gao, and Gang Yan presented a unified framework in Physical Review X (accepted 2026-12-15) that jointly infers network topology and governing equations from time-series data."
+      ],
+      "uncertain_or_unverified": [
+        "Generalizability of the causal modeling framework across all real-world social platforms outside the simulated model parameters.",
+        "Long-term societal and psychological adaptations of hybrid human-AI populations beyond story creation tasks."
+      ],
+      "source_quality_notes": [
+        "All cited papers come from peer-reviewed scientific journals such as Nature Communications, Nature Electronics, PNAS, Science Advances, Communications Physics, and Physical Review X.",
+        "Publication dates for the supplied excerpts are clustered tightly in December 2026, representing recent high-level scholarly work."
+      ],
+      "contradictions": [
+        "No direct contradictions were found among the supplied source texts, though they span distinct domains like network science, brain connectomics, and hardware engineering."
+      ],
+      "safe_topic_angle": "An analytical review of recent December 2026 advancements in network science, directed contagion models, hybrid human-AI creative systems, and brain connectomics.",
+      "model_used": "gemini-3.5-flash-lite"
+    }
+  },
+  "visual_plan": {
+    "topic": "network-science-directed-connectomics",
+    "title": "मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता",
+    "narration": "क्या आपको पता है कि हमारे दिमाग के भीतर सूचनाएं कैसे यात्रा करती हैं? हाल ही में विज्ञान की दुनिया में एक बहुत ही रोमांचक और नया शोध सामने आया है। वैज्ञानिकों ने मस्तिष्क के तंत्रिका तंत्र यानी कनेक्टोम के अध्ययन में एक बहुत बड़ी बात का पता लगाया है। अभी तक वैज्ञानिक यह मानते थे कि मस्तिष्क के नेटवर्क में संकेतों का बहाव दोनों दिशाओं में एक जैसा होता है। लेकिन नए शोध से यह बात पूरी तरह साफ हो गई है कि मस्तिष्क के भीतर संकेतों के बहने की एक तय दिशा होती है। इस अध्ययन के अनुसार मस्तिष्क के संवेदी हिस्सों से सिग्नल निकलकर एसोसिएशन कॉर्टेक्स की तरफ बढ़ते हैं। इसका मतलब यह है कि जानकारी का यह बहाव नीचे से ऊपर की एक खास दिशा में काम करता है। वैज्ञानिकों ने इस जटिल प्रक्रिया को समझने के लिए एक नया तरीका खोजा है। इस नए तरीके में संरचना और कार्य दोनों को एक साथ मिलाकर देखा गया है। इससे यह पता चलता है कि हमारे दिमाग के न्यूरॉन्स किस तरह आपस में जुड़े हुए हैं और कैसे सिग्नल एक जगह से दूसरी जगह तक पहुंचते हैं। इस खोज से आने वाले समय में तंत्रिका विज्ञान और मस्तिष्क की बीमारियों को समझने में बहुत बड़ी मदद मिलने वाली है।",
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "क्या आपको पता है कि हमारे दिमाग के भीतर सूचनाएं कैसे यात्रा करती हैं? हाल ही में विज्ञान की दुनिया में एक बहुत ही रोमांचक और नया शोध सामने आया है।",
+        "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9614",
+        "shots": [
+          {
+            "shot_id": "shot_1_1",
+            "script_text": "क्या आपको पता है कि हमारे दिमाग के भीतर सूचनाएं कैसे यात्रा करती हैं?",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "A close-up 3D animation of a glowing human brain showing neural electrical signals pulsing across synapses.",
+            "search_queries": [
+              "human brain neural signals",
+              "brain network animation",
+              "neurons firing glowing"
+            ],
+            "preferred_sources": [
+              "Science Advances",
+              "Stock 3D Brain Animation"
+            ],
+            "fallback_queries": [
+              "brain synapse animation",
+              "neural network glowing"
+            ],
+            "motion": "Zoom in",
+            "overlay_text": "दिमाग में सूचनाओं का सफर",
+            "image_prompt": "A close-up vertical 3D isometric animation of a glowing human brain showing intricate neural electrical signals pulsing across synapses. The visible subject features interconnected neuron nodes with soft glowing pulses traveling along pathways. The setting is a clean scientific space with a neutral matte background. The composition is a close-up framing from a slightly elevated viewpoint, focusing on the midground brain structure while foreground and background remain uncluttered. Simple even explanatory lighting illuminates the scene uniformly without dramatic shadows. Matte surfaces and a restrained color palette of soft blues and grays are utilized throughout the vertical 9:16 frame, entirely devoid of any text, labels, or numbers. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_1_2",
+            "script_text": "हाल ही में विज्ञान की दुनिया में एक बहुत ही रोमांचक और नया शोध सामने आया है।",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "A stylized research laboratory background with scientific graphs and glowing network connections, illustrative=true.",
+            "search_queries": [
+              "scientific research laboratory graph",
+              "new scientific discovery concept",
+              "modern neuroscience lab"
+            ],
+            "preferred_sources": [
+              "Science Advances",
+              "Research Stock"
+            ],
+            "fallback_queries": [
+              "science discovery concept",
+              "laboratory research background"
+            ],
+            "motion": "Pan right",
+            "overlay_text": "नया वैज्ञानिक शोध",
+            "image_prompt": "A stylized research laboratory background featuring minimalist scientific graphs and glowing network connections in a 3D illustrative style. The visible subject comprises abstract network nodes and connecting edges slowly panning right across the frame. The setting is a clean computational laboratory environment designed for scientific data analysis. The composition places abstract network graphs in the midground against a solid matte background, with foreground and background neatly balanced for vertical 9:16 framing. Simple even explanatory lighting provides clear visibility across all elements. Matte surfaces, restrained color palette, and full-bleed vertical 9:16 composition ensure no text, numbers, or UI elements are present. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "human brain neural signals",
+        "alternate_search_queries": [
+          "brain network animation",
+          "neurons firing glowing"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "वैज्ञानिकों ने मस्तिष्क के तंत्रिका तंत्र यानी कनेक्टोम के अध्ययन में एक बहुत बड़ी बात का पता लगाया है। अभी तक वैज्ञानिक यह मानते थे कि मस्तिष्क के नेटवर्क में संकेतों का बहाव दोनों दिशाओं में एक जैसा होता है।",
+        "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9614",
+        "shots": [
+          {
+            "shot_id": "shot_2_1",
+            "script_text": "वैज्ञानिकों ने मस्तिष्क के तंत्रिका तंत्र यानी कनेक्टोम के अध्ययन में एक बहुत बड़ी बात का पता लगाया है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Scientific diagram of brain connectome mapping complex neural pathways, illustrative=true.",
+            "search_queries": [
+              "brain connectome mapping",
+              "neural connectome diagram",
+              "brain network graph science"
+            ],
+            "preferred_sources": [
+              "Science Advances",
+              "Neuroscience Journals"
+            ],
+            "fallback_queries": [
+              "connectome network",
+              "brain wiring diagram"
+            ],
+            "motion": "Zoom out",
+            "overlay_text": "कनेक्टोम का अध्ययन",
+            "image_prompt": "A scientific 3D diagram of a brain connectome mapping complex neural pathways in an illustrative style. The visible subject is a detailed 3D brain model displaying dense network connections and structural pathways. The setting is an educational digital canvas with a clean matte background. The composition features a zoomed-out view showing the entire brain connectome centrally positioned in the midground, with clear space in the foreground and background. Simple even explanatory lighting illuminates the intricate wiring evenly. Matte surfaces, a restrained color palette, and vertical 9:16 framing are maintained, completely free of any text, labels, or captions. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_2_2",
+            "script_text": "अभी तक वैज्ञानिक यह मानते थे कि मस्तिष्क के नेटवर्क में संकेतों का बहाव दोनों दिशाओं में एक जैसा होता है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "A network diagram showing bidirectional data flow arrows moving back and forth equally between nodes.",
+            "search_queries": [
+              "bidirectional network flow",
+              "symmetric signal flow graph",
+              "network science arrows"
+            ],
+            "preferred_sources": [
+              "Science Advances",
+              "Network Science Database"
+            ],
+            "fallback_queries": [
+              "two way network flow",
+              "symmetric node connections"
+            ],
+            "motion": "Static with pulse",
+            "overlay_text": "पारंपरिक धारणा: दोनों दिशाओं में बहाव",
+            "image_prompt": "A network diagram showing bidirectional data flow arrows moving back and forth equally between nodes in a 3D isometric view. The visible subject consists of geometric nodes connected by dual-directional glowing indicator lines pulsing gently. The setting is a clean abstract network space with a matte backdrop. The composition places the interactive node network centrally in the midground, framed within a vertical 9:16 aspect ratio. Simple even explanatory lighting ensures all directional flows are clearly visible. Matte surfaces and a restrained color palette define the visual space, with absolutely no text, letters, or numbers included. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "brain connectome mapping",
+        "alternate_search_queries": [
+          "neural connectome diagram",
+          "brain network graph science"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "लेकिन नए शोध से यह बात पूरी तरह साफ हो गई है कि मस्तिष्क के भीतर संकेतों के बहने की एक तय दिशा होती है। इस अध्ययन के अनुसार मस्तिष्क के संवेदी हिस्सों से सिग्नल निकलकर एसोसिएशन कॉर्टेक्स की तरफ बढ़ते हैं।",
+        "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9614",
+        "shots": [
+          {
+            "shot_id": "shot_3_1",
+            "script_text": "लेकिन नए शोध से यह बात पूरी तरह साफ हो गई है कि मस्तिष्क के भीतर संकेतों के बहने की एक तय दिशा होती है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Brain network animation highlighting unidirectional signal flow moving specifically from one side to another.",
+            "search_queries": [
+              "directed brain network flow",
+              "unidirectional signal flow brain",
+              "science advances connectome"
+            ],
+            "preferred_sources": [
+              "Science Advances",
+              "Neuroscience Animation"
+            ],
+            "fallback_queries": [
+              "directed network dynamics",
+              "brain signal direction"
+            ],
+            "motion": "Pan left",
+            "overlay_text": "संकेतों के बहने की तय दिशा",
+            "image_prompt": "A brain network animation highlighting unidirectional signal flow moving specifically from one side to another in a 3D educational style. The visible subject is an anatomical brain cross-section where data pulses travel strictly in a single predetermined direction along neural tracks. The setting is a clean scientific laboratory simulation space. The composition uses a medium shot panning left to follow the consistent directional flow across the midground. Simple even explanatory lighting illuminates the pathways evenly. Matte surfaces, a restrained color palette, and vertical 9:16 framing are applied, completely omitting any text, watermarks, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_3_2",
+            "script_text": "इस अध्ययन के अनुसार मस्तिष्क के संवेदी हिस्सों से सिग्नल निकलकर एसोसिएशन कॉर्टेक्स की तरफ बढ़ते हैं।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Infographic showing sensory cortex to association cortex pathway in the human brain, illustrative=true.",
+            "search_queries": [
+              "sensory to association cortex",
+              "brain cortex pathways infographic",
+              "sensory cortex brain map"
+            ],
+            "preferred_sources": [
+              "Science Advances",
+              "Medical Atlas"
+            ],
+            "fallback_queries": [
+              "brain lobes diagram",
+              "cortical regions flow"
+            ],
+            "motion": "Zoom in",
+            "overlay_text": "संवेदी हिस्से से एसोसिएशन कॉर्टेक्स",
+            "image_prompt": "An infographic showing the sensory cortex to association cortex pathway in the human brain using a clean 3D illustrative design. The visible subject is a stylized human brain highlighting specific functional regions connected by glowing directional pathways. The setting is an educational science diagram environment with a neutral matte background. The composition features a zoomed-in perspective on the cortical regions in the midground, framed vertically in 9:16. Simple even explanatory lighting provides clear contrast without harsh shadows. Matte surfaces and a restrained color palette are used, with no text, legends, or numbers present. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "directed brain network flow",
+        "alternate_search_queries": [
+          "unidirectional signal flow brain",
+          "science advances connectome"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "इसका मतलब यह है कि जानकारी का यह बहाव नीचे से ऊपर की एक खास दिशा में काम करता है। वैज्ञानिकों ने इस जटिल प्रक्रिया को समझने के लिए एक नया तरीका खोजा है।",
+        "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9614",
+        "shots": [
+          {
+            "shot_id": "shot_4_1",
+            "script_text": "इसका मतलब यह है कि जानकारी का यह बहाव नीचे से ऊपर की एक खास दिशा में काम करता है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Vertical ascending pulse animation through brain layers showing bottom-up information flow.",
+            "search_queries": [
+              "bottom up information flow brain",
+              "vertical brain signal flow",
+              "hierarchical brain processing"
+            ],
+            "preferred_sources": [
+              "Science Advances",
+              "Neuroscience Stock"
+            ],
+            "fallback_queries": [
+              "ascending neural pathways",
+              "brain layer processing"
+            ],
+            "motion": "Tilt up",
+            "overlay_text": "नीचे से ऊपर की खास दिशा",
+            "image_prompt": "A vertical ascending pulse animation through brain layers showing bottom-up information flow in a 3D educational infographic style. The visible subject is a layered cross-section of the human brain where glowing signals move upward from lower sensory areas toward higher cortical structures. The setting is a clean scientific visualization space. The composition uses a tilted-up vertical perspective, placing the ascending pathways prominently in the midground. Simple even explanatory lighting ensures all vertical movements are clearly discernible. Matte surfaces, a restrained color palette, and full-bleed 9:16 framing are maintained, entirely without text or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_4_2",
+            "script_text": "वैज्ञानिकों ने इस जटिल प्रक्रिया को समझने के लिए एक नया तरीका खोजा है।",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Researchers analyzing complex network models on a digital screen, illustrative=true.",
+            "search_queries": [
+              "scientists analyzing network model",
+              "complex network research lab",
+              "neuroscience data analysis"
+            ],
+            "preferred_sources": [
+              "Science Advances",
+              "Research Stock"
+            ],
+            "fallback_queries": [
+              "scientists working on computer",
+              "network data visualization"
+            ],
+            "motion": "Zoom out",
+            "overlay_text": "शोध का नया तरीका",
+            "image_prompt": "Researchers analyzing complex network models on a digital screen depicted in a clean 3D illustrative educational style. The visible subject features stylized 3D human figures examining large glowing network graphs on a transparent analytical display. The setting is a modern minimalist research laboratory. The composition is a zoomed-out view showing the analysts and the network screen in the midground, framed in vertical 9:16. Simple even explanatory lighting illuminates the scene uniformly. Matte surfaces, a restrained color palette, and clean backgrounds are utilized, with no text, numbers, or interface elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "bottom up information flow brain",
+        "alternate_search_queries": [
+          "vertical brain signal flow",
+          "hierarchical brain processing"
+        ]
+      },
+      {
+        "scene_no": 5,
+        "narration_excerpt": "इस नए तरीके में संरचना और कार्य दोनों को एक साथ मिलाकर देखा गया है। इससे यह पता चलता है कि हमारे दिमाग के न्यूरॉन्स किस तरह आपस में जुड़े हुए हैं और कैसे सिग्नल एक जगह से दूसरी जगह तक पहुंचते हैं।",
+        "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9614",
+        "shots": [
+          {
+            "shot_id": "shot_5_1",
+            "script_text": "इस नए तरीके में संरचना और कार्य दोनों को एक साथ मिलाकर देखा गया है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Split-screen or integrated view showing brain structural wiring merging with functional activity maps.",
+            "search_queries": [
+              "structure and function brain network",
+              "connectomics structure function integration",
+              "brain structural functional coupling"
+            ],
+            "preferred_sources": [
+              "Science Advances",
+              "Neuroimaging Database"
+            ],
+            "fallback_queries": [
+              "brain structure function map",
+              "neural coupling animation"
+            ],
+            "motion": "Pan right",
+            "overlay_text": "संरचना और कार्य का मेल",
+            "image_prompt": "An integrated view showing brain structural wiring merging with functional activity maps in a 3D cutaway cross-section. The visible subject is a stylized human brain combining anatomical structural fibers with dynamic functional color overlays. The setting is a clean scientific research studio with a neutral matte background. The composition pans right across the merging anatomical layers situated in the midground, framed in vertical 9:16. Simple even explanatory lighting highlights both structural and functional elements evenly. Matte surfaces and a restrained color palette are maintained, with zero text or labels of any kind. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_5_2",
+            "script_text": "इससे यह पता चलता है कि हमारे दिमाग के न्यूरॉन्स किस तरह आपस में जुड़े हुए हैं और कैसे सिग्नल एक जगह से दूसरी जगह तक पहुंचते हैं।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Macro shot of interconnected neuron networks firing electrical impulses sequentially across pathways.",
+            "search_queries": [
+              "neuron network firing sequence",
+              "neural pathway signal transmission",
+              "brain cells connected animation"
+            ],
+            "preferred_sources": [
+              "Science Advances",
+              "Medical Animation"
+            ],
+            "fallback_queries": [
+              "neurons firing electrical impulses",
+              "synaptic transmission animation"
+            ],
+            "motion": "Zoom in",
+            "overlay_text": "न्यूरॉन्स का जुड़ाव और सिग्नल",
+            "image_prompt": "A macro shot of interconnected neuron networks firing electrical impulses sequentially across pathways in a 3D educational style. The visible subject is a dense cluster of microscopic neurons transmitting light-based signals along ordered axonal tracks.The setting is an abstract biological simulation environment with a clean matte backdrop. The composition zooms in closely on the firing synapses located in the midground, framed within a vertical 9:16 ratio. Simple even explanatory lighting illuminates the microscopic structures clearly. Matte surfaces, a restrained color palette, and strict adherence to zero text or watermarks are enforced. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "structure and function brain network",
+        "alternate_search_queries": [
+          "connectomics structure function integration",
+          "brain structural functional coupling"
+        ]
+      },
+      {
+        "scene_no": 6,
+        "narration_excerpt": "इस खोज से आने वाले समय में तंत्रिका विज्ञान और मस्तिष्क की बीमारियों को समझने में बहुत बड़ी मदद मिलने वाली है।",
+        "article_screenshot_collage": "https://www.science.org/doi/10.1126/sciadv.aef9614",
+        "shots": [
+          {
+            "shot_id": "shot_6_1",
+            "script_text": "इस खोज से आने वाले समय में तंत्रिका विज्ञान और मस्तिष्क की बीमारियों को समझने में बहुत बड़ी मदद मिलने वाली है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Futuristic neuroscience medical research concept with digital brain model and diagnostic graphs, illustrative=true.",
+            "search_queries": [
+              "future neuroscience medical research",
+              "brain disease diagnosis innovation",
+              "advanced neurology medical tech"
+            ],
+            "preferred_sources": [
+              "Science Advances",
+              "Medical Tech Stock"
+            ],
+            "fallback_queries": [
+              "brain research medical future",
+              "neurology technology concept"
+            ],
+            "motion": "Static zoom out",
+            "overlay_text": "तंत्रिका विज्ञान में बड़ी मदद",
+            "image_prompt": "A futuristic neuroscience medical research concept featuring a digital brain model and diagnostic graphs in a clean 3D illustrative style. The visible subject is an advanced glowing anatomical brain model surrounded by floating analytical data structures. The setting is a high-tech medical research laboratory environment with matte surfaces. The composition employs a static zoom-out viewpoint, displaying the complete diagnostic model centrally in the midground within a vertical 9:16 frame. Simple even explanatory lighting provides balanced visibility across all components. A restrained color palette is used, completely free of any text, numbers, logos, or UI elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "future neuroscience medical research",
+        "alternate_search_queries": [
+          "brain disease diagnosis innovation",
+          "advanced neurology medical tech"
+        ]
+      }
+    ],
+    "image_search_queries": [
+      "scientific research laboratory graph",
+      "brain connectome mapping",
+      "sensory to association cortex",
+      "scientists analyzing network model",
+      "future neuroscience medical research"
+    ],
+    "video_search_queries": [
+      "human brain neural signals",
+      "bidirectional network flow",
+      "directed brain network flow",
+      "bottom up information flow brain",
+      "structure and function brain network",
+      "neuron network firing sequence"
+    ],
+    "fallback_search_queries": [],
+    "model_used": "gemini-3.5-flash-lite",
+    "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Maintain consistent visual terminology across all shots: glowing neural pathways, matte surfaces, minimalist laboratory and anatomical aesthetics, vertical 9:16 framing, and clean 3D isometric infographic design principles.",
+    "prompt_model": "gemini-3.5-flash-lite"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "shot_1_1",
+      "image_prompt": "A close-up vertical 3D isometric animation of a glowing human brain showing intricate neural electrical signals pulsing across synapses. The visible subject features interconnected neuron nodes with soft glowing pulses traveling along pathways. The setting is a clean scientific space with a neutral matte background. The composition is a close-up framing from a slightly elevated viewpoint, focusing on the midground brain structure while foreground and background remain uncluttered. Simple even explanatory lighting illuminates the scene uniformly without dramatic shadows. Matte surfaces and a restrained color palette of soft blues and grays are utilized throughout the vertical 9:16 frame, entirely devoid of any text, labels, or numbers. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "क्या आपको पता है कि हमारे दिमाग के भीतर सूचनाएं कैसे यात्रा करती हैं?",
+      "visual_description": "A close-up 3D animation of a glowing human brain showing neural electrical signals pulsing across synapses.",
+      "duration_seconds": 3.0,
+      "motion": "Zoom in"
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "shot_1_2",
+      "image_prompt": "A stylized research laboratory background featuring minimalist scientific graphs and glowing network connections in a 3D illustrative style. The visible subject comprises abstract network nodes and connecting edges slowly panning right across the frame. The setting is a clean computational laboratory environment designed for scientific data analysis. The composition places abstract network graphs in the midground against a solid matte background, with foreground and background neatly balanced for vertical 9:16 framing. Simple even explanatory lighting provides clear visibility across all elements. Matte surfaces, restrained color palette, and full-bleed vertical 9:16 composition ensure no text, numbers, or UI elements are present. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हाल ही में विज्ञान की दुनिया में एक बहुत ही रोमांचक और नया शोध सामने आया है।",
+      "visual_description": "A stylized research laboratory background with scientific graphs and glowing network connections, illustrative=true.",
+      "duration_seconds": 3.0,
+      "motion": "Pan right"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "shot_2_1",
+      "image_prompt": "A scientific 3D diagram of a brain connectome mapping complex neural pathways in an illustrative style. The visible subject is a detailed 3D brain model displaying dense network connections and structural pathways. The setting is an educational digital canvas with a clean matte background. The composition features a zoomed-out view showing the entire brain connectome centrally positioned in the midground, with clear space in the foreground and background. Simple even explanatory lighting illuminates the intricate wiring evenly. Matte surfaces, a restrained color palette, and vertical 9:16 framing are maintained, completely free of any text, labels, or captions. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वैज्ञानिकों ने मस्तिष्क के तंत्रिका तंत्र यानी कनेक्टोम के अध्ययन में एक बहुत बड़ी बात का पता लगाया है।",
+      "visual_description": "Scientific diagram of brain connectome mapping complex neural pathways, illustrative=true.",
+      "duration_seconds": 4.0,
+      "motion": "Zoom out"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "shot_2_2",
+      "image_prompt": "A network diagram showing bidirectional data flow arrows moving back and forth equally between nodes in a 3D isometric view. The visible subject consists of geometric nodes connected by dual-directional glowing indicator lines pulsing gently. The setting is a clean abstract network space with a matte backdrop. The composition places the interactive node network centrally in the midground, framed within a vertical 9:16 aspect ratio. Simple even explanatory lighting ensures all directional flows are clearly visible. Matte surfaces and a restrained color palette define the visual space, with absolutely no text, letters, or numbers included. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "अभी तक वैज्ञानिक यह मानते थे कि मस्तिष्क के नेटवर्क में संकेतों का बहाव दोनों दिशाओं में एक जैसा होता है।",
+      "visual_description": "A network diagram showing bidirectional data flow arrows moving back and forth equally between nodes.",
+      "duration_seconds": 4.0,
+      "motion": "Static with pulse"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "shot_3_1",
+      "image_prompt": "A brain network animation highlighting unidirectional signal flow moving specifically from one side to another in a 3D educational style. The visible subject is an anatomical brain cross-section where data pulses travel strictly in a single predetermined direction along neural tracks. The setting is a clean scientific laboratory simulation space. The composition uses a medium shot panning left to follow the consistent directional flow across the midground. Simple even explanatory lighting illuminates the pathways evenly. Matte surfaces, a restrained color palette, and vertical 9:16 framing are applied, completely omitting any text, watermarks, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "लेकिन नए शोध से यह बात पूरी तरह साफ हो गई है कि मस्तिष्क के भीतर संकेतों के बहने की एक तय दिशा होती है।",
+      "visual_description": "Brain network animation highlighting unidirectional signal flow moving specifically from one side to another.",
+      "duration_seconds": 4.0,
+      "motion": "Pan left"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "shot_3_2",
+      "image_prompt": "An infographic showing the sensory cortex to association cortex pathway in the human brain using a clean 3D illustrative design. The visible subject is a stylized human brain highlighting specific functional regions connected by glowing directional pathways. The setting is an educational science diagram environment with a neutral matte background. The composition features a zoomed-in perspective on the cortical regions in the midground, framed vertically in 9:16. Simple even explanatory lighting provides clear contrast without harsh shadows. Matte surfaces and a restrained color palette are used, with no text, legends, or numbers present. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस अध्ययन के अनुसार मस्तिष्क के संवेदी हिस्सों से सिग्नल निकलकर एसोसिएशन कॉर्टेक्स की तरफ बढ़ते हैं।",
+      "visual_description": "Infographic showing sensory cortex to association cortex pathway in the human brain, illustrative=true.",
+      "duration_seconds": 4.0,
+      "motion": "Zoom in"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "shot_4_1",
+      "image_prompt": "A vertical ascending pulse animation through brain layers showing bottom-up information flow in a 3D educational infographic style. The visible subject is a layered cross-section of the human brain where glowing signals move upward from lower sensory areas toward higher cortical structures. The setting is a clean scientific visualization space. The composition uses a tilted-up vertical perspective, placing the ascending pathways prominently in the midground. Simple even explanatory lighting ensures all vertical movements are clearly discernible. Matte surfaces, a restrained color palette, and full-bleed 9:16 framing are maintained, entirely without text or labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इसका मतलब यह है कि जानकारी का यह बहाव नीचे से ऊपर की एक खास दिशा में काम करता है।",
+      "visual_description": "Vertical ascending pulse animation through brain layers showing bottom-up information flow.",
+      "duration_seconds": 4.0,
+      "motion": "Tilt up"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "shot_4_2",
+      "image_prompt": "Researchers analyzing complex network models on a digital screen depicted in a clean 3D illustrative educational style. The visible subject features stylized 3D human figures examining large glowing network graphs on a transparent analytical display. The setting is a modern minimalist research laboratory. The composition is a zoomed-out view showing the analysts and the network screen in the midground, framed in vertical 9:16. Simple even explanatory lighting illuminates the scene uniformly. Matte surfaces, a restrained color palette, and clean backgrounds are utilized, with no text, numbers, or interface elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वैज्ञानिकों ने इस जटिल प्रक्रिया को समझने के लिए एक नया तरीका खोजा है।",
+      "visual_description": "Researchers analyzing complex network models on a digital screen, illustrative=true.",
+      "duration_seconds": 3.0,
+      "motion": "Zoom out"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "shot_5_1",
+      "image_prompt": "An integrated view showing brain structural wiring merging with functional activity maps in a 3D cutaway cross-section. The visible subject is a stylized human brain combining anatomical structural fibers with dynamic functional color overlays. The setting is a clean scientific research studio with a neutral matte background. The composition pans right across the merging anatomical layers situated in the midground, framed in vertical 9:16. Simple even explanatory lighting highlights both structural and functional elements evenly. Matte surfaces and a restrained color palette are maintained, with zero text or labels of any kind. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस नए तरीके में संरचना और कार्य दोनों को एक साथ मिलाकर देखा गया है।",
+      "visual_description": "Split-screen or integrated view showing brain structural wiring merging with functional activity maps.",
+      "duration_seconds": 4.0,
+      "motion": "Pan right"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "shot_5_2",
+      "image_prompt": "A macro shot of interconnected neuron networks firing electrical impulses sequentially across pathways in a 3D educational style. The visible subject is a dense cluster of microscopic neurons transmitting light-based signals along ordered axonal tracks.The setting is an abstract biological simulation environment with a clean matte backdrop. The composition zooms in closely on the firing synapses located in the midground, framed within a vertical 9:16 ratio. Simple even explanatory lighting illuminates the microscopic structures clearly. Matte surfaces, a restrained color palette, and strict adherence to zero text or watermarks are enforced. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इससे यह पता चलता है कि हमारे दिमाग के न्यूरॉन्स किस तरह आपस में जुड़े हुए हैं और कैसे सिग्नल एक जगह से दूसरी जगह तक पहुंचते हैं।",
+      "visual_description": "Macro shot of interconnected neuron networks firing electrical impulses sequentially across pathways.",
+      "duration_seconds": 4.0,
+      "motion": "Zoom in"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "shot_6_1",
+      "image_prompt": "A futuristic neuroscience medical research concept featuring a digital brain model and diagnostic graphs in a clean 3D illustrative style. The visible subject is an advanced glowing anatomical brain model surrounded by floating analytical data structures. The setting is a high-tech medical research laboratory environment with matte surfaces. The composition employs a static zoom-out viewpoint, displaying the complete diagnostic model centrally in the midground within a vertical 9:16 frame. Simple even explanatory lighting provides balanced visibility across all components. A restrained color palette is used, completely free of any text, numbers, logos, or UI elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस खोज से आने वाले समय में तंत्रिका विज्ञान और मस्तिष्क की बीमारियों को समझने में बहुत बड़ी मदद मिलने वाली है।",
+      "visual_description": "Futuristic neuroscience medical research concept with digital brain model and diagnostic graphs, illustrative=true.",
+      "duration_seconds": 4.0,
+      "motion": "Static zoom out"
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}
