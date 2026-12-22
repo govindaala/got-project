@@ -1,0 +1,64 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16 aspect ratio. Absolutely NO text of any kind: no letters, numbers, labels, captions, titles, legends, logos, watermarks, borders, or UI. Restrained color palette with matte surfaces, simple even explanatory lighting, no cinematic or photorealistic-photo styling, dramatic rim lighting, film grain, or lens flare.",
+    "continuity_guide": "Maintain consistent visual terminology across all shots: glowing neural pathways, matte surfaces, minimalist laboratory and anatomical aesthetics, vertical 9:16 framing, and clean 3D isometric infographic design principles.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A close-up vertical 3D isometric animation of a glowing human brain showing intricate neural electrical signals pulsing across synapses. The visible subject features interconnected neuron nodes with soft glowing pulses traveling along pathways. The setting is a clean scientific space with a neutral matte background. The composition is a close-up framing from a slightly elevated viewpoint, focusing on the midground brain structure while foreground and background remain uncluttered. Simple even explanatory lighting illuminates the scene uniformly without dramatic shadows. Matte surfaces and a restrained color palette of soft blues and grays are utilized throughout the vertical 9:16 frame, entirely devoid of any text, labels, or numbers."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "A stylized research laboratory background featuring minimalist scientific graphs and glowing network connections in a 3D illustrative style. The visible subject comprises abstract network nodes and connecting edges slowly panning right across the frame. The setting is a clean computational laboratory environment designed for scientific data analysis. The composition places abstract network graphs in the midground against a solid matte background, with foreground and background neatly balanced for vertical 9:16 framing. Simple even explanatory lighting provides clear visibility across all elements. Matte surfaces, restrained color palette, and full-bleed vertical 9:16 composition ensure no text, numbers, or UI elements are present."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "A scientific 3D diagram of a brain connectome mapping complex neural pathways in an illustrative style. The visible subject is a detailed 3D brain model displaying dense network connections and structural pathways. The setting is an educational digital canvas with a clean matte background. The composition features a zoomed-out view showing the entire brain connectome centrally positioned in the midground, with clear space in the foreground and background. Simple even explanatory lighting illuminates the intricate wiring evenly. Matte surfaces, a restrained color palette, and vertical 9:16 framing are maintained, completely free of any text, labels, or captions."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A network diagram showing bidirectional data flow arrows moving back and forth equally between nodes in a 3D isometric view. The visible subject consists of geometric nodes connected by dual-directional glowing indicator lines pulsing gently. The setting is a clean abstract network space with a matte backdrop. The composition places the interactive node network centrally in the midground, framed within a vertical 9:16 aspect ratio. Simple even explanatory lighting ensures all directional flows are clearly visible. Matte surfaces and a restrained color palette define the visual space, with absolutely no text, letters, or numbers included."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "A brain network animation highlighting unidirectional signal flow moving specifically from one side to another in a 3D educational style. The visible subject is an anatomical brain cross-section where data pulses travel strictly in a single predetermined direction along neural tracks. The setting is a clean scientific laboratory simulation space. The composition uses a medium shot panning left to follow the consistent directional flow across the midground. Simple even explanatory lighting illuminates the pathways evenly. Matte surfaces, a restrained color palette, and vertical 9:16 framing are applied, completely omitting any text, watermarks, or UI elements."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "An infographic showing the sensory cortex to association cortex pathway in the human brain using a clean 3D illustrative design. The visible subject is a stylized human brain highlighting specific functional regions connected by glowing directional pathways. The setting is an educational science diagram environment with a neutral matte background. The composition features a zoomed-in perspective on the cortical regions in the midground, framed vertically in 9:16. Simple even explanatory lighting provides clear contrast without harsh shadows. Matte surfaces and a restrained color palette are used, with no text, legends, or numbers present."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "A vertical ascending pulse animation through brain layers showing bottom-up information flow in a 3D educational infographic style. The visible subject is a layered cross-section of the human brain where glowing signals move upward from lower sensory areas toward higher cortical structures. The setting is a clean scientific visualization space. The composition uses a tilted-up vertical perspective, placing the ascending pathways prominently in the midground. Simple even explanatory lighting ensures all vertical movements are clearly discernible. Matte surfaces, a restrained color palette, and full-bleed 9:16 framing are maintained, entirely without text or labels."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "Researchers analyzing complex network models on a digital screen depicted in a clean 3D illustrative educational style. The visible subject features stylized 3D human figures examining large glowing network graphs on a transparent analytical display. The setting is a modern minimalist research laboratory. The composition is a zoomed-out view showing the analysts and the network screen in the midground, framed in vertical 9:16. Simple even explanatory lighting illuminates the scene uniformly. Matte surfaces, a restrained color palette, and clean backgrounds are utilized, with no text, numbers, or interface elements."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "An integrated view showing brain structural wiring merging with functional activity maps in a 3D cutaway cross-section. The visible subject is a stylized human brain combining anatomical structural fibers with dynamic functional color overlays. The setting is a clean scientific research studio with a neutral matte background. The composition pans right across the merging anatomical layers situated in the midground, framed in vertical 9:16. Simple even explanatory lighting highlights both structural and functional elements evenly. Matte surfaces and a restrained color palette are maintained, with zero text or labels of any kind."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "A macro shot of interconnected neuron networks firing electrical impulses sequentially across pathways in a 3D educational style. The visible subject is a dense cluster of microscopic neurons transmitting light-based signals along ordered axonal tracks.The setting is an abstract biological simulation environment with a clean matte backdrop. The composition zooms in closely on the firing synapses located in the midground, framed within a vertical 9:16 ratio. Simple even explanatory lighting illuminates the microscopic structures clearly. Matte surfaces, a restrained color palette, and strict adherence to zero text or watermarks are enforced."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "A futuristic neuroscience medical research concept featuring a digital brain model and diagnostic graphs in a clean 3D illustrative style. The visible subject is an advanced glowing anatomical brain model surrounded by floating analytical data structures. The setting is a high-tech medical research laboratory environment with matte surfaces. The composition employs a static zoom-out viewpoint, displaying the complete diagnostic model centrally in the midground within a vertical 9:16 frame. Simple even explanatory lighting provides balanced visibility across all components. A restrained color palette is used, completely free of any text, numbers, logos, or UI elements."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
