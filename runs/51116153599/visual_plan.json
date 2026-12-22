@@ -1,0 +1,419 @@
+{
+  "title": "टाइटन के वायुमंडल में बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया की नई खोज",
+  "topic": "टाइटन के वायुमंडल में तैरते बेंजीन बर्फ के कणों की प्रकाश-रासायनिक प्रतिक्रियाएं",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि शनि ग्रह के सबसे बड़े चंद्रमा टाइटन के वायुमंडल में तैरते बेंजीन बर्फ के कण सूर्य की पराबैंगनी किरणों से मिलकर नए जटिल रसायन कैसे बनाते हैं? वैज्ञानिकों ने एक अनोखे प्रयोग में इस रहस्य का उत्तर ढूंढ निकाला है।",
+      "article_screenshot_collage": {
+        "paper_title": "Photochemistry of singly levitated benzene ice crystals and implications to Titan’s atmospheric hydrocarbon cycle",
+        "journal_name": "Science Advances",
+        "publication_date": "18 December 2026",
+        "doi": "10.1126/sciadv.aec6421",
+        "ui_layout_note": "Top banner displaying Science Advances journal logo with highlighted publication date and paper header"
+      },
+      "shots": [
+        {
+          "shot_id": "scene_1_shot_1",
+          "script_text": "क्या आप जानते हैं कि शनि ग्रह के सबसे बड़े चंद्रमा टाइटन के वायुमंडल में तैरते बेंजीन बर्फ के कण",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Vertical 9:16 view of Saturn with its iconic rings, zooming rapidly into its largest golden-hazed moon Titan orbiting in dark space.",
+          "search_queries": [
+            "Saturn moon Titan space orbit animation",
+            "Titan moon atmosphere hazy orange space visual"
+          ],
+          "preferred_sources": [
+            "NASA Visual Sciences",
+            "ESA Space Media",
+            "Pexels Stock Footage"
+          ],
+          "fallback_queries": [
+            "Saturn moon orbit 3d render",
+            "Golden atmosphere Titan planet rendering"
+          ],
+          "motion": "Slow zoom-in towards Titan moon",
+          "overlay_text": "टाइटन वायुमंडल और पराबैंगनी किरणें"
+        },
+        {
+          "shot_id": "scene_1_shot_2",
+          "script_text": "सूर्य की पराबैंगनी किरणों से मिलकर नए जटिल रसायन कैसे बनाते हैं?",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Atmospheric cross-section of Titan showing solar ultraviolet UV rays penetrating orange atmospheric haze and hitting micro-ice clouds.",
+          "search_queries": [
+            "Ultraviolet light rays hitting planet atmosphere",
+            "Titan atmosphere ultraviolet sunlight animation"
+          ],
+          "preferred_sources": [
+            "NASA Goddard",
+            "Shutterstock Science Footage"
+          ],
+          "fallback_queries": [
+            "UV light spectrum hitting planet clouds",
+            "Planetary atmosphere photochemistry diagram"
+          ],
+          "motion": "Downward light beam animation",
+          "overlay_text": "UV किरणों से रसायनों का निर्माण"
+        },
+        {
+          "shot_id": "scene_1_shot_3",
+          "script_text": "वैज्ञानिकों ने एक अनोखे प्रयोग में इस रहस्य का उत्तर ढूंढ निकाला है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "illustrative": true,
+          "visual_description": "A strobed cryogenic laboratory setup with blue-tinted laser beams illuminating an experiment chamber.",
+          "search_queries": [
+            "Cryogenic laboratory experiment astrochemistry chamber",
+            "Laser spectroscopy laboratory setup chemistry"
+          ],
+          "preferred_sources": [
+            "University Astrochemistry Lab Press Kit",
+            "Science Photo Library"
+          ],
+          "fallback_queries": [
+            "Cryo chamber lab equipment photonics",
+            "Advanced physics laser lab equipment"
+          ],
+          "motion": "Subtle push-in",
+          "overlay_text": "प्रयोगशाला में नया प्रयोग"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "Saturn moon Titan space orbit animation",
+      "alternate_search_queries": [
+        "Titan moon atmosphere hazy orange space visual"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "शोधकर्ताओं ने एक बेहद ठंडे कक्ष में ध्वनि तरंगों की मदद से बेंजीन बर्फ के एक अकेले कण को हवा में तैरता रखा। यह कक्ष टाइटन ग्रह के समताप मंडल जैसी ठंडी और विषम स्थितियों की नकल कर रहा था।",
+      "article_screenshot_collage": {
+        "paper_title": "Photochemistry of singly levitated benzene ice crystals and implications to Titan’s atmospheric hydrocarbon cycle",
+        "journal_name": "Science Advances",
+        "publication_date": "18 December 2026",
+        "doi": "10.1126/sciadv.aec6421",
+        "ui_layout_note": "Callout graphic showing levitation apparatus schematic from the paper methodology"
+      },
+      "shots": [
+        {
+          "shot_id": "scene_2_shot_1",
+          "script_text": "शोधकर्ताओं ने एक बेहद ठंडे कक्ष में ध्वनि तरंगों की मदद से बेंजीन बर्फ के एक अकेले कण को हवा में तैरता रखा।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Close-up cinematic shot of acoustic levitation: a tiny, glistening micro-crystal of benzene ice floating untouched between ultrasonic transducers.",
+          "search_queries": [
+            "Acoustic levitation single crystal particle floating",
+            "Ultrasonic leviter suspended ice particle lab"
+          ],
+          "preferred_sources": [
+            "Science Advances journal media kit",
+            "Nature Physics video archive"
+          ],
+          "fallback_queries": [
+            "Single suspended particle in acoustic trap",
+            "Microscopic ice crystal floating levitation"
+          ],
+          "motion": "Micro-macro lens slow floating effect",
+          "overlay_text": "ध्वनि तरंगों से तैरता बेंजीन बर्फ का कण"
+        },
+        {
+          "shot_id": "scene_2_shot_2",
+          "script_text": "यह कक्ष टाइटन ग्रह के समताप मंडल जैसी ठंडी और विषम स्थितियों की नकल कर रहा था।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "illustrative": true,
+          "visual_description": "Digital graphic overlay comparing the cold temperature sensor readout (-170°C) inside the cryo chamber with Titan's stratospheric temperature profile.",
+          "search_queries": [
+            "Titan stratosphere temperature atmosphere diagram",
+            "Cryogenic cold chamber simulation graphics"
+          ],
+          "preferred_sources": [
+            "NASA Cassini mission visuals",
+            "Science Photo Library"
+          ],
+          "fallback_queries": [
+            "Deep sub-zero freezing temperature gauge graphic",
+            "Space environment simulation chamber photo"
+          ],
+          "motion": "Static graphic with pulsating cold glow",
+          "overlay_text": "टाइटन के समताप मंडल का माहौल"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "Acoustic levitation single crystal particle floating",
+      "alternate_search_queries": [
+        "Ultrasonic leviter suspended ice particle lab"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "जब इस बर्फीले कण पर पराबैंगनी प्रकाश डाला गया, तो उसमें एक दिलचस्प रासायनिक बदलाव देखा गया। प्रकाश की ऊर्जा मिलते ही बेंजीन बर्फ के कणों से बाइफिनाइल और नेफ़थलीन जैसे जटिल पॉलीसाइक्लिक एरोमैटिक हाइड्रोकार्बन के ठोस यौगिक बनने लगे।",
+      "article_screenshot_collage": {
+        "paper_title": "Photochemistry of singly levitated benzene ice crystals and implications to Titan’s atmospheric hydrocarbon cycle",
+        "journal_name": "Science Advances",
+        "publication_date": "18 December 2026",
+        "doi": "10.1126/sciadv.aec6421",
+        "ui_layout_note": "Highlighted chemical reaction pathways showing Biphenyl and Naphthalene formation"
+      },
+      "shots": [
+        {
+          "shot_id": "scene_3_shot_1",
+          "script_text": "जब इस बर्फीले कण पर पराबैंगनी प्रकाश डाला गया, तो उसमें एक दिलचस्प रासायनिक बदलाव देखा गया।",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Ultraviolet beam shining onto suspended frozen benzene crystal causing optical luminescence and surface phase transition.",
+          "search_queries": [
+            "UV light beam hitting levitated ice crystal",
+            "Ultraviolet photochemistry crystal glow reaction"
+          ],
+          "preferred_sources": [
+            "Chemistry Lab Video Archive",
+            "Science Photo Library"
+          ],
+          "fallback_queries": [
+            "Laser beam hitting microscopic particle",
+            "UV induced photochemical transition graphic"
+          ],
+          "motion": "Fast pan with beam intensity flash",
+          "overlay_text": "UV प्रकाश का प्रभाव"
+        },
+        {
+          "shot_id": "scene_3_shot_2",
+          "script_text": "प्रकाश की ऊर्जा मिलते ही बेंजीन बर्फ के कणों से बाइफिनाइल और नेफ़थलीन जैसे जटिल पॉलीसाइक्लिक एरोमैटिक हाइड्रोकार्बन के ठोस यौगिक बनने लगे।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "3D molecular visualization showing benzene ring structures combining into biphenyl and naphthalene PAH ring chains upon photon absorption.",
+          "search_queries": [
+            "Benzene ring combining PAH molecular animation",
+            "Biphenyl naphthalene molecular structure 3d animation"
+          ],
+          "preferred_sources": [
+            "3D Molecular Graphics Library",
+            "Vortex Science Media"
+          ],
+          "fallback_queries": [
+            "Polycyclic aromatic hydrocarbon molecular reaction",
+            "Aromatic ring polymer molecular render"
+          ],
+          "motion": "Rotating 3D molecular bond transformation",
+          "overlay_text": "बाइफिनाइल और नेफ़थलीन का निर्माण (PAHs)"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "UV light beam hitting levitated ice crystal",
+      "alternate_search_queries": [
+        "Ultraviolet photochemistry crystal glow reaction"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इसके साथ ही, एसिटिलीन और विनाइल-एसिटिलीन जैसे छोटे हाइड्रोकार्बन गैस के रूप में बाहर निकले। इस प्रयोग से यह स्पष्ट स्थापित तथ्य सामने आया कि टाइटन के वायुमंडल में तैरने वाले बेंजीन के बर्फीले बादल केवल शांत नहीं बैठे हैं, बल्कि वे सूर्य के प्रकाश से लगातार नए अणुओं का निर्माण कर रहे हैं।",
+      "article_screenshot_collage": {
+        "paper_title": "Photochemistry of singly levitated benzene ice crystals and implications to Titan’s atmospheric hydrocarbon cycle",
+        "journal_name": "Science Advances",
+        "publication_date": "18 December 2026",
+        "doi": "10.1126/sciadv.aec6421",
+        "ui_layout_note": "Graph screenshot depicting gas-phase yield of acetylene and vinylacetylene"
+      },
+      "shots": [
+        {
+          "shot_id": "scene_4_shot_1",
+          "script_text": "इसके साथ ही, एसिटिलीन और विनाइल-एसिटिलीन जैसे छोटे हाइड्रोकार्बन गैस के रूप में बाहर निकले।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Microscopic view of tiny gas molecules off-gassing from the icy particle surface into the surrounding vacuum.",
+          "search_queries": [
+            "Outgassing volatile hydrocarbon molecules ice particle",
+            "Acetylene gas emission molecular render"
+          ],
+          "preferred_sources": [
+            "Astrochemistry Simulation Media",
+            "Getty Science Video"
+          ],
+          "fallback_queries": [
+            "Gas evaporation particle microscopic animation",
+            "Small gas molecules releasing render"
+          ],
+          "motion": "Particles expanding outward",
+          "overlay_text": "एसिटिलीन गैस का उत्सर्जन"
+        },
+        {
+          "shot_id": "scene_4_shot_2",
+          "script_text": "इस प्रयोग से यह स्पष्ट स्थापित तथ्य सामने आया कि टाइटन के वायुमंडल में तैरने वाले बेंजीन के बर्फीले बादल केवल शांत नहीं बैठे हैं, बल्कि वे सूर्य के प्रकाश से लगातार नए अणुओं का निर्माण कर रहे हैं।",
+          "duration_seconds": 5.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Sweeping cinematic view through Titan's glowing orange stratospheric benzene cloud layers glowing in sunlight.",
+          "search_queries": [
+            "Titan atmospheric cloud layers photochemistry sun rays",
+            "Titan atmosphere glowing hydrocarbon clouds visual"
+          ],
+          "preferred_sources": [
+            "NASA Cassini animation",
+            "ESA Space Media"
+          ],
+          "fallback_queries": [
+            "Golden nebula clouds active photochemistry",
+            "Atmospheric cloud layer illuminated by sun render"
+          ],
+          "motion": "Forward flight through clouds",
+          "overlay_text": "सक्रिय रासायनिक बदलाव वाला वायुमंडल"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "Outgassing volatile hydrocarbon molecules ice particle",
+      "alternate_search_queries": [
+        "Acetylene gas emission molecular render"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "वैज्ञानिकों की यह परिकल्पना अब मजबूत हो गई है कि टाइटन के ऊपरी वायुमंडल में बने भारी और जटिल एरोमैटिक रसायन समय के साथ नीचे गिरकर वहां की बर्फीली सतह पर जमा होते रहते हैं। यह खोज टाइटन के जटिल कार्बनिक चक्र को समझने में मदद करती है, जहां छोटे और बड़े हाइड्रोकार्बन आपस में रिसाइकल होते हैं।",
+      "article_screenshot_collage": {
+        "paper_title": "Photochemistry of singly levitated benzene ice crystals and implications to Titan’s atmospheric hydrocarbon cycle",
+        "journal_name": "Science Advances",
+        "publication_date": "18 December 2026",
+        "doi": "10.1126/sciadv.aec6421",
+        "ui_layout_note": "Atmospheric hydrocarbon recycling model diagram excerpt from Science Advances paper"
+      },
+      "shots": [
+        {
+          "shot_id": "scene_5_shot_1",
+          "script_text": "वैज्ञानिकों की यह परिकल्पना अब मजबूत हो गई है कि टाइटन के ऊपरी वायुमंडल में बने भारी और जटिल एरोमैटिक रसायन समय के साथ नीचे गिरकर वहां की बर्फीली सतह पर जमा होते रहते हैं।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Wide shot showing organic snowfall/precipitation of heavy aromatic dust drifting down towards Titan's icy surface.",
+          "search_queries": [
+            "Titan organic precipitation rain snow surface visual",
+            "Aromatic haze falling on icy Titan ground animation"
+          ],
+          "preferred_sources": [
+            "NASA JPL Visualisation",
+            "Science Photo Library"
+          ],
+          "fallback_queries": [
+            "Alien icy planet surface dust snowfall animation",
+            "Hydrocarbon snow Titan surface render"
+          ],
+          "motion": "Downward camera tilt following falling particles",
+          "overlay_text": "सतह पर जमा होते एरोमैटिक यौगिक"
+        },
+        {
+          "shot_id": "scene_5_shot_2",
+          "script_text": "यह खोज टाइटन के जटिल कार्बनिक चक्र को समझने में मदद करती है, जहां छोटे और बड़े हाइड्रोकार्बन आपस में रिसाइकल होते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "illustrative": true,
+          "visual_description": "Infographic diagram of Titan's organic cycle showing atmospheric photochemistry, precipitation, liquid hydrocarbon lakes, and recycling.",
+          "search_queries": [
+            "Titan organic hydrocarbon cycle infographic diagram",
+            "Titan atmospheric carbon cycle recycling visualization"
+          ],
+          "preferred_sources": [
+            "Science Advances Paper Figures",
+            "NASA Science Graphics"
+          ],
+          "fallback_queries": [
+            "Planetary atmospheric cycle diagram animation",
+            "Hydrocarbon recycling graphic model"
+          ],
+          "motion": "Animated graphic arrows following cycle loop",
+          "overlay_text": "टाइटन का जटिल हाइड्रोकार्बन चक्र"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "Titan organic precipitation rain snow surface visual",
+      "alternate_search_queries": [
+        "Aromatic haze falling on icy Titan ground animation"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "यह शोध अठारह दिसंबर दो हजार छब्बीस को साइंस एडवांसेज पत्रिका में प्रकाशित हुआ है। प्रयोगशाला में एकल कण को हवा में रोककर पराबैंगनी प्रभाव का अध्ययन करने का यह तरीका खगोल रसायन विज्ञान के क्षेत्र में एक नया रास्ता खोलता है।",
+      "article_screenshot_collage": {
+        "paper_title": "Photochemistry of singly levitated benzene ice crystals and implications to Titan’s atmospheric hydrocarbon cycle",
+        "journal_name": "Science Advances",
+        "publication_date": "18 December 2026",
+        "doi": "10.1126/sciadv.aec6421",
+        "ui_layout_note": "Clean screen snapshot of Science Advances digital paper landing page with author names (Biswas et al.) and publication date clearly displayed"
+      },
+      "shots": [
+        {
+          "shot_id": "scene_6_shot_1",
+          "script_text": "यह शोध अठारह दिसंबर दो हजार छब्बीस को साइंस एडवांसेज पत्रिका में प्रकाशित हुआ है।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "illustrative": false,
+          "visual_description": "High resolution vertical screenshot of the Science Advances paper abstract banner, zooming slightly into the published date '18 Dec 2026'.",
+          "search_queries": [
+            "Science Advances journal web banner December 2026",
+            "Science Advances paper title screenshot 10.1126/sciadv.aec6421"
+          ],
+          "preferred_sources": [
+            "Science Advances Official Website Screenshot"
+          ],
+          "fallback_queries": [
+            "Science Advances journal cover 2026",
+            "Scientific journal digital article interface"
+          ],
+          "motion": "Subtle digital zoom on publication date",
+          "overlay_text": "प्रकाशित: Science Advances (18 Dec 2026)"
+        },
+        {
+          "shot_id": "scene_6_shot_2",
+          "script_text": "प्रयोगशाला में एकल कण को हवा में रोककर पराबैंगनी प्रभाव का अध्ययन करने का यह तरीका खगोल रसायन विज्ञान के क्षेत्र में एक नया रास्ता खोलता है।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Futuristic visualization of a levitated particle illuminated by lasers, merging into a star-filled astrochemistry deep space backdrop.",
+          "search_queries": [
+            "Astrochemistry deep space levitated crystal visual",
+            "Future space chemistry experiment laser particle"
+          ],
+          "preferred_sources": [
+            "NASA Visual Sciences",
+            "Science Photo Library"
+          ],
+          "fallback_queries": [
+            "Astrochemistry concept animation space lab",
+            "Cosmic ice particle laser reaction animation"
+          ],
+          "motion": "Slow zoom out to reveal starry cosmos background",
+          "overlay_text": "खगोल रसायन विज्ञान (Astrochemistry) की नई दिशा"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Science Advances journal web banner December 2026",
+      "alternate_search_queries": [
+        "Science Advances paper title screenshot 10.1126/sciadv.aec6421"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "Cryogenic laboratory experiment astrochemistry chamber",
+    "Titan stratosphere temperature atmosphere diagram",
+    "Titan organic hydrocarbon cycle infographic diagram",
+    "Science Advances journal web banner December 2026"
+  ],
+  "video_search_queries": [
+    "Saturn moon Titan space orbit animation",
+    "Ultraviolet light rays hitting planet atmosphere",
+    "Acoustic levitation single crystal particle floating",
+    "UV light beam hitting levitated ice crystal",
+    "Benzene ring combining PAH molecular animation",
+    "Outgassing volatile hydrocarbon molecules ice particle",
+    "Titan atmospheric cloud layers photochemistry sun rays",
+    "Titan organic precipitation rain snow surface visual",
+    "Astrochemistry deep space levitated crystal visual"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash"
+}
