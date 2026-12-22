@@ -15,7 +15,7 @@ def notebook_code(path):
         raise AssertionError(f"{path}: no code cells")
     sources = []
     for index, cell in enumerate(cells, 1):
-        source = "".join(cell.get("source", []))
+        source = "\\n".join(cell.get("source", []))
         ast.parse(source, filename=f"{path}:cell-{index}")
         sources.append(source)
     return "\n".join(sources)
