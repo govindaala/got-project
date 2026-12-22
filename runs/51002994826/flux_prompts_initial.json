@@ -1,0 +1,94 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions, titles, legends, logos, watermarks, borders, or UI. Restrained color palette with soft matte textures and simple even explanatory lighting.",
+    "continuity_guide": "Maintain a consistent 3D educational infographic art style throughout all shots, using soft matte textures, muted scientific color palettes, clear geometric forms, and neutral studio lighting to represent planetary systems, atmospheric dynamics, and physical data graphs.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_sh1",
+        "image_prompt": "A close-up 3D educational infographic vertical 9:16 shot of the planet Venus, showcasing its thick, swirling yellow-white toxic atmosphere and a harsh planetary surface glow. The exact visible subject is the spherical planet floating centrally in space, rendered with smooth matte surfaces and a restrained planetary palette. The setting is a clean dark space background with simple even explanatory lighting casting soft highlights across the cloud layers. The composition features the planet occupying the midground, with a clear foreground and deep space background. There is no text, no labels, and no UI."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_sh2",
+        "image_prompt": "A 3D educational concept art illustration in vertical 9:16 format showing an ancient, habitable Venus with vast liquid water oceans, gentle blue skies, and soft white cloud formations. The visible subject is a vibrant blue and green planet featuring matte textures and a restrained natural color palette. The setting is deep outer space with simple even explanatory lighting illuminating the planetary curve. The composition places the planet in the midground against a clean black background, with visible atmospheric layers and smooth surface details. Absolutely no text, no numbers, and no graphics of any kind."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_sh1",
+        "image_prompt": "A 3D educational infographic diagram in vertical 9:16 format representing a scientific research paper abstract interface, featuring abstract geometric document shapes and data rows. The exact visible subject consists of clean 3D floating paper planes and data cards with matte surfaces and a restrained monochromatic palette. The setting is a clean, neutral background with simple even explanatory lighting. The composition features layered documentation floating in the midground with clear depth separation from the foreground and background. No letters, words, numbers, or labels are present."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_sh2",
+        "image_prompt": "A 3D scientific simulation visual in vertical 9:16 format showing the slow planetary rotation of Venus covered in thick, reflective white cloud layers. The visible subject is a planetary sphere rotating slowly, rendered with matte surfaces and a restrained planetary palette of whites and soft grays. The setting is a clean dark background with simple even explanatory lighting casting gentle shadows across the cloud tops. The composition centers the rotating planet in the midground, with distinct atmospheric depth layers. Absolutely no text, no labels, and no watermarks."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_sh3",
+        "image_prompt": "A 3D educational concept art scene in vertical 9:16 format depicting stable blue oceans under a thick overcast sky on an early planetary body. The visible subject is a simulated ancient coastline where calm blue water meets smooth rocky landforms, featuring matte surfaces and a restrained natural color palette. The setting is an open planetary horizon under a diffuse overcast atmosphere with simple even explanatory lighting. The composition places the coastline in the foreground and midground, fading into a soft background haze. No text, labels, or UI elements are included."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_sh1",
+        "image_prompt": "An advanced 3D scientific climate model animation in vertical 9:16 format displaying atmospheric data layers over a rotating planet. The exact visible subject is a spherical planet intersected by transparent 3D data grids and concentric atmospheric shells, rendered with matte surfaces and a restrained scientific color palette. The setting is a clean dark laboratory space with simple even explanatory lighting highlighting the structural layers. The composition places the spherical model centrally in the midground, surrounded by floating geometric grid elements. Completely devoid of any text, numbers, or symbols."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_sh2",
+        "image_prompt": "A 3D isometric infographic diagram in vertical 9:16 format depicting the physical coupling between atmospheric thermal tides and planetary spin rate. The visible subject is a stylized planetary cross-section featuring abstract vector arrows and thermal flow lines, rendered with matte surfaces and a restrained pastel palette. The setting is a clean neutral background with simple even explanatory lighting ensuring clear visibility of all diagram components. The composition features the central core and atmospheric interaction vectors in the midground. No letters, text, or numbers of any kind."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_sh1",
+        "image_prompt": "A 3D educational concept art view in vertical 9:16 format of a stable, temperate atmosphere on an Earth-like early planet. The visible subject is a calm planetary curve showing blue water bodies and green land patches beneath a clear sky, rendered with matte surfaces and a restrained natural color palette. The setting is a peaceful space viewpoint with simple even explanatory lighting illuminating the planetary day side. The composition places the horizon across the midground, creating a sense of scale and stability. Absolutely no text, captions, or icons."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_sh2",
+        "image_prompt": "A 3D dynamic scientific animation in vertical 9:16 format showing fast atmospheric wind currents and thermal atmospheric tides flowing across a planet. The visible subject is a rotating sphere surrounded by swirling vector lines and thermal current paths, rendered with matte surfaces and a restrained energetic palette. The setting is a clean dark background with simple even explanatory lighting tracking the wind movements. The composition centers the planetary body in the midground with overlapping flow dynamics. No text, letters, or numerical indicators."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_sh1",
+        "image_prompt": "A 3D scientific simulation in vertical 9:16 format showing cloud layers thinning out as a planet's rotation rate increases. The visible subject is a rotating planetary sphere where dense outer cloud blankets are dissolving into wispy fragments, rendered with matte surfaces and a restrained color palette. The setting is a clean dark space environment with simple even explanatory lighting highlighting the planetary surface beneath. The composition features the planet centrally in the midground with clear motion cues. No text, labels, or watermarks whatsoever."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_sh2",
+        "image_prompt": "A 3D educational infographic illustration in vertical 9:16 format showing solar radiation penetrating through thin clouds and trapping heat on a barren rocky surface. The visible subject is a planetary cross-section with incoming light rays passing through a sparse cloud layer and heating the surface below, rendered with matte surfaces and a restrained thermal palette. The setting is a clean dark background with simple even explanatory lighting emphasizing the heat retention vectors. The composition places the surface crust at the bottom and the atmosphere above in the midground. No text or symbols."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_sh1",
+        "image_prompt": "A 3D educational data plot graph in vertical 9:16 format showing maximum habitable duration limits based on initial rotation rate curves. The visible subject is a sleek 3D coordinate system with smooth mathematical curves plotting time against rotation speed, rendered with matte surfaces and a restrained monochromatic palette. The setting is a clean neutral studio background with simple even explanatory lighting casting soft shadows along the axes. The composition centers the graph structure in the midground with clear depth planes. Completely free of any text, numbers, or axis labels."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_sh2",
+        "image_prompt": "A 3D time-lapse style educational animation in vertical 9:16 format showing a landscape transitioning from a green habitable zone to a barren brown surface. The visible subject is an isometric terrain block undergoing a color shift from vegetation green to arid brown, rendered with matte surfaces and a restrained environmental palette. The setting is a clean studio background with simple even explanatory lighting illuminating the landscape change. The composition places the terrain block centrally in the midground. Absolutely no text, timers, or numbers."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_sh1",
+        "image_prompt": "A 3D comparative animation in vertical 9:16 format showing planet rotation speeds with extremely slow retrograde spin patterns. The visible subject consists of two parallel planetary spheres rotating at distinct slow speeds, rendered with matte surfaces and a restrained educational color palette. The setting is a clean dark space backdrop with simple even explanatory lighting providing clear edge definition. The composition arranges the two planets vertically in the midground. No letters, text, or comparative labels of any kind."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_sh2",
+        "image_prompt": "A 3D educational infographic highlight in vertical 9:16 format emphasizing a specific rotational threshold metric using geometric markers. The visible subject is an abstract 3D timeline ring with a highlighted interval segment, rendered with matte surfaces and a restrained scientific color palette. The setting is a clean neutral background with simple even explanatory lighting casting subtle highlights on the circular structure. The composition places the focal ring in the midground with balanced negative space. No text, digits, or symbols."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_sh1",
+        "image_prompt": "A 3D comprehensive summary diagram in vertical 9:16 format representing the conclusions of a climate evolution study through interconnected nodes. The visible subject is an abstract network of spherical nodes and connecting rods representing systemic relationships, rendered with matte surfaces and a restrained educational palette. The setting is a clean neutral background with simple even explanatory lighting ensuring high contrast and clarity. The composition arranges the network nodes across the midground. Completely devoid of any text, labels, or icons."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_sh2",
+        "image_prompt": "A 3D cinematic high-resolution view in vertical 9:16 format of a modern rocky planetary surface featuring glowing volcanic fissures and a thick orange haze. The visible subject is a desolate rocky landscape with cracked terrain and subterranean heat vents glowing softly, rendered with matte surfaces and a restrained volcanic palette. The setting is an alien planetary surface under a dense atmospheric shroud with simple even explanatory lighting from the glowing fissures. The composition features the rugged terrain in the foreground and midground stretching toward a hazy horizon. Absolutely no text, watermarks, or UI elements."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
