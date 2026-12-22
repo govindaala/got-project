@@ -1,0 +1,1473 @@
+{
+  "script": {
+    "topic": "शुक्र ग्रह की घूर्णन गति और जलवायु का संबंध",
+    "title": "क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज",
+    "narration": "क्या आपको पता है कि हमारे सौर मंडल का सबसे गर्म ग्रह शुक्र कभी पानी से भरा हो सकता था? नेचर एस्ट्रोनॉमी में पब्लिश हुई एक नई रिसर्च के मुताबिक यदि शुक्र ग्रह की घूमने की रफ्तार शुरू से धीमी होती और उस पर घने बादल छाए रहते तो इसकी सतह पर चार अरब साल तक तरल पानी टिक सकता था। वैज्ञानिकों ने एक ऐसा नया मॉडल तैयार किया है जो ग्रह के वायुमंडल और उसकी घूर्णन गति के आपसी मेल को समझता है। इस परिकल्पना के अनुसार जब ग्रह पर रहने योग्य माहौल बनता है तो वहाँ चलने वाली तेज हवाएँ और थर्मल टाइड ग्रह की रफ्तार को तेज कर देती हैं। तेज घूमने की वजह से बादलों का आवरण कम हो जाता है और सूरज की धूप सतह पर सीधे पहुँचकर ग्रीनहाउस प्रभाव को बहुत ज्यादा बढ़ा देती है। मॉडल के नतीजे बताते हैं कि यदि शुक्र की शुरुआत धीमी घूर्णन गति से हुई होती तो भी यह अनुकूल स्थिति केवल तीस करोड़ साल तक ही टिक पाती। इसके अलावा केवल वे ग्रह आधुनिक शुक्र जैसी धीमी गति तक पहुँच पाए जिनका शुरुआती घूर्णन काल चार दिन से ज्यादा लंबा था। यह अध्ययन हमें यह समझने में मदद करता है कि आखिर क्यों शुक्र ग्रह आज एक बेहद गर्म और बंजर दुनिया बनकर रह गया है।",
+    "caption": "क्या शुक्र ग्रह पर कभी जीवन पनप सकता था? जानिए वायुमंडल और घूर्णन गति के नए वैज्ञानिक खुलासे के बारे में। सरल हिंदी में विज्ञान की रोचक खबरें पढ़ने के लिए जुड़े रहें।",
+    "hashtags": [
+      "#शकरगरह",
+      "#अतरकषवजञन",
+      "#खगलवजञन",
+      "#VenusPlanet",
+      "#SpaceScience",
+      "#PlanetScience",
+      "#ScienceNews"
+    ],
+    "seo_keywords": [
+      "शुक्र ग्रह",
+      "ग्रह विज्ञान",
+      "वायुमंडल",
+      "घूर्णन गति",
+      "खगोल विज्ञान",
+      "Venus habitability",
+      "Space Science"
+    ],
+    "source_notes": "Nature Astronomy शोध पत्र के आधार पर शुक्र ग्रह की घूर्णन गति और जलवायु के बीच संबंध की व्याख्या।",
+    "source_urls": [
+      "https://www.nature.com/articles/s41550-026-03020-3"
+    ],
+    "visual_search_queries": [],
+    "science_branch_id": "natural_sciences",
+    "science_branch": "प्राकृतिक विज्ञान",
+    "science_subbranch": "ग्रह विज्ञान",
+    "model_used": "gemini-3.5-flash-lite",
+    "narration_word_count": 218,
+    "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "verdict": "The script is fully supported by the supplied research, accurately explains the findings without overstating uncertainties, and has a coherent and understandable Hindi narration.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_recorded": true,
+    "visual_plan": {
+      "topic": "शुक्र ग्रह की घूर्णन गति और जलवायु का संबंध",
+      "title": "क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज",
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "क्या आपको पता है कि हमारे सौर मंडल का सबसे गर्म ग्रह शुक्र कभी पानी से भरा हो सकता था?",
+          "shots": [
+            {
+              "shot_id": "s1_sh1",
+              "script_text": "क्या आपको पता है कि हमारे सौर मंडल का सबसे गर्म ग्रह शुक्र",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Close-up cinematic panning shot of planet Venus showing its thick, swirling yellow-white toxic atmosphere and harsh surface glow.",
+              "search_queries": [
+                "planet Venus atmosphere rotation space",
+                "Venus surface heat glowing clouds"
+              ],
+              "preferred_sources": [
+                "NASA Solar System Exploration",
+                "ESA Venus Express"
+              ],
+              "fallback_queries": [
+                "Venus planet rotation animation",
+                "hot planet Venus space view"
+              ],
+              "motion": "Slow zoom in with gentle pan",
+              "overlay_text": "शुक्र ग्रह: सौर मंडल का सबसे गर्म ग्रह",
+              "image_prompt": "A close-up 3D educational infographic vertical 9:16 shot of the planet Venus, showcasing its thick, swirling yellow-white toxic atmosphere and a harsh planetary surface glow. The exact visible subject is the spherical planet floating centrally in space, rendered with smooth matte surfaces and a restrained planetary palette. The setting is a clean dark space background with simple even explanatory lighting casting soft highlights across the cloud layers. The composition features the planet occupying the midground, with a clear foreground and deep space background. There is no text, no labels, and no UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s1_sh2",
+              "script_text": "कभी पानी से भरा हो सकता था?",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Concept art illustration showing an ancient, habitable Venus with vast liquid water oceans, blue skies, and white clouds.",
+              "search_queries": [
+                "ancient habitable Venus water ocean",
+                "primitive Venus with liquid water"
+              ],
+              "preferred_sources": [
+                "Nature Astronomy research visuals",
+                "NASA planetary science archives"
+              ],
+              "fallback_queries": [
+                "earth like ancient venus concept",
+                "ocean on venus concept art"
+              ],
+              "illustrative": true,
+              "motion": "Dynamic push in from outer space to ocean surface",
+              "overlay_text": "क्या कभी यहाँ पानी था?",
+              "image_prompt": "A 3D educational concept art illustration in vertical 9:16 format showing an ancient, habitable Venus with vast liquid water oceans, gentle blue skies, and soft white cloud formations. The visible subject is a vibrant blue and green planet featuring matte textures and a restrained natural color palette. The setting is deep outer space with simple even explanatory lighting illuminating the planetary curve. The composition places the planet in the midground against a clean black background, with visible atmospheric layers and smooth surface details. Absolutely no text, no numbers, and no graphics of any kind. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s41550-026-03020-3"
+          ],
+          "asset_type": "video",
+          "search_query": "planet Venus atmosphere rotation space",
+          "alternate_search_queries": [
+            "Venus surface heat glowing clouds"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "नेचर एस्ट्रोनॉमी में पब्लिश हुई एक नई रिसर्च के मुताबिक यदि शुक्र ग्रह की घूमने की रफ्तार शुरू से धीमी होती और उस पर घने बादल छाए रहते तो इसकी सतह पर चार अरब साल तक तरल पानी टिक सकता था।",
+          "shots": [
+            {
+              "shot_id": "s2_sh1",
+              "script_text": "नेचर एस्ट्रोनॉमी में पब्लिश हुई एक नई रिसर्च के मुताबिक",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Screenshot overlay of the Nature Astronomy research paper title 'No recent long-lived habitable states on Venus due to spin–climate interaction'.",
+              "search_queries": [
+                "Nature Astronomy Venus paper title",
+                "scientific study publication Venus rotation"
+              ],
+              "preferred_sources": [
+                "Nature Astronomy"
+              ],
+              "fallback_queries": [
+                "Nature journal article screenshot",
+                "astronomy research paper page"
+              ],
+              "illustrative": false,
+              "motion": "Static zoom with subtle highlight box",
+              "overlay_text": "नेचर एस्ट्रोनॉमी रिसर्च (2026)",
+              "image_prompt": "A 3D educational infographic diagram in vertical 9:16 format representing a scientific research paper abstract interface, featuring abstract geometric document shapes and data rows. The exact visible subject consists of clean 3D floating paper planes and data cards with matte surfaces and a restrained monochromatic palette. The setting is a clean, neutral background with simple even explanatory lighting. The composition features layered documentation floating in the midground with clear depth separation from the foreground and background. No letters, words, numbers, or labels are present. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s2_sh2",
+              "script_text": "यदि शुक्र ग्रह की घूमने की रफ्तार शुरू से धीमी होती और उस पर घने बादल छाए रहते",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Scientific simulation video showing slow planetary rotation of Venus covered in thick, reflective white cloud layers.",
+              "search_queries": [
+                "slow rotating planet simulation clouds",
+                "Venus slow spin climate model"
+              ],
+              "preferred_sources": [
+                "Nature Astronomy supplementary media",
+                "ESA Science & Technology"
+              ],
+              "fallback_queries": [
+                "planet slow rotation animation",
+                "thick clouds planet rotation"
+              ],
+              "motion": "Smooth horizontal rotation tracking",
+              "overlay_text": "धीमी घूर्णन गति और घने बादल",
+              "image_prompt": "A 3D scientific simulation visual in vertical 9:16 format showing the slow planetary rotation of Venus covered in thick, reflective white cloud layers. The visible subject is a planetary sphere rotating slowly, rendered with matte surfaces and a restrained planetary palette of whites and soft grays. The setting is a clean dark background with simple even explanatory lighting casting gentle shadows across the cloud tops. The composition centers the rotating planet in the midground, with distinct atmospheric depth layers. Absolutely no text, no labels, and no watermarks. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s2_sh3",
+              "script_text": "तो इसकी सतह पर चार अरब साल तक तरल पानी टिक सकता था।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Digital concept art of stable blue oceans under a thick overcast sky on early Venus.",
+              "search_queries": [
+                "four billion years water on Venus",
+                "habitable ancient Venus simulation art"
+              ],
+              "preferred_sources": [
+                "Planetary Science Institute",
+                "NASA Ames Research Center"
+              ],
+              "fallback_queries": [
+                "ancient planet ocean landscape",
+                "stable liquid water on planet"
+              ],
+              "illustrative": true,
+              "motion": "Pan across simulated ancient coastline",
+              "overlay_text": "चार अरब साल तक टिक सकता था पानी",
+              "image_prompt": "A 3D educational concept art scene in vertical 9:16 format depicting stable blue oceans under a thick overcast sky on an early planetary body. The visible subject is a simulated ancient coastline where calm blue water meets smooth rocky landforms, featuring matte surfaces and a restrained natural color palette. The setting is an open planetary horizon under a diffuse overcast atmosphere with simple even explanatory lighting. The composition places the coastline in the foreground and midground, fading into a soft background haze. No text, labels, or UI elements are included. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s41550-026-03020-3"
+          ],
+          "asset_type": "image",
+          "search_query": "Nature Astronomy Venus paper title",
+          "alternate_search_queries": [
+            "scientific study publication Venus rotation"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "वैज्ञानिकों ने एक ऐसा नया मॉडल तैयार किया है जो ग्रह के वायुमंडल और उसकी घूर्णन गति के आपसी मेल को समझता है।",
+          "shots": [
+            {
+              "shot_id": "s3_sh1",
+              "script_text": "वैज्ञानिकों ने एक ऐसा नया मॉडल तैयार किया है",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Advanced 3D scientific climate model animation displaying atmospheric data layers over a rotating planet.",
+              "search_queries": [
+                "atmospheric climate model 3D simulation",
+                "planetary atmosphere dynamics animation"
+              ],
+              "preferred_sources": [
+                "NASA Goddard Space Flight Center",
+                "Nature Climate Models"
+              ],
+              "fallback_queries": [
+                "scientific computer model graphics",
+                "climate simulation globe rotation"
+              ],
+              "motion": "Rotating 3D model view with data grid overlay",
+              "overlay_text": "नया जलवायु और घूर्णन मॉडल",
+              "image_prompt": "An advanced 3D scientific climate model animation in vertical 9:16 format displaying atmospheric data layers over a rotating planet. The exact visible subject is a spherical planet intersected by transparent 3D data grids and concentric atmospheric shells, rendered with matte surfaces and a restrained scientific color palette. The setting is a clean dark laboratory space with simple even explanatory lighting highlighting the structural layers. The composition places the spherical model centrally in the midground, surrounded by floating geometric grid elements. Completely devoid of any text, numbers, or symbols. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s3_sh2",
+              "script_text": "जो ग्रह के वायुमंडल और उसकी घूर्णन गति के आपसी मेल को समझता है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Infographic diagram depicting the coupling between atmospheric thermal tides and planetary spin rate.",
+              "search_queries": [
+                "atmosphere spin coupling diagram physics",
+                "thermal tide planetary rotation model"
+              ],
+              "preferred_sources": [
+                "Nature Astronomy figures",
+                "ESA Planetary Research"
+              ],
+              "fallback_queries": [
+                "climate and rotation interaction chart",
+                "atmospheric tide physics diagram"
+              ],
+              "illustrative": true,
+              "motion": "Zoom in on interaction arrows in diagram",
+              "overlay_text": "वायुमंडल और घूर्णन का आपसी मेल",
+              "image_prompt": "A 3D isometric infographic diagram in vertical 9:16 format depicting the physical coupling between atmospheric thermal tides and planetary spin rate. The visible subject is a stylized planetary cross-section featuring abstract vector arrows and thermal flow lines, rendered with matte surfaces and a restrained pastel palette. The setting is a clean neutral background with simple even explanatory lighting ensuring clear visibility of all diagram components. The composition features the central core and atmospheric interaction vectors in the midground. No letters, text, or numbers of any kind. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s41550-026-03020-3"
+          ],
+          "asset_type": "video",
+          "search_query": "atmospheric climate model 3D simulation",
+          "alternate_search_queries": [
+            "planetary atmosphere dynamics animation"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "इस परिकल्पना के अनुसार जब ग्रह पर रहने योग्य माहौल बनता है तो वहाँ चलने वाली तेज हवाएँ और थर्मल टाइड ग्रह की रफ्तार को तेज कर देती हैं।",
+          "shots": [
+            {
+              "shot_id": "s4_sh1",
+              "script_text": "इस परिकल्पना के अनुसार जब ग्रह पर रहने योग्य माहौल बनता है",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Concept art of a stable, temperate atmosphere on an Earth-like early Venus.",
+              "search_queries": [
+                "habitable climate conditions planet art",
+                "temperate planet atmosphere simulation"
+              ],
+              "preferred_sources": [
+                "NASA Astrobiology",
+                "Nature Astronomy"
+              ],
+              "fallback_queries": [
+                "habitable planet landscape concept",
+                "earth twin planet art"
+              ],
+              "illustrative": true,
+              "motion": "Gentle zoom out showing planetary horizon",
+              "overlay_text": "रहने योग्य माहौल का निर्माण",
+              "image_prompt": "A 3D educational concept art view in vertical 9:16 format of a stable, temperate atmosphere on an Earth-like early planet. The visible subject is a calm planetary curve showing blue water bodies and green land patches beneath a clear sky, rendered with matte surfaces and a restrained natural color palette. The setting is a peaceful space viewpoint with simple even explanatory lighting illuminating the planetary day side. The composition places the horizon across the midground, creating a sense of scale and stability. Absolutely no text, captions, or icons. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s4_sh2",
+              "script_text": "तो वहाँ चलने वाली तेज हवाएँ और थर्मल टाइड ग्रह की रफ्तार को तेज कर देती हैं।",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Animation of fast atmospheric wind currents and thermal atmospheric tides accelerating planetary rotation speed.",
+              "search_queries": [
+                "atmospheric thermal tide animation planet",
+                "fast wind currents planet rotation physics"
+              ],
+              "preferred_sources": [
+                "ESA Space Science",
+                "NASA Scientific Visualization Studio"
+              ],
+              "fallback_queries": [
+                "wind storm planet atmosphere simulation",
+                "thermal tide atmosphere graphics"
+              ],
+              "motion": "Fast swirling wind vectors overlaying planet",
+              "overlay_text": "तेज हवाएँ और थर्मल टाइड",
+              "image_prompt": "A 3D dynamic scientific animation in vertical 9:16 format showing fast atmospheric wind currents and thermal atmospheric tides flowing across a planet. The visible subject is a rotating sphere surrounded by swirling vector lines and thermal current paths, rendered with matte surfaces and a restrained energetic palette. The setting is a clean dark background with simple even explanatory lighting tracking the wind movements. The composition centers the planetary body in the midground with overlapping flow dynamics. No text, letters, or numerical indicators. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s41550-026-03020-3"
+          ],
+          "asset_type": "image",
+          "search_query": "habitable climate conditions planet art",
+          "alternate_search_queries": [
+            "temperate planet atmosphere simulation"
+          ]
+        },
+        {
+          "scene_no": 5,
+          "narration_excerpt": "तेज घूमने की वजह से बादलों का आवरण कम हो जाता है और सूरज की धूप सतह पर सीधे पहुँचकर ग्रीनहाउस प्रभाव को बहुत ज्यादा बढ़ा देती है।",
+          "shots": [
+            {
+              "shot_id": "s5_sh1",
+              "script_text": "तेज घूमने की वजह से बादलों का आवरण कम हो जाता है",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Simulation showing clouds thinning out as a planet's rotation rate increases rapidly.",
+              "search_queries": [
+                "planet cloud cover thinning rotation",
+                "rapid rotation weak cloud cover simulation"
+              ],
+              "preferred_sources": [
+                "Nature Astronomy model animations",
+                "NASA climate simulation"
+              ],
+              "fallback_queries": [
+                "clouds dispersing planet rotation",
+                "weather pattern planet speed animation"
+              ],
+              "motion": "Fast planet rotation with cloud dissolution effect",
+              "overlay_text": "बादलों का आवरण कम होना",
+              "image_prompt": "A 3D scientific simulation in vertical 9:16 format showing cloud layers thinning out as a planet's rotation rate increases. The visible subject is a rotating planetary sphere where dense outer cloud blankets are dissolving into wispy fragments, rendered with matte surfaces and a restrained color palette. The setting is a clean dark space environment with simple even explanatory lighting highlighting the planetary surface beneath. The composition features the planet centrally in the midground with clear motion cues. No text, labels, or watermarks whatsoever. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s5_sh2",
+              "script_text": "और सूरज की धूप सतह पर सीधे पहुँचकर ग्रीनहाउस प्रभाव को बहुत ज्यादा बढ़ा देती है।",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Infographic illustration showing solar radiation penetrating through thin clouds and trapping heat on a barren rocky surface (runaway greenhouse effect).",
+              "search_queries": [
+                "runaway greenhouse effect diagram planet",
+                "solar radiation trapped surface heat Venus"
+              ],
+              "preferred_sources": [
+                "NASA Climate Change Science",
+                "Nature Astronomy graphics"
+              ],
+              "fallback_queries": [
+                "greenhouse effect planetary heat trap",
+                "sunlight hitting rocky planet surface"
+              ],
+              "illustrative": true,
+              "motion": "Downward heat ray animation highlighting trapped thermal energy",
+              "overlay_text": "ग्रीनहाउस प्रभाव में भारी वृद्धि",
+              "image_prompt": "A 3D educational infographic illustration in vertical 9:16 format showing solar radiation penetrating through thin clouds and trapping heat on a barren rocky surface. The visible subject is a planetary cross-section with incoming light rays passing through a sparse cloud layer and heating the surface below, rendered with matte surfaces and a restrained thermal palette. The setting is a clean dark background with simple even explanatory lighting emphasizing the heat retention vectors. The composition places the surface crust at the bottom and the atmosphere above in the midground. No text or symbols. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s41550-026-03020-3"
+          ],
+          "asset_type": "video",
+          "search_query": "planet cloud cover thinning rotation",
+          "alternate_search_queries": [
+            "rapid rotation weak cloud cover simulation"
+          ]
+        },
+        {
+          "scene_no": 6,
+          "narration_excerpt": "मॉडल के नतीजे बताते हैं कि यदि शुक्र की शुरुआत धीमी घूर्णन गति से हुई होती तो भी यह अनुकूल स्थिति केवल तीस करोड़ साल तक ही टिक पाती।",
+          "shots": [
+            {
+              "shot_id": "s6_sh1",
+              "script_text": "मॉडल के नतीजे बताते हैं कि यदि शुक्र की शुरुआत धीमी घूर्णन गति से हुई होती",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Data plot graph from the research paper showing maximum habitable duration limits based on initial rotation rate.",
+              "search_queries": [
+                "habitable duration graph Venus model",
+                "scientific rotation rate habitability plot"
+              ],
+              "preferred_sources": [
+                "Nature Astronomy research data"
+              ],
+              "fallback_queries": [
+                "astronomy research chart data",
+                "planet evolution graph science"
+              ],
+              "illustrative": false,
+              "motion": "Slow pan across data graph curve",
+              "overlay_text": "मॉडल के नए नतीजे",
+              "image_prompt": "A 3D educational data plot graph in vertical 9:16 format showing maximum habitable duration limits based on initial rotation rate curves. The visible subject is a sleek 3D coordinate system with smooth mathematical curves plotting time against rotation speed, rendered with matte surfaces and a restrained monochromatic palette. The setting is a clean neutral studio background with simple even explanatory lighting casting soft shadows along the axes. The composition centers the graph structure in the midground with clear depth planes. Completely free of any text, numbers, or axis labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s6_sh2",
+              "script_text": "तो भी यह अनुकूल स्थिति केवल तीस करोड़ साल तक ही टिक पाती।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Time-lapse style animation showing a countdown timer wrapping up a short 300-million-year green period on Venus.",
+              "search_queries": [
+                "three hundred million years timeline animation",
+                "planet climate shift time lapse"
+              ],
+              "preferred_sources": [
+                "Science animation archives",
+                "NASA planetary timeline"
+              ],
+              "fallback_queries": [
+                "geological timeline animation space",
+                "planet changing over millions of years"
+              ],
+              "motion": "Forward zoom with fading green to brown landscape",
+              "overlay_text": "केवल तीस करोड़ साल तक अनुकूल स्थिति",
+              "image_prompt": "A 3D time-lapse style educational animation in vertical 9:16 format showing a landscape transitioning from a green habitable zone to a barren brown surface. The visible subject is an isometric terrain block undergoing a color shift from vegetation green to arid brown, rendered with matte surfaces and a restrained environmental palette. The setting is a clean studio background with simple even explanatory lighting illuminating the landscape change. The composition places the terrain block centrally in the midground. Absolutely no text, timers, or numbers. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s41550-026-03020-3"
+          ],
+          "asset_type": "image",
+          "search_query": "habitable duration graph Venus model",
+          "alternate_search_queries": [
+            "scientific rotation rate habitability plot"
+          ]
+        },
+        {
+          "scene_no": 7,
+          "narration_excerpt": "इसके अलावा केवल वे ग्रह आधुनिक शुक्र जैसी धीमी गति तक पहुँच पाए जिनका शुरुआती घूर्णन काल चार दिन से ज्यादा लंबा था।",
+          "shots": [
+            {
+              "shot_id": "s7_sh1",
+              "script_text": "इसके अलावा केवल वे ग्रह आधुनिक शुक्र जैसी धीमी गति तक पहुँच पाए",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Comparative animation of planet rotation speeds showing extremely slow retro-grade spin reminiscent of modern Venus.",
+              "search_queries": [
+                "Venus slow retrograde rotation animation",
+                "planet rotation comparison space graphic"
+              ],
+              "preferred_sources": [
+                "NASA Solar System Simulator",
+                "ESA Venus rotation"
+              ],
+              "fallback_queries": [
+                "slow spin planet visualization",
+                "Venus rotation physics"
+              ],
+              "motion": "Side-by-side comparison pan",
+              "overlay_text": "आधुनिक शुक्र जैसी धीमी घूर्णन गति",
+              "image_prompt": "A 3D comparative animation in vertical 9:16 format showing planet rotation speeds with extremely slow retrograde spin patterns. The visible subject consists of two parallel planetary spheres rotating at distinct slow speeds, rendered with matte surfaces and a restrained educational color palette. The setting is a clean dark space backdrop with simple even explanatory lighting providing clear edge definition. The composition arranges the two planets vertically in the midground. No letters, text, or comparative labels of any kind. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s7_sh2",
+              "script_text": "जिनका शुरुआती घूर्णन काल चार दिन से ज्यादा लंबा था।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Infographic highlighting the threshold of 'four days initial rotation period' derived from the study.",
+              "search_queries": [
+                "four days initial rotation period Venus",
+                "planetary spin threshold astronomy chart"
+              ],
+              "preferred_sources": [
+                "Nature Astronomy research findings"
+              ],
+              "fallback_queries": [
+                "science rotation days infographic",
+                "astronomy data visualization"
+              ],
+              "illustrative": true,
+              "motion": "Static zoom on key metric callout",
+              "overlay_text": "शुरुआती घूर्णन काल: चार दिन से अधिक",
+              "image_prompt": "A 3D educational infographic highlight in vertical 9:16 format emphasizing a specific rotational threshold metric using geometric markers. The visible subject is an abstract 3D timeline ring with a highlighted interval segment, rendered with matte surfaces and a restrained scientific color palette. The setting is a clean neutral background with simple even explanatory lighting casting subtle highlights on the circular structure. The composition places the focal ring in the midground with balanced negative space. No text, digits, or symbols. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s41550-026-03020-3"
+          ],
+          "asset_type": "video",
+          "search_query": "Venus slow retrograde rotation animation",
+          "alternate_search_queries": [
+            "planet rotation comparison space graphic"
+          ]
+        },
+        {
+          "scene_no": 8,
+          "narration_excerpt": "यह अध्ययन हमें यह समझने में मदद करता है कि आखिर क्यों शुक्र ग्रह आज एक बेहद गर्म और बंजर दुनिया बनकर रह गया है।",
+          "shots": [
+            {
+              "shot_id": "s8_sh1",
+              "script_text": "यह अध्ययन हमें यह समझने में मदद करता है",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "A comprehensive summary slide or graphical representation of the study's conclusions regarding Venus's climate evolution.",
+              "search_queries": [
+                "Venus habitability study summary graphic",
+                "planetary climate evolution research conclusion"
+              ],
+              "preferred_sources": [
+                "Nature Astronomy",
+                "ESA Science Media"
+              ],
+              "fallback_queries": [
+                "scientific study summary infographic",
+                "astronomy research conclusion slide"
+              ],
+              "illustrative": false,
+              "motion": "Smooth fade in with upward scroll",
+              "overlay_text": "नया वैज्ञानिक अध्ययन",
+              "image_prompt": "A 3D comprehensive summary diagram in vertical 9:16 format representing the conclusions of a climate evolution study through interconnected nodes. The visible subject is an abstract network of spherical nodes and connecting rods representing systemic relationships, rendered with matte surfaces and a restrained educational palette. The setting is a clean neutral background with simple even explanatory lighting ensuring high contrast and clarity. The composition arranges the network nodes across the midground. Completely devoid of any text, labels, or icons. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s8_sh2",
+              "script_text": "कि आखिर क्यों शुक्र ग्रह आज एक बेहद गर्म और बंजर दुनिया बनकर रह गया है।",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Cinematic high-resolution view of modern rocky Venus surface with glowing volcanic fissures and thick orange haze.",
+              "search_queries": [
+                "Venus rocky surface volcanic glow HDR",
+                "barren hot planet Venus landscape real"
+              ],
+              "preferred_sources": [
+                "NASA Magellan radar map visualization",
+                "ESA Venus Express archive"
+              ],
+              "fallback_queries": [
+                "Venus surface volcanic landscape animation",
+                "hot barren planet surface space"
+              ],
+              "motion": "Slow sweeping crane shot across harsh terrain",
+              "overlay_text": "गर्म और बंजर दुनिया: शुक्र ग्रह",
+              "image_prompt": "A 3D educational high-resolution view in vertical 9:16 format of a modern rocky planetary surface featuring glowing volcanic fissures and a thick orange haze. The visible subject is a desolate rocky landscape with cracked terrain and subterranean heat vents glowing softly, rendered with matte surfaces and a restrained volcanic palette. The setting is an alien planetary surface under a dense atmospheric shroud with simple even explanatory lighting from the glowing fissures. The composition features the rugged terrain in the foreground and midground stretching toward a hazy horizon. Absolutely no text, watermarks, or UI elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s41550-026-03020-3"
+          ],
+          "asset_type": "image",
+          "search_query": "Venus habitability study summary graphic",
+          "alternate_search_queries": [
+            "planetary climate evolution research conclusion"
+          ]
+        }
+      ],
+      "caption": "क्या शुक्र ग्रह पर कभी जीवन पनप सकता था? जानिए वायुमंडल और घूर्णन गति के नए वैज्ञानिक खुलासे के बारे में। सरल हिंदी में विज्ञान की रोचक खबरें पढ़ने के लिए जुड़े रहें।",
+      "hashtags": [
+        "#शकरगरह",
+        "#अतरकषवजञन",
+        "#खगलवजञन",
+        "#VenusPlanet",
+        "#SpaceScience",
+        "#PlanetScience",
+        "#ScienceNews"
+      ],
+      "seo_keywords": [
+        "शुक्र ग्रह",
+        "ग्रह विज्ञान",
+        "वायुमंडल",
+        "घूर्णन गति",
+        "खगोल विज्ञान",
+        "Venus habitability",
+        "Space Science"
+      ],
+      "source_notes": "Nature Astronomy शोध पत्र के आधार पर शुक्र ग्रह की घूर्णन गति और जलवायु के बीच संबंध की व्याख्या।",
+      "source_urls": [
+        "https://www.nature.com/articles/s41550-026-03020-3"
+      ],
+      "visual_search_queries": [
+        "Venus planet atmosphere rotation space",
+        "ancient habitable Venus water ocean",
+        "Nature Astronomy Venus paper title",
+        "slow rotating planet simulation clouds",
+        "atmospheric climate model 3D simulation",
+        "habitable climate conditions planet art",
+        "runaway greenhouse effect diagram planet",
+        "habitable duration graph Venus model",
+        "Venus slow retrograde rotation animation",
+        "Venus rocky surface volcanic glow HDR"
+      ],
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch": "ग्रह विज्ञान",
+      "model_used": "gemini-3.5-flash-lite",
+      "narration_word_count": 218,
+      "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+      "final_qa": {
+        "approved": true,
+        "issues": [],
+        "unsupported_claims": [],
+        "verdict": "The script is fully supported by the supplied research, accurately explains the findings without overstating uncertainties, and has a coherent and understandable Hindi narration.",
+        "model_used": "gemini-3.5-flash-lite"
+      },
+      "topic_history_recorded": true,
+      "image_search_queries": [
+        "ancient habitable Venus water ocean",
+        "Nature Astronomy Venus paper title",
+        "four billion years water on Venus",
+        "atmosphere spin coupling diagram physics",
+        "habitable climate conditions planet art",
+        "runaway greenhouse effect diagram planet",
+        "habitable duration graph Venus model",
+        "four days initial rotation period Venus",
+        "Venus habitability study summary graphic"
+      ],
+      "video_search_queries": [
+        "planet Venus atmosphere rotation space",
+        "slow rotating planet simulation clouds",
+        "atmospheric climate model 3D simulation",
+        "atmospheric thermal tide animation planet",
+        "planet cloud cover thinning rotation",
+        "three hundred million years timeline animation",
+        "Venus slow retrograde rotation animation",
+        "Venus rocky surface volcanic glow HDR"
+      ],
+      "fallback_search_queries": [],
+      "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Maintain a consistent 3D educational infographic art style throughout all shots, using soft matte textures, muted scientific color palettes, clear geometric forms, and neutral studio lighting to represent planetary systems, atmospheric dynamics, and physical data graphs.",
+      "prompt_model": "gemini-3.5-flash-lite + reviewed:gemini-3.5-flash-lite + revised:gemini-3.5-flash-lite + final_reviewed:gemini-3.5-flash-lite"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "No recent long-lived habitable states on Venus due to spin–climate interaction | Nature Astronomy",
+        "url": "https://www.nature.com/articles/s41550-026-03020-3",
+        "published_date": "2026-12-07T00:00:00.000Z",
+        "text": "No recent long-lived habitable states on Venus due to spin–climate interaction | Nature Astronomy\n\n- Article\n- Published: 07 December 2026\n\n# No recent long-lived habitable states on Venus due to spin–climate interaction\n\n- Andrea M. Salazar<sup>1</sup><sup> nAff3</sup> & \n- Robin Wordsworth ORCID: orcid.org/0000-0003-1127-8334<sup>1, 2</sup>\n\n Nature Astronomy (2026) Cite this article \n\n## Abstract\n\nVenus could have been habitable with surface liquid water for up to 4 billion years if it always had a slow rotation that promoted strong cloud cover. However, atmospheric evolution can affect spin through the atmospheric thermal tide, and past habitable periods could therefore drive Venus into a spin state different from that observed today. This coupling between climate and rotation rate has not been considered in previous studies of Venus’s habitability history. Here we show using a coupled atmospheric tide and spin evolution model that the strong atmospheric thermal tide generated by a habitable atmosphere pushes the planet into a rapidly rotating regime with weak cloud cover, inducing a runaway greenhouse. In the model, the duration of the habitable state decreases the later it begins, as a brighter Sun requires progressively slower rotation to maintain habitability. The maximum duration is 300 million years if Venus’s initial rotation rate was slow and habitability started soon after formation. Only planets with initial rotation periods longer than 4 days reached a modern Venus spin state within the age of the Solar System, suggesting that a giant impact slowed Venus’s ro"
+      },
+      {
+        "title": "Room-temperature quantum entanglement in a van der Waals material | Nature Materials",
+        "url": "https://www.nature.com/articles/s41563-026-02805-1",
+        "published_date": "2026-12-04T00:00:00.000Z",
+        "text": "Room-temperature quantum entanglement in a van der Waals material | Nature Materials\n\n- Article\n- Published: 04 December 2026\n\n# Room-temperature quantum entanglement in a van der Waals material\n\n- Xingyu Gao<sup>1</sup><sup> na1</sup>, \n- Saakshi Dikshit<sup>2</sup><sup> na1</sup>, \n- Zhun Ge ORCID: orcid.org/0009-0003-6674-1215<sup>1</sup><sup> na1</sup>, \n- Sumukh Vaidya<sup>1</sup>, \n- Zhiyan Xie<sup>1</sup>, \n- Peng Ju<sup>1</sup> & \n- …\n- Tongcang Li ORCID: orcid.org/0000-0003-3308-8718<sup>1, 2, 3, 4</sup>\n\n## Abstract\n\nEntanglement is central to quantum science and technology. Atomic defects in two-dimensional van der Waals materials offer a platform for quantum sensing, with spatial resolution reaching 1 nm demonstrated using scanning probe techniques. However, entangling qubits in van der Waals materials remains elusive. Here we report room-temperature quantum entanglement between an optically addressable electron spin and a strongly coupled <sup>13</sup>C nuclear spin hosted by a carbon-related defect in hexagonal boron nitride. We extend the electron spin coherence to 38 μs with dynamical decoupling, create maximally entangled Bell states and verify entanglement through quantum state tomography. We further use nuclear spin as a long-lived quantum memory, surpassing the intrinsic lifetime limits of electron spin, and demonstrate enhanced a.c. magnetic field sensing through correlation spectroscopy. These results establish entangled spin qubits in hexagonal boron nitride as a platform for advanced quantum technologies based on two-dimensional materials.\n\nFig. 1: C"
+      },
+      {
+        "title": "Predicting unprecedented hot temperature extreme occurrences up to a year in advance | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-80888-9",
+        "published_date": "2026-12-21T00:00:00.000Z",
+        "text": "Predicting unprecedented hot temperature extreme occurrences up to a year in advance | Nature Communications\n\n- Article\n- Open access\n- Published: 21 December 2026\n\n# Predicting unprecedented hot temperature extreme occurrences up to a year in advance\n\n- P. De Luca ORCID: orcid.org/0000-0002-0416-4622<sup>1</sup>, \n- J. C. Acosta Navarro ORCID: orcid.org/0000-0001-5375-0639<sup>2</sup>, \n- E. M. Fischer ORCID: orcid.org/0000-0003-1931-6737<sup>3</sup> & \n- …\n- M. G. Donat ORCID: orcid.org/0000-0002-0608-7288<sup>1, 4</sup>\n\n Nature Communications volume 17, Article number: 12411 (2026) Cite this article \n\n## Abstract\n\nUnprecedented hot temperature extremes (UTEx) severely stress human and natural systems by exceeding historical climate ranges and regionally even breaching potential adaptability limits, making reliable predictions crucial. Using initialised decadal hindcasts and historical forcing simulations from the Coupled Model Intercomparison Project Phase 6, we explore to what extent UTEx can be predicted on interannual time scales. We find that the occurrence of UTEx in the following year can be skilfully predicted in some predominantly tropical regions using initialised climate predictions, while historical climate simulations show little skill. This suggests that to predict the annual occurrences of UTEx, correctly capturing the phase of climate variability is key. UTEx in these regions occur predominantly during El Niño years, grounding the prediction of such extremes in tropical Pacific predictability. Our findings establish the feasibility of predicting annual oc"
+      },
+      {
+        "title": "The super El Niño is spurring an ‘unprecedented’ surge of CO2 in Earth’s atmosphere | Nature",
+        "url": "https://www.nature.com/articles/d41586-026-04094-9",
+        "published_date": "2026-12-18T00:00:00.000Z",
+        "text": "The super El Niño is spurring an ‘unprecedented’ surge of CO2 in Earth’s atmosphere | Nature\n\n- NEWS EXPLAINER\n- 18 December 2026\n\n# The super El Niño is spurring an ‘unprecedented’ surge of CO<sub>2</sub> in Earth’s atmosphere\n\n Hot and dry conditions are weakening ecosystems’ ability to take up the greenhouse gas — a pattern that could worsen as temperatures rise. \n\nBy\n\n- James Dinneen\n\n1. James Dinneen\n\nView author publications\n\n Search author on: PubMed Google Scholar \n\nFirefighters work to extinguish a peatland fire in Indonesia in August. Credit: Muhammad Fajri/NurPhoto via Getty\n\nCarbon dioxide has been accumulating in Earth’s atmosphere at record rates since August — almost double the average pace for the past decade, according to satellite measurements of the greenhouse gas. Researchers say that this surge in CO<sub>2</sub> is not the result of a jump in fossil-fuel emissions, but is being caused by the current record-breaking El Niño in combination with climate change. Together, they are weakening Earth’s ability to remove CO<sub>2</sub> from the atmosphere, raising the spectre of problems for Earth’s carbon cycle in the future, as the climate gets even hotter.\n\nIt’s not shocking that CO<sub>2</sub> is rising right now, says Eric Morgan, a climate scientist at the Scripps Institution of Oceanography in La Jolla, California. El Niño climate events — which are marked by unusually warm waters in the central and eastern tropical Pacific Ocean — usually quench the ability of Earth’s land-based ecosystems, including its forests, to remove CO<sub>2</sub> from the atmosph"
+      },
+      {
+        "title": "East Antarctic δ15N (N2) records temperature and snow accumulation changes across glacial-interglacial cycles | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-77003-3",
+        "published_date": "2026-12-21T00:00:00.000Z",
+        "text": "East Antarctic δ15N (N2) records temperature and snow accumulation changes across glacial-interglacial cycles | Nature Communications\n\n- Article\n- Open access\n- Published: 21 December 2026\n\n# East Antarctic δ<sup>15</sup>N (N<sub>2</sub>) records temperature and snow accumulation changes across glacial-interglacial cycles\n\n- Marie Bouchet ORCID: orcid.org/0009-0002-0760-1776<sup>1, 2</sup>, \n- Amaëlle Landais ORCID: orcid.org/0000-0002-5620-5465<sup>1</sup>, \n- Anna Maria Klüssendorf ORCID: orcid.org/0000-0001-9290-7635<sup>1</sup>, \n- Louisa Brückner ORCID: orcid.org/0009-0005-4369-5513<sup>1</sup>, \n- Etienne Legrain ORCID: orcid.org/0000-0002-7446-0718<sup>3, 4, 5</sup>, \n- Emilie Capron ORCID: orcid.org/0000-0003-0784-1884<sup>5</sup>, \n- Frédéric Parrenin ORCID: orcid.org/0000-0002-9489-3991<sup>5</sup>, \n- Laurie Menviel ORCID: orcid.org/0000-0002-5068-1591<sup>6</sup>, \n- Antoine Grisart<sup>1</sup>, \n- Frédéric Prié<sup>1</sup>, \n- Thomas Extier ORCID: orcid.org/0000-0002-9531-8753<sup>7</sup>, \n- Roxanne Jacob<sup>1</sup>, \n- Hubertus Fischer ORCID: orcid.org/0000-0002-2787-4221<sup>8</sup>, \n- Henrique Traeger ORCID: orcid.org/0009-0001-3448-9612<sup>8</sup>, \n- Patrice Tinner<sup>8</sup>, \n- Jochen Schmitt ORCID: orcid.org/0000-0003-4695-3029<sup>8</sup> & \n- …\n- Markus Grimmer ORCID: orcid.org/0000-0001-8750-0582<sup>8</sup>\n\n Nature Communications volume 17, Article number: 12357 (2026) Cite this article \n\n## Abstract\n\nEast Antarctic ice cores record past climate and atmospheric composition. However, uncertainties remain in temperature and snow accumulation rec"
+      },
+      {
+        "title": "Martian molten silicate layer with low thermal conductivity reshapes core and mantle dynamics | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-81146-8",
+        "published_date": "2026-12-15T00:00:00.000Z",
+        "text": "Martian molten silicate layer with low thermal conductivity reshapes core and mantle dynamics | Nature Communications\n\n- Article\n- Open access\n- Published: 15 December 2026\n\n# Martian molten silicate layer with low thermal conductivity reshapes core and mantle dynamics\n\n- Luo Li ORCID: orcid.org/0000-0002-9920-7794<sup>1, 2</sup>, \n- Xiang He<sup>1</sup>, \n- Takayuki Ishii<sup>3</sup>, \n- Elias El Ghazaoui ORCID: orcid.org/0000-0002-0826-4874<sup>4</sup>, \n- Sung Keun Lee ORCID: orcid.org/0000-0002-3149-3421<sup>4, 5</sup>, \n- Bin Chen ORCID: orcid.org/0000-0001-8314-9991<sup>6</sup>, \n- Noah Rossignol ORCID: orcid.org/0009-0003-9432-8778<sup>7</sup>, \n- Qian Yuan ORCID: orcid.org/0000-0001-6786-3749<sup>8</sup>, \n- Yaguo Wang ORCID: orcid.org/0000-0002-0448-5645<sup>7, 9</sup> & \n- …\n- Jung-Fu Lin ORCID: orcid.org/0000-0002-0163-5329<sup>1, 9</sup>\n\n## Abstract\n\nNASA’s InSight mission has recently revealed a molten silicate layer above Martian core, but it’s influence on magnetic-field cessation and deep-mantle volcanism remains uncertain. Here we show the directly measured thermal conductivity of candidate Martian deep-mantle and core materials at high pressure-temperature conditions using picosecond transient thermoreflectance in heated diamond anvil cells. Our experiments constrain low thermal conductivity profiles for lowermost mantle silicates (~3.7 Wm<sup>−1</sup>K<sup>−1</sup>) and the basal layer (~1.2 Wm<sup>−1</sup>K<sup>−1</sup>) above Martian core. Thermal evolution models assuming heat transport by conduction within this layer indicate that a thickness of 150 "
+      },
+      {
+        "title": "Heat and carbon stored in the ocean could take a shortcut towards the surface | Nature",
+        "url": "https://www.nature.com/articles/d41586-026-03856-9",
+        "published_date": "2026-12-16T00:00:00.000Z",
+        "text": "Heat and carbon stored in the ocean could take a shortcut towards the surface | Nature\n\n- NEWS AND VIEWS\n- 16 December 2026\n\n# Heat and carbon stored in the ocean could take a shortcut towards the surface\n\n The deep ocean is a sink for heat and carbon generated by human activity. But this water might be returning to the surface faster than previously thought. \n\nBy\n\n- Laura Cimoli ORCID: http://orcid.org/0000-0002-0720-8985<sup>0</sup>\n\n1. Laura Cimoli (lc929@cam.ac.uk)\n\n1. Laura Cimoli is at the Department of Applied Mathematics and Theoretical Physics at the University of Cambridge, Cambridge CB3 0WA, UK.\n\nView author publications\n\n Search author on: PubMed Google Scholar \n\nIn 1996, 115 kilograms of an inert chemical tracer was released into an ocean basin roughly halfway between Brazil and Angola, at a depth of around 4 kilometres. Decades later, that tracer can still be detected in water samples. Writing in Nature, Messias and Mercier<sup>1</sup> report that some of the tracer-tagged waters have risen by around 2 km, which challenges a widely held assumption that water in the deep ocean takes several centuries, if not millennia, to return to the surface. The authors show that rough topographical features on the ocean floor create a shortcut that enables water to rise quickly from the ocean’s abyss. The deep ocean acts as a long-term sink of carbon and heat, so this finding has important implications for the modulation of Earth’s climate.\n\n## References\n\n1. Messias, M.-J. & Mercier , H. Nature https://doi.org/10.1038/s41586-026-11426-2 (2026).\n\nArticle Google Scholar \n2. "
+      },
+      {
+        "title": "Wind-driven abiotic piezocatalytic CO2 conversion on desert sands | Science Advances",
+        "url": "https://www.science.org/doi/10.1126/sciadv.aem1977",
+        "published_date": "2026-12-04T00:00:00.000Z",
+        "text": "Wind-driven abiotic piezocatalytic CO2 conversion on desert sands | Science Advances\n\n# Wind-driven abiotic piezocatalytic CO<sub>2</sub> conversion on desert sands\n\nJiaqing He https://orcid.org/0000-0001-7356-6417, Feng Gao, [...] , Wanting Bu https://orcid.org/0009-0006-9441-7959, Xiaoci Liang https://orcid.org/0000-0002-7421-0153, [...] , Mingge Jin https://orcid.org/0009-0005-2141-6579, Chunzhen Yang https://orcid.org/0000-0002-0487-0420, Chuan Liu https://orcid.org/0000-0002-0695-592X, Yang Chai https://orcid.org/0000-0002-8943-0861, and Mengye Wang https://orcid.org/0000-0002-8797-8196+6 authors +4 authors fewer Authors Info & Affiliations\n\nScience Advances 4 Dec 2026 Vol 12, Issue 49 DOI: 10.1126/sciadv.aem1977\n\n## Abstract\n\nDesert CO<sub>2</sub> uptake represents a potentially important yet poorly understood component of the global carbon cycle. While biotic CO<sub>2</sub> sequestration is well-documented, abiotic pathways on mineral surfaces remain largely overlooked. Here, we report a wind-driven, piezocatalytic mechanism for CO<sub>2</sub> reduction on natural quartz (SiO<sub>2</sub>) sands. Using samples from six global deserts, we demonstrate that wind-induced mechanical stress triggers internal polarization fields within the noncentrosymmetric α-quartz lattice, enabling the spontaneous conversion of CO<sub>2</sub> into CH<sub>4</sub> and CO under ambient conditions. Combined COMSOL Multiphysics simulations and density functional theory (DFT) calculations, supported by in situ infrared spectroscopy, identify a charge-shielding mechanism with carboxyl (*COOH) an"
+      },
+      {
+        "title": "Endurance and preservation of microbial life based on Mars crustal material during space travel | Communications Earth & Environment",
+        "url": "https://www.nature.com/articles/s43247-026-04294-1",
+        "published_date": "2026-12-21T00:00:00.000Z",
+        "text": "Endurance and preservation of microbial life based on Mars crustal material during space travel | Communications Earth & Environment\n\n- Article\n- Open access\n- Published: 21 December 2026\n\n# Endurance and preservation of microbial life based on Mars crustal material during space travel\n\n- Tetyana Milojevic ORCID: orcid.org/0000-0001-8415-1890<sup>1, 2</sup>, \n- Marie Catherine Sforna<sup>2</sup>, \n- Denise Kölbl<sup>2</sup>, \n- Artem Mashchenko<sup>2</sup>, \n- Frances Westall ORCID: orcid.org/0000-0002-1938-5823<sup>2</sup>, \n- Robert Bruner<sup>3</sup><sup> na1</sup>, \n- Matthew L. Morgan ORCID: orcid.org/0009-0008-2285-1750<sup>4</sup>, \n- Ilse Letofsky-Papst<sup>1, 5</sup>, \n- Claudia Mayrhofer<sup>5</sup>, \n- Harald Fitzek ORCID: orcid.org/0000-0002-1842-3672<sup>5</sup>, \n- Sung Park<sup>6</sup>, \n- Padraic O’Reilly ORCID: orcid.org/0000-0002-7293-5855<sup>6</sup>, \n- Patrick O’Hara<sup>6</sup>, \n- Elke Rabbow<sup>7</sup>, \n- Petra Rettberg ORCID: orcid.org/0000-0003-4439-2395<sup>7</sup>, \n- Hajime Mita ORCID: orcid.org/0000-0003-4434-801X<sup>8</sup> & \n- …\n- Akihiko Yamagishi ORCID: orcid.org/0000-0001-5162-3927<sup>9</sup>\n\n Communications Earth & Environment (2026) Cite this article \n\n## Abstract\n\nThe search for traces of life is the core of Mars exploration missions. Mineral-processing microorganisms may have been predominant on early Mars, but the understanding of their biosignatures in Mars’ extreme conditions is limited. We exposed a microbial life form experimentally designed on the oldest Martian meteorite NWA 7034 composed of the Martian crust, to Mars-like"
+      },
+      {
+        "title": "Origin of Earth’s volatiles from mercury isotopes in Ryugu and Bennu | Nature",
+        "url": "https://www.nature.com/articles/s41586-026-11444-0",
+        "published_date": "2026-12-09T00:00:00.000Z",
+        "text": "Origin of Earth’s volatiles from mercury isotopes in Ryugu and Bennu | Nature\n\n- Article\n- Published: 09 December 2026\n\n# Origin of Earth’s volatiles from mercury isotopes in Ryugu and Bennu\n\n- Frédéric Moynier ORCID: orcid.org/0000-0003-4321-5581<sup>1</sup><sup> na1</sup>, \n- Jiubin Chen ORCID: orcid.org/0000-0001-7299-0355<sup>2</sup><sup> na1</sup>, \n- Paul S. Savage ORCID: orcid.org/0000-0001-8464-0264<sup>3</sup>, \n- Julien Siebert ORCID: orcid.org/0000-0001-9972-6239<sup>1</sup>, \n- Zhen Shi<sup>1</sup> & \n- …\n- James M. D. Day ORCID: orcid.org/0000-0001-9520-3465<sup>4</sup>\n\n## Abstract\n\nThe origin and delivery of Earth’s volatile elements remain central questions in planetary science<sup>1, 2</sup>. Volatiles show substantial depletions in terrestrial planets relative to bulk Solar System composition, yet the relative importance of processes governing these patterns remains debated<sup>1, 3, 4, 5</sup>. Isotopic anomalies of refractory elements define a non-carbonaceous–carbonaceous (NC–CC) dichotomy reflecting inner and outer Solar System reservoirs<sup>6, 7, 8, 9, 10, 11</sup>. Determining NC–CC sources of volatile elements<sup>12, 13</sup> is therefore essential for understanding the origin(s) of Earth’s volatiles. Mercury is highly volatile but its isotope signatures have been difficult to interpret owing to the lack of well-constrained Solar System references. Here we report Hg elemental and isotopic measurements of Ryugu and Bennu samples returned by the Hayabusa2 and OSIRIS-REx missions, combined with the most pristine CI1 chondrite, Oued Chebeika 002. Alth"
+      }
+    ],
+    "excluded_recent_topics": [
+      "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | https://www.nature.com/articles/s41563-026-02805-1",
+      "मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | https://www.pnas.org/doi/full/10.1073/pnas.2610278123",
+      "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | https://www.nature.com/articles/s41467-026-81180-6",
+      "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | https://www.nature.com/articles/s41598-026-80608-9",
+      "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg",
+      "तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | https://www.nature.com/articles/s41550-026-03022-1",
+      "समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | https://www.nature.com/articles/s41467-026-79807-9",
+      "बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | https://www.nature.com/articles/s43588-026-01089-4",
+      "बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/",
+      "मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos",
+      "क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/",
+      "पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | https://www.nature.com/articles/s41467-026-80461-4",
+      "इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | https://www.nature.com/articles/s43588-026-01111-9",
+      "एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | https://www.nature.com/articles/s41592-026-03388-0",
+      "सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | https://www.nature.com/articles/s41467-026-81238-5",
+      "क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | https://pmc.ncbi.nlm.nih.gov/articles/PMC13875322/",
+      "प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | https://www.science.org/doi/10.1126/sciadv.aej6537",
+      "मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/",
+      "पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | https://www.pnas.org/doi/10.1073/pnas.2623677123",
+      "डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | https://www.nature.com/articles/s41467-026-79645-9",
+      "अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | https://www.nature.com/articles/s41467-026-81273-2",
+      "भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | https://www.nature.com/articles/s41591-026-04764-1",
+      "भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | https://www.nature.com/articles/s42003-026-11522-z",
+      "यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | https://www.nature.com/articles/s41538-026-01283-8",
+      "कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | https://sheffield.ac.uk/news/endangered-birds-thrive-nature-boosts-decades-long-new-zealand-reforestation-project",
+      "मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | https://www.science.org/doi/10.1126/sciadv.aef9614",
+      "समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient",
+      "घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | https://www.nature.com/articles/s41467-026-79627-x"
+    ],
+    "selected_branch": {
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch_group": "earth_space",
+      "science_subbranch": "ग्रह विज्ञान"
+    },
+    "model_review": {
+      "supported_findings": [
+        "Venus could have sustained surface liquid water for up to 4 billion years if it always possessed a slow rotation rate that promoted strong cloud cover (Nature Astronomy, https://www.nature.com/articles/s41550-026-03020-3, Dec 07, 2026).",
+        "A coupled atmospheric tide and spin evolution model indicates that the strong thermal tide of a habitable Venus atmosphere pushes the planet into a rapidly rotating regime with weak cloud cover, leading to a runaway greenhouse (Nature Astronomy, https://www.nature.com/articles/s41550-026-03020-3, Dec 07, 2026).",
+        "Room-temperature quantum entanglement between an optically addressable electron spin and a strongly coupled 13C nuclear spin has been achieved in hexagonal boron nitride (Nature Materials, https://www.nature.com/articles/s41563-026-02805-1, Dec 04, 2026).",
+        "Unprecedented hot temperature extremes (UTEx) occurring in the following year can be skilfully predicted in some predominantly tropical regions using initialized climate predictions (Nature Communications, https://www.nature.com/articles/s41467-026-80888-9, Dec 21, 2026).",
+        "A record-breaking El Niño combined with climate change is weakening Earth's ability to remove CO2 from the atmosphere, causing an unprecedented surge in atmospheric carbon dioxide (Nature, https://www.nature.com/articles/d41586-026-04094-9, Dec 18, 2026).",
+        "Directly measured thermal conductivity of Martian deep-mantle and core materials using picosecond transient thermoreflectance shows low thermal conductivity for lowermost mantle silicates (~3.7 Wm-1K-1) and the basal layer (~1.2 Wm-1K-1) above the Martian core (Nature Communications, https://www.nature.com/articles/s41467-026-81146-8, Dec 15, 2026).",
+        "Rough topographical features on the ocean floor create a shortcut enabling some tracer-tagged deep ocean water to rise by around 2 km, challenging assumptions about multi-century upwelling times (Nature, https://www.nature.com/articles/d41586-026-03856-9, Dec 16, 2026).",
+        "Wind-induced mechanical stress triggers internal polarization fields within the noncentrosymmetric alpha-quartz lattice of natural quartz sands, enabling spontaneous abiotic conversion of CO2 into CH4 and CO under ambient conditions (Science Advances, https://www.science.org/doi/10.1126/sciadv.aem1977, Dec 04, 2026)."
+      ],
+      "uncertain_or_unverified": [
+        "Specific details on the exact isotopic signatures of mercury in Ryugu and Bennu samples are cut off in the abstract text and require verification from the full study (Nature, https://www.nature.com/articles/s41586-026-11444-0, Dec 09, 2026).",
+        "Exact quantitative findings regarding East Antarctic d15N (N2) records and their complete temperature/snow accumulation correlations are missing due to abstract truncation (Nature Communications, https://www.nature.com/articles/s41467-026-77003-3, Dec 21, 2026).",
+        "The precise survivability outcomes and biosignature limits of microorganisms exposed to Mars crustal material during space travel are not fully detailed in the snippet provided (Communications Earth & Environment, https://www.nature.com/articles/s43247-026-04294-1, Dec 21, 2026)."
+      ],
+      "source_quality_notes": [
+        "All supplied source texts are from peer-reviewed scientific journals (Nature, Nature Astronomy, Nature Materials, Nature Communications, Science Advances, Communications Earth & Environment) published in December 2026.",
+        "Some abstracts (e.g., East Antarctic ice core study and Mars microbial endurance study) cut off mid-sentence, preventing complete extraction of results without reading the full-length articles."
+      ],
+      "contradictions": [],
+      "safe_topic_angle": "Recent advancements in planetary science, climate dynamics, and quantum materials based on peer-reviewed literature published in December 2026.",
+      "model_used": "gemini-3.5-flash-lite"
+    }
+  },
+  "visual_plan": {
+    "topic": "शुक्र ग्रह की घूर्णन गति और जलवायु का संबंध",
+    "title": "क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज",
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "क्या आपको पता है कि हमारे सौर मंडल का सबसे गर्म ग्रह शुक्र कभी पानी से भरा हो सकता था?",
+        "shots": [
+          {
+            "shot_id": "s1_sh1",
+            "script_text": "क्या आपको पता है कि हमारे सौर मंडल का सबसे गर्म ग्रह शुक्र",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Close-up cinematic panning shot of planet Venus showing its thick, swirling yellow-white toxic atmosphere and harsh surface glow.",
+            "search_queries": [
+              "planet Venus atmosphere rotation space",
+              "Venus surface heat glowing clouds"
+            ],
+            "preferred_sources": [
+              "NASA Solar System Exploration",
+              "ESA Venus Express"
+            ],
+            "fallback_queries": [
+              "Venus planet rotation animation",
+              "hot planet Venus space view"
+            ],
+            "motion": "Slow zoom in with gentle pan",
+            "overlay_text": "शुक्र ग्रह: सौर मंडल का सबसे गर्म ग्रह",
+            "image_prompt": "A close-up 3D educational infographic vertical 9:16 shot of the planet Venus, showcasing its thick, swirling yellow-white toxic atmosphere and a harsh planetary surface glow. The exact visible subject is the spherical planet floating centrally in space, rendered with smooth matte surfaces and a restrained planetary palette. The setting is a clean dark space background with simple even explanatory lighting casting soft highlights across the cloud layers. The composition features the planet occupying the midground, with a clear foreground and deep space background. There is no text, no labels, and no UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s1_sh2",
+            "script_text": "कभी पानी से भरा हो सकता था?",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Concept art illustration showing an ancient, habitable Venus with vast liquid water oceans, blue skies, and white clouds.",
+            "search_queries": [
+              "ancient habitable Venus water ocean",
+              "primitive Venus with liquid water"
+            ],
+            "preferred_sources": [
+              "Nature Astronomy research visuals",
+              "NASA planetary science archives"
+            ],
+            "fallback_queries": [
+              "earth like ancient venus concept",
+              "ocean on venus concept art"
+            ],
+            "illustrative": true,
+            "motion": "Dynamic push in from outer space to ocean surface",
+            "overlay_text": "क्या कभी यहाँ पानी था?",
+            "image_prompt": "A 3D educational concept art illustration in vertical 9:16 format showing an ancient, habitable Venus with vast liquid water oceans, gentle blue skies, and soft white cloud formations. The visible subject is a vibrant blue and green planet featuring matte textures and a restrained natural color palette. The setting is deep outer space with simple even explanatory lighting illuminating the planetary curve. The composition places the planet in the midground against a clean black background, with visible atmospheric layers and smooth surface details. Absolutely no text, no numbers, and no graphics of any kind. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s41550-026-03020-3"
+        ],
+        "asset_type": "video",
+        "search_query": "planet Venus atmosphere rotation space",
+        "alternate_search_queries": [
+          "Venus surface heat glowing clouds"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "नेचर एस्ट्रोनॉमी में पब्लिश हुई एक नई रिसर्च के मुताबिक यदि शुक्र ग्रह की घूमने की रफ्तार शुरू से धीमी होती और उस पर घने बादल छाए रहते तो इसकी सतह पर चार अरब साल तक तरल पानी टिक सकता था।",
+        "shots": [
+          {
+            "shot_id": "s2_sh1",
+            "script_text": "नेचर एस्ट्रोनॉमी में पब्लिश हुई एक नई रिसर्च के मुताबिक",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Screenshot overlay of the Nature Astronomy research paper title 'No recent long-lived habitable states on Venus due to spin–climate interaction'.",
+            "search_queries": [
+              "Nature Astronomy Venus paper title",
+              "scientific study publication Venus rotation"
+            ],
+            "preferred_sources": [
+              "Nature Astronomy"
+            ],
+            "fallback_queries": [
+              "Nature journal article screenshot",
+              "astronomy research paper page"
+            ],
+            "illustrative": false,
+            "motion": "Static zoom with subtle highlight box",
+            "overlay_text": "नेचर एस्ट्रोनॉमी रिसर्च (2026)",
+            "image_prompt": "A 3D educational infographic diagram in vertical 9:16 format representing a scientific research paper abstract interface, featuring abstract geometric document shapes and data rows. The exact visible subject consists of clean 3D floating paper planes and data cards with matte surfaces and a restrained monochromatic palette. The setting is a clean, neutral background with simple even explanatory lighting. The composition features layered documentation floating in the midground with clear depth separation from the foreground and background. No letters, words, numbers, or labels are present. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s2_sh2",
+            "script_text": "यदि शुक्र ग्रह की घूमने की रफ्तार शुरू से धीमी होती और उस पर घने बादल छाए रहते",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Scientific simulation video showing slow planetary rotation of Venus covered in thick, reflective white cloud layers.",
+            "search_queries": [
+              "slow rotating planet simulation clouds",
+              "Venus slow spin climate model"
+            ],
+            "preferred_sources": [
+              "Nature Astronomy supplementary media",
+              "ESA Science & Technology"
+            ],
+            "fallback_queries": [
+              "planet slow rotation animation",
+              "thick clouds planet rotation"
+            ],
+            "motion": "Smooth horizontal rotation tracking",
+            "overlay_text": "धीमी घूर्णन गति और घने बादल",
+            "image_prompt": "A 3D scientific simulation visual in vertical 9:16 format showing the slow planetary rotation of Venus covered in thick, reflective white cloud layers. The visible subject is a planetary sphere rotating slowly, rendered with matte surfaces and a restrained planetary palette of whites and soft grays. The setting is a clean dark background with simple even explanatory lighting casting gentle shadows across the cloud tops. The composition centers the rotating planet in the midground, with distinct atmospheric depth layers. Absolutely no text, no labels, and no watermarks. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s2_sh3",
+            "script_text": "तो इसकी सतह पर चार अरब साल तक तरल पानी टिक सकता था।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Digital concept art of stable blue oceans under a thick overcast sky on early Venus.",
+            "search_queries": [
+              "four billion years water on Venus",
+              "habitable ancient Venus simulation art"
+            ],
+            "preferred_sources": [
+              "Planetary Science Institute",
+              "NASA Ames Research Center"
+            ],
+            "fallback_queries": [
+              "ancient planet ocean landscape",
+              "stable liquid water on planet"
+            ],
+            "illustrative": true,
+            "motion": "Pan across simulated ancient coastline",
+            "overlay_text": "चार अरब साल तक टिक सकता था पानी",
+            "image_prompt": "A 3D educational concept art scene in vertical 9:16 format depicting stable blue oceans under a thick overcast sky on an early planetary body. The visible subject is a simulated ancient coastline where calm blue water meets smooth rocky landforms, featuring matte surfaces and a restrained natural color palette. The setting is an open planetary horizon under a diffuse overcast atmosphere with simple even explanatory lighting. The composition places the coastline in the foreground and midground, fading into a soft background haze. No text, labels, or UI elements are included. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s41550-026-03020-3"
+        ],
+        "asset_type": "image",
+        "search_query": "Nature Astronomy Venus paper title",
+        "alternate_search_queries": [
+          "scientific study publication Venus rotation"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "वैज्ञानिकों ने एक ऐसा नया मॉडल तैयार किया है जो ग्रह के वायुमंडल और उसकी घूर्णन गति के आपसी मेल को समझता है।",
+        "shots": [
+          {
+            "shot_id": "s3_sh1",
+            "script_text": "वैज्ञानिकों ने एक ऐसा नया मॉडल तैयार किया है",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Advanced 3D scientific climate model animation displaying atmospheric data layers over a rotating planet.",
+            "search_queries": [
+              "atmospheric climate model 3D simulation",
+              "planetary atmosphere dynamics animation"
+            ],
+            "preferred_sources": [
+              "NASA Goddard Space Flight Center",
+              "Nature Climate Models"
+            ],
+            "fallback_queries": [
+              "scientific computer model graphics",
+              "climate simulation globe rotation"
+            ],
+            "motion": "Rotating 3D model view with data grid overlay",
+            "overlay_text": "नया जलवायु और घूर्णन मॉडल",
+            "image_prompt": "An advanced 3D scientific climate model animation in vertical 9:16 format displaying atmospheric data layers over a rotating planet. The exact visible subject is a spherical planet intersected by transparent 3D data grids and concentric atmospheric shells, rendered with matte surfaces and a restrained scientific color palette. The setting is a clean dark laboratory space with simple even explanatory lighting highlighting the structural layers. The composition places the spherical model centrally in the midground, surrounded by floating geometric grid elements. Completely devoid of any text, numbers, or symbols. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s3_sh2",
+            "script_text": "जो ग्रह के वायुमंडल और उसकी घूर्णन गति के आपसी मेल को समझता है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Infographic diagram depicting the coupling between atmospheric thermal tides and planetary spin rate.",
+            "search_queries": [
+              "atmosphere spin coupling diagram physics",
+              "thermal tide planetary rotation model"
+            ],
+            "preferred_sources": [
+              "Nature Astronomy figures",
+              "ESA Planetary Research"
+            ],
+            "fallback_queries": [
+              "climate and rotation interaction chart",
+              "atmospheric tide physics diagram"
+            ],
+            "illustrative": true,
+            "motion": "Zoom in on interaction arrows in diagram",
+            "overlay_text": "वायुमंडल और घूर्णन का आपसी मेल",
+            "image_prompt": "A 3D isometric infographic diagram in vertical 9:16 format depicting the physical coupling between atmospheric thermal tides and planetary spin rate. The visible subject is a stylized planetary cross-section featuring abstract vector arrows and thermal flow lines, rendered with matte surfaces and a restrained pastel palette. The setting is a clean neutral background with simple even explanatory lighting ensuring clear visibility of all diagram components. The composition features the central core and atmospheric interaction vectors in the midground. No letters, text, or numbers of any kind. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s41550-026-03020-3"
+        ],
+        "asset_type": "video",
+        "search_query": "atmospheric climate model 3D simulation",
+        "alternate_search_queries": [
+          "planetary atmosphere dynamics animation"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "इस परिकल्पना के अनुसार जब ग्रह पर रहने योग्य माहौल बनता है तो वहाँ चलने वाली तेज हवाएँ और थर्मल टाइड ग्रह की रफ्तार को तेज कर देती हैं।",
+        "shots": [
+          {
+            "shot_id": "s4_sh1",
+            "script_text": "इस परिकल्पना के अनुसार जब ग्रह पर रहने योग्य माहौल बनता है",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Concept art of a stable, temperate atmosphere on an Earth-like early Venus.",
+            "search_queries": [
+              "habitable climate conditions planet art",
+              "temperate planet atmosphere simulation"
+            ],
+            "preferred_sources": [
+              "NASA Astrobiology",
+              "Nature Astronomy"
+            ],
+            "fallback_queries": [
+              "habitable planet landscape concept",
+              "earth twin planet art"
+            ],
+            "illustrative": true,
+            "motion": "Gentle zoom out showing planetary horizon",
+            "overlay_text": "रहने योग्य माहौल का निर्माण",
+            "image_prompt": "A 3D educational concept art view in vertical 9:16 format of a stable, temperate atmosphere on an Earth-like early planet. The visible subject is a calm planetary curve showing blue water bodies and green land patches beneath a clear sky, rendered with matte surfaces and a restrained natural color palette. The setting is a peaceful space viewpoint with simple even explanatory lighting illuminating the planetary day side. The composition places the horizon across the midground, creating a sense of scale and stability. Absolutely no text, captions, or icons. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s4_sh2",
+            "script_text": "तो वहाँ चलने वाली तेज हवाएँ और थर्मल टाइड ग्रह की रफ्तार को तेज कर देती हैं।",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Animation of fast atmospheric wind currents and thermal atmospheric tides accelerating planetary rotation speed.",
+            "search_queries": [
+              "atmospheric thermal tide animation planet",
+              "fast wind currents planet rotation physics"
+            ],
+            "preferred_sources": [
+              "ESA Space Science",
+              "NASA Scientific Visualization Studio"
+            ],
+            "fallback_queries": [
+              "wind storm planet atmosphere simulation",
+              "thermal tide atmosphere graphics"
+            ],
+            "motion": "Fast swirling wind vectors overlaying planet",
+            "overlay_text": "तेज हवाएँ और थर्मल टाइड",
+            "image_prompt": "A 3D dynamic scientific animation in vertical 9:16 format showing fast atmospheric wind currents and thermal atmospheric tides flowing across a planet. The visible subject is a rotating sphere surrounded by swirling vector lines and thermal current paths, rendered with matte surfaces and a restrained energetic palette. The setting is a clean dark background with simple even explanatory lighting tracking the wind movements. The composition centers the planetary body in the midground with overlapping flow dynamics. No text, letters, or numerical indicators. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s41550-026-03020-3"
+        ],
+        "asset_type": "image",
+        "search_query": "habitable climate conditions planet art",
+        "alternate_search_queries": [
+          "temperate planet atmosphere simulation"
+        ]
+      },
+      {
+        "scene_no": 5,
+        "narration_excerpt": "तेज घूमने की वजह से बादलों का आवरण कम हो जाता है और सूरज की धूप सतह पर सीधे पहुँचकर ग्रीनहाउस प्रभाव को बहुत ज्यादा बढ़ा देती है।",
+        "shots": [
+          {
+            "shot_id": "s5_sh1",
+            "script_text": "तेज घूमने की वजह से बादलों का आवरण कम हो जाता है",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Simulation showing clouds thinning out as a planet's rotation rate increases rapidly.",
+            "search_queries": [
+              "planet cloud cover thinning rotation",
+              "rapid rotation weak cloud cover simulation"
+            ],
+            "preferred_sources": [
+              "Nature Astronomy model animations",
+              "NASA climate simulation"
+            ],
+            "fallback_queries": [
+              "clouds dispersing planet rotation",
+              "weather pattern planet speed animation"
+            ],
+            "motion": "Fast planet rotation with cloud dissolution effect",
+            "overlay_text": "बादलों का आवरण कम होना",
+            "image_prompt": "A 3D scientific simulation in vertical 9:16 format showing cloud layers thinning out as a planet's rotation rate increases. The visible subject is a rotating planetary sphere where dense outer cloud blankets are dissolving into wispy fragments, rendered with matte surfaces and a restrained color palette. The setting is a clean dark space environment with simple even explanatory lighting highlighting the planetary surface beneath. The composition features the planet centrally in the midground with clear motion cues. No text, labels, or watermarks whatsoever. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s5_sh2",
+            "script_text": "और सूरज की धूप सतह पर सीधे पहुँचकर ग्रीनहाउस प्रभाव को बहुत ज्यादा बढ़ा देती है।",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Infographic illustration showing solar radiation penetrating through thin clouds and trapping heat on a barren rocky surface (runaway greenhouse effect).",
+            "search_queries": [
+              "runaway greenhouse effect diagram planet",
+              "solar radiation trapped surface heat Venus"
+            ],
+            "preferred_sources": [
+              "NASA Climate Change Science",
+              "Nature Astronomy graphics"
+            ],
+            "fallback_queries": [
+              "greenhouse effect planetary heat trap",
+              "sunlight hitting rocky planet surface"
+            ],
+            "illustrative": true,
+            "motion": "Downward heat ray animation highlighting trapped thermal energy",
+            "overlay_text": "ग्रीनहाउस प्रभाव में भारी वृद्धि",
+            "image_prompt": "A 3D educational infographic illustration in vertical 9:16 format showing solar radiation penetrating through thin clouds and trapping heat on a barren rocky surface. The visible subject is a planetary cross-section with incoming light rays passing through a sparse cloud layer and heating the surface below, rendered with matte surfaces and a restrained thermal palette. The setting is a clean dark background with simple even explanatory lighting emphasizing the heat retention vectors. The composition places the surface crust at the bottom and the atmosphere above in the midground. No text or symbols. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s41550-026-03020-3"
+        ],
+        "asset_type": "video",
+        "search_query": "planet cloud cover thinning rotation",
+        "alternate_search_queries": [
+          "rapid rotation weak cloud cover simulation"
+        ]
+      },
+      {
+        "scene_no": 6,
+        "narration_excerpt": "मॉडल के नतीजे बताते हैं कि यदि शुक्र की शुरुआत धीमी घूर्णन गति से हुई होती तो भी यह अनुकूल स्थिति केवल तीस करोड़ साल तक ही टिक पाती।",
+        "shots": [
+          {
+            "shot_id": "s6_sh1",
+            "script_text": "मॉडल के नतीजे बताते हैं कि यदि शुक्र की शुरुआत धीमी घूर्णन गति से हुई होती",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Data plot graph from the research paper showing maximum habitable duration limits based on initial rotation rate.",
+            "search_queries": [
+              "habitable duration graph Venus model",
+              "scientific rotation rate habitability plot"
+            ],
+            "preferred_sources": [
+              "Nature Astronomy research data"
+            ],
+            "fallback_queries": [
+              "astronomy research chart data",
+              "planet evolution graph science"
+            ],
+            "illustrative": false,
+            "motion": "Slow pan across data graph curve",
+            "overlay_text": "मॉडल के नए नतीजे",
+            "image_prompt": "A 3D educational data plot graph in vertical 9:16 format showing maximum habitable duration limits based on initial rotation rate curves. The visible subject is a sleek 3D coordinate system with smooth mathematical curves plotting time against rotation speed, rendered with matte surfaces and a restrained monochromatic palette. The setting is a clean neutral studio background with simple even explanatory lighting casting soft shadows along the axes. The composition centers the graph structure in the midground with clear depth planes. Completely free of any text, numbers, or axis labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s6_sh2",
+            "script_text": "तो भी यह अनुकूल स्थिति केवल तीस करोड़ साल तक ही टिक पाती।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Time-lapse style animation showing a countdown timer wrapping up a short 300-million-year green period on Venus.",
+            "search_queries": [
+              "three hundred million years timeline animation",
+              "planet climate shift time lapse"
+            ],
+            "preferred_sources": [
+              "Science animation archives",
+              "NASA planetary timeline"
+            ],
+            "fallback_queries": [
+              "geological timeline animation space",
+              "planet changing over millions of years"
+            ],
+            "motion": "Forward zoom with fading green to brown landscape",
+            "overlay_text": "केवल तीस करोड़ साल तक अनुकूल स्थिति",
+            "image_prompt": "A 3D time-lapse style educational animation in vertical 9:16 format showing a landscape transitioning from a green habitable zone to a barren brown surface. The visible subject is an isometric terrain block undergoing a color shift from vegetation green to arid brown, rendered with matte surfaces and a restrained environmental palette. The setting is a clean studio background with simple even explanatory lighting illuminating the landscape change. The composition places the terrain block centrally in the midground. Absolutely no text, timers, or numbers. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s41550-026-03020-3"
+        ],
+        "asset_type": "image",
+        "search_query": "habitable duration graph Venus model",
+        "alternate_search_queries": [
+          "scientific rotation rate habitability plot"
+        ]
+      },
+      {
+        "scene_no": 7,
+        "narration_excerpt": "इसके अलावा केवल वे ग्रह आधुनिक शुक्र जैसी धीमी गति तक पहुँच पाए जिनका शुरुआती घूर्णन काल चार दिन से ज्यादा लंबा था।",
+        "shots": [
+          {
+            "shot_id": "s7_sh1",
+            "script_text": "इसके अलावा केवल वे ग्रह आधुनिक शुक्र जैसी धीमी गति तक पहुँच पाए",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Comparative animation of planet rotation speeds showing extremely slow retro-grade spin reminiscent of modern Venus.",
+            "search_queries": [
+              "Venus slow retrograde rotation animation",
+              "planet rotation comparison space graphic"
+            ],
+            "preferred_sources": [
+              "NASA Solar System Simulator",
+              "ESA Venus rotation"
+            ],
+            "fallback_queries": [
+              "slow spin planet visualization",
+              "Venus rotation physics"
+            ],
+            "motion": "Side-by-side comparison pan",
+            "overlay_text": "आधुनिक शुक्र जैसी धीमी घूर्णन गति",
+            "image_prompt": "A 3D comparative animation in vertical 9:16 format showing planet rotation speeds with extremely slow retrograde spin patterns. The visible subject consists of two parallel planetary spheres rotating at distinct slow speeds, rendered with matte surfaces and a restrained educational color palette. The setting is a clean dark space backdrop with simple even explanatory lighting providing clear edge definition. The composition arranges the two planets vertically in the midground. No letters, text, or comparative labels of any kind. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s7_sh2",
+            "script_text": "जिनका शुरुआती घूर्णन काल चार दिन से ज्यादा लंबा था।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Infographic highlighting the threshold of 'four days initial rotation period' derived from the study.",
+            "search_queries": [
+              "four days initial rotation period Venus",
+              "planetary spin threshold astronomy chart"
+            ],
+            "preferred_sources": [
+              "Nature Astronomy research findings"
+            ],
+            "fallback_queries": [
+              "science rotation days infographic",
+              "astronomy data visualization"
+            ],
+            "illustrative": true,
+            "motion": "Static zoom on key metric callout",
+            "overlay_text": "शुरुआती घूर्णन काल: चार दिन से अधिक",
+            "image_prompt": "A 3D educational infographic highlight in vertical 9:16 format emphasizing a specific rotational threshold metric using geometric markers. The visible subject is an abstract 3D timeline ring with a highlighted interval segment, rendered with matte surfaces and a restrained scientific color palette. The setting is a clean neutral background with simple even explanatory lighting casting subtle highlights on the circular structure. The composition places the focal ring in the midground with balanced negative space. No text, digits, or symbols. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s41550-026-03020-3"
+        ],
+        "asset_type": "video",
+        "search_query": "Venus slow retrograde rotation animation",
+        "alternate_search_queries": [
+          "planet rotation comparison space graphic"
+        ]
+      },
+      {
+        "scene_no": 8,
+        "narration_excerpt": "यह अध्ययन हमें यह समझने में मदद करता है कि आखिर क्यों शुक्र ग्रह आज एक बेहद गर्म और बंजर दुनिया बनकर रह गया है।",
+        "shots": [
+          {
+            "shot_id": "s8_sh1",
+            "script_text": "यह अध्ययन हमें यह समझने में मदद करता है",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "A comprehensive summary slide or graphical representation of the study's conclusions regarding Venus's climate evolution.",
+            "search_queries": [
+              "Venus habitability study summary graphic",
+              "planetary climate evolution research conclusion"
+            ],
+            "preferred_sources": [
+              "Nature Astronomy",
+              "ESA Science Media"
+            ],
+            "fallback_queries": [
+              "scientific study summary infographic",
+              "astronomy research conclusion slide"
+            ],
+            "illustrative": false,
+            "motion": "Smooth fade in with upward scroll",
+            "overlay_text": "नया वैज्ञानिक अध्ययन",
+            "image_prompt": "A 3D comprehensive summary diagram in vertical 9:16 format representing the conclusions of a climate evolution study through interconnected nodes. The visible subject is an abstract network of spherical nodes and connecting rods representing systemic relationships, rendered with matte surfaces and a restrained educational palette. The setting is a clean neutral background with simple even explanatory lighting ensuring high contrast and clarity. The composition arranges the network nodes across the midground. Completely devoid of any text, labels, or icons. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s8_sh2",
+            "script_text": "कि आखिर क्यों शुक्र ग्रह आज एक बेहद गर्म और बंजर दुनिया बनकर रह गया है।",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Cinematic high-resolution view of modern rocky Venus surface with glowing volcanic fissures and thick orange haze.",
+            "search_queries": [
+              "Venus rocky surface volcanic glow HDR",
+              "barren hot planet Venus landscape real"
+            ],
+            "preferred_sources": [
+              "NASA Magellan radar map visualization",
+              "ESA Venus Express archive"
+            ],
+            "fallback_queries": [
+              "Venus surface volcanic landscape animation",
+              "hot barren planet surface space"
+            ],
+            "motion": "Slow sweeping crane shot across harsh terrain",
+            "overlay_text": "गर्म और बंजर दुनिया: शुक्र ग्रह",
+            "image_prompt": "A 3D educational high-resolution view in vertical 9:16 format of a modern rocky planetary surface featuring glowing volcanic fissures and a thick orange haze. The visible subject is a desolate rocky landscape with cracked terrain and subterranean heat vents glowing softly, rendered with matte surfaces and a restrained volcanic palette. The setting is an alien planetary surface under a dense atmospheric shroud with simple even explanatory lighting from the glowing fissures. The composition features the rugged terrain in the foreground and midground stretching toward a hazy horizon. Absolutely no text, watermarks, or UI elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s41550-026-03020-3"
+        ],
+        "asset_type": "image",
+        "search_query": "Venus habitability study summary graphic",
+        "alternate_search_queries": [
+          "planetary climate evolution research conclusion"
+        ]
+      }
+    ],
+    "caption": "क्या शुक्र ग्रह पर कभी जीवन पनप सकता था? जानिए वायुमंडल और घूर्णन गति के नए वैज्ञानिक खुलासे के बारे में। सरल हिंदी में विज्ञान की रोचक खबरें पढ़ने के लिए जुड़े रहें।",
+    "hashtags": [
+      "#शकरगरह",
+      "#अतरकषवजञन",
+      "#खगलवजञन",
+      "#VenusPlanet",
+      "#SpaceScience",
+      "#PlanetScience",
+      "#ScienceNews"
+    ],
+    "seo_keywords": [
+      "शुक्र ग्रह",
+      "ग्रह विज्ञान",
+      "वायुमंडल",
+      "घूर्णन गति",
+      "खगोल विज्ञान",
+      "Venus habitability",
+      "Space Science"
+    ],
+    "source_notes": "Nature Astronomy शोध पत्र के आधार पर शुक्र ग्रह की घूर्णन गति और जलवायु के बीच संबंध की व्याख्या।",
+    "source_urls": [
+      "https://www.nature.com/articles/s41550-026-03020-3"
+    ],
+    "visual_search_queries": [
+      "Venus planet atmosphere rotation space",
+      "ancient habitable Venus water ocean",
+      "Nature Astronomy Venus paper title",
+      "slow rotating planet simulation clouds",
+      "atmospheric climate model 3D simulation",
+      "habitable climate conditions planet art",
+      "runaway greenhouse effect diagram planet",
+      "habitable duration graph Venus model",
+      "Venus slow retrograde rotation animation",
+      "Venus rocky surface volcanic glow HDR"
+    ],
+    "science_branch_id": "natural_sciences",
+    "science_branch": "प्राकृतिक विज्ञान",
+    "science_subbranch": "ग्रह विज्ञान",
+    "model_used": "gemini-3.5-flash-lite",
+    "narration_word_count": 218,
+    "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "verdict": "The script is fully supported by the supplied research, accurately explains the findings without overstating uncertainties, and has a coherent and understandable Hindi narration.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_recorded": true,
+    "image_search_queries": [
+      "ancient habitable Venus water ocean",
+      "Nature Astronomy Venus paper title",
+      "four billion years water on Venus",
+      "atmosphere spin coupling diagram physics",
+      "habitable climate conditions planet art",
+      "runaway greenhouse effect diagram planet",
+      "habitable duration graph Venus model",
+      "four days initial rotation period Venus",
+      "Venus habitability study summary graphic"
+    ],
+    "video_search_queries": [
+      "planet Venus atmosphere rotation space",
+      "slow rotating planet simulation clouds",
+      "atmospheric climate model 3D simulation",
+      "atmospheric thermal tide animation planet",
+      "planet cloud cover thinning rotation",
+      "three hundred million years timeline animation",
+      "Venus slow retrograde rotation animation",
+      "Venus rocky surface volcanic glow HDR"
+    ],
+    "fallback_search_queries": [],
+    "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Maintain a consistent 3D educational infographic art style throughout all shots, using soft matte textures, muted scientific color palettes, clear geometric forms, and neutral studio lighting to represent planetary systems, atmospheric dynamics, and physical data graphs.",
+    "prompt_model": "gemini-3.5-flash-lite + reviewed:gemini-3.5-flash-lite + revised:gemini-3.5-flash-lite + final_reviewed:gemini-3.5-flash-lite"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "s1_sh1",
+      "image_prompt": "A close-up 3D educational infographic vertical 9:16 shot of the planet Venus, showcasing its thick, swirling yellow-white toxic atmosphere and a harsh planetary surface glow. The exact visible subject is the spherical planet floating centrally in space, rendered with smooth matte surfaces and a restrained planetary palette. The setting is a clean dark space background with simple even explanatory lighting casting soft highlights across the cloud layers. The composition features the planet occupying the midground, with a clear foreground and deep space background. There is no text, no labels, and no UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "क्या आपको पता है कि हमारे सौर मंडल का सबसे गर्म ग्रह शुक्र",
+      "visual_description": "Close-up cinematic panning shot of planet Venus showing its thick, swirling yellow-white toxic atmosphere and harsh surface glow.",
+      "duration_seconds": 3.0,
+      "motion": "Slow zoom in with gentle pan"
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "s1_sh2",
+      "image_prompt": "A 3D educational concept art illustration in vertical 9:16 format showing an ancient, habitable Venus with vast liquid water oceans, gentle blue skies, and soft white cloud formations. The visible subject is a vibrant blue and green planet featuring matte textures and a restrained natural color palette. The setting is deep outer space with simple even explanatory lighting illuminating the planetary curve. The composition places the planet in the midground against a clean black background, with visible atmospheric layers and smooth surface details. Absolutely no text, no numbers, and no graphics of any kind. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "कभी पानी से भरा हो सकता था?",
+      "visual_description": "Concept art illustration showing an ancient, habitable Venus with vast liquid water oceans, blue skies, and white clouds.",
+      "duration_seconds": 3.0,
+      "motion": "Dynamic push in from outer space to ocean surface"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_sh1",
+      "image_prompt": "A 3D educational infographic diagram in vertical 9:16 format representing a scientific research paper abstract interface, featuring abstract geometric document shapes and data rows. The exact visible subject consists of clean 3D floating paper planes and data cards with matte surfaces and a restrained monochromatic palette. The setting is a clean, neutral background with simple even explanatory lighting. The composition features layered documentation floating in the midground with clear depth separation from the foreground and background. No letters, words, numbers, or labels are present. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "नेचर एस्ट्रोनॉमी में पब्लिश हुई एक नई रिसर्च के मुताबिक",
+      "visual_description": "Screenshot overlay of the Nature Astronomy research paper title 'No recent long-lived habitable states on Venus due to spin–climate interaction'.",
+      "duration_seconds": 3.5,
+      "motion": "Static zoom with subtle highlight box"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_sh2",
+      "image_prompt": "A 3D scientific simulation visual in vertical 9:16 format showing the slow planetary rotation of Venus covered in thick, reflective white cloud layers. The visible subject is a planetary sphere rotating slowly, rendered with matte surfaces and a restrained planetary palette of whites and soft grays. The setting is a clean dark background with simple even explanatory lighting casting gentle shadows across the cloud tops. The composition centers the rotating planet in the midground, with distinct atmospheric depth layers. Absolutely no text, no labels, and no watermarks. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "यदि शुक्र ग्रह की घूमने की रफ्तार शुरू से धीमी होती और उस पर घने बादल छाए रहते",
+      "visual_description": "Scientific simulation video showing slow planetary rotation of Venus covered in thick, reflective white cloud layers.",
+      "duration_seconds": 4.0,
+      "motion": "Smooth horizontal rotation tracking"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_sh3",
+      "image_prompt": "A 3D educational concept art scene in vertical 9:16 format depicting stable blue oceans under a thick overcast sky on an early planetary body. The visible subject is a simulated ancient coastline where calm blue water meets smooth rocky landforms, featuring matte surfaces and a restrained natural color palette. The setting is an open planetary horizon under a diffuse overcast atmosphere with simple even explanatory lighting. The composition places the coastline in the foreground and midground, fading into a soft background haze. No text, labels, or UI elements are included. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "तो इसकी सतह पर चार अरब साल तक तरल पानी टिक सकता था।",
+      "visual_description": "Digital concept art of stable blue oceans under a thick overcast sky on early Venus.",
+      "duration_seconds": 3.5,
+      "motion": "Pan across simulated ancient coastline"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_sh1",
+      "image_prompt": "An advanced 3D scientific climate model animation in vertical 9:16 format displaying atmospheric data layers over a rotating planet. The exact visible subject is a spherical planet intersected by transparent 3D data grids and concentric atmospheric shells, rendered with matte surfaces and a restrained scientific color palette. The setting is a clean dark laboratory space with simple even explanatory lighting highlighting the structural layers. The composition places the spherical model centrally in the midground, surrounded by floating geometric grid elements. Completely devoid of any text, numbers, or symbols. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वैज्ञानिकों ने एक ऐसा नया मॉडल तैयार किया है",
+      "visual_description": "Advanced 3D scientific climate model animation displaying atmospheric data layers over a rotating planet.",
+      "duration_seconds": 3.0,
+      "motion": "Rotating 3D model view with data grid overlay"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_sh2",
+      "image_prompt": "A 3D isometric infographic diagram in vertical 9:16 format depicting the physical coupling between atmospheric thermal tides and planetary spin rate. The visible subject is a stylized planetary cross-section featuring abstract vector arrows and thermal flow lines, rendered with matte surfaces and a restrained pastel palette. The setting is a clean neutral background with simple even explanatory lighting ensuring clear visibility of all diagram components. The composition features the central core and atmospheric interaction vectors in the midground. No letters, text, or numbers of any kind. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "जो ग्रह के वायुमंडल और उसकी घूर्णन गति के आपसी मेल को समझता है।",
+      "visual_description": "Infographic diagram depicting the coupling between atmospheric thermal tides and planetary spin rate.",
+      "duration_seconds": 4.0,
+      "motion": "Zoom in on interaction arrows in diagram"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_sh1",
+      "image_prompt": "A 3D educational concept art view in vertical 9:16 format of a stable, temperate atmosphere on an Earth-like early planet. The visible subject is a calm planetary curve showing blue water bodies and green land patches beneath a clear sky, rendered with matte surfaces and a restrained natural color palette. The setting is a peaceful space viewpoint with simple even explanatory lighting illuminating the planetary day side. The composition places the horizon across the midground, creating a sense of scale and stability. Absolutely no text, captions, or icons. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस परिकल्पना के अनुसार जब ग्रह पर रहने योग्य माहौल बनता है",
+      "visual_description": "Concept art of a stable, temperate atmosphere on an Earth-like early Venus.",
+      "duration_seconds": 3.5,
+      "motion": "Gentle zoom out showing planetary horizon"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_sh2",
+      "image_prompt": "A 3D dynamic scientific animation in vertical 9:16 format showing fast atmospheric wind currents and thermal atmospheric tides flowing across a planet. The visible subject is a rotating sphere surrounded by swirling vector lines and thermal current paths, rendered with matte surfaces and a restrained energetic palette. The setting is a clean dark background with simple even explanatory lighting tracking the wind movements. The composition centers the planetary body in the midground with overlapping flow dynamics. No text, letters, or numerical indicators. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "तो वहाँ चलने वाली तेज हवाएँ और थर्मल टाइड ग्रह की रफ्तार को तेज कर देती हैं।",
+      "visual_description": "Animation of fast atmospheric wind currents and thermal atmospheric tides accelerating planetary rotation speed.",
+      "duration_seconds": 4.5,
+      "motion": "Fast swirling wind vectors overlaying planet"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_sh1",
+      "image_prompt": "A 3D scientific simulation in vertical 9:16 format showing cloud layers thinning out as a planet's rotation rate increases. The visible subject is a rotating planetary sphere where dense outer cloud blankets are dissolving into wispy fragments, rendered with matte surfaces and a restrained color palette. The setting is a clean dark space environment with simple even explanatory lighting highlighting the planetary surface beneath. The composition features the planet centrally in the midground with clear motion cues. No text, labels, or watermarks whatsoever. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "तेज घूमने की वजह से बादलों का आवरण कम हो जाता है",
+      "visual_description": "Simulation showing clouds thinning out as a planet's rotation rate increases rapidly.",
+      "duration_seconds": 3.5,
+      "motion": "Fast planet rotation with cloud dissolution effect"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_sh2",
+      "image_prompt": "A 3D educational infographic illustration in vertical 9:16 format showing solar radiation penetrating through thin clouds and trapping heat on a barren rocky surface. The visible subject is a planetary cross-section with incoming light rays passing through a sparse cloud layer and heating the surface below, rendered with matte surfaces and a restrained thermal palette. The setting is a clean dark background with simple even explanatory lighting emphasizing the heat retention vectors. The composition places the surface crust at the bottom and the atmosphere above in the midground. No text or symbols. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "और सूरज की धूप सतह पर सीधे पहुँचकर ग्रीनहाउस प्रभाव को बहुत ज्यादा बढ़ा देती है।",
+      "visual_description": "Infographic illustration showing solar radiation penetrating through thin clouds and trapping heat on a barren rocky surface (runaway greenhouse effect).",
+      "duration_seconds": 4.5,
+      "motion": "Downward heat ray animation highlighting trapped thermal energy"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "s6_sh1",
+      "image_prompt": "A 3D educational data plot graph in vertical 9:16 format showing maximum habitable duration limits based on initial rotation rate curves. The visible subject is a sleek 3D coordinate system with smooth mathematical curves plotting time against rotation speed, rendered with matte surfaces and a restrained monochromatic palette. The setting is a clean neutral studio background with simple even explanatory lighting casting soft shadows along the axes. The composition centers the graph structure in the midground with clear depth planes. Completely free of any text, numbers, or axis labels. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "मॉडल के नतीजे बताते हैं कि यदि शुक्र की शुरुआत धीमी घूर्णन गति से हुई होती",
+      "visual_description": "Data plot graph from the research paper showing maximum habitable duration limits based on initial rotation rate.",
+      "duration_seconds": 4.0,
+      "motion": "Slow pan across data graph curve"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "s6_sh2",
+      "image_prompt": "A 3D time-lapse style educational animation in vertical 9:16 format showing a landscape transitioning from a green habitable zone to a barren brown surface. The visible subject is an isometric terrain block undergoing a color shift from vegetation green to arid brown, rendered with matte surfaces and a restrained environmental palette. The setting is a clean studio background with simple even explanatory lighting illuminating the landscape change. The composition places the terrain block centrally in the midground. Absolutely no text, timers, or numbers. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "तो भी यह अनुकूल स्थिति केवल तीस करोड़ साल तक ही टिक पाती।",
+      "visual_description": "Time-lapse style animation showing a countdown timer wrapping up a short 300-million-year green period on Venus.",
+      "duration_seconds": 4.0,
+      "motion": "Forward zoom with fading green to brown landscape"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "s7_sh1",
+      "image_prompt": "A 3D comparative animation in vertical 9:16 format showing planet rotation speeds with extremely slow retrograde spin patterns. The visible subject consists of two parallel planetary spheres rotating at distinct slow speeds, rendered with matte surfaces and a restrained educational color palette. The setting is a clean dark space backdrop with simple even explanatory lighting providing clear edge definition. The composition arranges the two planets vertically in the midground. No letters, text, or comparative labels of any kind. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इसके अलावा केवल वे ग्रह आधुनिक शुक्र जैसी धीमी गति तक पहुँच पाए",
+      "visual_description": "Comparative animation of planet rotation speeds showing extremely slow retro-grade spin reminiscent of modern Venus.",
+      "duration_seconds": 4.0,
+      "motion": "Side-by-side comparison pan"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "s7_sh2",
+      "image_prompt": "A 3D educational infographic highlight in vertical 9:16 format emphasizing a specific rotational threshold metric using geometric markers. The visible subject is an abstract 3D timeline ring with a highlighted interval segment, rendered with matte surfaces and a restrained scientific color palette. The setting is a clean neutral background with simple even explanatory lighting casting subtle highlights on the circular structure. The composition places the focal ring in the midground with balanced negative space. No text, digits, or symbols. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "जिनका शुरुआती घूर्णन काल चार दिन से ज्यादा लंबा था।",
+      "visual_description": "Infographic highlighting the threshold of 'four days initial rotation period' derived from the study.",
+      "duration_seconds": 3.5,
+      "motion": "Static zoom on key metric callout"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "s8_sh1",
+      "image_prompt": "A 3D comprehensive summary diagram in vertical 9:16 format representing the conclusions of a climate evolution study through interconnected nodes. The visible subject is an abstract network of spherical nodes and connecting rods representing systemic relationships, rendered with matte surfaces and a restrained educational palette. The setting is a clean neutral background with simple even explanatory lighting ensuring high contrast and clarity. The composition arranges the network nodes across the midground. Completely devoid of any text, labels, or icons. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "यह अध्ययन हमें यह समझने में मदद करता है",
+      "visual_description": "A comprehensive summary slide or graphical representation of the study's conclusions regarding Venus's climate evolution.",
+      "duration_seconds": 3.5,
+      "motion": "Smooth fade in with upward scroll"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "s8_sh2",
+      "image_prompt": "A 3D educational high-resolution view in vertical 9:16 format of a modern rocky planetary surface featuring glowing volcanic fissures and a thick orange haze. The visible subject is a desolate rocky landscape with cracked terrain and subterranean heat vents glowing softly, rendered with matte surfaces and a restrained volcanic palette. The setting is an alien planetary surface under a dense atmospheric shroud with simple even explanatory lighting from the glowing fissures. The composition features the rugged terrain in the foreground and midground stretching toward a hazy horizon. Absolutely no text, watermarks, or UI elements. Camera and framing: use a medium-wide educational view at a natural eye-level three-quarter angle, with the primary subject clearly framed and in sharp focus. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "कि आखिर क्यों शुक्र ग्रह आज एक बेहद गर्म और बंजर दुनिया बनकर रह गया है।",
+      "visual_description": "Cinematic high-resolution view of modern rocky Venus surface with glowing volcanic fissures and thick orange haze.",
+      "duration_seconds": 4.5,
+      "motion": "Slow sweeping crane shot across harsh terrain"
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}
