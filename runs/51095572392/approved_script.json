@@ -1,0 +1,43 @@
+{
+  "topic": "तूफानी हवाओं और चक्रवात के समय कैसे काम करती है सामाजिक सोच",
+  "title": "चक्रवात के समय लोग कैसे लेते हैं फैसले",
+  "narration": "क्या आपको पता है कि भीषण चक्रवात आने से पहले लोगों के फैसले लेने के पीछे समाज की बहुत बड़ी भूमिका होती है? हाल ही में कम्युनिकेशंस अर्थ एंड एनवायरनमेंट जर्नल में छपे एक नए शोध में वैज्ञानिकों ने इस बात का खुलासा किया है। शोधकर्ताओं ने अमेरिका में दो हजार बीस से दो हजार बाईस के बीच आए तीन बड़े उष्णकटिबंधीय चक्रवातों से पहले चार हजार से अधिक वयस्कों का लगातार सर्वेक्षण किया। इस अध्ययन के दौरान वैज्ञानिकों ने यह समझने की कोशिश की कि लोग प्राकृतिक आपदाओं के समय खुद को सुरक्षित रखने के लिए व्यक्तिगत सुरक्षात्मक कदम क्यों और कैसे उठाते हैं। शोध में सामने आया कि जो लोग चक्रवात के आने से पहले ज्यादा सामाजिक प्रभावों के संपर्क में आते हैं वे अधिक सुरक्षात्मक कदम उठाते हैं। इसका मतलब यह है कि जब लोग अपने आस-पास दूसरों को तैयारी करते हुए देखते हैं या उनसे जुड़ी चेतावनियों को सुनते हैं तो वे खुद भी ज्यादा सतर्क हो जाते हैं। वैज्ञानिकों ने यह भी पाया कि यह संबंध सिर्फ एक समय का नहीं होता बल्कि जैसे-जैसे चक्रवात जमीन के करीब आता है वैसे-वैसे लोगों पर दूसरों के कार्यों का प्रभाव और अधिक मजबूत हो जाता है। इसका सरल अर्थ यह है कि आपदा के समय केवल सरकारी चेतावनी ही काफी नहीं होती बल्कि यह देखना भी बहुत मायने रखता है कि समाज और पड़ोसी किस तरह की प्रतिक्रिया दे रहे हैं। हालांकि इस शोध में यह भी स्पष्ट किया गया है कि सभी तरह के संदेश हर बार एक जैसा असर नहीं दिखाते। इसलिए आपदा प्रबंधन अधिकारियों को अपने जोखिम संदेशों में इस बात को ध्यान में रखना चाहिए कि लोग अपने आस-पास के माहौल से किस प्रकार प्रेरित होते हैं। यह वैज्ञानिक अध्ययन हमें यह सिखाता है कि भीषण आपदाओं के समय मानवीय व्यवहार को समझने के लिए सामाजिक ताने-बाने का अध्ययन करना कितना जरूरी है ताकि समय रहते लोगों की जान बचाई जा सके।",
+  "caption": "चक्रवात के समय लोगों के फैसले लेने में सामाजिक सोच की क्या भूमिका होती है? जानिए नए वैज्ञानिक शोध के बारे में।",
+  "hashtags": [
+    "#चकरवत",
+    "#समजकवजञन",
+    "#आपदपरबधन",
+    "#वजञन",
+    "#weather",
+    "#science",
+    "#research"
+  ],
+  "seo_keywords": [
+    "tropical cyclone safety",
+    "social influences",
+    "natural hazard impact",
+    "communicications earth environment",
+    "disaster preparedness",
+    "cyclone warning response",
+    "human behavior study"
+  ],
+  "source_notes": "Study published in Communications Earth & Environment (December 2026) by Gabrielle Wong-Parodi and colleagues, examining social influences on personal protective action during rapidly intensifying tropical cyclones.",
+  "source_urls": [
+    "https://www.nature.com/articles/s43247-026-04288-z"
+  ],
+  "visual_search_queries": [],
+  "science_branch_id": "social_behavioral_sciences",
+  "science_branch": "सामाजिक एवं व्यवहार विज्ञान",
+  "science_subbranch": "संचार विज्ञान",
+  "model_used": "gemini-3.5-flash-lite",
+  "narration_word_count": 319,
+  "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "verdict": "Approved. The script accurately reflects the research study on social influences during tropical cyclones, maintains factual integrity, and has a coherent narration in Hindi without exaggeration.",
+    "model_used": "gemini-3.5-flash-lite"
+  },
+  "topic_history_recorded": true
+}
