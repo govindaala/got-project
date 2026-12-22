@@ -1011,6 +1011,19 @@
         "https://sheffield.ac.uk/news/endangered-birds-thrive-nature-boosts-decades-long-new-zealand-reforestation-project"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता",
+      "topic_category": "network-science-directed-connectomics",
+      "science_branch_id": "formal_sciences",
+      "science_branch": "औपचारिक विज्ञान",
+      "science_subbranch": "नेटवर्क विज्ञान",
+      "title": "मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता",
+      "selected_at": "2026-12-22T01:29:12.476142+00:00",
+      "source_urls": [
+        "https://www.science.org/doi/10.1126/sciadv.aef9614"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
