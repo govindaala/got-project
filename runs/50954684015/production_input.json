@@ -1,0 +1,1055 @@
+{
+  "script": {
+    "topic": "deep-sea-sponges-energy-saving-filter-feeding",
+    "title": "समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा",
+    "narration": "क्या आपको पता है कि समुद्र की अथाह गहराइयों में रहने वाले स्पंज जीव पानी छानने की अपनी प्रक्रिया के दौरान ऊर्जा बचाने के लिए बाहरी धाराओं का उपयोग करते हैं? हाल ही में रॉयल सोसाइटी की पत्रिका प्रोसीडिंग्स बी में पब्लिश एक शोध से यह दिलचस्प बात सामने आई है। स्पंज जीवों के पास विशेष कोशिकाएं होती हैं जो जैविक पंप की तरह काम करती हैं। वैज्ञानिक लंबे समय से यह अनुमान लगाते रहे हैं कि इन जीवों की छिद्रयुक्त और नली जैसी बनावट बाहर बहने वाले पानी की प्राकृतिक धाराओं का फायदा उठा सकती है। इस परिकल्पना के अनुसार जब समुद्र की बाहरी धाराएं इन छिद्रों के आसपास से गुजरती हैं तो पानी बिना किसी अतिरिक्त ऊर्जा खर्च के उनके शरीर के भीतर से गुजरने लगता है। इस पूरी प्रक्रिया को प्रेरित प्रवाह कहा जाता है। गहरे समुद्र में भोजन की तलाश और जीवित रहने के लिए ऊर्जा की एक-एक बूंद कीमती होती है। वैज्ञानिकों ने पाया कि ये जीव परिवेशीय धाराओं के बदलते ही अपनी कार्यप्रणाली में बदलाव करते हैं ताकि उनका ऊर्जा खर्च कम से कम हो सके। हालांकि यह अभी एक परिकल्पना और प्रारंभिक शोध का हिस्सा है लेकिन यह समुद्री जीवों की अद्भुत अनुकूलन क्षमता को समझने में बेहद मददगार है। प्रकृति के ऐसे अनूठे रहस्यों को जानने के लिए विज्ञान से जुड़े रहें।",
+    "caption": "गहरे समुद्र में स्पंज जीवों का अनोखा ऊर्जा बचाने का तरीका। जानिए कैसे समुद्री धाराएं करती हैं इनकी मदद। क्या आपके मन में भी ऐसे जीवों को लेकर कोई सवाल है? कमेंट में जरूर बताएं।",
+    "hashtags": [
+      "#समदरजव",
+      "#MarineBiology",
+      "#ScienceNews",
+      "#DeepSea",
+      "#परकतकवजञन",
+      "#सपज"
+    ],
+    "seo_keywords": [
+      "deep-sea sponges",
+      "filter feeding",
+      "ambient currents",
+      "marine biology",
+      "समुद्री जीव विज्ञान",
+      "स्पंज जीव",
+      "वैज्ञानिक शोध"
+    ],
+    "source_notes": "Research published in Proceedings B | The Royal Society on December 16, 2026, investigating how deep-sea sponges respond to ambient currents to save energy during filter feeding.",
+    "source_urls": [
+      "https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient"
+    ],
+    "visual_search_queries": [],
+    "science_branch_id": "natural_sciences",
+    "science_branch": "प्राकृतिक विज्ञान",
+    "science_subbranch": "समुद्री जीव विज्ञान",
+    "model_used": "gemini-3.5-flash-lite",
+    "narration_word_count": 220,
+    "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "verdict": "The script is factually accurate, directly supported by the provided research, answers the opening question, maintains appropriate scientific uncertainty, and has a coherent Hindi narration with a non-exaggerated title and caption.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_recorded": true,
+    "visual_plan": {
+      "topic": "deep-sea-sponges-energy-saving-filter-feeding",
+      "title": "समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा",
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "क्या आपको पता है कि समुद्र की अथाह गहराइयों में रहने वाले स्पंज जीव पानी छानने की अपनी प्रक्रिया के दौरान ऊर्जा बचाने के लिए बाहरी धाराओं का उपयोग करते हैं?",
+          "article_screenshot_collage": [
+            "https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient"
+          ],
+          "shots": [
+            {
+              "shot_id": "1_1",
+              "script_text": "क्या आपको पता है कि समुद्र की अथाह गहराइयों में रहने वाले स्पंज जीव",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Dark deep sea trench with glowing particles and mysterious underwater trenches.",
+              "search_queries": [
+                "deep sea ocean floor",
+                "dark underwater abyss",
+                "mysterious deep sea"
+              ],
+              "preferred_sources": [
+                "Royal Society",
+                "Marine Biology Archives"
+              ],
+              "fallback_queries": [
+                "ocean trench footage",
+                "deep sea background"
+              ],
+              "motion": "Slow zoom in",
+              "overlay_text": "गहरे समुद्र का रहस्य",
+              "image_prompt": "A detailed 3D educational infographic vertical 9:16 shot of the deep sea ocean floor trench, featuring matte-textured porous deep-sea glass sponges with glowing micro-particles floating in the ambient dark water. The camera is positioned at a medium eye-level viewpoint, slowly zooming into the abyss. In the foreground, fine suspended particles drift; in the midground, a cluster of cylindrical sponge structures rises; in the background, steep trench walls fade into deep blue shadow. Simple, even explanatory lighting illuminates the scene uniformly with soft teal bioluminescence. Matte surfaces throughout with a restrained palette of dark blues and soft cyan highlights. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "1_2",
+              "script_text": "पानी छानने की अपनी प्रक्रिया के दौरान ऊर्जा बचाने के लिए बाहरी धाराओं का उपयोग करते हैं?",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Close up of a deep-sea glass sponge filtering water with gentle ambient ocean currents flowing past.",
+              "search_queries": [
+                "deep sea sponge filter feeding",
+                "glass sponge underwater",
+                "sponge filtering water ocean"
+              ],
+              "preferred_sources": [
+                "Royal Society Proceedings B",
+                "Marine Research footage"
+              ],
+              "fallback_queries": [
+                "deep sea sponge",
+                "sponge filter feeding"
+              ],
+              "motion": "Pan right",
+              "overlay_text": "स्पंज जीव और ऊर्जा बचत",
+              "image_prompt": "A close-up 3D isometric educational diagram vertical 9:16 shot of a deep-sea glass sponge filtering water, showing gentle ambient ocean currents rendered as smooth curved streamlines flowing past its porous walls. The camera maintains a tight close-up viewpoint, panning slowly to the right. In the foreground, microscopic water flow vectors curve around the sponge exterior; in the midground, the intricate lattice structure of the sponge is clearly visible; in the background, a clean gradient deep ocean backdrop. Simple even explanatory lighting casts soft shadows to emphasize texture. Matte surfaces with a restrained palette of muted blues and soft whites. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "deep sea ocean floor",
+          "alternate_search_queries": [
+            "dark underwater abyss",
+            "mysterious deep sea"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "हाल ही में रॉयल सोसाइटी की पत्रिका प्रोसीडिंग्स बी में पब्लिश एक शोध से यह दिलचस्प बात सामने आई है।",
+          "article_screenshot_collage": [
+            "https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient"
+          ],
+          "shots": [
+            {
+              "shot_id": "2_1",
+              "script_text": "हाल ही में रॉयल सोसाइटी की पत्रिका प्रोसीडिंग्स बी में पब्लिश",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Screenshot of the scientific research paper title and journal interface from Proceedings B of the Royal Society.",
+              "search_queries": [
+                "royal society journal paper",
+                "proceedings b scientific article",
+                "deep sea sponge research study"
+              ],
+              "preferred_sources": [
+                "Royal Society Publishing"
+              ],
+              "fallback_queries": [
+                "scientific journal abstract",
+                "research paper screenshot"
+              ],
+              "motion": "Static zoom",
+              "overlay_text": "रॉयल सोसाइटी शोध",
+              "image_prompt": "A 3D educational infographic interface representation vertical 9:16 shot depicting a scientific research publication layout with abstract geometric shapes representing academic journals and data sheets. The camera uses a static, straight-on medium viewpoint with a slow, steady zoom. In the foreground, abstract paper and journal node graphics float cleanly; in the midground, structured scientific data blocks are organized symmetrically; in the background, a flat clean matte dark blue plane. Simple, even explanatory lighting provides high clarity without glare. Matte surfaces with a restrained palette of deep navy blue, teal, and slate grey. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "2_2",
+              "script_text": "एक शोध से यह दिलचस्प बात सामने आई है।",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Underwater research submarine lights sweeping across the deep ocean floor habitat.",
+              "search_queries": [
+                "ocean research submersible",
+                "deep sea exploration lights",
+                "marine science expedition"
+              ],
+              "preferred_sources": [
+                "Marine Research Institute"
+              ],
+              "fallback_queries": [
+                "underwater submarine",
+                "ocean exploration"
+              ],
+              "motion": "Gentle drift",
+              "overlay_text": "नया वैज्ञानिक खुलासा",
+              "image_prompt": "A 3D educational infographic vertical 9:16 shot of an underwater research submarine equipped with soft scanning lights sweeping across a deep ocean floor sponge habitat. The camera is positioned at a wide angle, gently drifting forward. In the foreground, the sleek matte hull of the research vehicle; in the midground, diverse deep-sea sponge colonies resting on the benthic sediment; in the background, dark abyssal plains extending upward. Simple even explanatory lighting from the submarine headlamps uniformly highlights the terrain. Matte surfaces throughout with a restrained palette of muted blue, steel grey, and soft bioluminescent teal. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "royal society journal paper",
+          "alternate_search_queries": [
+            "proceedings b scientific article",
+            "deep sea sponge research study"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "स्पंज जीवों के पास विशेष कोशिकाएं होती हैं जो जैविक पंप की तरह काम करती हैं। वैज्ञानिक लंबे समय से यह अनुमान लगाते रहे हैं कि इन जीवों की छिद्रयुक्त और नली जैसी बनावट बाहर बहने वाले पानी की प्राकृतिक धाराओं का फायदा उठा सकती है।",
+          "article_screenshot_collage": [
+            "https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient"
+          ],
+          "shots": [
+            {
+              "shot_id": "3_1",
+              "script_text": "स्पंज जीवों के पास विशेष कोशिकाएं होती हैं जो जैविक पंप की तरह काम करती हैं।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Microscopic view animation of sponge cells acting like biological pumps moving water particles.",
+              "search_queries": [
+                "sponge cell biological pump",
+                "marine sponge micro structure",
+                "cellular animation sponge"
+              ],
+              "preferred_sources": [
+                "University of Alberta Research",
+                "Royal Society"
+              ],
+              "fallback_queries": [
+                "biological pump cells",
+                "microscopic sponge cells"
+              ],
+              "motion": "Zoom in",
+              "overlay_text": "जैविक पंप कोशिकाएं",
+              "image_prompt": "A 3D cutaway cross-section animation vertical 9:16 shot of specialized sponge cells functioning as biological pumps inside a porous sponge wall. The camera is positioned in an extreme close-up microscopic viewpoint, executing a slow forward zoom. In the foreground, cellular flagellar chambers actively moving water particles; in the midground, interconnected internal canals channeling fluid flow; in the background, a solid cutaway wall structure. Simple even explanatory lighting illuminates the cellular mechanics clearly. Matte surfaces with a restrained palette of soft turquoise, muted blue, and pale grey. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "3_2",
+              "script_text": "वैज्ञानिक लंबे समय से यह अनुमान लगाते रहे हैं कि इन जीवों की छिद्रयुक्त और नली जैसी बनावट बाहर बहने वाले पानी की प्राकृतिक धाराओं का फायदा उठा सकती है।",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "Tubular sponge structure in the deep ocean with ambient water currents flowing smoothly around its porous walls.",
+              "search_queries": [
+                "tubular sponge ocean currents",
+                "porous sponge structure water flow",
+                "deep sea sponge anatomy"
+              ],
+              "preferred_sources": [
+                "Royal Society Publishing"
+              ],
+              "fallback_queries": [
+                "sponge tube structure",
+                "ocean water current flow"
+              ],
+              "motion": "Pan left",
+              "overlay_text": "छिद्रयुक्त नली जैसी बनावट",
+              "image_prompt": "A 3D educational infographic vertical 9:16 shot of a tubular sponge structure in the deep ocean, illustrating smooth ambient water currents flowing effortlessly around its porous cylindrical walls. The camera angle is a medium-wide shot panning slowly to the left. In the foreground, transparent fluid stream lines curve past the sponge surface; in the midground, a tall tubular sponge stands upright; in the background, a clean dark blue oceanic gradient. Simple even explanatory lighting ensures all structural details are clearly visible. Matte surfaces with a restrained palette of muted blues and soft teals. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "sponge cell biological pump",
+          "alternate_search_queries": [
+            "marine sponge micro structure",
+            "cellular animation sponge"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "इस परिकल्पना के अनुसार जब समुद्र की बाहरी धाराएं इन छिद्रों के आसपास से गुजरती हैं तो पानी बिना किसी अतिरिक्त ऊर्जा खर्च के उनके शरीर के भीतर से गुजरने लगता है। इस पूरी प्रक्रिया को प्रेरित प्रवाह कहा जाता है।",
+          "article_screenshot_collage": [
+            "https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient"
+          ],
+          "shots": [
+            {
+              "shot_id": "4_1",
+              "script_text": "इस परिकल्पना के अनुसार जब समुद्र की बाहरी धाराएं इन छिद्रों के आसपास से गुजरती हैं",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Animation showing ocean currents passing over porous sponge body and entering through tiny pores.",
+              "search_queries": [
+                "induced flow sponge current",
+                "ambient current sponge pores",
+                "passive water flow sponge"
+              ],
+              "preferred_sources": [
+                "Royal Society"
+              ],
+              "fallback_queries": [
+                "currents passing sponge",
+                "water flow through pores"
+              ],
+              "motion": "Forward slide",
+              "overlay_text": "बाहरी धाराओं का प्रभाव",
+              "image_prompt": "A 3D educational infographic diagram vertical 9:16 shot showing ocean currents passing over a porous sponge body and entering through tiny outer pores. The camera uses a medium isometric viewpoint with a smooth forward slide motion. In the foreground, animated directional flow arrows sweep across the outer boundary; in the midground, the detailed porous surface of the sponge absorbing fluid vectors; in the background, a clean minimal deep-sea backdrop. Simple even explanatory lighting highlights the fluid dynamics mechanics. Matte surfaces with a restrained palette of deep blue, cyan, and neutral grey. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "4_2",
+              "script_text": "तो पानी बिना किसी अतिरिक्त ऊर्जा खर्च के उनके शरीर के भीतर से गुजरने लगता है। इस पूरी प्रक्रिया को प्रेरित प्रवाह कहा जाता है।",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "Detailed view of water passing effortlessly through a deep sea sponge structure, highlighting the induced flow process.",
+              "search_queries": [
+                "induced flow marine biology",
+                "sponge energy saving water flow",
+                "passive filter feeding sponge"
+              ],
+              "preferred_sources": [
+                "Royal Society Proceedings B"
+              ],
+              "fallback_queries": [
+                "induced flow process",
+                "sponge energy saving"
+              ],
+              "motion": "Smooth zoom out",
+              "overlay_text": "प्रेरित प्रवाह (Induced Flow)",
+              "image_prompt": "A detailed 3D cutaway cross-section vertical 9:16 shot of water passing effortlessly through a deep-sea sponge structure, highlighting the induced flow process without external energy input. The camera is positioned at a medium-close viewpoint with a smooth zoom-out motion. In the foreground, internal fluid channels routing water upward; in the midground, the complete vertical sponge body cut in half; in the background, a dark blue benthic gradient. Simple even explanatory lighting clearly delineates internal pathways. Matte surfaces with a restrained palette of muted teals, dark blues, and soft white highlights. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "induced flow sponge current",
+          "alternate_search_queries": [
+            "ambient current sponge pores",
+            "passive water flow sponge"
+          ]
+        },
+        {
+          "scene_no": 5,
+          "narration_excerpt": "गहरे समुद्र में भोजन की तलाश और जीवित रहने के लिए ऊर्जा की एक-एक बूंद कीमती होती है। वैज्ञानिकों ने पाया कि ये जीव परिवेशीय धाराओं के बदलते ही अपनी कार्यप्रणाली में बदलाव करते हैं ताकि उनका ऊर्जा खर्च कम से कम हो सके।",
+          "article_screenshot_collage": [
+            "https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient"
+          ],
+          "shots": [
+            {
+              "shot_id": "5_1",
+              "script_text": "गहरे समुद्र में भोजन की तलाश और जीवित रहने के लिए ऊर्जा की एक-एक बूंद कीमती होती है।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Wide shot of deep sea benthic ecosystem with various organisms surviving in extreme conditions.",
+              "search_queries": [
+                "deep sea benthic ecosystem",
+                "extreme survival deep sea",
+                "marine life deep ocean"
+              ],
+              "preferred_sources": [
+                "Marine Research Archives"
+              ],
+              "fallback_queries": [
+                "deep ocean ecosystem",
+                "marine survival footage"
+              ],
+              "motion": "Slow pan",
+              "overlay_text": "ऊर्जा की एक-एक बूंद कीमती",
+              "image_prompt": "A wide 3D educational infographic vertical 9:16 shot of a deep-sea benthic ecosystem showcasing various marine organisms surviving under extreme conditions. The camera uses a wide eye-level viewpoint with a slow, continuous pan. In the foreground, rocky seabed details and small benthic organisms; in the midground, scattered sponge colonies and filter feeders; in the background, towering underwater trench walls fading into the dark water. Simple even explanatory lighting provides clear visibility across the entire scene. Matte surfaces with a restrained palette of deep navy, slate grey, and muted ocean blue. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "5_2",
+              "script_text": "वैज्ञानिकों ने पाया कि ये जीव परिवेशीय धाराओं के बदलते ही अपनी कार्यप्रणाली में बदलाव करते हैं ताकि उनका ऊर्जा खर्च कम से कम हो सके।",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "Researchers analyzing deep sea data and sponge response graphs showing energy minimization adjustments.",
+              "search_queries": [
+                "scientists analyzing deep sea data",
+                "marine biology research lab",
+                "sponge ambient current response"
+              ],
+              "preferred_sources": [
+                "University of Alberta",
+                "Royal Society"
+              ],
+              "fallback_queries": [
+                "scientific data analysis",
+                "marine research lab"
+              ],
+              "motion": "Zoom in",
+              "overlay_text": "ऊर्जा खर्च में कमी",
+              "image_prompt": "A 3D educational infographic vertical 9:16 shot featuring analytical deep-sea data graphs and sponge response curves demonstrating energy minimization adjustments. The camera is set at a direct frontal viewpoint with a slow zoom into the data visualizations. In the foreground, clean mathematical curves and bar charts; in the midground, stylized 3D graphical representations of sponge metabolic activity; in the background, a matte dark blue scientific workspace grid. Simple even explanatory lighting ensures maximum legibility of the graphical elements. Matte surfaces with a restrained palette of dark blue, teal, and soft grey. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "deep sea benthic ecosystem",
+          "alternate_search_queries": [
+            "extreme survival deep sea",
+            "marine life deep ocean"
+          ]
+        },
+        {
+          "scene_no": 6,
+          "narration_excerpt": "हालांकि यह अभी एक परिकल्पना और प्रारंभिक शोध का हिस्सा है लेकिन यह समुद्री जीवों की अद्भुत अनुकूलन क्षमता को समझने में बेहद मददगार है। प्रकृति के ऐसे अनूठे रहस्यों को जानने के लिए विज्ञान से जुड़े रहें।",
+          "article_screenshot_collage": [
+            "https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient"
+          ],
+          "shots": [
+            {
+              "shot_id": "6_1",
+              "script_text": "हालांकि यह अभी एक परिकल्पना और प्रारंभिक शोध का हिस्सा है लेकिन यह समुद्री जीवों की अद्भुत अनुकूलन क्षमता को समझने में बेहद मददगार है।",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "Stunning marine life adaptation showcase with glowing deep sea creatures and diverse sponges.",
+              "search_queries": [
+                "marine adaptation deep sea",
+                "deep sea sponge diversity",
+                "ocean biodiversity research"
+              ],
+              "preferred_sources": [
+                "Royal Society Publishing"
+              ],
+              "fallback_queries": [
+                "marine adaptation",
+                "deep sea life"
+              ],
+              "motion": "Pan right",
+              "overlay_text": "अद्भुत अनुकूलन क्षमता",
+              "image_prompt": "A stunning 3D educational infographic vertical 9:16 shot showcasing marine life adaptation with glowing deep-sea creatures and diverse sponge morphologies. The camera angle is a medium view panning right. In the foreground, delicate sponge structures and small bioluminescent nodes; in the midground, a diverse array of adapted deep-sea organisms; in the background, a deep ocean gradient. Simple even explanatory lighting evenly illuminates the biological forms. Matte surfaces with a restrained palette of rich deep blues, soft cyans, and muted teals. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "6_2",
+              "script_text": "प्रकृति के ऐसे अनूठे रहस्यों को जानने के लिए विज्ञान से जुड़े रहें।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Cinematic shot of deep blue ocean waters with sunlight filtering down from the surface.",
+              "search_queries": [
+                "sunlight filtering ocean water",
+                "cinematic deep blue ocean",
+                "science channel outro ocean"
+              ],
+              "preferred_sources": [
+                "Science Media"
+              ],
+              "fallback_queries": [
+                "blue ocean water",
+                "science video background"
+              ],
+              "motion": "Slow zoom out",
+              "overlay_text": "विज्ञान से जुड़े रहें",
+              "image_prompt": "A educational-style 3D educational infographic vertical 9:16 shot of deep blue ocean waters with soft ambient light filtering down from the distant upper surface. The camera is positioned at a low viewpoint looking upward, executing a slow zoom out. In the foreground, gentle upward-flowing water currents; in the midground, a vast open column of deep ocean water; in the background, a faint upper glow representing the ocean photic zone. Simple even explanatory lighting creates a serene, balanced atmosphere. Matte surfaces with a restrained palette of deep navy blue, soft azure, and pale teal. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "marine adaptation deep sea",
+          "alternate_search_queries": [
+            "deep sea sponge diversity",
+            "ocean biodiversity research"
+          ]
+        }
+      ],
+      "image_search_queries": [
+        "royal society journal paper"
+      ],
+      "video_search_queries": [
+        "deep sea ocean floor",
+        "deep sea sponge filter feeding",
+        "ocean research submersible",
+        "sponge cell biological pump",
+        "tubular sponge ocean currents",
+        "induced flow sponge current",
+        "induced flow marine biology",
+        "deep sea benthic ecosystem",
+        "scientists analyzing deep sea data",
+        "marine adaptation deep sea",
+        "sunlight filtering ocean water"
+      ],
+      "fallback_search_queries": [],
+      "model_used": "gemini-3.5-flash-lite",
+      "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Maintain a consistent 3D educational infographic aesthetic across all shots with clean matte surfaces, a restrained deep-sea scientific color palette of muted blues, teals, and soft bioluminescent highlights, and precise vertical 9:16 framing without any text overlays.",
+      "prompt_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "Deep-sea sponges respond to changes in ambient currents to save energy during filter feeding | Proceedings B | The Royal Society",
+        "url": "https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient",
+        "published_date": "2026-12-16T00:00:00.000Z",
+        "text": "Deep-sea sponges respond to changes in ambient currents to save energy during filter feeding | Proceedings B | The Royal Society\n\nArticle contents\n\n Research| 16 Dec 2026 \n\n# Deep-sea sponges respond to changes in ambient currents to save energy during filter feeding Open Access \n\nLeandra Hamann<sup>†</sup>\n\n 0000-0002-5564-7755 \n\n (Formal analysis, Investigation, Software, Validation, Visualization, Writing—review and editing) \n\nBiological Sciences, College of Natural and Applied Sciences, University of Alberta\n\nUniversity of Bonn\n\nEvgeni Matveev<sup>†</sup>; \n\nAmanda S. Kahn\n\n 0000-0001-6812-9474 \n\nDafne Eerkes-Medrano; \n\nDanielle Pendlebury; \n\nPablo Aragones-Suarez; \n\nGitai Yahel\n\nSally P. Leys Corresponding Author \n\nAuthor for correspondence: Sally P. Leys e-mail: sleys@ualberta.ca\n\n Author for correspondence: Sally P. Leys e-mail: sleys@ualberta.ca \n\n<sup>†</sup>\n\nThese authors contributed equally to this study.\n\nSupplementary material is available online at https://doi.org/10.6084/m9.figshare.c.8782393.\n\n Publisher: The Royal Society \n\n Received: 12 Jan 2026 Revision Received: 06 Oct 2026 Accepted: 14 Oct 2026 Published online: 16 Dec 2026 \n\nReceived: 12 Jan 2026\n\nRevision Received: 06 Oct 2026\n\nAccepted: 14 Oct 2026\n\nPublished online: 16 Dec 2026\n\n## Abstract\n\nSponges have cells that function as biological pumps, yet their porous bodies are also proposed to take advantage of ambient currents via ‘induced flow’. This hypothesis relies on the fact that flow external to perforated or tube-like structures could allow flow to move passively through the structure. We used "
+      },
+      {
+        "title": "Repeated marine heatwaves reorganize coral reefs for thermal resilience at the cost of diversity | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-81180-6",
+        "published_date": "2026-12-17T00:00:00.000Z",
+        "text": "Repeated marine heatwaves reorganize coral reefs for thermal resilience at the cost of diversity | Nature Communications\n\n- Article\n- Open access\n- Published: 17 December 2026\n\n# Repeated marine heatwaves reorganize coral reefs for thermal resilience at the cost of diversity\n\n- Andrew S. Walker ORCID: orcid.org/0009-0005-9245-2075<sup>1</sup> & \n- Robert van Woesik ORCID: orcid.org/0000-0002-1864-0263<sup>1</sup>\n\n## Abstract\n\nMarine heatwaves are increasing in frequency, severity, and spatial extent, negatively impacting coral reefs in the short term. Yet we hypothesize that long-term exposure to repeated marine heatwaves may select for increasingly thermally resilient coral reefs. To test this hypothesis, we examined five related resilience metrics across 1,864 sites from 1995 to 2023 and differences in 51 coral genera across 402 sites from 1995 to 2019. Our global analysis revealed a fundamental distinction between the effects of individual and repeated heatwave exposure: intense individual heatwaves increased the probability and magnitude of impacts while suppressing recovery, whereas repeated exposure was associated with reduced impacts and earlier, faster recovery, but at the cost of diversity and declining upper limits of coral cover. These findings suggest that some coral reefs are reorganizing to become increasingly resilient to marine heatwaves, but reduced diversity may increase vulnerability to other disturbances.\n\n## Introduction\n\nNumerous field studies have documented the detrimental impacts of individual marine heatwaves on coral reefs, reducing coral cover<s"
+      },
+      {
+        "title": "Indo-Pacific coral reef sponge diversity declines under predicted future ocean conditions | Communications Biology",
+        "url": "https://www.nature.com/articles/s42003-026-11522-z",
+        "published_date": "2026-12-18T00:00:00.000Z",
+        "text": "Indo-Pacific coral reef sponge diversity declines under predicted future ocean conditions | Communications Biology\n\n- Article\n- Open access\n- Published: 18 December 2026\n\n# Indo-Pacific coral reef sponge diversity declines under predicted future ocean conditions\n\n- Jan Vicente ORCID: orcid.org/0000-0003-4741-0261<sup>1, 2</sup>, \n- Christopher P. Jury<sup>1</sup>, \n- Molly A. Timmers<sup>1, 3</sup>, \n- Maryann K. Webb<sup>1</sup>, \n- Keisha D. Bahr<sup>4</sup> & \n- …\n- Robert J. Toonen<sup>1</sup>\n\n Communications Biology (2026) Cite this article \n\n## Abstract\n\nFuture oceans are predicted to favor groups like sponges over calcifying taxa such as scleractinian corals due to increasing ocean warming and acidification. Here, we test this hypothesis by examining the development of coral reef cryptic sponge communities in experimental mesocosms over 23 months. We found 85 sponge species among the calcifying class Calcarea (~33%), and non-calcifying Demospongiae (~60%) and Homoscleromorpha (<10%) recruited to warming (+2°C), acidification (−0.2 pH), and warming+acidification (+2°C, −0.2 pH) future ocean treatments. Calcifying sponge diversity was unimpacted across any treatment, whereas non-calcifying classes showed greatest declines. Homoscleromorphs were entirely absent from acidified treatments and 57-66% of demosponges decreased under future ocean conditions. This study challenges the assumption that non-calcifying species are less impacted and highlights the importance of understanding how community composition may alter ecosystem functioning under future ocean conditions.\n\n"
+      },
+      {
+        "title": "This ‘immortal’ jellyfish can escape death — now biologists know how | Nature",
+        "url": "https://www.nature.com/articles/d41586-026-04041-8",
+        "published_date": "2026-12-10T00:00:00.000Z",
+        "text": "This ‘immortal’ jellyfish can escape death — now biologists know how | Nature\n\n- NEWS\n- 10 December 2026\n\n# This ‘immortal’ jellyfish can escape death — now biologists know how\n\n A tiny jellyfish that can return to a youthful state might offer clues about how to reverse ageing. \n\nBy\n\n- Gemma Conroy<sup>0</sup>\n\n1. Gemma Conroy\n\n1. Gemma Conroy is a freelance journalist in Mexico City and editor of Nature Briefing: Careers.\n\nView author publications\n\n Search author on: PubMed Google Scholar \n\nBiologists have unravelled how a tiny jellyfish can cheat death by returning to a younger version of itself. The team performed a comprehensive genomic and cellular analysis<sup>1</sup> on the immortal jellyfish (Turritopsis dohrnii) and identified molecular changes that allowed the animals to remodel their tissues into a more youthful state. When the researchers manipulated specific genetic and signalling pathways in adult jellyfish, the animals reverted to juveniles within one week.\n\n## References\n\n1. Grigorenko, A. P. et al. Cell 189, 1–22 (2026).\n\nArticle PubMed Google Scholar \n\n© 2026 Springer Nature Limited"
+      },
+      {
+        "title": "Under-ice habitat enables survival of Arctic zooplankton during the polar night | Nature Ecology & Evolution",
+        "url": "https://www.nature.com/articles/s41559-026-03220-0",
+        "published_date": "2026-12-04T00:00:00.000Z",
+        "text": "Under-ice habitat enables survival of Arctic zooplankton during the polar night | Nature Ecology & Evolution\n\n- Article\n- Open access\n- Published: 04 December 2026\n\n# Under-ice habitat enables survival of Arctic zooplankton during the polar night\n\n- Astrid Cornils ORCID: orcid.org/0000-0003-4536-9015<sup>1</sup><sup> na1</sup>, \n- Hauke Flores ORCID: orcid.org/0000-0003-1617-5449<sup>1</sup><sup> na1</sup>, \n- Kim Julie Wermeyer<sup>1</sup>, \n- Philipp Anhaus ORCID: orcid.org/0000-0002-0671-8545<sup>2, 3</sup>, \n- Carin J. Ashjian ORCID: orcid.org/0000-0002-7894-1519<sup>4</sup>, \n- Robert G. Campbell ORCID: orcid.org/0000-0002-3710-9750<sup>5</sup>, \n- Giulia Castellani ORCID: orcid.org/0000-0001-6151-015X<sup>1, 6</sup>, \n- Celia Gelfman ORCID: orcid.org/0000-0002-3523-5702<sup>5</sup>, \n- Nicole Hildebrandt ORCID: orcid.org/0000-0003-0555-3096<sup>1</sup>, \n- Clara J. M. Hoppe ORCID: orcid.org/0000-0002-2509-0546<sup>7</sup>, \n- Christian Katlein<sup>2</sup>, \n- Nadine Knüppel<sup>1</sup>, \n- Serdar Sakinan<sup>8</sup>, \n- Fokje L. Schaafsma ORCID: orcid.org/0000-0002-8945-2868<sup>8</sup>, \n- Katrin Schmidt ORCID: orcid.org/0000-0002-6488-623X<sup>9</sup>, \n- Katyanne M. Shoemaker ORCID: orcid.org/0000-0002-5129-2387<sup>5</sup>, \n- Martina Vortkamp<sup>1</sup> & \n- …\n- Barbara Niehoff ORCID: orcid.org/0000-0002-7483-9373<sup>1</sup>\n\n## Abstract\n\nIn the Central Arctic Ocean, the consequences of sea-ice decline for zooplankton survival, the taxonomic composition and the role of the under-ice community in carbon turnover during the polar night remain poorly understood, l"
+      },
+      {
+        "title": "Scientists discover clam that lives in urchin’s throat - CSIRO",
+        "url": "https://www.csiro.au/en/news/All/News/2026/December/New-species-of-clam-found-in-urchin-throat",
+        "published_date": "2026-12-07T00:00:00.000Z",
+        "text": "Scientists discover clam that lives in urchin’s throat - CSIRO\n\n# Scientists discover clam that lives in urchin’s throat\n\n International researchers have discovered a new species of clam living in a sea urchin's oesophagus from specimens collected by RV Investigator. \n\n 7 December 2026 Partner Release \n\nA Santa Barbara (USA) scientist and his international collaborators have discovered a new species that lives 5,000 metres (3.1 miles) down, plus one level deeper: inside the body of another organism.\n\nThe team of experts made the discovery by studying museum specimens held at the Santa Barbara Museum of Natural History, two museums in Australia, and three other museums around the world. \n\nSanta Barbara Museum of Natural History Curator Emeritus of Malacology Paul Valentich-Scott published a description of the previously unknown species in the peer-reviewed scientific journal ZooKeys with Hugh MacIntosh, a researcher at the Royal British Columbia Museum in Canada, and Ryotaro Goto, an assistant professor at the Seto Marine Biological Laboratory of Kyoto University in Japan. They are all part of the larger global team that discovered 50 new species of tiny clams in 2025 during a research workshop focused on museum collections in London and Paris. \n\n\"Small life on our planet is pivotal to the functioning of our entire ecosystem, and most life on our planet is undescribed,\" says Valentich-Scott. \n\n\"Museum collections are a big library of biodiversity. We like to explore collections and learn more about these unknown species and genera.\"\n\nThe newly described species Vaticinaria g"
+      },
+      {
+        "title": "An uncultivated Rickettsiales is implicated in diatom mortality and nitrogen siphoning | Nature Microbiology",
+        "url": "https://www.nature.com/articles/s41564-026-02553-7",
+        "published_date": "2026-12-16T00:00:00.000Z",
+        "text": "An uncultivated Rickettsiales is implicated in diatom mortality and nitrogen siphoning | Nature Microbiology\n\n- Article\n- Published: 16 December 2026\n\n# An uncultivated Rickettsiales is implicated in diatom mortality and nitrogen siphoning\n\n- Megan M. Morris<sup>1</sup>, \n- Jeffrey A. Kimbrel<sup>1</sup>, \n- Lydia J. Baker<sup>2</sup>, \n- Helena van Tol<sup>1</sup>, \n- Kara N. Ramirez ORCID: orcid.org/0009-0000-4276-0276<sup>1</sup>, \n- Michelle Dean<sup>1</sup>, \n- Genevieve Parkey<sup>1</sup>, \n- Diana Morales<sup>1</sup>, \n- Teresa Truong<sup>1</sup>, \n- Kristina Rolison<sup>1</sup>, \n- Patrik D’haeseleer<sup>1</sup>, \n- Ali Navid ORCID: orcid.org/0000-0003-2560-6984<sup>1</sup>, \n- Peter K. Weber ORCID: orcid.org/0000-0001-6022-6050<sup>1</sup>, \n- Rhona K. Stuart ORCID: orcid.org/0000-0001-5916-9693<sup>1</sup> & \n- …\n- Xavier Mayali ORCID: orcid.org/0000-0002-2170-0773<sup>1</sup>\n\n## Abstract\n\nPhotosynthetic microalgae are major primary producers, but little is known about antagonistic microbial interactions that could influence these populations and their biogeochemical impacts. Here we identify an uncultivated Rickettsiales bacterium (‘ Candidatus Ectophaeorickettsia’) whose abundance is associated with algicidal activity against the marine diatoms Phaeodactylum tricornutum and Thalassiosira pseudonana in vitro. Using a combination of transcriptomics, NanoSIMS, metabolic modelling and single-cell imaging tools, our data indicate that this bacterium is a surface-attached ectosymbiont with a complete metabolism and few auxotrophies. Upon diatom killing, it switches f"
+      },
+      {
+        "title": "MBL Scientists Discover Squid Brain Development is Driven by an Organ Outside the Central Nervous System | Marine Biological Laboratory",
+        "url": "https://www.mbl.edu/news/mbl-scientists-discover-squid-brain-development-driven-organ-outside-central-nervous-system",
+        "published_date": "2026-12-03T00:00:00.000Z",
+        "text": "MBL Scientists Discover Squid Brain Development is Driven by an Organ Outside the Central Nervous System | Marine Biological Laboratory\n\n# MBL Scientists Discover Squid Brain Development is Driven by an Organ Outside the Central Nervous System\n\n \n\nAdult bobtail squid (Euprymna berryi). Credit: Tim Briggs\n\n By Camille Ledoux, PhD December 03, 2026 \n\nIt was after midnight, and all was quiet on the campus of the Marine Biological Laboratory (MBL) in Woods Hole, MA. But three scientists remained wide awake gathered around a monitor connected to a confocal microscope. On the screen was an image that would upend what they knew about brain development in squid.\n\n \n\nWhole-mount Euprymna berryi hatchling stained by multiplexed in situ hybridization chain reaction (HCR) for three genes: the proneural gene Ascl1, the neural stem cell marker Sox2, and the postmitotic neuronal marker Elav. Pseudocolored composite. Image credit: Jessica Stock\n\nThe three scientists— Carrie Albertin, an MBL assistant scientist; her postdoc Jessica Stock; and MBL Whitman Fellow Loyal Goff—had been asking the question: How does a squid’s brain grow so rapidly? After hatching, a squid has about 200,000 neurons. As the squid reaches maturity over the next few months, its brain grows dramatically, eventually reaching about 200 million neurons. \n\nTheir research, published this week in Science, reveals an unexpected answer. While most animals produce the majority of their neurons within the nervous system itself, the team discovered the squid outsourced their production of neurons to organs outside the central ne"
+      },
+      {
+        "title": "Southern Ocean nears ominous shell-dissolving threshold | Science | AAAS",
+        "url": "https://www.science.org/content/article/southern-ocean-nears-ominous-shell-dissolving-threshold",
+        "published_date": "2026-12-11T00:00:00.000Z",
+        "text": "Southern Ocean nears ominous shell-dissolving threshold | Science | AAAS\n\n# Southern Ocean nears ominous shell-dissolving threshold\n\n## Robotic floats show Antarctic waters are a few years away from an acidification tipping point\n\n- 11 Dec 2026 \n- 3:18 PM ET\n- By Paul Voosen\n\n Robotic biogeochemical-Argo floats, bobbing to depths of 2000 meters and returning to the surface, have measured acidity across tens of thousands of profiles in the Southern Ocean. Megan Roadman/SOCCOM Project \n\nA version of this story appeared in Science, Vol 394, Issue 6830. Download PDF\n\nSAN FRANCISCO— The Southern Ocean surrounding Antarctica is nearing a chemical threshold, ultimately driven by fossil fuel burning, that could threaten marine life foundational to its ecosystems. Within a few years, rising atmospheric carbon dioxide could render some of its waters so acidic during the winter that the shells of some marine organisms will begin to dissolve.\n\nThe warning comes from scientists who oversee a U.S.-sponsored fleet of hundreds of robotic floats that has monitored the remote region for a decade. The risk is imminent, said Ken Johnson, a chemical oceanographer at the Monterey Bay Aquarium Research Institute who presented the work this week at a meeting of the American Geophysical Union (AGU) here. “We are there within four more years.”\n\nIf the trend continues, by 2030, ocean acidification will drive concentrations of aragonite, a form of calcium carbonate used by marine life to build shells, below saturation in the wintertime waters near Antarctica. When undersaturated, the mineral tends to "
+      },
+      {
+        "title": "Shifting ocean fronts shape where squid gather along the Mid-Atlantic shelfbreak | Woods Hole Oceanographic Institution",
+        "url": "https://www.whoi.edu/press-room/news-release/squid-shifts/",
+        "published_date": "2026-12-02T14:09:24.000Z",
+        "text": "Shifting ocean fronts shape where squid gather along the Mid-Atlantic shelfbreak | Woods Hole Oceanographic Institution\n\n Media Relations Office | media@whoi.edu | (508) 289-3340 \n\n# Shifting ocean fronts shape where squid gather along the Mid-Atlantic shelfbreak\n\n Shortfin squid aggregations are closely linked to changing ocean conditions along the Mid-Atlantic shelfbreak. As those conditions shifted on daily timescales, so did their locations. (Photo courtesy Anna Mercer, NOAA Fisheries’ Northeast Fisheries Science Center) \n\nDecember 2, 2026\n\n#### WHOI researchers partnered with commercial fishermen and NOAA scientists to track how rapidly changing ocean conditions influence squid distributions.\n\nImages available for use with credit can be found here.\n\nWoods Hole, Mass. (Dec. 2, 2026) — Shortfin squid aggregations are closely linked to changing ocean conditions along the Mid-Atlantic shelfbreak, according to a new study from Woods Hole Oceanographic Institution (WHOI). Researchers found squid were far more likely to gather in warm, salty waters along the shelfbreak front than in the colder, fresher waters of the continental shelf. As those conditions shifted on daily timescales, so did the location of the squid aggregations.\n\nThe findings, published in Limnology and Oceanography Letters, offer insight into how ocean fronts quickly shape marine life and show how commercial fishing vessels can help scientists observe changes that traditional research surveys may miss.\n\nIn 2023, squid aggregations were most closely associated with the warm, salty water characteristic of the "
+      }
+    ],
+    "excluded_recent_topics": [
+      "कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | https://www.nature.com/articles/s41928-026-01755-5",
+      "बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | https://pubmed.ncbi.nlm.nih.gov/43197851/",
+      "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | https://www.nature.com/articles/s41563-026-02805-1",
+      "मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | https://www.pnas.org/doi/full/10.1073/pnas.2610278123",
+      "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | https://www.nature.com/articles/s41467-026-81180-6",
+      "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | https://www.nature.com/articles/s41598-026-80608-9",
+      "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg",
+      "तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | https://www.nature.com/articles/s41550-026-03022-1",
+      "समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | https://www.nature.com/articles/s41467-026-79807-9",
+      "बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | https://www.nature.com/articles/s43588-026-01089-4",
+      "बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/",
+      "मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos",
+      "क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/",
+      "पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | https://www.nature.com/articles/s41467-026-80461-4",
+      "इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | https://www.nature.com/articles/s43588-026-01111-9",
+      "एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | https://www.nature.com/articles/s41592-026-03388-0",
+      "सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | https://www.nature.com/articles/s41467-026-81238-5",
+      "क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | https://pmc.ncbi.nlm.nih.gov/articles/PMC13875322/",
+      "प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | https://www.science.org/doi/10.1126/sciadv.aej6537",
+      "मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/",
+      "पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | https://www.pnas.org/doi/10.1073/pnas.2623677123",
+      "डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | https://www.nature.com/articles/s41467-026-79645-9",
+      "अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | https://www.nature.com/articles/s41467-026-81273-2",
+      "भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | https://www.nature.com/articles/s41591-026-04764-1",
+      "भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | https://www.nature.com/articles/s42003-026-11522-z",
+      "यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | https://www.nature.com/articles/s41538-026-01283-8",
+      "कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | https://sheffield.ac.uk/news/endangered-birds-thrive-nature-boosts-decades-long-new-zealand-reforestation-project",
+      "मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | https://www.science.org/doi/10.1126/sciadv.aef9614"
+    ],
+    "selected_branch": {
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch_group": "biology",
+      "science_subbranch": "समुद्री जीव विज्ञान"
+    },
+    "model_review": {
+      "supported_findings": [
+        "Deep-sea sponges respond to changes in ambient currents to save energy during filter feeding, as published in Proceedings B (https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient, 16 Dec 2026).",
+        "Repeated marine heatwaves are associated with reduced impacts and earlier, faster recovery in coral reefs, but at the cost of diversity and declining upper limits of coral cover (https://www.nature.com/articles/s41467-026-81180-6, 17 Dec 2026).",
+        "Indo-Pacific coral reef cryptic sponge communities examined in experimental mesocosms over 23 months showed that calcifying sponge diversity was unimpacted across future ocean treatments, whereas non-calcifying classes showed greatest declines (https://www.nature.com/articles/s42003-026-11522-z, 18 Dec 2026).",
+        "Researchers unraveled how Turritopsis dohrnii (the immortal jellyfish) can return to a younger state by identifying molecular changes that allowed tissue remodeling, with manipulation of specific genetic and signaling pathways causing adults to revert to juveniles within a week (https://www.nature.com/articles/d41586-026-04041-8, 10 Dec 2026).",
+        "International researchers discovered a new species of clam (Vaticinaria g...) living in a sea urchin's oesophagus 5,000 metres down from specimens collected by RV Investigator and held in museum collections (https://www.csiro.au/en/news/All/News/2026/December/New-species-of-clam-found-in-urchin-throat, 7 Dec 2026).",
+        "An uncultivated Rickettsiales bacterium ('Candidatus Ectophaeorickettsia') acts as a surface-attached ectosymbiont associated with algicidal activity and nitrogen siphoning against marine diatoms Phaeodactylum tricornutum and Thalassiosira pseudonana in vitro (https://www.nature.com/articles/s41564-026-02553-7, 16 Dec 2026).",
+        "MBL scientists discovered that squid (Euprymna berryi) outsource the production of the majority of their neurons to organs outside the central nervous system during post-hatching brain growth (https://www.mbl.edu/news/mbl-scientists-discover-squid-brain-development-driven-organ-outside-central-nervous-system, 3 Dec 2026).",
+        "Robotic floats indicate that within roughly four years (by 2030), ocean acidification will drive concentrations of aragonite below saturation in wintertime waters near Antarctica in the Southern Ocean (https://www.science.org/content/article/southern-ocean-near-ominous-shell-dissolving-threshold, 11 Dec 2026).",
+        "Shortfin squid aggregations along the Mid-Atlantic shelfbreak are closely linked to changing ocean conditions, gathering in warm, salty waters and shifting locations on daily timescales as conditions change (https://www.whoi.edu/press-room/news-release/squid-shifts/, 2 Dec 2026)."
+      ],
+      "uncertain_or_unverified": [
+        "Specific physiological mechanisms of sponge induced flow under varying hydrodynamic conditions beyond the abstract statement in the Royal Society publication.",
+        "Detailed Arctic zooplankton under-ice survival mechanisms, as the abstract text for the Nature Ecology & Evolution article cuts off before providing substantive findings (https://www.nature.com/articles/s41559-026-03220-0)."
+      ],
+      "source_quality_notes": [
+        "All supplied articles are from peer-reviewed, reputable scientific journals and institutions (The Royal Society, Nature Communications, Communications Biology, Nature, CSIRO, Nature Microbiology, Marine Biological Laboratory, Science/AAAS, WHOI).",
+        "Some sources (such as the Arctic zooplankton paper) provide only truncated abstracts, limiting the verification of full study results."
+      ],
+      "contradictions": [
+        "None identified within the text of the supplied results."
+      ],
+      "safe_topic_angle": "Recent marine biology discoveries published in December 2026 spanning coral reef resilience, deep-sea organisms, jellyfish aging reversal, microbial symbiosis, and ocean acidification thresholds.",
+      "model_used": "gemini-3.5-flash-lite"
+    }
+  },
+  "visual_plan": {
+    "topic": "deep-sea-sponges-energy-saving-filter-feeding",
+    "title": "समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा",
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "क्या आपको पता है कि समुद्र की अथाह गहराइयों में रहने वाले स्पंज जीव पानी छानने की अपनी प्रक्रिया के दौरान ऊर्जा बचाने के लिए बाहरी धाराओं का उपयोग करते हैं?",
+        "article_screenshot_collage": [
+          "https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient"
+        ],
+        "shots": [
+          {
+            "shot_id": "1_1",
+            "script_text": "क्या आपको पता है कि समुद्र की अथाह गहराइयों में रहने वाले स्पंज जीव",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Dark deep sea trench with glowing particles and mysterious underwater trenches.",
+            "search_queries": [
+              "deep sea ocean floor",
+              "dark underwater abyss",
+              "mysterious deep sea"
+            ],
+            "preferred_sources": [
+              "Royal Society",
+              "Marine Biology Archives"
+            ],
+            "fallback_queries": [
+              "ocean trench footage",
+              "deep sea background"
+            ],
+            "motion": "Slow zoom in",
+            "overlay_text": "गहरे समुद्र का रहस्य",
+            "image_prompt": "A detailed 3D educational infographic vertical 9:16 shot of the deep sea ocean floor trench, featuring matte-textured porous deep-sea glass sponges with glowing micro-particles floating in the ambient dark water. The camera is positioned at a medium eye-level viewpoint, slowly zooming into the abyss. In the foreground, fine suspended particles drift; in the midground, a cluster of cylindrical sponge structures rises; in the background, steep trench walls fade into deep blue shadow. Simple, even explanatory lighting illuminates the scene uniformly with soft teal bioluminescence. Matte surfaces throughout with a restrained palette of dark blues and soft cyan highlights. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "1_2",
+            "script_text": "पानी छानने की अपनी प्रक्रिया के दौरान ऊर्जा बचाने के लिए बाहरी धाराओं का उपयोग करते हैं?",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Close up of a deep-sea glass sponge filtering water with gentle ambient ocean currents flowing past.",
+            "search_queries": [
+              "deep sea sponge filter feeding",
+              "glass sponge underwater",
+              "sponge filtering water ocean"
+            ],
+            "preferred_sources": [
+              "Royal Society Proceedings B",
+              "Marine Research footage"
+            ],
+            "fallback_queries": [
+              "deep sea sponge",
+              "sponge filter feeding"
+            ],
+            "motion": "Pan right",
+            "overlay_text": "स्पंज जीव और ऊर्जा बचत",
+            "image_prompt": "A close-up 3D isometric educational diagram vertical 9:16 shot of a deep-sea glass sponge filtering water, showing gentle ambient ocean currents rendered as smooth curved streamlines flowing past its porous walls. The camera maintains a tight close-up viewpoint, panning slowly to the right. In the foreground, microscopic water flow vectors curve around the sponge exterior; in the midground, the intricate lattice structure of the sponge is clearly visible; in the background, a clean gradient deep ocean backdrop. Simple even explanatory lighting casts soft shadows to emphasize texture. Matte surfaces with a restrained palette of muted blues and soft whites. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "deep sea ocean floor",
+        "alternate_search_queries": [
+          "dark underwater abyss",
+          "mysterious deep sea"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "हाल ही में रॉयल सोसाइटी की पत्रिका प्रोसीडिंग्स बी में पब्लिश एक शोध से यह दिलचस्प बात सामने आई है।",
+        "article_screenshot_collage": [
+          "https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient"
+        ],
+        "shots": [
+          {
+            "shot_id": "2_1",
+            "script_text": "हाल ही में रॉयल सोसाइटी की पत्रिका प्रोसीडिंग्स बी में पब्लिश",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Screenshot of the scientific research paper title and journal interface from Proceedings B of the Royal Society.",
+            "search_queries": [
+              "royal society journal paper",
+              "proceedings b scientific article",
+              "deep sea sponge research study"
+            ],
+            "preferred_sources": [
+              "Royal Society Publishing"
+            ],
+            "fallback_queries": [
+              "scientific journal abstract",
+              "research paper screenshot"
+            ],
+            "motion": "Static zoom",
+            "overlay_text": "रॉयल सोसाइटी शोध",
+            "image_prompt": "A 3D educational infographic interface representation vertical 9:16 shot depicting a scientific research publication layout with abstract geometric shapes representing academic journals and data sheets. The camera uses a static, straight-on medium viewpoint with a slow, steady zoom. In the foreground, abstract paper and journal node graphics float cleanly; in the midground, structured scientific data blocks are organized symmetrically; in the background, a flat clean matte dark blue plane. Simple, even explanatory lighting provides high clarity without glare. Matte surfaces with a restrained palette of deep navy blue, teal, and slate grey. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "2_2",
+            "script_text": "एक शोध से यह दिलचस्प बात सामने आई है।",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Underwater research submarine lights sweeping across the deep ocean floor habitat.",
+            "search_queries": [
+              "ocean research submersible",
+              "deep sea exploration lights",
+              "marine science expedition"
+            ],
+            "preferred_sources": [
+              "Marine Research Institute"
+            ],
+            "fallback_queries": [
+              "underwater submarine",
+              "ocean exploration"
+            ],
+            "motion": "Gentle drift",
+            "overlay_text": "नया वैज्ञानिक खुलासा",
+            "image_prompt": "A 3D educational infographic vertical 9:16 shot of an underwater research submarine equipped with soft scanning lights sweeping across a deep ocean floor sponge habitat. The camera is positioned at a wide angle, gently drifting forward. In the foreground, the sleek matte hull of the research vehicle; in the midground, diverse deep-sea sponge colonies resting on the benthic sediment; in the background, dark abyssal plains extending upward. Simple even explanatory lighting from the submarine headlamps uniformly highlights the terrain. Matte surfaces throughout with a restrained palette of muted blue, steel grey, and soft bioluminescent teal. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "royal society journal paper",
+        "alternate_search_queries": [
+          "proceedings b scientific article",
+          "deep sea sponge research study"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "स्पंज जीवों के पास विशेष कोशिकाएं होती हैं जो जैविक पंप की तरह काम करती हैं। वैज्ञानिक लंबे समय से यह अनुमान लगाते रहे हैं कि इन जीवों की छिद्रयुक्त और नली जैसी बनावट बाहर बहने वाले पानी की प्राकृतिक धाराओं का फायदा उठा सकती है।",
+        "article_screenshot_collage": [
+          "https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient"
+        ],
+        "shots": [
+          {
+            "shot_id": "3_1",
+            "script_text": "स्पंज जीवों के पास विशेष कोशिकाएं होती हैं जो जैविक पंप की तरह काम करती हैं।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Microscopic view animation of sponge cells acting like biological pumps moving water particles.",
+            "search_queries": [
+              "sponge cell biological pump",
+              "marine sponge micro structure",
+              "cellular animation sponge"
+            ],
+            "preferred_sources": [
+              "University of Alberta Research",
+              "Royal Society"
+            ],
+            "fallback_queries": [
+              "biological pump cells",
+              "microscopic sponge cells"
+            ],
+            "motion": "Zoom in",
+            "overlay_text": "जैविक पंप कोशिकाएं",
+            "image_prompt": "A 3D cutaway cross-section animation vertical 9:16 shot of specialized sponge cells functioning as biological pumps inside a porous sponge wall. The camera is positioned in an extreme close-up microscopic viewpoint, executing a slow forward zoom. In the foreground, cellular flagellar chambers actively moving water particles; in the midground, interconnected internal canals channeling fluid flow; in the background, a solid cutaway wall structure. Simple even explanatory lighting illuminates the cellular mechanics clearly. Matte surfaces with a restrained palette of soft turquoise, muted blue, and pale grey. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "3_2",
+            "script_text": "वैज्ञानिक लंबे समय से यह अनुमान लगाते रहे हैं कि इन जीवों की छिद्रयुक्त और नली जैसी बनावट बाहर बहने वाले पानी की प्राकृतिक धाराओं का फायदा उठा सकती है।",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "Tubular sponge structure in the deep ocean with ambient water currents flowing smoothly around its porous walls.",
+            "search_queries": [
+              "tubular sponge ocean currents",
+              "porous sponge structure water flow",
+              "deep sea sponge anatomy"
+            ],
+            "preferred_sources": [
+              "Royal Society Publishing"
+            ],
+            "fallback_queries": [
+              "sponge tube structure",
+              "ocean water current flow"
+            ],
+            "motion": "Pan left",
+            "overlay_text": "छिद्रयुक्त नली जैसी बनावट",
+            "image_prompt": "A 3D educational infographic vertical 9:16 shot of a tubular sponge structure in the deep ocean, illustrating smooth ambient water currents flowing effortlessly around its porous cylindrical walls. The camera angle is a medium-wide shot panning slowly to the left. In the foreground, transparent fluid stream lines curve past the sponge surface; in the midground, a tall tubular sponge stands upright; in the background, a clean dark blue oceanic gradient. Simple even explanatory lighting ensures all structural details are clearly visible. Matte surfaces with a restrained palette of muted blues and soft teals. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "sponge cell biological pump",
+        "alternate_search_queries": [
+          "marine sponge micro structure",
+          "cellular animation sponge"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "इस परिकल्पना के अनुसार जब समुद्र की बाहरी धाराएं इन छिद्रों के आसपास से गुजरती हैं तो पानी बिना किसी अतिरिक्त ऊर्जा खर्च के उनके शरीर के भीतर से गुजरने लगता है। इस पूरी प्रक्रिया को प्रेरित प्रवाह कहा जाता है।",
+        "article_screenshot_collage": [
+          "https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient"
+        ],
+        "shots": [
+          {
+            "shot_id": "4_1",
+            "script_text": "इस परिकल्पना के अनुसार जब समुद्र की बाहरी धाराएं इन छिद्रों के आसपास से गुजरती हैं",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Animation showing ocean currents passing over porous sponge body and entering through tiny pores.",
+            "search_queries": [
+              "induced flow sponge current",
+              "ambient current sponge pores",
+              "passive water flow sponge"
+            ],
+            "preferred_sources": [
+              "Royal Society"
+            ],
+            "fallback_queries": [
+              "currents passing sponge",
+              "water flow through pores"
+            ],
+            "motion": "Forward slide",
+            "overlay_text": "बाहरी धाराओं का प्रभाव",
+            "image_prompt": "A 3D educational infographic diagram vertical 9:16 shot showing ocean currents passing over a porous sponge body and entering through tiny outer pores. The camera uses a medium isometric viewpoint with a smooth forward slide motion. In the foreground, animated directional flow arrows sweep across the outer boundary; in the midground, the detailed porous surface of the sponge absorbing fluid vectors; in the background, a clean minimal deep-sea backdrop. Simple even explanatory lighting highlights the fluid dynamics mechanics. Matte surfaces with a restrained palette of deep blue, cyan, and neutral grey. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "4_2",
+            "script_text": "तो पानी बिना किसी अतिरिक्त ऊर्जा खर्च के उनके शरीर के भीतर से गुजरने लगता है। इस पूरी प्रक्रिया को प्रेरित प्रवाह कहा जाता है।",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "Detailed view of water passing effortlessly through a deep sea sponge structure, highlighting the induced flow process.",
+            "search_queries": [
+              "induced flow marine biology",
+              "sponge energy saving water flow",
+              "passive filter feeding sponge"
+            ],
+            "preferred_sources": [
+              "Royal Society Proceedings B"
+            ],
+            "fallback_queries": [
+              "induced flow process",
+              "sponge energy saving"
+            ],
+            "motion": "Smooth zoom out",
+            "overlay_text": "प्रेरित प्रवाह (Induced Flow)",
+            "image_prompt": "A detailed 3D cutaway cross-section vertical 9:16 shot of water passing effortlessly through a deep-sea sponge structure, highlighting the induced flow process without external energy input. The camera is positioned at a medium-close viewpoint with a smooth zoom-out motion. In the foreground, internal fluid channels routing water upward; in the midground, the complete vertical sponge body cut in half; in the background, a dark blue benthic gradient. Simple even explanatory lighting clearly delineates internal pathways. Matte surfaces with a restrained palette of muted teals, dark blues, and soft white highlights. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "induced flow sponge current",
+        "alternate_search_queries": [
+          "ambient current sponge pores",
+          "passive water flow sponge"
+        ]
+      },
+      {
+        "scene_no": 5,
+        "narration_excerpt": "गहरे समुद्र में भोजन की तलाश और जीवित रहने के लिए ऊर्जा की एक-एक बूंद कीमती होती है। वैज्ञानिकों ने पाया कि ये जीव परिवेशीय धाराओं के बदलते ही अपनी कार्यप्रणाली में बदलाव करते हैं ताकि उनका ऊर्जा खर्च कम से कम हो सके।",
+        "article_screenshot_collage": [
+          "https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient"
+        ],
+        "shots": [
+          {
+            "shot_id": "5_1",
+            "script_text": "गहरे समुद्र में भोजन की तलाश और जीवित रहने के लिए ऊर्जा की एक-एक बूंद कीमती होती है।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Wide shot of deep sea benthic ecosystem with various organisms surviving in extreme conditions.",
+            "search_queries": [
+              "deep sea benthic ecosystem",
+              "extreme survival deep sea",
+              "marine life deep ocean"
+            ],
+            "preferred_sources": [
+              "Marine Research Archives"
+            ],
+            "fallback_queries": [
+              "deep ocean ecosystem",
+              "marine survival footage"
+            ],
+            "motion": "Slow pan",
+            "overlay_text": "ऊर्जा की एक-एक बूंद कीमती",
+            "image_prompt": "A wide 3D educational infographic vertical 9:16 shot of a deep-sea benthic ecosystem showcasing various marine organisms surviving under extreme conditions. The camera uses a wide eye-level viewpoint with a slow, continuous pan. In the foreground, rocky seabed details and small benthic organisms; in the midground, scattered sponge colonies and filter feeders; in the background, towering underwater trench walls fading into the dark water. Simple even explanatory lighting provides clear visibility across the entire scene. Matte surfaces with a restrained palette of deep navy, slate grey, and muted ocean blue. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "5_2",
+            "script_text": "वैज्ञानिकों ने पाया कि ये जीव परिवेशीय धाराओं के बदलते ही अपनी कार्यप्रणाली में बदलाव करते हैं ताकि उनका ऊर्जा खर्च कम से कम हो सके।",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "Researchers analyzing deep sea data and sponge response graphs showing energy minimization adjustments.",
+            "search_queries": [
+              "scientists analyzing deep sea data",
+              "marine biology research lab",
+              "sponge ambient current response"
+            ],
+            "preferred_sources": [
+              "University of Alberta",
+              "Royal Society"
+            ],
+            "fallback_queries": [
+              "scientific data analysis",
+              "marine research lab"
+            ],
+            "motion": "Zoom in",
+            "overlay_text": "ऊर्जा खर्च में कमी",
+            "image_prompt": "A 3D educational infographic vertical 9:16 shot featuring analytical deep-sea data graphs and sponge response curves demonstrating energy minimization adjustments. The camera is set at a direct frontal viewpoint with a slow zoom into the data visualizations. In the foreground, clean mathematical curves and bar charts; in the midground, stylized 3D graphical representations of sponge metabolic activity; in the background, a matte dark blue scientific workspace grid. Simple even explanatory lighting ensures maximum legibility of the graphical elements. Matte surfaces with a restrained palette of dark blue, teal, and soft grey. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "deep sea benthic ecosystem",
+        "alternate_search_queries": [
+          "extreme survival deep sea",
+          "marine life deep ocean"
+        ]
+      },
+      {
+        "scene_no": 6,
+        "narration_excerpt": "हालांकि यह अभी एक परिकल्पना और प्रारंभिक शोध का हिस्सा है लेकिन यह समुद्री जीवों की अद्भुत अनुकूलन क्षमता को समझने में बेहद मददगार है। प्रकृति के ऐसे अनूठे रहस्यों को जानने के लिए विज्ञान से जुड़े रहें।",
+        "article_screenshot_collage": [
+          "https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient"
+        ],
+        "shots": [
+          {
+            "shot_id": "6_1",
+            "script_text": "हालांकि यह अभी एक परिकल्पना और प्रारंभिक शोध का हिस्सा है लेकिन यह समुद्री जीवों की अद्भुत अनुकूलन क्षमता को समझने में बेहद मददगार है।",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "Stunning marine life adaptation showcase with glowing deep sea creatures and diverse sponges.",
+            "search_queries": [
+              "marine adaptation deep sea",
+              "deep sea sponge diversity",
+              "ocean biodiversity research"
+            ],
+            "preferred_sources": [
+              "Royal Society Publishing"
+            ],
+            "fallback_queries": [
+              "marine adaptation",
+              "deep sea life"
+            ],
+            "motion": "Pan right",
+            "overlay_text": "अद्भुत अनुकूलन क्षमता",
+            "image_prompt": "A stunning 3D educational infographic vertical 9:16 shot showcasing marine life adaptation with glowing deep-sea creatures and diverse sponge morphologies. The camera angle is a medium view panning right. In the foreground, delicate sponge structures and small bioluminescent nodes; in the midground, a diverse array of adapted deep-sea organisms; in the background, a deep ocean gradient. Simple even explanatory lighting evenly illuminates the biological forms. Matte surfaces with a restrained palette of rich deep blues, soft cyans, and muted teals. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "6_2",
+            "script_text": "प्रकृति के ऐसे अनूठे रहस्यों को जानने के लिए विज्ञान से जुड़े रहें।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Cinematic shot of deep blue ocean waters with sunlight filtering down from the surface.",
+            "search_queries": [
+              "sunlight filtering ocean water",
+              "cinematic deep blue ocean",
+              "science channel outro ocean"
+            ],
+            "preferred_sources": [
+              "Science Media"
+            ],
+            "fallback_queries": [
+              "blue ocean water",
+              "science video background"
+            ],
+            "motion": "Slow zoom out",
+            "overlay_text": "विज्ञान से जुड़े रहें",
+            "image_prompt": "A educational-style 3D educational infographic vertical 9:16 shot of deep blue ocean waters with soft ambient light filtering down from the distant upper surface. The camera is positioned at a low viewpoint looking upward, executing a slow zoom out. In the foreground, gentle upward-flowing water currents; in the midground, a vast open column of deep ocean water; in the background, a faint upper glow representing the ocean photic zone. Simple even explanatory lighting creates a serene, balanced atmosphere. Matte surfaces with a restrained palette of deep navy blue, soft azure, and pale teal. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "marine adaptation deep sea",
+        "alternate_search_queries": [
+          "deep sea sponge diversity",
+          "ocean biodiversity research"
+        ]
+      }
+    ],
+    "image_search_queries": [
+      "royal society journal paper"
+    ],
+    "video_search_queries": [
+      "deep sea ocean floor",
+      "deep sea sponge filter feeding",
+      "ocean research submersible",
+      "sponge cell biological pump",
+      "tubular sponge ocean currents",
+      "induced flow sponge current",
+      "induced flow marine biology",
+      "deep sea benthic ecosystem",
+      "scientists analyzing deep sea data",
+      "marine adaptation deep sea",
+      "sunlight filtering ocean water"
+    ],
+    "fallback_search_queries": [],
+    "model_used": "gemini-3.5-flash-lite",
+    "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Maintain a consistent 3D educational infographic aesthetic across all shots with clean matte surfaces, a restrained deep-sea scientific color palette of muted blues, teals, and soft bioluminescent highlights, and precise vertical 9:16 framing without any text overlays.",
+    "prompt_model": "gemini-3.5-flash-lite"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "1_1",
+      "image_prompt": "A detailed 3D educational infographic vertical 9:16 shot of the deep sea ocean floor trench, featuring matte-textured porous deep-sea glass sponges with glowing micro-particles floating in the ambient dark water. The camera is positioned at a medium eye-level viewpoint, slowly zooming into the abyss. In the foreground, fine suspended particles drift; in the midground, a cluster of cylindrical sponge structures rises; in the background, steep trench walls fade into deep blue shadow. Simple, even explanatory lighting illuminates the scene uniformly with soft teal bioluminescence. Matte surfaces throughout with a restrained palette of dark blues and soft cyan highlights. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "क्या आपको पता है कि समुद्र की अथाह गहराइयों में रहने वाले स्पंज जीव",
+      "visual_description": "Dark deep sea trench with glowing particles and mysterious underwater trenches.",
+      "duration_seconds": 4.0,
+      "motion": "Slow zoom in"
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "1_2",
+      "image_prompt": "A close-up 3D isometric educational diagram vertical 9:16 shot of a deep-sea glass sponge filtering water, showing gentle ambient ocean currents rendered as smooth curved streamlines flowing past its porous walls. The camera maintains a tight close-up viewpoint, panning slowly to the right. In the foreground, microscopic water flow vectors curve around the sponge exterior; in the midground, the intricate lattice structure of the sponge is clearly visible; in the background, a clean gradient deep ocean backdrop. Simple even explanatory lighting casts soft shadows to emphasize texture. Matte surfaces with a restrained palette of muted blues and soft whites. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "पानी छानने की अपनी प्रक्रिया के दौरान ऊर्जा बचाने के लिए बाहरी धाराओं का उपयोग करते हैं?",
+      "visual_description": "Close up of a deep-sea glass sponge filtering water with gentle ambient ocean currents flowing past.",
+      "duration_seconds": 5.0,
+      "motion": "Pan right"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "2_1",
+      "image_prompt": "A 3D educational infographic interface representation vertical 9:16 shot depicting a scientific research publication layout with abstract geometric shapes representing academic journals and data sheets. The camera uses a static, straight-on medium viewpoint with a slow, steady zoom. In the foreground, abstract paper and journal node graphics float cleanly; in the midground, structured scientific data blocks are organized symmetrically; in the background, a flat clean matte dark blue plane. Simple, even explanatory lighting provides high clarity without glare. Matte surfaces with a restrained palette of deep navy blue, teal, and slate grey. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हाल ही में रॉयल सोसाइटी की पत्रिका प्रोसीडिंग्स बी में पब्लिश",
+      "visual_description": "Screenshot of the scientific research paper title and journal interface from Proceedings B of the Royal Society.",
+      "duration_seconds": 4.0,
+      "motion": "Static zoom"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "2_2",
+      "image_prompt": "A 3D educational infographic vertical 9:16 shot of an underwater research submarine equipped with soft scanning lights sweeping across a deep ocean floor sponge habitat. The camera is positioned at a wide angle, gently drifting forward. In the foreground, the sleek matte hull of the research vehicle; in the midground, diverse deep-sea sponge colonies resting on the benthic sediment; in the background, dark abyssal plains extending upward. Simple even explanatory lighting from the submarine headlamps uniformly highlights the terrain. Matte surfaces throughout with a restrained palette of muted blue, steel grey, and soft bioluminescent teal. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "एक शोध से यह दिलचस्प बात सामने आई है।",
+      "visual_description": "Underwater research submarine lights sweeping across the deep ocean floor habitat.",
+      "duration_seconds": 3.0,
+      "motion": "Gentle drift"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "3_1",
+      "image_prompt": "A 3D cutaway cross-section animation vertical 9:16 shot of specialized sponge cells functioning as biological pumps inside a porous sponge wall. The camera is positioned in an extreme close-up microscopic viewpoint, executing a slow forward zoom. In the foreground, cellular flagellar chambers actively moving water particles; in the midground, interconnected internal canals channeling fluid flow; in the background, a solid cutaway wall structure. Simple even explanatory lighting illuminates the cellular mechanics clearly. Matte surfaces with a restrained palette of soft turquoise, muted blue, and pale grey. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "स्पंज जीवों के पास विशेष कोशिकाएं होती हैं जो जैविक पंप की तरह काम करती हैं।",
+      "visual_description": "Microscopic view animation of sponge cells acting like biological pumps moving water particles.",
+      "duration_seconds": 5.0,
+      "motion": "Zoom in"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "3_2",
+      "image_prompt": "A 3D educational infographic vertical 9:16 shot of a tubular sponge structure in the deep ocean, illustrating smooth ambient water currents flowing effortlessly around its porous cylindrical walls. The camera angle is a medium-wide shot panning slowly to the left. In the foreground, transparent fluid stream lines curve past the sponge surface; in the midground, a tall tubular sponge stands upright; in the background, a clean dark blue oceanic gradient. Simple even explanatory lighting ensures all structural details are clearly visible. Matte surfaces with a restrained palette of muted blues and soft teals. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वैज्ञानिक लंबे समय से यह अनुमान लगाते रहे हैं कि इन जीवों की छिद्रयुक्त और नली जैसी बनावट बाहर बहने वाले पानी की प्राकृतिक धाराओं का फायदा उठा सकती है।",
+      "visual_description": "Tubular sponge structure in the deep ocean with ambient water currents flowing smoothly around its porous walls.",
+      "duration_seconds": 6.0,
+      "motion": "Pan left"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "4_1",
+      "image_prompt": "A 3D educational infographic diagram vertical 9:16 shot showing ocean currents passing over a porous sponge body and entering through tiny outer pores. The camera uses a medium isometric viewpoint with a smooth forward slide motion. In the foreground, animated directional flow arrows sweep across the outer boundary; in the midground, the detailed porous surface of the sponge absorbing fluid vectors; in the background, a clean minimal deep-sea backdrop. Simple even explanatory lighting highlights the fluid dynamics mechanics. Matte surfaces with a restrained palette of deep blue, cyan, and neutral grey. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस परिकल्पना के अनुसार जब समुद्र की बाहरी धाराएं इन छिद्रों के आसपास से गुजरती हैं",
+      "visual_description": "Animation showing ocean currents passing over porous sponge body and entering through tiny pores.",
+      "duration_seconds": 5.0,
+      "motion": "Forward slide"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "4_2",
+      "image_prompt": "A detailed 3D cutaway cross-section vertical 9:16 shot of water passing effortlessly through a deep-sea sponge structure, highlighting the induced flow process without external energy input. The camera is positioned at a medium-close viewpoint with a smooth zoom-out motion. In the foreground, internal fluid channels routing water upward; in the midground, the complete vertical sponge body cut in half; in the background, a dark blue benthic gradient. Simple even explanatory lighting clearly delineates internal pathways. Matte surfaces with a restrained palette of muted teals, dark blues, and soft white highlights. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "तो पानी बिना किसी अतिरिक्त ऊर्जा खर्च के उनके शरीर के भीतर से गुजरने लगता है। इस पूरी प्रक्रिया को प्रेरित प्रवाह कहा जाता है।",
+      "visual_description": "Detailed view of water passing effortlessly through a deep sea sponge structure, highlighting the induced flow process.",
+      "duration_seconds": 6.0,
+      "motion": "Smooth zoom out"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "5_1",
+      "image_prompt": "A wide 3D educational infographic vertical 9:16 shot of a deep-sea benthic ecosystem showcasing various marine organisms surviving under extreme conditions. The camera uses a wide eye-level viewpoint with a slow, continuous pan. In the foreground, rocky seabed details and small benthic organisms; in the midground, scattered sponge colonies and filter feeders; in the background, towering underwater trench walls fading into the dark water. Simple even explanatory lighting provides clear visibility across the entire scene. Matte surfaces with a restrained palette of deep navy, slate grey, and muted ocean blue. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "गहरे समुद्र में भोजन की तलाश और जीवित रहने के लिए ऊर्जा की एक-एक बूंद कीमती होती है।",
+      "visual_description": "Wide shot of deep sea benthic ecosystem with various organisms surviving in extreme conditions.",
+      "duration_seconds": 5.0,
+      "motion": "Slow pan"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "5_2",
+      "image_prompt": "A 3D educational infographic vertical 9:16 shot featuring analytical deep-sea data graphs and sponge response curves demonstrating energy minimization adjustments. The camera is set at a direct frontal viewpoint with a slow zoom into the data visualizations. In the foreground, clean mathematical curves and bar charts; in the midground, stylized 3D graphical representations of sponge metabolic activity; in the background, a matte dark blue scientific workspace grid. Simple even explanatory lighting ensures maximum legibility of the graphical elements. Matte surfaces with a restrained palette of dark blue, teal, and soft grey. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वैज्ञानिकों ने पाया कि ये जीव परिवेशीय धाराओं के बदलते ही अपनी कार्यप्रणाली में बदलाव करते हैं ताकि उनका ऊर्जा खर्च कम से कम हो सके।",
+      "visual_description": "Researchers analyzing deep sea data and sponge response graphs showing energy minimization adjustments.",
+      "duration_seconds": 6.0,
+      "motion": "Zoom in"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "6_1",
+      "image_prompt": "A stunning 3D educational infographic vertical 9:16 shot showcasing marine life adaptation with glowing deep-sea creatures and diverse sponge morphologies. The camera angle is a medium view panning right. In the foreground, delicate sponge structures and small bioluminescent nodes; in the midground, a diverse array of adapted deep-sea organisms; in the background, a deep ocean gradient. Simple even explanatory lighting evenly illuminates the biological forms. Matte surfaces with a restrained palette of rich deep blues, soft cyans, and muted teals. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हालांकि यह अभी एक परिकल्पना और प्रारंभिक शोध का हिस्सा है लेकिन यह समुद्री जीवों की अद्भुत अनुकूलन क्षमता को समझने में बेहद मददगार है।",
+      "visual_description": "Stunning marine life adaptation showcase with glowing deep sea creatures and diverse sponges.",
+      "duration_seconds": 6.0,
+      "motion": "Pan right"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "6_2",
+      "image_prompt": "A educational-style 3D educational infographic vertical 9:16 shot of deep blue ocean waters with soft ambient light filtering down from the distant upper surface. The camera is positioned at a low viewpoint looking upward, executing a slow zoom out. In the foreground, gentle upward-flowing water currents; in the midground, a vast open column of deep ocean water; in the background, a faint upper glow representing the ocean photic zone. Simple even explanatory lighting creates a serene, balanced atmosphere. Matte surfaces with a restrained palette of deep navy blue, soft azure, and pale teal. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "प्रकृति के ऐसे अनूठे रहस्यों को जानने के लिए विज्ञान से जुड़े रहें।",
+      "visual_description": "Cinematic shot of deep blue ocean waters with sunlight filtering down from the surface.",
+      "duration_seconds": 4.0,
+      "motion": "Slow zoom out"
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}
