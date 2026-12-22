@@ -14,7 +14,7 @@ The worker reconciles these five deterministic slots every five minutes:
 - 15:00
 - 20:00
 
-A unique date/slot key prevents duplicate enqueue when GitHub cron runs late or repeats.
+On the first activation day, only slots at or after the activation time are inserted (so the system does not try to replay that morning's missed slots); subsequent days get all five slots. A unique date/slot key prevents duplicate enqueue when GitHub cron runs late or repeats.
 A single Postgres advisory lock plus row locking claims only the oldest due item. A running
 production job blocks every later item. After production finishes—successfully or with a
 definitive failure—the database sets a one-hour cooldown. Failed items remain in history as
