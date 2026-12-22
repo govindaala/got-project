@@ -1,7 +1,7 @@
 # GOT Science Reel FIFO queue
 
 The queue is stored in the existing Supabase project `ogzrrejtjueeqfedtecv`. The migration
-`supabase/migrations/202612220001_got_fifo_reel_queue.sql` creates a private-to-service-role
+`supabase/migrations/20261222085507_got_fifo_reel_queue.sql` creates a private-to-service-role
 queue and worker-state row. It has already been applied to the connected project.
 
 ## Daily IST slots
