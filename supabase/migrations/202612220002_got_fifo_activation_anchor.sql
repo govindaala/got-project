@@ -20,7 +20,7 @@ begin
         ((p_day::text||' '||s.hhmm)::timestamp at time zone 'Asia/Kolkata')
  from (values ('0500'),('0800'),('1200'),('1500'),('2000')) s(hhmm)
  where p_day <> activation_day
-    or ((p_day::text||' '||s.hhmm)::timestamp at time zone 'Asia/Kolkata') >= activation
+    or ((p_day::text||' '||s.hhmm)::timestamp at time zone 'Asia/Kolkata') >= activation - interval '1 hour'
  on conflict(queue_id) do nothing;
  get diagnostics inserted_count=row_count;
  return inserted_count;
