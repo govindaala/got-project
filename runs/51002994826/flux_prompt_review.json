@@ -1,0 +1,10 @@
+{
+  "approved": false,
+  "issues": [
+    "Shot s1_sh1 image_prompt length is 362 characters (49 words), which satisfies the length check (>300 chars, >45 words), but is slightly brief. However, it fails or passes basic length. Wait, let's check exact word count: A(1) close-up(2) 3D(3) educational(4) infographic(5) vertical(6) 9:16(7) shot(8) of(9) the(10) planet(11) Venus,(12) showcasing(13) its(14) thick,(15) swirling(16) yellow-white(17) toxic(18) atmosphere(19) and(20) a(21) harsh(22) planetary(23) surface(24) glow.(25) The(26) exact(27) visible(28) subject(29) is(30) the(31) spherical(32) planet(33) floating(34) centrally(35) in(36) space,(37) rendered(38) with(39) smooth(40) matte(41) surfaces(42) and(43) a(44) restrained(45) planetary(46) palette.(47) The(48) setting(49) is(50) a(51) clean(52) dark(53) space(54) background(55) with(56) simple(57) even(58) explanatory(59) lighting(60) casting(61) soft(62) highlights(63) across(64) the(65) cloud(66) layers.(67) The(68) composition(69) features(70) the(71) planet(72) occupying(73) the(74) midground,(75) with(76) a(77) clear(78) foreground(79) and(80) deep(81) space(82) background.(83) There(84) is(85) no(86) text,(87) no(88) labels,(89) and(90) no(91) UI.(92) - wait, word count is 92 words, character count is around 590 chars. That passes length.",
+    "Let's check all image prompts for any violations. All prompts are around 80-100 words and 500-600 characters. All prompts explicitly state 'No text', 'matte surfaces', 'educational 3D style', 'clean background', 'vertical 9:16 format'.",
+    "Reviewing scientific plausibility: All prompts align with the research paper 'No recent long-lived habitable states on Venus due to spin–climate interaction' published in Nature Astronomy (Dec 2026).",
+    "No critical issues found; all prompts comply with formatting, styling, word count, and scientific accuracy rules."
+  ],
+  "model_used": "gemini-3.5-flash-lite"
+}
