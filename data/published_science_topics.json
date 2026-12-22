@@ -1050,6 +1050,19 @@
         "https://www.nature.com/articles/s41467-026-79627-x"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज",
+      "topic_category": "शुक्र ग्रह की घूर्णन गति और जलवायु का संबंध",
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch": "ग्रह विज्ञान",
+      "title": "क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज",
+      "selected_at": "2026-12-22T07:44:03.749640+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41550-026-03020-3"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
