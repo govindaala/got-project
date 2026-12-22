@@ -1,0 +1,368 @@
+{
+  "topic": "तूफानी हवाओं और चक्रवात के समय कैसे काम करती है सामाजिक सोच",
+  "title": "चक्रवात के समय लोग कैसे लेते हैं फैसले",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि भीषण चक्रवात आने से पहले लोगों के फैसले लेने के पीछे समाज की बहुत बड़ी भूमिका होती है? हाल ही में कम्युनिकेशंस अर्थ एंड एनवायरनमेंट जर्नल में छपे एक नए शोध में वैज्ञानिकों ने इस बात का खुलासा किया है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1527482797697-8795b05813fe?auto=format&fit=crop&w=800&q=80",
+      "shots": [
+        {
+          "shot_id": "s1_sh1",
+          "script_text": "क्या आपको पता है कि भीषण चक्रवात आने से पहले लोगों के फैसले लेने के पीछे समाज की बहुत बड़ी भूमिका होती है?",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A powerful tropical cyclone swirling violently over the ocean with dark storm clouds and rough waves.",
+          "search_queries": [
+            "severe tropical cyclone overhead",
+            "storm weather aerial view",
+            "ocean hurricane approaching coast"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5",
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "stormy ocean waves",
+            "dark weather clouds"
+          ],
+          "motion": "Zoom in slowly towards the center of the cyclone vortex",
+          "overlay_text": "चक्रवात और सामाजिक सोच"
+        },
+        {
+          "shot_id": "s1_sh2",
+          "script_text": "हाल ही में कम्युनिकेशंस अर्थ एंड एनवायरनमेंट जर्नल में छपे एक नए शोध में वैज्ञानिकों ने इस बात का खुलासा किया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Screenshot highlighting the scientific journal title Communications Earth and Environment featuring a study on tropical cyclones.",
+          "search_queries": [
+            "scientific journal research paper",
+            "Communications Earth Environment journal",
+            "academic study publication online"
+          ],
+          "preferred_sources": [
+            "Nature Portfolio",
+            "Unsplash",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "science research article",
+            "scientific report graphic"
+          ],
+          "motion": "Pan down across the abstract text of the research paper",
+          "overlay_text": "नया वैज्ञानिक शोध"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "severe tropical cyclone overhead",
+      "alternate_search_queries": [
+        "storm weather aerial view",
+        "ocean hurricane approaching coast"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "शोधकर्ताओं ने अमेरिका में दो हजार बीस से दो हजार बाईस के बीच आए तीन बड़े उष्णकटिबंधीय चक्रवातों से पहले चार हजार से अधिक वयस्कों का लगातार सर्वेक्षण किया। इस अध्ययन के दौरान वैज्ञानिकों ने यह समझने की कोशिश की कि लोग प्राकृतिक आपदाओं के समय खुद को सुरक्षित रखने के लिए व्यक्तिगत सुरक्षात्मक कदम क्यों और कैसे उठाते हैं।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80",
+      "shots": [
+        {
+          "shot_id": "s2_sh1",
+          "script_text": "शोधकर्ताओं ने अमेरिका में दो हजार बीस से दो हजार बाईस के बीच आए तीन बड़े उष्णकटिबंधीय चक्रवातों से पहले चार हजार से अधिक वयस्कों का लगातार सर्वेक्षण किया।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Data analysis graphics showing survey graphs and population statistics on digital screens.",
+          "search_queries": [
+            "demographic survey data analysis",
+            "population study statistics graph",
+            "research survey participants data"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "data analytics screen",
+            "research statistics display"
+          ],
+          "motion": "Slide right across survey data charts",
+          "overlay_text": "चार हजार से अधिक वयस्कों का सर्वेक्षण"
+        },
+        {
+          "shot_id": "s2_sh2",
+          "script_text": "इस अध्ययन के दौरान वैज्ञानिकों ने यह समझने की कोशिश की कि लोग प्राकृतिक आपदाओं के समय खुद को सुरक्षित रखने के लिए व्यक्तिगत सुरक्षात्मक कदम क्यों और कैसे उठाते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "People securing their homes with wooden boards and emergency supplies before a natural disaster.",
+          "search_queries": [
+            "family preparing for hurricane",
+            "disaster preparedness measures",
+            "securing home before storm"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "emergency preparedness",
+            "storm safety precautions"
+          ],
+          "motion": "Zoom in on family packing emergency kit",
+          "overlay_text": "सुरक्षात्मक कदम और फैसले"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "demographic survey data analysis",
+      "alternate_search_queries": [
+        "population study statistics graph",
+        "research survey participants data"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "शोध में सामने आया कि जो लोग चक्रवात के आने से पहले ज्यादा सामाजिक प्रभावों के संपर्क में आते हैं वे अधिक सुरक्षात्मक कदम उठाते हैं। इसका मतलब यह है कि जब लोग अपने आस-पास दूसरों को तैयारी करते हुए देखते हैं या उनसे जुड़ी चेतावनियों को सुनते हैं तो वे खुद भी ज्यादा सतर्क हो जाते हैं।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=800&q=80",
+      "shots": [
+        {
+          "shot_id": "s3_sh1",
+          "script_text": "शोध में सामने आया कि जो लोग चक्रवात के आने से पहले ज्यादा सामाजिक प्रभावों के संपर्क में आते हैं वे अधिक सुरक्षात्मक कदम उठाते हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Neighbors communicating and helping each other pack supplies in a neighborhood street during an emergency alert.",
+          "search_queries": [
+            "community helping each other storm",
+            "neighbors discussing emergency prep",
+            "people talking during crisis"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "community communication",
+            "people collaborating outdoors"
+          ],
+          "motion": "Pan across the interacting group of neighbors",
+          "overlay_text": "सामाजिक प्रभाव और तैयारी"
+        },
+        {
+          "shot_id": "s3_sh2",
+          "script_text": "इसका मतलब यह है कि जब लोग अपने आस-पास दूसरों को तैयारी करते हुए देखते हैं या उनसे जुड़ी चेतावनियों को सुनते हैं तो वे खुद भी ज्यादा सतर्क हो जाते हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Person looking at weather warning notifications on a smartphone while others pack bags in the background.",
+          "search_queries": [
+            "mobile emergency warning notification",
+            "person checking weather alert phone",
+            "community storm warning broadcast"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "smartphone emergency alert",
+            "weather warning screen"
+          ],
+          "motion": "Subtle zoom into smartphone screen showing alert",
+          "overlay_text": "दूसरों को देखकर सतर्क होना"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "community helping each other storm",
+      "alternate_search_queries": [
+        "neighbors discussing emergency prep",
+        "people talking during crisis"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "वैज्ञानिकों ने यह भी पाया कि यह संबंध सिर्फ एक समय का नहीं होता बल्कि जैसे-जैसे चक्रवात जमीन के करीब आता है वैसे-वैसे लोगों पर दूसरों के कार्यों का प्रभाव और अधिक मजबूत हो जाता है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80",
+      "shots": [
+        {
+          "shot_id": "s4_sh1",
+          "script_text": "वैज्ञानिकों ने यह भी पाया कि यह संबंध सिर्फ एक समय का नहीं होता बल्कि जैसे-जैसे चक्रवात जमीन के करीब आता है...",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Weather radar map showing a cyclone intensifying and moving closer to a coastline.",
+          "search_queries": [
+            "weather radar tracking cyclone landfall",
+            "hurricane approaching coast animation",
+            "storm tracking map satellite"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "radar map storm",
+            "satellite weather track"
+          ],
+          "motion": "Zoom in towards coastline on radar screen",
+          "overlay_text": "चक्रवात का तट के करीब आना"
+        },
+        {
+          "shot_id": "s4_sh2",
+          "script_text": "...वैसे-वैसे लोगों पर दूसरों के कार्यों का प्रभाव और अधिक मजबूत हो जाता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Group of residents coordinating evacuation steps together on a suburban street.",
+          "search_queries": [
+            "residents coordinating evacuation prep",
+            "neighborhood community response storm",
+            "people acting together crisis"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "community cooperation",
+            "people helping in emergency"
+          ],
+          "motion": "Pan left following community action",
+          "overlay_text": "मजबूत होता सामाजिक प्रभाव"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "weather radar tracking cyclone landfall",
+      "alternate_search_queries": [
+        "hurricane approaching coast animation",
+        "storm tracking map satellite"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इसका सरल अर्थ यह है कि आपदा के समय केवल सरकारी चेतावनी ही काफी नहीं होती बल्कि यह देखना भी बहुत मायने रखता है कि समाज और पड़ोसी किस तरह की प्रतिक्रिया दे रहे हैं। हालांकि इस शोध में यह भी स्पष्ट किया गया है कि सभी तरह के संदेश हर बार एक जैसा असर नहीं दिखाते।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80",
+      "shots": [
+        {
+          "shot_id": "s5_sh1",
+          "script_text": "इसका सरल अर्थ यह है कि आपदा के समय केवल सरकारी चेतावनी ही काफी नहीं होती बल्कि यह देखना भी बहुत मायने रखता है कि समाज और पड़ोसी किस तरह की प्रतिक्रिया दे रहे हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Government emergency broadcast on a television screen inside a living room with people watching.",
+          "search_queries": [
+            "emergency broadcast television news",
+            "people watching disaster news tv",
+            "government warning broadcast screen"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "news broadcast disaster",
+            "television weather alert"
+          ],
+          "motion": "Zoom in on TV screen displaying emergency bulletin",
+          "overlay_text": "सरकारी चेतावनी और समाज की प्रतिक्रिया"
+        },
+        {
+          "shot_id": "s5_sh2",
+          "script_text": "हालांकि इस शोध में यह भी स्पष्ट किया गया है कि सभी तरह के संदेश हर बार एक जैसा असर नहीं दिखाते।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Various information cards and warning icons showing mixed communication signals on a board.",
+          "search_queries": [
+            "mixed communication warning signals",
+            "different warning messages graphic",
+            "risk communication analysis board"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "information symbols graphic",
+            "warning message variation"
+          ],
+          "motion": "Slide up across notification icons",
+          "overlay_text": "संदेशों का अलग-अलग असर"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "emergency broadcast television news",
+      "alternate_search_queries": [
+        "people watching disaster news tv",
+        "government warning broadcast screen"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "इसलिए आपदा प्रबंधन अधिकारियों को अपने जोखिम संदेशों में इस बात को ध्यान में रखना चाहिए कि लोग अपने आस-पास के माहौल से किस प्रकार प्रेरित होते हैं। यह वैज्ञानिक अध्ययन हमें यह सिखाता है कि भीषण आपदाओं के समय मानवीय व्यवहार को समझने के लिए सामाजिक ताने-बाने का अध्ययन करना कितना जरूरी है ताकि समय रहते लोगों की जान बचाई जा सके।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80",
+      "shots": [
+        {
+          "shot_id": "s6_sh1",
+          "script_text": "इसलिए आपदा प्रबंधन अधिकारियों को अपने जोखिम संदेशों में इस बात को ध्यान में रखना चाहिए कि लोग अपने आस-पास के माहौल से किस प्रकार प्रेरित होते हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Emergency management officials planning risk communication strategies in a control room.",
+          "search_queries": [
+            "disaster management control room",
+            "emergency responders planning map",
+            "crisis management officials meeting"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "control room operations",
+            "emergency planners meeting"
+          ],
+          "motion": "Pan across officials working in command center",
+          "overlay_text": "आपदा प्रबंधन और जोखिम संदेश"
+        },
+        {
+          "shot_id": "s6_sh2",
+          "script_text": "यह वैज्ञानिक अध्ययन हमें यह सिखाता है कि भीषण आपदाओं के समय मानवीय व्यवहार को समझने के लिए सामाजिक ताने-बाने का अध्ययन करना कितना जरूरी है ताकि समय रहते लोगों की जान बचाई जा सके।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Rescued people smiling and safe after a storm, representing successful emergency response and human safety.",
+          "search_queries": [
+            "safe people after natural disaster",
+            "disaster survival community relief",
+            "rescued citizens safe outdoors"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "safe community members",
+            "disaster relief recovery"
+          ],
+          "motion": "Slow zoom in on relieved and safe citizens",
+          "overlay_text": "मानवीय व्यवहार और सुरक्षा"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "disaster management control room",
+      "alternate_search_queries": [
+        "emergency responders planning map",
+        "crisis management officials meeting"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "scientific journal research paper",
+    "family preparing for hurricane",
+    "mobile emergency warning notification",
+    "residents coordinating evacuation prep",
+    "mixed communication warning signals",
+    "safe people after natural disaster"
+  ],
+  "video_search_queries": [
+    "severe tropical cyclone overhead",
+    "demographic survey data analysis",
+    "community helping each other storm",
+    "weather radar tracking cyclone landfall",
+    "emergency broadcast television news",
+    "disaster management control room"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
