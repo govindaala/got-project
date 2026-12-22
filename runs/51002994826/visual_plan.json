@@ -1,0 +1,552 @@
+{
+  "topic": "शुक्र ग्रह की घूर्णन गति और जलवायु का संबंध",
+  "title": "क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि हमारे सौर मंडल का सबसे गर्म ग्रह शुक्र कभी पानी से भरा हो सकता था?",
+      "shots": [
+        {
+          "shot_id": "s1_sh1",
+          "script_text": "क्या आपको पता है कि हमारे सौर मंडल का सबसे गर्म ग्रह शुक्र",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Close-up cinematic panning shot of planet Venus showing its thick, swirling yellow-white toxic atmosphere and harsh surface glow.",
+          "search_queries": [
+            "planet Venus atmosphere rotation space",
+            "Venus surface heat glowing clouds"
+          ],
+          "preferred_sources": [
+            "NASA Solar System Exploration",
+            "ESA Venus Express"
+          ],
+          "fallback_queries": [
+            "Venus planet rotation animation",
+            "hot planet Venus space view"
+          ],
+          "motion": "Slow zoom in with gentle pan",
+          "overlay_text": "शुक्र ग्रह: सौर मंडल का सबसे गर्म ग्रह"
+        },
+        {
+          "shot_id": "s1_sh2",
+          "script_text": "कभी पानी से भरा हो सकता था?",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Concept art illustration showing an ancient, habitable Venus with vast liquid water oceans, blue skies, and white clouds.",
+          "search_queries": [
+            "ancient habitable Venus water ocean",
+            "primitive Venus with liquid water"
+          ],
+          "preferred_sources": [
+            "Nature Astronomy research visuals",
+            "NASA planetary science archives"
+          ],
+          "fallback_queries": [
+            "earth like ancient venus concept",
+            "ocean on venus concept art"
+          ],
+          "illustrative": true,
+          "motion": "Dynamic push in from outer space to ocean surface",
+          "overlay_text": "क्या कभी यहाँ पानी था?"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41550-026-03020-3"
+      ],
+      "asset_type": "video",
+      "search_query": "planet Venus atmosphere rotation space",
+      "alternate_search_queries": [
+        "Venus surface heat glowing clouds"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "नेचर एस्ट्रोनॉमी में पब्लिश हुई एक नई रिसर्च के मुताबिक यदि शुक्र ग्रह की घूमने की रफ्तार शुरू से धीमी होती और उस पर घने बादल छाए रहते तो इसकी सतह पर चार अरब साल तक तरल पानी टिक सकता था।",
+      "shots": [
+        {
+          "shot_id": "s2_sh1",
+          "script_text": "नेचर एस्ट्रोनॉमी में पब्लिश हुई एक नई रिसर्च के मुताबिक",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Screenshot overlay of the Nature Astronomy research paper title 'No recent long-lived habitable states on Venus due to spin–climate interaction'.",
+          "search_queries": [
+            "Nature Astronomy Venus paper title",
+            "scientific study publication Venus rotation"
+          ],
+          "preferred_sources": [
+            "Nature Astronomy"
+          ],
+          "fallback_queries": [
+            "Nature journal article screenshot",
+            "astronomy research paper page"
+          ],
+          "illustrative": false,
+          "motion": "Static zoom with subtle highlight box",
+          "overlay_text": "नेचर एस्ट्रोनॉमी रिसर्च (2026)"
+        },
+        {
+          "shot_id": "s2_sh2",
+          "script_text": "यदि शुक्र ग्रह की घूमने की रफ्तार शुरू से धीमी होती और उस पर घने बादल छाए रहते",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Scientific simulation video showing slow planetary rotation of Venus covered in thick, reflective white cloud layers.",
+          "search_queries": [
+            "slow rotating planet simulation clouds",
+            "Venus slow spin climate model"
+          ],
+          "preferred_sources": [
+            "Nature Astronomy supplementary media",
+            "ESA Science & Technology"
+          ],
+          "fallback_queries": [
+            "planet slow rotation animation",
+            "thick clouds planet rotation"
+          ],
+          "motion": "Smooth horizontal rotation tracking",
+          "overlay_text": "धीमी घूर्णन गति और घने बादल"
+        },
+        {
+          "shot_id": "s2_sh3",
+          "script_text": "तो इसकी सतह पर चार अरब साल तक तरल पानी टिक सकता था।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Digital concept art of stable blue oceans under a thick overcast sky on early Venus.",
+          "search_queries": [
+            "four billion years water on Venus",
+            "habitable ancient Venus simulation art"
+          ],
+          "preferred_sources": [
+            "Planetary Science Institute",
+            "NASA Ames Research Center"
+          ],
+          "fallback_queries": [
+            "ancient planet ocean landscape",
+            "stable liquid water on planet"
+          ],
+          "illustrative": true,
+          "motion": "Pan across simulated ancient coastline",
+          "overlay_text": "चार अरब साल तक टिक सकता था पानी"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41550-026-03020-3"
+      ],
+      "asset_type": "image",
+      "search_query": "Nature Astronomy Venus paper title",
+      "alternate_search_queries": [
+        "scientific study publication Venus rotation"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "वैज्ञानिकों ने एक ऐसा नया मॉडल तैयार किया है जो ग्रह के वायुमंडल और उसकी घूर्णन गति के आपसी मेल को समझता है।",
+      "shots": [
+        {
+          "shot_id": "s3_sh1",
+          "script_text": "वैज्ञानिकों ने एक ऐसा नया मॉडल तैयार किया है",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Advanced 3D scientific climate model animation displaying atmospheric data layers over a rotating planet.",
+          "search_queries": [
+            "atmospheric climate model 3D simulation",
+            "planetary atmosphere dynamics animation"
+          ],
+          "preferred_sources": [
+            "NASA Goddard Space Flight Center",
+            "Nature Climate Models"
+          ],
+          "fallback_queries": [
+            "scientific computer model graphics",
+            "climate simulation globe rotation"
+          ],
+          "motion": "Rotating 3D model view with data grid overlay",
+          "overlay_text": "नया जलवायु और घूर्णन मॉडल"
+        },
+        {
+          "shot_id": "s3_sh2",
+          "script_text": "जो ग्रह के वायुमंडल और उसकी घूर्णन गति के आपसी मेल को समझता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Infographic diagram depicting the coupling between atmospheric thermal tides and planetary spin rate.",
+          "search_queries": [
+            "atmosphere spin coupling diagram physics",
+            "thermal tide planetary rotation model"
+          ],
+          "preferred_sources": [
+            "Nature Astronomy figures",
+            "ESA Planetary Research"
+          ],
+          "fallback_queries": [
+            "climate and rotation interaction chart",
+            "atmospheric tide physics diagram"
+          ],
+          "illustrative": true,
+          "motion": "Zoom in on interaction arrows in diagram",
+          "overlay_text": "वायुमंडल और घूर्णन का आपसी मेल"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41550-026-03020-3"
+      ],
+      "asset_type": "video",
+      "search_query": "atmospheric climate model 3D simulation",
+      "alternate_search_queries": [
+        "planetary atmosphere dynamics animation"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इस परिकल्पना के अनुसार जब ग्रह पर रहने योग्य माहौल बनता है तो वहाँ चलने वाली तेज हवाएँ और थर्मल टाइड ग्रह की रफ्तार को तेज कर देती हैं।",
+      "shots": [
+        {
+          "shot_id": "s4_sh1",
+          "script_text": "इस परिकल्पना के अनुसार जब ग्रह पर रहने योग्य माहौल बनता है",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Concept art of a stable, temperate atmosphere on an Earth-like early Venus.",
+          "search_queries": [
+            "habitable climate conditions planet art",
+            "temperate planet atmosphere simulation"
+          ],
+          "preferred_sources": [
+            "NASA Astrobiology",
+            "Nature Astronomy"
+          ],
+          "fallback_queries": [
+            "habitable planet landscape concept",
+            "earth twin planet art"
+          ],
+          "illustrative": true,
+          "motion": "Gentle zoom out showing planetary horizon",
+          "overlay_text": "रहने योग्य माहौल का निर्माण"
+        },
+        {
+          "shot_id": "s4_sh2",
+          "script_text": "तो वहाँ चलने वाली तेज हवाएँ और थर्मल टाइड ग्रह की रफ्तार को तेज कर देती हैं।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Animation of fast atmospheric wind currents and thermal atmospheric tides accelerating planetary rotation speed.",
+          "search_queries": [
+            "atmospheric thermal tide animation planet",
+            "fast wind currents planet rotation physics"
+          ],
+          "preferred_sources": [
+            "ESA Space Science",
+            "NASA Scientific Visualization Studio"
+          ],
+          "fallback_queries": [
+            "wind storm planet atmosphere simulation",
+            "thermal tide atmosphere graphics"
+          ],
+          "motion": "Fast swirling wind vectors overlaying planet",
+          "overlay_text": "तेज हवाएँ और थर्मल टाइड"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41550-026-03020-3"
+      ],
+      "asset_type": "image",
+      "search_query": "habitable climate conditions planet art",
+      "alternate_search_queries": [
+        "temperate planet atmosphere simulation"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "तेज घूमने की वजह से बादलों का आवरण कम हो जाता है और सूरज की धूप सतह पर सीधे पहुँचकर ग्रीनहाउस प्रभाव को बहुत ज्यादा बढ़ा देती है।",
+      "shots": [
+        {
+          "shot_id": "s5_sh1",
+          "script_text": "तेज घूमने की वजह से बादलों का आवरण कम हो जाता है",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Simulation showing clouds thinning out as a planet's rotation rate increases rapidly.",
+          "search_queries": [
+            "planet cloud cover thinning rotation",
+            "rapid rotation weak cloud cover simulation"
+          ],
+          "preferred_sources": [
+            "Nature Astronomy model animations",
+            "NASA climate simulation"
+          ],
+          "fallback_queries": [
+            "clouds dispersing planet rotation",
+            "weather pattern planet speed animation"
+          ],
+          "motion": "Fast planet rotation with cloud dissolution effect",
+          "overlay_text": "बादलों का आवरण कम होना"
+        },
+        {
+          "shot_id": "s5_sh2",
+          "script_text": "और सूरज की धूप सतह पर सीधे पहुँचकर ग्रीनहाउस प्रभाव को बहुत ज्यादा बढ़ा देती है।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Infographic illustration showing solar radiation penetrating through thin clouds and trapping heat on a barren rocky surface (runaway greenhouse effect).",
+          "search_queries": [
+            "runaway greenhouse effect diagram planet",
+            "solar radiation trapped surface heat Venus"
+          ],
+          "preferred_sources": [
+            "NASA Climate Change Science",
+            "Nature Astronomy graphics"
+          ],
+          "fallback_queries": [
+            "greenhouse effect planetary heat trap",
+            "sunlight hitting rocky planet surface"
+          ],
+          "illustrative": true,
+          "motion": "Downward heat ray animation highlighting trapped thermal energy",
+          "overlay_text": "ग्रीनहाउस प्रभाव में भारी वृद्धि"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41550-026-03020-3"
+      ],
+      "asset_type": "video",
+      "search_query": "planet cloud cover thinning rotation",
+      "alternate_search_queries": [
+        "rapid rotation weak cloud cover simulation"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "मॉडल के नतीजे बताते हैं कि यदि शुक्र की शुरुआत धीमी घूर्णन गति से हुई होती तो भी यह अनुकूल स्थिति केवल तीस करोड़ साल तक ही टिक पाती।",
+      "shots": [
+        {
+          "shot_id": "s6_sh1",
+          "script_text": "मॉडल के नतीजे बताते हैं कि यदि शुक्र की शुरुआत धीमी घूर्णन गति से हुई होती",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Data plot graph from the research paper showing maximum habitable duration limits based on initial rotation rate.",
+          "search_queries": [
+            "habitable duration graph Venus model",
+            "scientific rotation rate habitability plot"
+          ],
+          "preferred_sources": [
+            "Nature Astronomy research data"
+          ],
+          "fallback_queries": [
+            "astronomy research chart data",
+            "planet evolution graph science"
+          ],
+          "illustrative": false,
+          "motion": "Slow pan across data graph curve",
+          "overlay_text": "मॉडल के नए नतीजे"
+        },
+        {
+          "shot_id": "s6_sh2",
+          "script_text": "तो भी यह अनुकूल स्थिति केवल तीस करोड़ साल तक ही टिक पाती।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Time-lapse style animation showing a countdown timer wrapping up a short 300-million-year green period on Venus.",
+          "search_queries": [
+            "three hundred million years timeline animation",
+            "planet climate shift time lapse"
+          ],
+          "preferred_sources": [
+            "Science animation archives",
+            "NASA planetary timeline"
+          ],
+          "fallback_queries": [
+            "geological timeline animation space",
+            "planet changing over millions of years"
+          ],
+          "motion": "Forward zoom with fading green to brown landscape",
+          "overlay_text": "केवल तीस करोड़ साल तक अनुकूल स्थिति"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41550-026-03020-3"
+      ],
+      "asset_type": "image",
+      "search_query": "habitable duration graph Venus model",
+      "alternate_search_queries": [
+        "scientific rotation rate habitability plot"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "इसके अलावा केवल वे ग्रह आधुनिक शुक्र जैसी धीमी गति तक पहुँच पाए जिनका शुरुआती घूर्णन काल चार दिन से ज्यादा लंबा था।",
+      "shots": [
+        {
+          "shot_id": "s7_sh1",
+          "script_text": "इसके अलावा केवल वे ग्रह आधुनिक शुक्र जैसी धीमी गति तक पहुँच पाए",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Comparative animation of planet rotation speeds showing extremely slow retro-grade spin reminiscent of modern Venus.",
+          "search_queries": [
+            "Venus slow retrograde rotation animation",
+            "planet rotation comparison space graphic"
+          ],
+          "preferred_sources": [
+            "NASA Solar System Simulator",
+            "ESA Venus rotation"
+          ],
+          "fallback_queries": [
+            "slow spin planet visualization",
+            "Venus rotation physics"
+          ],
+          "motion": "Side-by-side comparison pan",
+          "overlay_text": "आधुनिक शुक्र जैसी धीमी घूर्णन गति"
+        },
+        {
+          "shot_id": "s7_sh2",
+          "script_text": "जिनका शुरुआती घूर्णन काल चार दिन से ज्यादा लंबा था।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Infographic highlighting the threshold of 'four days initial rotation period' derived from the study.",
+          "search_queries": [
+            "four days initial rotation period Venus",
+            "planetary spin threshold astronomy chart"
+          ],
+          "preferred_sources": [
+            "Nature Astronomy research findings"
+          ],
+          "fallback_queries": [
+            "science rotation days infographic",
+            "astronomy data visualization"
+          ],
+          "illustrative": true,
+          "motion": "Static zoom on key metric callout",
+          "overlay_text": "शुरुआती घूर्णन काल: चार दिन से अधिक"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41550-026-03020-3"
+      ],
+      "asset_type": "video",
+      "search_query": "Venus slow retrograde rotation animation",
+      "alternate_search_queries": [
+        "planet rotation comparison space graphic"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "यह अध्ययन हमें यह समझने में मदद करता है कि आखिर क्यों शुक्र ग्रह आज एक बेहद गर्म और बंजर दुनिया बनकर रह गया है।",
+      "shots": [
+        {
+          "shot_id": "s8_sh1",
+          "script_text": "यह अध्ययन हमें यह समझने में मदद करता है",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "A comprehensive summary slide or graphical representation of the study's conclusions regarding Venus's climate evolution.",
+          "search_queries": [
+            "Venus habitability study summary graphic",
+            "planetary climate evolution research conclusion"
+          ],
+          "preferred_sources": [
+            "Nature Astronomy",
+            "ESA Science Media"
+          ],
+          "fallback_queries": [
+            "scientific study summary infographic",
+            "astronomy research conclusion slide"
+          ],
+          "illustrative": false,
+          "motion": "Smooth fade in with upward scroll",
+          "overlay_text": "नया वैज्ञानिक अध्ययन"
+        },
+        {
+          "shot_id": "s8_sh2",
+          "script_text": "कि आखिर क्यों शुक्र ग्रह आज एक बेहद गर्म और बंजर दुनिया बनकर रह गया है।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Cinematic high-resolution view of modern rocky Venus surface with glowing volcanic fissures and thick orange haze.",
+          "search_queries": [
+            "Venus rocky surface volcanic glow HDR",
+            "barren hot planet Venus landscape real"
+          ],
+          "preferred_sources": [
+            "NASA Magellan radar map visualization",
+            "ESA Venus Express archive"
+          ],
+          "fallback_queries": [
+            "Venus surface volcanic landscape animation",
+            "hot barren planet surface space"
+          ],
+          "motion": "Slow sweeping crane shot across harsh terrain",
+          "overlay_text": "गर्म और बंजर दुनिया: शुक्र ग्रह"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41550-026-03020-3"
+      ],
+      "asset_type": "image",
+      "search_query": "Venus habitability study summary graphic",
+      "alternate_search_queries": [
+        "planetary climate evolution research conclusion"
+      ]
+    }
+  ],
+  "caption": "क्या शुक्र ग्रह पर कभी जीवन पनप सकता था? जानिए वायुमंडल और घूर्णन गति के नए वैज्ञानिक खुलासे के बारे में। सरल हिंदी में विज्ञान की रोचक खबरें पढ़ने के लिए जुड़े रहें।",
+  "hashtags": [
+    "#शकरगरह",
+    "#अतरकषवजञन",
+    "#खगलवजञन",
+    "#VenusPlanet",
+    "#SpaceScience",
+    "#PlanetScience",
+    "#ScienceNews"
+  ],
+  "seo_keywords": [
+    "शुक्र ग्रह",
+    "ग्रह विज्ञान",
+    "वायुमंडल",
+    "घूर्णन गति",
+    "खगोल विज्ञान",
+    "Venus habitability",
+    "Space Science"
+  ],
+  "source_notes": "Nature Astronomy शोध पत्र के आधार पर शुक्र ग्रह की घूर्णन गति और जलवायु के बीच संबंध की व्याख्या।",
+  "source_urls": [
+    "https://www.nature.com/articles/s41550-026-03020-3"
+  ],
+  "visual_search_queries": [
+    "Venus planet atmosphere rotation space",
+    "ancient habitable Venus water ocean",
+    "Nature Astronomy Venus paper title",
+    "slow rotating planet simulation clouds",
+    "atmospheric climate model 3D simulation",
+    "habitable climate conditions planet art",
+    "runaway greenhouse effect diagram planet",
+    "habitable duration graph Venus model",
+    "Venus slow retrograde rotation animation",
+    "Venus rocky surface volcanic glow HDR"
+  ],
+  "science_branch_id": "natural_sciences",
+  "science_branch": "प्राकृतिक विज्ञान",
+  "science_subbranch": "ग्रह विज्ञान",
+  "model_used": "gemini-3.5-flash-lite",
+  "narration_word_count": 218,
+  "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "verdict": "The script is fully supported by the supplied research, accurately explains the findings without overstating uncertainties, and has a coherent and understandable Hindi narration.",
+    "model_used": "gemini-3.5-flash-lite"
+  },
+  "topic_history_recorded": true,
+  "image_search_queries": [
+    "ancient habitable Venus water ocean",
+    "Nature Astronomy Venus paper title",
+    "four billion years water on Venus",
+    "atmosphere spin coupling diagram physics",
+    "habitable climate conditions planet art",
+    "runaway greenhouse effect diagram planet",
+    "habitable duration graph Venus model",
+    "four days initial rotation period Venus",
+    "Venus habitability study summary graphic"
+  ],
+  "video_search_queries": [
+    "planet Venus atmosphere rotation space",
+    "slow rotating planet simulation clouds",
+    "atmospheric climate model 3D simulation",
+    "atmospheric thermal tide animation planet",
+    "planet cloud cover thinning rotation",
+    "three hundred million years timeline animation",
+    "Venus slow retrograde rotation animation",
+    "Venus rocky surface volcanic glow HDR"
+  ],
+  "fallback_search_queries": []
+}
