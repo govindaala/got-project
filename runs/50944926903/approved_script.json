@@ -1,0 +1,40 @@
+{
+  "topic": "network-science-directed-connectomics",
+  "title": "मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता",
+  "narration": "क्या आपको पता है कि हमारे दिमाग के भीतर सूचनाएं कैसे यात्रा करती हैं? हाल ही में विज्ञान की दुनिया में एक बहुत ही रोमांचक और नया शोध सामने आया है। वैज्ञानिकों ने मस्तिष्क के तंत्रिका तंत्र यानी कनेक्टोम के अध्ययन में एक बहुत बड़ी बात का पता लगाया है। अभी तक वैज्ञानिक यह मानते थे कि मस्तिष्क के नेटवर्क में संकेतों का बहाव दोनों दिशाओं में एक जैसा होता है। लेकिन नए शोध से यह बात पूरी तरह साफ हो गई है कि मस्तिष्क के भीतर संकेतों के बहने की एक तय दिशा होती है। इस अध्ययन के अनुसार मस्तिष्क के संवेदी हिस्सों से सिग्नल निकलकर एसोसिएशन कॉर्टेक्स की तरफ बढ़ते हैं। इसका मतलब यह है कि जानकारी का यह बहाव नीचे से ऊपर की एक खास दिशा में काम करता है। वैज्ञानिकों ने इस जटिल प्रक्रिया को समझने के लिए एक नया तरीका खोजा है। इस नए तरीके में संरचना और कार्य दोनों को एक साथ मिलाकर देखा गया है। इससे यह पता चलता है कि हमारे दिमाग के न्यूरॉन्स किस तरह आपस में जुड़े हुए हैं और कैसे सिग्नल एक जगह से दूसरी जगह तक पहुंचते हैं। इस खोज से आने वाले समय में तंत्रिका विज्ञान और मस्तिष्क की बीमारियों को समझने में बहुत बड़ी मदद मिलने वाली है।",
+  "caption": "मस्तिष्क के नेटवर्क में संकेतों का बहाव कैसे होता है? जानिए तंत्रिका विज्ञान की इस नई खोज के बारे में।",
+  "hashtags": [
+    "#ततरक_वजञन",
+    "#मसतषक",
+    "#वजञन",
+    "#कनकटमकस",
+    "#नवगशन",
+    "#सइस_नयज"
+  ],
+  "seo_keywords": [
+    "मस्तिष्क कनेक्टोमिक्स",
+    "तंत्रिका विज्ञान",
+    "मस्तिष्क के संकेत",
+    "ब्रेन नेटवर्क",
+    "वैज्ञानिक खोज"
+  ],
+  "source_notes": "Directed brain connectomics revealed by bicommunity structure, Science Advances, December 2026.",
+  "source_urls": [
+    "https://www.science.org/doi/10.1126/sciadv.aef9614"
+  ],
+  "visual_search_queries": [],
+  "science_branch_id": "formal_sciences",
+  "science_branch": "औपचारिक विज्ञान",
+  "science_subbranch": "नेटवर्क विज्ञान",
+  "model_used": "gemini-3.5-flash-lite",
+  "narration_word_count": 212,
+  "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "verdict": "The script accurately and faithfully represents the findings of the supplied Science Advances study on directed brain connectomics, answers the opening question clearly, maintains a coherent and understandable Hindi narration without overstating uncertainty, and avoids exaggeration in the title and caption.",
+    "model_used": "gemini-3.5-flash-lite"
+  },
+  "topic_history_recorded": true
+}
