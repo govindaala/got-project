@@ -1,0 +1,79 @@
+{
+  "result": {
+    "visual_style": "clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare.",
+    "continuity_guide": "Consistent pastel-toned matte educational 3D world with clay-like textures, soft diffuse studio lighting, and vertical 9:16 aspect ratio across all scenes.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot1",
+        "image_prompt": "A vertical 9:16 3D educational isometric infographic illustration showcasing a calm, minimalist green pasture environment with stylized farm cattle grazing gently on smooth pastel-green grass. The visible subject features clean matte surfaces, soft clay textures, and simple rounded geometrical shapes. The camera angle is an elevated isometric viewpoint with a slow zoom in toward the central cattle figure. The foreground displays smooth grassy hills, the midground holds the grazing cattle, and the background consists of soft rolling green slopes under an even, shadowless studio light. The color palette is restrained and matte, utilizing natural greens and earthy browns without any text, labels, or watermarks."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot2",
+        "image_prompt": "A vertical 9:16 3D educational infographic animation showing a simplified atmospheric interaction graphic positioned near stylized agricultural fields. The visible subject is a clean 3D isometric diagram of green pastures with subtle, abstract gas flow vectors floating upward. The camera is positioned at a medium-high angle executing a smooth pan to the right. The foreground features smooth low-poly terrain, the midground contains stylized crop rows, and the background is a clean solid neutral backdrop. The lighting is simple, even, and explanatory with no dramatic shadows. All surfaces are completely matte with a restrained color palette of soft greens, muted blues, and light grays, completely free of text or numbers."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot1",
+        "image_prompt": "A vertical 9:16 3D educational infographic scene depicting a stylized scientific research document model resting on a clean laboratory desk surface. The visible subject is an abstract 3D paper sheet icon with rendered geometric paragraph blocks and abstract chart icons representing a published academic paper. The camera angle is a top-down isometric view with a static zoom centered on the document. The foreground shows a smooth wooden desk texture, the midground features the abstract research paper model, and the background is a clean matte laboratory wall. The lighting is flat, even, and educational. The color palette is restrained with muted blues and whites, and there is an absolute absence of any readable text, letters, or numbers."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot2",
+        "image_prompt": "A vertical 9:16 3D educational cutaway cross-section of a modern agricultural science laboratory. The visible subject includes simplified matte 3D glassware, flasks, and a stylized fermentation chamber used for rumen studies. The camera is positioned at an eye-level isometric perspective with a smooth pan to the left. The foreground displays a clean lab bench, the midground contains colorful liquid-filled flasks and tubing, and the background shows minimalist laboratory shelving. The lighting is bright, even, and explanatory. All surfaces are matte with a restrained palette of soft blues, grays, and whites, completely devoid of any text, labels, or UI elements."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot1",
+        "image_prompt": "A vertical 9:16 3D educational illustrative scene showing animal feed components being inspected in a clean agricultural facility. The visible subject is a stylized hopper mixing fibrous green silage and grain pellets represented as smooth geometric shapes. The camera uses a close-up isometric viewpoint with a slow zoom in on the mixing vessel. The foreground features the rim of the stainless steel-style matte container, the midground shows mixed feed particles, and the background exhibits a clean facility wall. The lighting is even and shadowless. The color palette is restrained, featuring earthy tones and soft greens, with absolutely no text, numbers, or brand logos."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot2",
+        "image_prompt": "A vertical 9:16 3D educational infographic diagram featuring three distinct chemical additive icons represented as clean geometric molecular structures. The visible subject consists of three floating, interconnected 3D molecule models rendered in matte pastel colors. The camera angle is a centered front isometric view with a gentle fade-in effect. The foreground is empty, the midground contains the three distinct molecular node clusters, and the background is a solid matte neutral panel. The lighting is clean, bright, and shadowless. The color palette is restrained and scientific, using soft blues, oranges, and greens, entirely free of letters, chemical formulas, or labels."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot1",
+        "image_prompt": "A vertical 9:16 3D educational infographic view of researchers analyzing experimental data in a laboratory setting. The visible subject features stylized matte human figures observing a large minimalist holographic-style data screen displaying abstract line graphs. The camera is set at a medium isometric perspective with a smooth pan to the right. The foreground shows the edge of a lab workstation, the midground holds the figures and screen, and the background is a clean lab interior. The lighting is even and explanatory. The color palette is restrained with muted blues and grays, and there is no text, numbers, or UI elements present anywhere in the frame."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot2",
+        "image_prompt": "A vertical 9:16 3D educational chart graphic illustrating a time-based reduction trend over a six-hour period. The visible subject is an abstract 3D line graph curve sloping sharply downward on a clean grid surface. The camera angle is a slightly elevated isometric view with a slow zoom out. The foreground features the graph's starting coordinate, the midground shows the declining trend line, and the background is a clean matte educational panel. The lighting is flat and explanatory. The color palette is strictly restrained with soft blues and neutral grays, completely free of any numeric axes, scale markers, or text."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot1",
+        "image_prompt": "A vertical 9:16 3D educational infographic diagram detailing hydrogen dynamics and molecular interaction during fermentation. The visible subject includes stylized hydrogen atom spheres interacting with a larger nitrate molecule node via smooth connecting lines. The camera uses a medium isometric viewpoint with a smooth pan to the left. The foreground displays an abstract biochemical pathway line, the midground holds the interacting molecular structures, and the background is a neutral matte plane. The lighting is even and shadowless. The color palette is restrained and matte, using soft purples and teals, with zero text, symbols, or numerical labels."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot2",
+        "image_prompt": "A vertical 9:16 3D educational chart graphic highlighting a significant reduction percentage within a clean volumetric box layout. The visible subject is a stylized 3D bar chart showing a dramatic drop in gas volume represented by a low-profile bar compared to a reference marker. The camera is positioned at an isometric angle with a close zoom in. The foreground features the base grid, the midground holds the comparative 3D bars, and the background is a solid matte backdrop. The lighting is bright and even. The color palette is restrained, using soft greens and grays, completely free of percentages, numbers, letters, or grid lines."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_shot1",
+        "image_prompt": "A vertical 9:16 3D educational infographic landscape depicting healthy livestock in an eco-friendly sustainable farm environment. The visible subject includes minimalist stylized cattle resting peacefully on rolling green pastures dotted with simple low-poly trees. The camera angle is a wide isometric perspective with a slow pan to the right. The foreground displays smooth grassy terrain, the midground holds the cattle and green pastures, and the background features clean rolling hills under an even daylight simulation. The color palette is matte and restrained, using natural greens and soft browns, with no text or watermarks."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_shot2",
+        "image_prompt": "A vertical 9:16 3D educational illustration of a researcher reviewing notes and digital data inside a modern laboratory. The visible subject is a stylized matte human figure holding a clipboard near a glowing educational workstation. The camera angle is an eye-level isometric view with a static zoom. The foreground shows a clean desk surface, the midground features the thoughtful researcher figure, and the background displays minimalist laboratory equipment. The lighting is soft, even, and explanatory. The color palette is restrained and matte, utilizing muted blues and grays, completely devoid of any text, notes, or readable characters."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_shot1",
+        "image_prompt": "A vertical 9:16 3D educational close-up cutaway view of animal feed composition being examined under specialized laboratory illumination. The visible subject features layered feed particles, fiber strands, and mineral additives rendered as clean matte geometric shapes. The camera angle is a tight macro isometric view with a slow zoom in. The foreground shows detailed feed textures, the midground displays the layered mixture, and the background is a softly blurred lab surface. The lighting is clean, bright, and shadowless. The color palette is restrained, using earthy browns and greens, without any text, labels, or UI overlays."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_shot2",
+        "image_prompt": "A vertical 9:16 3D educational illustrative scene representing a bright, sustainable agricultural future with eco-friendly farming practices. The visible subject is a harmonious landscape combining lush green fields, stylized renewable energy elements, and healthy livestock in minimalist 3D clay style. The camera angle is a wide elevated isometric perspective with a smooth fade out. The foreground features rolling green pastures, the midground holds the sustainable farm structures, and the background consists of soft pastel hills under an even sky. The color palette is matte and restrained, using vibrant greens and soft blues, completely free of any text or symbols."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
