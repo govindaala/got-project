@@ -1,0 +1,810 @@
+{
+  "topic": "बटे हुए समूहों में विरोध की भावना कैसे कम करती है वैचारिक ध्रुवीकरण",
+  "title": "बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि जब समाज या समूह दो विरोधी पक्षों में बंट जाते हैं तो उनके बीच की खाई को कैसे पाटा जा सकता है?",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1573164713988-8665fc963095?w=800&auto=format&fit=crop&q=60"
+      ],
+      "shots": [
+        {
+          "shot_id": "s1_1",
+          "script_text": "क्या आप जानते हैं कि जब समाज या समूह दो विरोधी पक्षों में बंट जाते हैं",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Two opposing groups facing each other with tense body language, symbolizing social division.",
+          "search_queries": [
+            "divided groups argument concept",
+            "social polarization conflict visual",
+            "people arguing in groups"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "crowd disagreement split",
+            "conflicting opinions group"
+          ],
+          "motion": "zoom in",
+          "overlay_text": "बटे हुए समूह और विरोध"
+        },
+        {
+          "shot_id": "s1_2",
+          "script_text": "तो उनके बीच की खाई को कैसे पाटा जा सकता है?",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "An abstract graphic showing a bridge connecting two separated cliffs representing divided factions.",
+          "search_queries": [
+            "bridging divide concept art",
+            "resolving social conflict abstract",
+            "gap between two groups bridge"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "connecting divided sides",
+            "resolution bridge graphic"
+          ],
+          "motion": "pan right",
+          "overlay_text": "खाई को कैसे पाटें?"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "divided groups argument concept",
+      "alternate_search_queries": [
+        "social polarization conflict visual",
+        "people arguing in groups"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में व्यवहार विज्ञान के शोधकर्ताओं ने इस विषय पर एक दिलचस्प अध्ययन किया है।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&auto=format&fit=crop&q=60"
+      ],
+      "shots": [
+        {
+          "shot_id": "s2_1",
+          "script_text": "हाल ही में व्यवहार विज्ञान के शोधकर्ताओं ने",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Behavioral researchers analyzing data charts and network graphs on a digital screen.",
+          "search_queries": [
+            "behavioral science researchers lab",
+            "scientists analyzing data graphs",
+            "social research computer lab"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "researchers studying data",
+            "science lab analysis"
+          ],
+          "motion": "static",
+          "overlay_text": "व्यवहार विज्ञान का नया अध्ययन"
+        },
+        {
+          "shot_id": "s2_2",
+          "script_text": "इस विषय पर एक दिलचस्प अध्ययन किया है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Close-up of scientific papers and behavioral analytics charts with highlighted metrics.",
+          "search_queries": [
+            "scientific study papers analytics",
+            "research report data sheet",
+            "behavioral study document"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "research charts documents",
+            "scientific paper data"
+          ],
+          "motion": "zoom out",
+          "overlay_text": "दिलचस्प शोध परिणाम"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "behavioral science researchers lab",
+      "alternate_search_queries": [
+        "scientists analyzing data graphs",
+        "social research computer lab"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इस अध्ययन के अनुसार जब लोग हमेशा बहुमत की बात मानने के बजाय अपनी अलग राय या विरोध जताना शुरू करते हैं तो समूहों का ध्रुवीकरण कम होने लगता है।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&auto=format&fit=crop&q=60"
+      ],
+      "shots": [
+        {
+          "shot_id": "s3_1",
+          "script_text": "इस अध्ययन के अनुसार जब लोग हमेशा बहुमत की बात मानने के बजाय",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "A group of people sitting together in a conference room while one person looks hesitant to agree with the majority.",
+          "search_queries": [
+            "group consensus meeting office",
+            "people sitting in discussion",
+            "majority opinion debate room"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "meeting room discussion",
+            "group interaction seating"
+          ],
+          "motion": "pan left",
+          "overlay_text": "बहुमत की बात न मानना"
+        },
+        {
+          "shot_id": "s3_2",
+          "script_text": "अपनी अलग राय या विरोध जताना शुरू करते हैं",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "An individual raising their hand to express a dissenting opinion in a meeting setting.",
+          "search_queries": [
+            "person raising hand dissent opinion",
+            "expressing different view in meeting",
+            "anticonformity concept protest"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "unique opinion crowd",
+            "standing out in group"
+          ],
+          "motion": "zoom in",
+          "overlay_text": "अलग राय और विरोध"
+        },
+        {
+          "shot_id": "s3_3",
+          "script_text": "तो समूहों का ध्रुवीकरण कम होने लगता है।",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Network nodes merging closer together, illustrating reduction in polarization and dispersion.",
+          "search_queries": [
+            "network nodes converging animation",
+            "reducing polarization graphic",
+            "social network graph merging"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "data network convergence",
+            "nodes connecting closely"
+          ],
+          "motion": "static",
+          "overlay_text": "ध्रुवीकरण कम होना"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "group consensus meeting office",
+      "alternate_search_queries": [
+        "people sitting in discussion",
+        "majority opinion debate room"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "अक्सर ऐसा देखा जाता है कि जब दो विपरीत विचारों वाले समूह किसी गंभीर समस्या पर आपस में बहस करते हैं तो वे अपनी अपनी जिद्द पर अड़े रहते हैं।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1543269865-cbf427effbad?w=800&auto=format&fit=crop&q=60"
+      ],
+      "shots": [
+        {
+          "shot_id": "s4_1",
+          "script_text": "अक्सर ऐसा देखा जाता है कि जब दो विपरीत विचारों वाले समूह",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Two opposing factions arguing fiercely with animated gestures.",
+          "search_queries": [
+            "opposing factions arguing intensely",
+            "heated political debate conflict",
+            "people arguing angrily office"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "intense argument crowd",
+            "conflict between two sides"
+          ],
+          "motion": "zoom out",
+          "overlay_text": "विपरीत विचारों वाले समूह"
+        },
+        {
+          "shot_id": "s4_2",
+          "script_text": "किसी गंभीर समस्या पर आपस में बहस करते हैं तो वे अपनी अपनी जिद्द पर अड़े रहते हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Stubborn participants crossing arms and turning away from each other during a tense discussion.",
+          "search_queries": [
+            "stubborn argument people crossing arms",
+            "uncompromising negotiation deadlock",
+            "people refusing to agree conflict"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "stubborn disagreement conflict",
+            "deadlock discussion people"
+          ],
+          "motion": "pan right",
+          "overlay_text": "अपनी जिद पर अड़े रहना"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "opposing factions arguing intensely",
+      "alternate_search_queries": [
+        "heated political debate conflict",
+        "people arguing angrily office"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "ऐसी स्थिति में कोई भी बीच का रास्ता निकल पाना बहुत मुश्किल हो जाता है।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&auto=format&fit=crop&q=60"
+      ],
+      "shots": [
+        {
+          "shot_id": "s5_1",
+          "script_text": "ऐसी स्थिति में कोई भी बीच का रास्ता निकल पाना",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A deadlock situation where a brainstorming session fails to reach consensus on a whiteboard.",
+          "search_queries": [
+            "deadlock meeting whiteboard frustration",
+            "no consensus reached discussion",
+            "problem solving stalemate office"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "meeting impasse frustration",
+            "unresolved conflict discussion"
+          ],
+          "motion": "static",
+          "overlay_text": "बीच का रास्ता न निकलना"
+        },
+        {
+          "shot_id": "s5_2",
+          "script_text": "बहुत मुश्किल हो जाता है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "A confused person staring at a complex flowchart with dead ends.",
+          "search_queries": [
+            "confused person looking at complex chart",
+            "difficult problem solving stalemate",
+            "complex decision making impasse"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "difficult problem maze",
+            "complex puzzle deadlock"
+          ],
+          "motion": "zoom in",
+          "overlay_text": "मुश्किल स्थिति"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "deadlock meeting whiteboard frustration",
+      "alternate_search_queries": [
+        "no consensus reached discussion",
+        "problem solving stalemate office"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "इस नई परिकल्पना के तहत वैज्ञानिकों ने ऑनलाइन प्रयोग किए जिनमें एक सौ चौहत्तर समूहों के लोगों ने भाग लिया।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&auto=format&fit=crop&q=60"
+      ],
+      "shots": [
+        {
+          "shot_id": "s6_1",
+          "script_text": "इस नई परिकल्पना के तहत वैज्ञानिकों ने ऑनलाइन प्रयोग किए",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Participants interacting through online video conference screens and digital survey interfaces.",
+          "search_queries": [
+            "online experiment participants study",
+            "digital research survey platform",
+            "virtual group experiment computer"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "online study participants",
+            "virtual conference experiment"
+          ],
+          "motion": "pan left",
+          "overlay_text": "ऑनलाइन प्रयोग"
+        },
+        {
+          "shot_id": "s6_2",
+          "script_text": "जिन्हें एक सौ चौहत्तर समूहों के लोगों ने भाग लिया।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Data dashboard showing participant counts and group statistics totaling one hundred seventy-four groups.",
+          "search_queries": [
+            "research statistics data dashboard 174 groups",
+            "study participant metrics graph",
+            "online experiment data analysis"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "research statistics screen",
+            "experimental data metrics"
+          ],
+          "motion": "zoom out",
+          "overlay_text": "१७४ समूहों की भागीदारी"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "online experiment participants study",
+      "alternate_search_queries": [
+        "digital research survey platform",
+        "virtual group experiment computer"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "इन सभी प्रतिभागियों को एक काल्पनिक पड़ोसी विवाद पर अपने विचार रखने थे। इस विवाद में दो अतिवादी समाधान थे और एक मध्यम मार्ग भी मौजूद था।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&auto=format&fit=crop&q=60"
+      ],
+      "shots": [
+        {
+          "shot_id": "s7_1",
+          "script_text": "इन सभी प्रतिभागियों को एक काल्पनिक पड़ोसी विवाद पर अपने विचार रखने थे।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "People typing responses on keyboards and tablet screens for a decision-making task.",
+          "search_queries": [
+            "people typing survey responses keyboard",
+            "online questionnaire interactive task",
+            "participants giving opinions laptop"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "typing survey answers",
+            "digital questionnaire interface"
+          ],
+          "motion": "static",
+          "overlay_text": "काल्पनिक पड़ोसी विवाद"
+        },
+        {
+          "shot_id": "s7_2",
+          "script_text": "इस विवाद में दो अतिवादी समाधान थे और एक मध्यम मार्ग भी मौजूद था।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Infographic diagram illustrating two extreme options and one central middle-ground option.",
+          "search_queries": [
+            "three options decision tree diagram",
+            "extreme solutions middle ground graphic",
+            "choice diagram options flowchart"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "decision options infographic",
+            "choices diagram chart"
+          ],
+          "motion": "pan right",
+          "overlay_text": "अतिवादी और मध्यम मार्ग"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "people typing survey responses keyboard",
+      "alternate_search_queries": [
+        "online questionnaire interactive task",
+        "participants giving opinions laptop"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "वैज्ञानिकों ने कुछ प्रतिभागियों को यह सुझाव दिया कि वे बहुमत के दबाव में न आएं और अपनी स्वतंत्र या अलग राय खुलकर सामने रखें।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&auto=format&fit=crop&q=60"
+      ],
+      "shots": [
+        {
+          "shot_id": "s8_1",
+          "script_text": "वैज्ञानिकों ने कुछ प्रतिभागियों को यह सुझाव दिया कि वे बहुमत के दबाव में न आएं",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "A researcher giving prompt instructions on a computer monitor to study participants.",
+          "search_queries": [
+            "researcher giving instructions online study",
+            "prompting participants experiment screen",
+            "guidance message computer interface"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "online research prompt",
+            "experiment instructions screen"
+          ],
+          "motion": "zoom in",
+          "overlay_text": "बहुमत के दबाव में न आएं"
+        },
+        {
+          "shot_id": "s8_2",
+          "script_text": "और अपनी स्वतंत्र या अलग राय खुलकर सामने रखें।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "An individual confidently sharing a unique perspective during a virtual meeting.",
+          "search_queries": [
+            "person expressing independent opinion meeting",
+            "confident speaker sharing unique idea",
+            "anticonformity encouragement graphic"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "expressing independent view",
+            "sharing unique perspective"
+          ],
+          "motion": "pan left",
+          "overlay_text": "स्वतंत्र राय रखना"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "researcher giving instructions online study",
+      "alternate_search_queries": [
+        "prompting participants experiment screen",
+        "guidance message computer interface"
+      ]
+    },
+    {
+      "scene_no": 9,
+      "narration_excerpt": "इसके परिणाम यह बताते हैं कि जब लोगों ने समूह के दबाव के खिलाफ जाकर अपनी बात रखी तो मध्य मार्ग के प्रति समर्थन बढ़ने लगा।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=800&auto=format&fit=crop&q=60"
+      ],
+      "shots": [
+        {
+          "shot_id": "s9_1",
+          "script_text": "इसके परिणाम यह बताते हैं कि जब लोगों ने समूह के दबाव के खिलाफ जाकर अपनी बात रखी",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Bar charts and graphs showing a sharp rise in consensus metrics following anticonformity prompts.",
+          "search_queries": [
+            "bar chart rising data statistics",
+            "research results graph increasing",
+            "statistical analysis growth metrics"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "chart showing growth",
+            "data analytics upward trend"
+          ],
+          "motion": "zoom out",
+          "overlay_text": "समूह दबाव के खिलाफ बात"
+        },
+        {
+          "shot_id": "s9_2",
+          "script_text": "तो मध्य मार्ग के प्रति समर्थन बढ़ने लगा।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A balanced scale graphic tipping toward the center, representing middle-ground consensus.",
+          "search_queries": [
+            "balanced scale middle ground consensus",
+            "scale tipping to center graphic",
+            "compromise balance scale concept"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "balance scale concept",
+            "middle ground consensus"
+          ],
+          "motion": "static",
+          "overlay_text": "मध्य मार्ग का समर्थन"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "bar chart rising data statistics",
+      "alternate_search_queries": [
+        "research results graph increasing",
+        "statistical analysis growth metrics"
+      ]
+    },
+    {
+      "scene_no": 10,
+      "narration_excerpt": "इसके विपरीत सिर्फ आमने सामने की तीखी बहस से अक्सर लोग अपनी पुरानी राय पर ही टिके रहते हैं और समाधान नहीं निकल पाता है।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&auto=format&fit=crop&q=60"
+      ],
+      "shots": [
+        {
+          "shot_id": "s10_1",
+          "script_text": "इसके विपरीत सिर्फ आमने सामने की तीखी बहस से",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Two people facing each other in a heated disagreement, showing no progress.",
+          "search_queries": [
+            "heated face to face argument people",
+            "intense direct conflict discussion",
+            "people arguing face to face office"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "direct argument conflict",
+            "people debating angrily"
+          ],
+          "motion": "pan right",
+          "overlay_text": "तीखी आमने-सामने की बहस"
+        },
+        {
+          "shot_id": "s10_2",
+          "script_text": "अक्सर लोग अपनी पुरानी राय पर ही टिके रहते हैं और समाधान नहीं निकल पाता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "A closed loop graphic or roadblock icon representing unchanging opinions and lack of solutions.",
+          "search_queries": [
+            "roadblock deadlock concept icon",
+            "inflexible opinions closed loop graphic",
+            "no solution deadlock symbol"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "deadlock roadblock graphic",
+            "inflexible mindset concept"
+          ],
+          "motion": "zoom in",
+          "overlay_text": "पुरानी राय पर टिके रहना"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "heated face to face argument people",
+      "alternate_search_queries": [
+        "intense direct conflict discussion",
+        "people arguing face to face office"
+      ]
+    },
+    {
+      "scene_no": 11,
+      "narration_excerpt": "हालांकि यह शोध अभी शुरुआती दौर के कम्प्यूटेशनल मॉडल्स और प्रायोगिक डेटा पर आधारित है इसलिए इसे हर सामाजिक स्थिति का अचूक नियम नहीं माना जा सकता है।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&auto=format&fit=crop&q=60"
+      ],
+      "shots": [
+        {
+          "shot_id": "s11_1",
+          "script_text": "हालांकि यह शोध अभी शुरुआती दौर के कम्प्यूटेशनल मॉडल्स और प्रायोगिक डेटा पर आधारित है",
+          "duration_seconds": 5.5,
+          "asset_type": "video",
+          "visual_description": "Computer screen showing complex computational simulation models running neural network algorithms.",
+          "search_queries": [
+            "computational model simulation screen",
+            "scientific computer modeling data",
+            "algorithm simulation graphs data"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "computational simulation data",
+            "science models running"
+          ],
+          "motion": "static",
+          "overlay_text": "कम्प्यूटेशनल मॉडल्स"
+        },
+        {
+          "shot_id": "s11_2",
+          "script_text": "इसलिए इसे हर सामाजिक स्थिति का अचूक नियम नहीं माना जा सकता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "A cautionary scientific disclaimer icon or text overlay on a research data dashboard.",
+          "search_queries": [
+            "scientific disclaimer research caveat graphic",
+            "cautionary data analysis report",
+            "preliminary research data warning"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "research caveat icon",
+            "preliminary study notice"
+          ],
+          "motion": "pan left",
+          "overlay_text": "शुरुआती शोध सीमाएं"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "computational model simulation screen",
+      "alternate_search_queries": [
+        "scientific computer modeling data",
+        "algorithm simulation graphs data"
+      ]
+    },
+    {
+      "scene_no": 12,
+      "narration_excerpt": "फिर भी यह निष्कर्ष हमें यह सोचने पर मजबूर करता है कि कभी कभी असहमत होना और लीक से हटकर सोचना समाज में आपसी दूरियां मिटाने का एक बड़ा जरिया बन सकता है।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&auto=format&fit=crop&q=60"
+      ],
+      "shots": [
+        {
+          "shot_id": "s12_1",
+          "script_text": "फिर भी यह निष्कर्ष हमें यह सोचने पर मजबूर करता है कि कभी कभी असहमत होना",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Thoughtful individuals in a diverse group looking up with reflective expressions.",
+          "search_queries": [
+            "thoughtful diverse people reflecting group",
+            "people thinking deeply about problem",
+            "reflective expressions discussion group"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "thoughtful group discussion",
+            "people reflecting ideas"
+          ],
+          "motion": "zoom out",
+          "overlay_text": "असहमत होना और सोचना"
+        },
+        {
+          "shot_id": "s12_2",
+          "script_text": "और लीक से हटकर सोचना समाज में आपसी दूरियां मिटाने का एक बड़ा जरिया बन सकता है।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "A diverse community of people smiling and shaking hands, representing harmony and reduced social distance.",
+          "search_queries": [
+            "diverse community harmony handshake unity",
+            "people smiling together society connection",
+            "reducing social distance community"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "community unity harmony",
+            "people connecting together"
+          ],
+          "motion": "pan right",
+          "overlay_text": "आपसी दूरियां मिटाना"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "thoughtful diverse people reflecting group",
+      "alternate_search_queries": [
+        "people thinking deeply about problem",
+        "reflective expressions discussion group"
+      ]
+    }
+  ],
+  "caption": "बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण। जानिए कैसे अलग राय रखने से सुलझ सकते हैं बड़े विवाद। विज्ञान और समाज से जुड़े ऐसे ही रोचक तथ्यों के लिए जुड़े रहें। आप इस बारे में क्या सोचते हैं? नीचे कमेंट में बताएं।",
+  "hashtags": [
+    "#SocialBehavior",
+    "#Psychology",
+    "#ScienceNews",
+    "#BehavioralScience",
+    "#Society",
+    "#Research",
+    "#विज्ञान",
+    "#व्यवहार_विज्ञान"
+  ],
+  "seo_keywords": [
+    "ध्रुवीकरण",
+    "व्यवहार विज्ञान",
+    "सामाजिक मनोविज्ञान",
+    "समूह चर्चा",
+    "सामाजिक शोध",
+    "polarized groups",
+    "social behavior research"
+  ],
+  "source_notes": "Study tested the effect of encouraging anticonformity on reducing polarization in divided groups using online group experiments with human participants.",
+  "source_urls": [
+    "https://arxiv.org/abs/2612.34333"
+  ],
+  "visual_search_queries": [
+    "divided groups argument concept",
+    "behavioral science researchers lab",
+    "network nodes converging animation",
+    "online experiment participants study"
+  ],
+  "science_branch_id": "social_behavioral_sciences",
+  "science_branch": "सामाजिक एवं व्यवहार विज्ञान",
+  "science_subbranch": "व्यवहार विज्ञान",
+  "model_used": "gemini-3.5-flash-lite",
+  "narration_word_count": 302,
+  "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "verdict": "The script accurately reflects the supplied research on anticonformity reducing polarization, includes proper scientific caution, answers the opening question based on the text, and contains no unsupported claims.",
+    "model_used": "gemini-3.5-flash-lite"
+  },
+  "topic_history_recorded": true,
+  "image_search_queries": [
+    "bridging divide concept art",
+    "scientific study papers analytics",
+    "person raising hand dissent opinion",
+    "stubborn argument people crossing arms",
+    "confused person looking at complex chart",
+    "research statistics data dashboard 174 groups",
+    "three options decision tree diagram",
+    "person expressing independent opinion meeting",
+    "balanced scale middle ground consensus",
+    "roadblock deadlock concept icon",
+    "scientific disclaimer research caveat graphic",
+    "diverse community harmony handshake unity"
+  ],
+  "video_search_queries": [
+    "divided groups argument concept",
+    "behavioral science researchers lab",
+    "group consensus meeting office",
+    "network nodes converging animation",
+    "opposing factions arguing intensely",
+    "deadlock meeting whiteboard frustration",
+    "online experiment participants study",
+    "people typing survey responses keyboard",
+    "researcher giving instructions online study",
+    "bar chart rising data statistics",
+    "heated face to face argument people",
+    "computational model simulation screen",
+    "thoughtful diverse people reflecting group"
+  ],
+  "fallback_search_queries": []
+}
