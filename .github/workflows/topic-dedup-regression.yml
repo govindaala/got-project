@@ -1,0 +1,22 @@
+name: Science topic deduplication regression tests
+on:
+  pull_request:
+    paths:
+      - 'z_image_base_pipeline.py'
+      - 'tests/test_automatic_reliability.py'
+      - '.github/workflows/topic-dedup-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  topic-dedup-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile research pipeline
+        run: python -m py_compile z_image_base_pipeline.py
+      - name: Run focused regression tests
+        run: python -m unittest tests.test_automatic_reliability -v
