@@ -1,0 +1,426 @@
+{
+  "topic": "मस्तिष्क की नई खोज: वीआईपी न्यूरॉन्स का कमाल",
+  "title": "नई जगहों पर कैसे काम करता है हमारा दिमाग, वैज्ञानिकों ने खोजा न्यूरॉन्स का राज",
+  "aspect_ratio": "9:16",
+  "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+  "science_subbranch": "मस्तिष्क अनुसंधान",
+  "source_urls": [
+    "https://www.nature.com/articles/s41467-026-81288-9"
+  ],
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि जब आप किसी बिल्कुल नई जगह पर कदम रखते हैं तो आपका दिमाग उस जगह का नक्शा कैसे तैयार करता है? हाल ही में हुए एक वैज्ञानिक शोध से इस बात का बेहद दिलचस्प खुलासा हुआ है।",
+      "article_screenshot_collage": {
+        "title": "VIP interneurons control hippocampal place cell remapping",
+        "journal": "Nature Communications",
+        "publication_date": "21 December 2026",
+        "search_query": "Nature Communications VIP interneurons hippocampal place cell remapping title screenshot"
+      },
+      "shots": [
+        {
+          "shot_id": "scene_1_shot_1",
+          "script_text": "क्या आप जानते हैं कि जब आप किसी बिल्कुल नई जगह पर कदम रखते हैं तो आपका दिमाग उस जगह का नक्शा कैसे तैयार करता है?",
+          "duration_seconds": 6.0,
+          "asset_type": "video",
+          "visual_description": "First-person POV walking into an unfamiliar modern futuristic city plaza, looking around curiously while a digital spatial grid overlays the surrounding architecture.",
+          "search_queries": [
+            "person walking unfamiliar city spatial grid",
+            "first person perspective exploring new place",
+            "brain spatial mapping visual concept"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "walking in unknown location POV",
+            "human brain mapping environment"
+          ],
+          "motion": "Forward tracking shot with slight handheld movement",
+          "overlay_text": "नई जगह = नया दिमाग का नक्शा?",
+          "illustrative": true
+        },
+        {
+          "shot_id": "scene_1_shot_2",
+          "script_text": "हाल ही में हुए एक वैज्ञानिक शोध से इस बात का बेहद दिलचस्प खुलासा हुआ है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "3D render of human brain glowing with active neural pathways, transitioning into the Nature Communications paper banner headline.",
+          "search_queries": [
+            "human brain glowing active neural pathways",
+            "nature communications research paper banner",
+            "3D neuroscience brain mapping graphic"
+          ],
+          "preferred_sources": [
+            "Nature Publishing Group",
+            "Science Photo Library",
+            "BioRender"
+          ],
+          "fallback_queries": [
+            "glowing brain neural network",
+            "scientific study brain discovery graphic"
+          ],
+          "motion": "Slow zoom into active hippocampus region",
+          "overlay_text": "Nature Communications 2026 Research",
+          "illustrative": false
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "person walking unfamiliar city spatial grid",
+      "alternate_search_queries": [
+        "first person perspective exploring new place",
+        "brain spatial mapping visual concept"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "शोधकर्ताओं ने पाया है कि हमारे दिमाग में कुछ खास तरह के न्यूरॉन्स होते हैं जिन्हें वीआईपी न्यूरॉन्स कहा जाता है। ये न्यूरॉन्स तब बहुत सक्रिय हो जाते हैं जब हम किसी अनजान और नए माहौल में होते हैं।",
+      "article_screenshot_collage": {
+        "title": "VIP-expressing interneurons key regulators",
+        "journal": "Nature Communications",
+        "publication_date": "21 December 2026",
+        "search_query": "VIP interneurons brain microscopy fluorescent imaging"
+      },
+      "shots": [
+        {
+          "shot_id": "scene_2_shot_1",
+          "script_text": "शोधकर्ताओं ने पाया है कि हमारे दिमाग में कुछ खास तरह के न्यूरॉन्स होते हैं जिन्हें वीआईपी न्यूरॉन्स कहा जाता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Microscopic cellular animation showing fluorescently tagged VIP interneurons brightly lighting up green among dense neural networks.",
+          "search_queries": [
+            "VIP interneurons fluorescent microscopy animation",
+            "glowing green neurons synaptic network",
+            "hippocampal interneurons brain microcircuit"
+          ],
+          "preferred_sources": [
+            "Science Photo Library",
+            "Nature Neuroscience Lab Assets",
+            "Pexels Science"
+          ],
+          "fallback_queries": [
+            "glowing brain cell close up",
+            "interneuron fluorescence microscope video"
+          ],
+          "motion": "Smooth camera pan across glowing interneuron cluster",
+          "overlay_text": "VIP न्यूरॉन्स (VIP Interneurons)",
+          "illustrative": true
+        },
+        {
+          "shot_id": "scene_2_shot_2",
+          "script_text": "ये न्यूरॉन्स तब बहुत सक्रिय हो जाते हैं जब हम किसी अनजान और नए माहौल में होते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "High-speed calcium imaging animation showing rapid burst firing of VIP neurons when entering a novel spatial environment.",
+          "search_queries": [
+            "calcium imaging neuron firing novel environment",
+            "neural activity spike novel spatial stimulus",
+            "VIP neuron excitation brain video"
+          ],
+          "preferred_sources": [
+            "BioRender",
+            "Wellcome Collection",
+            "Getty Images Science"
+          ],
+          "fallback_queries": [
+            "brain cells flashing electrical impulses",
+            "neuron spike response animation"
+          ],
+          "motion": "Dynamic burst zoom matching fluorescence signal spikes",
+          "overlay_text": "नए माहौल में उच्च सक्रियता!",
+          "illustrative": true
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "VIP interneurons fluorescent microscopy animation",
+      "alternate_search_queries": [
+        "glowing green neurons synaptic network",
+        "hippocampal interneurons brain microcircuit"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "चूहों पर वर्चुअल रियलिटी तकनीक की मदद से किए गए इस अध्ययन में यह देखा गया कि जब नया माहौल सामने आता है तो वीआईपी न्यूरॉन्स की गतिविधि अचानक तेज हो जाती है।",
+      "article_screenshot_collage": {
+        "title": "All-optical methods in mice navigating virtual reality",
+        "journal": "Nature Communications",
+        "publication_date": "21 December 2026",
+        "search_query": "mouse virtual reality head fixed place cell recording laboratory setup"
+      },
+      "shots": [
+        {
+          "shot_id": "scene_3_shot_1",
+          "script_text": "चूहों पर वर्चुअल रियलिटी तकनीक की मदद से किए गए इस अध्ययन में यह देखा गया",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Laboratory setup footage of a mouse on a spherical treadmill navigating a 360-degree virtual reality environment while undergoing two-photon calcium imaging.",
+          "search_queries": [
+            "mouse virtual reality spherical treadmill experiment",
+            "two photon imaging mouse VR navigation lab",
+            "head fixed mouse navigating virtual corridor"
+          ],
+          "preferred_sources": [
+            "Nature Video",
+            "Max Planck Institute Neuroscience",
+            "Kavli Institute Lab Footage"
+          ],
+          "fallback_queries": [
+            "mouse VR treadmill laboratory research",
+            "neuroscience mouse virtual environment"
+          ],
+          "motion": "Static side profile shot with focus on VR screen reflections",
+          "overlay_text": "वर्चुअल रियलिटी (VR) में प्रयोग",
+          "illustrative": false
+        },
+        {
+          "shot_id": "scene_3_shot_2",
+          "script_text": "कि जब नया माहौल सामने आता है तो वीआईपी न्यूरॉन्स की गतिविधि अचानक तेज हो जाती है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Graphs showing a sharp transient peak in VIP interneuron calcium signal during transition from familiar VR track to novel VR track.",
+          "search_queries": [
+            "VIP neuron transient disinhibition novel environment graph",
+            "hippocampal calcium signal peak novel track",
+            "place cell remapping graph nature communications"
+          ],
+          "preferred_sources": [
+            "Nature Communications Article Figures",
+            "BioRender",
+            "Academic Paper Diagram"
+          ],
+          "fallback_queries": [
+            "neuroscience signal spike chart",
+            "VIP cell activity graph"
+          ],
+          "motion": "Slow vertical push down following the graph line spike",
+          "overlay_text": "गतिविधि में अचानक तेज़ी (Transient Spike)",
+          "illustrative": false
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "mouse virtual reality spherical treadmill experiment",
+      "alternate_search_queries": [
+        "two photon imaging mouse VR navigation lab",
+        "head fixed mouse navigating virtual corridor"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "यह तेजी मस्तिष्क की हिप्पोकैम्पस कोशिकाओं को बहुत तेजी से नए स्थान का नक्शा बनाने में मदद करती है। इस प्रक्रिया को वैज्ञानिकों ने स्थान कोशिकाओं का रीमैपिंग कहा है।",
+      "article_screenshot_collage": {
+        "title": "Hippocampal place cell remapping through transient disinhibition",
+        "journal": "Nature Communications",
+        "publication_date": "21 December 2026",
+        "search_query": "hippocampus place cell remapping spatial map diagram"
+      },
+      "shots": [
+        {
+          "shot_id": "scene_4_shot_1",
+          "script_text": "यह तेजी मस्तिष्क की हिप्पोकैम्पस कोशिकाओं को बहुत तेजी से नए स्थान का नक्शा बनाने में मदद करती है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "3D anatomical render of human hippocampus highlighting place cells dynamically forming a digital spatial grid map.",
+          "search_queries": [
+            "hippocampus place cells forming spatial map animation",
+            "human hippocampus 3D spatial navigation",
+            "cognitive map neural circuit animation"
+          ],
+          "preferred_sources": [
+            "Science Photo Library",
+            "BioRender",
+            "Getty Images Science"
+          ],
+          "fallback_queries": [
+            "hippocampus brain anatomy 3D",
+            "brain creating spatial grid map"
+          ],
+          "motion": "3D rotation around the glowing hippocampus structure",
+          "overlay_text": "हिप्पोकैम्पस: नक्शा बनाने का केंद्र",
+          "illustrative": true
+        },
+        {
+          "shot_id": "scene_4_shot_2",
+          "script_text": "इस प्रक्रिया को वैज्ञानिकों ने स्थान कोशिकाओं का रीमैपिंग कहा है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Scientific schematic diagram showing place field remapping, where hippocampal cells re-align firing locations for the new environment.",
+          "search_queries": [
+            "place cell remapping schematic diagram",
+            "hippocampal place fields realignment novel maze",
+            "place cell spatial firing field shift"
+          ],
+          "preferred_sources": [
+            "Nature Communications Figures",
+            "BioRender",
+            "Science Direct"
+          ],
+          "fallback_queries": [
+            "place cell remapping diagram",
+            "brain spatial firing fields graph"
+          ],
+          "motion": "Horizontal slide from old place map to new place map",
+          "overlay_text": "स्थान कोशिकाओं का रीमैपिंग (Place Cell Remapping)",
+          "illustrative": false
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "hippocampus place cells forming spatial map animation",
+      "alternate_search_queries": [
+        "human hippocampus 3D spatial navigation",
+        "cognitive map neural circuit animation"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "अध्ययन में यह भी पता चला कि यदि इन वीआईपी न्यूरॉन्स की गतिविधि को रोक दिया जाए या उनमें असंतुलन पैदा हो जाए तो इनाम पाने की लालसा और सीखने की क्षमता पर बुरा असर पड़ता है।",
+      "article_screenshot_collage": {
+        "title": "Optogenetic manipulation of VIP interneurons impairs reward-seeking",
+        "journal": "Nature Communications",
+        "publication_date": "21 December 2026",
+        "search_query": "optogenetic inhibition VIP interneurons reward seeking behavioral impairment diagram"
+      },
+      "shots": [
+        {
+          "shot_id": "scene_5_shot_1",
+          "script_text": "अध्ययन में यह भी पता चला कि यदि इन वीआईपी न्यूरॉन्स की गतिविधि को रोक दिया जाए या उनमें असंतुलन पैदा हो जाए",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Animation depicting optogenetic yellow light laser silencing green VIP interneurons, causing neural signals to dim and become disorganized.",
+          "search_queries": [
+            "optogenetic silencing neurons yellow laser animation",
+            "neural silencing VIP interneurons optogenetics",
+            "inhibited brain cell activity model"
+          ],
+          "preferred_sources": [
+            "Science Photo Library",
+            "BioRender",
+            "Nature Video"
+          ],
+          "fallback_queries": [
+            "laser inhibiting brain cells animation",
+            "neuron inactivation video"
+          ],
+          "motion": "Macro zoom on laser beam interrupting cell firing",
+          "overlay_text": "न्यूरॉन्स निष्क्रीय करना (Optogenetic Silencing)",
+          "illustrative": true
+        },
+        {
+          "shot_id": "scene_5_shot_2",
+          "script_text": "तो इनाम पाने की लालसा और सीखने की क्षमता पर बुरा असर पड़ता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Split screen video: Left side shows normal active mouse quickly finding water reward in VR; Right side shows VIP-silenced mouse hesitant and failing to adapt to novel VR track.",
+          "search_queries": [
+            "mouse VR maze reward seeking behavior compare",
+            "spatial memory impairment maze test experiment",
+            "optogenetic behavior modification reward task"
+          ],
+          "preferred_sources": [
+            "Nature Research Video Footage",
+            "University Lab Archive",
+            "Getty Images Science"
+          ],
+          "fallback_queries": [
+            "mouse maze test learning impairment",
+            "reward seeking behavior lab test"
+          ],
+          "motion": "Split screen reveal with red indicator overlay on right",
+          "overlay_text": "सीखने और इनाम पाने पर बुरा असर!",
+          "illustrative": false
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "optogenetic silencing neurons yellow laser animation",
+      "alternate_search_queries": [
+        "neural silencing VIP interneurons optogenetics",
+        "inhibited brain cell activity model"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "इसका मतलब यह है कि दिमाग को नई जगहों पर ढलने के लिए इन खास न्यूरॉन्स की गतिविधि का एक निश्चित संतुलन बनाए रखना बहुत जरूरी होता है। यह खोज भविष्य में इंसानी सीखने की प्रक्रिया और याददाश्त से जुड़ी कई पहेलियों को सुलझाने में मददगार साबित हो सकती है।",
+      "article_screenshot_collage": {
+        "title": "VIP interneurons gate a temporal window for place cell plasticity",
+        "journal": "Nature Communications",
+        "publication_date": "21 December 2026",
+        "search_query": "Nature Communications research paper conclusion VIP interneurons memory learning"
+      },
+      "shots": [
+        {
+          "shot_id": "scene_6_shot_1",
+          "script_text": "इसका मतलब यह है कि दिमाग को नई जगहों पर ढलने के लिए इन खास न्यूरॉन्स की गतिविधि का एक निश्चित संतुलन बनाए रखना बहुत जरूरी होता है।",
+          "duration_seconds": 6.0,
+          "asset_type": "video",
+          "visual_description": "Conceptual motion graphic showing balanced scales formed by neural synapses maintaining golden equilibrium glow in brain core.",
+          "search_queries": [
+            "neural network synaptic balance equilibrium animation",
+            "brain plasticity balanced neural signal visual",
+            "neuroscience cognitive adaptation concept video"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images",
+            "BioRender"
+          ],
+          "fallback_queries": [
+            "balanced brain neural network graphic",
+            "synaptic equilibrium digital art"
+          ],
+          "motion": "Smooth center focus zoom out revealing entire brain",
+          "overlay_text": "सटीक न्यूरल संतुलन = तेज़ याददाश्त",
+          "illustrative": true
+        },
+        {
+          "shot_id": "scene_6_shot_2",
+          "script_text": "यह खोज भविष्य में इंसानी सीखने की प्रक्रिया और याददाश्त से जुड़ी कई पहेलियों को सुलझाने में मददगार साबित हो सकती है।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "Futuristic conceptual graphic of a human head with intricate glowing neural puzzle pieces connecting smoothly, overlaid with publication details of the Nature Communications paper.",
+          "search_queries": [
+            "human brain memory learning mystery puzzle glowing",
+            "neuroscience future memory disorder treatment concept",
+            "nature communications paper reference slide"
+          ],
+          "preferred_sources": [
+            "Nature Publishing Group",
+            "Science Photo Library",
+            "Getty Images Science"
+          ],
+          "fallback_queries": [
+            "human brain puzzle memory concept",
+            "neuroscience future learning graphic"
+          ],
+          "motion": "Slow zoom out with glowing particle dust animation",
+          "overlay_text": "भविष्य के इलाज के नए रास्ते! | Nature Communications (2026)",
+          "illustrative": true
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "neural network synaptic balance equilibrium animation",
+      "alternate_search_queries": [
+        "brain plasticity balanced neural signal visual",
+        "neuroscience cognitive adaptation concept video"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "human brain glowing active neural pathways",
+    "VIP neuron transient disinhibition novel environment graph",
+    "place cell remapping schematic diagram",
+    "human brain memory learning mystery puzzle glowing"
+  ],
+  "video_search_queries": [
+    "person walking unfamiliar city spatial grid",
+    "VIP interneurons fluorescent microscopy animation",
+    "calcium imaging neuron firing novel environment",
+    "mouse virtual reality spherical treadmill experiment",
+    "hippocampus place cells forming spatial map animation",
+    "optogenetic silencing neurons yellow laser animation",
+    "mouse VR maze reward seeking behavior compare",
+    "neural network synaptic balance equilibrium animation"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash"
+}
