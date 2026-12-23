@@ -1115,6 +1115,19 @@
         "https://arxiv.org/abs/2612.34333"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम",
+      "topic_category": "पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम",
+      "science_branch_id": "agriculture_food",
+      "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+      "science_subbranch": "पशुपालन",
+      "title": "पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम",
+      "selected_at": "2026-12-23T08:28:33.539788+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41598-026-84643-4"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
