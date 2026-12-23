@@ -1089,6 +1089,19 @@
         "https://www.science.org/doi/full/10.1126/sciadv.aec6421"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग",
+      "topic_category": "सेरिबेलम में न्यूरॉन्स की सिंक्रोनस स्पाइक टाइमिंग का नया रहस्य",
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch": "व्यवहार तंत्रिका विज्ञान",
+      "title": "दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग",
+      "selected_at": "2026-12-23T01:14:52.832913+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41593-026-02521-8"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
