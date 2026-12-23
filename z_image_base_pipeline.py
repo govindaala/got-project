@@ -165,7 +165,7 @@ def exa_topic(excluded_topics: list[str] | None = None, selected_branch: dict | 
     focus = f"{branch.get('science_branch', 'science')} / {branch.get('science_subbranch', 'new research')}"
     # Keep the full history in the exclusion context. The candidate gate below is
     # authoritative and checks every result against every stored published/generated topic.
-    exclusion_context = "; ".join(excluded)
+    exclusion_context = "; ".join(excluded[-40:])
     base_query = (
         f"Find genuinely NEW scientific discoveries, peer-reviewed research, or science news "
         f"first reported within the last 7 days, specifically in {focus}. Current date: {date.today():%Y-%m-%d}. "
@@ -214,7 +214,6 @@ def exa_topic(excluded_topics: list[str] | None = None, selected_branch: dict | 
                             continue
                     except (TypeError, ValueError):
                         print("EXA_RESULT_DATE_UNPARSEABLE:", title[:120], "published=", published, flush=True)
-                candidate = {"topic": title, "title": title, "source_urls": [url]}
                 if _topic_is_duplicate(title, history, title, [url]):
                     rejected += 1
                     print("EXA_DUPLICATE_RESULT_REJECTED:", title[:160], flush=True)
