@@ -1,0 +1,413 @@
+{
+  "topic": "पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम",
+  "title": "पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि पशुओं के पाचन तंत्र से निकलने वाली गैस पर्यावरण को कैसे प्रभावित करती है?",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41598-026-84643-4",
+      "shots": [
+        {
+          "shot_id": "s1_shot1",
+          "script_text": "क्या आप जानते हैं कि पशुओं के पाचन तंत्र से निकलने वाली गैस",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "A close-up shot of farm cattle grazing in a green pasture, representing livestock farming.",
+          "search_queries": [
+            "cattle grazing in pasture",
+            "livestock farming field"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "farm cows eating grass",
+            "cows outdoors video"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "पशुओं का पाचन और पर्यावरण"
+        },
+        {
+          "shot_id": "s1_shot2",
+          "script_text": "पर्यावरण को कैसे प्रभावित करती है?",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "An illustrative graphic showing global warming or environmental emissions near agricultural fields.",
+          "search_queries": [
+            "environmental impact agriculture",
+            "greenhouse gas emissions concept"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Adobe Stock"
+          ],
+          "fallback_queries": [
+            "climate change illustration",
+            "global warming agriculture graphic"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "पर्यावरण पर असर"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "cattle grazing in pasture",
+      "alternate_search_queries": [
+        "livestock farming field"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में हुए एक वैज्ञानिक शोध में इस समस्या से निपटने का एक अनूठा रास्ता खोजा गया है। शोधकर्ताओं ने मवेशियों और बकरियों के पाचन तंत्र पर आधारित प्रयोग किए।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41598-026-84643-4",
+      "shots": [
+        {
+          "shot_id": "s2_shot1",
+          "script_text": "हाल ही में हुए एक वैज्ञानिक शोध में इस समस्या से निपटने का एक अनूठा रास्ता खोजा गया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A screenshot snippet of the Scientific Reports research paper published on December 22, 2026.",
+          "search_queries": [
+            "Scientific Reports research paper",
+            "scientific study article screenshot"
+          ],
+          "preferred_sources": [
+            "Nature Scientific Reports"
+          ],
+          "fallback_queries": [
+            "scientific journal publication",
+            "research study abstract page"
+          ],
+          "motion": "Static zoom",
+          "overlay_text": "नया वैज्ञानिक शोध"
+        },
+        {
+          "shot_id": "s2_shot2",
+          "script_text": "शोधकर्ताओं ने मवेशियों और बकरियों के पाचन तंत्र पर आधारित प्रयोग किए।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A laboratory setting with scientific glassware and equipment used for rumen fermentation studies.",
+          "search_queries": [
+            "rumen fermentation laboratory",
+            "in vitro laboratory culture"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "biology lab experiment",
+            "scientific research lab"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "पाचन तंत्र पर प्रयोग"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Scientific Reports research paper",
+      "alternate_search_queries": [
+        "scientific study article screenshot"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "उन्होंने तीन खास योग्यों का अध्ययन किया जिन्हें चारे में मिलाया जाता है। इन तत्वों के नाम तीन नाइट्रॉक्सीप्रोपेनॉल, नाइट्रेट और मोनसिन हैं।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41598-026-84643-4",
+      "shots": [
+        {
+          "shot_id": "s3_shot1",
+          "script_text": "उन्होंने तीन खास योग्यों का अध्ययन किया जिन्हें चारे में मिलाया जाता है।",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Animal feed mixture being prepared or inspected in a modern agricultural facility.",
+          "search_queries": [
+            "animal feed mixture",
+            "livestock feed additives"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "cattle feed production",
+            "agricultural feed mixing"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "चारे में विशेष योजक"
+        },
+        {
+          "shot_id": "s3_shot2",
+          "script_text": "इन तत्वों के नाम तीन नाइट्रॉक्सीप्रोपेनॉल, नाइट्रेट और मोनसिन हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Clean graphic displaying the chemical additive names: 3-NOP, Nitrate, and Monensin.",
+          "search_queries": [
+            "3-nitrooxypropanol chemical structure",
+            "additive names infographic"
+          ],
+          "preferred_sources": [
+            "Canva",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "chemical formula graphic",
+            "science text infographic"
+          ],
+          "motion": "Fade in",
+          "overlay_text": "3-NOP, नाइट्रेट और मोनसिन"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "animal feed mixture",
+      "alternate_search_queries": [
+        "livestock feed additives"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "प्रयोग के दौरान यह देखा गया कि जब इन तीनों तत्वों को एक साथ मिलाया गया तो क्या परिणाम सामने आते हैं। छह घंटे की शुरुआती जांच में यह पाया गया कि पहला तत्व मिथेन गैस को तेजी से रोकता है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41598-026-84643-4",
+      "shots": [
+        {
+          "shot_id": "s4_shot1",
+          "script_text": "प्रयोग के दौरान यह देखा गया कि जब इन तीनों तत्वों को एक साथ मिलाया गया तो क्या परिणाम सामने आते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Researchers analyzing experimental data on screens in an agricultural science lab.",
+          "search_queries": [
+            "scientific data analysis lab",
+            "researchers analyzing data"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "laboratory data monitoring",
+            "science experiment analysis"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "संयुक्त प्रयोग परिणाम"
+        },
+        {
+          "shot_id": "s4_shot2",
+          "script_text": "छह घंटे की शुरुआती जांच में यह पाया गया कि पहला तत्व मिथेन गैस को तेजी से रोकता है।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Graph showing methane suppression over a six-hour period in laboratory trials.",
+          "search_queries": [
+            "methane suppression graph",
+            "in vitro gas production chart"
+          ],
+          "preferred_sources": [
+            "Scientific Reports",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "scientific study chart",
+            "data graph analysis"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "छह घंटे की शुरुआती जांच"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "scientific data analysis lab",
+      "alternate_search_queries": [
+        "researchers analyzing data"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "वहीं नाइट्रेट इसके साथ पैदा होने वाले हाइड्रोजन के स्तर को नियंत्रित करता है। वैज्ञानिकों ने यह भी देखा कि जब तीनों तत्वों का मेल कराया गया तो चौबीस घंटे के भीतर मिथेन गैस के उत्पादन में लगभग सत्ताानवे प्रतिशत तक की भारी कमी दर्ज की गई।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41598-026-84643-4",
+      "shots": [
+        {
+          "shot_id": "s5_shot1",
+          "script_text": "वहीं नाइट्रेट इसके साथ पैदा होने वाले हाइड्रोजन के स्तर को नियंत्रित करता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Infographic depicting hydrogen dynamics and nitrate interaction during ruminal fermentation.",
+          "search_queries": [
+            "hydrogen dynamics infographic",
+            "rumen fermentation chemistry"
+          ],
+          "preferred_sources": [
+            "Scientific Reports",
+            "Adobe Stock"
+          ],
+          "fallback_queries": [
+            "chemical interaction diagram",
+            "biological regulation chart"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "हाइड्रोजन स्तर नियंत्रण"
+        },
+        {
+          "shot_id": "s5_shot2",
+          "script_text": "वैज्ञानिकों ने यह भी देखा कि जब तीनों तत्वों का मेल कराया गया तो चौबीस घंटे के भीतर मिथेन गैस के उत्पादन में लगभग सत्ताानवे प्रतिशत तक की भारी कमी दर्ज की गई।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "A highlight box or chart showing 97% reduction in methane production after 24 hours.",
+          "search_queries": [
+            "97 percent methane reduction chart",
+            "study results percentage graph"
+          ],
+          "preferred_sources": [
+            "Canva",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "research statistics infographic",
+            "scientific data results"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "97% तक की भारी कमी"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "hydrogen dynamics infographic",
+      "alternate_search_queries": [
+        "rumen fermentation chemistry"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "यह अध्ययन इस बात का संकेत देता है कि भविष्य में पशुपालन से होने वाले पर्यावरण पर असर को कम करने के लिए यह तरीका बेहद कारगर साबित हो सकता है। हालांकि यह शुरुआती प्रयोगशाला के आंकड़ों पर आधारित है और इसके व्यापक इस्तेमाल से पहले और शोध की आवश्यकता है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41598-026-84643-4",
+      "shots": [
+        {
+          "shot_id": "s6_shot1",
+          "script_text": "यह अध्ययन इस बात का संकेत देता है कि भविष्य में पशुपालन से होने वाले पर्यावरण पर असर को कम करने के लिए यह तरीका बेहद कारगर साबित हो सकता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Healthy cattle in an eco-friendly farm landscape, indicating sustainable animal husbandry.",
+          "search_queries": [
+            "sustainable livestock farming",
+            "eco friendly farm animals"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "green pasture cattle",
+            "modern sustainable farm"
+          ],
+          "motion": "Slow pan right",
+          "overlay_text": "पर्यावरण के अनुकूल पशुपालन"
+        },
+        {
+          "shot_id": "s6_shot2",
+          "script_text": "हालांकि यह शुरुआती प्रयोगशाला के आंकड़ों पर आधारित है और इसके व्यापक इस्तेमाल से पहले और शोध की आवश्यकता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "A researcher reviewing notes in a laboratory with a thoughtful expression.",
+          "search_queries": [
+            "researcher reviewing laboratory notes",
+            "scientific research caution"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "scientist working in lab",
+            "laboratory analysis research"
+          ],
+          "motion": "Static zoom",
+          "overlay_text": "आगे और शोध की आवश्यकता"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "sustainable livestock farming",
+      "alternate_search_queries": [
+        "eco friendly farm animals"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "वैज्ञानिक अब यह समझ रहे हैं कि चारे की बनावट और इन तत्वों का तालमेल कैसे काम करता है। यह खोज कृषि विज्ञान और पशुपालन के क्षेत्र में एक महत्वपूर्ण कदम है। इससे यह उम्मीद जगती है कि आने वाले समय में हम पर्यावरण के अनुकूल पशु आहार तैयार कर सकेंगे।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41598-026-84643-4",
+      "shots": [
+        {
+          "shot_id": "s7_shot1",
+          "script_text": "वैज्ञानिक अब यह समझ रहे हैं कि चारे की बनावट और इन तत्वों का तालमेल कैसे काम करता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Close-up shot of animal feed composition being examined under lab lights.",
+          "search_queries": [
+            "animal feed composition analysis",
+            "agricultural science laboratory"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "feed formulation research",
+            "agriculture technology lab"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "चारे की बनावट और तालमेल"
+        },
+        {
+          "shot_id": "s7_shot2",
+          "script_text": "यह खोज कृषि विज्ञान और पशुपालन के क्षेत्र में एक महत्वपूर्ण कदम है। इससे यह उम्मीद जगती है कि आने वाले समय में हम पर्यावरण के अनुकूल पशु आहार तैयार कर सकेंगे।",
+          "duration_seconds": 5.5,
+          "asset_type": "image",
+          "visual_description": "A bright, green agricultural landscape symbolizing a sustainable and eco-friendly future.",
+          "search_queries": [
+            "sustainable agriculture future",
+            "green agricultural landscape"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Adobe Stock"
+          ],
+          "fallback_queries": [
+            "eco agriculture fields",
+            "green farming concept"
+          ],
+          "motion": "Fade out",
+          "overlay_text": "पर्यावरण के अनुकूल पशु आहार"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "animal feed composition analysis",
+      "alternate_search_queries": [
+        "agricultural science laboratory"
+      ]
+    }
+  ],
+  "caption": "पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम कसने में बड़ी सफलता मिली है। जानिए कैसे यह नया वैज्ञानिक शोध पर्यावरण को बचाने में मदद कर सकता है। क्या आपके पास पशु पालन और पर्यावरण से जुड़ा कोई सवाल है? हमें कमेंट में बताएं।",
+  "hashtags": [
+    "#पशवजञन",
+    "#कष_वजञन",
+    "#परयवरण",
+    "#AnimalScience",
+    "#Agriculture",
+    "#ScienceNews",
+    "#Reels"
+  ],
+  "image_search_queries": [
+    "environmental impact agriculture",
+    "Scientific Reports research paper",
+    "3-nitrooxypropanol chemical structure",
+    "methane suppression graph",
+    "hydrogen dynamics infographic",
+    "97 percent methane reduction chart",
+    "researcher reviewing laboratory notes",
+    "sustainable agriculture future"
+  ],
+  "video_search_queries": [
+    "cattle grazing in pasture",
+    "rumen fermentation laboratory",
+    "animal feed mixture",
+    "scientific data analysis lab",
+    "sustainable livestock farming",
+    "animal feed composition analysis"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
