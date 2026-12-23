@@ -1,0 +1,134 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style featuring isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, a clean neutral background, structured systems diagrams, and clear illustrative 3D scenes with restrained color palettes, even soft explanatory lighting, and full-bleed vertical 9:16 framing. Absolutely NO text, letters, numbers, labels, captions, titles, legends, logos, watermarks, borders, or UI elements.",
+    "continuity_guide": "Maintain a consistent 3D educational infographic aesthetic across all shots. Use matte surfaces, a restrained, professional color palette with soft muted tones, even ambient lighting without harsh shadows, and vertical 9:16 framing. Ensure all subjects are clearly rendered as stylized 3D illustrative models or abstract network nodes without any photorealistic textures or cinematic camera effects.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_1",
+        "image_prompt": "A clean 3D educational infographic scene in vertical 9:16 framing showing two distinct opposing groups of stylized human figures facing each other with tense body language across a central divide, set against a matte neutral background. The foreground features detailed individual silhouettes standing apart, the midground shows the widening physical gap representing social division, and the background consists of soft abstract geometric shapes. The lighting is even and flatly diffused without dramatic shadows. All surfaces are matte with a restrained pastel color palette, completely devoid of any text, letters, numbers, labels, or UI elements."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_2",
+        "image_prompt": "An isometric 3D educational diagram in vertical 9:16 framing depicting an abstract bridge structure connecting two separated matte cliffs that represent divided factions, set against a clean light background. In the foreground, structural support beams bridge the gap; the midground highlights the central path arching cleanly over the chasm; and the background shows minimalist geometric terrain. The scene utilizes soft, even explanatory lighting, matte plastic textures, and a restrained corporate color palette. Absolutely no text, letters, numbers, labels, watermarks, or UI elements are present."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_1",
+        "image_prompt": "A clean 3D illustrative scene in vertical 9:16 framing showing behavioral science researchers as stylized figures analyzing digital data charts and interconnected network graphs on a matte display screen. The foreground contains abstract data nodes, the midground features the seated researcher figures interacting with glowing visual analytics, and the background is a solid clean neutral plane. Lighting is bright, even, and shadowless. Surfaces are entirely matte with a restrained blue and gray palette, completely free of any readable text, numbers, or UI elements."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_2",
+        "image_prompt": "A 3D educational close-up cutaway cross-section in vertical 9:16 framing displaying scientific papers and behavioral analytics charts with highlighted geometric metrics, set against a clean matte background. The foreground features stacked paper models with abstract graphic curves, the midground highlights analytical charts with geometric bars, and the background remains a neutral solid plane. The lighting is soft and evenly distributed. All elements use matte materials and a restrained professional color palette with zero text, letters, numbers, or labels."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_1",
+        "image_prompt": "An isometric 3D educational scene in vertical 9:16 framing showing a group of stylized human figures sitting together around a conference table in a modern meeting room, with one figure exhibiting a hesitant posture away from the majority. The foreground displays the conference table surface, the midground features the seated participants with distinct body orientations, and the background consists of clean architectural walls. Lighting is uniform and diffuse. Surfaces are completely matte with a restrained, muted color palette and no text, numbers, or UI elements."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_2",
+        "image_prompt": "A clean 3D illustrative scene in vertical 9:16 framing depicting an individual stylized figure raising a hand to express a dissenting opinion within a structured meeting environment. The foreground shows a clear view of the desk and hand gesture, the midground features the participating figure standing out from the surrounding group, and the background displays a minimalist meeting room setup. The lighting is bright and even. All surfaces are matte with a restrained, clean color scheme and completely devoid of any letters, words, numbers, or labels."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_3",
+        "image_prompt": "An isometric 3D network diagram in vertical 9:16 framing illustrating network nodes merging closer together to demonstrate a reduction in polarization and dispersion. The foreground features scattered outer nodes moving inward, the midground shows connecting pathways tightening and stabilizing, and the background is a clean neutral matte plane. The lighting is flat and even. All components feature matte plastic textures and a restrained color palette with no text, numbers, or graphic labels."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_1",
+        "image_prompt": "A clean 3D illustrative scene in vertical 9:16 framing showing two opposing factions of stylized figures engaged in an animated, intense discussion with expressive body gestures. The foreground features confronting silhouettes, the midground displays the dynamic space between them, and the background consists of a solid neutral architectural wall. Lighting is uniform and soft. All surfaces are matte with a restrained, contrasting color palette, completely free of any text, numbers, or UI overlays."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_2",
+        "image_prompt": "An isometric 3D educational scene in vertical 9:16 framing depicting stubborn participants with crossed arms turning away from each other during a tense discussion. The foreground shows rigid posture models, the midground features the physical separation between the turning figures, and the background is a clean matte studio floor. The lighting is even and shadowless. The scene utilizes matte textures and a restrained, desaturated color palette with absolute absence of any text, symbols, or numbers."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_1",
+        "image_prompt": "A 3D educational cutaway system diagram in vertical 9:16 framing representing a deadlock situation where a brainstorming session on a stylized whiteboard fails to reach a consensus path. The foreground features an abstract flowchart leading to a dead end, the midground shows intersecting blocked pathways, and the background is a clean neutral wall. Lighting is flat and diffuse. All surfaces are matte with a restrained professional color palette and contain no text, letters, numbers, or labels."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_2",
+        "image_prompt": "A clean 3D illustrative scene in vertical 9:16 framing showing a confused stylized human figure staring at a complex flowchart with multiple dead ends. The foreground displays the observing figure, the midground features a towering complex web of conflicting paths, and the background is a solid matte plane. Lighting is even and soft. The materials are matte with a restrained color palette, completely devoid of any readable text, numbers, or UI elements."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_1",
+        "image_prompt": "An isometric 3D educational diagram in vertical 9:16 framing illustrating participants interacting through online video conference screens and digital survey interfaces represented by abstract geometric panels. The foreground features floating interface blocks, the midground shows interconnected user nodes, and the background is a clean neutral studio wall. Lighting is bright, flat, and shadowless. All surfaces are matte with a restrained technical color palette and contain no text, numbers, or watermarks."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_2",
+        "image_prompt": "A 3D educational infographic dashboard in vertical 9:16 framing displaying clustered participant count graphics and group statistics representing multiple interacting groups. The foreground features stacked statistical bar representations, the midground shows distributed group clusters, and the background is a solid matte plane. The lighting is even and explanatory. All elements are rendered in matte textures with a restrained color scheme, strictly free of any text, letters, or numbers."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_1",
+        "image_prompt": "A clean 3D illustrative scene in vertical 9:16 framing showing stylized figures typing responses on minimalist keyboards and flat tablet screens for a decision-making task. The foreground displays the desktop workspace surface, the midground features the seated participants interacting with devices, and the background consists of a clean neutral wall. Lighting is uniform and diffuse. All surfaces are matte with a restrained professional palette and no text, letters, or UI elements."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_2",
+        "image_prompt": "An isometric 3D educational infographic diagram in vertical 9:16 framing illustrating two extreme solution pathways and one central middle-ground pathway diverging from a common origin. The foreground features the starting point, the midground shows the split into three distinct directional tracks, and the background is a clean matte neutral backdrop. Lighting is flat and shadowless. All surfaces use matte textures and a restrained color palette with absolute absence of text or labels."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_1",
+        "image_prompt": "A clean 3D educational scene in vertical 9:16 framing depicting a guiding research prompt display on a computer monitor directed toward study participants. The foreground features a minimalist desk setup, the midground shows the computer screen emitting soft advisory graphic cues, and the background is a clean neutral wall. Lighting is soft and even. All components feature matte surfaces and a restrained color palette, completely devoid of any text, letters, numbers, or UI elements."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_2",
+        "image_prompt": "An isometric 3D illustrative scene in vertical 9:16 framing showing an individual stylized figure confidently sharing a unique perspective during a virtual meeting setup. The foreground displays the active participant model, the midground features surrounding supportive meeting nodes, and the background consists of clean architectural geometry. Lighting is even and shadowless. All surfaces are matte with a restrained professional color palette and contain no text, numbers, or labels."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "s9_1",
+        "image_prompt": "A 3D educational infographic bar chart diagram in vertical 9:16 framing showing a sharp rise in consensus metrics following anticonformity cues. The foreground features rising geometric bar elements, the midground shows upward trend curves, and the background is a clean solid matte plane. Lighting is flat, bright, and uniform. All surfaces are matte with a restrained color palette, strictly free of any text, numbers, or axis labels."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "s9_2",
+        "image_prompt": "An isometric 3D educational scale diagram in vertical 9:16 framing depicting a balanced scale tipping precisely toward the center, representing middle-ground consensus. The foreground features the central fulcrum, the midground shows the balanced arms leaning toward the middle indicator, and the background is a neutral matte backdrop. Lighting is soft and even. All elements utilize matte textures and a restrained color palette with no text, numbers, or symbols."
+      },
+      {
+        "scene_no": 10,
+        "shot_id": "s10_1",
+        "image_prompt": "A clean 3D illustrative scene in vertical 9:16 framing showing two stylized figures facing each other in a heated disagreement, with static body postures indicating no progress. The foreground features the confronting models, the midground shows the impasse space between them, and the background is a neutral solid wall. Lighting is uniform and diffuse. All surfaces are matte with a restrained color palette, completely devoid of any text, letters, or UI elements."
+      },
+      {
+        "scene_no": 10,
+        "shot_id": "s10_2",
+        "image_prompt": "An isometric 3D educational diagram in vertical 9:16 framing featuring a closed loop graphic and a roadblock icon representing unchanging opinions and lack of solutions. The foreground displays the circular loop pathway, the midground shows the central obstacle barrier, and the background is a clean matte studio plane. Lighting is flat and shadowless. All components are rendered in matte materials with a restrained color palette and contain no text, numbers, or labels."
+      },
+      {
+        "scene_no": 11,
+        "shot_id": "s11_1",
+        "image_prompt": "A clean 3D educational scene in vertical 9:16 framing showing a computer screen running complex computational simulation models and neural network algorithms represented by geometric nodes. The foreground features a minimalist monitor stand, the midground displays intricate network simulation lines, and the background is a neutral matte wall. Lighting is soft and even. All surfaces are matte with a restrained technical color palette, strictly free of any readable text, numbers, or UI elements."
+      },
+      {
+        "scene_no": 11,
+        "shot_id": "s11_2",
+        "image_prompt": "An isometric 3D infographic diagram in vertical 9:16 framing showing a cautionary scientific disclaimer icon on a research data dashboard with limited scope indicators. The foreground features a stylized warning symbol without text, the midground shows bounded data regions, and the background is a clean matte plane. Lighting is flat and uniform. All surfaces are matte with a restrained color palette and contain no letters, numbers, text, or labels."
+      },
+      {
+        "scene_no": 12,
+        "shot_id": "s12_1",
+        "image_prompt": "A clean 3D illustrative scene in vertical 9:16 framing featuring thoughtful individuals in a diverse group looking upward with reflective and contemplative expressions. The foreground shows the engaged demographic models, the midground highlights their upward gaze orientation, and the background consists of a clean neutral studio backdrop. Lighting is soft, warm, and even. All surfaces are matte with a restrained color palette, completely free of any text, numbers, or UI elements."
+      },
+      {
+        "scene_no": 12,
+        "shot_id": "s12_2",
+        "image_prompt": "An isometric 3D educational scene in vertical 9:16 framing showing a diverse community of stylized figures smiling and gesturing harmoniously, representing reduced social distance and unity. The foreground features welcoming figures, the midground displays bridging pathways linking various groups, and the background is a clean neutral matte plane. Lighting is bright, flat, and shadowless. All surfaces are matte with a restrained professional color palette and contain no text, letters, numbers, or watermarks."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
