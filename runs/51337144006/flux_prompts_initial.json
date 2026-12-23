@@ -1,0 +1,69 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean solid background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes. Full-bleed vertical 9:16 framing. Absolutely NO text of any kind: no letters, numbers, labels, captions, titles, legends, logos, watermarks, borders, or UI. Restrained color palette with soft diffuse lighting and matte finishes.",
+    "continuity_guide": "Consistent clean 3D render style with soft matte textures, uniform vertical 9:16 aspect ratio, clear focal points on biological neural structures, and coherent lighting across all shots without cinematic lens flares or photorealistic distractions.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "scene_1_shot_1",
+        "image_prompt": "A clean 3D isometric educational illustration of a human stepping into a vast minimalist futuristic architectural plaza, viewed in a vertical 9:16 full-bleed composition. The foreground features a translucent digital spatial grid hovering over the ground plane. The midground shows simplified geometric buildings with matte surfaces rendered in neutral gray and soft blue tones. The background consists of a smooth gradient sky with even, diffused lighting casting soft shadows. The overall aesthetic relies on clean matte textures, a restrained color palette, and clear structural forms without any text or labels."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "scene_1_shot_2",
+        "image_prompt": "A clean 3D educational cutaway cross-section of a human brain viewed from a vertical 9:16 camera angle. The foreground and midground highlight the glowing hippocampus region rendered in vibrant teal and soft orange matte materials, with active neural pathways pulsing gently across the cerebral cortex. The background is a clean, solid dark slate color providing high contrast. The lighting is even and explanatory, emphasizing the anatomical contours and synaptic connections through matte surfaces, completely free of any text, numbers, or UI elements."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "scene_2_shot_1",
+        "image_prompt": "An isometric 3D microscopic educational diagram showing a dense neural network inside brain tissue, framed in vertical 9:16. The foreground and midground feature fluorescently tagged VIP interneurons glowing in bright green matte finishes among surrounding neural fibers rendered in muted blue and gray tones. The background is a clean, dark neutral plane with soft ambient lighting. The composition is structured for clarity, utilizing flat matte surfaces, a restrained color palette, and absolutely no typography or graphical labels."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "scene_2_shot_2",
+        "image_prompt": "A clean 3D educational cutaway scene depicting rapid neural activity and calcium signal bursts within a brain tissue matrix, set against a vertical 9:16 frame. The foreground showcases interconnected neurons with glowing green and orange energy pulses traveling along their axons. The midground and background consist of simplified neural pathways rendered in matte dark gray materials. The lighting is uniform and explanatory, highlighting the dynamic firing patterns with clean geometry and a restrained color scheme devoid of any text or numbers."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "scene_3_shot_1",
+        "image_prompt": "A clean 3D educational infographic style side-profile illustration of a laboratory setting with a research mouse on a spherical treadmill navigating a virtual reality setup, presented in a vertical 9:16 composition. The foreground features the spherical treadmill and mouse rendered with smooth matte surfaces in light gray and blue. The midground shows a curved panoramic screen displaying simple geometric shapes. The background is a clean, solid laboratory wall with soft, even overhead lighting, entirely free of text, labels, or watermarks."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "scene_3_shot_2",
+        "image_prompt": "An isometric 3D educational diagram displaying a continuous wave graph line surging sharply upward, captured in a vertical 9:16 full-bleed frame. The foreground and midground feature a glowing green and orange signal spike representing neural activity transitions, rendered with clean matte surfaces against a neutral gray grid plane. The background is a minimalist, clean gradient surface with soft, even lighting that illuminates the data curves clearly without any textual annotations, numbers, or UI elements."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "scene_4_shot_1",
+        "image_prompt": "A detailed 3D anatomical cutaway cross-section of a human brain focusing on the hippocampus region, framed in a vertical 9:16 aspect ratio. The foreground displays place cells forming an intricate digital spatial grid map rendered in glowing teal and amber matte materials. The midground shows surrounding brain structures in neutral matte gray. The background is a clean, solid dark backdrop with even, diffused lighting that highlights the spatial mapping process through clear geometric forms and an absence of any text or labels."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "scene_4_shot_2",
+        "image_prompt": "A clean 3D educational schematic diagram illustrating spatial map remapping, viewed in a vertical 9:16 composition. The foreground and midground feature two interconnected geometric node clusters shifting from an old spatial arrangement to a new spatial configuration using matte blue and orange blocks. The background is a clean, solid neutral surface with soft, even studio lighting. The style is strictly illustrative and educational, utilizing flat matte textures and a restrained color palette without any letters, symbols, or text."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "scene_5_shot_1",
+        "image_prompt": "An isometric 3D educational cutaway scene demonstrating optogenetic laser silencing on neural cells, presented in vertical 9:16 framing. The foreground shows a precise yellow light beam intersecting with glowing green VIP interneurons, causing their fluorescence to dim into a muted state. The midground and background consist of dense neural networks rendered in matte dark gray. The lighting is even and explanatory, emphasizing the cellular interaction through clean matte surfaces and a restrained color palette without any text."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "scene_5_shot_2",
+        "image_prompt": "A clean 3D educational split-screen comparative illustration set in a vertical 9:16 layout. The left side shows an active, well-adapted subject navigating a structured path successfully, while the right side displays a hesitant, disorganized pathway with subtle red indicator tones. The foreground and midground feature simplified geometric models rendered with matte surfaces in soft blue and orange. The background is a clean, neutral gray plane with even lighting, completely free of any text, labels, or numbers."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "scene_6_shot_1",
+        "image_prompt": "A conceptual 3D educational motion graphic showing balanced scales formed by neural synapses maintaining a golden equilibrium glow within a brain core, framed in vertical 9:16. The foreground and midground highlight symmetrical pathways glowing with a warm golden light against matte gray neural structures. The background is a clean, dark solid surface with soft, even illumination. The entire scene is rendered in clean matte surfaces with a restrained color palette, containing no text, numbers, or UI elements."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "scene_6_shot_2",
+        "image_prompt": "A clean 3D educational conceptual graphic of a human head silhouette with intricate glowing neural puzzle pieces connecting smoothly, captured in a vertical 9:16 composition. The foreground and midground feature interconnected blue and teal puzzle nodes snapping into place with soft particle dust floating around the brain structure. The background is a clean, solid dark slate color with even, diffused lighting. The style emphasizes clean matte surfaces and a restrained palette, with absolutely no text, titles, or watermarks."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
