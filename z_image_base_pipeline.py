@@ -153,33 +153,90 @@ def choose_science_branch(history: list[dict], attempted: set[str] | None = None
 def exa_topic(excluded_topics: list[str] | None = None, selected_branch: dict | None = None) -> dict:
     key = os.getenv("EXA_AI", "").strip()
     if not key: raise RuntimeError("EXA_AI is missing; Exa is required for current science-topic discovery.")
+    history = [x for x in (excluded_topics or []) if isinstance(x, dict)]
     excluded = []
-    for item in (excluded_topics or []):
-        if isinstance(item, dict):
-            title = str(item.get("title") or "").strip()
-            topic = str(item.get("topic") or "").strip()
-            urls = [str(x).strip() for x in (item.get("source_urls") or []) if str(x).strip()]
-            descriptor = " | ".join(x for x in [title, topic, *urls[:3]] if x)
-        else:
-            descriptor = str(item).strip()
+    for item in history:
+        title = str(item.get("title") or "").strip()
+        topic = str(item.get("topic") or "").strip()
+        urls = [str(x).strip() for x in (item.get("source_urls") or []) if str(x).strip()]
+        descriptor = " | ".join(x for x in [title, topic, *urls[:3]] if x)
         if descriptor: excluded.append(descriptor)
-    excluded = excluded[-80:]
     branch = selected_branch or {}
     focus = f"{branch.get('science_branch', 'science')} / {branch.get('science_subbranch', 'new research')}"
-    payload = {"query": f"latest important trending scientific discoveries and primary research specifically in {focus}; prioritize credible recent reporting; {date.today():%B %Y}. Do not repeat previously published stories, titles, or source articles, even with reworded titles: " + "; ".join(excluded[-30:]), "type": "auto", "numResults": 10, "contents": {"text": {"maxCharacters": 1600}}}
+    # Keep the full history in the exclusion context. The candidate gate below is
+    # authoritative and checks every result against every stored published/generated topic.
+    exclusion_context = "; ".join(excluded[-40:])
+    base_query = (
+        f"Find genuinely NEW scientific discoveries, peer-reviewed research, or science news "
+        f"first reported within the last 7 days, specifically in {focus}. Current date: {date.today():%Y-%m-%d}. "
+        "Prioritize newly published primary research and recent discoveries. Do NOT return a new article "
+        "about an old discovery, a retrospective, an anniversary, an update that merely rephrases an old story, "
+        "or any event already covered in the exclusion list. Previously covered topics and source URLs: "
+        + exclusion_context
+    )
     last = None
     for attempt in range(3):
         try:
-            response = SESSION.post(EXA_SEARCH, json=payload, headers={"x-api-key": key, "Content-Type": "application/json"}, timeout=60)
+            payload = {
+                "query": base_query + (
+                    "" if attempt == 0 else
+                    f". Search for a completely different, distinct discovery not related to any earlier result; search attempt {attempt + 1}."
+                ),
+                "type": "auto", "numResults": 20,
+                "contents": {"text": {"maxCharacters": 1600}},
+            }
+            response = SESSION.post(EXA_SEARCH, json=payload,
+                                    headers={"x-api-key": key, "Content-Type": "application/json"}, timeout=60)
             response.raise_for_status()
-            results = response.json().get("results", [])
-            if not results: raise RuntimeError("Exa returned no current science results.")
-            return {"results": [{"title": x.get("title",""), "url": x.get("url",""), "published_date": x.get("publishedDate"), "text": (x.get("text") or "")[:1600]} for x in results[:10]], "excluded_recent_topics": excluded[-30:], "selected_branch": {k:v for k,v in branch.items() if k != "all_subbranches"}}
+            raw_results = response.json().get("results", [])
+            if not raw_results:
+                raise RuntimeError("Exa returned no current science results.")
+            accepted = []
+            rejected = 0
+            for item in raw_results:
+                title = str(item.get("title") or "").strip()
+                url = str(item.get("url") or "").strip()
+                published = item.get("publishedDate")
+                if not title or not url:
+                    rejected += 1
+                    continue
+                # Reject dated articles older than seven days. Missing dates are
+                # retained only if the topic/source does not match prior history.
+                if published:
+                    try:
+                        published_dt = datetime.fromisoformat(str(published).replace("Z", "+00:00"))
+                        if published_dt.tzinfo is None:
+                            published_dt = published_dt.replace(tzinfo=timezone.utc)
+                        age_days = (datetime.now(timezone.utc) - published_dt.astimezone(timezone.utc)).total_seconds() / 86400
+                        if age_days > 7 or age_days < -1:
+                            rejected += 1
+                            print("EXA_STALE_RESULT_REJECTED:", title[:140], "published=", published, flush=True)
+                            continue
+                    except (TypeError, ValueError):
+                        print("EXA_RESULT_DATE_UNPARSEABLE:", title[:120], "published=", published, flush=True)
+                if _topic_is_duplicate(title, history, title, [url]):
+                    rejected += 1
+                    print("EXA_DUPLICATE_RESULT_REJECTED:", title[:160], flush=True)
+                    continue
+                accepted.append({
+                    "title": title, "url": url, "published_date": published,
+                    "text": (item.get("text") or "")[:1600],
+                })
+            print("EXA_CANDIDATES_FILTERED:", "received", len(raw_results),
+                  "accepted", len(accepted), "rejected", rejected, "history", len(history), flush=True)
+            if accepted:
+                return {
+                    "results": accepted[:10],
+                    "excluded_recent_topics": excluded,
+                    "selected_branch": {k: v for k, v in branch.items() if k != "all_subbranches"},
+                }
+            last = RuntimeError("All Exa candidates were stale or matched previously covered topics.")
+            print("EXA_NO_UNSEEN_FRESH_CANDIDATE_RETRY:", attempt + 1, flush=True)
         except Exception as exc:
-            last = exc; print("EXA_TOPIC_RETRY:", attempt + 1, type(exc).__name__, str(exc)[:180], flush=True)
+            last = exc
+            print("EXA_TOPIC_RETRY:", attempt + 1, type(exc).__name__, str(exc)[:180], flush=True)
             if attempt < 2: time.sleep(10)
-    raise RuntimeError("Exa science-topic discovery failed after 3 attempts.") from last
-
+    raise RuntimeError("Exa could not find a fresh, unpublished science topic after 3 searches; no old story was accepted.") from last
 
 def _gemini_client():
     key = os.getenv("GEMINI_API_KEY", "").strip()
@@ -335,8 +392,8 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
         "Chatterbox के लिए ऐसी स्वाभाविक हिंदी narration लिखें जिसकी अवधि विषय के अनुसार हो; कोई अधिकतम समय या शब्द-सीमा नहीं है। कम से कम 200 शब्द। कोई अधिकतम शब्द-सीमा नहीं। विषय की जटिलता और जरूरी तथ्यों के अनुसार जितनी narration स्वाभाविक रूप से आवश्यक हो उतनी लिखें; केवल शब्द बढ़ाने के लिए दोहराव न करें। वाक्यों की कोई निश्चित शब्द-सीमा न रखें; हर वाक्य की लंबाई उसके विचार, वैज्ञानिक स्पष्टता और स्वाभाविक बोलचाल के अनुसार स्वयं तय करें। एक वाक्य में जहाँ संभव हो एक मुख्य विचार रखें; जरूरत पड़ने पर जटिल बात को छोटे, सहज वाक्यों में बाँटें। Chatterbox में साफ उच्चारण के लिए सरल देवनागरी शब्द, स्वाभाविक विराम और उचित पूर्णविराम/अल्पविराम रखें। कठिन संयुक्ताक्षर, लंबे अंग्रेज़ी शब्द, अंग्रेज़ी संक्षिप्त रूप, कोष्ठक, स्लैश, इमोजी, बुलेट और दृश्य निर्देश न लिखें। वैज्ञानिक नामों का आसान देवनागरी उच्चारण दें। अंक, तारीख और इकाइयाँ शब्दों में लिखें। अनावश्यक अल्पविराम न लगाएँ। "
         "स्थापित तथ्य, वैज्ञानिक सिद्धांत, परिकल्पना और शुरुआती/अप्रमाणित शोध को स्पष्ट रूप से अलग करें; hypothesis को सिद्ध तथ्य न बताएं। शोध से बाहर तथ्य न गढ़ें। "
         "NARRATION की शुरुआत अनिवार्य रूप से एक स्वाभाविक, विषय-विशिष्ट दर्शक-प्रश्न से करें, जैसे ‘क्या आप जानते हैं...?’ या ‘क्या आपको पता है...?’। पहला वाक्य प्रश्न होना चाहिए और उसका उत्तर आगे narration में स्पष्ट रूप से देना चाहिए। प्रश्न उपलब्ध शोध और स्रोतों पर आधारित हो; भ्रामक, अतिरंजित या clickbait दावा न हो। हर Reel में शुरुआती प्रश्न का ढाँचा और शब्दावली बदलें; एक ही template बार-बार न दोहराएँ। शीर्षक या caption से narration शुरू न करें। सरल व्याख्या और यादगार निष्कर्ष रखें। "
-        "पहले प्रकाशित विषयों को दोबारा न चुनें, उसी घटना को नए शब्दों में भी न दोहराएँ। Facebook Reel के लिए caption SEO-अनुकूल हो: मुख्य वैज्ञानिक कीवर्ड शुरुआती पंक्ति में, खोज/खबर का स्पष्ट लाभ, सरल हिंदी, स्वाभाविक प्रश्न या चर्चा आमंत्रण, अनावश्यक keyword stuffing नहीं। hashtags में 5-8 टैग हों: विषय-विशिष्ट हिंदी/अंग्रेज़ी टैग, शाखा टैग और व्यापक विज्ञान/रील टैग का संतुलन; केवल संबंधित और प्रचलित विज्ञान टैग, असंबंधित वायरल टैग नहीं। caption और hashtags पोस्ट के लिए हों, narration में नहीं। JSON लौटाएँ: topic, title (80 अक्षर तक), narration (कम से कम 200 शब्द; कोई अधिकतम सीमा नहीं), caption, hashtags (5-8), seo_keywords (5-8), source_notes, source_urls (केवल दिए स्रोत), visual_search_queries (खाली array)। Research: "
-        + json.dumps(research, ensure_ascii=False) + "\nपहले प्रकाशित विषय: " + json.dumps(excluded[-80:], ensure_ascii=False)
+        "केवल दिए गए Exa research.results में मौजूद एक नई खोज पर स्क्रिप्ट लिखें। Exa स्रोतों से बाहर कोई दूसरी घटना, पुरानी प्रसिद्ध खोज या अपनी याददाश्त से विषय न चुनें। विषय और मूल घटना पिछले सभी प्रकाशित/generated विषयों से अलग होना अनिवार्य है। दिए गए शोध में कोई नया विषय न हो तो साफ बताएं; पुरानी घटना को नए शीर्षक से प्रस्तुत न करें। पहले प्रकाशित विषयों को दोबारा न चुनें, उसी घटना को नए शब्दों में भी न दोहराएँ। Facebook Reel के लिए caption SEO-अनुकूल हो: मुख्य वैज्ञानिक कीवर्ड शुरुआती पंक्ति में, खोज/खबर का स्पष्ट लाभ, सरल हिंदी, स्वाभाविक प्रश्न या चर्चा आमंत्रण, अनावश्यक keyword stuffing नहीं। hashtags में 5-8 टैग हों: विषय-विशिष्ट हिंदी/अंग्रेज़ी टैग, शाखा टैग और व्यापक विज्ञान/रील टैग का संतुलन; केवल संबंधित और प्रचलित विज्ञान टैग, असंबंधित वायरल टैग नहीं। caption और hashtags पोस्ट के लिए हों, narration में नहीं। JSON लौटाएँ: topic, title (80 अक्षर तक), narration (कम से कम 200 शब्द; कोई अधिकतम सीमा नहीं), caption, hashtags (5-8), seo_keywords (5-8), source_notes, source_urls (केवल दिए स्रोत), visual_search_queries (खाली array)। Research: "
+        + json.dumps(research, ensure_ascii=False) + "\nपहले प्रकाशित और generate किए गए सभी विषय (पूरी history; कोई recent-only सीमा नहीं): " + json.dumps(excluded, ensure_ascii=False)
     )
     last = None
     for correction in range(3):
@@ -351,7 +408,12 @@ def make_script(research: dict, published_history: list[dict] | None = None) -> 
                 raise ValueError("Narration must begin with a clear, topic-specific question ending in ?; answer it later in the narration.")
             longest_sentence = max((len(x.split()) for x in sentences), default=0)
             # No sentence-length ceiling: short sentences are a narration style preference only.
-            if _topic_is_duplicate(obj["topic"], history, obj.get("title", ""), obj.get("source_urls", [])): raise ValueError("Gemini selected a previously generated, published, or near-duplicate story. Choose a different scientific event and different source article.")
+            allowed_urls = {str(x.get("url") or "").rstrip("/").casefold() for x in (research.get("results") or []) if isinstance(x, dict) and x.get("url")}
+            script_urls = {str(x).rstrip("/").casefold() for x in (obj.get("source_urls") or []) if str(x).strip()}
+            if not script_urls or not script_urls.issubset(allowed_urls):
+                raise ValueError("Script source_urls must come only from the current Exa research results.")
+            if _topic_is_duplicate(obj["topic"], history, obj.get("title", ""), obj.get("source_urls", [])):
+                raise ValueError("Gemini selected a previously generated, published, or near-duplicate story. Request a completely different Exa discovery; do not rewrite the same event.")
             if not isinstance(obj.get("hashtags"), list) or not 5 <= len(obj["hashtags"]) <= 8:
                 raise ValueError("hashtags must contain 5-8 topic-relevant tags.")
             tags = []

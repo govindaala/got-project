@@ -74,6 +74,21 @@ class AutomaticReliabilityTests(unittest.TestCase):
         self.assertIn("  voice-generation:\n    needs: [prepare, submit-kaggle]", workflow)
         self.assertIn("  render:\n    needs: [prepare, image-generation, voice-generation]", workflow)
 
+    def test_exa_filters_all_history_and_stale_candidates_before_gemini(self):
+        source = function_source("exa_topic")
+        self.assertIn("history = [x for x in (excluded_topics or [])", source)
+        self.assertIn("_topic_is_duplicate(title, history, title, [url])", source)
+        self.assertIn("age_days > 7", source)
+        self.assertIn("EXA_NO_UNSEEN_FRESH_CANDIDATE_RETRY", source)
+        self.assertNotIn("excluded[-30:]", source)
+        self.assertNotIn("excluded = excluded[-80:]", source)
+
+    def test_script_must_use_exa_sources_and_full_topic_history(self):
+        source = function_source("make_script")
+        self.assertIn("json.dumps(excluded, ensure_ascii=False)", source)
+        self.assertIn("script_urls.issubset(allowed_urls)", source)
+        self.assertIn("_topic_is_duplicate(obj[\"topic\"], history", source)
+
 
 if __name__ == "__main__":
     unittest.main()
