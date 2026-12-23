@@ -19,4 +19,4 @@ jobs:
       - name: Compile research pipeline
         run: python -m py_compile z_image_base_pipeline.py
       - name: Run focused regression tests
-        run: python -m unittest tests.test_automatic_reliability -v
+        run: python -m unittest discover -s tests -p 'test_automatic_reliability.py' -v
