@@ -67,9 +67,11 @@ class FluxPromptEngineeringTests(unittest.TestCase):
         workflow = (Path(__file__).resolve().parents[1] /
                     ".github/workflows/space-reels-parallel-production.yml").read_text()
         self.assertIn("notebooks/flux2_klein_image_only.ipynb", workflow)
-        self.assertIn("notebooks/z_image_chatterbox_production.ipynb", workflow)
+        self.assertIn("notebooks/chatterbox_hindi_voice_only.ipynb", workflow)
+        self.assertNotIn("notebooks/z_image_chatterbox_production.ipynb", workflow)
         self.assertIn("--submit-only", workflow)
         self.assertIn("--wait-only", workflow)
+        self.assertIn("len(x.get('image_prompt','').split())<35 or len(x.get('image_prompt',''))<240", workflow)
 
 
 if __name__ == "__main__":
