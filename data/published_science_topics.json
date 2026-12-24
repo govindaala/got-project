@@ -1232,6 +1232,19 @@
         "https://www.nature.com/articles/s41467-026-80393-z"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "प्लैज्मा ऊर्जा को सुरक्षित रखने के लिए एंटीना में फराडे शील्ड का नया डिजाइन",
+      "topic_category": "नाभिकीय संलयन में फराडे शील्ड और एंटीना डिजाइन",
+      "science_branch_id": "engineering_technology",
+      "science_branch": "अभियांत्रिकी एवं प्रौद्योगिकी",
+      "science_subbranch": "नाभिकीय संलयन",
+      "title": "प्लैज्मा ऊर्जा को सुरक्षित रखने के लिए एंटीना में फराडे शील्ड का नया डिजाइन",
+      "selected_at": "2026-12-24T16:15:19.784839+00:00",
+      "source_urls": [
+        "https://arxiv.org/abs/2612.39209v1"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
