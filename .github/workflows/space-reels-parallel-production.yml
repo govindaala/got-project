@@ -332,6 +332,8 @@ jobs:
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
           FB_PAGE_ID: '300322056968342'
+          SUPABASE_URL: 'https://ogzrrejtjueeqfedtecv.supabase.co'
+          SUPABASE_API_KEY: ${{ secrets.SUPABAS_API_KEY }}
         run: |
           set -euo pipefail
           test -n "$FB_TOKEN" || (echo "::error::FB_TOKEN missing in YT_TOKEN_ID" && exit 1)
@@ -368,6 +370,9 @@ jobs:
           if not caption: raise RuntimeError('Script caption/hashtags are empty')
           done=post(f'{base}/{page}/video_reels',data={'upload_phase':'finish','video_id':vid,'video_state':'PUBLISHED','description':caption,'access_token':page_token})
           print('FACEBOOK_PAGE_REEL_PUBLISHED',vid,json.dumps(done)[:1000],flush=True)
+          saved=requests.post(os.environ['SUPABASE_URL'].rstrip('/')+'/rest/v1/got_reel_dashboard_metrics',headers={'apikey':os.environ['SUPABASE_API_KEY'],'Authorization':'Bearer '+os.environ['SUPABASE_API_KEY'],'Content-Type':'application/json','Prefer':'return=minimal'},json={'github_run_id':int(os.environ['GITHUB_RUN_ID']),'platform':'facebook','media_id':str(vid)},timeout=(20,60))
+          if not saved.ok: raise RuntimeError('Could not store Facebook media ID for Insights: HTTP '+str(saved.status_code)+' '+saved.text[:800])
+          print('FACEBOOK_MEDIA_ID_SAVED_FOR_INSIGHTS',flush=True)
           PY
 
 
@@ -392,6 +397,7 @@ jobs:
           FB_PAGE_ID: '116287034717040'
           IG_USER_ID: '17841440365887391'
           IG_USERNAME: 'sciencewala479'
+          GITHUB_RUN_ID: ${{ github.run_id }}
         run: |
           set -euo pipefail
           test -n "$SUPABASE_API_KEY" || (echo "::error::SUPABAS_API_KEY missing from repository secrets" && exit 1)
@@ -500,6 +506,9 @@ jobs:
               media_id=str(published.get("id","")).strip()
               if not media_id: raise RuntimeError("Instagram publish returned no media ID.")
               print("INSTAGRAM_REEL_PUBLISHED:",media_id,"@"+expected_username,flush=True)
+              saved=session.post(base+"/rest/v1/got_reel_dashboard_metrics",headers={**storage_headers,"Content-Type":"application/json","Prefer":"return=minimal"},json={"github_run_id":int(os.environ["GITHUB_RUN_ID"]),"platform":"instagram","media_id":media_id},timeout=(20,60))
+              checked(saved,"Store Instagram media ID for Insights")
+              print("INSTAGRAM_MEDIA_ID_SAVED_FOR_INSIGHTS",flush=True)
           finally:
               # Delete the temporary object after success or failure; cleanup errors remain visible.
               deleted=session.delete(object_url,headers=storage_headers,timeout=(20,90))
