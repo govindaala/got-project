@@ -1,0 +1,41 @@
+{
+  "topic": "याक के दूध से बनने वाले कुला में वसा घटाने से बदलते हैं स्वाद और यौगिक",
+  "title": "याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक",
+  "narration": "क्या आप जानते हैं कि याक के दूध से बनने वाले पारंपरिक खाद्य पदार्थ कुला में वसा की मात्रा कम करने से उसका स्वाद और रासायनिक संगठन पूरी तरह बदल जाता है? हाल ही में हुए एक वैज्ञानिक अध्ययन में यह बात सामने आई है। शोधकर्ताओं ने कुला बनाने के लिए याक के दूध पर अलग-अलग प्रयोग किए। उन्होंने बिना सेंट्रीफ्यूज किए गए दूध यानी चार दशमलव शून्य आठ प्रतिशत वसा वाले दूध, दस मिनट तक सेंट्रीफ्यूज करके दो दशमलव तीन दो प्रतिशत वसा वाले दूध और तीस मिनट तक सेंट्रीफ्यूज करके एक दशमलव एक शून्य प्रतिशत वसा वाले दूध का अध्ययन किया। इस पूरी प्रक्रिया के दौरान गैस क्रमैटोग्राफी और लिक्विड क्रमैटोग्राफी जैसी आधुनिक तकनीकों का इस्तेमाल किया गया। वैज्ञानिकों ने पाया कि बिना मलाई हटाए गए दूध में ट्राइग्लिसराइड्स और मुक्त फैटी एसिड की मात्रा बहुत अधिक थी। इसके साथ ही वहां तेज गंध वाले छोटे鏈 वाले एसिड भी जमा हो गए थे। जब दूध को दस मिनट तक सेंट्रीफ्यूज करके वसा थोड़ी कम की गई, तो कुछ खास ट्राइग्लिसराइड्स और फॉस्फोलिपिड्स में बढ़ोतरी देखी गई। यह बदलाव फलों जैसी खुशबू देने वाले मिथाइल एस्टर और पनीर जैसी महक पैदा करने वाले यौगिकों के बनने का मुख्य कारण बना। वहीं दूसरी ओर, तीस मिनट तक मलाई हटाए गए दूध में कम थ्रेशोल्ड वाले एल्डिहाइड्स की मात्रा ज्यादा पाई गई। इन एल्डिहाइड्स की खूबी यह होती है कि इनसे ऑक्सीकृत वसा जैसी गंध आती है। इस तरह वैज्ञानिकों ने यह स्पष्ट किया है कि याक के दूध में वसा की मात्रा घटने से उसके अंदर बनने वाले वाष्पशील यौगिकों और लिपिड मेटाबोलाइट्स की पूरी रूपरेखा बदल जाती है। यह शोध खाद्य प्रसंस्करण के क्षेत्र में डेयरी उत्पादों के स्वाद और गुणवत्ता को नियंत्रित करने की नई समझ देता है।",
+  "caption": "याक के दूध के कुला में वसा घटाने से स्वाद और यौगिकों पर पड़ने वाले असर का नया वैज्ञानिक खुलासा। जानिए कैसे बदलती है डेयरी उत्पादों की खूशबू और रासायनिक संरचना। #FoodScience #YakMilk #DairyResearch #ScienceNews #खाद्यविज्ञान #विज्ञान",
+  "hashtags": [
+    "#FoodScience",
+    "#YakMilk",
+    "#DairyResearch",
+    "#खदयवजञन",
+    "#वजञन",
+    "#ScienceNews"
+  ],
+  "seo_keywords": [
+    "yak milk Qula",
+    "milk fat reduction",
+    "lipid composition",
+    "volatile compounds",
+    "food science research",
+    "dairy processing"
+  ],
+  "source_notes": "Study published in npj Science of Food on December 23, 2026, investigating the effect of raw-milk fat reduction on lipid composition and volatile compounds of yak-milk Qula.",
+  "source_urls": [
+    "https://www.nature.com/articles/s41538-026-01315-3"
+  ],
+  "visual_search_queries": [],
+  "science_branch_id": "agriculture_food",
+  "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+  "science_subbranch": "खाद्य प्रसंस्करण",
+  "model_used": "gemini-3.5-flash-lite",
+  "narration_word_count": 290,
+  "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "verdict": "The script is factually accurate, completely aligned with the research, answers the opening question clearly, and maintains appropriate scientific nuance without exaggeration.",
+    "model_used": "gemini-3.5-flash-lite"
+  },
+  "topic_history_recorded": true
+}
