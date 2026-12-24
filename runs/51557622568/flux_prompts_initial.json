@@ -1,0 +1,89 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean uniform background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Vertical 9:16 framing. Absolutely NO text of any kind: no letters, numbers, labels, captions, titles, legends, logos, watermarks, borders, or UI. Restrained color palette with matte surfaces, simple even explanatory lighting, and no cinematic effects, dramatic rim lighting, film grain, or lens flare.",
+    "continuity_guide": "Maintain consistent educational infographic aesthetics across all shots with clear matte surfaces, muted scientific color palettes, uniform lighting, and vertical 9:16 composition. Ensure smooth visual transitions between macroscopic planetary views, laboratory simulations, and microscopic molecular processes without text overlays.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_1",
+        "image_prompt": "An isometric 3D educational view of the planet Saturn and its largest hazy moon Titan glowing in deep space against a dark, minimalist starry background. The foreground features smooth, matte planetary bodies with clean geometric surfaces. The midground shows Saturn's prominent rings rendered in flat, matte pastel tones with clear divisions. The background displays deep space with soft, even ambient lighting casting no harsh shadows. The color palette is restrained, utilizing cool blues, muted golds, and charcoal grays. The camera angle is a wide vertical 9:16 frame, capturing the full planetary system with an even, scientific illumination style."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_2",
+        "image_prompt": "A clean 3D cross-section cutaway illustration of Titan's dense, hazy orange stratosphere and polar ice clouds surrounding a solid planetary core. The foreground displays diffuse, layered atmospheric haze rendered with matte textures and soft gradients. The midground shows swirling ice crystal formations suspended in concentric atmospheric bands. The background is a clean, uniform dark gradient devoid of clutter. The lighting is simple, even, and shadowless, designed for clear scientific exposition. The color palette consists of restrained burnt oranges, muted creams, and pale blues within a vertical 9:16 composition."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_1",
+        "image_prompt": "A detailed 3D infographic view focusing on Titan's south polar vortex and stratosphere, rendered with clean matte surfaces and soft volumetric layers. The foreground features an isometric slice of the atmospheric vortex. The midground exhibits structured thermal bands and swirling vapor layers in muted teal and orange tones. The background remains a simple, clean, neutral dark plane with zero distractions. The lighting is bright, even, and diffuse, highlighting the structural flow without dramatic rim lights. The framing is a full-bleed vertical 9:16 shot with a restrained, non-photorealistic scientific palette."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_2",
+        "image_prompt": "An isometric 3D animation frame showing ultraviolet rays interacting with floating benzene ice crystals in a simulated planetary atmosphere. The foreground presents clear geometric hexagonal benzene ice crystals suspended in empty space. The midground features soft, parallel beams of ultraviolet radiation passing through the crystal matrix. The background is a clean, matte, dark grey field. The lighting is even and explanatory, casting soft ambient glows on the matte surfaces. The color palette is restrained, using icy cyan, pale lavender, and matte white within a vertical 9:16 framing."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_1",
+        "image_prompt": "A clean 3D cutaway educational diagram of a cryogenic simulation chamber setup used for acoustic levitation experiments, designed in a matte infographic style. The foreground shows the metallic exterior casing cut away to reveal internal cooling coils. The midground contains the central acoustic levitator chamber with precise geometric instrument parts. The background is a uniform, light grey laboratory wall with no extraneous details. The lighting is flat, even, and shadowless. The color palette uses brushed steel gray, matte white, and restrained safety blue accents inside a vertical 9:16 frame."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_2",
+        "image_prompt": "A macro close-up 3D illustrative view of acoustically levitated single benzene ice crystals under ultraviolet irradiation inside a cryogenic chamber. The foreground features a sharply detailed, floating hexagonal ice crystal with matte translucent surfaces. The midground shows subtle wave nodes holding the crystal in suspension, intersected by clean ultraviolet light paths. The background is a minimalist, dark matte chamber wall. The lighting is uniform and instructional, highlighting crystal facets without lens flare. The color palette is strictly restrained to pale icy blue, frost white, and soft violet in a vertical 9:16 view."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_1",
+        "image_prompt": "A 3D educational simulation diagram depicting molecular bond breaking of benzene ice under ultraviolet light exposure. The foreground highlights a single hexagonal benzene ring structure with glowing, separating carbon-hydrogen bonds. The midground shows incoming photon wave vectors interacting with the molecular lattice. The background consists of a clean, matte dark blue field. The lighting is simple, even, and explanatory, ensuring high clarity. The color palette uses matte charcoal, soft coral red for bonds, and pale cyan for light paths, all presented within a strict vertical 9:16 frame."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_2",
+        "image_prompt": "An isometric 3D molecular structure diagram illustrating heavy polycyclic aromatic hydrocarbons like biphenyl and naphthalene forming in solid phase. The foreground features interconnected dual-ring and multi-ring carbon structures rendered as matte spheres and cylinders. The midground shows surrounding structural grids on a clean plane. The background is a uniform neutral grey backdrop. The lighting is bright, flat, and shadowless for optimal clarity. The color palette is restrained to muted slate grey, soft amber, and matte white in a full-bleed vertical 9:16 composition."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_1",
+        "image_prompt": "A clean 3D molecular model diagram showing acetylene and vinylacetylene gases as distinct structural units. The foreground displays linear triple-bonded acetylene molecules composed of matte spheres. The midground features the branched vinylacetylene molecular geometry positioned neatly in space. The background is a clean, solid, matte white and light grey gradient plane. The lighting is even and diffuse, providing clear visibility of every atom connection. The color palette utilizes restrained pastel tones of green, grey, and white within a vertical 9:16 educational frame."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_2",
+        "image_prompt": "A 3D illustrative animation frame depicting small gas molecules escaping into the atmosphere from a solid ice residue base. The foreground shows a textured, matte ice block surface with microscopic cavities. The midground features small spherical gas particles floating upward in clean, parallel trajectories. The background is a minimalist, uniform atmospheric gradient field. The lighting is flat, even, and explanatory, avoiding cinematic shadows. The color palette consists of icy blues, matte whites, and soft yellow highlights under a vertical 9:16 framing structure."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_1",
+        "image_prompt": "A comprehensive 3D infographic flowchart mapping Titan's atmospheric hydrocarbon cycle and molecular growth pathways. The foreground displays clean geometric nodes representing ice crystals and gas phases. The midground shows connecting vector lines and feedback loops indicating recycling steps. The background is a flat, matte dark blue educational board. The lighting is completely uniform and shadowless for diagrammatic clarity. The color palette is strictly restrained to muted blues, teals, and soft greys within a vertical 9:16 composition."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_2",
+        "image_prompt": "A dynamic 3D educational simulation showing small hydrocarbon molecules recycling and merging into large complex organic compounds. The foreground features dispersed small spherical particles converging together. The midground shows the agglomeration forming intricate, multi-ring structures with matte surfaces. The background is a clean, minimalist, dark grey workspace. The lighting is simple, even, and diffuse, casting minimal gradients. The color palette uses restrained earth tones, charcoal, and pale blue highlights in a vertical 9:16 frame."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_1",
+        "image_prompt": "An artistic 3D isometric view of Titan's organic-rich icy surface terrain and rolling dunes under a thick atmospheric haze. The foreground displays textured, matte icy ground with dark organic sediment patterns. The midground shows wide expanses of rolling dunes stretching toward a hazy horizon. The background features a soft, uniform orange stratosphere gradient. The lighting is flat, even, and diffuse, representing an overcast planetary environment without harsh sun glares. The color palette is restrained, featuring burnt siennas, deep browns, and pale frost blues in a vertical 9:16 shot."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_2",
+        "image_prompt": "A clean 3D educational illustration of a futuristic space probe flying smoothly over Titan's hazy horizon and icy terrain. The foreground features the streamlined geometric body of the scientific spacecraft with matte metallic panels. The midground shows the curving icy horizon of the moon beneath a dense atmospheric blanket. The background is a minimalist deep space void with no lens flares. The lighting is uniform, even, and explanatory, highlighting spacecraft geometry clearly. The color palette uses titanium gray, matte white, and soft orange tones within a vertical 9:16 frame."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_1",
+        "image_prompt": "An isometric 3D solar system planets overview diagram highlighting planetary chemistry and organic molecule distribution. The foreground displays simplified, matte spherical planetary models aligned neatly. The midground shows delicate orbital path rings and chemical symbol nodes hovering near target planets. The background is a clean, dark matte cosmic plane. The lighting is even, bright, and shadowless across all planetary models. The color palette is restrained, utilizing muted ochres, slate blues, and soft whites in a vertical 9:16 educational composition."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_2",
+        "image_prompt": "A clean 3D educational graphic illustrating glowing scientific breakthrough concepts and molecular complexity networks. The foreground features an abstract geometric matrix of interconnected organic nodes rendered in matte materials. The midground shows expanding concentric rings representing intellectual progress and discovery. The background is a uniform, minimalist dark blue field. The lighting is even, diffuse, and explanatory, with no photographic grain or dramatic rim highlights. The color palette is restrained to soft cyan, matte white, and deep charcoal in a vertical 9:16 frame."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
