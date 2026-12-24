@@ -1,0 +1,89 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare.",
+    "continuity_guide": "Maintain consistent visual language and recurring subject identity across the reel. Keep a clean matte educational color palette with muted greens, earthy browns, and soft blues for cellular components. Ensure vertical 9:16 framing for all shots, with main subjects centrally composed and unobstructed.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A close macro view of a diseased wheat crop in a sunlit agricultural field, showing withered and drooping stems infected with fungal rot. The camera is positioned at a low angle, focusing sharply on the primary infected wheat stalk in the foreground. The midground features blurred neighboring stalks, and the background displays a soft, out-of-focus earthy brown soil bed. The scene utilizes simple, even daylight illumination with matte surfaces and a restrained natural color palette of muted greens and browns, framed in a vertical 9:16 aspect ratio."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "An isometric 3D cutaway cross-section of a wheat plant stem, revealing the internal cellular structure with a glowing protective molecular barrier actively defending against fungal threads. The primary subject is a vibrant translucent cell wall surrounded by soft cyan defensive energy filaments. The foreground shows detailed cellular matrices, the midground highlights the glowing barrier interaction, and the background consists of a clean, neutral dark teal studio setting. Even, flat educational lighting illuminates the matte surfaces with a restrained palette, framed in a vertical 9:16 aspect ratio."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "A grounded real-world 3D illustrative scene in a modern plant biology laboratory, featuring a professional researcher examining wheat tissue samples under an advanced compound microscope. The camera is positioned at eye-level, capturing the scientist from the side as they adjust the focus. The foreground shows the polished wooden lab bench and glass slides, the midground features the microscope and researcher's hands, and the background presents clean, out-of-focus lab shelving with muted grey and blue tones. The scene uses even, shadowless laboratory lighting on matte surfaces, framed in a vertical 9:16 aspect ratio."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A detailed 3D cutaway cross-section of a wheat crown stem severely affected by Fusarium crown rot, illustrating the fungal hyphae penetrating internal vascular tissues. The primary subject is the damaged cellular architecture, with brown necrotic tissue clearly visible. The foreground features cross-sectional fiber layers, the midground shows the advancing fungal pathogen, and the background is a clean, uniform off-white matte plane. Simple, even educational lighting illuminates the matte surfaces with a restrained earthy palette, framed in a vertical 9:16 aspect ratio."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "An isometric 3D educational diagram displaying a complex three-dimensional graphic model of plant cell proteins interacting within an intracellular matrix. The primary subject is a highly detailed, folded protein macromolecule rendered in matte teal and orange tones. The foreground shows floating amino acid chains, the midground highlights the central protein structure, and the background is a minimalist, clean dark grey studio backdrop. Even, flat educational lighting illuminates the matte surfaces with a restrained color palette, framed in a vertical 9:16 aspect ratio."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "A close macro view of the TaCBL4 protein molecule undergoing a precise docking interaction with a plant immune receptor structure. The primary protein subject is rendered in matte blue with a glowing amber binding site. The foreground features incoming calcium ions, the midground shows the molecular docking surface, and the background consists of a soft, out-of-focus cellular fluid gradient. Simple, even studio lighting illuminates the matte surfaces with a restrained color palette, framed in a vertical 9:16 aspect ratio."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "An isometric 3D educational diagram illustrating the biochemical binding process between the TaCBL4 protein and a kinase enzyme molecule. The primary subjects are two distinct macromolecular shapes in matte purple and gold, shown clicking together. The foreground shows unbound substrate molecules, the midground displays the active binding site interface, and the background is a clean, neutral dark slate plane. Even, flat educational lighting illuminates the matte surfaces with a restrained color palette, framed in a vertical 9:16 aspect ratio."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "A 3D cutaway cross-section of a plant cellular pathway showing a glowing cascade of chemical signals during the phosphorylation process. The primary subject is a bright phosphate group transferring between enzyme molecules along a cellular scaffold. The foreground features inbound molecular energy packets, the midground shows the active phosphorylation site, and the background is a dark, matte navy blue plane. Simple, even explanatory lighting illuminates the matte surfaces with a restrained color palette, framed in a vertical 9:16 aspect ratio."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "An isometric 3D cutaway cross-section of a plant cell membrane, displaying the lipid bilayer and dynamic micro-structural shifts occurring across the barrier. The primary subject is the fluid mosaic phospholipid membrane with embedded transport proteins in matte teal and coral. The foreground features extracellular fluid particles, the midground highlights the flexible lipid layer movement, and the background is a clean, neutral light grey plane. Even, flat educational lighting illuminates the matte surfaces with a restrained color palette, framed in a vertical 9:16 aspect ratio."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "An isometric 3D educational diagram depicting lipid remodeling and structural rearrangement of fatty acid molecules within a plant cell membrane. The primary subject is a cluster of phospholipid molecules actively shifting their tail configurations. The foreground shows individual lipid chains, the midground displays the reorganized bilayer matrix, and the background is a clean, neutral dark charcoal plane. Even, flat educational lighting illuminates the matte surfaces with a restrained color palette, framed in a vertical 9:16 aspect ratio."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "A grounded real-world 3D illustrative scene in a research laboratory, showing a computer monitor displaying complex genomic sequencing data and molecular graphs. The camera is positioned at a medium-close angle facing the workstation. The foreground features a polished wooden desk surface with a computer keyboard, the midground shows the matte-finish display screen with scientific charts, and the background reveals a softly blurred laboratory interior with neutral grey walls. Simple, even ambient lighting illuminates the matte surfaces with a restrained palette, framed in a vertical 9:16 aspect ratio."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_2",
+        "image_prompt": "An isometric 3D educational diagram showing a transcription factor protein binding to a DNA double helix strand to regulate gene expression negatively. The primary subject is a golden transcription factor molecule clamped onto a twisting DNA strand. The foreground shows base-pair groove details, the midground highlights the binding contact point, and the background is a clean, neutral dark blue studio plane. Even, flat educational lighting illuminates the matte surfaces with a restrained color palette, framed in a vertical 9:16 aspect ratio."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_1",
+        "image_prompt": "A grounded real-world 3D illustrative scene inside a modern agricultural research greenhouse, showcasing healthy green wheat seedlings growing in organized soil trays. The camera pans smoothly across the bench at a low plant-level perspective. The foreground features vibrant green leaves, the midground shows structured rows of experimental crop pots, and the background exhibits clean glass greenhouse framing with soft natural daylight filtering through. Even, diffuse lighting illuminates the matte surfaces with a restrained natural color palette, framed in a vertical 9:16 aspect ratio."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_2",
+        "image_prompt": "A wide panoramic view of a vast, lush golden wheat field swaying gently in the sunlight, representing climate-adapted and disease-resistant crops. The camera is positioned at a low angle looking upward across the mature harvest. The foreground displays detailed wheat heads and stalks, the midground shows rolling waves of golden grain, and the background reveals a soft, clear horizon under a calm sky. Simple, even natural daylight illuminates the matte surfaces with a restrained earthy palette, framed in a vertical 9:16 aspect ratio."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_8_1",
+        "image_prompt": "A grounded real-world 3D illustrative scene of a sustainable agricultural landscape, featuring advanced organic farming integrated with high-tech crop monitoring. The camera is positioned at an elevated eye-level angle overlooking the fields. The foreground shows diverse crop rows and soil sensors, the midground features healthy growing vegetation, and the background displays a balanced, eco-friendly rural farming community. Even, natural daylight illuminates the matte surfaces with a restrained earthy color palette, framed in a vertical 9:16 aspect ratio."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_8_2",
+        "image_prompt": "A close-up view of mature golden wheat stalks standing tall against a clean, warm-toned neutral background, designed for community engagement without any text. The camera is positioned at a straight-on eye-level angle focusing on the central grain heads. The foreground displays crisp wheat kernels and awns, the midground shows textured stems, and the background is a soft, matte gradient of warm amber and beige. Simple, even studio illumination lights the matte surfaces with a restrained natural palette, framed in a vertical 9:16 aspect ratio."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
