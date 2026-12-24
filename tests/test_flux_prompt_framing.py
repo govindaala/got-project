@@ -86,6 +86,9 @@ class FluxPromptFramingTests(unittest.TestCase):
         self.assertIn("matching narration beat", source)
         self.assertIn("Silently correct weak prompts", source)
         self.assertIn("_enforce_educational_style(value)", source)
+        self.assertIn("_flux_prompt_engineering_brief()", source)
+        self.assertIn("one unmistakable primary subject/action", source)
+        self.assertIn("Do not force every shot into the same diagram style", source)
         self.assertNotIn("medium-wide documentary shot", source)
 
     def test_uses_educational_infographic_style_and_defers_all_text_to_render(self):
@@ -118,10 +121,10 @@ class FluxPromptFramingTests(unittest.TestCase):
         source = inspect.getsource(pipeline.build)
         self.assertIn("60-90 meaningful English words", source)
         self.assertIn("absolute minimum", source)
-        self.assertIn("45 words AND 300 characters", source)
+        self.assertIn("35 words AND 240 characters", source)
         self.assertIn("count each prompt and rewrite any prompt below either minimum", source)
         self.assertIn("Count and correct each prompt before returning", source)
-        self.assertIn("Flag any image_prompt under", source)
+        self.assertIn("Flag any image_prompt under 35 words or 240 characters", source)
 
     def test_build_normalizes_short_gemini_prompts_before_length_validation(self):
         import inspect
@@ -133,6 +136,7 @@ class FluxPromptFramingTests(unittest.TestCase):
         self.assertLess(framing, style)
         self.assertLess(style, length_check)
         self.assertLess(length_check, assignment)
+        self.assertIn("if len(value.split()) < 35 or len(value) < 240", source)
         self.assertIn("Normalized FLUX prompt is still too short", source)
 
     def test_short_but_clear_prompt_is_not_rejected_by_old_word_cap(self):
