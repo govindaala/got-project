@@ -32,8 +32,9 @@ def _complete_prompt_framing(value: str, shot_id: str) -> str:
     additions = []
     if not any(term in lower for term in ("camera", "shot", "angle", "close-up", "wide")):
         additions.append(
-            "Camera and framing: use a medium-wide educational view at a natural eye-level "
-            "three-quarter angle, with the primary subject clearly framed and in sharp focus."
+            "Camera and framing: choose the most informative close-up, medium shot, or wide view "
+            "for this exact subject; use a clear three-quarter or top-down viewpoint when it explains "
+            "the structure better, and keep the primary subject dominant and sharply readable."
         )
     if not any(term in lower for term in ("foreground", "midground", "background", "composition")):
         additions.append(
@@ -74,6 +75,33 @@ def _enforce_educational_style(value: str) -> str:
     if suffix.casefold() not in prompt.casefold():
         prompt = (prompt + " " + suffix).strip()
     return prompt
+
+
+def _flux_prompt_engineering_brief() -> str:
+    """Shared, shot-specific visual rules for generation, review, and revision."""
+    return (
+        "VISUAL INTELLIGENCE RULES: Treat each narration beat as the exact meaning to visualize; "
+        "do not merely repeat keywords and do not substitute a loosely related stock-like scene. "
+        "Identify the one scientific subject, the specific action or process, and the fact the viewer "
+        "must understand. Choose the visual form that explains that beat best: use a 3D cutaway only "
+        "for a genuinely hidden/internal structure; use an isometric educational diagram for a system, "
+        "mechanism, flow, or connected components; use a close macro/microscopic view for tiny subjects; "
+        "use a grounded real-world 3D illustrative scene for field observations, experiments, organisms, "
+        "people, or places. Do not force every shot into the same diagram style. "
+        "Make one unmistakable primary subject/action occupy the visual focus, with at most two useful "
+        "supporting elements. Describe the exact visible shape, position, interaction, and relevant scale. "
+        "Show a single coherent moment with physically plausible relationships and clear depth; avoid "
+        "random floating objects, decorative science icons, unrelated lab equipment, clutter, collages, "
+        "split screens, multiple competing focal points, and vague abstract imagery. "
+        "Use only details supported by the supplied research. If an internal mechanism or appearance is "
+        "not established by the evidence, depict it as a restrained conceptual educational illustration, "
+        "not as a claimed photograph or invented factual detail. "
+        "Vary shot size and viewpoint according to the narration, while maintaining a consistent visual "
+        "language and recurring subject identity across the reel. Compose for vertical 9:16 with the main "
+        "subject large, unobstructed, and safely inside the frame. Use precise concrete English, not "
+        "style-word stuffing or repetitive filler. No text, letters, numbers, labels, captions, logos, "
+        "watermarks, UI, borders, or panels inside the generated image."
+    )
 
 
 def build():
@@ -122,15 +150,16 @@ def build():
             "ROLE: FLUX.2 Klein 4B visual prompt engineer for a research-grounded Hindi science video. "
             "The supplied Hindi narration is the source of truth. Translate each shot's intended meaning "
             "into one complete image-model-ready prompt in precise English. Keep wording efficient but NEVER make it too short. "
-            "IMPORTANT PER-SHOT LENGTH: write 60-90 meaningful English words for EVERY image_prompt; absolute minimum "
-            "is 45 words AND 300 characters. Do not rely on later code to expand an incomplete prompt. "
-            "Before returning JSON, count each prompt and rewrite any prompt below either minimum. "
+            "IMPORTANT PER-SHOT LENGTH: target 45-75 meaningful English words for EVERY image_prompt; absolute minimum "
+            "is 35 words AND 240 characters. Never add filler just to reach a word count. Do not rely on later code "
+            "to expand an incomplete prompt. Before returning JSON, count each prompt and rewrite any prompt below either minimum. "
             "Each prompt must independently describe: (1) exact visible subject and physical action, "
             "(2) scientifically supported setting and relevant details, (3) shot size and camera viewpoint, "
             "(4) foreground, midground and background composition, (5) simple even explanatory lighting, "
             "(6) matte surfaces and restrained palette, and (7) vertical 9:16 framing. "
             "Use compact technical English, but include enough concrete visual detail for FLUX.2 Klein to render "
-            "the intended shot without guessing. Use clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, "
+            "the intended shot without guessing. " + _flux_prompt_engineering_brief() + " "
+            "Use clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, "
             "diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative "
             "scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. "
             "titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, "
@@ -156,9 +185,11 @@ def build():
         review_prompt = (
             "You are an independent QA reviewer for FLUX educational images. Review every prompt against "
             "its exact shot job and research. Check narration match, scientific plausibility, one clear subject/action, "
-            "camera/composition, educational 3D style, matte surfaces, clean background, no cinematic/photo styling, "
-            "no text/logos/watermarks/UI, no unsupported detail, and prompt completeness. Flag any image_prompt under "
-            "45 words or 300 characters; target 60-90 meaningful words per shot. Return strict JSON with approved boolean and issues array. "
+            "camera/composition, whether the chosen visual form actually suits the narration (cutaway, isometric, macro, "
+            "or grounded scene), one clear focal subject/action, uncluttered spatial logic, educational 3D style, matte surfaces, "
+            "no cinematic/photo styling, no text/logos/watermarks/UI, no unsupported detail, and prompt completeness. "
+            "Flag any image_prompt under 35 words or 240 characters; target 45-75 meaningful words without filler. "
+            + _flux_prompt_engineering_brief() + " Return strict JSON with approved boolean and issues array. "
             "If all pass, approved=true and issues=[].\nSHOT JOBS:\n" + json.dumps(jobs, ensure_ascii=False)
             + "\nPROMPTS:\n" + json.dumps(returned, ensure_ascii=False)
             + "\nRESEARCH:\n" + json.dumps(research, ensure_ascii=False)
@@ -177,11 +208,11 @@ def build():
         if not isinstance(revised, dict):
             revision_prompt = (
                 "Revise these FLUX image prompts using the QA findings. Preserve every scene_no and shot_id exactly once, "
-                "the narration beat, scientific accuracy, educational 3D diagram/cutaway style, matte surfaces, clean "
-                "background and absolutely no text/logos. Each image_prompt MUST be 60-90 meaningful English words, "
-                "and MUST be at least 45 words AND 300 characters. Expand every short prompt with concrete shot-specific "
-                "subject/action, setting, camera viewpoint, spatial composition, lighting and material details; do not "
-                "use generic filler. Count and correct each prompt before returning. Use precise compact English. Return strict JSON with "
+                "the narration beat, scientific accuracy, the most suitable visual form for each shot, matte surfaces, "
+                "a clean background and absolutely no text/logos. Each image_prompt should target 45-75 meaningful English words, "
+                "and MUST be at least 35 words AND 240 characters. Expand short prompts with concrete shot-specific subject/action, "
+                "visible structure, setting, camera viewpoint, spatial composition, and material details; do not use generic filler. "
+                + _flux_prompt_engineering_brief() + " Count and correct each prompt before returning. Use precise compact English. Return strict JSON with "
                 "visual_style, continuity_guide, prompts.\nSHOT JOBS:\n" + json.dumps(jobs, ensure_ascii=False)
                 + "\nORIGINAL PROMPTS:\n" + json.dumps(returned, ensure_ascii=False)
                 + "\nINDEPENDENT QA FINDINGS:\n" + json.dumps(review["issues"], ensure_ascii=False)
@@ -231,7 +262,7 @@ def build():
             # expand it before the final FLUX-readiness length check.
             value = _complete_prompt_framing(value, str(shot["shot_id"]))
             value = _enforce_educational_style(value)
-            if len(value.split()) < 45 or len(value) < 300:
+            if len(value.split()) < 35 or len(value) < 240:
                 raise RuntimeError(
                     f"Normalized FLUX prompt is still too short: scene {no}, shot {shot['shot_id']}"
                 )
