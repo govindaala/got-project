@@ -1,0 +1,114 @@
+name: GOT Reel — Sync Facebook + Instagram Insights
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["GOT Science Reel — Parallel Image + Voice + Render"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: got-reel-meta-insights
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    environment: YT_TOKEN_ID
+    timeout-minutes: 20
+    steps:
+      - name: Fetch latest published Reel metrics from Meta and store snapshots
+        env:
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          SUPABASE_URL: 'https://ogzrrejtjueeqfedtecv.supabase.co'
+          SUPABASE_API_KEY: ${{ secrets.SUPABAS_API_KEY }}
+          FB_PAGE_ID: '300322056968342'
+          IG_LINKED_PAGE_ID: '116287034717040'
+          GRAPH_VERSION: 'v27.0'
+        run: |
+          set -euo pipefail
+          test -n "$FB_TOKEN" || (echo "::error::FB_TOKEN missing in Environment YT_TOKEN_ID" && exit 1)
+          test -n "$SUPABASE_API_KEY" || (echo "::error::SUPABAS_API_KEY missing in Environment YT_TOKEN_ID" && exit 1)
+          python -m pip install --disable-pip-version-check requests
+          python - <<'PY'
+          import os, requests, json, datetime, sys
+          base=os.environ["SUPABASE_URL"].rstrip("/")
+          key=os.environ["SUPABASE_API_KEY"]
+          graph="https://graph.facebook.com/"+os.environ["GRAPH_VERSION"]
+          headers={"apikey":key,"Authorization":"Bearer "+key,"Content-Type":"application/json","Prefer":"return=minimal"}
+          def supa_get(path,params=None):
+              r=requests.get(base+"/rest/v1/"+path,headers=headers,params=params,timeout=(20,60))
+              if not r.ok: raise RuntimeError("Supabase read failed: HTTP "+str(r.status_code)+" "+r.text[:700])
+              return r.json()
+          def graph_get(path,token,params=None):
+              p=dict(params or {});p["access_token"]=token
+              r=requests.get(graph+path,params=p,timeout=(20,90))
+              if not r.ok: raise RuntimeError("Meta "+path+" HTTP "+str(r.status_code)+" "+r.text[:1000])
+              return r.json()
+          def val(item):
+              if "total_value" in item and isinstance(item["total_value"],dict): return item["total_value"].get("value")
+              values=item.get("values") or []
+              return values[-1].get("value") if values else item.get("value")
+          def scalar(v):
+              if isinstance(v,(int,float)): return int(v)
+              if isinstance(v,dict):
+                  if "value" in v and isinstance(v["value"],(int,float)): return int(v["value"])
+                  return sum(int(x) for x in v.values() if isinstance(x,(int,float)))
+              return None
+          def get_metric(data,*names):
+              for name in names:
+                  for item in data.get("data",[]):
+                      if item.get("name")==name: return val(item)
+              return None
+          # Resolve Page access tokens once; they are never written to logs or the database.
+          accounts=graph_get("/me/accounts",os.environ["FB_TOKEN"],{"fields":"id,access_token","limit":100})
+          page_tokens={str(x["id"]):str(x["access_token"]) for x in accounts.get("data",[]) if x.get("id") and x.get("access_token")}
+          # Metadata rows are written by the production workflow immediately after publishing.
+          rows=supa_get("got_reel_dashboard_metrics",{"select":"github_run_id,platform,media_id","media_id":"not.is.null","order":"captured_at.desc","limit":"500"})
+          targets={}
+          for row in rows:
+              if row.get("github_run_id") and row.get("platform") in ("facebook","instagram") and row.get("media_id"):
+                  targets[(int(row["github_run_id"]),row["platform"])]=str(row["media_id"])
+          print("META_INSIGHTS_TARGETS",len(targets),flush=True)
+          saved=0; errors=0
+          for (run_id,platform),media_id in targets.items():
+              try:
+                  if platform=="facebook":
+                      page_id=os.environ["FB_PAGE_ID"]
+                      token=page_tokens.get(page_id)
+                      if not token: raise RuntimeError("No Page access token for configured Facebook Page "+page_id)
+                      data=graph_get("/"+media_id+"/video_insights",token,{"metric":"fb_reels_total_plays,post_impressions_unique,post_video_likes_by_reaction_type,post_video_social_actions"})
+                      views=scalar(get_metric(data,"fb_reels_total_plays"))
+                      reach=scalar(get_metric(data,"post_impressions_unique"))
+                      likes=scalar(get_metric(data,"post_video_likes_by_reaction_type"))
+                      social=get_metric(data,"post_video_social_actions")
+                      comments=shares=None
+                      if isinstance(social,dict):
+                          comments=scalar(social.get("comment") or social.get("comments"))
+                          shares=scalar(social.get("share") or social.get("shares"))
+                      raw=data
+                  else:
+                      page_id=os.environ["IG_LINKED_PAGE_ID"]
+                      token=page_tokens.get(page_id)
+                      if not token: raise RuntimeError("No Page access token for Instagram-linked Page "+page_id)
+                      data=graph_get("/"+media_id+"/insights",token,{"metric":"views,reach,likes,comments,shares,saved,total_interactions"})
+                      views=scalar(get_metric(data,"views"))
+                      reach=scalar(get_metric(data,"reach"))
+                      likes=scalar(get_metric(data,"likes"))
+                      comments=scalar(get_metric(data,"comments"))
+                      shares=scalar(get_metric(data,"shares"))
+                      saves=scalar(get_metric(data,"saved"))
+                      raw=data
+                  if platform=="facebook": saves=None
+                  payload={"github_run_id":run_id,"platform":platform,"media_id":media_id,"views":views,"reach":reach,"likes":likes,"comments":comments,"shares":shares,"saves":saves if platform=="instagram" else None,"raw":raw,"captured_at":datetime.datetime.now(datetime.timezone.utc).isoformat()}
+                  r=requests.post(base+"/rest/v1/got_reel_dashboard_metrics",headers=headers,json=payload,timeout=(20,60))
+                  if not r.ok: raise RuntimeError("Supabase metric insert HTTP "+str(r.status_code)+" "+r.text[:700])
+                  saved+=1
+                  print("INSIGHTS_SAVED",platform,"run",run_id,"views",views,"reach",reach,flush=True)
+              except Exception as exc:
+                  errors+=1
+                  print("INSIGHTS_UNAVAILABLE",platform,"run",run_id,str(exc)[:900],flush=True)
+          print("META_INSIGHTS_SYNC_SUMMARY saved=",saved,"errors=",errors,flush=True)
+          if errors and not saved: sys.exit("No Meta insights could be saved; inspect permission and metric errors above.")
+          PY
