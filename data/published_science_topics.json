@@ -1180,6 +1180,19 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC13885342/"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक",
+      "topic_category": "याक के दूध से बनने वाले कुला में वसा घटाने से बदलते हैं स्वाद और यौगिक",
+      "science_branch_id": "agriculture_food",
+      "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+      "science_subbranch": "खाद्य प्रसंस्करण",
+      "title": "याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक",
+      "selected_at": "2026-12-24T09:51:57.052007+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41538-026-01315-3"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
