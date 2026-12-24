@@ -1,0 +1,418 @@
+{
+  "topic": "याक के दूध से बनने वाले कुला में वसा घटाने से बदलते हैं स्वाद और यौगिक",
+  "title": "याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि याक के दूध से बनने वाले पारंपरिक खाद्य पदार्थ कुला में वसा की मात्रा कम करने से उसका स्वाद और रासायनिक संगठन पूरी तरह बदल जाता है? हाल ही में हुए एक वैज्ञानिक अध्ययन में यह बात सामने आई है।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1546069901-ba9599a7e63c",
+        "https://images.unsplash.com/photo-1550989460-0adf9ea622e2"
+      ],
+      "shots": [
+        {
+          "shot_id": "s1_sh1",
+          "script_text": "क्या आप जानते हैं कि याक के दूध से बनने वाले पारंपरिक खाद्य पदार्थ कुला में वसा की मात्रा कम करने से उसका स्वाद और रासायनिक संगठन पूरी तरह बदल जाता है?",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A traditional yak cheese Qula piece placed on a rustic wooden table with Himalayas in the soft-focus background.",
+          "search_queries": [
+            "yak milk Qula traditional cheese",
+            "yak cheese block Himalayan food"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "traditional cheese block",
+            "dairy product flatlay"
+          ],
+          "motion": "Zoom in slowly",
+          "overlay_text": "याक के दूध का कुला"
+        },
+        {
+          "shot_id": "s1_sh2",
+          "script_text": "हाल ही में हुए एक वैज्ञानिक अध्ययन में यह बात सामने आई है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "A researcher in a laboratory observing milk samples and data graphs on a computer screen.",
+          "search_queries": [
+            "food science laboratory research",
+            "scientist analyzing milk composition"
+          ],
+          "preferred_sources": [
+            "Ppond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "laboratory science research",
+            "chemist working in lab"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "नया वैज्ञानिक अध्ययन"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "yak milk Qula traditional cheese",
+      "alternate_search_queries": [
+        "yak cheese block Himalayan food"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "शोधकर्ताओं ने कुला बनाने के लिए याक के दूध पर अलग-अलग प्रयोग किए। उन्होंने बिना सेंट्रीफ्यूज किए गए दूध यानी चार दशमलव शून्य आठ प्रतिशत वसा वाले दूध, दस मिनट तक सेंट्रीफ्यूज करके दो दशमलव तीन दो प्रतिशत वसा वाले दूध और तीस मिनट तक सेंट्रीफ्यूज करके एक दशमलव एक शून्य प्रतिशत वसा वाले दूध का अध्ययन किया।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7",
+        "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69"
+      ],
+      "shots": [
+        {
+          "shot_id": "s2_sh1",
+          "script_text": "शोधकर्ताओं ने कुला बनाने के लिए याक के दूध पर अलग-अलग प्रयोग किए।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Centrifuge machine spinning milk sample tubes in a modern food processing laboratory.",
+          "search_queries": [
+            "centrifuge machine laboratory milk",
+            "lab centrifuge spinning tubes"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "laboratory equipment centrifuge",
+            "medical lab centrifuge"
+          ],
+          "motion": "Static close-up",
+          "overlay_text": "सेंट्रीफ्यूगेशन प्रयोग"
+        },
+        {
+          "shot_id": "s2_sh2",
+          "script_text": "उन्होंने बिना सेंट्रीफ्यूज किए गए दूध यानी चार दशमलव शून्य आठ प्रतिशत वसा वाले दूध,",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Fresh raw yak milk poured into a clear glass container showing rich texture.",
+          "search_queries": [
+            "fresh raw milk glass container",
+            "whole milk sample pour"
+          ],
+          "preferred_sources": [
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "milk glass pour",
+            "white milk liquid"
+          ],
+          "motion": "Slight zoom out",
+          "overlay_text": "4.08% वसायुक्त दूध"
+        },
+        {
+          "shot_id": "s2_sh3",
+          "script_text": "दस मिनट तक सेंट्रीफ्यूज करके दो दशमलव तीन दो प्रतिशत वसा वाले दूध और तीस मिनट तक सेंट्रीफ्यूज करके एक दशमलव एक शून्य प्रतिशत वसा वाले दूध का अध्ययन किया।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Three test tubes with varying levels of fat separation aligned on a laboratory rack.",
+          "search_queries": [
+            "milk fat separation test tubes",
+            "centrifuged milk samples rack"
+          ],
+          "preferred_sources": [
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "laboratory test tubes rack",
+            "scientific samples tubes"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "2.32% और 1.10% वसा स्तर"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "centrifuge machine laboratory milk",
+      "alternate_search_queries": [
+        "lab centrifuge spinning tubes"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इस पूरी प्रक्रिया के दौरान गैस क्रमैटोग्राफी और लिक्विड क्रमैटोग्राफी जैसी आधुनिक तकनीकों का इस्तेमाल किया गया। वैज्ञानिकों ने पाया कि बिना मलाई हटाए गए दूध में ट्राइग्लिसराइड्स और मुक्त फैटी एसिड की मात्रा बहुत अधिक थी।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1507668077129-56e32842fceb",
+        "https://images.unsplash.com/photo-1518152006812-edab29b069ac"
+      ],
+      "shots": [
+        {
+          "shot_id": "s3_sh1",
+          "script_text": "इस पूरी प्रक्रिया के दौरान गैस क्रमैटोग्राफी और लिक्विड क्रमैटोग्राफी जैसी आधुनिक तकनीकों का इस्तेमाल किया गया।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Advanced gas chromatography mass spectrometry equipment analyzing chemical compounds.",
+          "search_queries": [
+            "gas chromatography mass spectrometry",
+            "laboratory analytical instrument"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "chromatography equipment lab",
+            "scientific analyzer machine"
+          ],
+          "motion": "Tracking shot",
+          "overlay_text": "GC-MS & LC-MS तकनीक"
+        },
+        {
+          "shot_id": "s3_sh2",
+          "script_text": "वैज्ञानिकों ने पाया कि बिना मलाई हटाए गए दूध में ट्राइग्लिसराइड्स और मुक्त फैटी एसिड की मात्रा बहुत अधिक थी।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Chemical molecular structure illustration of triglycerides and free fatty acids on a dark digital background.",
+          "search_queries": [
+            "triglyceride chemical structure molecular",
+            "free fatty acid chemistry graphic"
+          ],
+          "preferred_sources": [
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "molecular structure graphic",
+            "chemical formula illustration"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "ट्राइग्लिसराइड्स और फैटी एसिड"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "gas chromatography mass spectrometry",
+      "alternate_search_queries": [
+        "laboratory analytical instrument"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इसके साथ ही वहां तेज गंध वाले छोटे鏈 वाले एसिड भी जमा हो गए थे। जब दूध को दस मिनट तक सेंट्रीफ्यूज करके वसा थोड़ी कम की गई, तो कुछ खास ट्राइग्लिसराइड्स और फॉस्फोलिपिड्स में बढ़ोतरी देखी गई।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1576086213369-97a306d36557",
+        "https://images.unsplash.com/photo-1530497610245-94d3c16cda28"
+      ],
+      "shots": [
+        {
+          "shot_id": "s4_sh1",
+          "script_text": "इसके साथ ही वहां तेज गंध वाले छोटे鏈 वाले एसिड भी जमा हो गए थे।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Close-up of volatile organic compound vapor animation abstract representation.",
+          "search_queries": [
+            "volatile organic compounds chemistry",
+            "short chain fatty acids graphic"
+          ],
+          "preferred_sources": [
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "chemical gas molecules animation",
+            "scientific molecular illustration"
+          ],
+          "motion": "Pan up",
+          "overlay_text": "तेज गंध वाले छोटे एसिड"
+        },
+        {
+          "shot_id": "s4_sh2",
+          "script_text": "जब दूध को दस मिनट तक सेंट्रीफ्यूज करके वसा थोड़ी कम की गई, तो कुछ खास ट्राइग्लिसराइड्स और फॉस्फोलिपिड्स में बढ़ोतरी देखी गई।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Microscopic view of phospholipid bilayer structure and lipid droplets merging.",
+          "search_queries": [
+            "phospholipid membrane structure animation",
+            "lipid droplets microscopic view"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "cellular membrane structure",
+            "microscopic science animation"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "फॉस्फोलिपिड्स में बढ़ोतरी"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "volatile organic compounds chemistry",
+      "alternate_search_queries": [
+        "short chain fatty acids graphic"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "यह बदलाव फलों जैसी खुशबू देने वाले मिथाइल एस्टर और पनीर जैसी महक पैदा करने वाले यौगिकों के बनने का मुख्य कारण बना। वहीं दूसरी ओर, तीस मिनट तक मलाई हटाए गए दूध में कम थ्रेशोल्ड वाले एल्डिहाइड्स की मात्रा ज्यादा पाई गई।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1509440159596-0249088772ff",
+        "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d"
+      ],
+      "shots": [
+        {
+          "shot_id": "s5_sh1",
+          "script_text": "यह बदलाव फलों जैसी खुशबू देने वाले मिथाइल एस्टर और पनीर जैसी महक पैदा करने वाले यौगिकों के बनने का मुख्य कारण बना।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Fresh artisan cheese wedges next to vibrant fresh tropical fruits on a wooden board.",
+          "search_queries": [
+            "cheese and fruit pairing board",
+            "artisan cheese and fresh fruits"
+          ],
+          "preferred_sources": [
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "cheese platter food",
+            "gourmet cheese presentation"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "फलों और पनीर जैसी महक"
+        },
+        {
+          "shot_id": "s5_sh2",
+          "script_text": "वहीं दूसरी ओर, तीस मिनट तक मलाई हटाए गए दूध में कम थ्रेशोल्ड वाले एल्डिहाइड्स की मात्रा ज्यादा पाई गई।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Aldehyde chemical compound chain diagram displayed on a laboratory computer screen.",
+          "search_queries": [
+            "aldehyde chemical structure formula",
+            "organic chemistry aldehyde molecules"
+          ],
+          "preferred_sources": [
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "chemistry formula diagram",
+            "organic chemistry graphics"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "एल्डिहाइड्स की अधिकता"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "cheese and fruit pairing board",
+      "alternate_search_queries": [
+        "artisan cheese and fresh fruits"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "इन एल्डिहाइड्स की खूबी यह होती है कि इनसे ऑक्सीकृत वसा जैसी गंध आती है। इस तरह वैज्ञानिकों ने यह स्पष्ट किया है कि याक के दूध में वसा की मात्रा घटने से उसके अंदर बनने वाले वाष्पशील यौगिकों और लिपिड मेटाबोलाइट्स की पूरी रूपरेखा बदल जाती है।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1532094349884-543bc11b234d",
+        "https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
+      ],
+      "shots": [
+        {
+          "shot_id": "s6_sh1",
+          "script_text": "इन एल्डिहाइड्स की खूबी यह होती है कि इनसे ऑक्सीकृत वसा जैसी गंध आती है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Oxidized lipid molecules chemical interaction representation in a scientific simulation.",
+          "search_queries": [
+            "lipid oxidation chemical reaction",
+            "oxidized fat molecules simulation"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "chemical oxidation animation",
+            "molecular bond reaction"
+          ],
+          "motion": "Static medium shot",
+          "overlay_text": "ऑक्सीकृत वसा की गंध"
+        },
+        {
+          "shot_id": "s6_sh2",
+          "script_text": "इस तरह वैज्ञानिकों ने यह स्पष्ट किया है कि याक के दूध में वसा की मात्रा घटने से उसके अंदर बनने वाले वाष्पशील यौगिकों और लिपिड मेटाबोलाइट्स की पूरी रूपरेखा बदल जाती है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Complex lipid metabolite profiling chart and graphs displayed on a high-tech monitor.",
+          "search_queries": [
+            "lipid metabolite profiling charts",
+            "metabolomics data analysis screen"
+          ],
+          "preferred_sources": [
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "scientific data charts graphs",
+            "metabolomics research monitor"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "लिपिड मेटाबोलाइट्स रूपरेखा"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "lipid oxidation chemical reaction",
+      "alternate_search_queries": [
+        "oxidized fat molecules simulation"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "यह शोध खाद्य प्रसंस्करण के क्षेत्र में डेयरी उत्पादों के स्वाद और गुणवत्ता को नियंत्रित करने की नई समझ देता है।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1516594798947-e65505dbb29d",
+        "https://images.unsplash.com/photo-1579154204601-01588f351e67"
+      ],
+      "shots": [
+        {
+          "shot_id": "s7_sh1",
+          "script_text": "यह शोध खाद्य प्रसंस्करण के क्षेत्र में डेयरी उत्पादों के स्वाद और गुणवत्ता को नियंत्रित करने की नई समझ देता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Modern dairy processing facility with automated quality control inspection lines.",
+          "search_queries": [
+            "modern dairy food processing plant",
+            "dairy products quality control"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "food processing factory line",
+            "dairy manufacturing plant"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "खाद्य प्रसंस्करण में नई समझ"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "modern dairy food processing plant",
+      "alternate_search_queries": [
+        "dairy products quality control"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "yak milk Qula traditional cheese",
+    "fresh raw milk glass container",
+    "milk fat separation test tubes",
+    "triglyceride chemical structure molecular",
+    "volatile organic compounds chemistry",
+    "cheese and fruit pairing board",
+    "aldehyde chemical structure formula",
+    "lipid metabolite profiling charts",
+    "modern dairy food processing plant"
+  ],
+  "video_search_queries": [
+    "food science laboratory research",
+    "centrifuge machine laboratory milk",
+    "gas chromatography mass spectrometry",
+    "phospholipid membrane structure animation",
+    "lipid oxidation chemical reaction"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
