@@ -1,0 +1,1478 @@
+{
+  "script": {
+    "topic": "नाभिकीय संलयन में फराडे शील्ड और एंटीना डिजाइन",
+    "title": "प्लैज्मा ऊर्जा को सुरक्षित रखने के लिए एंटीना में फराडे शील्ड का नया डिजाइन",
+    "narration": "क्या आप जानते हैं कि नाभिकीय संलयन के दौरान प्लैज्मा को संभालने वाले एंटीना से निकलने वाली अत्यधिक ऊर्जा दीवारों को नुकसान पहुँचा सकती है? हाल ही में हुए एक वैज्ञानिक अध्ययन में इस बड़ी चुनौती का एक अनूठा समाधान खोजा गया है। शोधकर्ताओं ने एक विशेष प्रकार के रैखिक उपकरण के लिए फराडे शील्ड से सुसज्जित इन-वेसल एंटीना का डिजाइन और परीक्षण किया है। संलयन उपकरणों के भीतर हेलीकॉन एंटेना को सीधे रखने से एंटीना और प्लैज्मा के बीच का मेल बेहतर होता है और ऊर्जा का स्रोत अधिक कॉम्पैक्ट बनता है। लेकिन इसके साथ एक बड़ी समस्या यह आती है कि उच्च रेडियो आवृत्ति वाले विद्युत क्षेत्र एंटीना और ग्राउंडेड बर्तन की दीवारों के बीच अवांछित परजीवी डिस्चार्ज पैदा कर सकते हैं। इस नई तकनीक में तांबे की मुड़ी हुई पट्टियों से बनी एक फराडे शील्ड का उपयोग किया गया है। कंप्यूटर सिमुलेशन और बुनियादी सिद्धांतों के आधार पर तैयार यह शील्ड बाहरी विद्युत क्षेत्र को चौबीस डेसिबल तक कम कर देती है। यह कमी आर्गन गैस के टूटने वाले संभावित क्षेत्र से भी नीचे है। इसके साथ ही यह शील्ड चुंबकीय क्षेत्र के लगभग उनासी प्रतिशत हिस्से को सुरक्षित रूप से प्रसारित करने में भी सक्षम है। यह वैज्ञानिक सफलता भविष्य के संलयन रिएक्टरों में प्लैज्मा नियंत्रण को अधिक स्थिर और सुरक्षित बनाने की दिशा में एक महत्वपूर्ण कदम है। हालांकि यह तकनीक अभी शुरुआती प्रायोगिक चरणों में है, लेकिन इसके परिणाम स्वच्छ और असीम ऊर्जा के उत्पादन की राह को और अधिक सुगम बनाते हैं।",
+    "caption": "नाभिकीय संलयन रिएक्टरों में प्लैज्मा नियंत्रण को बेहतर बनाने के लिए वैज्ञानिकों ने फराडे शील्ड से युक्त एक नए एंटीना का सफल डिजाइन तैयार किया है। यह तकनीक अवांछित ऊर्जा रिसाव को रोककर संलयन प्रक्रिया को अधिक सुरक्षित बनाती है। इस बारे में आपकी क्या राय है? कमेंट में साझा करें।",
+    "hashtags": [
+      "#FusionEnergy",
+      "#PlasmaPhysics",
+      "#NuclearFusion",
+      "#ScienceNews",
+      "#Physics",
+      "#CleanEnergy",
+      "#TechNews"
+    ],
+    "seo_keywords": [
+      "नाभिकीय संलयन",
+      "फराडे शील्ड",
+      "प्लैज्मा फिजिक्स",
+      "हेलिकॉन एंटीना",
+      "फ्यूजन एनर्जी",
+      "भौतिकी अनुसंधान",
+      "स्वच्छ ऊर्जा तकनीक"
+    ],
+    "source_notes": "यह विवरण एप्लाइड प्लाज्मा फिजिक्स एक्सपेरिमेंट्स लीनियर डिवाइस के लिए फराडे-शील्ड एंटीना डिजाइन पर आधारित है, जिसे arXiv पर प्रकाशित किया गया है।",
+    "source_urls": [
+      "https://arxiv.org/abs/2612.39209v1"
+    ],
+    "visual_search_queries": [],
+    "science_branch_id": "engineering_technology",
+    "science_branch": "अभियांत्रिकी एवं प्रौद्योगिकी",
+    "science_subbranch": "नाभिकीय संलयन",
+    "model_used": "gemini-3.5-flash-lite",
+    "narration_word_count": 249,
+    "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "verdict": "All factual claims in the script are fully supported by the provided research on the Faraday-shielded in-vessel helicon antenna for the APPEL linear device. The opening question is answered, uncertainty is handled properly without exaggeration, and the Hindi narration and caption are coherent and faithful to the source.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_recorded": true,
+    "visual_plan": {
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "क्या आप जानते हैं कि नाभिकीय संलयन के दौरान प्लैज्मा को संभालने वाले एंटीना से निकलने वाली अत्यधिक ऊर्जा दीवारों को नुकसान पहुँचा सकती है?",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1507668077129-56e32842fceb",
+          "shots": [
+            {
+              "shot_id": "shot_1_1",
+              "script_text": "क्या आप जानते हैं कि नाभिकीय संलयन के दौरान प्लैज्मा को संभालने वाले एंटीना",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Glowing high-temperature plasma swirling inside a magnetic confinement fusion reactor chamber.",
+              "search_queries": [
+                "nuclear fusion plasma confinement",
+                "tokamak reactor core glowing plasma"
+              ],
+              "preferred_sources": [
+                "arxiv.org",
+                "ipp.res.in"
+              ],
+              "fallback_queries": [
+                "plasma fusion reactor interior",
+                "magnetic confinement plasma core"
+              ],
+              "motion": "slow zoom in",
+              "overlay_text": "नाभिकीय संलयन और प्लैज्मा",
+              "image_prompt": "A vertical 9:16 close-up 3D cutaway view of a cylindrical fusion reactor chamber showing glowing high-temperature orange plasma swirling violently inside a magnetic confinement tube, surrounded by curved stainless steel walls and internal diagnostic antenna structures, rendered with matte surfaces, clean neutral background, and simple even explanatory lighting. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_1_2",
+              "script_text": "से निकलने वाली अत्यधिक ऊर्जा दीवारों को नुकसान पहुँचा सकती है?",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Close-up of intense thermal energy and high frequency electric fields near reactor wall components.",
+              "search_queries": [
+                "plasma facing components fusion",
+                "fusion reactor wall damage heat"
+              ],
+              "preferred_sources": [
+                "arxiv.org",
+                "nature.com"
+              ],
+              "fallback_queries": [
+                "nuclear reactor wall heat flux",
+                "high energy plasma simulation"
+              ],
+              "motion": "pan right",
+              "overlay_text": "अत्यधिक ऊर्जा और दीवारों को नुकसान",
+              "image_prompt": "A vertical 9:16 macro perspective of intense thermal energy glowing bright orange and purple high-frequency electric field lines interacting directly with a grounded metal reactor wall component, showing thermal stress patterns on matte metallic surfaces, set against a dark laboratory background with even educational lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "nuclear fusion plasma confinement",
+          "alternate_search_queries": [
+            "tokamak reactor core glowing plasma"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "हाल ही में हुए एक वैज्ञानिक अध्ययन में इस बड़ी चुनौती का एक अनूठा समाधान खोजा गया है। शोधकर्ताओं ने एक विशेष प्रकार के रैखिक उपकरण के लिए फराडे शील्ड से सुसज्जित इन-वेसल एंटीना का डिजाइन और परीक्षण किया है।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1532094349884-543bc11b234d",
+          "shots": [
+            {
+              "shot_id": "shot_2_1",
+              "script_text": "हाल ही में हुए एक वैज्ञानिक अध्ययन में इस बड़ी चुनौती का एक अनूठा समाधान खोजा गया है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Research lab setup showing scientific charts and schematic diagrams of plasma confinement devices.",
+              "search_queries": [
+                "plasma physics laboratory research",
+                "scientific study fusion antenna"
+              ],
+              "preferred_sources": [
+                "arxiv.org",
+                "ipp.res.in"
+              ],
+              "fallback_queries": [
+                "physics research lab equipment",
+                "linear device plasma experiment"
+              ],
+              "motion": "static zoom",
+              "overlay_text": "वैज्ञानिक अध्ययन और नया समाधान",
+              "image_prompt": "A vertical 9:16 isometric educational diagram of a modern plasma physics research laboratory workstation, featuring technical CAD schematics and wireframe blueprints of plasma confinement devices displayed on a clean matte grey surface under soft, even overhead lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_2_2",
+              "script_text": "शोधकर्ताओं ने एक विशेष प्रकार के रैखिक उपकरण के लिए फराडे शील्ड से सुसज्जित इन-वेसल एंटीना का डिजाइन और परीक्षण किया है।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "CAD model rendering of an in-vessel helicon antenna with copper strap Faraday shield inside a vacuum chamber.",
+              "search_queries": [
+                "faraday shielded helicon antenna",
+                "in-vessel antenna design fusion"
+              ],
+              "preferred_sources": [
+                "arxiv.org",
+                "ipp.res.in"
+              ],
+              "fallback_queries": [
+                "linear device antenna CAD model",
+                "faraday shield copper strips"
+              ],
+              "motion": "rotating 3d view",
+              "overlay_text": "फराडे शील्ड सुसज्जित एंटीना",
+              "image_prompt": "A vertical 9:16 detailed 3D technical rendering of an in-vessel half-helix helicon antenna featuring precision copper strap Faraday shielding elements fitted inside a cylindrical vacuum chamber cross-section, built with matte metallic materials against a clean light grey background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "plasma physics laboratory research",
+          "alternate_search_queries": [
+            "scientific study fusion antenna"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "संलयन उपकरणों के भीतर हेलीकॉन एंटेना को सीधे रखने से एंटीना और प्लैज्मा के बीच का मेल बेहतर होता है और ऊर्जा का स्रोत अधिक कॉम्पैक्ट बनता है।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1518770660439-4636190af475",
+          "shots": [
+            {
+              "shot_id": "shot_3_1",
+              "script_text": "संलयन उपकरणों के भीतर हेलीकॉन एंटेना को सीधे रखने से एंटीना और प्लैज्मा के बीच का मेल बेहतर होता है",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Animation depicting helicon wave coupling with plasma inside a cylindrical confinement tube.",
+              "search_queries": [
+                "helicon antenna plasma coupling",
+                "linear plasma device wave propagation"
+              ],
+              "preferred_sources": [
+                "arxiv.org",
+                "ipp.res.in"
+              ],
+              "fallback_queries": [
+                "antenna plasma coupling simulation",
+                "helicon source plasma physics"
+              ],
+              "motion": "smooth pan",
+              "overlay_text": "हेलिकॉन एंटीना और प्लैज्मा मेल",
+              "image_prompt": "A vertical 9:16 isometric technical diagram showing helicon radio frequency waves coupling efficiently with glowing plasma inside a transparent cylindrical confinement tube, featuring clean geometric lines, matte surfaces, and clear physical interaction zones under even neutral lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_3_2",
+              "script_text": "और ऊर्जा का स्रोत अधिक कॉम्पैक्ट बनता है।",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Compact plasma source hardware assembly on an experimental optical table.",
+              "search_queries": [
+                "compact plasma source design",
+                "fusion energy hardware assembly"
+              ],
+              "preferred_sources": [
+                "arxiv.org",
+                "nature.com"
+              ],
+              "fallback_queries": [
+                "laboratory fusion device setup",
+                "compact fusion source hardware"
+              ],
+              "motion": "zoom in",
+              "overlay_text": "अधिक कॉम्पैक्ट ऊर्जा स्रोत",
+              "image_prompt": "A vertical 9:16 close-up 3D illustrative shot of a compact experimental plasma source hardware assembly mounted securely on a clean optical bench, showing machined copper connectors and vacuum flanges rendered in matte metallic tones with neutral studio lighting. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "helicon antenna plasma coupling",
+          "alternate_search_queries": [
+            "linear plasma device wave propagation"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "लेकिन इसके साथ एक बड़ी समस्या यह आती है कि उच्च रेडियो आवृत्ति वाले विद्युत क्षेत्र एंटीना और ग्राउंडेड बर्तन की दीवारों के बीच अवांछित परजीवी डिस्चार्ज पैदा कर सकते हैं।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1563770660941-20978e870e26",
+          "shots": [
+            {
+              "shot_id": "shot_4_1",
+              "script_text": "लेकिन इसके साथ एक बड़ी समस्या यह आती है कि उच्च रेडियो आवृत्ति वाले विद्युत क्षेत्र",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "High frequency electromagnetic field simulation lines showing intense electrical stress near boundaries.",
+              "search_queries": [
+                "high frequency RF electric fields",
+                "plasma antenna RF discharge simulation"
+              ],
+              "preferred_sources": [
+                "arxiv.org",
+                "ipp.res.in"
+              ],
+              "fallback_queries": [
+                "radio frequency electric field lines",
+                "RF simulation plasma vessel"
+              ],
+              "motion": "panning across simulation",
+              "overlay_text": "उच्च रेडियो आवृत्ति विद्युत क्षेत्र",
+              "image_prompt": "A vertical 9:16 digital simulation graphic depicting high-frequency electromagnetic field lines and electrical stress concentration zones curving sharply between an antenna element and grounded metal boundary walls, rendered with clean matte vector-style shading on a neutral background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_4_2",
+              "script_text": "एंटीना और ग्राउंडेड बर्तन की दीवारों के बीच अवांछित परजीवी डिस्चार्ज पैदा कर सकते हैं।",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Close-up graphic or thermal capture of parasitic electrical discharge arcs between antenna and grounded metal walls.",
+              "search_queries": [
+                "parasitic discharge vacuum vessel",
+                "antenna grounded wall electrical arc"
+              ],
+              "preferred_sources": [
+                "arxiv.org",
+                "nature.com"
+              ],
+              "fallback_queries": [
+                "electrical breakdown vacuum chamber",
+                "parasitic plasma discharge physics"
+              ],
+              "motion": "slow zoom out",
+              "overlay_text": "अवांछित परजीवी डिस्चार्ज",
+              "image_prompt": "A vertical 9:16 close-up 3D cutaway view highlighting bright blue parasitic electrical discharge arcs snapping across the gap between a metallic antenna structure and grounded reactor vessel walls, set against a dark matte background with clean explanatory lighting. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "high frequency RF electric fields",
+          "alternate_search_queries": [
+            "plasma antenna RF discharge simulation"
+          ]
+        },
+        {
+          "scene_no": 5,
+          "narration_excerpt": "इस नई तकनीक में तांबे की मुड़ी हुई पट्टियों से बनी एक फराडे शील्ड का उपयोग किया गया है।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe",
+          "shots": [
+            {
+              "shot_id": "shot_5_1",
+              "script_text": "इस नई तकनीक में तांबे की मुड़ी हुई पट्टियों से बनी",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Curved copper strips and metallic shielding elements crafted for specialized antenna construction.",
+              "search_queries": [
+                "curved copper strips Faraday shield",
+                "copper Faraday shield antenna components"
+              ],
+              "preferred_sources": [
+                "arxiv.org",
+                "ipp.res.in"
+              ],
+              "fallback_queries": [
+                "copper strips for shield design",
+                "machined copper shield parts"
+              ],
+              "motion": "pan left",
+              "overlay_text": "तांबे की मुड़ी हुई पट्टियाँ",
+              "image_prompt": "A vertical 9:16 studio product shot of precision-crafted curved copper strips and specialized metallic shielding components designed for advanced nuclear fusion antennas, arranged neatly on a matte grey surface with even, soft technical lighting. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_5_2",
+              "script_text": "एक फराडे शील्ड का उपयोग किया गया है।",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Engineered Faraday shield assembly fitted tightly around an experimental magnetic antenna structure.",
+              "search_queries": [
+                "Faraday shield assembled on antenna",
+                "in-vessel Faraday shield structure"
+              ],
+              "preferred_sources": [
+                "arxiv.org",
+                "ipp.res.in"
+              ],
+              "fallback_queries": [
+                "shielded antenna hardware",
+                "copper Faraday shield assembly"
+              ],
+              "motion": "rotate view",
+              "overlay_text": "फराडे शील्ड का उपयोग",
+              "image_prompt": "A vertical 9:16 close-up 3D isometric view of an engineered Faraday shield assembly fitted tightly around an experimental magnetic antenna structure, showing interlocking matte copper elements and stainless steel supports against a clean neutral background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "curved copper strips Faraday shield",
+          "alternate_search_queries": [
+            "copper Faraday shield antenna components"
+          ]
+        },
+        {
+          "scene_no": 6,
+          "narration_excerpt": "कंप्यूटर सिमुलेशन और बुनियादी सिद्धांतों के आधार पर तैयार यह शील्ड बाहरी विद्युत क्षेत्र को चौबीस डेसिबल तक कम कर देती है।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71",
+          "shots": [
+            {
+              "shot_id": "shot_6_1",
+              "script_text": "कंप्यूटर सिमुलेशन और बुनियादी सिद्धांतों के आधार पर तैयार यह शील्ड",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "3D CST computer simulation visualization showing electromagnetic field attenuation across shield boundaries.",
+              "search_queries": [
+                "3D CST simulation antenna shield",
+                "computer simulation electric field reduction"
+              ],
+              "preferred_sources": [
+                "arxiv.org",
+                "ipp.res.in"
+              ],
+              "fallback_queries": [
+                "CST simulation software plasma device",
+                "electromagnetic simulation fusion shield"
+              ],
+              "motion": "zoom into simulation mesh",
+              "overlay_text": "कंप्यूटर सिमुलेशन और सिद्धांत",
+              "image_prompt": "A vertical 9:16 3D computer simulation visualization showing electromagnetic field attenuation mesh lines passing through a copper strip Faraday shield boundary, rendered with a clean matte scientific color palette and even shadowless lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_6_2",
+              "script_text": "बाहरी विद्युत क्षेत्र को चौबीस डेसिबल तक कम कर देती है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Graph or data plot showing twenty four decibels electric field attenuation level.",
+              "search_queries": [
+                "electric field attenuation graph decibels",
+                "CST simulation results attenuation plot"
+              ],
+              "preferred_sources": [
+                "arxiv.org",
+                "ipp.res.in"
+              ],
+              "fallback_queries": [
+                "antenna shielding performance chart",
+                "decibel reduction graph physics"
+              ],
+              "motion": "static zoom",
+              "overlay_text": "24 डेसिबल तक कमी",
+              "image_prompt": "A vertical 9:16 minimalist educational data plot graphic illustrating decibel electric field attenuation levels on a clean coordinate grid, using solid matte blue and grey tones with clear visual scaling and zero decorative elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "3D CST simulation antenna shield",
+          "alternate_search_queries": [
+            "computer simulation electric field reduction"
+          ]
+        },
+        {
+          "scene_no": 7,
+          "narration_excerpt": "यह कमी आर्गन गैस के टूटने वाले संभावित क्षेत्र से भी नीचे है। इसके साथ ही यह शील्ड चुंबकीय क्षेत्र के लगभग उनासी प्रतिशत हिस्से को सुरक्षित रूप से प्रसारित करने में भी सक्षम है।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1579165466741-7f35e4755660",
+          "shots": [
+            {
+              "shot_id": "shot_7_1",
+              "script_text": "यह कमी आर्गन गैस के टूटने वाले संभावित क्षेत्र से भी नीचे है।",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Glow discharge visualization of argon gas breakdown threshold inside a test chamber.",
+              "search_queries": [
+                "argon gas breakdown electric field",
+                "gas breakdown threshold plasma physics"
+              ],
+              "preferred_sources": [
+                "arxiv.org",
+                "nature.com"
+              ],
+              "fallback_queries": [
+                "argon plasma discharge test",
+                "breakdown electric field plasma"
+              ],
+              "motion": "pan right",
+              "overlay_text": "आर्गन गैस टूटने का संभावित क्षेत्र",
+              "image_prompt": "A vertical 9:16 cutaway diagram visualizing low-intensity glow discharge suppression within argon gas breakdown threshold regions inside a specialized test chamber cross-section, rendered with matte surfaces and clean neutral laboratory lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_7_2",
+              "script_text": "इसके साथ ही यह शील्ड चुंबकीय क्षेत्र के लगभग उनासी प्रतिशत हिस्से को सुरक्षित रूप से प्रसारित करने में भी सक्षम है।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Magnetic field lines seamlessly passing through the copper strip Faraday shield in a 3D field model.",
+              "search_queries": [
+                "magnetic field transmission Faraday shield",
+                "79 percent magnetic field transmission antenna"
+              ],
+              "preferred_sources": [
+                "arxiv.org",
+                "ipp.res.in"
+              ],
+              "fallback_queries": [
+                "magnetic flux transmission simulation",
+                "shield magnetic transparency physics"
+              ],
+              "motion": "smooth rotation",
+              "overlay_text": "79% चुंबकीय क्षेत्र प्रसारण",
+              "image_prompt": "A vertical 9:16 3D field model showing magnetic flux lines smoothly and cleanly passing through the parallel copper strips of a Faraday shield assembly, rendered with matte metallic textures and even educational illumination. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "argon gas breakdown electric field",
+          "alternate_search_queries": [
+            "gas breakdown threshold plasma physics"
+          ]
+        },
+        {
+          "scene_no": 8,
+          "narration_excerpt": "यह वैज्ञानिक सफलता भविष्य के संलयन रिएक्टरों में प्लैज्मा नियंत्रण को अधिक स्थिर और सुरक्षित बनाने की दिशा में एक महत्वपूर्ण कदम है।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1451187580459-43490279c0fa",
+          "shots": [
+            {
+              "shot_id": "shot_8_1",
+              "script_text": "यह वैज्ञानिक सफलता भविष्य के संलयन रिएक्टरों में प्लैज्मा नियंत्रण को",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Futuristic conceptual nuclear fusion power plant showing stable magnetic confinement of plasma.",
+              "search_queries": [
+                "future nuclear fusion reactor design",
+                "stable plasma control tokamak reactor"
+              ],
+              "preferred_sources": [
+                "arxiv.org",
+                "nature.com"
+              ],
+              "fallback_queries": [
+                "advanced fusion power plant animation",
+                "future energy fusion confinement"
+              ],
+              "motion": "forward zoom",
+              "overlay_text": "भविष्य के संलयन रिएक्टर",
+              "image_prompt": "A vertical 9:16 conceptual 3D architectural illustration of a futuristic fusion power plant reactor core, showing stable magnetic confinement of a glowing central plasma ring inside a clean, matte-textured containment vessel under bright neutral lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_8_2",
+              "script_text": "अधिक स्थिर और सुरक्षित बनाने की दिशा में एक महत्वपूर्ण कदम है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Control room monitors displaying stable plasma confinement parameters and diagnostic readouts.",
+              "search_queries": [
+                "fusion reactor control room monitors",
+                "plasma diagnostic control system"
+              ],
+              "preferred_sources": [
+                "arxiv.org",
+                "nature.com"
+              ],
+              "fallback_queries": [
+                "plasma stability monitoring station",
+                "nuclear fusion control dashboard"
+              ],
+              "motion": "subtle pan",
+              "overlay_text": "स्थिर और सुरक्षित नियंत्रण",
+              "image_prompt": "A vertical 9:16 clean 3D illustrative view of an experimental control workstation displaying simplified diagnostic status indicator panels and plasma confinement parameter graphics on matte display surfaces with even ambient lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "future nuclear fusion reactor design",
+          "alternate_search_queries": [
+            "stable plasma control tokamak reactor"
+          ]
+        },
+        {
+          "scene_no": 9,
+          "narration_excerpt": "हालांकि यह तकनीक अभी शुरुआती प्रायोगिक चरणों में है, लेकिन इसके परिणाम स्वच्छ और असीम ऊर्जा के उत्पादन की राह को और अधिक सुगम बनाते हैं।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e",
+          "shots": [
+            {
+              "shot_id": "shot_9_1",
+              "script_text": "हालांकि यह तकनीक अभी शुरुआती प्रायोगिक चरणों में है,",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Researchers working inside a modern experimental physics laboratory environment.",
+              "search_queries": [
+                "experimental plasma physics laboratory",
+                "fusion research development stage"
+              ],
+              "preferred_sources": [
+                "arxiv.org",
+                "ipp.res.in"
+              ],
+              "fallback_queries": [
+                "scientists testing device hardware",
+                "early stage fusion experiment"
+              ],
+              "motion": "static zoom",
+              "overlay_text": "शुरुआती प्रायोगिक चरण",
+              "image_prompt": "A vertical 9:16 grounded 3D illustrative scene of a modern experimental physics laboratory featuring modular equipment racks, vacuum chambers, and clean metallic workbenches rendered in matte surfaces with neutral, even technical lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_9_2",
+              "script_text": "लेकिन इसके परिणाम स्वच्छ और असीम ऊर्जा के उत्पादन की राह को और अधिक सुगम बनाते हैं।",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Clean energy visualization with glowing renewable power themes and clean fusion concept graphics.",
+              "search_queries": [
+                "clean fusion energy production",
+                "limitless clean energy future concept"
+              ],
+              "preferred_sources": [
+                "nature.com",
+                "arxiv.org"
+              ],
+              "fallback_queries": [
+                "clean energy glowing particle animation",
+                "fusion power generation future"
+              ],
+              "motion": "cinematic slow zoom out",
+              "overlay_text": "स्वच्छ और असीम ऊर्जा उत्पादन",
+              "image_prompt": "A vertical 9:16 clean conceptual 3D illustration representing clean energy production, featuring a central glowing fusion core surrounded by harmonious geometric energy pathways rendered in matte cyan and silver tones against a neutral background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "experimental plasma physics laboratory",
+          "alternate_search_queries": [
+            "fusion research development stage"
+          ]
+        }
+      ],
+      "image_search_queries": [
+        "plasma facing components fusion",
+        "plasma physics laboratory research",
+        "compact plasma source design",
+        "parasitic discharge vacuum vessel",
+        "curved copper strips Faraday shield",
+        "electric field attenuation graph decibels",
+        "argon gas breakdown electric field",
+        "fusion reactor control room monitors",
+        "experimental plasma physics laboratory"
+      ],
+      "video_search_queries": [
+        "nuclear fusion plasma confinement",
+        "faraday shielded helicon antenna",
+        "helicon antenna plasma coupling",
+        "high frequency RF electric fields",
+        "Faraday shield assembled on antenna",
+        "3D CST simulation antenna shield",
+        "magnetic field transmission Faraday shield",
+        "future nuclear fusion reactor design",
+        "clean fusion energy production"
+      ],
+      "fallback_search_queries": [],
+      "model_used": "gemini-3.5-flash-lite",
+      "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Consistent use of a matte metallic and teal color scheme for reactor components, glowing orange-pink plasma streams, and precise copper strap details across all shots to maintain visual identity and clear scale relationships in vertical 9:16 composition.",
+      "prompt_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "Energy-Resolved Afterglow Confinement of 0.4 MeV Electrons in a 110 GHz Heated Superconducting Mirror  |  Phys. Rev. Lett.",
+        "url": "https://journals.aps.org/prl/abstract/10.1103/7bh1-v73z",
+        "published_date": "2026-12-22T19:03:14.000Z",
+        "text": "Energy-Resolved Afterglow Confinement of 0.4 MeV Electrons in a 110 GHz Heated Superconducting Mirror | Phys. Rev. Lett.\nIt is not necessary to obtain permission to reuse this article or its components as it is available under the terms of the Creative Commons Attribution 4.0 International license.\n# Energy-Resolved Afterglow Confinement of 0.4 MeV Electrons in a 110 GHz Heated Superconducting Mirror\nJ. Pizzo 1, D. Yakovlev 1, J. K. Anderson 1, S. Frank 2, B. Biswas 2, M. Yu 1, E. Claveau 2, D. Endrizzi 2, Yu. Petrov 3 *et al.*\nK. Sanwalka 1, D. A. Sutherland 2, and C. B. Forest 1\n* 1University of Wisconsin–Madison, Madison, Wisconsin 53706, USA\n* 2Realta Fusion, Madison, Wisconsin 53717, USA\n* 3CompX, Del Mar, California 92014, USA\nPhys. Rev. Lett. **137**, 265101 – **Published 22 December, 2026**\n## Abstract\nThe Wisconsin high-temperature superconducting axisymmetric mirror extends mirror electron cyclotron resonance heating to 110 GHz by applying up to 0.5 MW across the 3.93 T fundamental resonance using high-field-side X-mode launch. The heating produces a strongly anisotropic population of electrons with energies reaching 0.4 MeV that remain confined for seconds after a 10 ms heating pulse. The energy-dependent onset of hard-x-ray losses is consistent with classical pitch-angle diffusion into the mirror loss cone. Diamagnetic measurements show that the long-lived population carries appreciable perpendicular pressure, while its axial distribution and cql 3 d and genray modeling support a sloshing-electron distribution localized near the electron cyclotron resonance. The"
+      },
+      {
+        "title": "Asymptotic scaling theory of electrostatic turbulent transport in magnetized fusion plasmas",
+        "url": "https://arxiv.org/abs/2601.15391",
+        "published_date": "2026-12-18T00:00:00.000Z",
+        "text": "# Asymptotic scaling theory of electrostatic turbulent transport in magnetized fusion plasmas\n\nPhysical Review X. Published: 2026-12-18. 11 citations.\n\n## Identifiers\n\n- DOI: https://doi.org/10.1103/fpqf-9yc4\n- DOI: https://doi.org/10.48550/arxiv.2601.15391\n- arXiv: 2601.15391\n\n## Abstract\n\nTurbulent transport remains one of the principal obstacles to achieving efficient magnetic confinement in fusion devices. Two of the dominant drivers of the turbulence are microscale instabilities fuelled by electron- and ion-temperature gradients (ETG and ITG), whose nonlinear saturation determines the cross-field transport of particles and energy. We present a simple asymptotic scaling theory that unifies ETG- and ITG-driven turbulence within a common framework. By balancing the fundamental time scales of linear free energy injection, nonlinear decorrelation, and parallel propagation, the theory isolates the dependence of the heat flux on equilibrium parameters to two key quantities: the parallel system scale and the outer-scale aspect ratio. We show that these quantities encapsulate the essential physics of saturation, leading to distinct predictions for ETG and ITG transport: a cubic scaling with the temperature gradient in the electron channel, and a linear scaling in the ion channel, the latter recovering the ITG scaling recently proposed and numerically verified in axisymmetric geometry by Nies et al. [Phys. Rev. Res. 8, 013295 (2026)]. Extensive nonlinear gyrokinetic simulations confirm that these theoretical predictions in fact hold irrespective of the type of magnetic geometry "
+      },
+      {
+        "title": "Demonstration of H-mode Error Field Identification in a Single Discharge via Island Healing - IOPscience",
+        "url": "https://iopscience.iop.org/article/10.1088/1741-4326/aed23c",
+        "published_date": "2026-12-22T00:00:00.000Z",
+        "text": "Demonstration of H-mode Error Field Identification in a Single Discharge via Island Healing - IOPscience\n\nACCEPTED MANUSCRIPT • The following article is Open access\n\n# Demonstration of H-mode Error Field Identification in a Single Discharge via Island Healing\n\nEvan Maxwell Bursch, Aiken Xie, Jayson L Barr, SangKyeun Kim, Nikolas C. Logan, SeongMoo Yang, Jun Gyo Gyo Bak, Wilkie Choi, Qiming Hu, June-Woo Juhn Show full author list\n\nAccepted Manuscript online 22 December 2026 • © 2026 The Author(s). Published by IOP Publishing Ltd on behalf of the IAEA \n\n## Authors\n\nEvan Maxwell Bursch\n\nAFFILIATIONS\n\nApplied Physics and Applied Mathematics, Columbia University, New York, New York, United States\n\nEMAIL\n\nemb2333@columbia.edu\n\nhttps://orcid.org/0000-0002-9075-9701\n\nAiken Xie\n\nAFFILIATIONS\n\nAPAM, Columbia University SEAS, New York, New York, United States\n\nJayson L Barr\n\nAFFILIATIONS\n\nGeneral Atomics, PO Box 85608, San Diego, California, 92186-5608, United States\n\nhttps://orcid.org/0000-0001-7768-5931\n\nSangKyeun Kim\n\nAFFILIATIONS\n\nDepartment of Mechanical and Aerospace Engineering, Princeton University, Princeton, New Jersey, United States\n\nhttps://orcid.org/0000-0002-0701-8962\n\nNikolas C. Logan\n\nAFFILIATIONS\n\nColumbia University, New York, New York, United States\n\nSeongMoo Yang\n\nAFFILIATIONS\n\nITER & Tokamak, Princeton University Plasma Physics Laboratory, Princeton, New Jersey, United States\n\nhttps://orcid.org/0000-0003-1214-1268\n\nJun Gyo Gyo Bak\n\nAFFILIATIONS\n\nKSTAR Research Center, National Fusion Research Institute, 169-148, Gwahak-ro,, Yuseong-gu, Daejeon, 34133, Korea (the R"
+      },
+      {
+        "title": "Hydrogen-spillover-mediated electrochemical reductive extraction of uranium from seawater at low voltage | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-80595-5",
+        "published_date": "2026-12-24T00:00:00.000Z",
+        "text": "Hydrogen-spillover-mediated electrochemical reductive extraction of uranium from seawater at low voltage | Nature Communications\n\n- Article\n- Open access\n- Published: 24 December 2026\n\n# Hydrogen-spillover-mediated electrochemical reductive extraction of uranium from seawater at low voltage\n\n- Hongliang Guo<sup>1, 2</sup>, \n- Hairui Cai<sup>1, 2</sup>, \n- Kewei Gao<sup>1, 2</sup>, \n- Fumin Li ORCID: orcid.org/0000-0002-3388-8929<sup>1, 2</sup>, \n- Chao Liang ORCID: orcid.org/0009-0004-9116-3573<sup>1, 2</sup>, \n- Yingwei Wu ORCID: orcid.org/0000-0001-9056-590X<sup>3</sup> & \n- …\n- Shengchun Yang ORCID: orcid.org/0000-0003-1547-798X<sup>1, 2</sup>\n\n## Abstract\n\nTraditional electrochemical uranium extraction from seawater is limited by the high cathodic potential for U(VI)-to-U(IV) reduction, causing high energy consumption, competing HER, poor selectivity, and alkali hydroxide deposition. We overcome these via a hydrogen spillover-mediated strategy enabling uranium reduction at a low potential of −0.1 V (vs. RHE). In situ spectroscopy, H<sub>2</sub>-TPR, and DFT confirm that in a synergistic system composed of Pt nanoparticles and F-axially coordinated FeN<sub>4</sub> sites, Pt generates *H via water dissociation while F-FeN<sub>4</sub> captures U(VI) and directs *H spillover, with axial F coordination strengthening U(VI) binding and lowering the *H transfer barrier, thereby enabling selective U(VI)-to-UO<sub>2</sub> reduction. The resulting system achieves 96.6% uranium extraction from 10 L of natural seawater within 24 h at a low cell voltage of 0.7 V, with an energy consu"
+      },
+      {
+        "title": "Design and optimization of a Faraday shield for an in-vessel helicon antenna in the APPEL linear device",
+        "url": "https://arxiv.org/abs/2612.39209v1",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Design and optimization of a Faraday shield for an in-vessel helicon antenna in the APPEL linear device\n\n arXiv:2612.39209v1 [physics.plasm-ph] 23 Dec 2026\n\n# Design and optimization of a Faraday shield for an in-vessel helicon antenna in the APPEL linear device\n\n Sachin Kumar Affiliation: Institute for Plasma Research, Bhat, Gandhinagar 382428, Gujarat, India Affiliation: Homi Bhabha National Institute, Anushaktinagar, Mumbai 400094, India Affiliation: Corresponding author: sachin.kumar@ipr.res.in Shantanu Karkari Affiliation: Institute for Plasma Research, Bhat, Gandhinagar 382428, Gujarat, India Affiliation: Homi Bhabha National Institute, Anushaktinagar, Mumbai 400094, India Yashashri Patil Affiliation: Institute for Plasma Research, Bhat, Gandhinagar 382428, Gujarat, India \n\n###### Abstract\n\nThe integration of helicon antennas inside vacuum vessels enables close antenna–plasma coupling and compact source configurations, but high RF electric fields can induce parasitic discharges between the antenna and grounded vessel walls. This paper reports the design and characterization of a Faraday-shielded in-vessel half-helix ($m=1$) antenna, developed as the first helicon source of the Applied Plasma Physics Experiments Linear (APPEL) device. The shield consists of grounded curved copper strips at $r=65$–95 mm and was designed from first principles and three-dimensional CST simulations of the full assembly at 13.56 MHz. The shield reduces the electric field outside it by 24 dB, below the indicative argon breakdown field everywhere at 2.5 kW, while transmitting 79% of the magne"
+      },
+      {
+        "title": "Ultrafast collective dynamics emerges from nanoscale structural heterogeneities in supercritical fluids | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-80309-x",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Ultrafast collective dynamics emerges from nanoscale structural heterogeneities in supercritical fluids | Nature Communications\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# Ultrafast collective dynamics emerges from nanoscale structural heterogeneities in supercritical fluids\n\n- Arijit Majumdar<sup>1</sup><sup> na1</sup>, \n- Haoyuan Li ORCID: orcid.org/0000-0003-1845-3748<sup>1, 2</sup><sup> na1</sup>, \n- Yanwen Sun ORCID: orcid.org/0000-0001-5926-6565<sup>2</sup>, \n- Sanghoon Song ORCID: orcid.org/0000-0003-3493-1850<sup>2</sup>, \n- Guillaume Vignat ORCID: orcid.org/0000-0002-5050-0009<sup>1</sup>, \n- Priyanka Muhunthan<sup>1</sup>, \n- Takahiro Sato<sup>2</sup>, \n- Khaled Younes ORCID: orcid.org/0000-0001-9562-0963<sup>1</sup>, \n- Aliaksei Halavanau<sup>2</sup>, \n- Alberto Lutman<sup>2</sup>, \n- Dimosthenis Sokaras ORCID: orcid.org/0000-0001-8117-1933<sup>2</sup>, \n- Diling Zhu ORCID: orcid.org/0009-0001-4941-9799<sup>2</sup> & \n- …\n- Matthias Ihme ORCID: orcid.org/0000-0002-4158-7050<sup>1, 2, 3</sup>\n\n## Abstract\n\nCollective dynamics arising from coherent molecular motion govern the thermodynamic properties and transport processes of supercritical fluids (SCFs). However, direct experimental observations of these dynamical processes are difficult due to the existence of nanoscale structural heterogeneities and fast diffusive damping that evolve on picosecond time scales. To capture the collective dynamics at the nanoscale, we perform ultrafast time-domain measurements of protonated (H<sub>2</sub>O) and deuterated water (D<sub>2</sub>O) under supercritical con"
+      },
+      {
+        "title": "Machine learning for classification, dimension reduction, clustering, and feature importance analysis of QH-mode plasma regimes",
+        "url": "https://doi.org/10.1088/1741-4326/aec307",
+        "published_date": "2026-12-21T00:00:00.000Z",
+        "text": "# Machine learning for classification, dimension reduction, clustering, and feature importance analysis of QH-mode plasma regimes\n\nNuclear Fusion. Published: 2026-12-21. 0 citations.\n\n## Identifiers\n\n- DOI: https://doi.org/10.1088/1741-4326/aec307\n\n## Abstract\n\nEdge-localized modes (ELMs) release bursts of energy and particles that threaten plasma-facing components in future tokamak reactors, making ELM-free operating regimes a priority for fusion research. Quiescent H-mode (QH), wide-pedestal QH-mode (WPQH), and broadband QH-mode (BBQH) form a family of ELM-free regimes at DIII-D whose boundaries and controlling parameters remain incompletely understood. This work aims to identify, from data, which measured quantities distinguish the three regimes, using a physics-labeled database of 482 high-confidence segments drawn from 323 DIII-D discharges, whose manual labeling was accelerated by the Data Fusion Labeler (dFL). An XGBoost classifier trained on 1 ms-resolution diagnostic data establishes that the manual labels are learnable: under leave-one-shot-out cross-validation it reproduces them for 87.3% of 1 ms samples (macro-F1 0.82). The same classifier underpins dFL’s autolabeler for extending the database across the archive, at an estimated ∼ 50 × speedup over fully manual analysis. A supervised feature-importance analysis (classifiers evaluated on held-out discharges, with SHAP attribution), trained only on physics signals not used as labeling criteria, shows that the regimes are also distinguishable from independent physics quantities, and unsupervised dimension-reduction"
+      },
+      {
+        "title": "Detectors and data acquisition for muon-catalyzed fusion events in the MuFusE diamond anvil cell",
+        "url": "https://arxiv.org/html/2612.35231",
+        "published_date": "2026-12-21T17:05:25.000Z",
+        "text": "# Detectors and data acquisition for muon-catalyzed fusion events in the MuFusE diamond anvil cell\n\narXiv:2612.35231. physics.ins-det, nucl-ex. Submitted 2026-12-21.\n\n## Details\n\n- License: http://arxiv.org/licenses/nonexclusive-distrib/1.0/\n\n## Abstract\n\nThe Muon-catalyzed Fusion ($\\mu$CF) Experiment (MuFusE) aims to measure $\\mu$CF in mixtures of deuterium and tritium across a wide range of pressures and temperatures in a large-volume diamond anvil cell. Pressures up to 933 MPa and temperatures between 20-400 K have been achieved so far, substantially surpassing pressures and temperatures previously achieved in static deuterium-tritium targets. The detectors surrounding the diamond anvil cell must tag incoming muons and outgoing muon-decay electrons and measure 2.45 and 14.1 MeV neutrons emitted in deuterium-deuterium and deuterium-tritium fusion, respectively. We present the design and commissioning of a full detector suite to measure a $\\mu$CF reaction. An ultra-thin plastic scintillator entry muon detector and a thin double-panel upstream veto, both with silicon photomultiplier readout, detect incoming muons. Eight double-panel plastic scintillator detectors measure muon-decay electrons, and a segmented array of 25 EJ-309 liquid scintillator neutron detectors provide 68% and 72% solid-angle coverage, respectively. The data acquisition system fully digitizes neutron detector waveforms at 500 MS/s with 14-bit resolution, allowing the pulse pileup characteristic of $\\mu$CF events to be resolved. The detectors were commissioned during the MuFusE 2025 beam campaign at the P"
+      },
+      {
+        "title": "Demonstration of a laser-driven nano-size Gamma Flash | Nature Photonics",
+        "url": "https://www.nature.com/articles/s41566-026-02057-0",
+        "published_date": "2026-12-21T00:00:00.000Z",
+        "text": "Demonstration of a laser-driven nano-size Gamma Flash | Nature Photonics\n\n- Article\n- Open access\n- Published: 21 December 2026\n\n# Demonstration of a laser-driven nano-size Gamma Flash\n\n- A. S. Pirozhkov ORCID: orcid.org/0000-0001-6183-1383<sup>1</sup>, \n- A. Sagisaka<sup>1</sup>, \n- K. Ogura<sup>1</sup>, \n- E. A. Vishnyakov ORCID: orcid.org/0000-0002-3004-9839<sup>2</sup>, \n- A. N. Shatokhin<sup>3</sup>, \n- C. D. Armstrong ORCID: orcid.org/0000-0002-0157-3746<sup>4</sup>, \n- T. Zh. Esirkepov<sup>1</sup>, \n- B. Gonzalez Izquierdo<sup>1, 5</sup>, \n- T. A. Pikuz ORCID: orcid.org/0000-0002-5971-9250<sup>6, 7</sup>, \n- P. Hadjisolomou ORCID: orcid.org/0000-0003-1170-7397<sup>2</sup>, \n- M. A. Alkhimova<sup>8</sup>, \n- C. Arran ORCID: orcid.org/0000-0002-8644-8118<sup>9</sup>, \n- V. A. Gasilov<sup>10</sup>, \n- P. Valenta ORCID: orcid.org/0000-0003-1067-3762<sup>2</sup>, \n- S. A. Pikuz ORCID: orcid.org/0000-0003-2529-1142<sup>11</sup>, \n- W. Yan ORCID: orcid.org/0000-0002-4358-6238<sup>2, 12, 13</sup>, \n- T. M. Jeong ORCID: orcid.org/0000-0001-7206-2401<sup>2</sup>, \n- S. Singh ORCID: orcid.org/0000-0001-5754-2431<sup>14, 15</sup>, \n- O. Finke<sup>2, 16</sup>, \n- G. Grittani ORCID: orcid.org/0000-0003-4394-854X<sup>2</sup>, \n- M. Nevrkla<sup>2, 16</sup>, \n- C. M. Lazzarini<sup>2</sup>, \n- A. Velyhan<sup>2</sup>, \n- T. Hayakawa ORCID: orcid.org/0000-0001-5286-8395<sup>1</sup>, \n- Y. Fukuda ORCID: orcid.org/0000-0002-1348-0483<sup>1</sup>, \n- J. K. Koga ORCID: orcid.org/0000-0002-7231-0206<sup>1</sup>, \n- M. Ishino<sup>1</sup>, \n- Ko. Kondo<sup>1</sup>, \n- Y. Miyasaka<sup>1</sup>, "
+      },
+      {
+        "title": "Bootstrap Neural PDE Solvers for Efficient Simulation of Magnetically Confined Plasmas",
+        "url": "https://arxiv.org/abs/2612.35024",
+        "published_date": "2026-12-21T15:31:33.000Z",
+        "text": "# Bootstrap Neural PDE Solvers for Efficient Simulation of Magnetically Confined Plasmas\n\narXiv:2612.35024. physics.plasm-ph. Submitted 2026-12-21.\n\n## Details\n\n- License: http://creativecommons.org/licenses/by-nc-sa/4.0/\n\n## Abstract\n\nIn magnetic-confinement fusion, predicting turbulent, high-dimensional kinetic behavior of plasma is central to both device operation and physics research. Yet, traditional numerical simulation is prohibitively costly here. Neural surrogates could have accelerated these predictions, but that cost leaves them data-starved. Physics-informed neural operators offer a data-free alternative, with the governing equation providing the training signal. However, equation supervision alone does not yield physically consistent input fields, forcing a trade-off between capacity and distribution shift in long-horizon evolution. To make neural operators practical for plasma simulation, we introduce a bootstrap training framework. It combines a flow-based generative model with a self-evolving mechanism to generate training fields, with the equation residual providing supervision. This eliminates the need for costly paired data while still controlling distribution shift by training on diverse, physically consistent fields. Across four plasma-modeling problems spanning different neural architectures, bootstrap training achieves a better trade-off between training cost and prediction error. Notably, it is the first to train a neural surrogate without data for a five-dimensional gyrokinetic simulation, opening new opportunities for fusion-plasma simulation and b"
+      }
+    ],
+    "excluded_recent_topics": [
+      "सुपरकंडक्टर ने तोड़ा तापमान का रिकॉर्ड | physics | https://www.nature.com/articles/s41586-026-11437-z | https://www.nature.com/articles/d41586-026-04102-y",
+      "बन्नू क्षुद्रग्रह के नमूनों में मिले जीवन के शुरुआती संकेत | asteroid bennu polyphosphates | https://www.nature.com/articles/s41550-026-03037-8 | https://www.nature.com/articles/s41586-026-11329-2",
+      "पृथ्वी जैसे रहने योग्य ग्रह की खोज | space-science | https://www.nature.com/articles/s41586-026-11395-6",
+      "कोशिकाओं की छिपी दुनिया का नक्शा बनाने वाला नया कृत्रिम बुद्धिमत्ता मॉडल | biology | https://www.nature.com/articles/d41586-026-04042-7",
+      "पानी के जमने के तापमान पर अतिचालकता | materials-science | https://www.nature.com/articles/s41586-026-11438-y | https://www.nature.com/articles/d41586-026-04102-y | https://www.nature.com/articles/d41586-026-03861-y",
+      "एआई आधारित नया मॉडल कोशिकाओं के भीतर छिपे रासायनिक संकेत करेगा मैप | artificial-intelligence | https://www.nature.com/articles/d41586-026-04042-7",
+      "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | tuberculosis-antibiotic-discovery | https://www.nature.com/news",
+      "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | seawater-electrolysis-hydrogen | https://www.nature.com/articles/s41467-026-80731-1",
+      "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | जैविक पेसमेकर और हृदय रोग उपचार | https://www.nature.com/articles/s41467-026-79370-3",
+      "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | मानव इतिहास में हाथी के शिकार और कटाई के सबसे पुराने साक्ष्य | https://www.nature.com/articles/s41586-026-11386-7",
+      "समुद्र के भीतर कंक्रीट छापने की नई तकनीक | underwater 3d concrete printing | https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/",
+      "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | क्वांटम ऊष्मागतिकी और चक्रीय क्वांटम इंजन | https://www.science.org/doi/10.1126/sciadv.aef9880",
+      "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | रीढ़ की हड्डी की चोट में सेल्यूलर रीप्रोग्रामिंग और न्यूरॉन पुनर्जनन | https://www.nature.com/articles/s41467-026-80038-1",
+      "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | क्वांटम सेंसिंग एमआरआई द्वारा अल्जाइमर मरीजों में न्यूरॉन फायरिंग की पहचान | https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/",
+      "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | मैक्रोस्कोपिक यांत्रिक दोलक में क्वांटम स्क्वीजिंग | https://www.nature.com/articles/s41567-026-03537-4",
+      "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | पेट स्कैन तकनीक द्वारा मानव शरीर में जॉम्बी कोशिकाओं की पहली बार पहचान | https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग से हॉर्मेसिस प्रभाव की खोज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना मस्तिष्क वाले जेनोबॉट्स में याददाश्त और व्यवहारिक बदलाव की खोज | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से कीटों के दिमाग पर असर और जैविक कीट नियंत्रण | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों का सीधा स्थानांतरण और स्टारशिप ट्रांसपोसॉन की खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | 3D बायोलॉजिकल न्यूरल सर्किट और जैविक कंप्यूटिंग | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणितीय ट्रैवलिंग सेल्सपर्सन समस्या को स्लाइम मोल्ड द्वारा हल करने की खोज | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और सामाजिक तनाव का शारीरिक स्वास्थ्य पर प्रभाव | https://www.nature.com/articles/s44271-026-00592-8",
+      "एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला | एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला | https://www.nature.com/articles/s41563-026-02819-9 | https://physics.cornell.edu/news/chemical-clue-leads-custom-ai-model-new-family-superconductors",
+      "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | https://www.nature.com/news",
+      "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | https://www.nature.com/articles/s41467-026-80731-1",
+      "एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता | एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता | https://arxiv.org/abs/2612.24987",
+      "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | https://www.nature.com/articles/s41467-026-79370-3",
+      "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | https://www.nature.com/articles/s41586-026-11386-7",
+      "स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क | स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क | https://link.springer.com/article/10.1007/s42835-026-03023-0",
+      "समुद्र के भीतर कंक्रीट छापने की नई तकनीक | समुद्र के भीतर कंक्रीट छापने की नई तकनीक | https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/",
+      "गेहूं प्रजनन में नई वैज्ञानिक सफलता | गेहूं प्रजनन में नई वैज्ञानिक सफलता | https://www.nature.com/articles/s41477-026-02477-4",
+      "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | https://www.science.org/doi/10.1126/sciadv.aef9880",
+      "नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल | नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल | https://www.nature.com/articles/s41586-026-11358-x",
+      "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | https://www.nature.com/articles/s41467-026-80038-1",
+      "पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट | पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट | https://www.nature.com/articles/s44172-026-00832-z",
+      "इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव | इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव | https://www.nature.com/articles/s41567-026-03508-9",
+      "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/",
+      "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | https://www.nature.com/articles/s41567-026-03537-4",
+      "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | https://www.science.org/doi/full/10.1126/sciadv.adw1292",
+      "अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | https://pmc.ncbi.nlm.nih.gov/articles/PMC13450700/",
+      "शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | https://pmc.ncbi.nlm.nih.gov/articles/PMC13850554/",
+      "खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | https://www.nature.com/articles/s41467-026-80236-x",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | https://www.nature.com/articles/s44271-026-00592-8",
+      "तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | https://www.science.org/doi/10.1126/science.aeg9760 | https://www.nature.com/articles/d41586-026-03983-3",
+      "अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | https://www.nature.com/articles/s41467-026-80657-8",
+      "जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | https://www.nature.com/articles/s41522-026-01194-2",
+      "धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | https://pure.kaist.ac.kr/en/publications/photoelectrocatalytic-plastic-upcycling-for-biocatalytic-cosub2su/",
+      "सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | https://www.nature.com/articles/s41467-026-79967-8",
+      "कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | https://www.nature.com/articles/s41928-026-01755-5",
+      "बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | https://pubmed.ncbi.nlm.nih.gov/43197851/",
+      "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | https://www.nature.com/articles/s41563-026-02805-1",
+      "मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | https://www.pnas.org/doi/full/10.1073/pnas.2610278123",
+      "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | https://www.nature.com/articles/s41467-026-81180-6",
+      "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | https://www.nature.com/articles/s41598-026-80608-9",
+      "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg",
+      "तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | https://www.nature.com/articles/s41550-026-03022-1",
+      "समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | https://www.nature.com/articles/s41467-026-79807-9",
+      "बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | https://www.nature.com/articles/s43588-026-01089-4",
+      "बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/",
+      "मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos",
+      "क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/",
+      "पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | https://www.nature.com/articles/s41467-026-80461-4",
+      "इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | https://www.nature.com/articles/s43588-026-01111-9",
+      "एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | https://www.nature.com/articles/s41592-026-03388-0",
+      "सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | https://www.nature.com/articles/s41467-026-81238-5",
+      "क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | https://pmc.ncbi.nlm.nih.gov/articles/PMC13875322/",
+      "प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | https://www.science.org/doi/10.1126/sciadv.aej6537",
+      "मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/",
+      "पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | https://www.pnas.org/doi/10.1073/pnas.2623677123",
+      "डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | https://www.nature.com/articles/s41467-026-79645-9",
+      "अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | https://www.nature.com/articles/s41467-026-81273-2",
+      "भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | https://www.nature.com/articles/s41591-026-04764-1",
+      "भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | https://www.nature.com/articles/s42003-026-11522-z",
+      "यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | https://www.nature.com/articles/s41538-026-01283-8",
+      "कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | https://sheffield.ac.uk/news/endangered-birds-thrive-nature-boosts-decades-long-new-zealand-reforestation-project",
+      "मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | https://www.science.org/doi/10.1126/sciadv.aef9614",
+      "समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient",
+      "घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | https://www.nature.com/articles/s41467-026-79627-x",
+      "क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज | क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज | https://www.nature.com/articles/s41550-026-03020-3",
+      "चक्रवात के समय लोग कैसे लेते हैं फैसले | चक्रवात के समय लोग कैसे लेते हैं फैसले | https://www.nature.com/articles/s43247-026-04288-z",
+      "टाइटन के वायुमंडल में बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया की नई खोज | टाइटन के वायुमंडल में बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया की नई खोज | https://www.science.org/doi/full/10.1126/sciadv.aec6421",
+      "दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग | दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग | https://www.nature.com/articles/s41593-026-02521-8",
+      "बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण | बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण | https://arxiv.org/abs/2612.34333",
+      "पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम | पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम | https://www.nature.com/articles/s41598-026-84643-4",
+      "नई जगहों पर कैसे काम करता है हमारा दिमाग, वैज्ञानिकों ने खोजा न्यूरॉन्स का राज | नई जगहों पर कैसे काम करता है हमारा दिमाग, वैज्ञानिकों ने खोजा न्यूरॉन्स का राज | https://www.nature.com/articles/s41467-026-81288-9",
+      "जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव | जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव | https://www.nature.com/articles/s41558-026-02824-5",
+      "क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ? | क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ? | https://www.nature.com/articles/s42256-026-01360-3",
+      "टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु | टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु | https://pmc.ncbi.nlm.nih.gov/articles/PMC13885342/",
+      "याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक | याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक | https://www.nature.com/articles/s41538-026-01315-3",
+      "राजनीतिक झुकाव कैसे बदलता है जानकारी खोजने का तरीका | राजनीतिक झुकाव कैसे बदलता है जानकारी खोजने का तरीका | https://www.nature.com/articles/s44271-026-00589-3",
+      "तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज | तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज | https://arxiv.org/abs/2612.00026",
+      "गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज | गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज | https://www.nature.com/articles/s41467-026-80393-z"
+    ],
+    "selected_branch": {
+      "science_branch_id": "engineering_technology",
+      "science_branch": "अभियांत्रिकी एवं प्रौद्योगिकी",
+      "science_subbranch_group": "energy",
+      "science_subbranch": "नाभिकीय संलयन"
+    },
+    "model_review": {
+      "supported_findings": [
+        "The Wisconsin high-temperature superconducting axisymmetric mirror extends mirror electron cyclotron resonance heating to 110 GHz using up to 0.5 MW across the 3.93 T fundamental resonance with high-field-side X-mode launch (Source: Phys. Rev. Lett., https://journals.aps.org/prl/abstract/10.1103/7bh1-v73z, 2026-12-22).",
+        "In the Wisconsin high-temperature superconducting axisymmetric mirror experiment, heating produces a strongly anisotropic electron population reaching 0.4 MeV that remains confined for seconds following a 10 ms pulse (Source: Phys. Rev. Lett., https://journals.aps.org/prl/abstract/10.1103/7bh1-v73z, 2026-12-22).",
+        "An asymptotic scaling theory unifies electron-temperature gradient (ETG) and ion-temperature gradient (ITG) driven turbulence by balancing linear free energy injection, nonlinear decorrelation, and parallel propagation timescales (Source: arXiv, https://arxiv.org/abs/2601.15391, 2026-12-18).",
+        "A hydrogen spillover-mediated strategy allows electrochemical uranium extraction from seawater at a low potential of -0.1 V vs. RHE by utilizing Pt nanoparticles and F-axially coordinated FeN4 sites (Source: Nature Communications, https://www.nature.com/articles/s41467-026-80595-5, 2026-12-24).",
+        "A Faraday-shielded in-vessel half-helix (m=1) antenna designed for the APPEL linear device reduces the external electric field by 24 dB while transmitting 79% of the magnetic field (Source: arXiv, https://arxiv.org/abs/2612.39209v1, 2026-12-23).",
+        "An XGBoost classifier trained on 1 ms-resolution diagnostic data from DIII-D reproduces manual regime labels for 87.3% of samples with a macro-F1 score of 0.82 under leave-one-shot-out cross-validation (Source: Nuclear Fusion, https://doi.org/10.1088/1741-4326/aec307, 2026-12-21).",
+        "The MuFusE diamond anvil cell experiment achieved pressures up to 933 MPa and temperatures between 20-400 K for muon-catalyzed fusion in deuterium-tritium mixtures (Source: arXiv, https://arxiv.org/html/2612.35231, 2026-12-21)."
+      ],
+      "uncertain_or_unverified": [
+        "Long-horizon robustness and generalizability of bootstrap neural PDE solvers across broader, unmeasured experimental plasma configurations require additional verification beyond theoretical framing (Source: arXiv, https://arxiv.org/abs/2612.35024, 2026-12-21).",
+        "Broader field applicability of the single-discharge error field identification technique via island healing across different tokamak devices outside the specified manuscript scope remains to be fully demonstrated."
+      ],
+      "source_quality_notes": [
+        "The provided literature spans peer-reviewed journals (Physical Review Letters, Nature Communications, Nuclear Fusion) and preprints (arXiv), representing current technical research in plasma physics and fusion engineering.",
+        "Publication dates are concentrated around mid to late December 2026, indicating very recent reporting."
+      ],
+      "contradictions": [],
+      "safe_topic_angle": "Recent advancements in magnetic confinement fusion diagnostics, turbulent transport scaling theories, and novel plasma heating configurations based on the supplied literature.",
+      "model_used": "gemini-3.5-flash-lite"
+    }
+  },
+  "visual_plan": {
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "क्या आप जानते हैं कि नाभिकीय संलयन के दौरान प्लैज्मा को संभालने वाले एंटीना से निकलने वाली अत्यधिक ऊर्जा दीवारों को नुकसान पहुँचा सकती है?",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1507668077129-56e32842fceb",
+        "shots": [
+          {
+            "shot_id": "shot_1_1",
+            "script_text": "क्या आप जानते हैं कि नाभिकीय संलयन के दौरान प्लैज्मा को संभालने वाले एंटीना",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Glowing high-temperature plasma swirling inside a magnetic confinement fusion reactor chamber.",
+            "search_queries": [
+              "nuclear fusion plasma confinement",
+              "tokamak reactor core glowing plasma"
+            ],
+            "preferred_sources": [
+              "arxiv.org",
+              "ipp.res.in"
+            ],
+            "fallback_queries": [
+              "plasma fusion reactor interior",
+              "magnetic confinement plasma core"
+            ],
+            "motion": "slow zoom in",
+            "overlay_text": "नाभिकीय संलयन और प्लैज्मा",
+            "image_prompt": "A vertical 9:16 close-up 3D cutaway view of a cylindrical fusion reactor chamber showing glowing high-temperature orange plasma swirling violently inside a magnetic confinement tube, surrounded by curved stainless steel walls and internal diagnostic antenna structures, rendered with matte surfaces, clean neutral background, and simple even explanatory lighting. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_1_2",
+            "script_text": "से निकलने वाली अत्यधिक ऊर्जा दीवारों को नुकसान पहुँचा सकती है?",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Close-up of intense thermal energy and high frequency electric fields near reactor wall components.",
+            "search_queries": [
+              "plasma facing components fusion",
+              "fusion reactor wall damage heat"
+            ],
+            "preferred_sources": [
+              "arxiv.org",
+              "nature.com"
+            ],
+            "fallback_queries": [
+              "nuclear reactor wall heat flux",
+              "high energy plasma simulation"
+            ],
+            "motion": "pan right",
+            "overlay_text": "अत्यधिक ऊर्जा और दीवारों को नुकसान",
+            "image_prompt": "A vertical 9:16 macro perspective of intense thermal energy glowing bright orange and purple high-frequency electric field lines interacting directly with a grounded metal reactor wall component, showing thermal stress patterns on matte metallic surfaces, set against a dark laboratory background with even educational lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "nuclear fusion plasma confinement",
+        "alternate_search_queries": [
+          "tokamak reactor core glowing plasma"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "हाल ही में हुए एक वैज्ञानिक अध्ययन में इस बड़ी चुनौती का एक अनूठा समाधान खोजा गया है। शोधकर्ताओं ने एक विशेष प्रकार के रैखिक उपकरण के लिए फराडे शील्ड से सुसज्जित इन-वेसल एंटीना का डिजाइन और परीक्षण किया है।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1532094349884-543bc11b234d",
+        "shots": [
+          {
+            "shot_id": "shot_2_1",
+            "script_text": "हाल ही में हुए एक वैज्ञानिक अध्ययन में इस बड़ी चुनौती का एक अनूठा समाधान खोजा गया है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Research lab setup showing scientific charts and schematic diagrams of plasma confinement devices.",
+            "search_queries": [
+              "plasma physics laboratory research",
+              "scientific study fusion antenna"
+            ],
+            "preferred_sources": [
+              "arxiv.org",
+              "ipp.res.in"
+            ],
+            "fallback_queries": [
+              "physics research lab equipment",
+              "linear device plasma experiment"
+            ],
+            "motion": "static zoom",
+            "overlay_text": "वैज्ञानिक अध्ययन और नया समाधान",
+            "image_prompt": "A vertical 9:16 isometric educational diagram of a modern plasma physics research laboratory workstation, featuring technical CAD schematics and wireframe blueprints of plasma confinement devices displayed on a clean matte grey surface under soft, even overhead lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_2_2",
+            "script_text": "शोधकर्ताओं ने एक विशेष प्रकार के रैखिक उपकरण के लिए फराडे शील्ड से सुसज्जित इन-वेसल एंटीना का डिजाइन और परीक्षण किया है।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "CAD model rendering of an in-vessel helicon antenna with copper strap Faraday shield inside a vacuum chamber.",
+            "search_queries": [
+              "faraday shielded helicon antenna",
+              "in-vessel antenna design fusion"
+            ],
+            "preferred_sources": [
+              "arxiv.org",
+              "ipp.res.in"
+            ],
+            "fallback_queries": [
+              "linear device antenna CAD model",
+              "faraday shield copper strips"
+            ],
+            "motion": "rotating 3d view",
+            "overlay_text": "फराडे शील्ड सुसज्जित एंटीना",
+            "image_prompt": "A vertical 9:16 detailed 3D technical rendering of an in-vessel half-helix helicon antenna featuring precision copper strap Faraday shielding elements fitted inside a cylindrical vacuum chamber cross-section, built with matte metallic materials against a clean light grey background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "plasma physics laboratory research",
+        "alternate_search_queries": [
+          "scientific study fusion antenna"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "संलयन उपकरणों के भीतर हेलीकॉन एंटेना को सीधे रखने से एंटीना और प्लैज्मा के बीच का मेल बेहतर होता है और ऊर्जा का स्रोत अधिक कॉम्पैक्ट बनता है।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1518770660439-4636190af475",
+        "shots": [
+          {
+            "shot_id": "shot_3_1",
+            "script_text": "संलयन उपकरणों के भीतर हेलीकॉन एंटेना को सीधे रखने से एंटीना और प्लैज्मा के बीच का मेल बेहतर होता है",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Animation depicting helicon wave coupling with plasma inside a cylindrical confinement tube.",
+            "search_queries": [
+              "helicon antenna plasma coupling",
+              "linear plasma device wave propagation"
+            ],
+            "preferred_sources": [
+              "arxiv.org",
+              "ipp.res.in"
+            ],
+            "fallback_queries": [
+              "antenna plasma coupling simulation",
+              "helicon source plasma physics"
+            ],
+            "motion": "smooth pan",
+            "overlay_text": "हेलिकॉन एंटीना और प्लैज्मा मेल",
+            "image_prompt": "A vertical 9:16 isometric technical diagram showing helicon radio frequency waves coupling efficiently with glowing plasma inside a transparent cylindrical confinement tube, featuring clean geometric lines, matte surfaces, and clear physical interaction zones under even neutral lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_3_2",
+            "script_text": "और ऊर्जा का स्रोत अधिक कॉम्पैक्ट बनता है।",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Compact plasma source hardware assembly on an experimental optical table.",
+            "search_queries": [
+              "compact plasma source design",
+              "fusion energy hardware assembly"
+            ],
+            "preferred_sources": [
+              "arxiv.org",
+              "nature.com"
+            ],
+            "fallback_queries": [
+              "laboratory fusion device setup",
+              "compact fusion source hardware"
+            ],
+            "motion": "zoom in",
+            "overlay_text": "अधिक कॉम्पैक्ट ऊर्जा स्रोत",
+            "image_prompt": "A vertical 9:16 close-up 3D illustrative shot of a compact experimental plasma source hardware assembly mounted securely on a clean optical bench, showing machined copper connectors and vacuum flanges rendered in matte metallic tones with neutral studio lighting. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "helicon antenna plasma coupling",
+        "alternate_search_queries": [
+          "linear plasma device wave propagation"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "लेकिन इसके साथ एक बड़ी समस्या यह आती है कि उच्च रेडियो आवृत्ति वाले विद्युत क्षेत्र एंटीना और ग्राउंडेड बर्तन की दीवारों के बीच अवांछित परजीवी डिस्चार्ज पैदा कर सकते हैं।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1563770660941-20978e870e26",
+        "shots": [
+          {
+            "shot_id": "shot_4_1",
+            "script_text": "लेकिन इसके साथ एक बड़ी समस्या यह आती है कि उच्च रेडियो आवृत्ति वाले विद्युत क्षेत्र",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "High frequency electromagnetic field simulation lines showing intense electrical stress near boundaries.",
+            "search_queries": [
+              "high frequency RF electric fields",
+              "plasma antenna RF discharge simulation"
+            ],
+            "preferred_sources": [
+              "arxiv.org",
+              "ipp.res.in"
+            ],
+            "fallback_queries": [
+              "radio frequency electric field lines",
+              "RF simulation plasma vessel"
+            ],
+            "motion": "panning across simulation",
+            "overlay_text": "उच्च रेडियो आवृत्ति विद्युत क्षेत्र",
+            "image_prompt": "A vertical 9:16 digital simulation graphic depicting high-frequency electromagnetic field lines and electrical stress concentration zones curving sharply between an antenna element and grounded metal boundary walls, rendered with clean matte vector-style shading on a neutral background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_4_2",
+            "script_text": "एंटीना और ग्राउंडेड बर्तन की दीवारों के बीच अवांछित परजीवी डिस्चार्ज पैदा कर सकते हैं।",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Close-up graphic or thermal capture of parasitic electrical discharge arcs between antenna and grounded metal walls.",
+            "search_queries": [
+              "parasitic discharge vacuum vessel",
+              "antenna grounded wall electrical arc"
+            ],
+            "preferred_sources": [
+              "arxiv.org",
+              "nature.com"
+            ],
+            "fallback_queries": [
+              "electrical breakdown vacuum chamber",
+              "parasitic plasma discharge physics"
+            ],
+            "motion": "slow zoom out",
+            "overlay_text": "अवांछित परजीवी डिस्चार्ज",
+            "image_prompt": "A vertical 9:16 close-up 3D cutaway view highlighting bright blue parasitic electrical discharge arcs snapping across the gap between a metallic antenna structure and grounded reactor vessel walls, set against a dark matte background with clean explanatory lighting. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "high frequency RF electric fields",
+        "alternate_search_queries": [
+          "plasma antenna RF discharge simulation"
+        ]
+      },
+      {
+        "scene_no": 5,
+        "narration_excerpt": "इस नई तकनीक में तांबे की मुड़ी हुई पट्टियों से बनी एक फराडे शील्ड का उपयोग किया गया है।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe",
+        "shots": [
+          {
+            "shot_id": "shot_5_1",
+            "script_text": "इस नई तकनीक में तांबे की मुड़ी हुई पट्टियों से बनी",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Curved copper strips and metallic shielding elements crafted for specialized antenna construction.",
+            "search_queries": [
+              "curved copper strips Faraday shield",
+              "copper Faraday shield antenna components"
+            ],
+            "preferred_sources": [
+              "arxiv.org",
+              "ipp.res.in"
+            ],
+            "fallback_queries": [
+              "copper strips for shield design",
+              "machined copper shield parts"
+            ],
+            "motion": "pan left",
+            "overlay_text": "तांबे की मुड़ी हुई पट्टियाँ",
+            "image_prompt": "A vertical 9:16 studio product shot of precision-crafted curved copper strips and specialized metallic shielding components designed for advanced nuclear fusion antennas, arranged neatly on a matte grey surface with even, soft technical lighting. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_5_2",
+            "script_text": "एक फराडे शील्ड का उपयोग किया गया है।",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Engineered Faraday shield assembly fitted tightly around an experimental magnetic antenna structure.",
+            "search_queries": [
+              "Faraday shield assembled on antenna",
+              "in-vessel Faraday shield structure"
+            ],
+            "preferred_sources": [
+              "arxiv.org",
+              "ipp.res.in"
+            ],
+            "fallback_queries": [
+              "shielded antenna hardware",
+              "copper Faraday shield assembly"
+            ],
+            "motion": "rotate view",
+            "overlay_text": "फराडे शील्ड का उपयोग",
+            "image_prompt": "A vertical 9:16 close-up 3D isometric view of an engineered Faraday shield assembly fitted tightly around an experimental magnetic antenna structure, showing interlocking matte copper elements and stainless steel supports against a clean neutral background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "curved copper strips Faraday shield",
+        "alternate_search_queries": [
+          "copper Faraday shield antenna components"
+        ]
+      },
+      {
+        "scene_no": 6,
+        "narration_excerpt": "कंप्यूटर सिमुलेशन और बुनियादी सिद्धांतों के आधार पर तैयार यह शील्ड बाहरी विद्युत क्षेत्र को चौबीस डेसिबल तक कम कर देती है।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71",
+        "shots": [
+          {
+            "shot_id": "shot_6_1",
+            "script_text": "कंप्यूटर सिमुलेशन और बुनियादी सिद्धांतों के आधार पर तैयार यह शील्ड",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "3D CST computer simulation visualization showing electromagnetic field attenuation across shield boundaries.",
+            "search_queries": [
+              "3D CST simulation antenna shield",
+              "computer simulation electric field reduction"
+            ],
+            "preferred_sources": [
+              "arxiv.org",
+              "ipp.res.in"
+            ],
+            "fallback_queries": [
+              "CST simulation software plasma device",
+              "electromagnetic simulation fusion shield"
+            ],
+            "motion": "zoom into simulation mesh",
+            "overlay_text": "कंप्यूटर सिमुलेशन और सिद्धांत",
+            "image_prompt": "A vertical 9:16 3D computer simulation visualization showing electromagnetic field attenuation mesh lines passing through a copper strip Faraday shield boundary, rendered with a clean matte scientific color palette and even shadowless lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_6_2",
+            "script_text": "बाहरी विद्युत क्षेत्र को चौबीस डेसिबल तक कम कर देती है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Graph or data plot showing twenty four decibels electric field attenuation level.",
+            "search_queries": [
+              "electric field attenuation graph decibels",
+              "CST simulation results attenuation plot"
+            ],
+            "preferred_sources": [
+              "arxiv.org",
+              "ipp.res.in"
+            ],
+            "fallback_queries": [
+              "antenna shielding performance chart",
+              "decibel reduction graph physics"
+            ],
+            "motion": "static zoom",
+            "overlay_text": "24 डेसिबल तक कमी",
+            "image_prompt": "A vertical 9:16 minimalist educational data plot graphic illustrating decibel electric field attenuation levels on a clean coordinate grid, using solid matte blue and grey tones with clear visual scaling and zero decorative elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "3D CST simulation antenna shield",
+        "alternate_search_queries": [
+          "computer simulation electric field reduction"
+        ]
+      },
+      {
+        "scene_no": 7,
+        "narration_excerpt": "यह कमी आर्गन गैस के टूटने वाले संभावित क्षेत्र से भी नीचे है। इसके साथ ही यह शील्ड चुंबकीय क्षेत्र के लगभग उनासी प्रतिशत हिस्से को सुरक्षित रूप से प्रसारित करने में भी सक्षम है।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1579165466741-7f35e4755660",
+        "shots": [
+          {
+            "shot_id": "shot_7_1",
+            "script_text": "यह कमी आर्गन गैस के टूटने वाले संभावित क्षेत्र से भी नीचे है।",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Glow discharge visualization of argon gas breakdown threshold inside a test chamber.",
+            "search_queries": [
+              "argon gas breakdown electric field",
+              "gas breakdown threshold plasma physics"
+            ],
+            "preferred_sources": [
+              "arxiv.org",
+              "nature.com"
+            ],
+            "fallback_queries": [
+              "argon plasma discharge test",
+              "breakdown electric field plasma"
+            ],
+            "motion": "pan right",
+            "overlay_text": "आर्गन गैस टूटने का संभावित क्षेत्र",
+            "image_prompt": "A vertical 9:16 cutaway diagram visualizing low-intensity glow discharge suppression within argon gas breakdown threshold regions inside a specialized test chamber cross-section, rendered with matte surfaces and clean neutral laboratory lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_7_2",
+            "script_text": "इसके साथ ही यह शील्ड चुंबकीय क्षेत्र के लगभग उनासी प्रतिशत हिस्से को सुरक्षित रूप से प्रसारित करने में भी सक्षम है।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Magnetic field lines seamlessly passing through the copper strip Faraday shield in a 3D field model.",
+            "search_queries": [
+              "magnetic field transmission Faraday shield",
+              "79 percent magnetic field transmission antenna"
+            ],
+            "preferred_sources": [
+              "arxiv.org",
+              "ipp.res.in"
+            ],
+            "fallback_queries": [
+              "magnetic flux transmission simulation",
+              "shield magnetic transparency physics"
+            ],
+            "motion": "smooth rotation",
+            "overlay_text": "79% चुंबकीय क्षेत्र प्रसारण",
+            "image_prompt": "A vertical 9:16 3D field model showing magnetic flux lines smoothly and cleanly passing through the parallel copper strips of a Faraday shield assembly, rendered with matte metallic textures and even educational illumination. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "argon gas breakdown electric field",
+        "alternate_search_queries": [
+          "gas breakdown threshold plasma physics"
+        ]
+      },
+      {
+        "scene_no": 8,
+        "narration_excerpt": "यह वैज्ञानिक सफलता भविष्य के संलयन रिएक्टरों में प्लैज्मा नियंत्रण को अधिक स्थिर और सुरक्षित बनाने की दिशा में एक महत्वपूर्ण कदम है।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1451187580459-43490279c0fa",
+        "shots": [
+          {
+            "shot_id": "shot_8_1",
+            "script_text": "यह वैज्ञानिक सफलता भविष्य के संलयन रिएक्टरों में प्लैज्मा नियंत्रण को",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Futuristic conceptual nuclear fusion power plant showing stable magnetic confinement of plasma.",
+            "search_queries": [
+              "future nuclear fusion reactor design",
+              "stable plasma control tokamak reactor"
+            ],
+            "preferred_sources": [
+              "arxiv.org",
+              "nature.com"
+            ],
+            "fallback_queries": [
+              "advanced fusion power plant animation",
+              "future energy fusion confinement"
+            ],
+            "motion": "forward zoom",
+            "overlay_text": "भविष्य के संलयन रिएक्टर",
+            "image_prompt": "A vertical 9:16 conceptual 3D architectural illustration of a futuristic fusion power plant reactor core, showing stable magnetic confinement of a glowing central plasma ring inside a clean, matte-textured containment vessel under bright neutral lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_8_2",
+            "script_text": "अधिक स्थिर और सुरक्षित बनाने की दिशा में एक महत्वपूर्ण कदम है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Control room monitors displaying stable plasma confinement parameters and diagnostic readouts.",
+            "search_queries": [
+              "fusion reactor control room monitors",
+              "plasma diagnostic control system"
+            ],
+            "preferred_sources": [
+              "arxiv.org",
+              "nature.com"
+            ],
+            "fallback_queries": [
+              "plasma stability monitoring station",
+              "nuclear fusion control dashboard"
+            ],
+            "motion": "subtle pan",
+            "overlay_text": "स्थिर और सुरक्षित नियंत्रण",
+            "image_prompt": "A vertical 9:16 clean 3D illustrative view of an experimental control workstation displaying simplified diagnostic status indicator panels and plasma confinement parameter graphics on matte display surfaces with even ambient lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "future nuclear fusion reactor design",
+        "alternate_search_queries": [
+          "stable plasma control tokamak reactor"
+        ]
+      },
+      {
+        "scene_no": 9,
+        "narration_excerpt": "हालांकि यह तकनीक अभी शुरुआती प्रायोगिक चरणों में है, लेकिन इसके परिणाम स्वच्छ और असीम ऊर्जा के उत्पादन की राह को और अधिक सुगम बनाते हैं।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e",
+        "shots": [
+          {
+            "shot_id": "shot_9_1",
+            "script_text": "हालांकि यह तकनीक अभी शुरुआती प्रायोगिक चरणों में है,",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Researchers working inside a modern experimental physics laboratory environment.",
+            "search_queries": [
+              "experimental plasma physics laboratory",
+              "fusion research development stage"
+            ],
+            "preferred_sources": [
+              "arxiv.org",
+              "ipp.res.in"
+            ],
+            "fallback_queries": [
+              "scientists testing device hardware",
+              "early stage fusion experiment"
+            ],
+            "motion": "static zoom",
+            "overlay_text": "शुरुआती प्रायोगिक चरण",
+            "image_prompt": "A vertical 9:16 grounded 3D illustrative scene of a modern experimental physics laboratory featuring modular equipment racks, vacuum chambers, and clean metallic workbenches rendered in matte surfaces with neutral, even technical lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_9_2",
+            "script_text": "लेकिन इसके परिणाम स्वच्छ और असीम ऊर्जा के उत्पादन की राह को और अधिक सुगम बनाते हैं।",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Clean energy visualization with glowing renewable power themes and clean fusion concept graphics.",
+            "search_queries": [
+              "clean fusion energy production",
+              "limitless clean energy future concept"
+            ],
+            "preferred_sources": [
+              "nature.com",
+              "arxiv.org"
+            ],
+            "fallback_queries": [
+              "clean energy glowing particle animation",
+              "fusion power generation future"
+            ],
+            "motion": "cinematic slow zoom out",
+            "overlay_text": "स्वच्छ और असीम ऊर्जा उत्पादन",
+            "image_prompt": "A vertical 9:16 clean conceptual 3D illustration representing clean energy production, featuring a central glowing fusion core surrounded by harmonious geometric energy pathways rendered in matte cyan and silver tones against a neutral background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "experimental plasma physics laboratory",
+        "alternate_search_queries": [
+          "fusion research development stage"
+        ]
+      }
+    ],
+    "image_search_queries": [
+      "plasma facing components fusion",
+      "plasma physics laboratory research",
+      "compact plasma source design",
+      "parasitic discharge vacuum vessel",
+      "curved copper strips Faraday shield",
+      "electric field attenuation graph decibels",
+      "argon gas breakdown electric field",
+      "fusion reactor control room monitors",
+      "experimental plasma physics laboratory"
+    ],
+    "video_search_queries": [
+      "nuclear fusion plasma confinement",
+      "faraday shielded helicon antenna",
+      "helicon antenna plasma coupling",
+      "high frequency RF electric fields",
+      "Faraday shield assembled on antenna",
+      "3D CST simulation antenna shield",
+      "magnetic field transmission Faraday shield",
+      "future nuclear fusion reactor design",
+      "clean fusion energy production"
+    ],
+    "fallback_search_queries": [],
+    "model_used": "gemini-3.5-flash-lite",
+    "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Consistent use of a matte metallic and teal color scheme for reactor components, glowing orange-pink plasma streams, and precise copper strap details across all shots to maintain visual identity and clear scale relationships in vertical 9:16 composition.",
+    "prompt_model": "gemini-3.5-flash-lite"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "shot_1_1",
+      "image_prompt": "A vertical 9:16 close-up 3D cutaway view of a cylindrical fusion reactor chamber showing glowing high-temperature orange plasma swirling violently inside a magnetic confinement tube, surrounded by curved stainless steel walls and internal diagnostic antenna structures, rendered with matte surfaces, clean neutral background, and simple even explanatory lighting. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "क्या आप जानते हैं कि नाभिकीय संलयन के दौरान प्लैज्मा को संभालने वाले एंटीना",
+      "visual_description": "Glowing high-temperature plasma swirling inside a magnetic confinement fusion reactor chamber.",
+      "duration_seconds": 3.5,
+      "motion": "slow zoom in"
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "shot_1_2",
+      "image_prompt": "A vertical 9:16 macro perspective of intense thermal energy glowing bright orange and purple high-frequency electric field lines interacting directly with a grounded metal reactor wall component, showing thermal stress patterns on matte metallic surfaces, set against a dark laboratory background with even educational lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "से निकलने वाली अत्यधिक ऊर्जा दीवारों को नुकसान पहुँचा सकती है?",
+      "visual_description": "Close-up of intense thermal energy and high frequency electric fields near reactor wall components.",
+      "duration_seconds": 3.5,
+      "motion": "pan right"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "shot_2_1",
+      "image_prompt": "A vertical 9:16 isometric educational diagram of a modern plasma physics research laboratory workstation, featuring technical CAD schematics and wireframe blueprints of plasma confinement devices displayed on a clean matte grey surface under soft, even overhead lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हाल ही में हुए एक वैज्ञानिक अध्ययन में इस बड़ी चुनौती का एक अनूठा समाधान खोजा गया है।",
+      "visual_description": "Research lab setup showing scientific charts and schematic diagrams of plasma confinement devices.",
+      "duration_seconds": 4.0,
+      "motion": "static zoom"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "shot_2_2",
+      "image_prompt": "A vertical 9:16 detailed 3D technical rendering of an in-vessel half-helix helicon antenna featuring precision copper strap Faraday shielding elements fitted inside a cylindrical vacuum chamber cross-section, built with matte metallic materials against a clean light grey background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "शोधकर्ताओं ने एक विशेष प्रकार के रैखिक उपकरण के लिए फराडे शील्ड से सुसज्जित इन-वेसल एंटीना का डिजाइन और परीक्षण किया है।",
+      "visual_description": "CAD model rendering of an in-vessel helicon antenna with copper strap Faraday shield inside a vacuum chamber.",
+      "duration_seconds": 5.0,
+      "motion": "rotating 3d view"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "shot_3_1",
+      "image_prompt": "A vertical 9:16 isometric technical diagram showing helicon radio frequency waves coupling efficiently with glowing plasma inside a transparent cylindrical confinement tube, featuring clean geometric lines, matte surfaces, and clear physical interaction zones under even neutral lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "संलयन उपकरणों के भीतर हेलीकॉन एंटेना को सीधे रखने से एंटीना और प्लैज्मा के बीच का मेल बेहतर होता है",
+      "visual_description": "Animation depicting helicon wave coupling with plasma inside a cylindrical confinement tube.",
+      "duration_seconds": 4.5,
+      "motion": "smooth pan"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "shot_3_2",
+      "image_prompt": "A vertical 9:16 close-up 3D illustrative shot of a compact experimental plasma source hardware assembly mounted securely on a clean optical bench, showing machined copper connectors and vacuum flanges rendered in matte metallic tones with neutral studio lighting. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "और ऊर्जा का स्रोत अधिक कॉम्पैक्ट बनता है।",
+      "visual_description": "Compact plasma source hardware assembly on an experimental optical table.",
+      "duration_seconds": 3.0,
+      "motion": "zoom in"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "shot_4_1",
+      "image_prompt": "A vertical 9:16 digital simulation graphic depicting high-frequency electromagnetic field lines and electrical stress concentration zones curving sharply between an antenna element and grounded metal boundary walls, rendered with clean matte vector-style shading on a neutral background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "लेकिन इसके साथ एक बड़ी समस्या यह आती है कि उच्च रेडियो आवृत्ति वाले विद्युत क्षेत्र",
+      "visual_description": "High frequency electromagnetic field simulation lines showing intense electrical stress near boundaries.",
+      "duration_seconds": 4.0,
+      "motion": "panning across simulation"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "shot_4_2",
+      "image_prompt": "A vertical 9:16 close-up 3D cutaway view highlighting bright blue parasitic electrical discharge arcs snapping across the gap between a metallic antenna structure and grounded reactor vessel walls, set against a dark matte background with clean explanatory lighting. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "एंटीना और ग्राउंडेड बर्तन की दीवारों के बीच अवांछित परजीवी डिस्चार्ज पैदा कर सकते हैं।",
+      "visual_description": "Close-up graphic or thermal capture of parasitic electrical discharge arcs between antenna and grounded metal walls.",
+      "duration_seconds": 4.5,
+      "motion": "slow zoom out"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "shot_5_1",
+      "image_prompt": "A vertical 9:16 studio product shot of precision-crafted curved copper strips and specialized metallic shielding components designed for advanced nuclear fusion antennas, arranged neatly on a matte grey surface with even, soft technical lighting. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस नई तकनीक में तांबे की मुड़ी हुई पट्टियों से बनी",
+      "visual_description": "Curved copper strips and metallic shielding elements crafted for specialized antenna construction.",
+      "duration_seconds": 3.5,
+      "motion": "pan left"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "shot_5_2",
+      "image_prompt": "A vertical 9:16 close-up 3D isometric view of an engineered Faraday shield assembly fitted tightly around an experimental magnetic antenna structure, showing interlocking matte copper elements and stainless steel supports against a clean neutral background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "एक फराडे शील्ड का उपयोग किया गया है।",
+      "visual_description": "Engineered Faraday shield assembly fitted tightly around an experimental magnetic antenna structure.",
+      "duration_seconds": 3.0,
+      "motion": "rotate view"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "shot_6_1",
+      "image_prompt": "A vertical 9:16 3D computer simulation visualization showing electromagnetic field attenuation mesh lines passing through a copper strip Faraday shield boundary, rendered with a clean matte scientific color palette and even shadowless lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "कंप्यूटर सिमुलेशन और बुनियादी सिद्धांतों के आधार पर तैयार यह शील्ड",
+      "visual_description": "3D CST computer simulation visualization showing electromagnetic field attenuation across shield boundaries.",
+      "duration_seconds": 4.0,
+      "motion": "zoom into simulation mesh"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "shot_6_2",
+      "image_prompt": "A vertical 9:16 minimalist educational data plot graphic illustrating decibel electric field attenuation levels on a clean coordinate grid, using solid matte blue and grey tones with clear visual scaling and zero decorative elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "बाहरी विद्युत क्षेत्र को चौबीस डेसिबल तक कम कर देती है।",
+      "visual_description": "Graph or data plot showing twenty four decibels electric field attenuation level.",
+      "duration_seconds": 4.0,
+      "motion": "static zoom"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "shot_7_1",
+      "image_prompt": "A vertical 9:16 cutaway diagram visualizing low-intensity glow discharge suppression within argon gas breakdown threshold regions inside a specialized test chamber cross-section, rendered with matte surfaces and clean neutral laboratory lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "यह कमी आर्गन गैस के टूटने वाले संभावित क्षेत्र से भी नीचे है।",
+      "visual_description": "Glow discharge visualization of argon gas breakdown threshold inside a test chamber.",
+      "duration_seconds": 4.5,
+      "motion": "pan right"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "shot_7_2",
+      "image_prompt": "A vertical 9:16 3D field model showing magnetic flux lines smoothly and cleanly passing through the parallel copper strips of a Faraday shield assembly, rendered with matte metallic textures and even educational illumination. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इसके साथ ही यह शील्ड चुंबकीय क्षेत्र के लगभग उनासी प्रतिशत हिस्से को सुरक्षित रूप से प्रसारित करने में भी सक्षम है।",
+      "visual_description": "Magnetic field lines seamlessly passing through the copper strip Faraday shield in a 3D field model.",
+      "duration_seconds": 5.0,
+      "motion": "smooth rotation"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "shot_8_1",
+      "image_prompt": "A vertical 9:16 conceptual 3D architectural illustration of a futuristic fusion power plant reactor core, showing stable magnetic confinement of a glowing central plasma ring inside a clean, matte-textured containment vessel under bright neutral lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "यह वैज्ञानिक सफलता भविष्य के संलयन रिएक्टरों में प्लैज्मा नियंत्रण को",
+      "visual_description": "Futuristic conceptual nuclear fusion power plant showing stable magnetic confinement of plasma.",
+      "duration_seconds": 4.0,
+      "motion": "forward zoom"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "shot_8_2",
+      "image_prompt": "A vertical 9:16 clean 3D illustrative view of an experimental control workstation displaying simplified diagnostic status indicator panels and plasma confinement parameter graphics on matte display surfaces with even ambient lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "अधिक स्थिर और सुरक्षित बनाने की दिशा में एक महत्वपूर्ण कदम है।",
+      "visual_description": "Control room monitors displaying stable plasma confinement parameters and diagnostic readouts.",
+      "duration_seconds": 4.0,
+      "motion": "subtle pan"
+    },
+    {
+      "scene_no": 9,
+      "shot_id": "shot_9_1",
+      "image_prompt": "A vertical 9:16 grounded 3D illustrative scene of a modern experimental physics laboratory featuring modular equipment racks, vacuum chambers, and clean metallic workbenches rendered in matte surfaces with neutral, even technical lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हालांकि यह तकनीक अभी शुरुआती प्रायोगिक चरणों में है,",
+      "visual_description": "Researchers working inside a modern experimental physics laboratory environment.",
+      "duration_seconds": 3.5,
+      "motion": "static zoom"
+    },
+    {
+      "scene_no": 9,
+      "shot_id": "shot_9_2",
+      "image_prompt": "A vertical 9:16 clean conceptual 3D illustration representing clean energy production, featuring a central glowing fusion core surrounded by harmonious geometric energy pathways rendered in matte cyan and silver tones against a neutral background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "लेकिन इसके परिणाम स्वच्छ और असीम ऊर्जा के उत्पादन की राह को और अधिक सुगम बनाते हैं।",
+      "visual_description": "Clean energy visualization with glowing renewable power themes and clean fusion concept graphics.",
+      "duration_seconds": 4.5,
+      "motion": "cinematic slow zoom out"
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}
