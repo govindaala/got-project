@@ -1,0 +1,324 @@
+{
+  "topic": "भौतिकी-प्रेरित न्यूरल नेटवर्क द्वारा ग्राफ कलरिंग की समस्या का समाधान",
+  "title": "क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ?",
+  "aspect_ratio": "9:16",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि कंप्यूटर विज्ञान की एक बेहद जटिल पहेली को सुलझाने के लिए वैज्ञानिकों ने अब भौतिकी के सिद्धांतों का सहारा लिया है? ग्राफ कलरिंग एक ऐसी मौलिक समस्या है जिसमें किसी नेटवर्क के जुड़े हुए हिस्सों को अलग-अलग रंगों से इस तरह भरना होता है कि कोई भी दो आपस में जुड़े हिस्से एक ही रंग के न हों।",
+      "article_screenshot_collage": {
+        "show_collage": false,
+        "description": "Visual introduction to graph coloring problem with animated nodes."
+      },
+      "shots": [
+        {
+          "shot_id": "S1_SH1",
+          "script_text": "क्या आप जानते हैं कि कंप्यूटर विज्ञान की एक बेहद जटिल पहेली को सुलझाने के लिए वैज्ञानिकों ने अब भौतिकी के सिद्धांतों का सहारा लिया है?",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Glowing 3D network graph nodes floating in dark space, shifting dynamic lights connecting physics symbols with neural network pathways.",
+          "search_queries": [
+            "3D neural network graph visualization dark background",
+            "glowing nodes network physics conceptual background"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "abstract technology network motion graphic",
+            "artificial intelligence background loop"
+          ],
+          "motion": "Slow zoom into glowing network node cluster",
+          "overlay_text": "भौतिकी + न्यूरल नेटवर्क"
+        },
+        {
+          "shot_id": "S1_SH2",
+          "script_text": "ग्राफ कलरिंग एक ऐसी मौलिक समस्या है जिसमें किसी नेटवर्क के जुड़े हुए हिस्सों को अलग-अलग रंगों से इस तरह भरना होता है कि कोई भी दो आपस में जुड़े हिस्से एक ही रंग के न हों।",
+          "duration_seconds": 5.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Animation of connected graph nodes automatically coloring themselves red, blue, and green so adjacent connected dots never match color.",
+          "search_queries": [
+            "graph coloring problem mathematical animation",
+            "network nodes color assignment algorithm visual"
+          ],
+          "preferred_sources": [
+            "Motion Array",
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "node connection algorithm visualization",
+            "data network graph graphic"
+          ],
+          "motion": "Pan across nodes as colors light up dynamically",
+          "overlay_text": "ग्राफ कलरिंग समस्या (Graph Colouring)"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "3D neural network graph visualization dark background",
+      "alternate_search_queries": [
+        "glowing nodes network physics conceptual background"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "जैसे-जैसे इस नेटवर्क का दायरा बढ़ता है इसके समाधान खोजने के रास्ते कई हिस्सों में बंट जाते हैं और पारंपरिक कंप्यूटर इसके सामने हांफने लगते हैं।",
+      "article_screenshot_collage": {
+        "show_collage": false,
+        "description": "Exponential growth of computational graph complexity visual."
+      },
+      "shots": [
+        {
+          "shot_id": "S2_SH1",
+          "script_text": "जैसे-जैसे इस नेटवर्क का दायरा बढ़ता है इसके समाधान खोजने के रास्ते कई हिस्सों में बंट जाते हैं...",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Graph network exploding into thousands of interconnected dense web branches, symbolizing high computational complexity.",
+          "search_queries": [
+            "dense network graph expanding fast visual",
+            "complex algorithm branching visualization"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Envato Elements"
+          ],
+          "fallback_queries": [
+            "big data network complexity graphic",
+            "expanding digital mesh background"
+          ],
+          "motion": "Fast push-in zoom into tangled node web",
+          "overlay_text": "असीम जटिलता (Combinatorial Complexity)"
+        },
+        {
+          "shot_id": "S2_SH2",
+          "script_text": "...और पारंपरिक कंप्यूटर इसके सामने हांफने लगते हैं।",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Server rack lights flashing error red, representing classic computers struggling with NP-hard computational load.",
+          "search_queries": [
+            "server rack processing load red warning light",
+            "computer overload concept glowing red"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Coverr"
+          ],
+          "fallback_queries": [
+            "datacenter server lights flashing",
+            "computer processing bottleneck visual"
+          ],
+          "motion": "Dynamic tilt up modern server cabinet",
+          "overlay_text": "पारंपरिक कंप्यूटर की सीमाएं"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "dense network graph expanding fast visual",
+      "alternate_search_queries": [
+        "complex algorithm branching visualization"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इस चुनौती से पार पाने के लिए हाल ही में एक नया तरीका सामने आया है। शोधकर्ताओं ने भौतिकी से प्रेरित एक ऐसा न्यूरल नेटवर्क विकसित किया है जो ग्राफ न्यूरल नेटवर्क और सांख्यिकीय यांत्रिकी के नियमों को आपस में जोड़ता है।",
+      "article_screenshot_collage": {
+        "show_collage": true,
+        "description": "Nature Machine Intelligence published paper header screenshot highlight.",
+        "headline_text": "Physics-inspired neural networks enable efficient graph colouring",
+        "journal_name": "Nature Machine Intelligence",
+        "publication_date": "22 December 2026"
+      },
+      "shots": [
+        {
+          "shot_id": "S3_SH1",
+          "script_text": "इस चुनौती से पार पाने के लिए हाल ही में एक नया तरीका सामने आया है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "illustrative": false,
+          "visual_description": "Clean screenshot layout of Nature Machine Intelligence paper titled 'Physics-inspired neural networks enable efficient graph colouring'.",
+          "search_queries": [
+            "Nature Machine Intelligence paper screenshot graph colouring",
+            "physics inspired neural network graph colouring nature"
+          ],
+          "preferred_sources": [
+            "Nature Publishing Group",
+            "Scientific Journal Archive"
+          ],
+          "fallback_queries": [
+            "academic journal article screenshot mock",
+            "scientific publication header image"
+          ],
+          "motion": "Subtle scale up on paper header",
+          "overlay_text": "Nature Machine Intelligence (2026)"
+        },
+        {
+          "shot_id": "S3_SH2",
+          "script_text": "शोधकर्ताओं ने भौतिकी से प्रेरित एक ऐसा न्यूरल नेटवर्क विकसित किया है जो ग्राफ न्यूरल नेटवर्क और सांख्यिकीय यांत्रिकी के नियमों को आपस में जोड़ता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Split screen graphic merging statistical mechanics physics equations (spin glass models) with graph neural network architecture nodes.",
+          "search_queries": [
+            "statistical mechanics physics equations merging neural network",
+            "graph neural network architecture motion graphics"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Motion Array"
+          ],
+          "fallback_queries": [
+            "physics equations visual abstract technology",
+            "neural network node connections animation"
+          ],
+          "motion": "Pan right bridging equations and AI network",
+          "overlay_text": "GNN + Statistical Mechanics"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Nature Machine Intelligence paper screenshot graph colouring",
+      "alternate_search_queries": [
+        "physics inspired neural network graph colouring nature"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "यह नया ढांचा जटिल समाधान परिदृश्यों में आसानी से रास्ता तलाश लेता है। यह प्रणाली सुपरवाइज्ड सिग्नल और विशेष नियमितीकरण तकनीकों का उपयोग करती है जिससे एल्गोरिदम को सही दिशा मिलती है।",
+      "article_screenshot_collage": {
+        "show_collage": false,
+        "description": "Visual representation of energy landscape navigation."
+      },
+      "shots": [
+        {
+          "shot_id": "S4_SH1",
+          "script_text": "यह नया ढांचा जटिल समाधान परिदृश्यों में आसानी से रास्ता तलाश लेता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "3D topographic energy landscape wireframe with a bright light beam smoothly navigating valleys toward the lowest point (global minimum).",
+          "search_queries": [
+            "3D energy landscape optimization surface wireframe path",
+            "solution space trajectory optimization visual"
+          ],
+          "preferred_sources": [
+            "Motion Array",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "wireframe terrain grid glowing line path",
+            "mathematical surface optimization animation"
+          ],
+          "motion": "Camera flyover across 3D wireframe surface",
+          "overlay_text": "जटिल परिदृश्य में सटीक रास्ता"
+        },
+        {
+          "shot_id": "S4_SH2",
+          "script_text": "यह प्रणाली सुपरवाइज्ड सिग्नल और विशेष नियमितीकरण तकनीकों का उपयोग करती है जिससे एल्गोरिदम को सही दिशा मिलती है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Data streams guided by glowing light vectors through neural network layers, breaking symmetry to optimize color assignment.",
+          "search_queries": [
+            "neural network supervised signals visual flow",
+            "data flow vector arrows algorithm optimization"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "digital data stream pipeline animation",
+            "artificial intelligence training visualization"
+          ],
+          "motion": "Track forward following guided data pulses",
+          "overlay_text": "Supervised Signal & Regularization"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "3D energy landscape optimization surface wireframe path",
+      "alternate_search_queries": [
+        "solution space trajectory optimization visual"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इस मॉडल की मदद से वैज्ञानिक बड़े पैमाने पर आने वाली इस समस्या को बेहद कम समय में हल करने में सफल रहे हैं। हालांकि यह तकनीक अभी शुरुआती दौर में है लेकिन यह भविष्य की उन्नत कंप्यूटिंग प्रणालियों के लिए नए रास्ते खोल रही है।",
+      "article_screenshot_collage": {
+        "show_collage": false,
+        "description": "Conclusion visual showing scale-up and futuristic computing."
+      },
+      "shots": [
+        {
+          "shot_id": "S5_SH1",
+          "script_text": "इस मॉडल की मदद से वैज्ञानिक बड़े पैमाने पर आने वाली इस समस्या को बेहद कम समय में हल करने में सफल रहे हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Massive graph network rapidly resolving all node colors in perfect harmony, with a glowing success checklist graphic.",
+          "search_queries": [
+            "massive network graph successfully solved visual",
+            "fast algorithm computation completion graphic"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "data network lock-in success animation",
+            "fast processing complete graphic"
+          ],
+          "motion": "Zoom out showing fully colored massive network",
+          "overlay_text": "कम समय में सटीक समाधान"
+        },
+        {
+          "shot_id": "S5_SH2",
+          "script_text": "हालांकि यह तकनीक अभी शुरुआती दौर में है लेकिन यह भविष्य की उन्नत कंप्यूटिंग प्रणालियों के लिए नए रास्ते खोल रही है।",
+          "duration_seconds": 5.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Futuristic microchip architecture lighting up with glowing quantum-neural pathways, looking forward to next-gen computing.",
+          "search_queries": [
+            "futuristic quantum neural microchip architecture light-up",
+            "advanced computing AI hardware concept visual"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Coverr",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "glowing microchip silicon board background",
+            "future computing technology background loop"
+          ],
+          "motion": "Slow tilt up glowing microchip pathways",
+          "overlay_text": "भविष्य की उन्नत कंप्यूटिंग"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "massive network graph successfully solved visual",
+      "alternate_search_queries": [
+        "fast algorithm computation completion graphic"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "Nature Machine Intelligence paper screenshot graph colouring"
+  ],
+  "video_search_queries": [
+    "3D neural network graph visualization dark background",
+    "graph coloring problem mathematical animation",
+    "dense network graph expanding fast visual",
+    "server rack processing load red warning light",
+    "statistical mechanics physics equations merging neural network",
+    "3D energy landscape optimization surface wireframe path",
+    "neural network supervised signals visual flow",
+    "massive network graph successfully solved visual",
+    "futuristic quantum neural microchip architecture light-up"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash"
+}
