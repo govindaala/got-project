@@ -1,0 +1,317 @@
+{
+  "topic": "पारिस्थितिकी",
+  "title": "जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि यूरोप के घने और सुरक्षित जंगलों के भीतर तापमान बढ़ने की रफ्तार सामान्य इलाकों से एक तिहाई से भी ज्यादा धीमी पाई गई है? हाल ही में नेचर क्लाइमेट चेंज पत्रिका में प्रकाशित एक नए वैज्ञानिक अध्ययन से यह बेहद महत्वपूर्ण बात सामने आई है।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1511497584788-876761142212?auto=format&fit=crop&w=800&q=80"
+      ],
+      "shots": [
+        {
+          "shot_id": "s1_1",
+          "script_text": "क्या आप जानते हैं कि यूरोप के घने और सुरक्षित जंगलों के भीतर तापमान बढ़ने की रफ्तार सामान्य इलाकों से एक तिहाई से भी ज्यादा धीमी पाई गई है?",
+          "duration_seconds": 6.5,
+          "asset_type": "video",
+          "visual_description": "A lush, dense European forest canopy filmed from a low angle, showing filtered sunlight piercing through thick green leaves.",
+          "search_queries": [
+            "dense European forest canopy",
+            "sunlight through forest trees",
+            "green forest understory view"
+          ],
+          "preferred_sources": [
+            "Nature Climate Change",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "forest tree canopy green",
+            "woods nature video"
+          ],
+          "motion": "Slow upward panning shot through tree trunks.",
+          "overlay_text": "जंगलों के भीतर धीमी होती गर्मी"
+        },
+        {
+          "shot_id": "s1_2",
+          "script_text": "हाल ही में नेचर क्लाइमेट चेंज पत्रिका में प्रकाशित एक नए वैज्ञानिक अध्ययन से यह बेहद महत्वपूर्ण बात सामने आई है।",
+          "duration_seconds": 5.5,
+          "asset_type": "image",
+          "visual_description": "Digital mockup of a scientific research paper interface showing the title on Nature Climate Change regarding forest canopies.",
+          "search_queries": [
+            "Nature Climate Change journal",
+            "scientific research paper screen",
+            "ecology study article layout"
+          ],
+          "preferred_sources": [
+            "Nature Publishing Group",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "science journal abstract",
+            "academic research page"
+          ],
+          "motion": "Subtle zoom in on the journal title heading.",
+          "overlay_text": "नेचर क्लाइमेट चेंज अध्ययन"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "dense European forest canopy",
+      "alternate_search_queries": [
+        "sunlight through forest trees",
+        "green forest understory view"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "इस शोध में यूरोपीय जंगलों के अंदरूनी हिस्सों और खुली जगहों के तापमान की लंबी अवधि तक तुलना की गई है। वैज्ञानिकों ने पाया कि जिन जंगलों की ऊपरी छत यानी कैनोपी पूरी तरह सुरक्षित और undisturbed रहती है, वे अपने नीचे के हिस्से यानी अंडरस्टोरी के तापमान को बाहर की तुलना में काफी हद तक नियंत्रित रखते हैं।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80"
+      ],
+      "shots": [
+        {
+          "shot_id": "s2_1",
+          "script_text": "इस शोध में यूरोपीय जंगलों के अंदरूनी हिस्सों और खुली जगहों के तापमान की लंबी अवधि तक तुलना की गई है।",
+          "duration_seconds": 6.0,
+          "asset_type": "video",
+          "visual_description": "Split screen or comparative visual showing a bright sunny open field next to a shaded, cool forest floor.",
+          "search_queries": [
+            "forest vs open field contrast",
+            "temperature comparison nature",
+            "shaded forest floor aerial"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "forest microclimate study",
+            "sunny field and woods"
+          ],
+          "motion": "Static shot with a subtle pan from right to left.",
+          "overlay_text": "खुली जगह बनाम घना जंगल"
+        },
+        {
+          "shot_id": "s2_2",
+          "script_text": "वैज्ञानिकों ने पाया कि जिन जंगलों की ऊपरी छत यानी कैनोपी पूरी तरह सुरक्षित और undisturbed रहती है, वे अपने नीचे के हिस्से यानी अंडरस्टोरी के तापमान को बाहर की तुलना में काफी हद तक नियंत्रित रखते हैं।",
+          "duration_seconds": 7.0,
+          "asset_type": "video",
+          "visual_description": "Close up of a thick, undisturbed forest canopy layer blocking direct sunbeams from hitting the dark soil below.",
+          "search_queries": [
+            "undisturbed forest canopy layer",
+            "forest understory temperature control",
+            "dense tree leaves shadow"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Nature Climate Change"
+          ],
+          "fallback_queries": [
+            "canopy shadow forest",
+            "understory ecology view"
+          ],
+          "motion": "Dynamic tracking shot moving horizontally beneath the leaves.",
+          "overlay_text": "सुरक्षित कैनोपी और अंडरस्टोरी"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "forest vs open field contrast",
+      "alternate_search_queries": [
+        "temperature comparison nature",
+        "shaded forest floor aerial"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "यह प्राकृतिक सुरक्षा प्रणाली बढ़ते वैश्विक तापमान के बीच जंगली पौधों और छोटे जीवों के लिए एक सुरक्षा कवच का काम करती है। शोधकर्ताओं का यह भी मानना है कि जलवायु परिवर्तन के इस दौर में पेड़ों की घनी छांव किस तरह स्थानीय माइक्रोक्लाइमेट को बचाती है, इसे समझना हमारे लिए बहुत जरूरी हो गया है।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=800&q=80"
+      ],
+      "shots": [
+        {
+          "shot_id": "s3_1",
+          "script_text": "यह प्राकृतिक सुरक्षा प्रणाली बढ़ते वैश्विक तापमान के बीच जंगली पौधों और छोटे जीवों के लिए एक सुरक्षा कवच का काम करती है।",
+          "duration_seconds": 6.5,
+          "asset_type": "video",
+          "visual_description": "Small woodland plants and microfauna thriving safely under the cool shade of large forest trees.",
+          "search_queries": [
+            "forest floor plants wildlife",
+            "small plants under tree shade",
+            "microclimate forest nature"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "green moss forest floor",
+            "wildlife understory plants"
+          ],
+          "motion": "Macro close-up shot panning slowly across small green plants.",
+          "overlay_text": "पौधों और जीवों के लिए सुरक्षा कवच"
+        },
+        {
+          "shot_id": "s3_2",
+          "script_text": "शोधकर्ताओं का यह भी मानना है कि जलवायु परिवर्तन के इस दौर में पेड़ों की घनी छांव किस तरह स्थानीय माइक्रोक्लाइमेट को बचाती है, इसे समझना हमारे लिए बहुत जरूरी हो गया है।",
+          "duration_seconds": 6.5,
+          "asset_type": "video",
+          "visual_description": "Researchers or science graphics illustrating microclimate regulation inside a thick forest ecosystem.",
+          "search_queries": [
+            "microclimate research ecology",
+            "climate change forest impact",
+            "scientists studying forest shade"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Nature Climate Change"
+          ],
+          "fallback_queries": [
+            "environmental research field",
+            "climate analysis graphics"
+          ],
+          "motion": "Zoom in on deep green woodland foliage.",
+          "overlay_text": "माइक्रोक्लाइमेट की अहमियत"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "forest floor plants wildlife",
+      "alternate_search_queries": [
+        "small plants under tree shade",
+        "microclimate forest nature"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "जब सूरज की तेज किरणें सीधे जमीन पर नहीं पड़तीं, तो मिट्टी की नमी बनी रहती है और अंदर रहने वाले सूक्ष्मजीवों तथा पौधों को अत्यधिक गर्मी से राहत मिलती है। हालांकि वैज्ञानिक यह भी स्पष्ट करते हैं कि यह सुरक्षा केवल तभी तक प्रभावी है जब तक जंगल की ऊपरी छत सुरक्षित और साबुत रहे।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80"
+      ],
+      "shots": [
+        {
+          "shot_id": "s4_1",
+          "script_text": "जब सूरज की तेज किरणें सीधे जमीन पर नहीं पड़तीं, तो मिट्टी की नमी बनी रहती है और अंदर रहने वाले सूक्ष्मजीवों तथा पौधों को अत्यधिक गर्मी से राहत मिलती है।",
+          "duration_seconds": 7.0,
+          "asset_type": "video",
+          "visual_description": "Moist forest soil covered with damp leaves, earthworms, and fungi thriving in the protected shade.",
+          "search_queries": [
+            "moist forest soil microorganisms",
+            "damp earth and green leaves",
+            "forest floor ecology damp"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "soil moisture forest floor",
+            "microbial habitat woods"
+          ],
+          "motion": "Slow tracking shot close to the damp forest ground.",
+          "overlay_text": "मिट्टी की नमी और सूक्ष्मजीव"
+        },
+        {
+          "shot_id": "s4_2",
+          "script_text": "हालांकि वैज्ञानिक यह भी स्पष्ट करते हैं कि यह सुरक्षा केवल तभी तक प्रभावी है जब तक जंगल की ऊपरी छत सुरक्षित और साबुत रहे।",
+          "duration_seconds": 6.5,
+          "asset_type": "video",
+          "visual_description": "A panoramic view of an unbroken, continuous green forest canopy stretching across hills.",
+          "search_queries": [
+            "unbroken forest canopy aerial",
+            "continuous green tree tops",
+            "healthy forest landscape view"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "vast green forest aerial",
+            "healthy woods drone shot"
+          ],
+          "motion": "Drone flying smoothly over the top of a thick, green forest.",
+          "overlay_text": "सुरक्षित और साबुत कैनोपी"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "moist forest soil microorganisms",
+      "alternate_search_queries": [
+        "damp earth and green leaves",
+        "forest floor ecology damp"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "अगर जंगलों की कटाई या अन्य इंसानी गतिविधियों से पेड़ों की यह छत नष्ट होती है, तो यह प्राकृतिक तापमान नियंत्रण प्रणाली भी कमजोर हो सकती है। इस अध्ययन के परिणाम हमें भविष्य की वन संरक्षण नीतियों को बेहतर ढंग से बनाने और जलवायु परिवर्तन के प्रभावों का सटीक आकलन करने में मदद करेंगे।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1584282488828-d32688f34f4b?auto=format&fit=crop&w=800&q=80"
+      ],
+      "shots": [
+        {
+          "shot_id": "s5_1",
+          "script_text": "अगर जंगलों की कटाई या अन्य इंसानी गतिविधियों से पेड़ों की यह छत नष्ट होती है, तो यह प्राकृतिक तापमान नियंत्रण प्रणाली भी कमजोर हो सकती है।",
+          "duration_seconds": 6.5,
+          "asset_type": "video",
+          "visual_description": "A shot highlighting deforestation or broken tree patches where sunlight directly bakes the dry ground.",
+          "search_queries": [
+            "deforestation broken tree canopy",
+            "degraded forest ground dry",
+            "human impact on woods"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "cut down trees forest",
+            "dry land deforestation"
+          ],
+          "motion": "Slow tilt down from broken branches to dry soil.",
+          "overlay_text": "कटाई से कमजोर होती प्रणाली"
+        },
+        {
+          "shot_id": "s5_2",
+          "script_text": "इस अध्ययन के परिणाम हमें भविष्य की वन संरक्षण नीतियों को बेहतर ढंग से बनाने और जलवायु परिवर्तन के प्रभावों का सटीक आकलन करने में मदद करेंगे।",
+          "duration_seconds": 6.5,
+          "asset_type": "video",
+          "visual_description": "Environmental policy planning and climate science research visual with green forest background.",
+          "search_queries": [
+            "forest conservation policy ideas",
+            "climate change assessment data",
+            "environmental protection planning"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Nature Climate Change"
+          ],
+          "fallback_queries": [
+            "eco conservation strategy",
+            "science policy meeting"
+          ],
+          "motion": "Gentle zoom out revealing a thriving green forest horizon.",
+          "overlay_text": "भविष्य की वन संरक्षण नीतियां"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "deforestation broken tree canopy",
+      "alternate_search_queries": [
+        "degraded forest ground dry",
+        "human impact on woods"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "Nature Climate Change journal"
+  ],
+  "video_search_queries": [
+    "dense European forest canopy",
+    "forest vs open field contrast",
+    "undisturbed forest canopy layer",
+    "forest floor plants wildlife",
+    "microclimate research ecology",
+    "moist forest soil microorganisms",
+    "unbroken forest canopy aerial",
+    "deforestation broken tree canopy",
+    "forest conservation policy ideas"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
