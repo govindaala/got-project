@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'z_image_base_pipeline.py'
+      - 'z_image_full_pipeline.py'
+      - 'tests/test_flux_prompt_framing.py'
       - 'tests/test_automatic_reliability.py'
       - '.github/workflows/topic-dedup-regression.yml'
   workflow_dispatch:
@@ -16,7 +18,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Compile research pipeline
-        run: python -m py_compile z_image_base_pipeline.py
+      - name: Compile research and FLUX prompt pipelines
+        run: python -m py_compile z_image_base_pipeline.py z_image_full_pipeline.py
       - name: Run focused regression tests
         run: python -m unittest discover -s tests -p 'test_automatic_reliability.py' -v
+      - name: Run FLUX prompt engineering tests
+        run: python -m unittest discover -s tests -p 'test_flux_prompt_framing.py' -v
