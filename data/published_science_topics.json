@@ -1206,6 +1206,19 @@
         "https://www.nature.com/articles/s44271-026-00589-3"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज",
+      "topic_category": "तरल और सतह के बीच सूचना हस्तांतरण का गणितीय मॉडल",
+      "science_branch_id": "formal_sciences",
+      "science_branch": "औपचारिक विज्ञान",
+      "science_subbranch": "सूचना सिद्धांत",
+      "title": "तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज",
+      "selected_at": "2026-12-24T12:49:10.724691+00:00",
+      "source_urls": [
+        "https://arxiv.org/abs/2612.00026"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
