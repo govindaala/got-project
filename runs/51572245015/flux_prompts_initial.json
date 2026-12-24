@@ -1,0 +1,84 @@
+{
+  "result": {
+    "visual_style": "Vertical 9:16 full-bleed educational 3D illustrative design, utilizing clean matte surfaces, restrained color palette, simple even explanatory lighting, uncluttered compositions, precise physical scale, and absolutely zero text, letters, numbers, labels, captions, or UI elements.",
+    "continuity_guide": "Maintain a cohesive visual identity throughout the vertical 9:16 reel by employing a consistent neutral matte color palette featuring soft grays and muted blues, balanced studio lighting with no dramatic shadows, and clearly defined focal subjects that demonstrate behavioral science experiments and social data processing without cinematic stylization.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A close-up vertical 9:16 grounded 3D illustrative scene featuring two distinct human figures standing side by side in a minimalist room, each looking at separate glowing digital display panels with contrasting colors showing diverging news feeds, matte surfaces, restrained blue and amber color palette, soft even studio lighting casting minimal shadows, sharp focus on the central subjects with a clean out-of-focus background, composition emphasizing contrasting facial expressions of disagreement."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "An overhead vertical 9:16 close-up view of two individuals holding sleek digital tablets displaying contrasting political headlines pointing in opposite directions, matte white tablet casings, clean wooden tabletop surface in the foreground, soft even overhead lighting illuminating the hands and devices, restrained neutral color palette with subtle blue and red interface glows, sharp focus on the physical interaction and device screens."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "A vertical 9:16 close-up grounded 3D illustrative scene showing an open academic research paper resting on a clean modern desk next to a sleek laptop computer, the paper surface featuring neat abstract text lines and a prominent scientific journal title header, matte paper texture, soft diffuse desk lamp lighting, neutral gray and off-white color palette, shallow depth of field with sharp focus on the research text."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A vertical 9:16 isometric educational diagram illustrating a data visualization network with branching lines extending from a central decision node, matte plastic nodes in soft blue and gray tones connected by thin white pathways, clean light gray background plane, even overhead studio illumination, precise geometric arrangement showing information filtering pathways without any text or labels."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "A vertical 9:16 medium tracking shot of participants interacting with a behavioral decision-making experiment interface on touchscreens in a modern research laboratory, matte white testing consoles, clean wooden desk surfaces, soft even overhead fluorescent lighting, neutral color palette with muted tones, sharp focus on the human hands and touchscreen interaction."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "A vertical 9:16 macro close-up view of a person's hands hesitating over a digital choice interface on a flat matte console, the interface showing two diverging graphical options representing uncertainty, clean surface details, soft even studio lighting casting gentle highlights on the fingertips, restrained gray and blue color scheme, sharp focus on the physical hesitation."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_3",
+        "image_prompt": "A vertical 9:16 isometric educational diagram representing group categorization with clear selection pathways branching between ingroup and outgroup choice nodes, matte colored 3D spherical nodes connected by structured paths, clean light gray background, balanced overhead illumination, restrained color palette using soft blues and grays for clear conceptual visualization."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "A vertical 9:16 3D illustrative shot of a statistical research chart showing divergence in information selection stages, matte vertical data bars in soft contrasting tones of blue and gray, clean minimalist background plane, even studio lighting illuminating the chart structure, sharp focus on the statistical points and rising trend lines without any numbers or text."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "A vertical 9:16 close-up tracking shot of a person's hand scrolling rapidly through a continuous content feed on a modern smartphone, matte dark phone casing, clean fingers interacting with the glass screen, soft even ambient lighting, neutral background environment, sharp focus on the vertical motion and screen interface."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "A vertical 9:16 extreme close-up of a pair of human eyes reflecting glowing digital feeds of contrasting color themes, matte skin texture around the eyes, soft ambient glow emanating from the reflections, restrained blue and warm amber color palette, clean dark background, sharp focus on the intricate details of the iris and the reflected light patterns."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "A vertical 9:16 isometric educational graphic showing an ideological spectrum filtering incoming digital news articles through geometric barrier layers, matte 3D filter panels in soft gray and blue, clean minimalist background, even overhead lighting, precise alignment demonstrating the filtering process without any letters or labels."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "A vertical 9:16 medium tracking shot of researchers discussing scientific findings in a modern university common room, matte wooden tables and chairs, clean architectural background with large windows diffusing soft daylight, neutral color palette with muted professional attire, sharp focus on the engaged human interaction."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_2",
+        "image_prompt": "A vertical 9:16 conceptual 3D illustration showing two distinct groups standing on opposing matte platforms that slowly drift apart across an expanding physical gap, clean minimalist environment, soft even studio lighting, restrained gray and blue color palette, precise spatial relationship illustrating growing ideological distance."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_1",
+        "image_prompt": "A vertical 9:16 stylized 3D animation of a human brain featuring glowing neural connections processing social data, matte translucent brain structure with soft internal blue light pulses, clean dark background, even studio illumination, precise anatomical form highlighting neural pathways without any labels or text."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_2",
+        "image_prompt": "A vertical 9:16 isometric educational graphic of a central filter mechanism sorting through abstract information pieces, retaining only matching viewpoints while discarding others, matte 3D geometric shapes in soft gray and blue, clean background plane, even overhead lighting, clear visualization of selective information processing."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
