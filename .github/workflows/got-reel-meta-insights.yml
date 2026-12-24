@@ -3,6 +3,10 @@ on:
   schedule:
     - cron: '17 */6 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/got-reel-meta-insights.yml'
 permissions:
   contents: read
 concurrency:
