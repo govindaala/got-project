@@ -1154,6 +1154,19 @@
         "https://www.nature.com/articles/s41558-026-02824-5"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ?",
+      "topic_category": "भौतिकी-प्रेरित न्यूरल नेटवर्क द्वारा ग्राफ कलरिंग की समस्या का समाधान",
+      "science_branch_id": "formal_sciences",
+      "science_branch": "औपचारिक विज्ञान",
+      "science_subbranch": "एल्गोरिदम",
+      "title": "क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ?",
+      "selected_at": "2026-12-24T08:16:52.493346+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s42256-026-01360-3"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
