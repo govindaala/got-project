@@ -1,0 +1,482 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि शनि ग्रह के सबसे बड़े चंद्रमा टाइटन के बर्फीले बादलों में कौन सी अनोखी रासायनिक क्रिया हो रही है?",
+      "article_screenshot_collage": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13885342/bin/example_collage_1.jpg",
+      "shots": [
+        {
+          "shot_id": "s1_1",
+          "script_text": "क्या आप जानते हैं कि शनि ग्रह के सबसे बड़े चंद्रमा टाइटन",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Cinematic shot of Saturn and its largest moon Titan glowing in deep space.",
+          "search_queries": [
+            "Saturn and Titan moon space",
+            "Titan atmosphere Cassini view",
+            "Saturn moon orbit view"
+          ],
+          "preferred_sources": [
+            "NASA",
+            "ESA"
+          ],
+          "fallback_queries": [
+            "Saturn planet space footage",
+            "Titan moon cinematic render"
+          ],
+          "motion": "Zoom in towards Titan",
+          "overlay_text": "शनि का सबसे बड़ा चंद्रमा: टाइटन"
+        },
+        {
+          "shot_id": "s1_2",
+          "script_text": "के बर्फीले बादलों में कौन सी अनोखी रासायनिक क्रिया हो रही है?",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Illustration of Titan's hazy orange atmosphere and polar ice clouds.",
+          "search_queries": [
+            "Titan icy clouds atmosphere",
+            "Titan south polar stratosphere",
+            "hazy atmosphere of Titan"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "NASA Planetary Photojournal"
+          ],
+          "fallback_queries": [
+            "Titan orange haze clouds",
+            "planetary ice clouds graphic"
+          ],
+          "motion": "Pan across Titan's stratosphere",
+          "overlay_text": "बर्फीले बादलों का रहस्य"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "Saturn and Titan moon space",
+      "alternate_search_queries": [
+        "Titan atmosphere Cassini view",
+        "Saturn moon orbit view"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में हुए एक वैज्ञानिक शोध में यह खुलासा हुआ है कि टाइटन के दक्षिणी ध्रुव के समताप मंडल में पाई जाने वाली बेंजीन की बर्फ पर जब पराबैंगनी किरणें पड़ती हैं तो वहाँ एक खास प्रकाश-रासायनिक क्रिया शुरू हो जाती है.",
+      "article_screenshot_collage": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13885342/bin/example_collage_2.jpg",
+      "shots": [
+        {
+          "shot_id": "s2_1",
+          "script_text": "हाल ही में हुए एक वैज्ञानिक शोध में यह खुलासा हुआ है कि टाइटन के दक्षिणी ध्रुव के समताप मंडल",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Infrared view of Titan's south polar vortex and stratosphere.",
+          "search_queries": [
+            "Titan south pole stratosphere",
+            "Titan polar vortex infrared",
+            "benzene ice polar clouds"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "PubMed Central"
+          ],
+          "fallback_queries": [
+            "Titan stratosphere data",
+            "polar vortex space view"
+          ],
+          "motion": "Gentle zoom into south pole",
+          "overlay_text": "दक्षिणी ध्रुव का समताप मंडल"
+        },
+        {
+          "shot_id": "s2_2",
+          "script_text": "में पाई जाने वाली बेंजीन की बर्फ पर जब पराबैंगनी किरणें पड़ती हैं तो वहाँ एक खास प्रकाश-रासायनिक क्रिया शुरू हो जाती है.",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Animation showing UV rays interacting with floating benzene ice crystals in Titan's atmosphere.",
+          "search_queries": [
+            "UV light benzene ice photochemistry",
+            "ultraviolet rays ice crystals animation",
+            "photochemical reaction space ice"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "Laboratory simulation research"
+          ],
+          "fallback_queries": [
+            "UV rays hitting ice animation",
+            "chemical reaction space simulation"
+          ],
+          "motion": "Dynamic camera move around glowing ice crystals",
+          "overlay_text": "पराबैंगनी किरणें और बेंजीन बर्फ"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Titan south pole stratosphere",
+      "alternate_search_queries": [
+        "Titan polar vortex infrared",
+        "benzene ice polar clouds"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "वैज्ञानिकों ने प्रयोगशाला में टाइटन के वातावरण जैसी ठंडी और सिम्युलेटेड स्थिति बनाकर बेंजीन के तैरते हुए छोटे-छोटे क्रिस्टलों पर पराबैंगनी किरणों का प्रभाव देखा.",
+      "article_screenshot_collage": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13885342/bin/example_collage_3.jpg",
+      "shots": [
+        {
+          "shot_id": "s3_1",
+          "script_text": "वैज्ञानिकों ने प्रयोगशाला में टाइटन के वातावरण जैसी ठंडी और सिम्युलेटेड स्थिति बनाकर",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Cryogenic simulation chamber setup used for acoustic levitation experiments.",
+          "search_queries": [
+            "cryogenic simulation chamber lab",
+            "acoustically levitated ice chamber",
+            "laboratory planetary simulation"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "University Laboratory"
+          ],
+          "fallback_queries": [
+            "cryo lab equipment physics",
+            "science simulation chamber"
+          ],
+          "motion": "Slow pan across laboratory equipment",
+          "overlay_text": "प्रयोगशाला सिमुलेशन चेंबर"
+        },
+        {
+          "shot_id": "s3_2",
+          "script_text": "बेंजीन के तैरते हुए छोटे-छोटे क्रिस्टलों पर पराबैंगनी किरणों का प्रभाव देखा.",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Microscopic view of acoustically levitated single benzene ice crystals under UV irradiation.",
+          "search_queries": [
+            "levitated benzene ice crystals",
+            "acoustic levitation UV experiment",
+            "single benzene ice photochemistry"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "PMC open access"
+          ],
+          "fallback_queries": [
+            "levitating ice crystals lab",
+            "benzene crystal UV test"
+          ],
+          "motion": "Macro close-up on levitating crystal",
+          "overlay_text": "त तैरते बेंजीन क्रिस्टल"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "cryogenic simulation chamber lab",
+      "alternate_search_queries": [
+        "acoustically levitated ice chamber",
+        "laboratory planetary simulation"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इस प्रयोग के दौरान यह बात सामने आई कि बेंजीन बर्फ के टूटने से बाइफेनिल और नेप्थलीन जैसे भारी बहुचक्रीय एरोमैटिक हाइड्रोकार्बन ठोस अवस्था में बनने लगते हैं.",
+      "article_screenshot_collage": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13885342/bin/example_collage_4.jpg",
+      "shots": [
+        {
+          "shot_id": "s4_1",
+          "script_text": "इस प्रयोग के दौरान यह बात सामने आई कि बेंजीन बर्फ के टूटने से",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Molecular bond breaking simulation of benzene ice under ultraviolet light exposure.",
+          "search_queries": [
+            "benzene ice molecular breakdown",
+            "hydrocarbon bond dissociation animation",
+            "solid phase PAH formation"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "Molecular modeling database"
+          ],
+          "fallback_queries": [
+            "molecule breaking animation",
+            "chemical bond split render"
+          ],
+          "motion": "Fast zoom into breaking molecular structure",
+          "overlay_text": "बेंजीन बर्फ का टूटना"
+        },
+        {
+          "shot_id": "s4_2",
+          "script_text": "बाइफेनिल और नेप्थलीन जैसे भारी बहुचक्रीय एरोमैटिक हाइड्रोकार्बन ठोस अवस्था में बनने लगते हैं.",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Chemical structure diagram of heavy polycyclic aromatic hydrocarbons like biphenyl and naphthalene.",
+          "search_queries": [
+            "biphenyl and naphthalene structure",
+            "polycyclic aromatic hydrocarbons PAH",
+            "heavy hydrocarbon molecular diagram"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "Chemistry database"
+          ],
+          "fallback_queries": [
+            "PAH chemical structures",
+            "naphthalene biphenyl chemistry"
+          ],
+          "motion": "Rotating 3D chemical structures",
+          "overlay_text": "बाइफेनिल और नेप्थलीन निर्माण"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "benzene ice molecular breakdown",
+      "alternate_search_queries": [
+        "hydrocarbon bond dissociation animation",
+        "solid phase PAH formation"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इसके साथ ही एसिटिलीन और विनाइल एसिटिलीन जैसी छोटी गैसें भी वहां से निकलती हैं.",
+      "article_screenshot_collage": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13885342/bin/example_collage_5.jpg",
+      "shots": [
+        {
+          "shot_id": "s5_1",
+          "script_text": "इसके साथ ही एसिटिलीन और विनाइल एसिटिलीन",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Molecular models of acetylene and vinylacetylene gases.",
+          "search_queries": [
+            "acetylene gas molecular model",
+            "vinylacetylene molecule structure",
+            "small hydrocarbon gas chemistry"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "Chemical structural archives"
+          ],
+          "fallback_queries": [
+            "acetylene chemical formula model",
+            "gas molecule graphic"
+          ],
+          "motion": "Pan across gas molecules",
+          "overlay_text": "एसिटिलीन और विनाइल एसिटिलीन"
+        },
+        {
+          "shot_id": "s5_2",
+          "script_text": "जैसी छोटी गैसें भी वहां से निकलती हैं.",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Animation depicting gas molecules escaping into the atmosphere from solid ice residue.",
+          "search_queries": [
+            "gas releasing from ice animation",
+            "hydrocarbon gas liberation simulation",
+            "volatile gas emission physics"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "Physics simulation engine"
+          ],
+          "fallback_queries": [
+            "gas bubbles escaping ice",
+            "vapor release animation"
+          ],
+          "motion": "Floating gas particles moving upward",
+          "overlay_text": "गैसों का निष्कासन"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "acetylene gas molecular model",
+      "alternate_search_queries": [
+        "vinylacetylene molecule structure",
+        "small hydrocarbon gas chemistry"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "यह खोज यह समझने में मदद करती है कि टाइटन के जटिल वायुमंडलीय हाइड्रोकार्बन चक्र में यह प्रक्रिया कैसे छोटे हाइड्रोकार्बन अणुओं को रीसायकल करती है और बड़े कार्बनिक यौगिकों के निर्माण का आधार बनती है.",
+      "article_screenshot_collage": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13885342/bin/example_collage_6.jpg",
+      "shots": [
+        {
+          "shot_id": "s6_1",
+          "script_text": "यह खोज यह समझने में मदद करती है कि टाइटन के जटिल वायुमंडलीय हाइड्रोकार्बन चक्र",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Infographic or flowchart of Titan's atmospheric hydrocarbon cycle and molecular growth.",
+          "search_queries": [
+            "Titan atmospheric hydrocarbon cycle diagram",
+            "hydrocarbon recycling Titan atmosphere",
+            "organic molecular growth cycle"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "Planetary Science Journal"
+          ],
+          "fallback_queries": [
+            "atmosphere cycle chart space",
+            "hydrocarbon network infographic"
+          ],
+          "motion": "Zoom into cycle flowchart node",
+          "overlay_text": "टाइटन का हाइड्रोकार्बन चक्र"
+        },
+        {
+          "shot_id": "s6_2",
+          "script_text": "में यह प्रक्रिया कैसे छोटे हाइड्रोकार्बन अणुओं को रीसायकल करती है और बड़े कार्बनिक यौगिकों के निर्माण का आधार बनती है.",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Dynamic 3D simulation of small hydrocarbon molecules recycling into large complex organic compounds.",
+          "search_queries": [
+            "organic compounds molecular buildup animation",
+            "complex carbon synthesis space",
+            "PAH network expansion animation"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "Astrobiology simulation lab"
+          ],
+          "fallback_queries": [
+            "complex molecules assembly animation",
+            "organic synthesis graphic"
+          ],
+          "motion": "Particles merging to form complex structures",
+          "overlay_text": "बड़े कार्बनिक यौगिकों का निर्माण"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Titan atmospheric hydrocarbon cycle diagram",
+      "alternate_search_queries": [
+        "hydrocarbon recycling Titan atmosphere",
+        "organic molecular growth cycle"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "हालांकि शोधकर्ताओं का यह भी मानना है कि इन भारी एरोमैटिक उत्पादों का टाइटन की निचली बर्फीली सतह तक पहुँचना और वहाँ जमा होना अभी आगे के अंतरिक्ष अभियानों और प्रत्यक्ष प्रेक्षणों पर निर्भर करेगा.",
+      "article_screenshot_collage": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13885342/bin/example_collage_7.jpg",
+      "shots": [
+        {
+          "shot_id": "s7_1",
+          "script_text": "हालांकि शोधकर्ताओं का यह भी मानना है कि इन भारी एरोमैटिक उत्पादों का",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Artist impression of Titan's organic-rich icy surface terrain and dunes.",
+          "search_queries": [
+            "Titan organic rich icy terrain surface",
+            "Titan surface dunes Huygens landing site",
+            "icy terrain Titan landscape"
+          ],
+          "preferred_sources": [
+            "NASA Huygens",
+            "Science Advances"
+          ],
+          "fallback_queries": [
+            "Titan surface landscape art",
+            "alien ice surface terrain"
+          ],
+          "motion": "Slow aerial view over Titan's icy surface",
+          "overlay_text": "टाइटन की निचली बर्फीली सतह"
+        },
+        {
+          "shot_id": "s7_2",
+          "script_text": "टाइटन की निचली बर्फीली सतह तक पहुँचना और वहाँ जमा होना अभी आगे के अंतरिक्ष अभियानों और प्रत्यक्ष प्रेक्षणों पर निर्भर करेगा.",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Futuristic space probe or spacecraft flying over Titan's hazy horizon and icy terrain.",
+          "search_queries": [
+            "spacecraft exploring Titan surface",
+            "future space mission Titan flyby",
+            "NASA Dragonfly probe Titan animation"
+          ],
+          "preferred_sources": [
+            "NASA Dragonfly mission",
+            "ESA Titan mission"
+          ],
+          "fallback_queries": [
+            "space probe flying over alien moon",
+            "spacecraft animation space"
+          ],
+          "motion": "Probe moving across screen against Titan's horizon",
+          "overlay_text": "भविष्य के अंतरिक्ष अभियान"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Titan organic rich icy terrain surface",
+      "alternate_search_queries": [
+        "Titan surface dunes Huygens landing site",
+        "icy terrain Titan landscape"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "यह अध्ययन हमारे सौरमंडल के अन्य ग्रहों पर रासायनिक जटिलता को समझने की दिशा में एक महत्वपूर्ण कदम है.",
+      "article_screenshot_collage": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13885342/bin/example_collage_8.jpg",
+      "shots": [
+        {
+          "shot_id": "s8_1",
+          "script_text": "यह अध्ययन हमारे सौरमंडल के अन्य ग्रहों पर रासायनिक जटिलता",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Solar system planets overview highlighting planetary chemistry and organic molecules.",
+          "search_queries": [
+            "solar system planets chemistry overview",
+            "planetary complexity astrobiology graphic",
+            "solar system bodies science"
+          ],
+          "preferred_sources": [
+            "NASA Science",
+            "Science Advances"
+          ],
+          "fallback_queries": [
+            "solar system planets lineup space",
+            "astronomy planets background"
+          ],
+          "motion": "Slow sweep across planets",
+          "overlay_text": "सौरमंडल में रासायनिक जटिलता"
+        },
+        {
+          "shot_id": "s8_2",
+          "script_text": "को समझने की दिशा में एक महत्वपूर्ण कदम है.",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Glowing cinematic cosmic graphic showing glowing scientific breakthrough concepts.",
+          "search_queries": [
+            "scientific breakthrough space animation",
+            "cosmic discovery glowing particles",
+            "astronomy milestone graphic"
+          ],
+          "preferred_sources": [
+            "Science Advances",
+            "Stock Cosmic"
+          ],
+          "fallback_queries": [
+            "science breakthrough visual effect",
+            "futuristic space science intro"
+          ],
+          "motion": "Zoom out into glowing universe background",
+          "overlay_text": "विज्ञान की एक नई दिशा"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "solar system planets chemistry overview",
+      "alternate_search_queries": [
+        "planetary complexity astrobiology graphic",
+        "solar system bodies science"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "Titan icy clouds atmosphere",
+    "Titan south pole stratosphere",
+    "cryogenic simulation chamber lab",
+    "biphenyl and naphthalene structure",
+    "acetylene gas molecular model",
+    "Titan atmospheric hydrocarbon cycle diagram",
+    "Titan organic rich icy terrain surface",
+    "solar system planets chemistry overview"
+  ],
+  "video_search_queries": [
+    "Saturn and Titan moon space",
+    "UV light benzene ice photochemistry",
+    "levitated benzene ice crystals",
+    "benzene ice molecular breakdown",
+    "gas releasing from ice animation",
+    "organic compounds molecular buildup animation",
+    "spacecraft exploring Titan surface",
+    "scientific breakthrough space animation"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
