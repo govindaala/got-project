@@ -1,0 +1,468 @@
+{
+  "topic": "गेहूं में फंगस से लड़ने वाली नई प्रणाली और लिपिड रीमॉडेलिंग",
+  "title": "गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज",
+  "caption": "गेहूं की फसल को खतरनाक फफूंद से बचाने वाली कैल्सियम आधारित नई प्रणाली की खोज। जानिए कैसे पौधों का आंतरिक तंत्र बीमारियों से लड़ता है। #कृषि_विज्ञान #फसल_सुरक्षा #PlantPathology #WheatDisease #AgricultureTech #ScienceNews #Biotechnology",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि किसानों की फसल बर्बाद करने वाले खतरनाक फंगस से लड़ने के लिए गेहूं के पौधे के भीतर एक अदृश्य सुरक्षा कवच काम करता है?",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-80393-z",
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "क्या आपको पता है कि किसानों की फसल बर्बाद करने वाले खतरनाक फंगस से लड़ने के लिए",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "गेहूं के खेत में फंगस से प्रभावित मुरझाई हुई फसल का नजदीकी क्लोज-अप दृश्य",
+          "search_queries": [
+            "diseased wheat crop field",
+            "fusarium crown rot wheat",
+            "fungal infection on wheat"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "wheat plant disease",
+            "damaged wheat farm"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "खतरनाक फफूंद का हमला"
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "गेहूं के पौधे के भीतर एक अदृश्य सुरक्षा कवच काम करता है?",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "गेहूं के पौधे के अंदरूनी सेलुलर स्ट्रक्चर पर चमकता हुआ सुरक्षा कवच (आदर्श चित्रण)",
+          "search_queries": [
+            "plant cellular defense shield",
+            "wheat plant immune system",
+            "molecular defense in plants"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "cellular plant protection",
+            "internal plant immunity"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "अदृश्य सुरक्षा कवच"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "diseased wheat crop field",
+      "alternate_search_queries": [
+        "fusarium crown rot wheat",
+        "fungal infection on wheat"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में हुए एक वैज्ञानिक शोध में इस बात का खुलासा हुआ है कि गेहूं के पौधों में फ्यूजेरियम क्राउन रोट नामक विनाशकारी बीमारी से निपटने के लिए एक जटिल आणविक प्रक्रिया होती है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-80393-z",
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "हाल ही में हुए एक वैज्ञानिक शोध में इस बात का खुलासा हुआ है कि",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "लैब में वैज्ञानिक द्वारा गेहूं के पौधों के नमूनों पर शोध करते हुए माइक्रोस्कोप दृश्य",
+          "search_queries": [
+            "scientist studying wheat plants",
+            "plant pathology laboratory research",
+            "agricultural biotechnology lab"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "lab research on crops",
+            "plant science laboratory"
+          ],
+          "motion": "Static",
+          "overlay_text": "नया वैज्ञानिक शोध"
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "गेहूं के पौधों में फ्यूजेरियम क्राउन रोट नामक विनाशकारी बीमारी से निपटने के लिए एक जटिल आणविक प्रक्रिया होती है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "फ्यूजिरियम क्राउन रोट बीमारी से ग्रस्त गेहूं के तने का क्रॉस-सेक्शन दृश्य",
+          "search_queries": [
+            "fusarium crown rot wheat stem",
+            "wheat crown rot pathology",
+            "fungal disease wheat stem"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "wheat plant root disease",
+            "crown rot symptoms wheat"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "फ्यूजेरियम क्राउन रोट बीमारी"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "scientist studying wheat plants",
+      "alternate_search_queries": [
+        "plant pathology laboratory research",
+        "agricultural biotechnology lab"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "वैज्ञानिकों ने पाया है कि पौधे के भीतर मौजूद एक खास प्रोटीन जिसे टीए-सीबीएल-फोर कहा जाता है, बेहद अहम भूमिका निभाता है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-80393-z",
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "वैज्ञानिकों ने पाया है कि पौधे के भीतर मौजूद एक खास प्रोटीन",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "पौधों की कोशिकाओं के भीतर प्रोटीन अणुओं का त्रि-आयामी (3D) ग्राफिक मॉडल",
+          "search_queries": [
+            "plant protein 3D structure",
+            "molecular protein graphics",
+            "calcium binding protein model"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "protein structure visualization",
+            "cellular protein molecule"
+          ],
+          "motion": "Rotate",
+          "overlay_text": "विशेष प्रोटीन संरचना"
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "जिसे टीए-सीबीएल-फोर कहा जाता है, बेहद अहम भूमिका निभाता है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "TaCBL4 प्रोटीन मॉलिक्यूल का क्लोज-अप एनीमेशन, जो पौधे की प्रतिरक्षा से जुड़ रहा है",
+          "search_queries": [
+            "TaCBL4 protein wheat",
+            "calcium sensor protein plant",
+            "molecular interaction wheat protein"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "plant signaling protein",
+            "protein interaction mechanism"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "प्रोटीन TaCBL-4 की भूमिका"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "plant protein 3D structure",
+      "alternate_search_queries": [
+        "molecular protein graphics",
+        "calcium binding protein model"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "यह प्रोटीन एक अन्य एंजाइम यानी किनेज के साथ मिलकर काम करता है और एक खास प्रोटीन को फॉस्फोराइलेट करता है ताकि पौधे को फफूंद जनित संक्रमण से सुरक्षा मिल सके।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-80393-z",
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "यह प्रोटीन एक अन्य एंजाइम यानी किनेज के साथ मिलकर काम करता है",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "प्रोटीन और किनेज एंजाइम के बीच रासायनिक बंधन (Binding) का वैज्ञानिक एनीमेशन",
+          "search_queries": [
+            "protein kinase interaction cell",
+            "TaCIPK10 kinase mechanism",
+            "enzyme phosphorylation process"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "kinase and protein binding",
+            "cellular enzyme interaction"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "किनेज एंजाइम के साथ तालमेल"
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "और एक खास प्रोटीन को फॉस्फोराइलेट करता है ताकि पौधे को फफूंद जनित संक्रमण से सुरक्षा मिल सके।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "फॉस्फोराइलेशन प्रक्रिया के दौरान रासायनिक संकेतों का चमकता हुआ प्रवाह",
+          "search_queries": [
+            "protein phosphorylation pathway",
+            "plant fungal defense mechanism",
+            "cellular phosphorylation signaling"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "cellular signal transduction",
+            "plant disease resistance pathway"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "फॉस्फोराइलेशन और सुरक्षा"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "protein kinase interaction cell",
+      "alternate_search_queries": [
+        "TaCIPK10 kinase mechanism",
+        "enzyme phosphorylation process"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "शोधकर्ताओं का यह भी कहना है कि इस पूरी प्रक्रिया के दौरान कोशिका के भीतर लिपिड रीमॉडेलिंग यानी वसा संरचना में बदलाव भी होता है जो प्रतिरोधक क्षमता को और मजबूत बनाता है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-80393-z",
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "शोधकर्ताओं का यह भी कहना है कि इस पूरी प्रक्रिया के दौरान कोशिका के भीतर",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "पादप कोशिका की झिल्ली (Cell Membrane) और उसमें होने वाले सूक्ष्म बदलावों का दृश्य",
+          "search_queries": [
+            "plant cell membrane structure",
+            "lipid bilayer in plant cells",
+            "cellular lipid remodeling"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "cell membrane fluidity",
+            "lipid composition plant"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "कोशिका के भीतर बदलाव"
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "लिपिड रीमॉडेलिंग यानी वसा संरचना में बदलाव भी होता है जो प्रतिरोधक क्षमता को और मजबूत बनाता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "लिपिड अणुओं के पुनर्गठन और वसा संरचना में बदलाव को दर्शाता हुआ ग्राफिक",
+          "search_queries": [
+            "lipid remodeling plant immunity",
+            "fatty acid structural change cell",
+            "membrane lipid dynamics"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "lipid rearrangement biology",
+            "cellular fat structure change"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "लिपिड रीमॉडेलिंग और प्रतिरोधक क्षमता"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "plant cell membrane structure",
+      "alternate_search_queries": [
+        "lipid bilayer in plant cells",
+        "cellular lipid remodeling"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "हालांकि इस शोध से जुड़े वैज्ञानिकों का यह भी मानना है कि इस प्राकृतिक सुरक्षा तंत्र में कुछ अन्य ट्रांसक्रिप्शन फैक्टर भी सक्रिय रहते हैं जो इस पूरी व्यवस्था को नकारात्मक रूप से नियंत्रित करते हैं।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-80393-z",
+      "shots": [
+        {
+          "shot_id": "shot_6_1",
+          "script_text": "हालांकि इस शोध से जुड़े वैज्ञानिकों का यह भी मानना है कि",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "प्रयोगशाला में वैज्ञानिक डेटा का विश्लेषण करते हुए कंप्यूटर स्क्रीन का क्लोज-अप",
+          "search_queries": [
+            "genetic data analysis lab",
+            "bioinformatics research screen",
+            "plant gene expression analysis"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "scientific computer analysis",
+            "genomic research data"
+          ],
+          "motion": "Static",
+          "overlay_text": "वैज्ञानिक विश्लेषण"
+        },
+        {
+          "shot_id": "shot_6_2",
+          "script_text": "इस प्राकृतिक सुरक्षा तंत्र में कुछ अन्य ट्रांसक्रिप्शन फैक्टर भी सक्रिय रहते हैं जो इस पूरी व्यवस्था को नकारात्मक रूप से नियंत्रित करते हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "डीएनए स्ट्रैंड पर ट्रांसक्रिप्शन फैक्टर के जुड़ने और जीन रेगुलेशन का प्रतीकात्मक दृश्य",
+          "search_queries": [
+            "transcription factor gene regulation",
+            "DNA transcription binding plant",
+            "negative regulation gene expression"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "genetic transcription process",
+            "regulatory transcription factors"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "ट्रांसक्रिप्शन फैक्टर का नियंत्रण"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "genetic data analysis lab",
+      "alternate_search_queries": [
+        "bioinformatics research screen",
+        "plant gene expression analysis"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "यह शुरुआती शोध भले ही अभी प्रयोगशाला स्तर पर है लेकिन आने वाले समय में इससे जलवायु अनुकूल और अधिक रोग प्रतिरोधी फसलें तैयार करने में बड़ी मदद मिल सकती है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-80393-z",
+      "shots": [
+        {
+          "shot_id": "shot_7_1",
+          "script_text": "यह शुरुआती शोध भले ही अभी प्रयोगशाला स्तर पर है",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "आधुनिक ग्रीनहाउस या पादप अनुसंधान कक्ष में उगते हुए स्वस्थ गेहूं के पौधे",
+          "search_queries": [
+            "greenhouse wheat research plants",
+            "controlled environment agriculture crops",
+            "experimental wheat greenhouse"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "greenhouse crop cultivation",
+            "modern agricultural testing"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "प्रयोगशाला स्तर का शोध"
+        },
+        {
+          "shot_id": "shot_7_2",
+          "script_text": "लेकिन आने वाले समय में इससे जलवायु अनुकूल और अधिक रोग प्रतिरोधी फसलें तैयार करने में बड़ी मदद मिल सकती है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "लहलहाते हुए स्वस्थ और मजबूत गेहूं के खेतों का विस्तृत मनोरम दृश्य",
+          "search_queries": [
+            "healthy wheat harvest field",
+            "climate resilient crops wheat",
+            "disease resistant wheat farm"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "golden wheat field landscape",
+            "abundant crop yield"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "रोग प्रतिरोधी भविष्य की फसलें"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "greenhouse wheat research plants",
+      "alternate_search_queries": [
+        "controlled environment agriculture crops",
+        "experimental wheat greenhouse"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "क्या आपको लगता है कि इस तरह की आनुवंशिक खोजें भविष्य में कृषि क्षेत्र में रासायनिक कीटनाशकों पर निर्भरता को पूरी तरह खत्म कर सकेंगी? इस बारे में अपनी राय हमें जरूर बताएं।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-80393-z",
+      "shots": [
+        {
+          "shot_id": "shot_8_1",
+          "script_text": "क्या आपको लगता है कि इस तरह की आनुवंशिक खोजें भविष्य में कृषि क्षेत्र में रासायनिक कीटनाशकों पर निर्भरता को पूरी तरह खत्म कर सकेंगी?",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "आधुनिक जैविक खेती और सतत कृषि का उन्नत दृश्य",
+          "search_queries": [
+            "sustainable agriculture field future",
+            "pesticide free farming wheat",
+            "genetic crop improvement tech"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "organic farming landscape",
+            "modern crop technology"
+          ],
+          "motion": "Static",
+          "overlay_text": "क्या खत्म होगी कीटनाशकों पर निर्भरता?"
+        },
+        {
+          "shot_id": "shot_8_2",
+          "script_text": "इस बारे में अपनी राय हमें जरूर बताएं।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "गेहूं के सुनहरे खेतों पर 'अपनी राय दें' कमेंट संकेत के साथ आकर्षक फ्रेम",
+          "search_queries": [
+            "comment engagement screen wheat background",
+            "agriculture science discussion prompt",
+            "share your thoughts graphic"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "social media engagement banner",
+            "audience response graphic"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "अपनी राय साझा करें"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "sustainable agriculture field future",
+      "alternate_search_queries": [
+        "pesticide free farming wheat",
+        "genetic crop improvement tech"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "diseased wheat crop field",
+    "plant cellular defense shield",
+    "scientist studying wheat plants",
+    "fusarium crown rot wheat stem",
+    "plant protein 3D structure",
+    "TaCBL4 protein wheat",
+    "protein kinase interaction cell",
+    "protein phosphorylation pathway",
+    "plant cell membrane structure",
+    "lipid remodeling plant immunity",
+    "genetic data analysis lab",
+    "transcription factor gene regulation",
+    "greenhouse wheat research plants",
+    "healthy wheat harvest field",
+    "sustainable agriculture field future",
+    "comment engagement screen wheat background"
+  ],
+  "video_search_queries": [],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
