@@ -1,0 +1,59 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions, titles, legends, logos, watermarks, borders or UI. Restrained palette with matte surfaces, simple even explanatory lighting, no dramatic rim lighting, no film grain or lens flare.",
+    "continuity_guide": "Maintain a consistent high-tech laboratory aesthetic featuring clean isometric nodes, glowing pathways, and abstract geometric energy landscapes rendered in smooth matte textures across all vertical 9:16 frames.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "S1_SH1",
+        "image_prompt": "An isometric 3D educational infographic view in vertical 9:16 framing showing glowing network graph nodes floating inside a dark digital space. Dynamic ambient light signals travel along thin glowing pathways connecting abstract physics symbols to complex neural network nodes. The scene features matte surfaces, a restrained dark blue and cyan color palette, and simple even explanatory lighting. The camera slowly zooms into a cluster of glowing network nodes against a clean minimal background, containing no text, no letters, no numbers, and no UI elements."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "S1_SH2",
+        "image_prompt": "A clean 3D isometric educational diagram in vertical 9:16 framing displaying interconnected graph nodes that automatically illuminate in distinct red, blue, and green matte colors. Adjacent connected dots dynamically shift their colors to ensure no two linked nodes share the same hue. The composition includes a clear foreground network layer, a midground color-shifting process, and a clean dark background. The lighting is even and explanatory, utilizing matte textures and a restrained color scheme. The camera gently pans across the nodes while no text, labels, watermarks, or numbers are present."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "S2_SH1",
+        "image_prompt": "A 3D cutaway cross-section and illustrative scene in vertical 9:16 framing depicting a graph network expanding exponentially into thousands of dense, interconnected web branches. This complex structural explosion symbolizes high computational complexity and combinatorial expansion. The composition features a foreground branching node cluster, a midground web extension, and a deep matte dark background. The lighting is simple and even, highlighting matte surfaces with a restrained color palette. The camera performs a fast push-in zoom into the tangled web without any text, labels, numbers, or UI elements."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "S2_SH2",
+        "image_prompt": "A clean 3D educational infographic view in vertical 9:16 framing showing a modern server cabinet with internal structural layers glowing in warning red matte tones. This visual represents classic computers struggling under heavy NP-hard computational loads. The foreground features server rack housing, the midground displays glowing processor slots, and the background remains a clean dark studio space. The lighting is even and explanatory with matte surfaces and a restrained color palette. The camera executes a dynamic tilt up along the server cabinet, containing zero text, letters, numbers, or watermarks."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "S3_SH1",
+        "image_prompt": "An isometric 3D educational diagram in vertical 9:16 framing presenting a clean modular screenshot layout of a research paper interface with abstract structural graphic headers. The composition features a foreground academic document plane, a midground geometric research graphic, and a clean minimal background. The lighting is simple and even, utilizing matte surfaces and a restrained monochrome color palette with subtle accents. The camera performs a subtle scale-up motion on the paper header area, ensuring absolute absence of readable text, letters, numbers, or UI overlays."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "S3_SH2",
+        "image_prompt": "A 3D cutaway cross-section and illustrative scene in vertical 9:16 framing showing a split-screen graphic that merges statistical mechanics physics equations with graph neural network architecture nodes. The foreground displays abstract mathematical physics symbols, the midground bridges into glowing neural network layers, and the background is a clean dark space. The lighting is even and explanatory, featuring matte surfaces and a restrained color palette. The camera pans right to connect the physics equations with the artificial intelligence network, containing zero text, labels, or numbers."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "S4_SH1",
+        "image_prompt": "A 3D topographic energy landscape wireframe rendered in vertical 9:16 framing, featuring a smooth matte surface with valleys and ridges. A bright, focused light beam smoothly navigates across the undulating landscape terrain down toward the lowest global minimum point. The foreground displays rolling wireframe contours, the midground holds the traveling light vector, and the background is a clean dark space. The lighting is simple and even, with a restrained color palette. The camera executes a continuous flyover across the 3D wireframe surface without any text, numbers, or labels."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "S4_SH2",
+        "image_prompt": "A clean 3D educational infographic scene in vertical 9:16 framing displaying structured data streams guided by glowing light vectors moving through multi-layered neural network architectures, performing symmetry-breaking regularization to optimize color assignments. The foreground shows incoming data pulses, the midground reveals network layers breaking symmetry, and the background is a clean dark studio. The lighting is even and explanatory with matte surfaces and a restrained palette. The camera tracks forward following the guided data pulses, with absolutely no text, numbers, or UI elements."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "S5_SH1",
+        "image_prompt": "An isometric 3D educational diagram in vertical 9:16 framing showing a massive, complex graph network rapidly resolving all node colors into harmonious, balanced matte hues. A clean success indicator graphic flashes softly in the system. The foreground features fine network connections, the midground displays the fully colored massive node array, and the background is a clean dark space. The lighting is even and explanatory with matte surfaces and a restrained palette. The camera zooms out to reveal the fully colored massive network, containing zero text, letters, or numbers."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "S5_SH2",
+        "image_prompt": "A 3D cutaway cross-section and illustrative scene in vertical 9:16 framing depicting a futuristic microchip architecture lighting up with glowing quantum-neural pathways, looking forward to next-generation computing systems. The foreground displays intricate microchip circuitry layers, the midground features pulsing quantum pathways, and the background is a clean dark environment. The lighting is even and explanatory with matte surfaces and a restrained color palette. The camera executes a slow tilt up along the glowing microchip pathways, featuring no text, labels, numbers, or watermarks."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
