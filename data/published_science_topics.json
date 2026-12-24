@@ -1219,6 +1219,19 @@
         "https://arxiv.org/abs/2612.00026"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज",
+      "topic_category": "गेहूं में फंगस से लड़ने वाली नई प्रणाली और लिपिड रीमॉडेलिंग",
+      "science_branch_id": "agriculture_food",
+      "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+      "science_subbranch": "कृषि जैव प्रौद्योगिकी",
+      "title": "गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज",
+      "selected_at": "2026-12-24T14:00:53.647737+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41467-026-80393-z"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
