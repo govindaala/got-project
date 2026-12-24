@@ -87,8 +87,9 @@ class FluxPromptFramingTests(unittest.TestCase):
         self.assertIn("Silently correct weak prompts", source)
         self.assertIn("_enforce_educational_style(value)", source)
         self.assertIn("_flux_prompt_engineering_brief()", source)
-        self.assertIn("one unmistakable primary subject/action", source)
-        self.assertIn("Do not force every shot into the same diagram style", source)
+        module_source = inspect.getsource(pipeline)
+        self.assertIn("one unmistakable primary subject/action", module_source)
+        self.assertIn("Do not force every shot into the same diagram style", module_source)
         self.assertNotIn("medium-wide documentary shot", source)
 
     def test_uses_educational_infographic_style_and_defers_all_text_to_render(self):
@@ -119,7 +120,7 @@ class FluxPromptFramingTests(unittest.TestCase):
     def test_generation_and_revision_prompts_require_minimum_detail_upfront(self):
         import inspect
         source = inspect.getsource(pipeline.build)
-        self.assertIn("60-90 meaningful English words", source)
+        self.assertIn("45-75 meaningful English words", source)
         self.assertIn("absolute minimum", source)
         self.assertIn("35 words AND 240 characters", source)
         self.assertIn("count each prompt and rewrite any prompt below either minimum", source)
@@ -131,7 +132,7 @@ class FluxPromptFramingTests(unittest.TestCase):
         source = inspect.getsource(pipeline.build)
         framing = source.index("_complete_prompt_framing(value")
         style = source.index("_enforce_educational_style(value)")
-        length_check = source.index("if len(value.split()) < 45")
+        length_check = source.index("if len(value.split()) < 35")
         assignment = source.index('shot["image_prompt"] = value')
         self.assertLess(framing, style)
         self.assertLess(style, length_check)
