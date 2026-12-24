@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Install minimal pipeline test dependencies
+        run: python -m pip install --disable-pip-version-check requests google-genai
       - name: Compile research and FLUX prompt pipelines
         run: python -m py_compile z_image_base_pipeline.py z_image_full_pipeline.py
       - name: Run focused regression tests
