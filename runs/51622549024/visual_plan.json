@@ -1,0 +1,514 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि नाभिकीय संलयन के दौरान प्लैज्मा को संभालने वाले एंटीना से निकलने वाली अत्यधिक ऊर्जा दीवारों को नुकसान पहुँचा सकती है?",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1507668077129-56e32842fceb",
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "क्या आप जानते हैं कि नाभिकीय संलयन के दौरान प्लैज्मा को संभालने वाले एंटीना",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Glowing high-temperature plasma swirling inside a magnetic confinement fusion reactor chamber.",
+          "search_queries": [
+            "nuclear fusion plasma confinement",
+            "tokamak reactor core glowing plasma"
+          ],
+          "preferred_sources": [
+            "arxiv.org",
+            "ipp.res.in"
+          ],
+          "fallback_queries": [
+            "plasma fusion reactor interior",
+            "magnetic confinement plasma core"
+          ],
+          "motion": "slow zoom in",
+          "overlay_text": "नाभिकीय संलयन और प्लैज्मा"
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "से निकलने वाली अत्यधिक ऊर्जा दीवारों को नुकसान पहुँचा सकती है?",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Close-up of intense thermal energy and high frequency electric fields near reactor wall components.",
+          "search_queries": [
+            "plasma facing components fusion",
+            "fusion reactor wall damage heat"
+          ],
+          "preferred_sources": [
+            "arxiv.org",
+            "nature.com"
+          ],
+          "fallback_queries": [
+            "nuclear reactor wall heat flux",
+            "high energy plasma simulation"
+          ],
+          "motion": "pan right",
+          "overlay_text": "अत्यधिक ऊर्जा और दीवारों को नुकसान"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "nuclear fusion plasma confinement",
+      "alternate_search_queries": [
+        "tokamak reactor core glowing plasma"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में हुए एक वैज्ञानिक अध्ययन में इस बड़ी चुनौती का एक अनूठा समाधान खोजा गया है। शोधकर्ताओं ने एक विशेष प्रकार के रैखिक उपकरण के लिए फराडे शील्ड से सुसज्जित इन-वेसल एंटीना का डिजाइन और परीक्षण किया है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1532094349884-543bc11b234d",
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "हाल ही में हुए एक वैज्ञानिक अध्ययन में इस बड़ी चुनौती का एक अनूठा समाधान खोजा गया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Research lab setup showing scientific charts and schematic diagrams of plasma confinement devices.",
+          "search_queries": [
+            "plasma physics laboratory research",
+            "scientific study fusion antenna"
+          ],
+          "preferred_sources": [
+            "arxiv.org",
+            "ipp.res.in"
+          ],
+          "fallback_queries": [
+            "physics research lab equipment",
+            "linear device plasma experiment"
+          ],
+          "motion": "static zoom",
+          "overlay_text": "वैज्ञानिक अध्ययन और नया समाधान"
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "शोधकर्ताओं ने एक विशेष प्रकार के रैखिक उपकरण के लिए फराडे शील्ड से सुसज्जित इन-वेसल एंटीना का डिजाइन और परीक्षण किया है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "CAD model rendering of an in-vessel helicon antenna with copper strap Faraday shield inside a vacuum chamber.",
+          "search_queries": [
+            "faraday shielded helicon antenna",
+            "in-vessel antenna design fusion"
+          ],
+          "preferred_sources": [
+            "arxiv.org",
+            "ipp.res.in"
+          ],
+          "fallback_queries": [
+            "linear device antenna CAD model",
+            "faraday shield copper strips"
+          ],
+          "motion": "rotating 3d view",
+          "overlay_text": "फराडे शील्ड सुसज्जित एंटीना"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "plasma physics laboratory research",
+      "alternate_search_queries": [
+        "scientific study fusion antenna"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "संलयन उपकरणों के भीतर हेलीकॉन एंटेना को सीधे रखने से एंटीना और प्लैज्मा के बीच का मेल बेहतर होता है और ऊर्जा का स्रोत अधिक कॉम्पैक्ट बनता है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1518770660439-4636190af475",
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "संलयन उपकरणों के भीतर हेलीकॉन एंटेना को सीधे रखने से एंटीना और प्लैज्मा के बीच का मेल बेहतर होता है",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Animation depicting helicon wave coupling with plasma inside a cylindrical confinement tube.",
+          "search_queries": [
+            "helicon antenna plasma coupling",
+            "linear plasma device wave propagation"
+          ],
+          "preferred_sources": [
+            "arxiv.org",
+            "ipp.res.in"
+          ],
+          "fallback_queries": [
+            "antenna plasma coupling simulation",
+            "helicon source plasma physics"
+          ],
+          "motion": "smooth pan",
+          "overlay_text": "हेलिकॉन एंटीना और प्लैज्मा मेल"
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "और ऊर्जा का स्रोत अधिक कॉम्पैक्ट बनता है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Compact plasma source hardware assembly on an experimental optical table.",
+          "search_queries": [
+            "compact plasma source design",
+            "fusion energy hardware assembly"
+          ],
+          "preferred_sources": [
+            "arxiv.org",
+            "nature.com"
+          ],
+          "fallback_queries": [
+            "laboratory fusion device setup",
+            "compact fusion source hardware"
+          ],
+          "motion": "zoom in",
+          "overlay_text": "अधिक कॉम्पैक्ट ऊर्जा स्रोत"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "helicon antenna plasma coupling",
+      "alternate_search_queries": [
+        "linear plasma device wave propagation"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "लेकिन इसके साथ एक बड़ी समस्या यह आती है कि उच्च रेडियो आवृत्ति वाले विद्युत क्षेत्र एंटीना और ग्राउंडेड बर्तन की दीवारों के बीच अवांछित परजीवी डिस्चार्ज पैदा कर सकते हैं।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1563770660941-20978e870e26",
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "लेकिन इसके साथ एक बड़ी समस्या यह आती है कि उच्च रेडियो आवृत्ति वाले विद्युत क्षेत्र",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "High frequency electromagnetic field simulation lines showing intense electrical stress near boundaries.",
+          "search_queries": [
+            "high frequency RF electric fields",
+            "plasma antenna RF discharge simulation"
+          ],
+          "preferred_sources": [
+            "arxiv.org",
+            "ipp.res.in"
+          ],
+          "fallback_queries": [
+            "radio frequency electric field lines",
+            "RF simulation plasma vessel"
+          ],
+          "motion": "panning across simulation",
+          "overlay_text": "उच्च रेडियो आवृत्ति विद्युत क्षेत्र"
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "एंटीना और ग्राउंडेड बर्तन की दीवारों के बीच अवांछित परजीवी डिस्चार्ज पैदा कर सकते हैं।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Close-up graphic or thermal capture of parasitic electrical discharge arcs between antenna and grounded metal walls.",
+          "search_queries": [
+            "parasitic discharge vacuum vessel",
+            "antenna grounded wall electrical arc"
+          ],
+          "preferred_sources": [
+            "arxiv.org",
+            "nature.com"
+          ],
+          "fallback_queries": [
+            "electrical breakdown vacuum chamber",
+            "parasitic plasma discharge physics"
+          ],
+          "motion": "slow zoom out",
+          "overlay_text": "अवांछित परजीवी डिस्चार्ज"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "high frequency RF electric fields",
+      "alternate_search_queries": [
+        "plasma antenna RF discharge simulation"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इस नई तकनीक में तांबे की मुड़ी हुई पट्टियों से बनी एक फराडे शील्ड का उपयोग किया गया है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe",
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "इस नई तकनीक में तांबे की मुड़ी हुई पट्टियों से बनी",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Curved copper strips and metallic shielding elements crafted for specialized antenna construction.",
+          "search_queries": [
+            "curved copper strips Faraday shield",
+            "copper Faraday shield antenna components"
+          ],
+          "preferred_sources": [
+            "arxiv.org",
+            "ipp.res.in"
+          ],
+          "fallback_queries": [
+            "copper strips for shield design",
+            "machined copper shield parts"
+          ],
+          "motion": "pan left",
+          "overlay_text": "तांबे की मुड़ी हुई पट्टियाँ"
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "एक फराडे शील्ड का उपयोग किया गया है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Engineered Faraday shield assembly fitted tightly around an experimental magnetic antenna structure.",
+          "search_queries": [
+            "Faraday shield assembled on antenna",
+            "in-vessel Faraday shield structure"
+          ],
+          "preferred_sources": [
+            "arxiv.org",
+            "ipp.res.in"
+          ],
+          "fallback_queries": [
+            "shielded antenna hardware",
+            "copper Faraday shield assembly"
+          ],
+          "motion": "rotate view",
+          "overlay_text": "फराडे शील्ड का उपयोग"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "curved copper strips Faraday shield",
+      "alternate_search_queries": [
+        "copper Faraday shield antenna components"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "कंप्यूटर सिमुलेशन और बुनियादी सिद्धांतों के आधार पर तैयार यह शील्ड बाहरी विद्युत क्षेत्र को चौबीस डेसिबल तक कम कर देती है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71",
+      "shots": [
+        {
+          "shot_id": "shot_6_1",
+          "script_text": "कंप्यूटर सिमुलेशन और बुनियादी सिद्धांतों के आधार पर तैयार यह शील्ड",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "3D CST computer simulation visualization showing electromagnetic field attenuation across shield boundaries.",
+          "search_queries": [
+            "3D CST simulation antenna shield",
+            "computer simulation electric field reduction"
+          ],
+          "preferred_sources": [
+            "arxiv.org",
+            "ipp.res.in"
+          ],
+          "fallback_queries": [
+            "CST simulation software plasma device",
+            "electromagnetic simulation fusion shield"
+          ],
+          "motion": "zoom into simulation mesh",
+          "overlay_text": "कंप्यूटर सिमुलेशन और सिद्धांत"
+        },
+        {
+          "shot_id": "shot_6_2",
+          "script_text": "बाहरी विद्युत क्षेत्र को चौबीस डेसिबल तक कम कर देती है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Graph or data plot showing twenty four decibels electric field attenuation level.",
+          "search_queries": [
+            "electric field attenuation graph decibels",
+            "CST simulation results attenuation plot"
+          ],
+          "preferred_sources": [
+            "arxiv.org",
+            "ipp.res.in"
+          ],
+          "fallback_queries": [
+            "antenna shielding performance chart",
+            "decibel reduction graph physics"
+          ],
+          "motion": "static zoom",
+          "overlay_text": "24 डेसिबल तक कमी"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "3D CST simulation antenna shield",
+      "alternate_search_queries": [
+        "computer simulation electric field reduction"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "यह कमी आर्गन गैस के टूटने वाले संभावित क्षेत्र से भी नीचे है। इसके साथ ही यह शील्ड चुंबकीय क्षेत्र के लगभग उनासी प्रतिशत हिस्से को सुरक्षित रूप से प्रसारित करने में भी सक्षम है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1579165466741-7f35e4755660",
+      "shots": [
+        {
+          "shot_id": "shot_7_1",
+          "script_text": "यह कमी आर्गन गैस के टूटने वाले संभावित क्षेत्र से भी नीचे है।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Glow discharge visualization of argon gas breakdown threshold inside a test chamber.",
+          "search_queries": [
+            "argon gas breakdown electric field",
+            "gas breakdown threshold plasma physics"
+          ],
+          "preferred_sources": [
+            "arxiv.org",
+            "nature.com"
+          ],
+          "fallback_queries": [
+            "argon plasma discharge test",
+            "breakdown electric field plasma"
+          ],
+          "motion": "pan right",
+          "overlay_text": "आर्गन गैस टूटने का संभावित क्षेत्र"
+        },
+        {
+          "shot_id": "shot_7_2",
+          "script_text": "इसके साथ ही यह शील्ड चुंबकीय क्षेत्र के लगभग उनासी प्रतिशत हिस्से को सुरक्षित रूप से प्रसारित करने में भी सक्षम है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Magnetic field lines seamlessly passing through the copper strip Faraday shield in a 3D field model.",
+          "search_queries": [
+            "magnetic field transmission Faraday shield",
+            "79 percent magnetic field transmission antenna"
+          ],
+          "preferred_sources": [
+            "arxiv.org",
+            "ipp.res.in"
+          ],
+          "fallback_queries": [
+            "magnetic flux transmission simulation",
+            "shield magnetic transparency physics"
+          ],
+          "motion": "smooth rotation",
+          "overlay_text": "79% चुंबकीय क्षेत्र प्रसारण"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "argon gas breakdown electric field",
+      "alternate_search_queries": [
+        "gas breakdown threshold plasma physics"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "यह वैज्ञानिक सफलता भविष्य के संलयन रिएक्टरों में प्लैज्मा नियंत्रण को अधिक स्थिर और सुरक्षित बनाने की दिशा में एक महत्वपूर्ण कदम है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1451187580459-43490279c0fa",
+      "shots": [
+        {
+          "shot_id": "shot_8_1",
+          "script_text": "यह वैज्ञानिक सफलता भविष्य के संलयन रिएक्टरों में प्लैज्मा नियंत्रण को",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Futuristic conceptual nuclear fusion power plant showing stable magnetic confinement of plasma.",
+          "search_queries": [
+            "future nuclear fusion reactor design",
+            "stable plasma control tokamak reactor"
+          ],
+          "preferred_sources": [
+            "arxiv.org",
+            "nature.com"
+          ],
+          "fallback_queries": [
+            "advanced fusion power plant animation",
+            "future energy fusion confinement"
+          ],
+          "motion": "forward zoom",
+          "overlay_text": "भविष्य के संलयन रिएक्टर"
+        },
+        {
+          "shot_id": "shot_8_2",
+          "script_text": "अधिक स्थिर और सुरक्षित बनाने की दिशा में एक महत्वपूर्ण कदम है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Control room monitors displaying stable plasma confinement parameters and diagnostic readouts.",
+          "search_queries": [
+            "fusion reactor control room monitors",
+            "plasma diagnostic control system"
+          ],
+          "preferred_sources": [
+            "arxiv.org",
+            "nature.com"
+          ],
+          "fallback_queries": [
+            "plasma stability monitoring station",
+            "nuclear fusion control dashboard"
+          ],
+          "motion": "subtle pan",
+          "overlay_text": "स्थिर और सुरक्षित नियंत्रण"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "future nuclear fusion reactor design",
+      "alternate_search_queries": [
+        "stable plasma control tokamak reactor"
+      ]
+    },
+    {
+      "scene_no": 9,
+      "narration_excerpt": "हालांकि यह तकनीक अभी शुरुआती प्रायोगिक चरणों में है, लेकिन इसके परिणाम स्वच्छ और असीम ऊर्जा के उत्पादन की राह को और अधिक सुगम बनाते हैं।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e",
+      "shots": [
+        {
+          "shot_id": "shot_9_1",
+          "script_text": "हालांकि यह तकनीक अभी शुरुआती प्रायोगिक चरणों में है,",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Researchers working inside a modern experimental physics laboratory environment.",
+          "search_queries": [
+            "experimental plasma physics laboratory",
+            "fusion research development stage"
+          ],
+          "preferred_sources": [
+            "arxiv.org",
+            "ipp.res.in"
+          ],
+          "fallback_queries": [
+            "scientists testing device hardware",
+            "early stage fusion experiment"
+          ],
+          "motion": "static zoom",
+          "overlay_text": "शुरुआती प्रायोगिक चरण"
+        },
+        {
+          "shot_id": "shot_9_2",
+          "script_text": "लेकिन इसके परिणाम स्वच्छ और असीम ऊर्जा के उत्पादन की राह को और अधिक सुगम बनाते हैं।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Clean energy visualization with glowing renewable power themes and clean fusion concept graphics.",
+          "search_queries": [
+            "clean fusion energy production",
+            "limitless clean energy future concept"
+          ],
+          "preferred_sources": [
+            "nature.com",
+            "arxiv.org"
+          ],
+          "fallback_queries": [
+            "clean energy glowing particle animation",
+            "fusion power generation future"
+          ],
+          "motion": "cinematic slow zoom out",
+          "overlay_text": "स्वच्छ और असीम ऊर्जा उत्पादन"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "experimental plasma physics laboratory",
+      "alternate_search_queries": [
+        "fusion research development stage"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "plasma facing components fusion",
+    "plasma physics laboratory research",
+    "compact plasma source design",
+    "parasitic discharge vacuum vessel",
+    "curved copper strips Faraday shield",
+    "electric field attenuation graph decibels",
+    "argon gas breakdown electric field",
+    "fusion reactor control room monitors",
+    "experimental plasma physics laboratory"
+  ],
+  "video_search_queries": [
+    "nuclear fusion plasma confinement",
+    "faraday shielded helicon antenna",
+    "helicon antenna plasma coupling",
+    "high frequency RF electric fields",
+    "Faraday shield assembled on antenna",
+    "3D CST simulation antenna shield",
+    "magnetic field transmission Faraday shield",
+    "future nuclear fusion reactor design",
+    "clean fusion energy production"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
