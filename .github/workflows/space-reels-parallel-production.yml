@@ -332,6 +332,7 @@ jobs:
         env:
           FB_TOKEN: ${{ secrets.FB_TOKEN }}
           FB_PAGE_ID: '300322056968342'
+          GITHUB_RUN_ID: ${{ github.run_id }}
           SUPABASE_URL: 'https://ogzrrejtjueeqfedtecv.supabase.co'
           SUPABASE_API_KEY: ${{ secrets.SUPABAS_API_KEY }}
         run: |
