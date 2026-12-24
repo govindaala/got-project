@@ -1167,6 +1167,19 @@
         "https://www.nature.com/articles/s42256-026-01360-3"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु",
+      "topic_category": "बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया और टाइटन का हाइड्रोकार्बन चक्र",
+      "science_branch_id": "interdisciplinary_emerging",
+      "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+      "science_subbranch": "ग्रह रक्षा",
+      "title": "टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु",
+      "selected_at": "2026-12-24T09:40:46.587496+00:00",
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13885342/"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
