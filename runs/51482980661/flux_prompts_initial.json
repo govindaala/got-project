@@ -1,0 +1,59 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions, titles, legends, logos, watermarks, borders, or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain, or lens flare.",
+    "continuity_guide": "Maintain a consistent matte 3D illustrative aesthetic throughout all scenes, using soft even diffuse lighting and a restrained scientific color palette featuring natural greens, earthy browns, and muted grey tones for structural elements. Ensure camera movements are smooth, slow, and purposeful, focusing on clear spatial relationships and pedagogical cutaways.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_1",
+        "image_prompt": "A vertical 9:16 low-angle 3D illustrative view of a dense European forest canopy with thick green leaves filtering soft sunlight. The composition features tall tree trunks in the foreground, a dense foliage layer in the midground, and a clear sky background. The scene utilizes simple even explanatory lighting with no dramatic shadows, matte surfaces, and a restrained palette of deep greens and earthy browns. The physical action is a slow upward tilt through the interlocking tree branches, capturing the protective overhead structure."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_2",
+        "image_prompt": "A vertical 9:16 3D educational infographic visualization of a digital scientific research interface floating in a clean neutral space. The composition displays abstract minimalist document planes in the foreground and midground against a smooth matte background. Simple even lighting illuminates the clean surfaces with a restrained blue-grey and white palette. The camera performs a slow, measured push-in toward the central document plane, emphasizing the academic context of forest climate research without any readable typography or letters."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_1",
+        "image_prompt": "A vertical 9:16 isometric 3D comparative split scene contrasting a bright open field on the left with a shaded cool forest floor on the right. The foreground features sparse dry terrain transitioning into lush green moss, with dense tree silhouettes in the midground and a clean white background. Soft even lighting illuminates both sides uniformly, avoiding harsh contrast. The matte surfaces and restrained palette of sandy yellows and forest greens highlight temperature variation, captured with a static camera and a subtle horizontal pan."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_2",
+        "image_prompt": "A vertical 9:16 3D cutaway cross-section view of a European forest, showing a dense, undisturbed upper canopy blocking direct sun rays from reaching the cool understory below. The composition is structured with thick green leaves in the upper foreground, shaded branches and saplings in the midground, and dark damp soil in the background. Even diffuse lighting illuminates the entire vertical slice with a matte surface finish and a restrained natural color palette. The camera executes a smooth horizontal tracking shot beneath the protective leaf layer."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_1",
+        "image_prompt": "A vertical 9:16 macro 3D illustrative view of small woodland plants and microscopic soil organisms thriving safely beneath cool forest shade. The foreground displays detailed miniature ferns and fungi, the midground shows layered damp leaf litter, and the background is a soft-focus gradient of muted earth tones. The scene employs simple even lighting with a matte surface texture and a restrained green and brown palette. The camera pans slowly across the forest floor, emphasizing the protected microhabitat."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_2",
+        "image_prompt": "A vertical 9:16 3D educational diagrammatic scene depicting localized microclimate temperature regulation inside a dense forest ecosystem. The composition features layered volumetric temperature zones represented by soft color gradients from warm orange tones above to cool blue tones beneath the tree canopy. The foreground showcases abstract canopy nodes, the midground contains stylized tree trunks, and the background is a clean neutral matte plane. Even lighting and a restrained scientific palette support a slow zoom into the deep green foliage."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_1",
+        "image_prompt": "A vertical 9:16 close-up 3D cutaway view of moist forest soil covered with damp organic litter, earthworms, and fungal networks. The foreground exhibits rich textured soil layers, the midground features interacting microfauna, and the background fades into a clean neutral void. Simple even lighting casts no dramatic shadows, maintaining matte surfaces across a restrained earthy color palette of browns and deep greens. The camera performs a slow tracking motion just above the damp ground to show moisture retention."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_2",
+        "image_prompt": "A vertical 9:16 high-angle 3D illustrative drone-style view flying smoothly over an unbroken, continuous green forest canopy stretching across undulating hills. The composition places the dense rolling treetops in the foreground and midground, extending toward a distant simplified horizon against a clean neutral sky background. The lighting is even and diffused, characteristic of an overcast day, with matte surfaces and a restrained palette dominated by rich forest greens and muted grey-blues. The camera moves forward in a steady, gliding flight path."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_1",
+        "image_prompt": "A vertical 9:16 3D cutaway cross-section illustrating a fragmented forest canopy with a central gap where direct sunlight bakes the dry soil below. The composition features broken tree branches in the foreground, scorched dry ground in the midground, and a clean minimalist background. Even explanatory lighting illuminates the scene without harsh contrasts, utilizing matte surfaces and a restrained palette of dry yellows, browns, and faded greens. A slow tilt-down camera movement connects the damaged canopy above to the exposed soil below."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_2",
+        "image_prompt": "A vertical 9:16 3D educational infographic landscape depicting environmental policy planning and climate research concepts. The foreground displays minimalist geometric terrain models, the midground features a thriving stylized forest network, and the background is a clean solid matte plane. The lighting is bright, even, and diffuse, with a restrained scientific palette of soft greens, blues, and greys. The camera executes a gentle zoom-out motion, revealing the full extent of the balanced green forest horizon."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
