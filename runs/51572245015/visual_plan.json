@@ -1,0 +1,480 @@
+{
+  "topic": "social-information-search-and-partisanship",
+  "title": "राजनीतिक झुकाव कैसे बदलता है जानकारी खोजने का तरीका",
+  "caption": "राजनीतिक झुकाव हमारी सोच और जानकारी खोजने के तरीके को कैसे प्रभावित करता है? जानिए कम्युनिकेशंस साइकोलॉजी के इस नए शोध के बारे में। क्या आप भी अपने विचारों के समर्थन में जानकारी ढूंढते हैं? अपनी राय साझा करें।",
+  "hashtags": [
+    "#राजनीति",
+    "#मनोविज्ञान",
+    "#शोध",
+    "#SocialScience",
+    "#BehavioralScience",
+    "#ScienceNews",
+    "#HindiScience"
+  ],
+  "seo_keywords": [
+    "partisan bias",
+    "social information",
+    "decision making",
+    "communications psychology",
+    "political psychology",
+    "information processing"
+  ],
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको कभी यह हैरानी हुई है कि दो अलग राजनीतिक विचारों वाले लोग एक ही घटना को देखकर बिल्कुल अलग निष्कर्ष पर क्यों पहुँच जाते हैं?",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s44271-026-00589-3"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "क्या आपको कभी यह हैरानी हुई है",
+          "duration_seconds": 2.5,
+          "asset_type": "video",
+          "visual_description": "A split screen showing two people looking at a breaking news broadcast with contrasting expressions of disagreement.",
+          "search_queries": [
+            "people debating politics split screen",
+            "conflicting viewpoints news discussion",
+            "divided public opinion concept"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "political argument video",
+            "people disagreeing studio shot"
+          ],
+          "motion": "Zoom in slightly to emphasize the split expressions.",
+          "overlay_text": "अलग विचार, अलग नजरिए"
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "कि दो अलग राजनीतिक विचारों वाले लोग एक ही घटना को देखकर बिल्कुल अलग निष्कर्ष पर क्यों पहुँच जाते हैं?",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Close-up of two individuals looking at digital tablets displaying contrasting political headlines in opposite directions.",
+          "search_queries": [
+            "political polarization concept image",
+            "ideological division graphic",
+            "contrasting political news screens"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "divided opinions conceptual photo",
+            "politics media bias image"
+          ],
+          "motion": "Pan horizontally across the two different screens.",
+          "overlay_text": "एक ही घटना, अलग निष्कर्ष"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "people debating politics split screen",
+      "alternate_search_queries": [
+        "conflicting viewpoints news discussion",
+        "divided public opinion concept"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में कम्युनिकेशंस साइकोलॉजी जर्नल में पब्लिश एक नए शोध में वैज्ञानिकों ने इस बात का बारीकी से अध्ययन किया है कि हमारा राजनीतिक पक्षपात जानकारी खोजने और उसे समझने के तरीके को कैसे प्रभावित करता है।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s44271-026-00589-3"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "हाल ही में कम्युनिकेशंस साइकोलॉजी जर्नल में पब्लिश एक नए शोध में वैज्ञानिकों ने",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Academic research paper open on a laptop screen highlighting the journal title Communications Psychology.",
+          "search_queries": [
+            "scientific journal article screen",
+            "communications psychology research paper",
+            "nature communications publication"
+          ],
+          "preferred_sources": [
+            "Nature",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "scientific study laptop view",
+            "academic paper interface"
+          ],
+          "motion": "Subtle zoom into the journal title.",
+          "overlay_text": "नया वैज्ञानिक शोध"
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "इस बात का बारीकी से अध्ययन किया है कि हमारा राजनीतिक पक्षपात जानकारी खोजने और उसे समझने के तरीके को कैसे प्रभावित करता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Data visualization animation showing lines branching out based on partisan choices and information filtering.",
+          "search_queries": [
+            "information processing data flow animation",
+            "partisan bias conceptual graphics",
+            "decision making data graph"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "data analysis visual effect",
+            "network graph animation"
+          ],
+          "motion": "Smooth pan tracking the branching data lines.",
+          "overlay_text": "राजनीतिक पक्षपात और जानकारी"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "scientific journal article screen",
+      "alternate_search_queries": [
+        "communications psychology research paper",
+        "nature communications publication"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इस अध्ययन के दौरान वैज्ञानिकों ने कई निर्णय लेने से जुड़े प्रयोग किए। इन प्रयोगों में यह देखा गया कि जब लोग अनिश्चितता की स्थिति में होते हैं, तो वे अपनी पसंद के समूह यानी इनग्रुप या विरोधी समूह यानी आउटग्रुप के सदस्यों के पिछले फैसलों को कैसे चुनते हैं और उनका उपयोग करते हैं।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s44271-026-00589-3"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "इस अध्ययन के दौरान वैज्ञानिकों ने कई निर्णय लेने से जुड़े प्रयोग किए।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Participants interacting with a decision-making experiment interface on touchscreens in a behavioral lab.",
+          "search_queries": [
+            "behavioral experiment laboratory study",
+            "decision making experiment participants",
+            "psychology lab computer test"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "science lab experiment video",
+            "researchers testing subjects"
+          ],
+          "motion": "Slow forward tracking shot of the lab setup.",
+          "overlay_text": "निर्णय लेने के प्रयोग"
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "इन प्रयोगों में यह देखा गया कि जब लोग अनिश्चितता की स्थिति में होते हैं,",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Close-up of a person's hands hesitating over a digital choice interface representing uncertainty.",
+          "search_queries": [
+            "person making uncertain choice interface",
+            "decision uncertainty conceptual photo",
+            "choosing between options screen"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "hesitant hands on keyboard",
+            "choice dilemma conceptual image"
+          ],
+          "motion": "Slight push in on the interface options.",
+          "overlay_text": "अनिश्चितता की स्थिति"
+        },
+        {
+          "shot_id": "shot_3_3",
+          "script_text": "तो वे अपनी पसंद के समूह यानी इनग्रुप या विरोधी समूह यानी आउटग्रुप के सदस्यों के पिछले फैसलों को कैसे चुनते हैं और उनका उपयोग करते हैं।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Animation representing group categorization showing selection pathways between ingroup and outgroup choices.",
+          "search_queries": [
+            "ingroup outgroup bias animation",
+            "social groups decision pathways",
+            "partisan group choices flowchart"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "social network grouping graphic",
+            "group dynamics animation"
+          ],
+          "motion": "Dynamic zoom highlighting group division nodes.",
+          "overlay_text": "इनग्रुप बनाम आउटग्रुप"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "behavioral experiment laboratory study",
+      "alternate_search_queries": [
+        "decision making experiment participants",
+        "psychology lab computer test"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "शोध के नतीजे बताते हैं कि राजनीतिक पूर्वाग्रह केवल जानकारी मिलने के बाद ही सक्रिय नहीं होते, बल्कि यह जानकारी जुटाने की प्रक्रिया के शुरुआती चरणों में ही स्पष्ट रूप से उभरने लगते हैं।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s44271-026-00589-3"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "शोध के नतीजे बताते हैं कि राजनीतिक पूर्वाग्रह केवल जानकारी मिलने के बाद ही सक्रिय नहीं होते,",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Research chart showing statistical divergence in information selection stages among study participants.",
+          "search_queries": [
+            "research study statistical chart",
+            "psychology data analysis graph",
+            "scientific results visualization"
+          ],
+          "preferred_sources": [
+            "Nature",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "scientific data graph",
+            "research metrics display"
+          ],
+          "motion": "Pan across the key statistical data points.",
+          "overlay_text": "शोध के नतीजे"
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "बल्कि यह जानकारी जुटाने की प्रक्रिया के शुरुआती चरणों में ही स्पष्ट रूप से उभरने लगते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A person scrolling through a news feed on a smartphone, filtering content rapidly with selective attention.",
+          "search_queries": [
+            "scrolling smartphone news feed filter",
+            "selective information search mobile",
+            "person browsing biased content"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "mobile phone news browsing video",
+            "scrolling social media feed"
+          ],
+          "motion": "Close-up tracking vertical scroll motion on screen.",
+          "overlay_text": "शुरुआती चरणों में पूर्वाग्रह"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "research study statistical chart",
+      "alternate_search_queries": [
+        "psychology data analysis graph",
+        "scientific results visualization"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इसका मतलब यह है कि हम किस तरह की जानकारी देखना चाहते हैं, यह इस बात से तय होता है कि हम किस राजनीतिक विचारधारा से जुड़े हैं।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s44271-026-00589-3"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "इसका मतलब यह है कि हम किस तरह की जानकारी देखना चाहते हैं,",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Close-up of a pair of eyes reflecting glowing digital feeds of contrasting color themes.",
+          "search_queries": [
+            "eyes reflecting digital screens glowing",
+            "person watching selective media content",
+            "focused viewer digital reflection"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "digital screen reflection face",
+            "person looking at monitor close up"
+          ],
+          "motion": "Slow zoom in on the reflection in the eyes.",
+          "overlay_text": "पसंद की जानकारी"
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "यह इस बात से तय होता है कि हम किस राजनीतिक विचारधारा से जुड़े हैं।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Graphic overlay of ideological spectrum symbols filtering incoming news articles.",
+          "search_queries": [
+            "political ideology filter conceptual graphic",
+            "partisan worldview symbols illustration",
+            "ideological lens concept art"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "political lens conceptual image",
+            "ideology filter graphic"
+          ],
+          "motion": "Subtle pulsing effect on the ideological filters.",
+          "overlay_text": "विचारधारा का प्रभाव"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "eyes reflecting digital screens glowing",
+      "alternate_search_queries": [
+        "person watching selective media content",
+        "focused viewer digital reflection"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "वैज्ञानिक मानते हैं कि यह सामाजिक व्यवहार यह समझने में मदद करता है कि समाज में वैचारिक दूरियाँ क्यों बढ़ती जाती हैं।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s44271-026-00589-3"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_6_1",
+          "script_text": "वैज्ञानिक मानते हैं कि यह सामाजिक व्यवहार यह समझने में मदद करता है",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Researchers discussing findings in a modern university or research institute common room.",
+          "search_queries": [
+            "scientists discussing research collaboration",
+            "behavioral researchers meeting lab",
+            "academic team discussion video"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "researchers talking in office",
+            "science team meeting footage"
+          ],
+          "motion": "Smooth lateral tracking shot across the researchers.",
+          "overlay_text": "वैज्ञानिक विश्लेषण"
+        },
+        {
+          "shot_id": "shot_6_2",
+          "script_text": "कि समाज में वैचारिक दूरियाँ क्यों बढ़ती जाती हैं।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Conceptual illustration showing two groups drifting apart on opposing platforms with a gap between them.",
+          "search_queries": [
+            "ideological polarization gap concept",
+            "social division conceptual illustration",
+            "widening gap between groups graphic"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "social divide conceptual image",
+            "polarization graphic design"
+          ],
+          "motion": "Slow zoom out to reveal the growing distance.",
+          "overlay_text": "बढ़ती वैचारिक दूरियाँ"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "scientists discussing research collaboration",
+      "alternate_search_queries": [
+        "behavioral researchers meeting lab",
+        "academic team discussion video"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "इस खोज से हमें यह स्पष्ट होता है कि मानव मस्तिष्क जटिल सामाजिक परिस्थितियों में अपने पसंदीदा नजरिए को सही साबित करने के लिए किस प्रकार जानकारी को छांटता है।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s44271-026-00589-3"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_7_1",
+          "script_text": "इस खोज से हमें यह स्पष्ट होता है कि मानव मस्तिष्क जटिल सामाजिक परिस्थितियों में",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Stylized 3D animation of a human brain glowing with neural connections processing social data.",
+          "search_queries": [
+            "human brain neural network 3d animation",
+            "cognitive processing brain graphics",
+            "brain activity social decision making"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "neural network animation video",
+            "brain thinking process visual"
+          ],
+          "motion": "Dynamic rotation around the active brain model.",
+          "overlay_text": "मानव मस्तिष्क की कार्यप्रणाली"
+        },
+        {
+          "shot_id": "shot_7_2",
+          "script_text": "अपने पसंदीदा नजरिए को सही साबित करने के लिए किस प्रकार जानकारी को छांटता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Conceptual graphic of a filter mechanism sorting through information pieces to keep only matching viewpoints.",
+          "search_queries": [
+            "confirmation bias filtering information concept",
+            "selective information processing graphic",
+            "cognitive filtering illustration"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "confirmation bias visual concept",
+            "information filtering graphic"
+          ],
+          "motion": "Subtle push in towards the central filter core.",
+          "overlay_text": "नजरिए को सही साबित करना"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "human brain neural network 3d animation",
+      "alternate_search_queries": [
+        "cognitive processing brain graphics",
+        "brain activity social decision making"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "political polarization concept image",
+    "scientific journal article screen",
+    "person making uncertain choice interface",
+    "research study statistical chart",
+    "political ideology filter conceptual graphic",
+    "ideological polarization gap concept",
+    "confirmation bias filtering information concept"
+  ],
+  "video_search_queries": [
+    "people debating politics split screen",
+    "information processing data flow animation",
+    "behavioral experiment laboratory study",
+    "ingroup outgroup bias animation",
+    "scrolling smartphone news feed filter",
+    "eyes reflecting digital screens glowing",
+    "scientists discussing research collaboration",
+    "human brain neural network 3d animation"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
