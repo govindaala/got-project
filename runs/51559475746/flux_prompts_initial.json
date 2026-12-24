@@ -1,0 +1,79 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, matte surfaces, restrained color palette, isometric diagrams for systems, cutaway cross-sections for hidden internal structures, full-bleed vertical 9:16 framing, even explanatory lighting, no text.",
+    "continuity_guide": "Consistent use of a matte, muted color palette with soft neutral backgrounds, uniform vertical 9:16 framing, and clear didactic lighting across all shots to maintain visual coherence.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_sh1",
+        "image_prompt": "Vertical 9:16 medium close-up shot of a traditional artisanal yak cheese Qula wedge resting on a natural dark wooden surface, with a soft-focus mountain silhouette in the distant background. The lighting is even and diffused, highlighting the matte texture of the cheese. Foreground features the clear texture of the Qula piece, midground shows the wooden board, and background presents an abstract neutral gradient representing the Himalayas. Designed with matte surfaces, restrained natural colors, and precise scientific educational illustration aesthetics without any text or labels."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_sh2",
+        "image_prompt": "Vertical 9:16 medium shot of a researcher in a modern laboratory coat analyzing milk sample vials and data curves on a clean computer monitor. The setting features a tidy scientific workstation with neutral matte grey and white surfaces. Foreground displays a glass beaker with milk, midground shows the researcher interacting with analytical equipment, and background consists of a softly blurred laboratory interior. Even overhead lighting illuminates the scene, maintaining a restrained color palette and an educational documentary style without any onscreen text."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_sh1",
+        "image_prompt": "Vertical 9:16 close-up shot of an advanced laboratory centrifuge machine spinning transparent sample tubes filled with white milk liquid. The setting is a clean food processing laboratory with matte metallic and white surfaces. Foreground features the spinning centrifuge rotor, midground shows the control panel area, and background is a softly lit sterile laboratory wall. Lighting is even and clinical, emphasizing the mechanical action with a restrained color palette and an instructional 3D illustrative style without any letters or numbers."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_sh2",
+        "image_prompt": "Vertical 9:16 close-up macro shot of fresh raw yak milk being gently poured into a clear glass container, revealing a rich, dense liquid texture. The setting is a minimal, clean laboratory bench with a matte white surface and neutral grey background. Foreground highlights the pouring stream and opaque liquid surface, midground frames the transparent glass container, and background remains clean and out of focus. Soft, even studio lighting provides clear visibility of the fluid dynamics, adhering to a restrained palette and educational realism without any text or labels."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_sh3",
+        "image_prompt": "Vertical 9:16 medium shot of three clear laboratory test tubes containing milk samples with visibly different levels of fat separation, aligned neatly on a matte metal rack. The setting is a bright, sterile food science laboratory with a neutral grey backdrop. Foreground shows the three distinct sample layers in the tubes, midground displays the holding rack, and background is a clean, softly lit laboratory wall. Even educational lighting illuminates the tubes clearly, using a restrained palette and precise 3D illustrative rendering without any text."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_sh1",
+        "image_prompt": "Vertical 9:16 tracking shot of advanced gas chromatography and liquid chromatography laboratory equipment analyzing chemical compounds. The setting is a state-of-the-art analytical chemistry lab with matte white and grey instrument housings. Foreground features the sleek analytical columns and tubing, midground displays the main instrument unit, and background shows a clean, out-of-focus laboratory environment. Even, diffused fluorescent lighting provides clear visibility of all mechanical components with a restrained color palette and educational 3D style, containing no text."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_sh2",
+        "image_prompt": "Vertical 9:16 close-up isometric diagram of triglyceride and free fatty acid molecular structures floating against a dark, matte digital background. The setting is a conceptual biochemical simulation space. Foreground highlights complex molecular bonds and carbon chains, midground shows interacting lipid molecules, and background displays subtle grid lines. Clean, even illumination highlights the matte surfaces of the atoms and bonds, maintaining a restrained color palette and an educational 3D infographic style without any letters, numbers, or labels."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_sh1",
+        "image_prompt": "Vertical 9:16 close-up shot showing an abstract 3D scientific representation of volatile organic compound vapors rising from a lipid sample. The setting is a clean, dark educational simulation environment with matte surfaces. Foreground features swirling vapor particle graphics, midground shows the molecular source point, and background consists of a neutral dark gradient. Even, soft rim lighting highlights the fine particle trails, maintaining a restrained color palette and an instructional scientific visualization style without any text or numerical markers."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_sh2",
+        "image_prompt": "Vertical 9:16 microscopic 3D view of a phospholipid bilayer structure and lipid droplets merging together in a controlled biological simulation. The setting is a clean cellular environment rendered in matte tones. Foreground features the detailed dual-layer membrane lipids, midground shows fusing spherical lipid droplets, and background displays a soft gradient of the cellular matrix. Even, diffused lighting illuminates the microscopic forms, following a restrained color palette and an educational scientific diagram style without any labels or text."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_sh1",
+        "image_prompt": "Vertical 9:16 medium shot of fresh artisan cheese wedges placed neatly beside vibrant, fresh tropical fruit slices on a natural wooden cutting board. The setting is a brightly lit food science testing kitchen with a clean, neutral background. Foreground highlights the textured cheese and fruit surfaces, midground shows the wooden board, and background presents a softly blurred neutral wall. Even, natural daylight illumination reveals the textures with a restrained color palette and an illustrative documentary style without any text."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_sh2",
+        "image_prompt": "Vertical 9:16 medium shot of a high-tech laboratory computer screen displaying an aldehyde chemical compound chain diagram and analytical graphs. The setting is a modern biochemical research room with matte grey surfaces. Foreground shows the crisp glowing display panel, midground frames the workstation desk, and background features a softly blurred laboratory interior. Even screen-glow and ambient lighting illuminate the interface clearly, using a restrained color palette and an educational 3D infographic style without any readable text or numbers."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_sh1",
+        "image_prompt": "Vertical 9:16 medium shot of a scientific simulation showing oxidized lipid molecules interacting within a controlled aqueous medium. The setting is a clean 3D educational graphics space with matte surfaces and a neutral dark background. Foreground features the detailed interacting molecular structures, midground shows the reaction zone, and background consists of subtle abstract grid lines. Even, diffuse lighting provides clear depth and form, maintaining a restrained color palette and a purely educational illustrative style without any text or labels."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_sh2",
+        "image_prompt": "Vertical 9:16 medium shot of a complex lipid metabolite profiling chart and data graphs displayed on a sleek, matte high-tech monitor. The setting is an advanced food research laboratory with a clean, neutral background. Foreground features the detailed data visualization curves, midground shows the monitor frame, and background presents a softly blurred analytical workstation. Even, diffuse laboratory lighting illuminates the setup, using a restrained color palette and a professional 3D educational infographic style without any readable text."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_sh1",
+        "image_prompt": "Vertical 9:16 wide shot of a modern dairy processing facility featuring automated quality control inspection lines with clean stainless steel equipment. The setting is a spacious, well-lit industrial food plant with matte metallic and white surfaces. Foreground shows the conveyor system with sample containers, midground displays the automated processing units, and background features the expansive clean facility interior. Even, bright industrial lighting illuminates the scene, adhering to a restrained color palette and a grounded 3D illustrative style without any text or logos."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
