@@ -1141,6 +1141,19 @@
         "https://www.nature.com/articles/s41467-026-81288-9"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव",
+      "topic_category": "पारिस्थितिकी",
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch": "पारिस्थितिकी",
+      "title": "जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव",
+      "selected_at": "2026-12-24T01:31:10.754332+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41558-026-02824-5"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
