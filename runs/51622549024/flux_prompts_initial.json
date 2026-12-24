@@ -1,0 +1,99 @@
+{
+  "result": {
+    "visual_style": "clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean neutral background, vertical 9:16 framing, even explanatory lighting, restrained scientific color palette without cinematic effects or text",
+    "continuity_guide": "Consistent use of a matte metallic and teal color scheme for reactor components, glowing orange-pink plasma streams, and precise copper strap details across all shots to maintain visual identity and clear scale relationships in vertical 9:16 composition.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A vertical 9:16 close-up 3D cutaway view of a cylindrical fusion reactor chamber showing glowing high-temperature orange plasma swirling violently inside a magnetic confinement tube, surrounded by curved stainless steel walls and internal diagnostic antenna structures, rendered with matte surfaces, clean neutral background, and simple even explanatory lighting."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "A vertical 9:16 macro perspective of intense thermal energy glowing bright orange and purple high-frequency electric field lines interacting directly with a grounded metal reactor wall component, showing thermal stress patterns on matte metallic surfaces, set against a dark laboratory background with even educational lighting."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "A vertical 9:16 isometric educational diagram of a modern plasma physics research laboratory workstation, featuring technical CAD schematics and wireframe blueprints of plasma confinement devices displayed on a clean matte grey surface under soft, even overhead lighting."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A vertical 9:16 detailed 3D technical rendering of an in-vessel half-helix helicon antenna featuring precision copper strap Faraday shielding elements fitted inside a cylindrical vacuum chamber cross-section, built with matte metallic materials against a clean light grey background."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "A vertical 9:16 isometric technical diagram showing helicon radio frequency waves coupling efficiently with glowing plasma inside a transparent cylindrical confinement tube, featuring clean geometric lines, matte surfaces, and clear physical interaction zones under even neutral lighting."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "A vertical 9:16 close-up 3D illustrative shot of a compact experimental plasma source hardware assembly mounted securely on a clean optical bench, showing machined copper connectors and vacuum flanges rendered in matte metallic tones with neutral studio lighting."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "A vertical 9:16 digital simulation graphic depicting high-frequency electromagnetic field lines and electrical stress concentration zones curving sharply between an antenna element and grounded metal boundary walls, rendered with clean matte vector-style shading on a neutral background."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "A vertical 9:16 close-up 3D cutaway view highlighting bright blue parasitic electrical discharge arcs snapping across the gap between a metallic antenna structure and grounded reactor vessel walls, set against a dark matte background with clean explanatory lighting."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "A vertical 9:16 studio product shot of precision-crafted curved copper strips and specialized metallic shielding components designed for advanced nuclear fusion antennas, arranged neatly on a matte grey surface with even, soft technical lighting."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "A vertical 9:16 close-up 3D isometric view of an engineered Faraday shield assembly fitted tightly around an experimental magnetic antenna structure, showing interlocking matte copper elements and stainless steel supports against a clean neutral background."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "A vertical 9:16 3D computer simulation visualization showing electromagnetic field attenuation mesh lines passing through a copper strip Faraday shield boundary, rendered with a clean matte scientific color palette and even shadowless lighting."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_2",
+        "image_prompt": "A vertical 9:16 minimalist educational data plot graphic illustrating decibel electric field attenuation levels on a clean coordinate grid, using solid matte blue and grey tones with clear visual scaling and zero decorative elements."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_1",
+        "image_prompt": "A vertical 9:16 cutaway diagram visualizing low-intensity glow discharge suppression within argon gas breakdown threshold regions inside a specialized test chamber cross-section, rendered with matte surfaces and clean neutral laboratory lighting."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_2",
+        "image_prompt": "A vertical 9:16 3D field model showing magnetic flux lines smoothly and cleanly passing through the parallel copper strips of a Faraday shield assembly, rendered with matte metallic textures and even educational illumination."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_8_1",
+        "image_prompt": "A vertical 9:16 conceptual 3D architectural illustration of a futuristic fusion power plant reactor core, showing stable magnetic confinement of a glowing central plasma ring inside a clean, matte-textured containment vessel under bright neutral lighting."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_8_2",
+        "image_prompt": "A vertical 9:16 clean 3D illustrative view of an experimental control workstation displaying simplified diagnostic status indicator panels and plasma confinement parameter graphics on matte display surfaces with even ambient lighting."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "shot_9_1",
+        "image_prompt": "A vertical 9:16 grounded 3D illustrative scene of a modern experimental physics laboratory featuring modular equipment racks, vacuum chambers, and clean metallic workbenches rendered in matte surfaces with neutral, even technical lighting."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "shot_9_2",
+        "image_prompt": "A vertical 9:16 clean conceptual 3D illustration representing clean energy production, featuring a central glowing fusion core surrounded by harmonious geometric energy pathways rendered in matte cyan and silver tones against a neutral background."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
