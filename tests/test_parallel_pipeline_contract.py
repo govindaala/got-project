@@ -42,8 +42,11 @@ class ParallelPipelineContractTests(unittest.TestCase):
             "prompt_sha256",
         ):
             self.assertIn(required, code)
-        self.assertIn("production_input.json was not found", code)
+        self.assertIn("Expected exactly one production_input.json", code)
+        self.assertIn("FLUX_INPUT_DATASET_RESOLVED", code)
         self.assertIn("non-empty jobs list", code)
+        self.assertIn("len(str(job['image_prompt']).strip().split())<35", code)
+        self.assertIn("len(str(job['image_prompt']).strip())<240", code)
 
     def test_chatterbox_notebook_is_independent_and_emits_all_voice_outputs(self):
         code = notebook_code("notebooks/chatterbox_hindi_voice_only.ipynb")
