@@ -1,0 +1,843 @@
+{
+  "script": {
+    "topic": "atmospheric-science",
+    "title": "शहरों की हवा में छिपा पानी का अनोखा आइसोटोपिक राज",
+    "narration": "क्या आपको पता है कि हमारे शहर आसमान में तैरती हवा की नमी पर एक अनूठी छाप छोड़ते हैं जो पारंपरिक आर्द्रता मापने वाले उपकरणों से कभी नजर नहीं आती? हाल ही में नेचर कम्युनिकेशंस में प्रकाशित एक नए वैज्ञानिक अध्ययन से यह बेहद दिलचस्प खुलासा हुआ है। शोधकर्ताओं ने पिछले आठ वर्षों के उपग्रह आंकड़ों का अध्ययन करके पाया है कि दुनिया भर के प्रमुख शहरी क्षेत्रों के ऊपर पानी की वाष्प में एक खास आइसोटोपिक संकेत दर्ज होता है। वैज्ञानिक भाषा में इसे डेप्युटेरियम अनुपात कहा जाता है जो हाइड्रोजन के समस्थानिकों से जुड़ा हुआ है। अध्ययन के अनुसार शहरों के ऊपर वायुमंडल की नमी ग्रामीण इलाकों की तुलना में अक्सर समृद्ध होती है और यह बदलाव शहरों के फैलाव के साथ बढ़ता जाता है। हालांकि कुल जल वाष्प के आंकड़े हमेशा इस बात की स्पष्ट जानकारी नहीं देते लेकिन पानी के अणुओं के ये आइसोटोप शहरी क्षेत्रों के हाइड्रोक्लाइमेट प्रभाव को बहुत साफ तरीके से उजागर करते हैं। वैज्ञानिकों ने एक आदर्श आइसोटोप बजट मॉडल के जरिए यह भी दिखाया है कि सीमा परत में बदलाव और शहरी व ग्रामीण पानी के स्रोतों के अंतर से इन विसंगतियों को समझा जा सकता है। यह खोज हमें यह समझने में मदद करती है कि इंसानी बस्तियां किस तरह हमारे स्थानीय पर्यावरण और वायुमंडल को गहराई से प्रभावित कर रही हैं।",
+    "caption": "शहरों का वायुमंडल पर असर: जानिए कैसे उपग्रह आंकड़ों ने खोले जल वाष्प के छिपे हुए राज। इस दिलचस्प खोज पर आपकी क्या राय है हमें कमेंट में बताएं।",
+    "hashtags": [
+      "#वयमडलयवजञन",
+      "#परयवरण",
+      "#शहरजलवय",
+      "#AtmosphericScience",
+      "#UrbanClimate",
+      "#ScienceNews",
+      "#Research",
+      "#Nature"
+    ],
+    "seo_keywords": [
+      "शहरी जल वाष्प",
+      "वायुमंडलीय विज्ञान",
+      "शहरी जलवायु प्रभाव",
+      "जल वाष्प आइसोटोप",
+      "urban hydroclimate",
+      "water vapor isotopes",
+      "climate research",
+      "nature communications"
+    ],
+    "source_notes": "The research is based on a peer-reviewed study published in Nature Communications on 23 December 2026, investigating the isotopic footprint of cities on column water vapor using eight years of satellite retrievals.",
+    "source_urls": [
+      "https://www.nature.com/articles/s41467-026-81229-6"
+    ],
+    "visual_search_queries": [],
+    "science_branch_id": "natural_sciences",
+    "science_branch": "प्राकृतिक विज्ञान",
+    "science_subbranch": "वायुमंडलीय विज्ञान",
+    "model_used": "gemini-3.5-flash-lite",
+    "narration_word_count": 222,
+    "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "verdict": "The script is fully supported by the provided research, accurately translates the findings of the Nature Communications paper without exaggeration, and is well-written in coherent Hindi.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_recorded": true,
+    "visual_plan": {
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "क्या आपको पता है कि हमारे शहर आसमान में तैरती हवा की नमी पर एक अनूठी छाप छोड़ते हैं जो पारंपरिक आर्द्रता मापने वाले उपकरणों से कभी नजर नहीं आती? हाल ही में नेचर कम्युनिकेशंस में प्रकाशित एक नए वैज्ञानिक अध्ययन से यह बेहद दिलचस्प खुलासा हुआ है।",
+          "article_screenshot_collage": [
+            "https://images.unsplash.com/photo-1514565131-fce0801e5785",
+            "https://images.unsplash.com/photo-1534447677768-be436bb09401"
+          ],
+          "shots": [
+            {
+              "shot_id": "shot_1_1",
+              "script_text": "क्या आपको पता है कि हमारे शहर आसमान में तैरती हवा की नमी पर एक अनूठी छाप छोड़ते हैं जो पारंपरिक आर्द्रता मापने वाले उपकरणों से कभी नजर नहीं आती?",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "A dense modern city skyline with towering skyscrapers blending into hazy low-altitude clouds and atmospheric moisture.",
+              "search_queries": [
+                "city skyline hazy atmosphere moisture",
+                "urban skyline clouds aerial view"
+              ],
+              "preferred_sources": [
+                "Pond5",
+                "Shutterstock",
+                "Unsplash"
+              ],
+              "fallback_queries": [
+                "urban air humidity",
+                "city weather clouds"
+              ],
+              "motion": "Slow zoom in towards the skyline and clouds",
+              "overlay_text": "शहरों की हवा और नमी का रहस्य",
+              "image_prompt": "A vertical 9:16 educational 3D illustrative scene showing a dense modern city skyline with matte concrete skyscrapers partially blending into soft low-altitude atmospheric moisture and clouds. The foreground features a clear macro view of architectural structures, the midground displays tall buildings merging into hazy vapor layers, and the background shows a clean gradient sky. Lighting is flat, even, and explanatory, highlighting the urban atmosphere without dramatic shadows. The color palette is restrained and matte, utilizing neutral grays and pale blues. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_1_2",
+              "script_text": "हाल ही में नेचर कम्युनिकेशंस में प्रकाशित एक नए वैज्ञानिक अध्ययन से यह बेहद दिलचस्प खुलासा हुआ है।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "An academic journal interface showing the title page of the Nature Communications research paper on water vapor isotopes.",
+              "search_queries": [
+                "nature communications research article page",
+                "scientific study publication screen"
+              ],
+              "preferred_sources": [
+                "Nature Communications",
+                "Unsplash"
+              ],
+              "fallback_queries": [
+                "scientific paper journal interface",
+                "research study screen"
+              ],
+              "motion": "Subtle pan across the digital journal article headline",
+              "overlay_text": "Nature Communications अध्ययन",
+              "image_prompt": "A vertical 9:16 isometric educational diagram illustrating a minimalist digital scientific interface screen displaying clean abstract layout shapes and research paper headings. The foreground shows a smooth glass-like tablet surface, the midground displays structured research data blocks and academic document frames, and the background is a solid muted grey matte plane. Lighting is diffuse and uniform across the interface, featuring a restrained color palette of soft whites, dark slates, and muted blues. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "city skyline hazy atmosphere moisture",
+          "alternate_search_queries": [
+            "urban skyline clouds aerial view"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "शोधकर्ताओं ने पिछले आठ वर्षों के उपग्रह आंकड़ों का अध्ययन करके पाया है कि दुनिया भर के प्रमुख शहरी क्षेत्रों के ऊपर पानी की वाष्प में एक खास आइसोटोपिक संकेत दर्ज होता है। वैज्ञानिक भाषा में इसे डेप्युटेरियम अनुपात कहा जाता है जो हाइड्रोजन के समस्थानिकों से जुड़ा हुआ है।",
+          "article_screenshot_collage": [
+            "https://images.unsplash.com/photo-1451187580459-43490279c0fa",
+            "https://images.unsplash.com/photo-1507668077129-56e32842fceb"
+          ],
+          "shots": [
+            {
+              "shot_id": "shot_2_1",
+              "script_text": "शोधकर्ताओं ने पिछले आठ वर्षों के उपग्रह आंकड़ों का अध्ययन करके पाया है कि दुनिया भर के प्रमुख शहरी क्षेत्रों के ऊपर पानी की वाष्प में एक खास आइसोटोपिक संकेत दर्ज होता है।",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "A digital satellite globe animation displaying glowing data layers and atmospheric moisture tracking across global continents.",
+              "search_queries": [
+                "satellite data global atmospheric monitoring",
+                "earth observation satellite animation"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "ESA",
+                "NASA"
+              ],
+              "fallback_queries": [
+                "satellite earth view data",
+                "climate satellite monitoring"
+              ],
+              "motion": "Dynamic orbital sweep over the digital globe",
+              "overlay_text": "आठ वर्षों के उपग्रह आंकड़े",
+              "image_prompt": "A vertical 9:16 3D educational diagram depicting a digital satellite globe floating in space with glowing atmospheric moisture tracking layers across global continents. The foreground features curved orbital grid lines, the midground showcases a detailed spherical globe with highlighted urban moisture tracks, and the background is a clean dark matte space canvas. Lighting is even and soft, emphasizing the glowing data paths with a restrained palette of deep blues, teals, and matte whites. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_2_2",
+              "script_text": "वैज्ञानिक भाषा में इसे डेप्युटेरियम अनुपात कहा जाता है जो हाइड्रोजन के समस्थानिकों से जुड़ा हुआ है।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "A stylized 3D molecular model graphic highlighting hydrogen and deuterium isotopes within water molecules.",
+              "search_queries": [
+                "deuterium hydrogen isotope molecule graphic",
+                "water molecule isotope structure 3d"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Freepik"
+              ],
+              "fallback_queries": [
+                "water molecule chemistry model",
+                "isotope hydrogen science graphic"
+              ],
+              "motion": "Gentle rotation of the molecular diagram",
+              "overlay_text": "डेप्युटेरियम अनुपात (Deuterium Ratio)",
+              "image_prompt": "A vertical 9:16 close macro 3D educational diagram showing a stylized molecular model of water highlighting hydrogen and deuterium isotopes with connected atomic spheres. The foreground features a single central water molecule with distinct isotope markers, the midground shows surrounding diffusing vapor molecules, and the background is a clean neutral matte plane. Lighting is bright, even, and shadowless, utilizing a restrained palette of soft blues, muted grays, and pale silvers. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "satellite data global atmospheric monitoring",
+          "alternate_search_queries": [
+            "earth observation satellite animation"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "अध्ययन के अनुसार शहरों के ऊपर वायुमंडल की नमी ग्रामीण इलाकों की तुलना में अक्सर समृद्ध होती है और यह बदलाव शहरों के फैलाव के साथ बढ़ता जाता है। हालांकि कुल जल वाष्प के आंकड़े हमेशा इस बात की स्पष्ट जानकारी नहीं देते लेकिन पानी के अणुओं के ये आइसोटोप शहरी क्षेत्रों के हाइड्रोक्लाइमेट प्रभाव को बहुत साफ तरीके से उजागर करते हैं।",
+          "article_screenshot_collage": [
+            "https://images.unsplash.com/photo-1477959858617-67f30bc75b82",
+            "https://images.unsplash.com/photo-1444703686981-a3bb64d86355"
+          ],
+          "shots": [
+            {
+              "shot_id": "shot_3_1",
+              "script_text": "अध्ययन के अनुसार शहरों के ऊपर वायुमंडल की नमी ग्रामीण इलाकों की तुलना में अक्सर समृद्ध होती है और यह बदलाव शहरों के फैलाव के साथ बढ़ता जाता है।",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "A split visual contrast showing a bustling urban concrete landscape on one side and a green rural countryside on the other under a cloudy sky.",
+              "search_queries": [
+                "urban vs rural landscape contrast aerial",
+                "city and countryside atmospheric contrast"
+              ],
+              "preferred_sources": [
+                "Pond5",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "city vs nature aerial view",
+                "urban expanse green fields"
+              ],
+              "motion": "Side-to-side tracking shot highlighting the transition",
+              "overlay_text": "शहरी बनाम ग्रामीण वायुमंडल",
+              "image_prompt": "A vertical 9:16 split-composition 3D educational diagram contrasting a bustling urban concrete landscape on one side with a green rural countryside on the other under a cloudy sky. The foreground shows a clear dividing boundary line, the midground features contrasting matte models of city blocks and green hills, and the background displays a uniform pale atmosphere. Lighting is diffuse and even across both halves, using a restrained palette of matte grays, earthy greens, and soft whites. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_3_2",
+              "script_text": "हालांकि कुल जल वाष्प के आंकड़े हमेशा इस बात की स्पष्ट जानकारी नहीं देते लेकिन पानी के अणुओं के ये आइसोटोप शहरी क्षेत्रों के हाइड्रोक्लाइमेट प्रभाव को बहुत साफ तरीके से उजागर करते हैं।",
+              "duration_seconds": 7.0,
+              "asset_type": "image",
+              "visual_description": "Infrared thermal and moisture mapping graphics overlaid on a digital city grid showing hydroclimate variations.",
+              "search_queries": [
+                "urban hydroclimate data map graphics",
+                "atmospheric moisture isotope visualization"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Freepik"
+              ],
+              "fallback_queries": [
+                "climate map data overlay",
+                "weather data analysis visual"
+              ],
+              "motion": "Fading data heatmaps over an urban landscape",
+              "overlay_text": "छिपा हुआ हाइड्रोक्लाइमेट प्रभाव",
+              "image_prompt": "A vertical 9:16 isometric educational diagram showing infrared thermal and moisture mapping data overlays on a structured digital city grid. The foreground features low-level urban blocks with grid lines, the midground displays rising thermal and moisture gradient plumes, and the background is a clean matte plane. Lighting is flat and explanatory, highlighting the data layers with a restrained palette of muted oranges, soft blues, and neutral grays. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "urban vs rural landscape contrast aerial",
+          "alternate_search_queries": [
+            "city and countryside atmospheric contrast"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "वैज्ञानिकों ने एक आदर्श आइसोटोप बजट मॉडल के जरिए यह भी दिखाया है कि सीमा परत में बदलाव और शहरी व ग्रामीण पानी के स्रोतों के अंतर से इन विसंगतियों को समझा जा सकता है। यह खोज हमें यह समझने में मदद करती है कि इंसानी बस्तियां किस तरह हमारे स्थानीय पर्यावरण और वायुमंडल को गहराई से प्रभावित कर रही हैं।",
+          "article_screenshot_collage": [
+            "https://images.unsplash.com/photo-1507499739999-097706ad8914",
+            "https://images.unsplash.com/photo-1451187580459-43490279c0fa"
+          ],
+          "shots": [
+            {
+              "shot_id": "shot_4_1",
+              "script_text": "वैज्ञानिकों ने एक आदर्श आइसोटोप बजट मॉडल के जरिए यह भी दिखाया है कि सीमा परत में बदलाव और शहरी व ग्रामीण पानी के स्रोतों के अंतर से इन विसंगतियों को समझा जा सकता है।",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "A scientific diagram illustrating an isotope budget model of boundary layer atmospheric mixing between urban and rural water sources.",
+              "search_queries": [
+                "atmospheric boundary layer model diagram",
+                "isotope budget climate model graphic"
+              ],
+              "preferred_sources": [
+                "Nature Communications",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "scientific budget model chart",
+                "atmospheric mixing diagram"
+              ],
+              "motion": "Zooming into key components of the scientific diagram",
+              "overlay_text": "आइसोटोप बजट मॉडल",
+              "image_prompt": "A vertical 9:16 isometric educational diagram illustrating an isotope budget model of boundary layer atmospheric mixing between urban and rural water sources. The foreground features ground-level exchange vectors, the midground shows vertical mixing layers and isotopic flux arrows, and the background is a solid clean matte backdrop. Lighting is bright and even, avoiding harsh shadows, with a restrained palette of soft blues, muted greens, and neutral grays. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_4_2",
+              "script_text": "यह खोज हमें यह समझने में मदद करती है कि इंसानी बस्तियां किस तरह हमारे स्थानीय पर्यावरण और वायुमंडल को गहराई से प्रभावित कर रही हैं।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "A wide cinematic drone shot looking down at a glowing metropolis at twilight with clouds drifting smoothly overhead.",
+              "search_queries": [
+                "city lights twilight aerial drone shot",
+                "urban impact environment atmosphere cinematic"
+              ],
+              "preferred_sources": [
+                "Pond5",
+                "Shutterstock",
+                "Unsplash"
+              ],
+              "fallback_queries": [
+                "metropolis evening aerial view",
+                "city atmosphere drone shot"
+              ],
+              "motion": "Smooth forward tracking drone flight over the city",
+              "overlay_text": "पर्यावरण पर इंसानी बस्तियों का असर",
+              "image_prompt": "A vertical 9:16 wide 3D illustrative scene looking down at a glowing metropolis at twilight with soft clouds drifting smoothly overhead. The foreground features stylized matte rooftops and streets, the midground displays glowing urban settlements, and the background shows a quiet atmospheric horizon. Lighting is uniform and diffuse, providing clear visibility across the entire scene with a restrained palette of deep indigos, soft ambers, and matte grays. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "atmospheric boundary layer model diagram",
+          "alternate_search_queries": [
+            "isotope budget climate model graphic"
+          ]
+        }
+      ],
+      "image_search_queries": [
+        "nature communications research article page",
+        "deuterium hydrogen isotope molecule graphic",
+        "urban hydroclimate data map graphics",
+        "atmospheric boundary layer model diagram"
+      ],
+      "video_search_queries": [
+        "city skyline hazy atmosphere moisture",
+        "satellite data global atmospheric monitoring",
+        "urban vs rural landscape contrast aerial",
+        "city lights twilight aerial drone shot"
+      ],
+      "fallback_search_queries": [],
+      "model_used": "gemini-3.5-flash-lite",
+      "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Maintain a consistent 3D illustrative and diagrammatic style with matte surfaces, muted scientific color palettes, and clear lighting. Ensure vertical 9:16 framing across all shots with the primary subject centered and unobstructed.",
+      "prompt_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "Structure of active methyl-CoM reductase, Earth’s main methane producer | Nature",
+        "url": "https://www.nature.com/articles/s41586-026-11442-2",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Structure of active methyl-CoM reductase, Earth’s main methane producer | Nature\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# Structure of active methyl-CoM reductase, Earth’s main methane producer\n\n- Christopher J. Ohmer<sup>1, 2</sup>, \n- Macon J. Abernathy<sup>2</sup>, \n- Darya Marchany-Rivera ORCID: orcid.org/0000-0001-5462-4562<sup>2</sup>, \n- David G. Villarreal<sup>1, 3</sup>, \n- Philipp S. Simon ORCID: orcid.org/0000-0002-2859-4475<sup>4</sup>, \n- Artem Lyubimov<sup>2</sup>, \n- Asmit Bhowmick ORCID: orcid.org/0000-0002-6154-6635<sup>4</sup>, \n- Anjali Patwardhan ORCID: orcid.org/0000-0002-9479-220X<sup>1</sup>, \n- Kuntal Chatterjee<sup>4</sup>, \n- Hiroki Makita ORCID: orcid.org/0000-0002-4968-914X<sup>4</sup>, \n- Vandana Tiwari<sup>4, 5, 6</sup>, \n- Medhanjali Dasgupta<sup>4, 7</sup>, \n- Stephen M. Keable<sup>4, 8</sup>, \n- David Mittan-Moreau ORCID: orcid.org/0000-0002-3193-571X<sup>4</sup>, \n- Daniel W. Paley ORCID: orcid.org/0000-0003-1161-5142<sup>4</sup>, \n- Nigel W. Moriarty ORCID: orcid.org/0000-0001-8857-9464<sup>4</sup>, \n- Humberto Sanchez<sup>5</sup>, \n- Daniel J. Rosenberg<sup>5</sup>, \n- Leland B. Gee ORCID: orcid.org/0000-0002-5817-3997<sup>5</sup>, \n- Roberto Alonso-Mori ORCID: orcid.org/0000-0002-5357-0934<sup>5</sup>, \n- Nicholas K. Sauter ORCID: orcid.org/0000-0003-2786-6552<sup>4</sup>, \n- Aaron S. Brewster ORCID: orcid.org/0000-0002-0908-7822<sup>4</sup>, \n- Uwe Bergmann ORCID: orcid.org/0000-0001-5639-166X<sup>9</sup>, \n- Vittal K. Yachandra ORCID: orcid.org/0000-0002-3983-7858<sup>4</sup>, \n- Aina E. Cohen ORCID: orcid.org/0000-000"
+      },
+      {
+        "title": "Isotopic evidence for modification of column water vapor by cities | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-81229-6",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Isotopic evidence for modification of column water vapor by cities | Nature Communications\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# Isotopic evidence for modification of column water vapor by cities\n\n- Martin Velez-Pardo ORCID: orcid.org/0000-0001-8891-3848<sup>1</sup>, \n- David C. Noone<sup>2</sup> & \n- Richard P. Fiorella ORCID: orcid.org/0000-0002-0824-4777<sup>1</sup>\n\n## Abstract\n\nCities affect local temperature, but their imprint on atmospheric moisture is harder to diagnose because humidity reflects often compensating processes, including evapotranspiration, water use, combustion, mixing and circulation. Hydrogen isotope ratios in water vapor, expressed as δD, trace hydrological processes but have not been applied at large scales to understanding urban impacts on the overlying atmosphere. Here, using eight years of satellite retrievals of water vapor and its deuterium-bearing isotopologue, we show that cities leave a measurable isotopic footprint in water vapor across major urban areas worldwide. Urban δD is widely, though not universally, enriched relative to rural surroundings, often increasing with settlement fraction, whereas total-column water vapor anomalies are less coherent and do not predict the isotope response. An idealized isotope–moisture budget model reproduces these anomalies with plausible combinations of boundary-layer changes, entrainment and urban–rural water-source contrasts. Water-vapor isotopes thus reveal urban hydroclimate effects hidden from conventional humidity observations.\n\n## Introduction\n\nFor nearly two centuries, citie"
+      },
+      {
+        "title": "Combined warming and drought accelerate microbial organic matter decomposition and suppress methanogenesis in peatlands | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-80835-8",
+        "published_date": "2026-12-22T00:00:00.000Z",
+        "text": "Combined warming and drought accelerate microbial organic matter decomposition and suppress methanogenesis in peatlands | Nature Communications\n\n- Article\n- Open access\n- Published: 22 December 2026\n\n# Combined warming and drought accelerate microbial organic matter decomposition and suppress methanogenesis in peatlands\n\n- Katherine Duchesneau ORCID: orcid.org/0000-0002-3073-2267<sup>1, 2</sup>, \n- Borja Aldeguer Riquelme ORCID: orcid.org/0000-0003-4266-0712<sup>3, 4</sup>, \n- Caitlin Petro<sup>2</sup>, \n- Ghiwa Makke ORCID: orcid.org/0009-0004-3030-8927<sup>5</sup>, \n- Madison Green ORCID: orcid.org/0000-0001-6942-837X<sup>2</sup>, \n- Malak M. Tfaily ORCID: orcid.org/0000-0002-3036-2833<sup>5</sup>, \n- Rachel Wilson<sup>6</sup>, \n- Janet K. Hatt ORCID: orcid.org/0000-0002-5666-0994<sup>3</sup>, \n- Jeffrey P. Chanton ORCID: orcid.org/0000-0002-3303-9708<sup>6</sup>, \n- Bridget B. McGivern ORCID: orcid.org/0000-0001-9023-0018<sup>7</sup>, \n- Kelly C. Wrighton ORCID: orcid.org/0000-0003-0434-4217<sup>8</sup>, \n- Konstantinos T. Konstantinidis<sup>3</sup> & \n- …\n- Joel E. Kostka ORCID: orcid.org/0000-0003-3051-1330<sup>2</sup>\n\n## Abstract\n\nNorthern peatlands store nearly one-third of global soil carbon (C). Predicting peatland C fate under climate change requires understanding how warming and drought alter microbial control of decomposition and the production of CO<sub>2</sub> and CH<sub>4</sub>. It remains unclear which taxa drive warming-stimulated decomposition, whether the enzyme latch operates selectively across taxa and compound classes, and why methanogenesis increases"
+      },
+      {
+        "title": "Geographically and temporally explicit patterns of nutrient-mediated coupling between marine N2 fixation and net primary production | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-80111-9",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Geographically and temporally explicit patterns of nutrient-mediated coupling between marine N2 fixation and net primary production | Nature Communications\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# Geographically and temporally explicit patterns of nutrient-mediated coupling between marine N<sub>2</sub> fixation and net primary production\n\n- Mingming Chen ORCID: orcid.org/0009-0002-2189-2485<sup>1, 2</sup>, \n- Yawei Luo ORCID: orcid.org/0000-0001-6106-7901<sup>1, 3</sup>, \n- Xin Sun<sup>2</sup>, \n- Dalin Shi ORCID: orcid.org/0000-0003-4432-1992<sup>1, 3</sup> & \n- …\n- Yao Zhang ORCID: orcid.org/0000-0003-1211-4745<sup>1, 3</sup>\n\n## Abstract\n\nBiological dinitrogen (N<sub>2</sub>) fixation fuels marine net primary production (NPP) in nutrient-depleted waters with new nitrogen, yet their global spatiotemporal coupling remains poorly quantified. Here, we employ machine learning to upscale over 50,000 in situ measurements into global maps of their co-variability. Their coupling is not universal but organized into distinct basin-scale, depth-resolved, and seasonal regimes governed by nutrient supply pathways. Integrated epipelagic N<sub>2</sub> fixation and NPP are mostly decoupled across the Pacific but coupled in the tropical Atlantic. Surface-dominated iron supply in the Atlantic, versus depth-driven supply in the western Pacific, yields a deeper peak in the contribution of N<sub>2</sub> fixation to NPP (f<sub>Nfix</sub>) in the latter, likely enhancing export of N₂ fixation–derived carbon. Shallow-sea hydrothermal fields, near-island and some oligotrophic coa"
+      },
+      {
+        "title": "Native-state correlative light–electron microscopy of uncoated natural snow crystals | Communications Engineering",
+        "url": "https://www.nature.com/articles/s44172-026-00840-z",
+        "published_date": "2026-12-21T00:00:00.000Z",
+        "text": "Native-state correlative light–electron microscopy of uncoated natural snow crystals | Communications Engineering\n\n- Article\n- Open access\n- Published: 21 December 2026\n\n# Native-state correlative light–electron microscopy of uncoated natural snow crystals\n\n- Eiji Fujiwara ORCID: orcid.org/0009-0009-5733-8348<sup>1</sup>, \n- Teruaki Ohno<sup>2</sup>, \n- Tsuneya Takahashi ORCID: orcid.org/0009-0009-7172-4632<sup>3</sup>, \n- Tomoya Yamazaki ORCID: orcid.org/0000-0001-8190-3778<sup>4</sup>, \n- Manabu Fukui<sup>4</sup>, \n- Yoshinori Furukawa<sup>4</sup> & \n- …\n- Yuki Kimura ORCID: orcid.org/0000-0002-9218-7663<sup>4</sup>\n\n Communications Engineering volume 5, Article number: 213 (2026) Cite this article \n\n## Abstract\n\nIce nano-crystals nucleate several kilometres above the ground, then grow during their descent to form millimetre-sized snow crystals with sixfold symmetry. The macroscopic habit of these snow crystals is known to be controlled by the air temperature and water-vapour supersaturation during their growth. In contrast, the origin of the surface patterns commonly seen in images of snow crystals remains unclear. Here, we report the development of a compact cryo-microscope for correlative light–electron microscopy of individual snow crystals, enabling direct observation of the same crystal without conductive coating through coaxially aligned optical and electron-beam paths. Time-resolved scanning electron microscopy (SEM) during sublimation reveals the high crystallographic perfection of snow crystals and their internal and external structural features, including smoot"
+      },
+      {
+        "title": "Climate change is causing more clouds to form at night — amplifying global warming | Nature",
+        "url": "https://www.nature.com/articles/d41586-026-04180-y",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Climate change is causing more clouds to form at night — amplifying global warming | Nature\n\n- NEWS\n- 23 December 2026\n\n# Climate change is causing more clouds to form at night — amplifying global warming\n\n A trend of more high-altitude clouds at night in the tropics could represent a new climate warming feedback mechanism. \n\nBy\n\n- James Dinneen<sup>0</sup>\n\n1. James Dinneen\n\n1. James Dinneen reports for Nature from New York City.\n\nView author publications\n\n Search author on: PubMed Google Scholar \n\nClouds can reflect sunlight away from the planet as well as trap heat at its surface. Credit: Cheunghyo/Getty\n\nAs the planet warms, high-altitude clouds in the tropics seem to be forming less often during the day and more often at night, reducing the amount of sunlight they reflect away from the planet. This shift represents a previously unrecognized climate feedback mechanism that could accelerate global warming, according to a study published in Nature Geoscience on 15 December<sup>1</sup>.\n\n“You warm the surface and then you get the change in this [night and day] cycle,” says Jakob Deutloff, a climate scientist at the University of Hamburg in Germany.\n\nClouds have a big influence on Earth’s climate, both reflecting sunlight away from the planet and trapping heat at its surface. As temperatures rise owing to climate change, researchers have observed that clouds respond in ways that amplify global warming. However, how much warming this will cause remains one of the largest sources of uncertainty in climate models.\n\n## Night and day\n\nEarlier this year, Deutloff and his colleagu"
+      },
+      {
+        "title": "East Antarctic δ15N (N2) records temperature and snow accumulation changes across glacial-interglacial cycles | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-77003-3",
+        "published_date": "2026-12-21T00:00:00.000Z",
+        "text": "East Antarctic δ15N (N2) records temperature and snow accumulation changes across glacial-interglacial cycles | Nature Communications\n\n- Article\n- Open access\n- Published: 21 December 2026\n\n# East Antarctic δ<sup>15</sup>N (N<sub>2</sub>) records temperature and snow accumulation changes across glacial-interglacial cycles\n\n- Marie Bouchet ORCID: orcid.org/0009-0002-0760-1776<sup>1, 2</sup>, \n- Amaëlle Landais ORCID: orcid.org/0000-0002-5620-5465<sup>1</sup>, \n- Anna Maria Klüssendorf ORCID: orcid.org/0000-0001-9290-7635<sup>1</sup>, \n- Louisa Brückner ORCID: orcid.org/0009-0005-4369-5513<sup>1</sup>, \n- Etienne Legrain ORCID: orcid.org/0000-0002-7446-0718<sup>3, 4, 5</sup>, \n- Emilie Capron ORCID: orcid.org/0000-0003-0784-1884<sup>5</sup>, \n- Frédéric Parrenin ORCID: orcid.org/0000-0002-9489-3991<sup>5</sup>, \n- Laurie Menviel ORCID: orcid.org/0000-0002-5068-1591<sup>6</sup>, \n- Antoine Grisart<sup>1</sup>, \n- Frédéric Prié<sup>1</sup>, \n- Thomas Extier ORCID: orcid.org/0000-0002-9531-8753<sup>7</sup>, \n- Roxanne Jacob<sup>1</sup>, \n- Hubertus Fischer ORCID: orcid.org/0000-0002-2787-4221<sup>8</sup>, \n- Henrique Traeger ORCID: orcid.org/0009-0001-3448-9612<sup>8</sup>, \n- Patrice Tinner<sup>8</sup>, \n- Jochen Schmitt ORCID: orcid.org/0000-0003-4695-3029<sup>8</sup> & \n- …\n- Markus Grimmer ORCID: orcid.org/0000-0001-8750-0582<sup>8</sup>\n\n Nature Communications volume 17, Article number: 12357 (2026) Cite this article \n\n## Abstract\n\nEast Antarctic ice cores record past climate and atmospheric composition. However, uncertainties remain in temperature and snow accumulation rec"
+      },
+      {
+        "title": "In situ observations reveal earthquake-induced hydrothermal fluid venting enhancement at Wocan-1 on the Carlsberg Ridge | Communications Earth & Environment",
+        "url": "https://www.nature.com/articles/s43247-026-04295-0",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "In situ observations reveal earthquake-induced hydrothermal fluid venting enhancement at Wocan-1 on the Carlsberg Ridge | Communications Earth & Environment\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# In situ observations reveal earthquake-induced hydrothermal fluid venting enhancement at Wocan-1 on the Carlsberg Ridge\n\n- Xiaoquan Zheng<sup>1, 2</sup><sup> na1</sup>, \n- Xiqiu Han ORCID: orcid.org/0000-0001-9285-0915<sup>1, 2, 3</sup><sup> na1</sup>, \n- Yejian Wang<sup>2</sup>, \n- Zhongyan Qiu<sup>2</sup>, \n- Honglin Li<sup>2</sup>, \n- Xing Yu ORCID: orcid.org/0000-0001-9029-8549<sup>2</sup>, \n- Weijia Fan<sup>2</sup>, \n- Yiyang Cai<sup>2</sup> & \n- …\n- Jiabiao Li ORCID: orcid.org/0000-0003-1807-4043<sup>2</sup>\n\n Communications Earth & Environment (2026) Cite this article \n\n## Abstract\n\nSeismic activity can modulate fluid flux at hydrothermal vents, yet controls on response intensity and spatial extent remain poorly constrained. Here we show 251 days of water-column turbidity records from two moorings deployed 0.3 km and 1 km from active venting at the Wocan-1 hydrothermal field on the slow-spreading Carlsberg Ridge. We identify three turbidity anomalies within the plume layer associated with three regional seismic episodes. Post-seismic surges began 0.5–23 days after earthquakes and lasted 17–45 days, with the largest anomaly reaching nearly eight times background levels. The plume-layer intensification, vent-to-distal gradient, alongside delayed onset and prolonged duration, indicates earthquake perturbation of this hydrothermal system. Combining our data wi"
+      },
+      {
+        "title": "Ultrafast collective dynamics emerges from nanoscale structural heterogeneities in supercritical fluids | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-80309-x",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Ultrafast collective dynamics emerges from nanoscale structural heterogeneities in supercritical fluids | Nature Communications\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# Ultrafast collective dynamics emerges from nanoscale structural heterogeneities in supercritical fluids\n\n- Arijit Majumdar<sup>1</sup><sup> na1</sup>, \n- Haoyuan Li ORCID: orcid.org/0000-0003-1845-3748<sup>1, 2</sup><sup> na1</sup>, \n- Yanwen Sun ORCID: orcid.org/0000-0001-5926-6565<sup>2</sup>, \n- Sanghoon Song ORCID: orcid.org/0000-0003-3493-1850<sup>2</sup>, \n- Guillaume Vignat ORCID: orcid.org/0000-0002-5050-0009<sup>1</sup>, \n- Priyanka Muhunthan<sup>1</sup>, \n- Takahiro Sato<sup>2</sup>, \n- Khaled Younes ORCID: orcid.org/0000-0001-9562-0963<sup>1</sup>, \n- Aliaksei Halavanau<sup>2</sup>, \n- Alberto Lutman<sup>2</sup>, \n- Dimosthenis Sokaras ORCID: orcid.org/0000-0001-8117-1933<sup>2</sup>, \n- Diling Zhu ORCID: orcid.org/0009-0001-4941-9799<sup>2</sup> & \n- …\n- Matthias Ihme ORCID: orcid.org/0000-0002-4158-7050<sup>1, 2, 3</sup>\n\n## Abstract\n\nCollective dynamics arising from coherent molecular motion govern the thermodynamic properties and transport processes of supercritical fluids (SCFs). However, direct experimental observations of these dynamical processes are difficult due to the existence of nanoscale structural heterogeneities and fast diffusive damping that evolve on picosecond time scales. To capture the collective dynamics at the nanoscale, we perform ultrafast time-domain measurements of protonated (H<sub>2</sub>O) and deuterated water (D<sub>2</sub>O) under supercritical con"
+      },
+      {
+        "title": "Evidence from sediment organic carbon shows coral reefs can function as blue carbon sinks | Communications Earth & Environment",
+        "url": "https://www.nature.com/articles/s43247-026-04347-5",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Evidence from sediment organic carbon shows coral reefs can function as blue carbon sinks | Communications Earth & Environment\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# Evidence from sediment organic carbon shows coral reefs can function as blue carbon sinks\n\n- Jie Gao ORCID: orcid.org/0009-0006-7808-8171<sup>1</sup>, \n- Kefu Yu ORCID: orcid.org/0000-0003-3409-9945<sup>1</sup>, \n- Biao Chen<sup>1</sup>, \n- Zhenjun Qin<sup>1</sup>, \n- Xiaopeng Yu<sup>1</sup>, \n- Zhiheng Liao<sup>1</sup>, \n- Liuwei Wang<sup>1</sup> & \n- …\n- Shendong Xu<sup>1</sup>\n\n Communications Earth & Environment (2026) Cite this article \n\n## Abstract\n\nThe carbon source-sink status of coral reefs remains debated. Previous studies, mainly focusing on air-sea CO<sub>2</sub> fluxes, suggested coral reefs act as CO<sub>2</sub> sources. Few such studies, however, considered the contribution of organic carbon sinks. Here we analyse sediment total organic carbon (TOC) sources, stocks, and stability across atoll geomorphological zones in the South China Sea (SCS). TOC is dominated by benthic primary producers, with symbiotic zooxanthellae as the largest source and clear zonal variation. Influenced by hydrodynamics and community structure, TOC stocks and recalcitrant fractions increase from the outer reef slope to the lagoon, indicating that lagoon sediments act as carbon sinks with higher TOC burial and greater preservation potential. We estimate a reef-system TOC burial flux of 5.52 g C m<sup>−2</sup> yr<sup>−1</sup> in the SCS, equivalent to ~65% of reported air-sea CO<sub>2</sub> efflux. Togeth"
+      }
+    ],
+    "excluded_recent_topics": [
+      "सुपरकंडक्टर ने तोड़ा तापमान का रिकॉर्ड | physics | https://www.nature.com/articles/s41586-026-11437-z | https://www.nature.com/articles/d41586-026-04102-y",
+      "बन्नू क्षुद्रग्रह के नमूनों में मिले जीवन के शुरुआती संकेत | asteroid bennu polyphosphates | https://www.nature.com/articles/s41550-026-03037-8 | https://www.nature.com/articles/s41586-026-11329-2",
+      "पृथ्वी जैसे रहने योग्य ग्रह की खोज | space-science | https://www.nature.com/articles/s41586-026-11395-6",
+      "कोशिकाओं की छिपी दुनिया का नक्शा बनाने वाला नया कृत्रिम बुद्धिमत्ता मॉडल | biology | https://www.nature.com/articles/d41586-026-04042-7",
+      "पानी के जमने के तापमान पर अतिचालकता | materials-science | https://www.nature.com/articles/s41586-026-11438-y | https://www.nature.com/articles/d41586-026-04102-y | https://www.nature.com/articles/d41586-026-03861-y",
+      "एआई आधारित नया मॉडल कोशिकाओं के भीतर छिपे रासायनिक संकेत करेगा मैप | artificial-intelligence | https://www.nature.com/articles/d41586-026-04042-7",
+      "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | tuberculosis-antibiotic-discovery | https://www.nature.com/news",
+      "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | seawater-electrolysis-hydrogen | https://www.nature.com/articles/s41467-026-80731-1",
+      "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | जैविक पेसमेकर और हृदय रोग उपचार | https://www.nature.com/articles/s41467-026-79370-3",
+      "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | मानव इतिहास में हाथी के शिकार और कटाई के सबसे पुराने साक्ष्य | https://www.nature.com/articles/s41586-026-11386-7",
+      "समुद्र के भीतर कंक्रीट छापने की नई तकनीक | underwater 3d concrete printing | https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/",
+      "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | क्वांटम ऊष्मागतिकी और चक्रीय क्वांटम इंजन | https://www.science.org/doi/10.1126/sciadv.aef9880",
+      "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | रीढ़ की हड्डी की चोट में सेल्यूलर रीप्रोग्रामिंग और न्यूरॉन पुनर्जनन | https://www.nature.com/articles/s41467-026-80038-1",
+      "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | क्वांटम सेंसिंग एमआरआई द्वारा अल्जाइमर मरीजों में न्यूरॉन फायरिंग की पहचान | https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/",
+      "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | मैक्रोस्कोपिक यांत्रिक दोलक में क्वांटम स्क्वीजिंग | https://www.nature.com/articles/s41567-026-03537-4",
+      "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | पेट स्कैन तकनीक द्वारा मानव शरीर में जॉम्बी कोशिकाओं की पहली बार पहचान | https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग से हॉर्मेसिस प्रभाव की खोज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना मस्तिष्क वाले जेनोबॉट्स में याददाश्त और व्यवहारिक बदलाव की खोज | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से कीटों के दिमाग पर असर और जैविक कीट नियंत्रण | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों का सीधा स्थानांतरण और स्टारशिप ट्रांसपोसॉन की खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | 3D बायोलॉजिकल न्यूरल सर्किट और जैविक कंप्यूटिंग | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणितीय ट्रैवलिंग सेल्सपर्सन समस्या को स्लाइम मोल्ड द्वारा हल करने की खोज | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और सामाजिक तनाव का शारीरिक स्वास्थ्य पर प्रभाव | https://www.nature.com/articles/s44271-026-00592-8",
+      "एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला | एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला | https://www.nature.com/articles/s41563-026-02819-9 | https://physics.cornell.edu/news/chemical-clue-leads-custom-ai-model-new-family-superconductors",
+      "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | https://www.nature.com/news",
+      "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | https://www.nature.com/articles/s41467-026-80731-1",
+      "एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता | एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता | https://arxiv.org/abs/2612.24987",
+      "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | https://www.nature.com/articles/s41467-026-79370-3",
+      "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | https://www.nature.com/articles/s41586-026-11386-7",
+      "स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क | स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क | https://link.springer.com/article/10.1007/s42835-026-03023-0",
+      "समुद्र के भीतर कंक्रीट छापने की नई तकनीक | समुद्र के भीतर कंक्रीट छापने की नई तकनीक | https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/",
+      "गेहूं प्रजनन में नई वैज्ञानिक सफलता | गेहूं प्रजनन में नई वैज्ञानिक सफलता | https://www.nature.com/articles/s41477-026-02477-4",
+      "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | https://www.science.org/doi/10.1126/sciadv.aef9880",
+      "नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल | नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल | https://www.nature.com/articles/s41586-026-11358-x",
+      "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | https://www.nature.com/articles/s41467-026-80038-1",
+      "पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट | पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट | https://www.nature.com/articles/s44172-026-00832-z",
+      "इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव | इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव | https://www.nature.com/articles/s41567-026-03508-9",
+      "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/",
+      "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | https://www.nature.com/articles/s41567-026-03537-4",
+      "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | https://www.science.org/doi/full/10.1126/sciadv.adw1292",
+      "अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | https://pmc.ncbi.nlm.nih.gov/articles/PMC13450700/",
+      "शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | https://pmc.ncbi.nlm.nih.gov/articles/PMC13850554/",
+      "खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | https://www.nature.com/articles/s41467-026-80236-x",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | https://www.nature.com/articles/s44271-026-00592-8",
+      "तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | https://www.science.org/doi/10.1126/science.aeg9760 | https://www.nature.com/articles/d41586-026-03983-3",
+      "अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | https://www.nature.com/articles/s41467-026-80657-8",
+      "जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | https://www.nature.com/articles/s41522-026-01194-2",
+      "धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | https://pure.kaist.ac.kr/en/publications/photoelectrocatalytic-plastic-upcycling-for-biocatalytic-cosub2su/",
+      "सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | https://www.nature.com/articles/s41467-026-79967-8",
+      "कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | https://www.nature.com/articles/s41928-026-01755-5",
+      "बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | https://pubmed.ncbi.nlm.nih.gov/43197851/",
+      "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | https://www.nature.com/articles/s41563-026-02805-1",
+      "मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | https://www.pnas.org/doi/full/10.1073/pnas.2610278123",
+      "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | https://www.nature.com/articles/s41467-026-81180-6",
+      "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | https://www.nature.com/articles/s41598-026-80608-9",
+      "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg",
+      "तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | https://www.nature.com/articles/s41550-026-03022-1",
+      "समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | https://www.nature.com/articles/s41467-026-79807-9",
+      "बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | https://www.nature.com/articles/s43588-026-01089-4",
+      "बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/",
+      "मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos",
+      "क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/",
+      "पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | https://www.nature.com/articles/s41467-026-80461-4",
+      "इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | https://www.nature.com/articles/s43588-026-01111-9",
+      "एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | https://www.nature.com/articles/s41592-026-03388-0",
+      "सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | https://www.nature.com/articles/s41467-026-81238-5",
+      "क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | https://pmc.ncbi.nlm.nih.gov/articles/PMC13875322/",
+      "प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | https://www.science.org/doi/10.1126/sciadv.aej6537",
+      "मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/",
+      "पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | https://www.pnas.org/doi/10.1073/pnas.2623677123",
+      "डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | https://www.nature.com/articles/s41467-026-79645-9",
+      "अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | https://www.nature.com/articles/s41467-026-81273-2",
+      "भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | https://www.nature.com/articles/s41591-026-04764-1",
+      "भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | https://www.nature.com/articles/s42003-026-11522-z",
+      "यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | https://www.nature.com/articles/s41538-026-01283-8",
+      "कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | https://sheffield.ac.uk/news/endangered-birds-thrive-nature-boosts-decades-long-new-zealand-reforestation-project",
+      "मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | https://www.science.org/doi/10.1126/sciadv.aef9614",
+      "समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient",
+      "घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | https://www.nature.com/articles/s41467-026-79627-x",
+      "क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज | क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज | https://www.nature.com/articles/s41550-026-03020-3",
+      "चक्रवात के समय लोग कैसे लेते हैं फैसले | चक्रवात के समय लोग कैसे लेते हैं फैसले | https://www.nature.com/articles/s43247-026-04288-z",
+      "टाइटन के वायुमंडल में बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया की नई खोज | टाइटन के वायुमंडल में बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया की नई खोज | https://www.science.org/doi/full/10.1126/sciadv.aec6421",
+      "दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग | दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग | https://www.nature.com/articles/s41593-026-02521-8",
+      "बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण | बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण | https://arxiv.org/abs/2612.34333",
+      "पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम | पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम | https://www.nature.com/articles/s41598-026-84643-4",
+      "नई जगहों पर कैसे काम करता है हमारा दिमाग, वैज्ञानिकों ने खोजा न्यूरॉन्स का राज | नई जगहों पर कैसे काम करता है हमारा दिमाग, वैज्ञानिकों ने खोजा न्यूरॉन्स का राज | https://www.nature.com/articles/s41467-026-81288-9",
+      "जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव | जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव | https://www.nature.com/articles/s41558-026-02824-5",
+      "क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ? | क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ? | https://www.nature.com/articles/s42256-026-01360-3",
+      "टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु | टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु | https://pmc.ncbi.nlm.nih.gov/articles/PMC13885342/",
+      "याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक | याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक | https://www.nature.com/articles/s41538-026-01315-3",
+      "राजनीतिक झुकाव कैसे बदलता है जानकारी खोजने का तरीका | राजनीतिक झुकाव कैसे बदलता है जानकारी खोजने का तरीका | https://www.nature.com/articles/s44271-026-00589-3",
+      "तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज | तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज | https://arxiv.org/abs/2612.00026",
+      "गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज | गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज | https://www.nature.com/articles/s41467-026-80393-z",
+      "प्लैज्मा ऊर्जा को सुरक्षित रखने के लिए एंटीना में फराडे शील्ड का नया डिजाइन | प्लैज्मा ऊर्जा को सुरक्षित रखने के लिए एंटीना में फराडे शील्ड का नया डिजाइन | https://arxiv.org/abs/2612.39209v1",
+      "मस्तिष्क की चोट के बाद नींद और जागने की दक्षता का नया राज | मस्तिष्क की चोट के बाद नींद और जागने की दक्षता का नया राज | https://www.nature.com/articles/s41598-026-85567-9",
+      "अंतरिक्ष की माइक्रोग्रेविटी में कैसे बदल जाती हैं मानव स्टेम कोशिकाएं | अंतरिक्ष की माइक्रोग्रेविटी में कैसे बदल जाती हैं मानव स्टेम कोशिकाएं | https://www.nature.com/articles/s42003-026-11429-9",
+      "इंसानी दिमाग की तरह खुद सोचने वाली नई एआई चिप | इंसानी दिमाग की तरह खुद सोचने वाली नई एआई चिप | https://pubmed.ncbi.nlm.nih.gov/43234963/ | https://www.dongascience.com/en/news/81564",
+      "बछड़ों में डायरिया की भविष्यवाणी: आंतों के डेटा और एआई का कमाल | बछड़ों में डायरिया की भविष्यवाणी: आंतों के डेटा और एआई का कमाल | https://www.nature.com/articles/s44433-026-00023-8",
+      "फंगस मिटाने वाले एम्फिडिनोल अणुओं का नया जैविक रहस्य | फंगस मिटाने वाले एम्फिडिनोल अणुओं का नया जैविक रहस्य | https://www.nature.com/articles/s41538-026-01284-7",
+      "मिट्टी के भीतर कैसे टिकता है कार्बन, वैज्ञानिकों ने खोजा नया राज | मिट्टी के भीतर कैसे टिकता है कार्बन, वैज्ञानिकों ने खोजा नया राज | https://www.nature.com/articles/s43247-026-04310-4",
+      "नैनो कणों में ट्यूरिंग पैटर्न से बढ़ी बिजली की चालकता | नैनो कणों में ट्यूरिंग पैटर्न से बढ़ी बिजली की चालकता | https://pubmed.ncbi.nlm.nih.gov/43234831/"
+    ],
+    "selected_branch": {
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch_group": "environment",
+      "science_subbranch": "वायुमंडलीय विज्ञान"
+    },
+    "model_review": {
+      "supported_findings": [
+        "Cities leave a measurable isotopic footprint in water vapor across major urban areas worldwide, utilizing eight years of satellite retrievals of water vapor and its deuterium-bearing isotopologue (Isotopic evidence for modification of column water vapor by cities, https://www.nature.com/articles/s41467-026-81229-6, 2026-12-23)",
+        "Urban delta D is widely, though not universally, enriched relative to rural surroundings and often increases with settlement fraction, while total-column water vapor anomalies are less coherent (Isotopic evidence for modification of column water vapor by cities, https://www.nature.com/articles/s41467-026-81229-6, 2026-12-23)",
+        "An idealized isotope-moisture budget model reproduces these anomalies using plausible combinations of boundary-layer changes, entrainment, and urban-rural water-source contrasts (Isotopic evidence for modification of column water vapor by cities, https://www.nature.com/articles/s41467-026-81229-6, 2026-12-23)"
+      ],
+      "uncertain_or_unverified": [
+        "Specific local isotopic signatures for individual unlisted cities or specific unmeasured microclimatic conditions not captured in the eight-year satellite retrieval dataset"
+      ],
+      "source_quality_notes": [
+        "The source is a peer-reviewed open-access article published in Nature Communications on 23 December 2026, representing high-quality primary research literature.",
+        "The study explicitly states reliance on eight years of satellite retrievals and an idealized budget model, which inherently relies on model assumptions and satellite retrieval accuracy."
+      ],
+      "contradictions": [],
+      "safe_topic_angle": "Analysis of urban hydroclimate effects and atmospheric moisture modification using satellite-derived water-vapor isotope data across major global cities based on recent Nature Communications findings.",
+      "model_used": "gemini-3.5-flash-lite"
+    }
+  },
+  "visual_plan": {
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "क्या आपको पता है कि हमारे शहर आसमान में तैरती हवा की नमी पर एक अनूठी छाप छोड़ते हैं जो पारंपरिक आर्द्रता मापने वाले उपकरणों से कभी नजर नहीं आती? हाल ही में नेचर कम्युनिकेशंस में प्रकाशित एक नए वैज्ञानिक अध्ययन से यह बेहद दिलचस्प खुलासा हुआ है।",
+        "article_screenshot_collage": [
+          "https://images.unsplash.com/photo-1514565131-fce0801e5785",
+          "https://images.unsplash.com/photo-1534447677768-be436bb09401"
+        ],
+        "shots": [
+          {
+            "shot_id": "shot_1_1",
+            "script_text": "क्या आपको पता है कि हमारे शहर आसमान में तैरती हवा की नमी पर एक अनूठी छाप छोड़ते हैं जो पारंपरिक आर्द्रता मापने वाले उपकरणों से कभी नजर नहीं आती?",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "A dense modern city skyline with towering skyscrapers blending into hazy low-altitude clouds and atmospheric moisture.",
+            "search_queries": [
+              "city skyline hazy atmosphere moisture",
+              "urban skyline clouds aerial view"
+            ],
+            "preferred_sources": [
+              "Pond5",
+              "Shutterstock",
+              "Unsplash"
+            ],
+            "fallback_queries": [
+              "urban air humidity",
+              "city weather clouds"
+            ],
+            "motion": "Slow zoom in towards the skyline and clouds",
+            "overlay_text": "शहरों की हवा और नमी का रहस्य",
+            "image_prompt": "A vertical 9:16 educational 3D illustrative scene showing a dense modern city skyline with matte concrete skyscrapers partially blending into soft low-altitude atmospheric moisture and clouds. The foreground features a clear macro view of architectural structures, the midground displays tall buildings merging into hazy vapor layers, and the background shows a clean gradient sky. Lighting is flat, even, and explanatory, highlighting the urban atmosphere without dramatic shadows. The color palette is restrained and matte, utilizing neutral grays and pale blues. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_1_2",
+            "script_text": "हाल ही में नेचर कम्युनिकेशंस में प्रकाशित एक नए वैज्ञानिक अध्ययन से यह बेहद दिलचस्प खुलासा हुआ है।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "An academic journal interface showing the title page of the Nature Communications research paper on water vapor isotopes.",
+            "search_queries": [
+              "nature communications research article page",
+              "scientific study publication screen"
+            ],
+            "preferred_sources": [
+              "Nature Communications",
+              "Unsplash"
+            ],
+            "fallback_queries": [
+              "scientific paper journal interface",
+              "research study screen"
+            ],
+            "motion": "Subtle pan across the digital journal article headline",
+            "overlay_text": "Nature Communications अध्ययन",
+            "image_prompt": "A vertical 9:16 isometric educational diagram illustrating a minimalist digital scientific interface screen displaying clean abstract layout shapes and research paper headings. The foreground shows a smooth glass-like tablet surface, the midground displays structured research data blocks and academic document frames, and the background is a solid muted grey matte plane. Lighting is diffuse and uniform across the interface, featuring a restrained color palette of soft whites, dark slates, and muted blues. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "city skyline hazy atmosphere moisture",
+        "alternate_search_queries": [
+          "urban skyline clouds aerial view"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "शोधकर्ताओं ने पिछले आठ वर्षों के उपग्रह आंकड़ों का अध्ययन करके पाया है कि दुनिया भर के प्रमुख शहरी क्षेत्रों के ऊपर पानी की वाष्प में एक खास आइसोटोपिक संकेत दर्ज होता है। वैज्ञानिक भाषा में इसे डेप्युटेरियम अनुपात कहा जाता है जो हाइड्रोजन के समस्थानिकों से जुड़ा हुआ है।",
+        "article_screenshot_collage": [
+          "https://images.unsplash.com/photo-1451187580459-43490279c0fa",
+          "https://images.unsplash.com/photo-1507668077129-56e32842fceb"
+        ],
+        "shots": [
+          {
+            "shot_id": "shot_2_1",
+            "script_text": "शोधकर्ताओं ने पिछले आठ वर्षों के उपग्रह आंकड़ों का अध्ययन करके पाया है कि दुनिया भर के प्रमुख शहरी क्षेत्रों के ऊपर पानी की वाष्प में एक खास आइसोटोपिक संकेत दर्ज होता है।",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "A digital satellite globe animation displaying glowing data layers and atmospheric moisture tracking across global continents.",
+            "search_queries": [
+              "satellite data global atmospheric monitoring",
+              "earth observation satellite animation"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "ESA",
+              "NASA"
+            ],
+            "fallback_queries": [
+              "satellite earth view data",
+              "climate satellite monitoring"
+            ],
+            "motion": "Dynamic orbital sweep over the digital globe",
+            "overlay_text": "आठ वर्षों के उपग्रह आंकड़े",
+            "image_prompt": "A vertical 9:16 3D educational diagram depicting a digital satellite globe floating in space with glowing atmospheric moisture tracking layers across global continents. The foreground features curved orbital grid lines, the midground showcases a detailed spherical globe with highlighted urban moisture tracks, and the background is a clean dark matte space canvas. Lighting is even and soft, emphasizing the glowing data paths with a restrained palette of deep blues, teals, and matte whites. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_2_2",
+            "script_text": "वैज्ञानिक भाषा में इसे डेप्युटेरियम अनुपात कहा जाता है जो हाइड्रोजन के समस्थानिकों से जुड़ा हुआ है।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "A stylized 3D molecular model graphic highlighting hydrogen and deuterium isotopes within water molecules.",
+            "search_queries": [
+              "deuterium hydrogen isotope molecule graphic",
+              "water molecule isotope structure 3d"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Freepik"
+            ],
+            "fallback_queries": [
+              "water molecule chemistry model",
+              "isotope hydrogen science graphic"
+            ],
+            "motion": "Gentle rotation of the molecular diagram",
+            "overlay_text": "डेप्युटेरियम अनुपात (Deuterium Ratio)",
+            "image_prompt": "A vertical 9:16 close macro 3D educational diagram showing a stylized molecular model of water highlighting hydrogen and deuterium isotopes with connected atomic spheres. The foreground features a single central water molecule with distinct isotope markers, the midground shows surrounding diffusing vapor molecules, and the background is a clean neutral matte plane. Lighting is bright, even, and shadowless, utilizing a restrained palette of soft blues, muted grays, and pale silvers. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "satellite data global atmospheric monitoring",
+        "alternate_search_queries": [
+          "earth observation satellite animation"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "अध्ययन के अनुसार शहरों के ऊपर वायुमंडल की नमी ग्रामीण इलाकों की तुलना में अक्सर समृद्ध होती है और यह बदलाव शहरों के फैलाव के साथ बढ़ता जाता है। हालांकि कुल जल वाष्प के आंकड़े हमेशा इस बात की स्पष्ट जानकारी नहीं देते लेकिन पानी के अणुओं के ये आइसोटोप शहरी क्षेत्रों के हाइड्रोक्लाइमेट प्रभाव को बहुत साफ तरीके से उजागर करते हैं।",
+        "article_screenshot_collage": [
+          "https://images.unsplash.com/photo-1477959858617-67f30bc75b82",
+          "https://images.unsplash.com/photo-1444703686981-a3bb64d86355"
+        ],
+        "shots": [
+          {
+            "shot_id": "shot_3_1",
+            "script_text": "अध्ययन के अनुसार शहरों के ऊपर वायुमंडल की नमी ग्रामीण इलाकों की तुलना में अक्सर समृद्ध होती है और यह बदलाव शहरों के फैलाव के साथ बढ़ता जाता है।",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "A split visual contrast showing a bustling urban concrete landscape on one side and a green rural countryside on the other under a cloudy sky.",
+            "search_queries": [
+              "urban vs rural landscape contrast aerial",
+              "city and countryside atmospheric contrast"
+            ],
+            "preferred_sources": [
+              "Pond5",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "city vs nature aerial view",
+              "urban expanse green fields"
+            ],
+            "motion": "Side-to-side tracking shot highlighting the transition",
+            "overlay_text": "शहरी बनाम ग्रामीण वायुमंडल",
+            "image_prompt": "A vertical 9:16 split-composition 3D educational diagram contrasting a bustling urban concrete landscape on one side with a green rural countryside on the other under a cloudy sky. The foreground shows a clear dividing boundary line, the midground features contrasting matte models of city blocks and green hills, and the background displays a uniform pale atmosphere. Lighting is diffuse and even across both halves, using a restrained palette of matte grays, earthy greens, and soft whites. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_3_2",
+            "script_text": "हालांकि कुल जल वाष्प के आंकड़े हमेशा इस बात की स्पष्ट जानकारी नहीं देते लेकिन पानी के अणुओं के ये आइसोटोप शहरी क्षेत्रों के हाइड्रोक्लाइमेट प्रभाव को बहुत साफ तरीके से उजागर करते हैं।",
+            "duration_seconds": 7.0,
+            "asset_type": "image",
+            "visual_description": "Infrared thermal and moisture mapping graphics overlaid on a digital city grid showing hydroclimate variations.",
+            "search_queries": [
+              "urban hydroclimate data map graphics",
+              "atmospheric moisture isotope visualization"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Freepik"
+            ],
+            "fallback_queries": [
+              "climate map data overlay",
+              "weather data analysis visual"
+            ],
+            "motion": "Fading data heatmaps over an urban landscape",
+            "overlay_text": "छिपा हुआ हाइड्रोक्लाइमेट प्रभाव",
+            "image_prompt": "A vertical 9:16 isometric educational diagram showing infrared thermal and moisture mapping data overlays on a structured digital city grid. The foreground features low-level urban blocks with grid lines, the midground displays rising thermal and moisture gradient plumes, and the background is a clean matte plane. Lighting is flat and explanatory, highlighting the data layers with a restrained palette of muted oranges, soft blues, and neutral grays. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "urban vs rural landscape contrast aerial",
+        "alternate_search_queries": [
+          "city and countryside atmospheric contrast"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "वैज्ञानिकों ने एक आदर्श आइसोटोप बजट मॉडल के जरिए यह भी दिखाया है कि सीमा परत में बदलाव और शहरी व ग्रामीण पानी के स्रोतों के अंतर से इन विसंगतियों को समझा जा सकता है। यह खोज हमें यह समझने में मदद करती है कि इंसानी बस्तियां किस तरह हमारे स्थानीय पर्यावरण और वायुमंडल को गहराई से प्रभावित कर रही हैं।",
+        "article_screenshot_collage": [
+          "https://images.unsplash.com/photo-1507499739999-097706ad8914",
+          "https://images.unsplash.com/photo-1451187580459-43490279c0fa"
+        ],
+        "shots": [
+          {
+            "shot_id": "shot_4_1",
+            "script_text": "वैज्ञानिकों ने एक आदर्श आइसोटोप बजट मॉडल के जरिए यह भी दिखाया है कि सीमा परत में बदलाव और शहरी व ग्रामीण पानी के स्रोतों के अंतर से इन विसंगतियों को समझा जा सकता है।",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "A scientific diagram illustrating an isotope budget model of boundary layer atmospheric mixing between urban and rural water sources.",
+            "search_queries": [
+              "atmospheric boundary layer model diagram",
+              "isotope budget climate model graphic"
+            ],
+            "preferred_sources": [
+              "Nature Communications",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "scientific budget model chart",
+              "atmospheric mixing diagram"
+            ],
+            "motion": "Zooming into key components of the scientific diagram",
+            "overlay_text": "आइसोटोप बजट मॉडल",
+            "image_prompt": "A vertical 9:16 isometric educational diagram illustrating an isotope budget model of boundary layer atmospheric mixing between urban and rural water sources. The foreground features ground-level exchange vectors, the midground shows vertical mixing layers and isotopic flux arrows, and the background is a solid clean matte backdrop. Lighting is bright and even, avoiding harsh shadows, with a restrained palette of soft blues, muted greens, and neutral grays. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_4_2",
+            "script_text": "यह खोज हमें यह समझने में मदद करती है कि इंसानी बस्तियां किस तरह हमारे स्थानीय पर्यावरण और वायुमंडल को गहराई से प्रभावित कर रही हैं।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "A wide cinematic drone shot looking down at a glowing metropolis at twilight with clouds drifting smoothly overhead.",
+            "search_queries": [
+              "city lights twilight aerial drone shot",
+              "urban impact environment atmosphere cinematic"
+            ],
+            "preferred_sources": [
+              "Pond5",
+              "Shutterstock",
+              "Unsplash"
+            ],
+            "fallback_queries": [
+              "metropolis evening aerial view",
+              "city atmosphere drone shot"
+            ],
+            "motion": "Smooth forward tracking drone flight over the city",
+            "overlay_text": "पर्यावरण पर इंसानी बस्तियों का असर",
+            "image_prompt": "A vertical 9:16 wide 3D illustrative scene looking down at a glowing metropolis at twilight with soft clouds drifting smoothly overhead. The foreground features stylized matte rooftops and streets, the midground displays glowing urban settlements, and the background shows a quiet atmospheric horizon. Lighting is uniform and diffuse, providing clear visibility across the entire scene with a restrained palette of deep indigos, soft ambers, and matte grays. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "atmospheric boundary layer model diagram",
+        "alternate_search_queries": [
+          "isotope budget climate model graphic"
+        ]
+      }
+    ],
+    "image_search_queries": [
+      "nature communications research article page",
+      "deuterium hydrogen isotope molecule graphic",
+      "urban hydroclimate data map graphics",
+      "atmospheric boundary layer model diagram"
+    ],
+    "video_search_queries": [
+      "city skyline hazy atmosphere moisture",
+      "satellite data global atmospheric monitoring",
+      "urban vs rural landscape contrast aerial",
+      "city lights twilight aerial drone shot"
+    ],
+    "fallback_search_queries": [],
+    "model_used": "gemini-3.5-flash-lite",
+    "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Maintain a consistent 3D illustrative and diagrammatic style with matte surfaces, muted scientific color palettes, and clear lighting. Ensure vertical 9:16 framing across all shots with the primary subject centered and unobstructed.",
+    "prompt_model": "gemini-3.5-flash-lite"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "shot_1_1",
+      "image_prompt": "A vertical 9:16 educational 3D illustrative scene showing a dense modern city skyline with matte concrete skyscrapers partially blending into soft low-altitude atmospheric moisture and clouds. The foreground features a clear macro view of architectural structures, the midground displays tall buildings merging into hazy vapor layers, and the background shows a clean gradient sky. Lighting is flat, even, and explanatory, highlighting the urban atmosphere without dramatic shadows. The color palette is restrained and matte, utilizing neutral grays and pale blues. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "क्या आपको पता है कि हमारे शहर आसमान में तैरती हवा की नमी पर एक अनूठी छाप छोड़ते हैं जो पारंपरिक आर्द्रता मापने वाले उपकरणों से कभी नजर नहीं आती?",
+      "visual_description": "A dense modern city skyline with towering skyscrapers blending into hazy low-altitude clouds and atmospheric moisture.",
+      "duration_seconds": 6.0,
+      "motion": "Slow zoom in towards the skyline and clouds"
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "shot_1_2",
+      "image_prompt": "A vertical 9:16 isometric educational diagram illustrating a minimalist digital scientific interface screen displaying clean abstract layout shapes and research paper headings. The foreground shows a smooth glass-like tablet surface, the midground displays structured research data blocks and academic document frames, and the background is a solid muted grey matte plane. Lighting is diffuse and uniform across the interface, featuring a restrained color palette of soft whites, dark slates, and muted blues. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हाल ही में नेचर कम्युनिकेशंस में प्रकाशित एक नए वैज्ञानिक अध्ययन से यह बेहद दिलचस्प खुलासा हुआ है।",
+      "visual_description": "An academic journal interface showing the title page of the Nature Communications research paper on water vapor isotopes.",
+      "duration_seconds": 5.0,
+      "motion": "Subtle pan across the digital journal article headline"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "shot_2_1",
+      "image_prompt": "A vertical 9:16 3D educational diagram depicting a digital satellite globe floating in space with glowing atmospheric moisture tracking layers across global continents. The foreground features curved orbital grid lines, the midground showcases a detailed spherical globe with highlighted urban moisture tracks, and the background is a clean dark matte space canvas. Lighting is even and soft, emphasizing the glowing data paths with a restrained palette of deep blues, teals, and matte whites. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "शोधकर्ताओं ने पिछले आठ वर्षों के उपग्रह आंकड़ों का अध्ययन करके पाया है कि दुनिया भर के प्रमुख शहरी क्षेत्रों के ऊपर पानी की वाष्प में एक खास आइसोटोपिक संकेत दर्ज होता है।",
+      "visual_description": "A digital satellite globe animation displaying glowing data layers and atmospheric moisture tracking across global continents.",
+      "duration_seconds": 6.0,
+      "motion": "Dynamic orbital sweep over the digital globe"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "shot_2_2",
+      "image_prompt": "A vertical 9:16 close macro 3D educational diagram showing a stylized molecular model of water highlighting hydrogen and deuterium isotopes with connected atomic spheres. The foreground features a single central water molecule with distinct isotope markers, the midground shows surrounding diffusing vapor molecules, and the background is a clean neutral matte plane. Lighting is bright, even, and shadowless, utilizing a restrained palette of soft blues, muted grays, and pale silvers. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वैज्ञानिक भाषा में इसे डेप्युटेरियम अनुपात कहा जाता है जो हाइड्रोजन के समस्थानिकों से जुड़ा हुआ है।",
+      "visual_description": "A stylized 3D molecular model graphic highlighting hydrogen and deuterium isotopes within water molecules.",
+      "duration_seconds": 5.0,
+      "motion": "Gentle rotation of the molecular diagram"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "shot_3_1",
+      "image_prompt": "A vertical 9:16 split-composition 3D educational diagram contrasting a bustling urban concrete landscape on one side with a green rural countryside on the other under a cloudy sky. The foreground shows a clear dividing boundary line, the midground features contrasting matte models of city blocks and green hills, and the background displays a uniform pale atmosphere. Lighting is diffuse and even across both halves, using a restrained palette of matte grays, earthy greens, and soft whites. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "अध्ययन के अनुसार शहरों के ऊपर वायुमंडल की नमी ग्रामीण इलाकों की तुलना में अक्सर समृद्ध होती है और यह बदलाव शहरों के फैलाव के साथ बढ़ता जाता है।",
+      "visual_description": "A split visual contrast showing a bustling urban concrete landscape on one side and a green rural countryside on the other under a cloudy sky.",
+      "duration_seconds": 6.0,
+      "motion": "Side-to-side tracking shot highlighting the transition"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "shot_3_2",
+      "image_prompt": "A vertical 9:16 isometric educational diagram showing infrared thermal and moisture mapping data overlays on a structured digital city grid. The foreground features low-level urban blocks with grid lines, the midground displays rising thermal and moisture gradient plumes, and the background is a clean matte plane. Lighting is flat and explanatory, highlighting the data layers with a restrained palette of muted oranges, soft blues, and neutral grays. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हालांकि कुल जल वाष्प के आंकड़े हमेशा इस बात की स्पष्ट जानकारी नहीं देते लेकिन पानी के अणुओं के ये आइसोटोप शहरी क्षेत्रों के हाइड्रोक्लाइमेट प्रभाव को बहुत साफ तरीके से उजागर करते हैं।",
+      "visual_description": "Infrared thermal and moisture mapping graphics overlaid on a digital city grid showing hydroclimate variations.",
+      "duration_seconds": 7.0,
+      "motion": "Fading data heatmaps over an urban landscape"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "shot_4_1",
+      "image_prompt": "A vertical 9:16 isometric educational diagram illustrating an isotope budget model of boundary layer atmospheric mixing between urban and rural water sources. The foreground features ground-level exchange vectors, the midground shows vertical mixing layers and isotopic flux arrows, and the background is a solid clean matte backdrop. Lighting is bright and even, avoiding harsh shadows, with a restrained palette of soft blues, muted greens, and neutral grays. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वैज्ञानिकों ने एक आदर्श आइसोटोप बजट मॉडल के जरिए यह भी दिखाया है कि सीमा परत में बदलाव और शहरी व ग्रामीण पानी के स्रोतों के अंतर से इन विसंगतियों को समझा जा सकता है।",
+      "visual_description": "A scientific diagram illustrating an isotope budget model of boundary layer atmospheric mixing between urban and rural water sources.",
+      "duration_seconds": 6.0,
+      "motion": "Zooming into key components of the scientific diagram"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "shot_4_2",
+      "image_prompt": "A vertical 9:16 wide 3D illustrative scene looking down at a glowing metropolis at twilight with soft clouds drifting smoothly overhead. The foreground features stylized matte rooftops and streets, the midground displays glowing urban settlements, and the background shows a quiet atmospheric horizon. Lighting is uniform and diffuse, providing clear visibility across the entire scene with a restrained palette of deep indigos, soft ambers, and matte grays. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "यह खोज हमें यह समझने में मदद करती है कि इंसानी बस्तियां किस तरह हमारे स्थानीय पर्यावरण और वायुमंडल को गहराई से प्रभावित कर रही हैं।",
+      "visual_description": "A wide cinematic drone shot looking down at a glowing metropolis at twilight with clouds drifting smoothly overhead.",
+      "duration_seconds": 5.0,
+      "motion": "Smooth forward tracking drone flight over the city"
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}
