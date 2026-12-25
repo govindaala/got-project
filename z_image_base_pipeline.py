@@ -104,6 +104,38 @@ def save_checkpoint(name: str, value) -> None:
 
 
 
+
+def clear_checkpoint(name: str) -> None:
+    """Remove a rejected candidate's checkpoint locally and from the run-scoped GitHub branch."""
+    local = _checkpoint_local_path(name)
+    try:
+        local.unlink(missing_ok=True)
+    except Exception as exc:
+        print("CHECKPOINT_LOCAL_CLEAR_WARNING:", name, type(exc).__name__, str(exc)[:160], flush=True)
+    token = (os.getenv("GH_HISTORY_TOKEN") or os.getenv("GITHUB_TOKEN") or "").strip()
+    repository = os.getenv("GITHUB_REPOSITORY", "").strip()
+    if not (token and repository and CHECKPOINT_RUN_ID):
+        return
+    headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+               "X-GitHub-Api-Version": "2022-11-28"}
+    path = f"runs/{CHECKPOINT_RUN_ID}/{local.name}"
+    url = f"https://api.github.com/repos/{repository}/contents/{path}"
+    try:
+        response = requests.get(url, headers=headers, params={"ref": CHECKPOINT_BRANCH}, timeout=30)
+        if response.status_code == 404:
+            return
+        response.raise_for_status()
+        payload = response.json()
+        deleted = requests.delete(url, headers=headers, json={
+            "message": f"discard rejected science candidate checkpoint: {name}",
+            "sha": payload["sha"], "branch": CHECKPOINT_BRANCH,
+        }, timeout=30)
+        if deleted.status_code != 404:
+            deleted.raise_for_status()
+        print("REJECTED_CANDIDATE_CHECKPOINT_CLEARED:", name, flush=True)
+    except Exception as exc:
+        raise RuntimeError(f"Could not clear rejected candidate checkpoint {name}: {type(exc).__name__}: {str(exc)[:180]}") from exc
+
 def get_json(url: str, **kwargs):
     last = None
     for attempt in range(3):
@@ -733,62 +765,87 @@ def qa_script(script: dict, research: dict) -> dict:
 
 
 def discover_unique_script(published_history: list[dict] | None = None) -> tuple[dict, dict]:
-    """Resume the exact current run at its last completed research/script stage."""
+    """Find a fresh story; if factual QA rejects one, discard it and restart research."""
     history = published_history or []
-    research = load_checkpoint("exa_research")
-    if research is None:
-        selected_branch = choose_science_branch(history)
-        print("SCIENCE_BRANCH_SELECTED:", selected_branch["science_branch"], "/",
-              selected_branch["science_subbranch"], flush=True)
-        research = exa_topic(
-            [{"topic": x.get("topic", ""), "title": x.get("title", ""),
-              "source_urls": x.get("source_urls", [])} for x in history if isinstance(x, dict)],
-            selected_branch,
-        )
-        save_checkpoint("exa_research", research)
-        (OUT / "exa_research.json").write_text(
-            json.dumps(research, ensure_ascii=False, indent=2), encoding="utf-8")
-    else:
-        print("EXA_RESEARCH_SKIPPED: completed checkpoint already exists", flush=True)
+    attempted_branches: set[str] = set()
+    checkpoint_names = ("exa_research", "reviewed_research", "draft_script", "approved_script")
+    max_candidates = 5
 
-    reviewed = load_checkpoint("reviewed_research")
-    if reviewed is None:
-        reviewed = review_research(research)
-        save_checkpoint("reviewed_research", reviewed)
-    else:
-        print("RESEARCH_REVIEW_SKIPPED: completed checkpoint already exists", flush=True)
-    research = reviewed
-
-    script = load_checkpoint("draft_script")
-    if script is None:
-        script = make_script(research, history)
-        save_checkpoint("draft_script", script)
-    else:
-        print("NARRATION_GENERATION_SKIPPED: completed checkpoint already exists", flush=True)
-
-    approved = load_checkpoint("approved_script")
-    if approved is None:
-        approved = qa_script(script, research)
+    for candidate_no in range(1, max_candidates + 1):
+        print(f"SCIENCE_STORY_CANDIDATE_START: {candidate_no} of {max_candidates}", flush=True)
         try:
-            record_topic_selection(approved)
-            approved["topic_history_recorded"] = True
-        except Exception as history_exc:
-            if "already exists in generated-topic history" in str(history_exc).lower():
+            research = load_checkpoint("exa_research")
+            if research is None:
+                selected_branch = choose_science_branch(history, attempted_branches)
+                attempted_branches.add(str(selected_branch.get("science_branch_id") or ""))
+                print("SCIENCE_BRANCH_SELECTED:", selected_branch["science_branch"], "/",
+                      selected_branch["science_subbranch"], flush=True)
+                research = exa_topic(
+                    [{"topic": x.get("topic", ""), "title": x.get("title", ""),
+                      "source_urls": x.get("source_urls", [])} for x in history if isinstance(x, dict)],
+                    selected_branch,
+                )
+                save_checkpoint("exa_research", research)
+                (OUT / "exa_research.json").write_text(
+                    json.dumps(research, ensure_ascii=False, indent=2), encoding="utf-8")
+            else:
+                print("EXA_RESEARCH_SKIPPED: completed checkpoint already exists", flush=True)
+
+            reviewed = load_checkpoint("reviewed_research")
+            if reviewed is None:
+                reviewed = review_research(research)
+                save_checkpoint("reviewed_research", reviewed)
+            else:
+                print("RESEARCH_REVIEW_SKIPPED: completed checkpoint already exists", flush=True)
+            research = reviewed
+
+            script = load_checkpoint("draft_script")
+            if script is None:
+                script = make_script(research, history)
+                save_checkpoint("draft_script", script)
+            else:
+                print("NARRATION_GENERATION_SKIPPED: completed checkpoint already exists", flush=True)
+
+            approved = load_checkpoint("approved_script")
+            if approved is None:
+                approved = qa_script(script, research)
+                try:
+                    record_topic_selection(approved)
+                    approved["topic_history_recorded"] = True
+                except Exception as history_exc:
+                    if "already exists in generated-topic history" in str(history_exc).lower():
+                        raise
+                    approved["topic_history_pending"] = True
+                    approved["topic_history_error"] = f"{type(history_exc).__name__}: {str(history_exc)[:300]}"
+                    pending = {"title": approved.get("title", ""), "topic": approved.get("topic", ""),
+                               "source_urls": approved.get("source_urls", []),
+                               "error": approved["topic_history_error"], "status": "history_write_pending"}
+                    OUT.mkdir(parents=True, exist_ok=True)
+                    (OUT / "topic_history_pending.json").write_text(
+                        json.dumps(pending, ensure_ascii=False, indent=2), encoding="utf-8")
+                    print("TOPIC_HISTORY_WRITE_PENDING_CONTINUING_WITH_APPROVED_SCRIPT:",
+                          pending["error"], flush=True)
+                save_checkpoint("approved_script", approved)
+            else:
+                print("SCRIPT_QA_AND_HISTORY_SKIPPED: completed checkpoint already exists", flush=True)
+            return research, approved
+
+        except ValueError as exc:
+            if not str(exc).startswith("Final model QA rejected the script:"):
                 raise
-            approved["topic_history_pending"] = True
-            approved["topic_history_error"] = f"{type(history_exc).__name__}: {str(history_exc)[:300]}"
-            pending = {"title": approved.get("title", ""), "topic": approved.get("topic", ""),
-                       "source_urls": approved.get("source_urls", []),
-                       "error": approved["topic_history_error"], "status": "history_write_pending"}
-            OUT.mkdir(parents=True, exist_ok=True)
-            (OUT / "topic_history_pending.json").write_text(
-                json.dumps(pending, ensure_ascii=False, indent=2), encoding="utf-8")
-            print("TOPIC_HISTORY_WRITE_PENDING_CONTINUING_WITH_APPROVED_SCRIPT:",
-                  pending["error"], flush=True)
-        save_checkpoint("approved_script", approved)
-    else:
-        print("SCRIPT_QA_AND_HISTORY_SKIPPED: completed checkpoint already exists", flush=True)
-    return research, approved
+            print("SCIENCE_STORY_REJECTED_BY_FACTUAL_QA:", candidate_no,
+                  str(exc)[:500], flush=True)
+            for checkpoint in checkpoint_names:
+                clear_checkpoint(checkpoint)
+            if candidate_no >= max_candidates:
+                raise RuntimeError(
+                    f"Final factual QA rejected {max_candidates} different science stories; "
+                    "stopping safely without generating or publishing a Reel."
+                ) from exc
+            print("SCIENCE_STORY_RESEARCH_RESTART:", candidate_no + 1,
+                  "discarding rejected story and searching a completely new topic", flush=True)
+
+    raise RuntimeError("Science story candidate loop ended unexpectedly.")
 
 def nasa_items(query: str, media_type: str, page: int = 1):
     data = get_json(NASA_SEARCH, params={"q": query, "media_type": media_type, "page_size": 100, "page": page})
