@@ -1337,6 +1337,19 @@
         "https://pubmed.ncbi.nlm.nih.gov/43234831/"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "शहरों की हवा में छिपा पानी का अनोखा आइसोटोपिक राज",
+      "topic_category": "atmospheric-science",
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch": "वायुमंडलीय विज्ञान",
+      "title": "शहरों की हवा में छिपा पानी का अनोखा आइसोटोपिक राज",
+      "selected_at": "2026-12-25T17:13:11.415938+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41467-026-81229-6"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
