@@ -1,0 +1,371 @@
+{
+  "topic": "एम्फिडिनोल फंगस-विरोधी तंत्र",
+  "title": "फंगस मिटाने वाले एम्फिडिनोल अणुओं का नया जैविक रहस्य",
+  "video_format": "9:16 vertical",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि शैवाल से मिलने वाले कुछ खास अणु किस तरह यीस्ट कोशिकाओं को पूरी तरह नष्ट कर देते हैं?",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41538-026-01284-7/figures/1",
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "क्या आप जानते हैं कि शैवाल से मिलने वाले कुछ खास अणु",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Microscopic view of marine algae swaying in water, transitioning to glowing molecular structures.",
+          "search_queries": [
+            "marine algae microscopic view",
+            "algae glowing molecules"
+          ],
+          "preferred_sources": [
+            "Nature",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "seaweed cells close up",
+            "microscopic algae footage"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "शैवाल से मिलने वाले अणु"
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "किस तरह यीस्ट कोशिकाओं को पूरी तरह नष्ट कर देते हैं?",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Scientific animation showing yeast cells collapsing under external chemical attack.",
+          "search_queries": [
+            "yeast cells collapsing animation",
+            "antifungal mechanism visualization"
+          ],
+          "preferred_sources": [
+            "Nature",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "cells destruction animation",
+            "microorganism lysis video"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "यीस्ट कोशिकाओं का नष्ट होना"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "marine algae microscopic view",
+      "alternate_search_queries": [
+        "algae glowing molecules"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में हुए वैज्ञानिक शोध में एम्फिडिनोल नाम के फंगस-विरोधी यौगिकों के काम करने के तरीके का पहली बार जीवित कोशिकाओं के भीतर खुलासा हुआ है। वैज्ञानिक लंबे समय से इन अणुओं के बारे में कृत्रिम झिल्ली प्रणालियों के आधार पर अनुमान लगाते रहे थे।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41538-026-01284-7/figures/2",
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "हाल ही में हुए वैज्ञानिक शोध में एम्फिडिनोल नाम के फंगस-विरोधी यौगिकों के काम करने के तरीके का पहली बार जीवित कोशिकाओं के भीतर खुलासा हुआ है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Detailed laboratory microscope setup showing live cell analysis screens in a modern research facility.",
+          "search_queries": [
+            "live cell fluorescence microscopy lab",
+            "scientific research laboratory screen"
+          ],
+          "preferred_sources": [
+            "Nature",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "microscope laboratory equipment",
+            "biology research lab"
+          ],
+          "motion": "Static zoom",
+          "overlay_text": "एम्फिडिनोल यौगिकों का नया खुलासा"
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "वैज्ञानिक लंबे समय से इन अणुओं के बारे में कृत्रिम झिल्ली प्रणालियों के आधार पर अनुमान लगाते रहे थे।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "3D computer simulation of artificial lipid bilayer membranes used in past scientific models.",
+          "search_queries": [
+            "artificial lipid bilayer simulation",
+            "membrane model 3d animation"
+          ],
+          "preferred_sources": [
+            "Nature",
+            "Science"
+          ],
+          "fallback_queries": [
+            "cell membrane model",
+            "lipid bilayer structure"
+          ],
+          "motion": "Rotate right",
+          "overlay_text": "कृत्रिम झिल्ली प्रणालियाँ"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "live cell fluorescence microscopy lab",
+      "alternate_search_queries": [
+        "scientific research laboratory screen"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "अब नए शोधकर्ताओं ने ब्रेटानोमाइसेस ब्रुक्सेलेन्सिस नाम के खराब करने वाले यीस्ट पर इन अणुओं के सटीक प्रभाव को दर्ज किया है। इस अध्ययन में उन्नत एकल कोशिका विश्लेषण और डीप लर्निंग पर आधारित स्वचालित मोर्फोमेट्री तकनीक का उपयोग किया गया है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41538-026-01284-7",
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "अब नए शोधकर्ताओं ने ब्रेटानोमाइसेस ब्रुक्सेलेन्सिस नाम के खराब करने वाले यीस्ट पर इन अणुओं के सटीक प्रभाव को दर्ज किया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Close-up microscopic image showing Brettanomyces bruxellensis yeast cells under high magnification.",
+          "search_queries": [
+            "brettanomyces yeast cells microscope",
+            "spoilage yeast cell morphology"
+          ],
+          "preferred_sources": [
+            "Nature",
+            "PMC"
+          ],
+          "fallback_queries": [
+            "yeast cells microscope image",
+            "microbial cells close up"
+          ],
+          "motion": "Slow zoom",
+          "overlay_text": "ब्रेटानोमाइसेस ब्रुक्सेलेन्सिस यीस्ट"
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "इस अध्ययन में उन्नत एकल कोशिका विश्लेषण और डीप लर्निंग पर आधारित स्वचालित मोर्फोमेट्री तकनीक का उपयोग किया गया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "AI-based software interface highlighting automated single-cell morphometry data and cell contours.",
+          "search_queries": [
+            "automated cell morphometry software",
+            "deep learning single cell analysis"
+          ],
+          "preferred_sources": [
+            "Nature",
+            "Science"
+          ],
+          "fallback_queries": [
+            "bioinformatics data visualization",
+            "cell tracking software interface"
+          ],
+          "motion": "Pan up",
+          "overlay_text": "डीप लर्निंग मोर्फोमेट्री तकनीक"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "brettanomyces yeast cells microscope",
+      "alternate_search_queries": [
+        "spoilage yeast cell morphology"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इसके जरिए यह देखा गया कि ये अणु कोशिका की झिल्ली को कितनी तेजी से और किस सीमा तक अस्थिर करते हैं। जब ये अणु यीस्ट पर हमला करते हैं तो कोशिका का आकार और उसकी ज्यामितीय संरचना बिगड़ने लगती है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41538-026-01284-7/figures/3",
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "इसके जरिए यह देखा गया कि ये अणु कोशिका की झिल्ली को कितनी तेजी से और किस सीमा तक अस्थिर करते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Animation of amphidinol molecules binding to a cell plasma membrane and causing rapid destabilization.",
+          "search_queries": [
+            "membrane destabilization animation",
+            "amphidinol membrane interaction"
+          ],
+          "preferred_sources": [
+            "Nature",
+            "Cell Press"
+          ],
+          "fallback_queries": [
+            "cell membrane disruption video",
+            "molecular binding animation"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "कोशिका झिल्ली अस्थिरता"
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "जब ये अणु यीस्ट पर हमला करते हैं तो कोशिका का आकार और उसकी ज्यामितीय संरचना बिगड़ने लगती है.",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Time-lapse microscopic simulation of yeast cells losing their geometry and shrivelling under stress.",
+          "search_queries": [
+            "yeast cell shrinkage microscope video",
+            "cellular geometry change animation"
+          ],
+          "preferred_sources": [
+            "Nature",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "cell collapsing timelapse",
+            "microbial cell deformation"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "बिगड़ती ज्यामितीय संरचना"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "membrane destabilization animation",
+      "alternate_search_queries": [
+        "amphidinol membrane interaction"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इसके बाद कोशिका के भीतर की आंतरिक व्यवस्था टूटने लगती है और झिल्ली से जुड़े स्टेरोल वितरण में भी बदलाव साफ नजर आता है। वैज्ञानिकों ने पाया कि इस पूरी प्रक्रिया के दौरान कोशिका के भीतर से ऊर्जा से जुड़े एडेनिलेट का तुरंत रिसाव होने लगता है जो अंततः कोशिका के पूरी तरह ध्वस्त होने का संकेत देता है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41538-026-01284-7/figures/4",
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "इसके बाद कोशिका के भीतर की आंतरिक व्यवस्था टूटने लगती है और झिल्ली से जुड़े स्टेरोल वितरण में भी बदलाव साफ नजर आता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Fluorescence microscope image showing Filipin staining of altered sterol distribution in plasma membranes.",
+          "search_queries": [
+            "filipin staining sterol distribution microscope",
+            "plasma membrane sterol fluorescence"
+          ],
+          "preferred_sources": [
+            "Nature",
+            "PMC"
+          ],
+          "fallback_queries": [
+            "fluorescence microscopy cells",
+            "cellular sterol imaging"
+          ],
+          "motion": "Static zoom",
+          "overlay_text": "स्टेरोल वितरण में बदलाव"
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "वैज्ञानिकों ने पाया कि इस पूरी प्रक्रिया के दौरान कोशिका के भीतर से ऊर्जा से जुड़े एडेनिलेट का तुरंत रिसाव होने लगता है",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Biochemical leakage animation showing cellular energy molecules (adenylates) spilling out through pores.",
+          "search_queries": [
+            "cellular adenylate efflux animation",
+            "molecule leakage through cell membrane"
+          ],
+          "preferred_sources": [
+            "Nature",
+            "Science"
+          ],
+          "fallback_queries": [
+            "cell leakage animation",
+            "biochemical efflux video"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "एडेनिलेट का रिसाव"
+        },
+        {
+          "shot_id": "shot_5_3",
+          "script_text": "जो अंततः कोशिका के पूरी तरह ध्वस्त होने का संकेत देता है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Microscopic simulation of complete yeast cell disintegration and lysis.",
+          "search_queries": [
+            "cell lysis final collapse animation",
+            "yeast cell destruction science"
+          ],
+          "preferred_sources": [
+            "Nature",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "cell destruction timelapse",
+            "microbial lysis video"
+          ],
+          "motion": "Fast zoom",
+          "overlay_text": "कोशिका का ध्वस्त होना"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "filipin staining sterol distribution microscope",
+      "alternate_search_queries": [
+        "plasma membrane sterol fluorescence"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "हालांकि यह शोध अभी शुरुआती और प्रयोगात्मक स्तर पर है, लेकिन भविष्य में खाद्य सुरक्षा और सूक्ष्मजीव नियंत्रण के क्षेत्र में इसके परिणाम बहुत उपयोगी साबित हो सकते हैं।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41538-026-01284-7",
+      "shots": [
+        {
+          "shot_id": "shot_6_1",
+          "script_text": "हालांकि यह शोध अभी शुरुआती और प्रयोगात्मक स्तर पर है,",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Researcher working in a food microbiology testing laboratory with glassware and Petri dishes.",
+          "search_queries": [
+            "food microbiology experimental lab",
+            "scientist petri dish research"
+          ],
+          "preferred_sources": [
+            "Nature",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "laboratory science work",
+            "microbiology lab experiments"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "प्रयोगात्मक शोध स्तर"
+        },
+        {
+          "shot_id": "shot_6_2",
+          "script_text": "लेकिन भविष्य में खाद्य सुरक्षा और सूक्ष्मजीव नियंत्रण के क्षेत्र में इसके परिणाम बहुत उपयोगी साबित हो सकते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Modern food safety inspection facility and automated packaging line symbolizing microbial control and safety.",
+          "search_queries": [
+            "food safety quality control laboratory",
+            "microbial control food industry"
+          ],
+          "preferred_sources": [
+            "Nature",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "food inspection technology",
+            "industrial food safety"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "खाद्य सुरक्षा और सूक्ष्मजीव नियंत्रण"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "food microbiology experimental lab",
+      "alternate_search_queries": [
+        "scientist petri dish research"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "live cell fluorescence microscopy lab",
+    "brettanomyces yeast cells microscope",
+    "filipin staining sterol distribution microscope",
+    "food microbiology experimental lab"
+  ],
+  "video_search_queries": [
+    "marine algae microscopic view",
+    "yeast cells collapsing animation",
+    "artificial lipid bilayer simulation",
+    "automated cell morphometry software",
+    "membrane destabilization animation",
+    "yeast cell shrinkage microscope video",
+    "cellular adenylate efflux animation",
+    "cell lysis final collapse animation",
+    "food safety quality control laboratory"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
