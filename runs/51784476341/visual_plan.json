@@ -1,0 +1,538 @@
+{
+  "topic": "मृदा विज्ञान",
+  "title": "मिट्टी के भीतर कैसे टिकता है कार्बन, वैज्ञानिकों ने खोजा नया राज",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि हमारे पैरों के नीचे मौजूद मिट्टी दुनिया का सबसे बड़ा कार्बन भंडार कैसे संभालती है?",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s43247-026-04310-4"
+      ],
+      "shots": [
+        {
+          "shot_id": "s1_shot1",
+          "script_text": "क्या आपको पता है कि हमारे पैरों के नीचे मौजूद मिट्टी दुनिया का सबसे बड़ा कार्बन भंडार कैसे संभालती है?",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Close-up macro shot of healthy dark soil texture with green plant roots running through it.",
+          "search_queries": [
+            "soil texture macro shot",
+            "healthy soil layers underground",
+            "dirt structure close up"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "soil underground view",
+            "macro brown dirt"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "मिट्टी का विशाल कार्बन भंडार"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "soil texture macro shot",
+      "alternate_search_queries": [
+        "healthy soil layers underground",
+        "dirt structure close up"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में कम्युनिकेशंस अर्थ एंड एनवायरनमेंट जर्नल में पब्लिश एक नए वैज्ञानिक शोध से इस बात का खुलासा हुआ है।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s43247-026-04310-4"
+      ],
+      "shots": [
+        {
+          "shot_id": "s2_shot1",
+          "script_text": "हाल ही में कम्युनिकेशंस अर्थ एंड एनवायरनमेंट जर्नल में पब्लिश",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Digital screenshot of the published research paper abstract from Communications Earth & Environment journal.",
+          "search_queries": [
+            "scientific journal research paper",
+            "nature communications earth paper",
+            "soil carbon study article"
+          ],
+          "preferred_sources": [
+            "Nature Portfolio",
+            "Research Archive"
+          ],
+          "fallback_queries": [
+            "scientific publication screenshot",
+            "research study document"
+          ],
+          "motion": "Pan down",
+          "overlay_text": "कम्युनिकेशंस अर्थ एंड एनवायरनमेंट"
+        },
+        {
+          "shot_id": "s2_shot2",
+          "script_text": "एक नए वैज्ञानिक शोध से इस बात का खुलासा हुआ है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Medium shot of researchers analyzing soil samples in a modern geochemical laboratory.",
+          "search_queries": [
+            "scientists in soil lab",
+            "geochemical soil analysis",
+            "researchers testing earth samples"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "laboratory soil testing",
+            "science lab environment"
+          ],
+          "motion": "Camera pan left",
+          "overlay_text": "नया वैज्ञानिक शोध"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "scientific journal research paper",
+      "alternate_search_queries": [
+        "nature communications earth paper",
+        "soil carbon study article"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इस रिसर्च के मुताबिक, मिट्टी में लंबे समय तक कार्बन के टिके रहने का असली राज खनिजों की मात्रा नहीं बल्कि कार्बनिक पदार्थों की अपनी बनावट है।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s43247-026-04310-4"
+      ],
+      "shots": [
+        {
+          "shot_id": "s3_shot1",
+          "script_text": "इस रिसर्च के मुताबिक, मिट्टी में लंबे समय तक कार्बन के टिके रहने का असली राज",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "3D animated visualization showing carbon molecules binding with mineral particles inside soil.",
+          "search_queries": [
+            "carbon mineral binding animation",
+            "soil organic matter molecular structure",
+            "organo mineral interactions"
+          ],
+          "preferred_sources": [
+            "Envato Elements",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "molecular carbon bond animation",
+            "soil carbon animation"
+          ],
+          "motion": "Dynamic push in",
+          "overlay_text": "कार्बन के टिकने का राज"
+        },
+        {
+          "shot_id": "s3_shot2",
+          "script_text": "खनिजों की मात्रा नहीं बल्कि कार्बनिक पदार्थों की अपनी बनावट है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Microscopic view highlighting organic carbon composition versus fine mineral particle abundance.",
+          "search_queries": [
+            "microscopic soil composition",
+            "organic carbon structure macro",
+            "soil mineral particles close up"
+          ],
+          "preferred_sources": [
+            "Science Photo Library",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "microscopic dirt texture",
+            "organic matter structure"
+          ],
+          "motion": "Subtle zoom out",
+          "overlay_text": "कार्बनिक पदार्थों की बनावट"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "carbon mineral binding animation",
+      "alternate_search_queries": [
+        "soil organic matter molecular structure",
+        "organo mineral interactions"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "वैज्ञानिकों ने एक्स-रे अवशोषण और मिड-इन्फ्रारेड स्पेक्ट्रोस्कोपी तकनीकों का उपयोग करके यह जांच की है।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s43247-026-04310-4"
+      ],
+      "shots": [
+        {
+          "shot_id": "s4_shot1",
+          "script_text": "वैज्ञानिकों ने एक्स-रे अवशोषण",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Advanced laboratory equipment performing X-ray absorption spectroscopy on soil samples.",
+          "search_queries": [
+            "X ray absorption spectroscopy lab",
+            "spectroscopy machine science",
+            "laboratory analysis equipment"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "lab testing equipment",
+            "scientific spectrometer"
+          ],
+          "motion": "Fast pan right",
+          "overlay_text": "एक्स-रे अवशोषण तकनीक"
+        },
+        {
+          "shot_id": "s4_shot2",
+          "script_text": "और मिड-इन्फ्रारेड स्पेक्ट्रोस्कोपी तकनीकों का उपयोग करके यह जांच की है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Infrared spectrum graph shifting on a computer monitor screen during soil sample testing.",
+          "search_queries": [
+            "mid infrared spectroscopy screen",
+            "scientific data graph analysis",
+            "spectroscopy results computer"
+          ],
+          "preferred_sources": [
+            "Envato Elements",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "computer data graph lab",
+            "infrared analysis software"
+          ],
+          "motion": "Push forward",
+          "overlay_text": "मिड-इन्फ्रारेड स्पेक्ट्रोस्कोपी"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "X ray absorption spectroscopy lab",
+      "alternate_search_queries": [
+        "spectroscopy machine science",
+        "laboratory analysis equipment"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "अध्ययन में पाया गया कि चिकनी मिट्टी, दोमट और बलुई जैसी विभिन्न प्रकार की मिट्टियों में कार्बन की संरचना यह तय करती है कि नया कार्बन खनिजों के साथ कैसे जुड़ेगा।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s43247-026-04310-4"
+      ],
+      "shots": [
+        {
+          "shot_id": "s5_shot1",
+          "script_text": "अध्ययन में पाया गया कि चिकनी मिट्टी, दोमट और बलुई जैसी विभिन्न प्रकार की मिट्टियाँ",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Side-by-side comparison of three soil textures: clay, loam, and sand in clear glass containers.",
+          "search_queries": [
+            "clay loam sand soil textures",
+            "different soil types samples",
+            "soil texture comparison"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "sand clay loam dirt",
+            "soil samples varieties"
+          ],
+          "motion": "Slow pan left",
+          "overlay_text": "चिकनी, दोमट और बलुई मिट्टी"
+        },
+        {
+          "shot_id": "s5_shot2",
+          "script_text": "में कार्बन की संरचना यह तय करती है कि नया कार्बन खनिजों के साथ कैसे जुड़ेगा।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Animated micro-level view showing carbon atoms anchoring onto mineral surfaces across different soil types.",
+          "search_queries": [
+            "carbon anchoring to minerals",
+            "soil carbon mineral interaction",
+            "organic carbon bonding animation"
+          ],
+          "preferred_sources": [
+            "Envato Elements",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "mineral carbon bond",
+            "soil particle interaction"
+          ],
+          "motion": "Zoom in to particles",
+          "overlay_text": "खनिजों के साथ कार्बन का जुड़ाव"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "clay loam sand soil textures",
+      "alternate_search_queries": [
+        "different soil types samples",
+        "soil texture comparison"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "शोधकर्ताओं ने देखा कि कम कार्बन सामग्री वाली मिट्टी के छोटे हिस्सों में अधिक ऑक्सीकृत कार्बनिक पदार्थ मौजूद होते हैं।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s43247-026-04310-4"
+      ],
+      "shots": [
+        {
+          "shot_id": "s6_shot1",
+          "script_text": "शोधकर्ताओं ने देखा कि कम कार्बन सामग्री वाली मिट्टी के छोटे हिस्सों में",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Microscopic visualization zooming into fine soil fractions smaller than twenty micrometers.",
+          "search_queries": [
+            "fine soil fractions microscopic",
+            "soil particles micro view",
+            "small soil aggregates"
+          ],
+          "preferred_sources": [
+            "Science Photo Library",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "microscopic dirt particles",
+            "soil fraction zoom"
+          ],
+          "motion": "Zoom in fast",
+          "overlay_text": "कम कार्बन सामग्री वाले हिस्से"
+        },
+        {
+          "shot_id": "s6_shot2",
+          "script_text": "अधिक ऑक्सीकृत कार्बनिक पदार्थ मौजूद होते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Scientific graphic highlighting oxidized organic carbon compounds in soil samples.",
+          "search_queries": [
+            "oxidized organic carbon chemical structure",
+            "soil carbon oxidation graph",
+            "organic matter oxidation chemistry"
+          ],
+          "preferred_sources": [
+            "Nature Portfolio",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "chemical carbon structure diagram",
+            "oxidized carbon molecules"
+          ],
+          "motion": "Subtle zoom in",
+          "overlay_text": "ऑक्सीकृत कार्बनिक पदार्थ"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "fine soil fractions microscopic",
+      "alternate_search_queries": [
+        "soil particles micro view",
+        "small soil aggregates"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "इस खोज से हमें यह समझने में मदद मिलती है कि प्राकृतिक रूप से मिट्टी के भीतर कार्बन किस तरह सुरक्षित रहता है और जलवायु परिवर्तन के दौर में कार्बन चक्र को समझना क्यों इतना जरूरी है।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s43247-026-04310-4"
+      ],
+      "shots": [
+        {
+          "shot_id": "s7_shot1",
+          "script_text": "इस खोज से हमें यह समझने में मदद मिलती है कि प्राकृतिक रूप से मिट्टी के भीतर कार्बन किस तरह सुरक्षित रहता है",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Cinematic drone shot over a lush green forest landscape absorbing carbon under sunlight.",
+          "search_queries": [
+            "forest carbon sequestration drone",
+            "nature carbon cycle landscape",
+            "green forest aerial view"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "forest landscape aerial",
+            "nature carbon absorption"
+          ],
+          "motion": "Slow forward aerial flight",
+          "overlay_text": "प्राकृतिक रूप से सुरक्षित कार्बन"
+        },
+        {
+          "shot_id": "s7_shot2",
+          "script_text": "और जलवायु परिवर्तन के दौर में कार्बन चक्र को समझना क्यों इतना जरूरी है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Animated global carbon cycle diagram linking soil, atmosphere, and climate change indicators.",
+          "search_queries": [
+            "global carbon cycle animation",
+            "climate change earth carbon",
+            "carbon cycle earth science"
+          ],
+          "preferred_sources": [
+            "Envato Elements",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "earth carbon cycle graphic",
+            "climate change animation"
+          ],
+          "motion": "Slow rotation",
+          "overlay_text": "जलवायु परिवर्तन और कार्बन चक्र"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "forest carbon sequestration drone",
+      "alternate_search_queries": [
+        "nature carbon cycle landscape",
+        "green forest aerial view"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "यह स्थापित तथ्य है कि मृदा खनिज कार्बन के स्थिरीकरण में बड़ी भूमिका निभाते हैं और यह नया अध्ययन उस प्रक्रिया को और स्पष्ट करता है।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s43247-026-04310-4"
+      ],
+      "shots": [
+        {
+          "shot_id": "s8_shot1",
+          "script_text": "यह स्थापित तथ्य है कि मृदा खनिज कार्बन के स्थिरीकरण में बड़ी भूमिका निभाते हैं",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Close-up microscopic image showing soil minerals stabilizing carbon compounds.",
+          "search_queries": [
+            "soil mineral stabilization",
+            "carbon sequestration minerals",
+            "soil mineral organic interface"
+          ],
+          "preferred_sources": [
+            "Science Photo Library",
+            "Nature Portfolio"
+          ],
+          "fallback_queries": [
+            "soil mineral microscopic",
+            "carbon stabilization science"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "मृदा खनिज और कार्बन स्थिरीकरण"
+        },
+        {
+          "shot_id": "s8_shot2",
+          "script_text": "और यह नया अध्ययन उस प्रक्रिया को और स्पष्ट करता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Scientific research animation clarifying organic and mineral interactions in soil.",
+          "search_queries": [
+            "soil research process animation",
+            "scientific study soil mechanics",
+            "mineral organic carbon interaction"
+          ],
+          "preferred_sources": [
+            "Envato Elements",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "scientific animation process",
+            "soil carbon study graphic"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "नया वैज्ञानिक अध्ययन"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "soil mineral stabilization",
+      "alternate_search_queries": [
+        "carbon sequestration minerals",
+        "soil mineral organic interface"
+      ]
+    },
+    {
+      "scene_no": 9,
+      "narration_excerpt": "इस तरह की वैज्ञानिक खोजें भविष्य में भूमि प्रबंधन और पर्यावरण संरक्षण के नए रास्ते खोलने में मददगार साबित हो सकती हैं।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s43247-026-04310-4"
+      ],
+      "shots": [
+        {
+          "shot_id": "s9_shot1",
+          "script_text": "इस तरह की वैज्ञानिक खोजें भविष्य में भूमि प्रबंधन",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Modern sustainable agriculture field with smart soil management technology sensors.",
+          "search_queries": [
+            "sustainable land management soil",
+            "smart agriculture soil sensors",
+            "soil conservation farming"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "smart farming sensors soil",
+            "sustainable agriculture field"
+          ],
+          "motion": "Slow tracking shot",
+          "overlay_text": "स्थायी भूमि प्रबंधन"
+        },
+        {
+          "shot_id": "s9_shot2",
+          "script_text": "और पर्यावरण संरक्षण के नए रास्ते खोलने में मददगार साबित हो सकती हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Green lush ecosystem representing environmental conservation and climate action success.",
+          "search_queries": [
+            "environmental conservation ecosystem",
+            "green planet climate action",
+            "ecological health restoration"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Envato Elements"
+          ],
+          "fallback_queries": [
+            "environmental protection nature",
+            "green ecosystem recovery"
+          ],
+          "motion": "Slow zoom out",
+          "overlay_text": "पर्यावरण संरक्षण"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "sustainable land management soil",
+      "alternate_search_queries": [
+        "smart agriculture soil sensors",
+        "soil conservation farming"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "scientific journal research paper",
+    "microscopic soil composition",
+    "clay loam sand soil textures",
+    "oxidized organic carbon chemical structure",
+    "soil mineral stabilization"
+  ],
+  "video_search_queries": [
+    "soil texture macro shot",
+    "scientists in soil lab",
+    "carbon mineral binding animation",
+    "X ray absorption spectroscopy lab",
+    "mid infrared spectroscopy screen",
+    "carbon anchoring to minerals",
+    "fine soil fractions microscopic",
+    "forest carbon sequestration drone",
+    "global carbon cycle animation",
+    "soil research process animation",
+    "sustainable land management soil",
+    "environmental conservation ecosystem"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
