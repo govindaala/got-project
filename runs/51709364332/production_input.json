@@ -1,0 +1,1504 @@
+{
+  "script": {
+    "topic": "अंतरिक्ष में मानव स्टेम कोशिकाओं का अनोखा बदलाव",
+    "title": "अंतरिक्ष की माइक्रोग्रेविटी में कैसे बदल जाती हैं मानव स्टेम कोशिकाएं",
+    "narration": "क्या आप जानते हैं कि अंतरिक्ष के माइक्रोग्रेविटी वातावरण में रहने पर हमारे शरीर की बुनियादी कोशिकाएं किस तरह के अदृश्य बदलाव से गुजरती हैं? हाल ही में चीनी अंतरिक्ष स्टेशन पर किए गए एक नए वैज्ञानिक अध्ययन में इस रहस्य से पर्दा उठाया गया है। शोधकर्ताओं ने मानव प्रेरित बहुआयामी स्टेम कोशिकाओं को तीन आयामी हाइड्रोजेल प्रणाली में रखकर अंतरिक्ष की माइक्रोग्रेविटी मेंसंस्कृतिबद्ध किया। उन्होंने पाया कि अंतरिक्ष की इस अनोखी स्थिति में इन कोशिकाओं ने अधिक छोटे, घने और गोलाकार समूह बना लिए। इसके साथ ही कोशिकाओं के केंद्रक और कोशिकाद्रव्य के बीच की आंतरिक संरचना में भी स्पष्ट बदलाव देखा गया। आणविक और प्रोटीन स्तर पर किए गए विश्लेषण से पता चला कि अंतरिक्ष उड़ान के दौरान कोशिकाओं में बहुआयामी विशेषताओं से जुड़ी गतिविधियां तेज हो गईं। वैज्ञानिकों ने पाया कि कोशिकाओं का यह समूह एक शुरुआती और अधिक बुनियादी प्रतिलेखन कार्यक्रम की तरफ स्थानांतरित हो गया। इस पूरी प्रक्रिया के दौरान कोशिकाओं में कुछ खास आणविक रास्ते भी सक्रिय हो गए। हालांकि यह शोध अभी अंतरिक्ष के सूक्ष्म गुरुत्वाकर्षण में कोशिकाओं की प्रारंभिक प्रतिक्रियाओं को ही उजागर करता है, लेकिन भविष्य में अंतरिक्ष यात्रा के दौरान स्वास्थ्य सुरक्षा और चिकित्सा विज्ञान के लिहाज से इसके परिणाम बेहद महत्वपूर्ण साबित हो सकते हैं।",
+    "caption": "अंतरिक्ष की माइक्रोग्रेविटी में मानव स्टेम कोशिकाओं में हुए हैरान करने वाले बदलाव। जानिए कैसे अंतरिक्ष स्टेशन पर हुए नए शोध ने खोली कोशिकाओं की दुनिया। #SpaceBiology #StemCells #SpaceResearch #ScienceNews #अंतरिक्षविज्ञान #जीवविज्ञान",
+    "hashtags": [
+      "#SpaceBiology",
+      "#StemCells",
+      "#SpaceResearch",
+      "#ScienceNews",
+      "#अतरकषवजञन",
+      "#जववजञन",
+      "#वजञन"
+    ],
+    "seo_keywords": [
+      "मानव स्टेम कोशिकाएं",
+      "अंतरिक्ष माइक्रोग्रेविटी",
+      "चीनी अंतरिक्ष स्टेशन",
+      "कोशिकीय बदलाव",
+      "अंतरिक्ष जीव विज्ञान"
+    ],
+    "source_notes": "Study on human induced pluripotent stem cells cultured aboard the Chinese Space Station under microgravity conditions published in Communications Biology.",
+    "source_urls": [
+      "https://www.nature.com/articles/s42003-026-11429-9"
+    ],
+    "visual_search_queries": [],
+    "science_branch_id": "interdisciplinary_emerging",
+    "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+    "science_subbranch": "अंतरिक्ष जैव विज्ञान",
+    "model_used": "gemini-3.5-flash-lite",
+    "narration_word_count": 206,
+    "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "verdict": "The script is factual, fully supported by the research, appropriately reflects the study's scope without overstating uncertainty, and has coherent Hindi narration with a suitable title and caption.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_recorded": true,
+    "visual_plan": {
+      "topic": "अंतरिक्ष में मानव स्टेम कोशिकाओं का अनोखा बदलाव",
+      "title": "अंतरिक्ष की माइक्रोग्रेविटी में कैसे बदल जाती हैं मानव स्टेम कोशिकाएं",
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "क्या आप जानते हैं कि अंतरिक्ष के माइक्रोग्रेविटी वातावरण में रहने पर हमारे शरीर की बुनियादी कोशिकाएं किस तरह के अदृश्य बदलाव से गुजरती हैं?",
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s42003-026-11429-9"
+          ],
+          "shots": [
+            {
+              "shot_id": "shot_1_1",
+              "script_text": "क्या आप जानते हैं कि अंतरिक्ष के माइक्रोग्रेविटी वातावरण में रहने पर",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Cinematic shot of Earth from space with subtle microgravity float effect",
+              "search_queries": [
+                "earth from space microgravity",
+                "astronaut floating in space station"
+              ],
+              "preferred_sources": [
+                "NASA",
+                "ESA"
+              ],
+              "fallback_queries": [
+                "space station orbit view",
+                "microgravity conceptual animation"
+              ],
+              "motion": "Slow zoom in",
+              "overlay_text": "अंतरिक्ष की माइक्रोग्रेविटी",
+              "image_prompt": "A close vertical 9:16 shot depicting planet Earth rotating slowly in the dark void of space, surrounded by a subtle microgravity float effect with delicate floating dust particles, viewed from a high orbital perspective, foreground showing deep space darkness, midground featuring the vibrant blue and white curvature of Earth with soft atmospheric even explanatory lighting, background showing distant stars against a matte black void, illuminated by even ambient sunlight, rendered in a clean 3D illustrative style with matte surfaces and restrained color palette. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_1_2",
+              "script_text": "हमारे शरीर की बुनियादी कोशिकाएं किस तरह के अदृश्य बदलाव से गुजरती हैं?",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "3D animated human body dissolving into glowing microscopic stem cells",
+              "search_queries": [
+                "glowing human stem cells 3d",
+                "microscopic human cells animation"
+              ],
+              "preferred_sources": [
+                "BioRender",
+                "Scientific Animation"
+              ],
+              "fallback_queries": [
+                "cells under microscope",
+                "cellular biology animation"
+              ],
+              "motion": "Pan right",
+              "overlay_text": "कोशिकाओं में अदृश्य बदलाव",
+              "image_prompt": "A detailed 3D cutaway cross-section view of a human silhouette dissolving into glowing microscopic stem cells in a vertical 9:16 frame, foreground showing transparent human body outlines composed of matte teal lines, midground displaying clusters of luminous spherical stem cells drifting apart, background featuring a clean dark gradient void, illuminated by soft even internal biological glow, rendered in a restrained scientific style with matte textures and no extraneous icons. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "earth from space microgravity",
+          "alternate_search_queries": [
+            "astronaut floating in space station"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "हाल ही में चीनी अंतरिक्ष स्टेशन पर किए गए एक नए वैज्ञानिक अध्ययन में इस रहस्य से पर्दा उठाया गया है।",
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s42003-026-11429-9"
+          ],
+          "shots": [
+            {
+              "shot_id": "shot_2_1",
+              "script_text": "हाल ही में चीनी अंतरिक्ष स्टेशन पर किए गए एक नए वैज्ञानिक अध्ययन",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Exterior view of the Chinese Space Station orbiting Earth",
+              "search_queries": [
+                "chinese space station orbit",
+                "tiangong space station animation"
+              ],
+              "preferred_sources": [
+                "CNSA",
+                "Reuters Space"
+              ],
+              "fallback_queries": [
+                "space station in orbit",
+                "satellite in space"
+              ],
+              "motion": "Orbiting pan",
+              "overlay_text": "चीनी अंतरिक्ष स्टेशन",
+              "image_prompt": "An isometric educational diagram showing the exterior view of a modular space station orbiting Earth in a vertical 9:16 composition, foreground displaying clean orbital trajectory lines, midground showing the detailed matte metallic panels and solar arrays of the Chinese Space Station, background featuring the curved blue horizon of Earth against deep space, illuminated by bright even solar lighting, rendered with matte surfaces and a precise technical color palette. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_2_2",
+              "script_text": "में इस रहस्य से पर्दा उठाया गया है।",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Communications Biology paper screenshot highlighting spaceflight stem cell study",
+              "search_queries": [
+                "communications biology stem cells space",
+                "nature scientific paper layout"
+              ],
+              "preferred_sources": [
+                "Nature Communications Biology"
+              ],
+              "fallback_queries": [
+                "scientific research paper snippet",
+                "biology study article"
+              ],
+              "motion": "Static zoom",
+              "overlay_text": "नया वैज्ञानिक अध्ययन",
+              "image_prompt": "A clean 3D illustrative close-up shot of a scientific research document concept rendered abstractly in a vertical 9:16 frame, foreground showing subtle layered analytical planes, midground displaying glowing abstract graphical representations of spaceflight stem cell studies, background featuring a neutral dark matte surface, illuminated by flat even overhead lighting, designed with restrained matte surfaces and zero readable text or letters. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "chinese space station orbit",
+          "alternate_search_queries": [
+            "tiangong space station animation"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "शोधकर्ताओं ने मानव प्रेरित बहुआयामी स्टेम कोशिकाओं को तीन आयामी हाइड्रोजेल प्रणाली में रखकर अंतरिक्ष की माइक्रोग्रेविटी मेंसंस्कृतिबद्ध किया।",
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s42003-026-11429-9"
+          ],
+          "shots": [
+            {
+              "shot_id": "shot_3_1",
+              "script_text": "शोधकर्ताओं ने मानव प्रेरित बहुआयामी स्टेम कोशिकाओं को",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Microscopic view of human induced pluripotent stem cells in lab culture",
+              "search_queries": [
+                "human induced pluripotent stem cells",
+                "hiPSC cell culture microscope"
+              ],
+              "preferred_sources": [
+                "PubMed Central",
+                "Nature"
+              ],
+              "fallback_queries": [
+                "stem cells laboratory view",
+                "cell culture research"
+              ],
+              "motion": "Gentle zoom",
+              "overlay_text": "मानव स्टेम कोशिकाएं",
+              "image_prompt": "A microscopic view of human induced pluripotent stem cells growing in a laboratory culture dish, framed in a vertical 9:16 aspect ratio, foreground showing translucent cellular culture medium, midground displaying healthy round stem cells clustering evenly on a flat sterile surface, background featuring a soft-focus laboratory incubator interior, illuminated by clean diffuse bright field lighting, rendered in a matte educational scientific style with a restrained color palette. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_3_2",
+              "script_text": "तीन आयामी हाइड्रोजेल प्रणाली में रखकर अंतरिक्ष की माइक्रोग्रेविटी में संस्कृतिबद्ध किया।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "3D hydrogel scaffold structure hosting growing cell cultures",
+              "search_queries": [
+                "3d hydrogel cell culture system",
+                "hydrogel scaffold biomedical animation"
+              ],
+              "preferred_sources": [
+                "Science Direct",
+                "BioRender"
+              ],
+              "fallback_queries": [
+                "hydrogel matrix cellular growth",
+                "3d biomaterial scaffold"
+              ],
+              "motion": "Rotating 3D view",
+              "overlay_text": "3D हाइड्रोजेल प्रणाली",
+              "image_prompt": "An isometric educational diagram of a 3D hydrogel scaffold structure hosting growing cell cultures in a vertical 9:16 view, foreground showing the porous translucent matrix of the hydrogel network, midground displaying spherical stem cells embedded uniformly within the porous scaffold pores, background showing a clean neutral matte backdrop, illuminated by soft even multi-directional studio lighting, rendered with clean matte surfaces and precise geometric forms. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "human induced pluripotent stem cells",
+          "alternate_search_queries": [
+            "hiPSC cell culture microscope"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "उन्होंने पाया कि अंतरिक्ष की इस अनोखी स्थिति में इन कोशिकाओं ने अधिक छोटे, घने और गोलाकार समूह बना लिए।",
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s42003-026-11429-9"
+          ],
+          "shots": [
+            {
+              "shot_id": "shot_4_1",
+              "script_text": "उन्होंने पाया कि अंतरिक्ष की इस अनोखी स्थिति में",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Microgravity laboratory environment simulation inside space station",
+              "search_queries": [
+                "microgravity lab experiment space",
+                "astronaut conducting biology experiment"
+              ],
+              "preferred_sources": [
+                "NASA",
+                "ESA Science"
+              ],
+              "fallback_queries": [
+                "space research laboratory",
+                "zero gravity science"
+              ],
+              "motion": "Pan left",
+              "overlay_text": "अनोखी अंतरिक्ष स्थिति",
+              "image_prompt": "A grounded real-world 3D illustrative scene simulating a microgravity laboratory environment inside a space station module, vertical 9:16 framing, foreground showing matte metallic laboratory equipment floating securely, midground displaying scientific containment units with stable internal lighting, background featuring clean utilitarian space station interior bulkheads, illuminated by even shadowless white panel lighting, rendered with matte surfaces and restrained industrial colors. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_4_2",
+              "script_text": "इन कोशिकाओं ने अधिक छोटे, घने और गोलाकार समूह बना लिए।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Microscopy figure from Communications Biology showing dense spherical cell aggregates",
+              "search_queries": [
+                "spherical cell aggregates microgravity",
+                "stem cell spheroid microscopy nature"
+              ],
+              "preferred_sources": [
+                "Communications Biology"
+              ],
+              "fallback_queries": [
+                "cell spheroids microscope image",
+                "dense cell clusters culture"
+              ],
+              "motion": "Zoom in to clusters",
+              "overlay_text": "घने और गोलाकार समूह",
+              "image_prompt": "A close macro view of dense spherical stem cell aggregates floating in a simulated microgravity fluid drop, vertical 9:16 composition, foreground showing a clear droplet boundary, midground displaying tightly packed, smaller, spherical cell clusters glowing with soft internal teal light, background featuring a clean dark matte microscopic field, illuminated by even diffuse backlighting, rendered in a clean educational 3D style with matte textures. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "microgravity lab experiment space",
+          "alternate_search_queries": [
+            "astronaut conducting biology experiment"
+          ]
+        },
+        {
+          "scene_no": 5,
+          "narration_excerpt": "इसके साथ ही कोशिकाओं के केंद्रक और कोशिकाद्रव्य के बीच की आंतरिक संरचना में भी स्पष्ट बदलाव देखा गया।",
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s42003-026-11429-9"
+          ],
+          "shots": [
+            {
+              "shot_id": "shot_5_1",
+              "script_text": "इसके साथ ही कोशिकाओं के केंद्रक और कोशिकाद्रव्य",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Detailed 3D animation of a eukaryotic cell highlighting nucleus and cytoplasm",
+              "search_queries": [
+                "cell nucleus and cytoplasm 3d animation",
+                "eukaryotic cell structure close up"
+              ],
+              "preferred_sources": [
+                "BioRender",
+                "Nucleus Medical Media"
+              ],
+              "fallback_queries": [
+                "cell anatomy animation",
+                "cellular organelles 3d"
+              ],
+              "motion": "Dynamic camera rotation",
+              "overlay_text": "केंद्रक और कोशिकाद्रव्य",
+              "image_prompt": "A detailed 3D cutaway cross-section of a single eukaryotic cell highlighting the internal nucleus and surrounding cytoplasm, vertical 9:16 framing, foreground showing the outer cell membrane cross-section, midground displaying the prominent spherical nucleus and fluid cytoplasm with internal organelles, background showing a clean neutral dark void, illuminated by soft even internal biological glow, rendered with matte surfaces and precise biological structures. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_5_2",
+              "script_text": "के बीच की आंतरिक संरचना में भी स्पष्ट बदलाव देखा गया।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Confocal microscopy image showing altered nuclear-cytoplasmic organization in space",
+              "search_queries": [
+                "nuclear cytoplasmic organization microscopy",
+                "cell morphology confocal image"
+              ],
+              "preferred_sources": [
+                "Nature Publishing Group",
+                "PubMed"
+              ],
+              "fallback_queries": [
+                "fluorescence microscopy cells",
+                "cellular structural changes"
+              ],
+              "motion": "Static zoom",
+              "overlay_text": "आंतरिक संरचना में बदलाव",
+              "image_prompt": "A microscopic visualization image showing altered nuclear-cytoplasmic organization within stem cells under spaceflight, vertical 9:16 aspect ratio, foreground showing distinct cellular boundaries, midground displaying restructured nuclei with shifted internal density and modified cytoplasmic ratios, background featuring a uniform dark matte scientific backdrop, illuminated by clean even fluorescent-style lighting, rendered in a restrained educational style. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "cell nucleus and cytoplasm 3d animation",
+          "alternate_search_queries": [
+            "eukaryotic cell structure close up"
+          ]
+        },
+        {
+          "scene_no": 6,
+          "narration_excerpt": "आणविक और प्रोटीन स्तर पर किए गए विश्लेषण से पता चला कि अंतरिक्ष उड़ान के दौरान कोशिकाओं में बहुआयामी विशेषताओं से जुड़ी गतिविधियां तेज हो गईं।",
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s42003-026-11429-9"
+          ],
+          "shots": [
+            {
+              "shot_id": "shot_6_1",
+              "script_text": "आणविक और प्रोटीन स्तर पर किए गए विश्लेषण से पता चला",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Molecular analysis and protein expression data visualization graph",
+              "search_queries": [
+                "protein level analysis heatmap bioinformatics",
+                "molecular biology data visualization"
+              ],
+              "preferred_sources": [
+                "Nature",
+                "Science Direct"
+              ],
+              "fallback_queries": [
+                "gene expression heatmap research",
+                "proteomics data chart"
+              ],
+              "motion": "Scrolling vertical pan",
+              "overlay_text": "आणविक और प्रोटीन विश्लेषण",
+              "image_prompt": "An isometric educational diagram visualizing molecular analysis and protein expression data through abstract geometrical graphs, vertical 9:16 layout, foreground showing clean baseline coordinate grids, midground displaying ascending interactive data bars and glowing molecular connection nodes, background featuring a sterile matte grey background, illuminated by flat even analytical lighting, rendered with precise matte surfaces and a restricted technical palette. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_6_2",
+              "script_text": "कि अंतरिक्ष उड़ान के दौरान कोशिकाओं में बहुआयामी विशेषताओं से जुड़ी गतिविधियां तेज हो गईं।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Abstract animation of enhanced pluripotency markers and glowing biological pathways",
+              "search_queries": [
+                "pluripotency markers activation animation",
+                "stem cell pluripotency signaling pathway"
+              ],
+              "preferred_sources": [
+                "BioRender",
+                "Cell Press"
+              ],
+              "fallback_queries": [
+                "cellular signaling pathways glowing",
+                "molecular biology animation"
+              ],
+              "motion": "Fast zoom in",
+              "overlay_text": "सक्रिय हुई बहुआयामी विशेषताएं",
+              "image_prompt": "A dynamic 3D illustrative scene of enhanced pluripotency markers and glowing biological pathways inside a cell, vertical 9:16 framing, foreground showing active signaling pathways as bright linear networks, midground displaying surging waves of bioluminescent biological activity spreading across cellular structures, background featuring a dark matte intracellular matrix, illuminated by soft even internal glow, rendered with clean matte surfaces and no text. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "protein level analysis heatmap bioinformatics",
+          "alternate_search_queries": [
+            "molecular biology data visualization"
+          ]
+        },
+        {
+          "scene_no": 7,
+          "narration_excerpt": "वैज्ञानिकों ने पाया कि कोशिकाओं का यह समूह एक शुरुआती और अधिक बुनियादी प्रतिलेखन कार्यक्रम की तरफ स्थानांतरित हो गया।",
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s42003-026-11429-9"
+          ],
+          "shots": [
+            {
+              "shot_id": "shot_7_1",
+              "script_text": "वैज्ञानिकों ने पाया कि कोशिकाओं का यह समूह",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Microscopic view of stem cell aggregates shifting transcriptional states",
+              "search_queries": [
+                "naïve pluripotency transcriptional program cells",
+                "stem cell genetic transcription animation"
+              ],
+              "preferred_sources": [
+                "Nature Communications",
+                "PubMed"
+              ],
+              "fallback_queries": [
+                "gene transcription process animation",
+                "cellular reprogramming biology"
+              ],
+              "motion": "Slow pan",
+              "overlay_text": "कोशिकाओं का नया समूह",
+              "image_prompt": "A microscopic view of stem cell aggregates shifting transcriptional states in a vertical 9:16 composition, foreground showing individual cells transitioning shape within a tight cluster, midground displaying flowing kinetic changes across the aggregate surface indicating gene expression shifts, background featuring a neutral dark biological fluid gradient, illuminated by even diffuse lighting, rendered in a clean 3D educational style with matte textures. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_7_2",
+              "script_text": "एक शुरुआती और अधिक बुनियादी प्रतिलेखन कार्यक्रम की तरफ स्थानांतरित हो गया।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "RNA sequencing transcriptomic chart showing naïve pluripotency shift",
+              "search_queries": [
+                "transcriptomic analysis chart naíve pluripotency",
+                "rna seq bar plot research paper"
+              ],
+              "preferred_sources": [
+                "Communications Biology"
+              ],
+              "fallback_queries": [
+                "transcriptome profiling graph",
+                "genomic research chart"
+              ],
+              "motion": "Static zoom",
+              "overlay_text": "बुनियादी प्रतिलेखन कार्यक्रम",
+              "image_prompt": "An isometric educational diagram showing an RNA sequencing transcriptomic chart highlighting naïve pluripotency shifts, vertical 9:16 framing, foreground showing orderly parallel gene expression tracks, midground displaying a distinct upward transition curve representing a naïve transcriptional program, background featuring a clean matte scientific surface, illuminated by even flat lighting, rendered with restrained matte colors and zero text or numbers. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "naïve pluripotency transcriptional program cells",
+          "alternate_search_queries": [
+            "stem cell genetic transcription animation"
+          ]
+        },
+        {
+          "scene_no": 8,
+          "narration_excerpt": "इस पूरी प्रक्रिया के दौरान कोशिकाओं में कुछ खास आणविक रास्ते भी सक्रिय हो गए।",
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s42003-026-11429-9"
+          ],
+          "shots": [
+            {
+              "shot_id": "shot_8_1",
+              "script_text": "इस पूरी प्रक्रिया के दौरान कोशिकाओं में",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Cellular signal transduction pathway animation with glowing molecules",
+              "search_queries": [
+                "yap tead4 signaling pathway animation",
+                "cellular molecular pathway active glowing"
+              ],
+              "preferred_sources": [
+                "BioRender",
+                "Nature"
+              ],
+              "fallback_queries": [
+                "signal transduction pathway animation",
+                "molecular interaction cell"
+              ],
+              "motion": "Dynamic zoom",
+              "overlay_text": "सक्रिय आणविक रास्ते",
+              "image_prompt": "A detailed 3D animation of a cellular signal transduction pathway with glowing molecular components, vertical 9:16 view, foreground showing receptor proteins on a cell membrane surface, midground displaying sequential molecular binding interactions passing signals inward through the cytoplasm, background featuring a clean dark intracellular space, illuminated by even soft biological luminescence, rendered with matte surfaces and clean geometry. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_8_2",
+              "script_text": "कुछ खास आणविक रास्ते भी सक्रिय हो गए।",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "YAP and TEAD4 pathway activation diagram from research paper",
+              "search_queries": [
+                "yap tead4 pathway activation diagram",
+                "molecular pathway scientific illustration"
+              ],
+              "preferred_sources": [
+                "Communications Biology"
+              ],
+              "fallback_queries": [
+                "signaling pathway diagram nature",
+                "biochemical pathway chart"
+              ],
+              "motion": "Static zoom",
+              "overlay_text": "YAP और TEAD4 सक्रियता",
+              "image_prompt": "An isometric educational pathway activation diagram showing structured protein interactions, vertical 9:16 framing, foreground showing geometric representations of regulatory proteins, midground displaying interconnected activation nodes representing specific pathways, background featuring a uniform matte dark backdrop, illuminated by clean flat studio lighting, rendered with restrained matte surfaces and no readable letters or labels. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "yap tead4 signaling pathway animation",
+          "alternate_search_queries": [
+            "cellular molecular pathway active glowing"
+          ]
+        },
+        {
+          "scene_no": 9,
+          "narration_excerpt": "हालांकि यह शोध अभी अंतरिक्ष के सूक्ष्म गुरुत्वाकर्षण में कोशिकाओं की प्रारंभिक प्रतिक्रियाओं को ही उजागर करता है, लेकिन भविष्य में अंतरिक्ष यात्रा के दौरान स्वास्थ्य सुरक्षा और चिकित्सा विज्ञान के लिहाज से इसके परिणाम बेहद महत्वपूर्ण साबित हो सकते हैं।",
+          "article_screenshot_collage": [
+            "https://www.nature.com/articles/s42003-026-11429-9"
+          ],
+          "shots": [
+            {
+              "shot_id": "shot_9_1",
+              "script_text": "हालांकि यह शोध अभी अंतरिक्ष के सूक्ष्म गुरुत्वाकर्षण में कोशिकाओं की प्रारंभिक प्रतिक्रियाओं को ही उजागर करता है,",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Astronaut looking out of space station window at Earth, reflecting on future medicine",
+              "search_queries": [
+                "astronaut looking at earth window space station",
+                "future space medicine conceptual video"
+              ],
+              "preferred_sources": [
+                "NASA",
+                "ESA"
+              ],
+              "fallback_queries": [
+                "space exploration future vision",
+                "astronaut in cupola view"
+              ],
+              "motion": "Slow zoom out",
+              "overlay_text": "प्रारंभिक प्रतिक्रियाएं",
+              "image_prompt": "A grounded real-world 3D illustrative scene of a researcher looking out of a large space station observation window toward Earth, vertical 9:16 composition, foreground showing the sleek metallic interior window frame and control consoles, midground displaying the silhouette figure observing the planet, background showing the bright curve of Earth against the starry void, illuminated by soft ambient internal and external light, rendered in a clean matte style. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "shot_9_2",
+              "script_text": "लेकिन भविष्य में अंतरिक्ष यात्रा के दौरान स्वास्थ्य सुरक्षा और चिकित्सा विज्ञान के लिहाज से इसके परिणाम बेहद महत्वपूर्ण साबित हो सकते हैं।",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "Futuristic regenerative medicine and stem cell therapy laboratory animation",
+              "search_queries": [
+                "regenerative medicine stem cell therapy future",
+                "advanced medical laboratory glowing animation"
+              ],
+              "preferred_sources": [
+                "Science News",
+                "BioRender"
+              ],
+              "fallback_queries": [
+                "medical biotechnology animation",
+                "future healthcare science"
+              ],
+              "motion": "Slow forward pan",
+              "overlay_text": "चिकित्सा विज्ञान के लिए महत्व",
+              "image_prompt": "A futuristic regenerative medicine and stem cell therapy laboratory animation in a vertical 9:16 layout, foreground showing advanced automated cell culture bioreactors with matte surfaces, midground displaying clean working bays with glowing biological growth matrices, background featuring a sterile futuristic research facility interior, illuminated by even bright clinical lighting, rendered with clean matte surfaces and a restrained scientific color palette. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "astronaut looking at earth window space station",
+          "alternate_search_queries": [
+            "future space medicine conceptual video"
+          ]
+        }
+      ],
+      "image_search_queries": [
+        "communications biology stem cells space",
+        "spherical cell aggregates microgravity",
+        "nuclear cytoplasmic organization microscopy",
+        "transcriptomic analysis chart naíve pluripotency",
+        "yap tead4 pathway activation diagram"
+      ],
+      "video_search_queries": [
+        "earth from space microgravity",
+        "glowing human stem cells 3d",
+        "chinese space station orbit",
+        "human induced pluripotent stem cells",
+        "3d hydrogel cell culture system",
+        "microgravity lab experiment space",
+        "cell nucleus and cytoplasm 3d animation",
+        "protein level analysis heatmap bioinformatics",
+        "pluripotency markers activation animation",
+        "naïve pluripotency transcriptional program cells",
+        "yap tead4 signaling pathway animation",
+        "astronaut looking at earth window space station",
+        "regenerative medicine stem cell therapy future"
+      ],
+      "fallback_search_queries": [],
+      "model_used": "gemini-3.5-flash-lite",
+      "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Maintain a consistent visual color palette featuring deep space blues, sterile laboratory whites, teal biological accents, and soft grey matte structures. Ensure biological subjects like stem cells, hydrogel scaffolds, and molecular pathways maintain consistent proportions, smooth matte textures, and clear 3D depth across all scenes.",
+      "prompt_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "Structure of active methyl-CoM reductase, Earth’s main methane producer | Nature",
+        "url": "https://www.nature.com/articles/s41586-026-11442-2",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Structure of active methyl-CoM reductase, Earth’s main methane producer | Nature\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# Structure of active methyl-CoM reductase, Earth’s main methane producer\n\n- Christopher J. Ohmer<sup>1, 2</sup>, \n- Macon J. Abernathy<sup>2</sup>, \n- Darya Marchany-Rivera ORCID: orcid.org/0000-0001-5462-4562<sup>2</sup>, \n- David G. Villarreal<sup>1, 3</sup>, \n- Philipp S. Simon ORCID: orcid.org/0000-0002-2859-4475<sup>4</sup>, \n- Artem Lyubimov<sup>2</sup>, \n- Asmit Bhowmick ORCID: orcid.org/0000-0002-6154-6635<sup>4</sup>, \n- Anjali Patwardhan ORCID: orcid.org/0000-0002-9479-220X<sup>1</sup>, \n- Kuntal Chatterjee<sup>4</sup>, \n- Hiroki Makita ORCID: orcid.org/0000-0002-4968-914X<sup>4</sup>, \n- Vandana Tiwari<sup>4, 5, 6</sup>, \n- Medhanjali Dasgupta<sup>4, 7</sup>, \n- Stephen M. Keable<sup>4, 8</sup>, \n- David Mittan-Moreau ORCID: orcid.org/0000-0002-3193-571X<sup>4</sup>, \n- Daniel W. Paley ORCID: orcid.org/0000-0003-1161-5142<sup>4</sup>, \n- Nigel W. Moriarty ORCID: orcid.org/0000-0001-8857-9464<sup>4</sup>, \n- Humberto Sanchez<sup>5</sup>, \n- Daniel J. Rosenberg<sup>5</sup>, \n- Leland B. Gee ORCID: orcid.org/0000-0002-5817-3997<sup>5</sup>, \n- Roberto Alonso-Mori ORCID: orcid.org/0000-0002-5357-0934<sup>5</sup>, \n- Nicholas K. Sauter ORCID: orcid.org/0000-0003-2786-6552<sup>4</sup>, \n- Aaron S. Brewster ORCID: orcid.org/0000-0002-0908-7822<sup>4</sup>, \n- Uwe Bergmann ORCID: orcid.org/0000-0001-5639-166X<sup>9</sup>, \n- Vittal K. Yachandra ORCID: orcid.org/0000-0002-3983-7858<sup>4</sup>, \n- Aina E. Cohen ORCID: orcid.org/0000-000"
+      },
+      {
+        "title": "Endurance and preservation of microbial life based on Mars crustal material during space travel | Communications Earth & Environment",
+        "url": "https://www.nature.com/articles/s43247-026-04294-1",
+        "published_date": "2026-12-21T00:00:00.000Z",
+        "text": "Endurance and preservation of microbial life based on Mars crustal material during space travel | Communications Earth & Environment\n\n- Article\n- Open access\n- Published: 21 December 2026\n\n# Endurance and preservation of microbial life based on Mars crustal material during space travel\n\n- Tetyana Milojevic ORCID: orcid.org/0000-0001-8415-1890<sup>1, 2</sup>, \n- Marie Catherine Sforna<sup>2</sup>, \n- Denise Kölbl<sup>2</sup>, \n- Artem Mashchenko<sup>2</sup>, \n- Frances Westall ORCID: orcid.org/0000-0002-1938-5823<sup>2</sup>, \n- Robert Bruner<sup>3</sup><sup> na1</sup>, \n- Matthew L. Morgan ORCID: orcid.org/0009-0008-2285-1750<sup>4</sup>, \n- Ilse Letofsky-Papst<sup>1, 5</sup>, \n- Claudia Mayrhofer<sup>5</sup>, \n- Harald Fitzek ORCID: orcid.org/0000-0002-1842-3672<sup>5</sup>, \n- Sung Park<sup>6</sup>, \n- Padraic O’Reilly ORCID: orcid.org/0000-0002-7293-5855<sup>6</sup>, \n- Patrick O’Hara<sup>6</sup>, \n- Elke Rabbow<sup>7</sup>, \n- Petra Rettberg ORCID: orcid.org/0000-0003-4439-2395<sup>7</sup>, \n- Hajime Mita ORCID: orcid.org/0000-0003-4434-801X<sup>8</sup> & \n- …\n- Akihiko Yamagishi ORCID: orcid.org/0000-0001-5162-3927<sup>9</sup>\n\n Communications Earth & Environment (2026) Cite this article \n\n## Abstract\n\nThe search for traces of life is the core of Mars exploration missions. Mineral-processing microorganisms may have been predominant on early Mars, but the understanding of their biosignatures in Mars’ extreme conditions is limited. We exposed a microbial life form experimentally designed on the oldest Martian meteorite NWA 7034 composed of the Martian crust, to Mars-like"
+      },
+      {
+        "title": "Spaceflight microgravity promotes naïve pluripotency signatures alongside YAP and TEAD4 activation in 3D hiPSC cultures | Communications Biology",
+        "url": "https://www.nature.com/articles/s42003-026-11429-9",
+        "published_date": "2026-12-22T00:00:00.000Z",
+        "text": "Spaceflight microgravity promotes naïve pluripotency signatures alongside YAP and TEAD4 activation in 3D hiPSC cultures | Communications Biology\n\n- Article\n- Open access\n- Published: 22 December 2026\n\n# Spaceflight microgravity promotes naïve pluripotency signatures alongside YAP and TEAD4 activation in 3D hiPSC cultures\n\n- Chiyuan Ma<sup>1, 2</sup><sup> na1</sup>, \n- Yujuan Xu<sup>2, 3</sup><sup> na1</sup>, \n- Jingtong Xie<sup>2, 4</sup>, \n- Yanbang Wei<sup>2, 3</sup>, \n- Suohao Peng<sup>2</sup>, \n- Kaizheng Liu<sup>5</sup>, \n- Yongfan Men<sup>6</sup>, \n- Yue Xiong<sup>2</sup>, \n- Linjun Wang<sup>7</sup>, \n- Weibo Zheng<sup>7</sup>, \n- Cuixiang Xu<sup>8</sup>, \n- Xianglong Duan<sup>1, 9</sup>, \n- Tianda Li<sup>10</sup> & \n- …\n- Xiaohua Lei ORCID: orcid.org/0000-0001-8095-9008<sup>2, 3, 11</sup>\n\n Communications Biology volume 9, Article number: 1687 (2026) Cite this article \n\n## Abstract\n\nMicrogravity alters cellular states, but how human pluripotent stem cells respond to real spaceflight remains unclear. Here, we culture human induced pluripotent stem cells in a 3D hydrogel system aboard the Chinese Space Station and characterize their morphological and molecular adaptations under microgravity. Spaceflight cells form smaller, denser, and more spherical aggregates with altered nuclear–cytoplasmic organization. Transcriptomic and protein analyses reveal enhanced pluripotency-associated features and a shift toward a naïve-associated transcriptional program while retaining mixed naïve and primed characteristics. Microgravity-associated changes include altered glycolysis and o"
+      },
+      {
+        "title": "Methylome-derived m6-dAMP triggers nucleotide-depleting PUA-Cal+HAD filaments for phage defense | Science",
+        "url": "https://www.science.org/doi/10.1126/science.aeg3532",
+        "published_date": "2026-12-24T00:00:00.000Z",
+        "text": "Methylome-derived m6-dAMP triggers nucleotide-depleting PUA-Cal+HAD filaments for phage defense | Science\n\n# Methylome-derived m<sup>6</sup>-dAMP triggers nucleotide-depleting PUA-Cal+HAD filaments for phage defense\n\nZhiying Zhang https://orcid.org/0000-0002-5690-9796, Yi Wu https://orcid.org/0000-0001-5965-0399, [...] , Yan-Jiun Lee, Gianlucca G. Nicastro https://orcid.org/0000-0002-3133-2441, [...] , Arpita Chakravarti https://orcid.org/0009-0009-3267-8450, Hui Fang https://orcid.org/0009-0005-6160-059X, Daniela Taverner https://orcid.org/0009-0005-2647-6941, Chengliang Liu https://orcid.org/0000-0002-7322-8589, James A. Milton https://orcid.org/0000-0003-4245-5532, [...] , Matthew J. Cooper https://orcid.org/0000-0002-2130-2759, Peter R. Weigele https://orcid.org/0000-0003-3696-4541, L. Aravind https://orcid.org/0000-0003-0771-253X, Dinshaw J. Patel https://orcid.org/0000-0002-9779-7778, and Franklin L. Nobrega https://orcid.org/0000-0002-8238-1083+11 authors +9 authors +4 authors fewer Authors Info & Affiliations\n\nScience 24 Dec 2026 Vol 394, Issue 6831 DOI: 10.1126/science.aeg3532\n\n## Editor’s summary\n\nSome viruses that infect bacteria break down bacterial DNA to recycle its components into new viral genomes. However, this strategy can also expose them. Zhang et al. showed that DNA degradation releases a chemically modified building block that activates a bacterial immune system. In response, proteins assemble into long filaments, activating two enzymes that deplete the nucleotides needed for viral replication. Virus production stops, but the infected bacterium also st"
+      },
+      {
+        "title": "Geographically and temporally explicit patterns of nutrient-mediated coupling between marine N2 fixation and net primary production | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-80111-9",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Geographically and temporally explicit patterns of nutrient-mediated coupling between marine N2 fixation and net primary production | Nature Communications\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# Geographically and temporally explicit patterns of nutrient-mediated coupling between marine N<sub>2</sub> fixation and net primary production\n\n- Mingming Chen ORCID: orcid.org/0009-0002-2189-2485<sup>1, 2</sup>, \n- Yawei Luo ORCID: orcid.org/0000-0001-6106-7901<sup>1, 3</sup>, \n- Xin Sun<sup>2</sup>, \n- Dalin Shi ORCID: orcid.org/0000-0003-4432-1992<sup>1, 3</sup> & \n- …\n- Yao Zhang ORCID: orcid.org/0000-0003-1211-4745<sup>1, 3</sup>\n\n## Abstract\n\nBiological dinitrogen (N<sub>2</sub>) fixation fuels marine net primary production (NPP) in nutrient-depleted waters with new nitrogen, yet their global spatiotemporal coupling remains poorly quantified. Here, we employ machine learning to upscale over 50,000 in situ measurements into global maps of their co-variability. Their coupling is not universal but organized into distinct basin-scale, depth-resolved, and seasonal regimes governed by nutrient supply pathways. Integrated epipelagic N<sub>2</sub> fixation and NPP are mostly decoupled across the Pacific but coupled in the tropical Atlantic. Surface-dominated iron supply in the Atlantic, versus depth-driven supply in the western Pacific, yields a deeper peak in the contribution of N<sub>2</sub> fixation to NPP (f<sub>Nfix</sub>) in the latter, likely enhancing export of N₂ fixation–derived carbon. Shallow-sea hydrothermal fields, near-island and some oligotrophic coa"
+      },
+      {
+        "title": "A eukaryotic-like phospholipid transfer protein conserved in Asgard archaea | Nature Microbiology",
+        "url": "https://www.nature.com/articles/s41564-026-02554-6",
+        "published_date": "2026-12-21T00:00:00.000Z",
+        "text": "A eukaryotic-like phospholipid transfer protein conserved in Asgard archaea | Nature Microbiology\n\n- Article\n- Open access\n- Published: 21 December 2026\n\n# A eukaryotic-like phospholipid transfer protein conserved in Asgard archaea\n\n- Nicolas-Frédéric Lipp ORCID: orcid.org/0000-0001-7963-7415<sup>1</sup><sup> nAff2</sup>, \n- Elida Kocharian ORCID: orcid.org/0009-0005-3375-7418<sup>1</sup> & \n- Itay Budin ORCID: orcid.org/0000-0001-9706-4294<sup>1</sup>\n\n## Abstract\n\nLipid transfer proteins (LTPs) shuttle insoluble phospholipids between membranes and support organelle proliferation in eukaryotes. Cells lacking organelles do not require extensive lipid transport networks, so it is unclear if such machinery evolved during eukaryogenesis. Here we describe a class of phospholipid transporters in Promethearchaeati (Asgard archaea)—the closest archaeal relatives of eukaryotes—that share structural and functional features with eukaryotic LTPs of the steroidogenic acute regulatory protein-related lipid transfer (START)-domain superfamily. Asgard genomes encode three START protein classes (StarAsg1–3) that are conserved across most phyla, though only StarAsg1 has the features required for lipid transfer. StarAsg1 from Lokiarchaeia binds anionic membranes in vitro and in yeast, extracts phospholipids and transfers several phospholipid classes between membranes, similar to eukaryotic START LTPs. Phylogeny suggests eukaryotic LTPs could share ancestry with StarAsg1, while StarAsg2 and 3 gave rise to eukaryotic co-chaperones. Our findings suggest that inter-membrane lipid transport may h"
+      },
+      {
+        "title": "SARS-CoV-2 maturation driven by a mechano-active nucleocapsid–RNA condensate | Nature",
+        "url": "https://www.nature.com/articles/s41586-026-11420-8",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "SARS-CoV-2 maturation driven by a mechano-active nucleocapsid–RNA condensate | Nature\n\n- Article\n- Published: 23 December 2026\n\n# SARS-CoV-2 maturation driven by a mechano-active nucleocapsid–RNA condensate\n\n- Rini Ravindran ORCID: orcid.org/0000-0002-2581-5164<sup>1</sup><sup> na1</sup>, \n- Benjamin Guérin<sup>2</sup><sup> na1</sup>, \n- Ahmad Mahmood<sup>3</sup>, \n- Sherry See Wai Leung<sup>1</sup>, \n- Haytham M. Wahba ORCID: orcid.org/0000-0003-4426-1395<sup>1, 4</sup>, \n- Pierre Dagenais ORCID: orcid.org/0000-0002-6003-6676<sup>1</sup>, \n- Kaushal Baid<sup>5</sup>, \n- Sauhard Shrivastava ORCID: orcid.org/0000-0002-8747-0368<sup>5, 6</sup>, \n- Arkadeb Bhuinya<sup>5, 6</sup>, \n- Sydney Williams ORCID: orcid.org/0009-0000-9615-8811<sup>1</sup>, \n- Alisa Sandolache ORCID: orcid.org/0009-0001-7746-3359<sup>1</sup>, \n- Pascale Legault ORCID: orcid.org/0000-0003-1782-5204<sup>1, 7</sup>, \n- James G. Omichinski ORCID: orcid.org/0000-0002-3543-1914<sup>1</sup>, \n- Arinjay Banerjee ORCID: orcid.org/0000-0002-2821-8357<sup>5, 6, 8, 9, 10</sup>, \n- Paul W. Wiseman ORCID: orcid.org/0000-0002-5732-2858<sup>3, 11</sup>, \n- Adam G. Hendricks ORCID: orcid.org/0000-0003-3635-1577<sup>2</sup> & \n- …\n- Stephen W. Michnick ORCID: orcid.org/0000-0002-9366-6762<sup>1</sup>\n\n## Abstract\n\nThe nucleocapsid (N) protein—the core component of the SARS-CoV-2 virus—binds to the 30-kb viral genomic RNA (vgRNA) to form ribonucleoprotein assemblies that are packaged into membrane-enclosed virions of approximately 100 nm. In addition to viral assembly, the N protein performs other functions, including rol"
+      },
+      {
+        "title": "RNA-templated gene synthesis converges on membrane depolarization for antiviral defense: Cell",
+        "url": "https://www.cell.com/cell/fulltext/S0092-8674(26)01449-2?rss=yes",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "RNA-templated gene synthesis converges on membrane depolarization for antiviral defense: Cell\n\n# RNA-templated gene synthesis converges on membrane depolarization for antiviral defense\n\nMurat Buyukyoruk<sup>1, 2</sup> ∙ Royce A. Wilkinson<sup>1, 2</sup> ∙ Timothy Scott<sup>1</sup> ∙ … ∙ Shishir Pandey<sup>1</sup> ∙ Gavin Jones<sup>1</sup> ∙ Tyler K. Nygaard<sup>1</sup> ∙ Steven Deluca<sup>1</sup> ∙ Blake Wiedenheft<sup>1, 3</sup> Send email to [email protected] (bwiedenheft@gmail.com) … Show more Show less\n\nAffiliations & Notes\n\n1 Department of Microbiology and Cell Biology, Montana State University, Bozeman, MT, 59717, USA\n\n2\n\nThese authors contributed equally\n\n3\n\nLead contact\n\nArticle Info\n\nPublication History:\n\nReceived August 13, 2026; Revised October 15, 2026; Accepted November 24, 2026; Published online December 23, 2026\n\nDOI: 10.1016/j.cell.2026.11.034 External Link Also available on ScienceDirect External Link\n\nCopyright: © 2026 The Author(s). Published by Elsevier Inc.\n\nUser License: Creative Commons Attribution – NonCommercial – NoDerivs (CC BY-NC-ND 4.0) | Elsevier's open access license policy\n\n## Highlights\n\nDRT2 systems encode a diverse class of NEO proteins absent from chromosomal DNA\n\nNEO proteins diversify extensively within and across the DRT2 phylogeny\n\nDiverse NEOs converge on membrane localization and depolarization\n\nNEO-driven depolarization rapidly depletes NTPs and arrests growth\n\n## Summary\n\nDefense-associated reverse transcriptase 2 (DRT2) uses rolling-circle reverse transcription to synthesize protein-coding genes from a non-coding RNA template, re"
+      },
+      {
+        "title": "Deeply sequenced metagenomes and over 1000 draft genomes from the epipelagic to bathypelagic Northeast Pacific Ocean | Scientific Data",
+        "url": "https://www.nature.com/articles/s41597-026-09005-1",
+        "published_date": "2026-12-19T00:00:00.000Z",
+        "text": "Deeply sequenced metagenomes and over 1000 draft genomes from the epipelagic to bathypelagic Northeast Pacific Ocean | Scientific Data\n\n- Data Descriptor\n- Open access\n- Published: 19 December 2026\n\n# Deeply sequenced metagenomes and over 1000 draft genomes from the epipelagic to bathypelagic Northeast Pacific Ocean\n\n- Alexander L. Jaffe<sup>1, 2</sup>, \n- Rebecca S. R. Salcedo<sup>2</sup>, \n- Jasmine J. Lewitton<sup>2</sup> & \n- …\n- Anne E. Dekas ORCID: orcid.org/0000-0001-9548-8413<sup>2</sup>\n\n## Abstract\n\nThe deep ocean water column (>200 meters depth) hosts diverse and active microbial communities that play critical roles in Earth’s biogeochemical cycles. However, this habitat has been massively undersampled compared to shallower depths where sunlight penetrates, as well as benthic features like hydrothermal vents and seeps. In particular, few existing deep-sea datasets provide adequate spatial resolution to study the impact of physical and geochemical gradients on marine microbial communities over both horizontal and vertical spatial scales. Here, we reiterate a deeply-sequenced, spatially-resolved set of 28 water column metagenomes we previously published from a ~300 km horizontal transect off the coast of central California, spanning 50 to 4000 meters depth. We estimate that the deepest portion of the resulting ~1.5 terabases of sequencing data comprises nearly 8% of all shotgun metagenomic sequencing currently available from 1000 meters depth or below, though this comparison was not exhaustive. Additionally, we add over 750 new draft genomes to the ~250 from previo"
+      },
+      {
+        "title": "‘Molecular earthquakes’ ripple through Earth’s main methane-producing enzyme | Nature",
+        "url": "https://www.nature.com/articles/d41586-026-04096-7",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "‘Molecular earthquakes’ ripple through Earth’s main methane-producing enzyme | Nature\n\n- NEWS AND VIEWS\n- 23 December 2026\n\n# ‘Molecular earthquakes’ ripple through Earth’s main methane-producing enzyme\n\n Highly challenging experiments have revealed the structure of an active methane-producing enzyme — and provide a blueprint for studying oxygen-sensitive proteins. \n\nBy\n\n- Sabine Botha<sup>0</sup> & \n- Christina Schmidt<sup>1</sup>\n\n1. Sabine Botha (sbotha@asu.edu)\n\n1. Sabine Botha is in the Department of Physics, Arizona State University, Tempe, Arizona 85287, USA.\n\nView author publications\n\n Search author on: PubMed Google Scholar \n2. Christina Schmidt\n\n1. Christina Schmidt is in the Sample Environment and Characterization Research Laboratory, European XFEL, 22869 Schenefeld, Germany.\n\nView author publications\n\n Search author on: PubMed Google Scholar \n\nThe main enzyme responsible for the biological production of methane is methyl-coenzyme M reductase (MCR). Moreover, in certain microorganisms, MCR catalyses the breakdown of methane, making it a key component of the global cycle of this potent greenhouse gas. Its catalytic activity relies on a nickel ion that is sensitive to oxygen, and this sensitivity has posed a major challenge for structural biologists seeking to determine the structure of the enzyme in an active state. Writing in Nature, Ohmer et al.<sup>1</sup> report just such a structure. Their findings reveal how a change in the oxidation state of the nickel ion results in structural rearrangements throughout MCR, and establish an experimental framework for study"
+      }
+    ],
+    "excluded_recent_topics": [
+      "सुपरकंडक्टर ने तोड़ा तापमान का रिकॉर्ड | physics | https://www.nature.com/articles/s41586-026-11437-z | https://www.nature.com/articles/d41586-026-04102-y",
+      "बन्नू क्षुद्रग्रह के नमूनों में मिले जीवन के शुरुआती संकेत | asteroid bennu polyphosphates | https://www.nature.com/articles/s41550-026-03037-8 | https://www.nature.com/articles/s41586-026-11329-2",
+      "पृथ्वी जैसे रहने योग्य ग्रह की खोज | space-science | https://www.nature.com/articles/s41586-026-11395-6",
+      "कोशिकाओं की छिपी दुनिया का नक्शा बनाने वाला नया कृत्रिम बुद्धिमत्ता मॉडल | biology | https://www.nature.com/articles/d41586-026-04042-7",
+      "पानी के जमने के तापमान पर अतिचालकता | materials-science | https://www.nature.com/articles/s41586-026-11438-y | https://www.nature.com/articles/d41586-026-04102-y | https://www.nature.com/articles/d41586-026-03861-y",
+      "एआई आधारित नया मॉडल कोशिकाओं के भीतर छिपे रासायनिक संकेत करेगा मैप | artificial-intelligence | https://www.nature.com/articles/d41586-026-04042-7",
+      "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | tuberculosis-antibiotic-discovery | https://www.nature.com/news",
+      "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | seawater-electrolysis-hydrogen | https://www.nature.com/articles/s41467-026-80731-1",
+      "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | जैविक पेसमेकर और हृदय रोग उपचार | https://www.nature.com/articles/s41467-026-79370-3",
+      "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | मानव इतिहास में हाथी के शिकार और कटाई के सबसे पुराने साक्ष्य | https://www.nature.com/articles/s41586-026-11386-7",
+      "समुद्र के भीतर कंक्रीट छापने की नई तकनीक | underwater 3d concrete printing | https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/",
+      "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | क्वांटम ऊष्मागतिकी और चक्रीय क्वांटम इंजन | https://www.science.org/doi/10.1126/sciadv.aef9880",
+      "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | रीढ़ की हड्डी की चोट में सेल्यूलर रीप्रोग्रामिंग और न्यूरॉन पुनर्जनन | https://www.nature.com/articles/s41467-026-80038-1",
+      "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | क्वांटम सेंसिंग एमआरआई द्वारा अल्जाइमर मरीजों में न्यूरॉन फायरिंग की पहचान | https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/",
+      "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | मैक्रोस्कोपिक यांत्रिक दोलक में क्वांटम स्क्वीजिंग | https://www.nature.com/articles/s41567-026-03537-4",
+      "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | पेट स्कैन तकनीक द्वारा मानव शरीर में जॉम्बी कोशिकाओं की पहली बार पहचान | https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग से हॉर्मेसिस प्रभाव की खोज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना मस्तिष्क वाले जेनोबॉट्स में याददाश्त और व्यवहारिक बदलाव की खोज | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से कीटों के दिमाग पर असर और जैविक कीट नियंत्रण | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों का सीधा स्थानांतरण और स्टारशिप ट्रांसपोसॉन की खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | 3D बायोलॉजिकल न्यूरल सर्किट और जैविक कंप्यूटिंग | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणितीय ट्रैवलिंग सेल्सपर्सन समस्या को स्लाइम मोल्ड द्वारा हल करने की खोज | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और सामाजिक तनाव का शारीरिक स्वास्थ्य पर प्रभाव | https://www.nature.com/articles/s44271-026-00592-8",
+      "एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला | एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला | https://www.nature.com/articles/s41563-026-02819-9 | https://physics.cornell.edu/news/chemical-clue-leads-custom-ai-model-new-family-superconductors",
+      "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | https://www.nature.com/news",
+      "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | https://www.nature.com/articles/s41467-026-80731-1",
+      "एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता | एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता | https://arxiv.org/abs/2612.24987",
+      "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | https://www.nature.com/articles/s41467-026-79370-3",
+      "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | https://www.nature.com/articles/s41586-026-11386-7",
+      "स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क | स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क | https://link.springer.com/article/10.1007/s42835-026-03023-0",
+      "समुद्र के भीतर कंक्रीट छापने की नई तकनीक | समुद्र के भीतर कंक्रीट छापने की नई तकनीक | https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/",
+      "गेहूं प्रजनन में नई वैज्ञानिक सफलता | गेहूं प्रजनन में नई वैज्ञानिक सफलता | https://www.nature.com/articles/s41477-026-02477-4",
+      "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | https://www.science.org/doi/10.1126/sciadv.aef9880",
+      "नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल | नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल | https://www.nature.com/articles/s41586-026-11358-x",
+      "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | https://www.nature.com/articles/s41467-026-80038-1",
+      "पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट | पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट | https://www.nature.com/articles/s44172-026-00832-z",
+      "इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव | इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव | https://www.nature.com/articles/s41567-026-03508-9",
+      "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/",
+      "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | https://www.nature.com/articles/s41567-026-03537-4",
+      "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | https://www.science.org/doi/full/10.1126/sciadv.adw1292",
+      "अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | https://pmc.ncbi.nlm.nih.gov/articles/PMC13450700/",
+      "शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | https://pmc.ncbi.nlm.nih.gov/articles/PMC13850554/",
+      "खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | https://www.nature.com/articles/s41467-026-80236-x",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | https://www.nature.com/articles/s44271-026-00592-8",
+      "तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | https://www.science.org/doi/10.1126/science.aeg9760 | https://www.nature.com/articles/d41586-026-03983-3",
+      "अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | https://www.nature.com/articles/s41467-026-80657-8",
+      "जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | https://www.nature.com/articles/s41522-026-01194-2",
+      "धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | https://pure.kaist.ac.kr/en/publications/photoelectrocatalytic-plastic-upcycling-for-biocatalytic-cosub2su/",
+      "सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | https://www.nature.com/articles/s41467-026-79967-8",
+      "कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | https://www.nature.com/articles/s41928-026-01755-5",
+      "बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | https://pubmed.ncbi.nlm.nih.gov/43197851/",
+      "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | https://www.nature.com/articles/s41563-026-02805-1",
+      "मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | https://www.pnas.org/doi/full/10.1073/pnas.2610278123",
+      "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | https://www.nature.com/articles/s41467-026-81180-6",
+      "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | https://www.nature.com/articles/s41598-026-80608-9",
+      "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg",
+      "तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | https://www.nature.com/articles/s41550-026-03022-1",
+      "समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | https://www.nature.com/articles/s41467-026-79807-9",
+      "बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | https://www.nature.com/articles/s43588-026-01089-4",
+      "बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/",
+      "मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos",
+      "क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/",
+      "पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | https://www.nature.com/articles/s41467-026-80461-4",
+      "इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | https://www.nature.com/articles/s43588-026-01111-9",
+      "एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | https://www.nature.com/articles/s41592-026-03388-0",
+      "सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | https://www.nature.com/articles/s41467-026-81238-5",
+      "क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | https://pmc.ncbi.nlm.nih.gov/articles/PMC13875322/",
+      "प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | https://www.science.org/doi/10.1126/sciadv.aej6537",
+      "मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/",
+      "पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | https://www.pnas.org/doi/10.1073/pnas.2623677123",
+      "डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | https://www.nature.com/articles/s41467-026-79645-9",
+      "अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | https://www.nature.com/articles/s41467-026-81273-2",
+      "भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | https://www.nature.com/articles/s41591-026-04764-1",
+      "भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | https://www.nature.com/articles/s42003-026-11522-z",
+      "यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | https://www.nature.com/articles/s41538-026-01283-8",
+      "कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | https://sheffield.ac.uk/news/endangered-birds-thrive-nature-boosts-decades-long-new-zealand-reforestation-project",
+      "मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | https://www.science.org/doi/10.1126/sciadv.aef9614",
+      "समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient",
+      "घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | https://www.nature.com/articles/s41467-026-79627-x",
+      "क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज | क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज | https://www.nature.com/articles/s41550-026-03020-3",
+      "चक्रवात के समय लोग कैसे लेते हैं फैसले | चक्रवात के समय लोग कैसे लेते हैं फैसले | https://www.nature.com/articles/s43247-026-04288-z",
+      "टाइटन के वायुमंडल में बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया की नई खोज | टाइटन के वायुमंडल में बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया की नई खोज | https://www.science.org/doi/full/10.1126/sciadv.aec6421",
+      "दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग | दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग | https://www.nature.com/articles/s41593-026-02521-8",
+      "बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण | बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण | https://arxiv.org/abs/2612.34333",
+      "पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम | पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम | https://www.nature.com/articles/s41598-026-84643-4",
+      "नई जगहों पर कैसे काम करता है हमारा दिमाग, वैज्ञानिकों ने खोजा न्यूरॉन्स का राज | नई जगहों पर कैसे काम करता है हमारा दिमाग, वैज्ञानिकों ने खोजा न्यूरॉन्स का राज | https://www.nature.com/articles/s41467-026-81288-9",
+      "जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव | जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव | https://www.nature.com/articles/s41558-026-02824-5",
+      "क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ? | क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ? | https://www.nature.com/articles/s42256-026-01360-3",
+      "टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु | टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु | https://pmc.ncbi.nlm.nih.gov/articles/PMC13885342/",
+      "याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक | याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक | https://www.nature.com/articles/s41538-026-01315-3",
+      "राजनीतिक झुकाव कैसे बदलता है जानकारी खोजने का तरीका | राजनीतिक झुकाव कैसे बदलता है जानकारी खोजने का तरीका | https://www.nature.com/articles/s44271-026-00589-3",
+      "तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज | तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज | https://arxiv.org/abs/2612.00026",
+      "गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज | गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज | https://www.nature.com/articles/s41467-026-80393-z",
+      "प्लैज्मा ऊर्जा को सुरक्षित रखने के लिए एंटीना में फराडे शील्ड का नया डिजाइन | प्लैज्मा ऊर्जा को सुरक्षित रखने के लिए एंटीना में फराडे शील्ड का नया डिजाइन | https://arxiv.org/abs/2612.39209v1",
+      "मस्तिष्क की चोट के बाद नींद और जागने की दक्षता का नया राज | मस्तिष्क की चोट के बाद नींद और जागने की दक्षता का नया राज | https://www.nature.com/articles/s41598-026-85567-9"
+    ],
+    "selected_branch": {
+      "science_branch_id": "interdisciplinary_emerging",
+      "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+      "science_subbranch_group": "planetary_frontiers",
+      "science_subbranch": "अंतरिक्ष जैव विज्ञान"
+    },
+    "model_review": {
+      "supported_findings": [
+        "Human induced pluripotent stem cells cultured in a 3D hydrogel system aboard the Chinese Space Station form smaller, denser, and more spherical aggregates with altered nuclear-cytoplasmic organization under spaceflight microgravity (https://www.nature.com/articles/s42003-026-11429-9, 2026-12-22).",
+        "Transcriptomic and protein analyses of human induced pluripotent stem cells in spaceflight reveal enhanced pluripotency-associated features and a shift toward a naïve-associated transcriptional program alongside YAP and TEAD4 activation (https://www.nature.com/articles/s42003-026-11429-9, 2026-12-22)."
+      ],
+      "uncertain_or_unverified": [
+        "The broader phenotypic stability and long-term viability of human induced pluripotent stem cells beyond the specific 3D hydrogel conditions tested during spaceflight remain unverified by the supplied text."
+      ],
+      "source_quality_notes": [
+        "The source is an open-access peer-reviewed article published in Communications Biology (Nature Portfolio) on December 22, 2026.",
+        "The evidence is limited to transcriptomic, protein, and morphological characterizations of 3D hiPSC cultures under specific spaceflight conditions."
+      ],
+      "contradictions": [],
+      "safe_topic_angle": "Analysis of cellular adaptations, morphological changes, and transcriptional shifts in human induced pluripotent stem cells under spaceflight microgravity based on recent space station culture experiments.",
+      "model_used": "gemini-3.5-flash-lite"
+    }
+  },
+  "visual_plan": {
+    "topic": "अंतरिक्ष में मानव स्टेम कोशिकाओं का अनोखा बदलाव",
+    "title": "अंतरिक्ष की माइक्रोग्रेविटी में कैसे बदल जाती हैं मानव स्टेम कोशिकाएं",
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "क्या आप जानते हैं कि अंतरिक्ष के माइक्रोग्रेविटी वातावरण में रहने पर हमारे शरीर की बुनियादी कोशिकाएं किस तरह के अदृश्य बदलाव से गुजरती हैं?",
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s42003-026-11429-9"
+        ],
+        "shots": [
+          {
+            "shot_id": "shot_1_1",
+            "script_text": "क्या आप जानते हैं कि अंतरिक्ष के माइक्रोग्रेविटी वातावरण में रहने पर",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Cinematic shot of Earth from space with subtle microgravity float effect",
+            "search_queries": [
+              "earth from space microgravity",
+              "astronaut floating in space station"
+            ],
+            "preferred_sources": [
+              "NASA",
+              "ESA"
+            ],
+            "fallback_queries": [
+              "space station orbit view",
+              "microgravity conceptual animation"
+            ],
+            "motion": "Slow zoom in",
+            "overlay_text": "अंतरिक्ष की माइक्रोग्रेविटी",
+            "image_prompt": "A close vertical 9:16 shot depicting planet Earth rotating slowly in the dark void of space, surrounded by a subtle microgravity float effect with delicate floating dust particles, viewed from a high orbital perspective, foreground showing deep space darkness, midground featuring the vibrant blue and white curvature of Earth with soft atmospheric even explanatory lighting, background showing distant stars against a matte black void, illuminated by even ambient sunlight, rendered in a clean 3D illustrative style with matte surfaces and restrained color palette. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_1_2",
+            "script_text": "हमारे शरीर की बुनियादी कोशिकाएं किस तरह के अदृश्य बदलाव से गुजरती हैं?",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "3D animated human body dissolving into glowing microscopic stem cells",
+            "search_queries": [
+              "glowing human stem cells 3d",
+              "microscopic human cells animation"
+            ],
+            "preferred_sources": [
+              "BioRender",
+              "Scientific Animation"
+            ],
+            "fallback_queries": [
+              "cells under microscope",
+              "cellular biology animation"
+            ],
+            "motion": "Pan right",
+            "overlay_text": "कोशिकाओं में अदृश्य बदलाव",
+            "image_prompt": "A detailed 3D cutaway cross-section view of a human silhouette dissolving into glowing microscopic stem cells in a vertical 9:16 frame, foreground showing transparent human body outlines composed of matte teal lines, midground displaying clusters of luminous spherical stem cells drifting apart, background featuring a clean dark gradient void, illuminated by soft even internal biological glow, rendered in a restrained scientific style with matte textures and no extraneous icons. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "earth from space microgravity",
+        "alternate_search_queries": [
+          "astronaut floating in space station"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "हाल ही में चीनी अंतरिक्ष स्टेशन पर किए गए एक नए वैज्ञानिक अध्ययन में इस रहस्य से पर्दा उठाया गया है।",
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s42003-026-11429-9"
+        ],
+        "shots": [
+          {
+            "shot_id": "shot_2_1",
+            "script_text": "हाल ही में चीनी अंतरिक्ष स्टेशन पर किए गए एक नए वैज्ञानिक अध्ययन",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Exterior view of the Chinese Space Station orbiting Earth",
+            "search_queries": [
+              "chinese space station orbit",
+              "tiangong space station animation"
+            ],
+            "preferred_sources": [
+              "CNSA",
+              "Reuters Space"
+            ],
+            "fallback_queries": [
+              "space station in orbit",
+              "satellite in space"
+            ],
+            "motion": "Orbiting pan",
+            "overlay_text": "चीनी अंतरिक्ष स्टेशन",
+            "image_prompt": "An isometric educational diagram showing the exterior view of a modular space station orbiting Earth in a vertical 9:16 composition, foreground displaying clean orbital trajectory lines, midground showing the detailed matte metallic panels and solar arrays of the Chinese Space Station, background featuring the curved blue horizon of Earth against deep space, illuminated by bright even solar lighting, rendered with matte surfaces and a precise technical color palette. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_2_2",
+            "script_text": "में इस रहस्य से पर्दा उठाया गया है।",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Communications Biology paper screenshot highlighting spaceflight stem cell study",
+            "search_queries": [
+              "communications biology stem cells space",
+              "nature scientific paper layout"
+            ],
+            "preferred_sources": [
+              "Nature Communications Biology"
+            ],
+            "fallback_queries": [
+              "scientific research paper snippet",
+              "biology study article"
+            ],
+            "motion": "Static zoom",
+            "overlay_text": "नया वैज्ञानिक अध्ययन",
+            "image_prompt": "A clean 3D illustrative close-up shot of a scientific research document concept rendered abstractly in a vertical 9:16 frame, foreground showing subtle layered analytical planes, midground displaying glowing abstract graphical representations of spaceflight stem cell studies, background featuring a neutral dark matte surface, illuminated by flat even overhead lighting, designed with restrained matte surfaces and zero readable text or letters. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "chinese space station orbit",
+        "alternate_search_queries": [
+          "tiangong space station animation"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "शोधकर्ताओं ने मानव प्रेरित बहुआयामी स्टेम कोशिकाओं को तीन आयामी हाइड्रोजेल प्रणाली में रखकर अंतरिक्ष की माइक्रोग्रेविटी मेंसंस्कृतिबद्ध किया।",
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s42003-026-11429-9"
+        ],
+        "shots": [
+          {
+            "shot_id": "shot_3_1",
+            "script_text": "शोधकर्ताओं ने मानव प्रेरित बहुआयामी स्टेम कोशिकाओं को",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Microscopic view of human induced pluripotent stem cells in lab culture",
+            "search_queries": [
+              "human induced pluripotent stem cells",
+              "hiPSC cell culture microscope"
+            ],
+            "preferred_sources": [
+              "PubMed Central",
+              "Nature"
+            ],
+            "fallback_queries": [
+              "stem cells laboratory view",
+              "cell culture research"
+            ],
+            "motion": "Gentle zoom",
+            "overlay_text": "मानव स्टेम कोशिकाएं",
+            "image_prompt": "A microscopic view of human induced pluripotent stem cells growing in a laboratory culture dish, framed in a vertical 9:16 aspect ratio, foreground showing translucent cellular culture medium, midground displaying healthy round stem cells clustering evenly on a flat sterile surface, background featuring a soft-focus laboratory incubator interior, illuminated by clean diffuse bright field lighting, rendered in a matte educational scientific style with a restrained color palette. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_3_2",
+            "script_text": "तीन आयामी हाइड्रोजेल प्रणाली में रखकर अंतरिक्ष की माइक्रोग्रेविटी में संस्कृतिबद्ध किया।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "3D hydrogel scaffold structure hosting growing cell cultures",
+            "search_queries": [
+              "3d hydrogel cell culture system",
+              "hydrogel scaffold biomedical animation"
+            ],
+            "preferred_sources": [
+              "Science Direct",
+              "BioRender"
+            ],
+            "fallback_queries": [
+              "hydrogel matrix cellular growth",
+              "3d biomaterial scaffold"
+            ],
+            "motion": "Rotating 3D view",
+            "overlay_text": "3D हाइड्रोजेल प्रणाली",
+            "image_prompt": "An isometric educational diagram of a 3D hydrogel scaffold structure hosting growing cell cultures in a vertical 9:16 view, foreground showing the porous translucent matrix of the hydrogel network, midground displaying spherical stem cells embedded uniformly within the porous scaffold pores, background showing a clean neutral matte backdrop, illuminated by soft even multi-directional studio lighting, rendered with clean matte surfaces and precise geometric forms. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "human induced pluripotent stem cells",
+        "alternate_search_queries": [
+          "hiPSC cell culture microscope"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "उन्होंने पाया कि अंतरिक्ष की इस अनोखी स्थिति में इन कोशिकाओं ने अधिक छोटे, घने और गोलाकार समूह बना लिए।",
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s42003-026-11429-9"
+        ],
+        "shots": [
+          {
+            "shot_id": "shot_4_1",
+            "script_text": "उन्होंने पाया कि अंतरिक्ष की इस अनोखी स्थिति में",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Microgravity laboratory environment simulation inside space station",
+            "search_queries": [
+              "microgravity lab experiment space",
+              "astronaut conducting biology experiment"
+            ],
+            "preferred_sources": [
+              "NASA",
+              "ESA Science"
+            ],
+            "fallback_queries": [
+              "space research laboratory",
+              "zero gravity science"
+            ],
+            "motion": "Pan left",
+            "overlay_text": "अनोखी अंतरिक्ष स्थिति",
+            "image_prompt": "A grounded real-world 3D illustrative scene simulating a microgravity laboratory environment inside a space station module, vertical 9:16 framing, foreground showing matte metallic laboratory equipment floating securely, midground displaying scientific containment units with stable internal lighting, background featuring clean utilitarian space station interior bulkheads, illuminated by even shadowless white panel lighting, rendered with matte surfaces and restrained industrial colors. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_4_2",
+            "script_text": "इन कोशिकाओं ने अधिक छोटे, घने और गोलाकार समूह बना लिए।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Microscopy figure from Communications Biology showing dense spherical cell aggregates",
+            "search_queries": [
+              "spherical cell aggregates microgravity",
+              "stem cell spheroid microscopy nature"
+            ],
+            "preferred_sources": [
+              "Communications Biology"
+            ],
+            "fallback_queries": [
+              "cell spheroids microscope image",
+              "dense cell clusters culture"
+            ],
+            "motion": "Zoom in to clusters",
+            "overlay_text": "घने और गोलाकार समूह",
+            "image_prompt": "A close macro view of dense spherical stem cell aggregates floating in a simulated microgravity fluid drop, vertical 9:16 composition, foreground showing a clear droplet boundary, midground displaying tightly packed, smaller, spherical cell clusters glowing with soft internal teal light, background featuring a clean dark matte microscopic field, illuminated by even diffuse backlighting, rendered in a clean educational 3D style with matte textures. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "microgravity lab experiment space",
+        "alternate_search_queries": [
+          "astronaut conducting biology experiment"
+        ]
+      },
+      {
+        "scene_no": 5,
+        "narration_excerpt": "इसके साथ ही कोशिकाओं के केंद्रक और कोशिकाद्रव्य के बीच की आंतरिक संरचना में भी स्पष्ट बदलाव देखा गया।",
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s42003-026-11429-9"
+        ],
+        "shots": [
+          {
+            "shot_id": "shot_5_1",
+            "script_text": "इसके साथ ही कोशिकाओं के केंद्रक और कोशिकाद्रव्य",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Detailed 3D animation of a eukaryotic cell highlighting nucleus and cytoplasm",
+            "search_queries": [
+              "cell nucleus and cytoplasm 3d animation",
+              "eukaryotic cell structure close up"
+            ],
+            "preferred_sources": [
+              "BioRender",
+              "Nucleus Medical Media"
+            ],
+            "fallback_queries": [
+              "cell anatomy animation",
+              "cellular organelles 3d"
+            ],
+            "motion": "Dynamic camera rotation",
+            "overlay_text": "केंद्रक और कोशिकाद्रव्य",
+            "image_prompt": "A detailed 3D cutaway cross-section of a single eukaryotic cell highlighting the internal nucleus and surrounding cytoplasm, vertical 9:16 framing, foreground showing the outer cell membrane cross-section, midground displaying the prominent spherical nucleus and fluid cytoplasm with internal organelles, background showing a clean neutral dark void, illuminated by soft even internal biological glow, rendered with matte surfaces and precise biological structures. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_5_2",
+            "script_text": "के बीच की आंतरिक संरचना में भी स्पष्ट बदलाव देखा गया।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Confocal microscopy image showing altered nuclear-cytoplasmic organization in space",
+            "search_queries": [
+              "nuclear cytoplasmic organization microscopy",
+              "cell morphology confocal image"
+            ],
+            "preferred_sources": [
+              "Nature Publishing Group",
+              "PubMed"
+            ],
+            "fallback_queries": [
+              "fluorescence microscopy cells",
+              "cellular structural changes"
+            ],
+            "motion": "Static zoom",
+            "overlay_text": "आंतरिक संरचना में बदलाव",
+            "image_prompt": "A microscopic visualization image showing altered nuclear-cytoplasmic organization within stem cells under spaceflight, vertical 9:16 aspect ratio, foreground showing distinct cellular boundaries, midground displaying restructured nuclei with shifted internal density and modified cytoplasmic ratios, background featuring a uniform dark matte scientific backdrop, illuminated by clean even fluorescent-style lighting, rendered in a restrained educational style. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "cell nucleus and cytoplasm 3d animation",
+        "alternate_search_queries": [
+          "eukaryotic cell structure close up"
+        ]
+      },
+      {
+        "scene_no": 6,
+        "narration_excerpt": "आणविक और प्रोटीन स्तर पर किए गए विश्लेषण से पता चला कि अंतरिक्ष उड़ान के दौरान कोशिकाओं में बहुआयामी विशेषताओं से जुड़ी गतिविधियां तेज हो गईं।",
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s42003-026-11429-9"
+        ],
+        "shots": [
+          {
+            "shot_id": "shot_6_1",
+            "script_text": "आणविक और प्रोटीन स्तर पर किए गए विश्लेषण से पता चला",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Molecular analysis and protein expression data visualization graph",
+            "search_queries": [
+              "protein level analysis heatmap bioinformatics",
+              "molecular biology data visualization"
+            ],
+            "preferred_sources": [
+              "Nature",
+              "Science Direct"
+            ],
+            "fallback_queries": [
+              "gene expression heatmap research",
+              "proteomics data chart"
+            ],
+            "motion": "Scrolling vertical pan",
+            "overlay_text": "आणविक और प्रोटीन विश्लेषण",
+            "image_prompt": "An isometric educational diagram visualizing molecular analysis and protein expression data through abstract geometrical graphs, vertical 9:16 layout, foreground showing clean baseline coordinate grids, midground displaying ascending interactive data bars and glowing molecular connection nodes, background featuring a sterile matte grey background, illuminated by flat even analytical lighting, rendered with precise matte surfaces and a restricted technical palette. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_6_2",
+            "script_text": "कि अंतरिक्ष उड़ान के दौरान कोशिकाओं में बहुआयामी विशेषताओं से जुड़ी गतिविधियां तेज हो गईं।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Abstract animation of enhanced pluripotency markers and glowing biological pathways",
+            "search_queries": [
+              "pluripotency markers activation animation",
+              "stem cell pluripotency signaling pathway"
+            ],
+            "preferred_sources": [
+              "BioRender",
+              "Cell Press"
+            ],
+            "fallback_queries": [
+              "cellular signaling pathways glowing",
+              "molecular biology animation"
+            ],
+            "motion": "Fast zoom in",
+            "overlay_text": "सक्रिय हुई बहुआयामी विशेषताएं",
+            "image_prompt": "A dynamic 3D illustrative scene of enhanced pluripotency markers and glowing biological pathways inside a cell, vertical 9:16 framing, foreground showing active signaling pathways as bright linear networks, midground displaying surging waves of bioluminescent biological activity spreading across cellular structures, background featuring a dark matte intracellular matrix, illuminated by soft even internal glow, rendered with clean matte surfaces and no text. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "protein level analysis heatmap bioinformatics",
+        "alternate_search_queries": [
+          "molecular biology data visualization"
+        ]
+      },
+      {
+        "scene_no": 7,
+        "narration_excerpt": "वैज्ञानिकों ने पाया कि कोशिकाओं का यह समूह एक शुरुआती और अधिक बुनियादी प्रतिलेखन कार्यक्रम की तरफ स्थानांतरित हो गया।",
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s42003-026-11429-9"
+        ],
+        "shots": [
+          {
+            "shot_id": "shot_7_1",
+            "script_text": "वैज्ञानिकों ने पाया कि कोशिकाओं का यह समूह",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Microscopic view of stem cell aggregates shifting transcriptional states",
+            "search_queries": [
+              "naïve pluripotency transcriptional program cells",
+              "stem cell genetic transcription animation"
+            ],
+            "preferred_sources": [
+              "Nature Communications",
+              "PubMed"
+            ],
+            "fallback_queries": [
+              "gene transcription process animation",
+              "cellular reprogramming biology"
+            ],
+            "motion": "Slow pan",
+            "overlay_text": "कोशिकाओं का नया समूह",
+            "image_prompt": "A microscopic view of stem cell aggregates shifting transcriptional states in a vertical 9:16 composition, foreground showing individual cells transitioning shape within a tight cluster, midground displaying flowing kinetic changes across the aggregate surface indicating gene expression shifts, background featuring a neutral dark biological fluid gradient, illuminated by even diffuse lighting, rendered in a clean 3D educational style with matte textures. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_7_2",
+            "script_text": "एक शुरुआती और अधिक बुनियादी प्रतिलेखन कार्यक्रम की तरफ स्थानांतरित हो गया।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "RNA sequencing transcriptomic chart showing naïve pluripotency shift",
+            "search_queries": [
+              "transcriptomic analysis chart naíve pluripotency",
+              "rna seq bar plot research paper"
+            ],
+            "preferred_sources": [
+              "Communications Biology"
+            ],
+            "fallback_queries": [
+              "transcriptome profiling graph",
+              "genomic research chart"
+            ],
+            "motion": "Static zoom",
+            "overlay_text": "बुनियादी प्रतिलेखन कार्यक्रम",
+            "image_prompt": "An isometric educational diagram showing an RNA sequencing transcriptomic chart highlighting naïve pluripotency shifts, vertical 9:16 framing, foreground showing orderly parallel gene expression tracks, midground displaying a distinct upward transition curve representing a naïve transcriptional program, background featuring a clean matte scientific surface, illuminated by even flat lighting, rendered with restrained matte colors and zero text or numbers. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "naïve pluripotency transcriptional program cells",
+        "alternate_search_queries": [
+          "stem cell genetic transcription animation"
+        ]
+      },
+      {
+        "scene_no": 8,
+        "narration_excerpt": "इस पूरी प्रक्रिया के दौरान कोशिकाओं में कुछ खास आणविक रास्ते भी सक्रिय हो गए।",
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s42003-026-11429-9"
+        ],
+        "shots": [
+          {
+            "shot_id": "shot_8_1",
+            "script_text": "इस पूरी प्रक्रिया के दौरान कोशिकाओं में",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Cellular signal transduction pathway animation with glowing molecules",
+            "search_queries": [
+              "yap tead4 signaling pathway animation",
+              "cellular molecular pathway active glowing"
+            ],
+            "preferred_sources": [
+              "BioRender",
+              "Nature"
+            ],
+            "fallback_queries": [
+              "signal transduction pathway animation",
+              "molecular interaction cell"
+            ],
+            "motion": "Dynamic zoom",
+            "overlay_text": "सक्रिय आणविक रास्ते",
+            "image_prompt": "A detailed 3D animation of a cellular signal transduction pathway with glowing molecular components, vertical 9:16 view, foreground showing receptor proteins on a cell membrane surface, midground displaying sequential molecular binding interactions passing signals inward through the cytoplasm, background featuring a clean dark intracellular space, illuminated by even soft biological luminescence, rendered with matte surfaces and clean geometry. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_8_2",
+            "script_text": "कुछ खास आणविक रास्ते भी सक्रिय हो गए।",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "YAP and TEAD4 pathway activation diagram from research paper",
+            "search_queries": [
+              "yap tead4 pathway activation diagram",
+              "molecular pathway scientific illustration"
+            ],
+            "preferred_sources": [
+              "Communications Biology"
+            ],
+            "fallback_queries": [
+              "signaling pathway diagram nature",
+              "biochemical pathway chart"
+            ],
+            "motion": "Static zoom",
+            "overlay_text": "YAP और TEAD4 सक्रियता",
+            "image_prompt": "An isometric educational pathway activation diagram showing structured protein interactions, vertical 9:16 framing, foreground showing geometric representations of regulatory proteins, midground displaying interconnected activation nodes representing specific pathways, background featuring a uniform matte dark backdrop, illuminated by clean flat studio lighting, rendered with restrained matte surfaces and no readable letters or labels. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "yap tead4 signaling pathway animation",
+        "alternate_search_queries": [
+          "cellular molecular pathway active glowing"
+        ]
+      },
+      {
+        "scene_no": 9,
+        "narration_excerpt": "हालांकि यह शोध अभी अंतरिक्ष के सूक्ष्म गुरुत्वाकर्षण में कोशिकाओं की प्रारंभिक प्रतिक्रियाओं को ही उजागर करता है, लेकिन भविष्य में अंतरिक्ष यात्रा के दौरान स्वास्थ्य सुरक्षा और चिकित्सा विज्ञान के लिहाज से इसके परिणाम बेहद महत्वपूर्ण साबित हो सकते हैं।",
+        "article_screenshot_collage": [
+          "https://www.nature.com/articles/s42003-026-11429-9"
+        ],
+        "shots": [
+          {
+            "shot_id": "shot_9_1",
+            "script_text": "हालांकि यह शोध अभी अंतरिक्ष के सूक्ष्म गुरुत्वाकर्षण में कोशिकाओं की प्रारंभिक प्रतिक्रियाओं को ही उजागर करता है,",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Astronaut looking out of space station window at Earth, reflecting on future medicine",
+            "search_queries": [
+              "astronaut looking at earth window space station",
+              "future space medicine conceptual video"
+            ],
+            "preferred_sources": [
+              "NASA",
+              "ESA"
+            ],
+            "fallback_queries": [
+              "space exploration future vision",
+              "astronaut in cupola view"
+            ],
+            "motion": "Slow zoom out",
+            "overlay_text": "प्रारंभिक प्रतिक्रियाएं",
+            "image_prompt": "A grounded real-world 3D illustrative scene of a researcher looking out of a large space station observation window toward Earth, vertical 9:16 composition, foreground showing the sleek metallic interior window frame and control consoles, midground displaying the silhouette figure observing the planet, background showing the bright curve of Earth against the starry void, illuminated by soft ambient internal and external light, rendered in a clean matte style. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "shot_9_2",
+            "script_text": "लेकिन भविष्य में अंतरिक्ष यात्रा के दौरान स्वास्थ्य सुरक्षा और चिकित्सा विज्ञान के लिहाज से इसके परिणाम बेहद महत्वपूर्ण साबित हो सकते हैं।",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "Futuristic regenerative medicine and stem cell therapy laboratory animation",
+            "search_queries": [
+              "regenerative medicine stem cell therapy future",
+              "advanced medical laboratory glowing animation"
+            ],
+            "preferred_sources": [
+              "Science News",
+              "BioRender"
+            ],
+            "fallback_queries": [
+              "medical biotechnology animation",
+              "future healthcare science"
+            ],
+            "motion": "Slow forward pan",
+            "overlay_text": "चिकित्सा विज्ञान के लिए महत्व",
+            "image_prompt": "A futuristic regenerative medicine and stem cell therapy laboratory animation in a vertical 9:16 layout, foreground showing advanced automated cell culture bioreactors with matte surfaces, midground displaying clean working bays with glowing biological growth matrices, background featuring a sterile futuristic research facility interior, illuminated by even bright clinical lighting, rendered with clean matte surfaces and a restrained scientific color palette. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "astronaut looking at earth window space station",
+        "alternate_search_queries": [
+          "future space medicine conceptual video"
+        ]
+      }
+    ],
+    "image_search_queries": [
+      "communications biology stem cells space",
+      "spherical cell aggregates microgravity",
+      "nuclear cytoplasmic organization microscopy",
+      "transcriptomic analysis chart naíve pluripotency",
+      "yap tead4 pathway activation diagram"
+    ],
+    "video_search_queries": [
+      "earth from space microgravity",
+      "glowing human stem cells 3d",
+      "chinese space station orbit",
+      "human induced pluripotent stem cells",
+      "3d hydrogel cell culture system",
+      "microgravity lab experiment space",
+      "cell nucleus and cytoplasm 3d animation",
+      "protein level analysis heatmap bioinformatics",
+      "pluripotency markers activation animation",
+      "naïve pluripotency transcriptional program cells",
+      "yap tead4 signaling pathway animation",
+      "astronaut looking at earth window space station",
+      "regenerative medicine stem cell therapy future"
+    ],
+    "fallback_search_queries": [],
+    "model_used": "gemini-3.5-flash-lite",
+    "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Maintain a consistent visual color palette featuring deep space blues, sterile laboratory whites, teal biological accents, and soft grey matte structures. Ensure biological subjects like stem cells, hydrogel scaffolds, and molecular pathways maintain consistent proportions, smooth matte textures, and clear 3D depth across all scenes.",
+    "prompt_model": "gemini-3.5-flash-lite"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "shot_1_1",
+      "image_prompt": "A close vertical 9:16 shot depicting planet Earth rotating slowly in the dark void of space, surrounded by a subtle microgravity float effect with delicate floating dust particles, viewed from a high orbital perspective, foreground showing deep space darkness, midground featuring the vibrant blue and white curvature of Earth with soft atmospheric even explanatory lighting, background showing distant stars against a matte black void, illuminated by even ambient sunlight, rendered in a clean 3D illustrative style with matte surfaces and restrained color palette. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "क्या आप जानते हैं कि अंतरिक्ष के माइक्रोग्रेविटी वातावरण में रहने पर",
+      "visual_description": "Cinematic shot of Earth from space with subtle microgravity float effect",
+      "duration_seconds": 4.0,
+      "motion": "Slow zoom in"
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "shot_1_2",
+      "image_prompt": "A detailed 3D cutaway cross-section view of a human silhouette dissolving into glowing microscopic stem cells in a vertical 9:16 frame, foreground showing transparent human body outlines composed of matte teal lines, midground displaying clusters of luminous spherical stem cells drifting apart, background featuring a clean dark gradient void, illuminated by soft even internal biological glow, rendered in a restrained scientific style with matte textures and no extraneous icons. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हमारे शरीर की बुनियादी कोशिकाएं किस तरह के अदृश्य बदलाव से गुजरती हैं?",
+      "visual_description": "3D animated human body dissolving into glowing microscopic stem cells",
+      "duration_seconds": 4.0,
+      "motion": "Pan right"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "shot_2_1",
+      "image_prompt": "An isometric educational diagram showing the exterior view of a modular space station orbiting Earth in a vertical 9:16 composition, foreground displaying clean orbital trajectory lines, midground showing the detailed matte metallic panels and solar arrays of the Chinese Space Station, background featuring the curved blue horizon of Earth against deep space, illuminated by bright even solar lighting, rendered with matte surfaces and a precise technical color palette. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हाल ही में चीनी अंतरिक्ष स्टेशन पर किए गए एक नए वैज्ञानिक अध्ययन",
+      "visual_description": "Exterior view of the Chinese Space Station orbiting Earth",
+      "duration_seconds": 4.0,
+      "motion": "Orbiting pan"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "shot_2_2",
+      "image_prompt": "A clean 3D illustrative close-up shot of a scientific research document concept rendered abstractly in a vertical 9:16 frame, foreground showing subtle layered analytical planes, midground displaying glowing abstract graphical representations of spaceflight stem cell studies, background featuring a neutral dark matte surface, illuminated by flat even overhead lighting, designed with restrained matte surfaces and zero readable text or letters. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "में इस रहस्य से पर्दा उठाया गया है।",
+      "visual_description": "Communications Biology paper screenshot highlighting spaceflight stem cell study",
+      "duration_seconds": 3.0,
+      "motion": "Static zoom"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "shot_3_1",
+      "image_prompt": "A microscopic view of human induced pluripotent stem cells growing in a laboratory culture dish, framed in a vertical 9:16 aspect ratio, foreground showing translucent cellular culture medium, midground displaying healthy round stem cells clustering evenly on a flat sterile surface, background featuring a soft-focus laboratory incubator interior, illuminated by clean diffuse bright field lighting, rendered in a matte educational scientific style with a restrained color palette. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "शोधकर्ताओं ने मानव प्रेरित बहुआयामी स्टेम कोशिकाओं को",
+      "visual_description": "Microscopic view of human induced pluripotent stem cells in lab culture",
+      "duration_seconds": 4.0,
+      "motion": "Gentle zoom"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "shot_3_2",
+      "image_prompt": "An isometric educational diagram of a 3D hydrogel scaffold structure hosting growing cell cultures in a vertical 9:16 view, foreground showing the porous translucent matrix of the hydrogel network, midground displaying spherical stem cells embedded uniformly within the porous scaffold pores, background showing a clean neutral matte backdrop, illuminated by soft even multi-directional studio lighting, rendered with clean matte surfaces and precise geometric forms. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "तीन आयामी हाइड्रोजेल प्रणाली में रखकर अंतरिक्ष की माइक्रोग्रेविटी में संस्कृतिबद्ध किया।",
+      "visual_description": "3D hydrogel scaffold structure hosting growing cell cultures",
+      "duration_seconds": 5.0,
+      "motion": "Rotating 3D view"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "shot_4_1",
+      "image_prompt": "A grounded real-world 3D illustrative scene simulating a microgravity laboratory environment inside a space station module, vertical 9:16 framing, foreground showing matte metallic laboratory equipment floating securely, midground displaying scientific containment units with stable internal lighting, background featuring clean utilitarian space station interior bulkheads, illuminated by even shadowless white panel lighting, rendered with matte surfaces and restrained industrial colors. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "उन्होंने पाया कि अंतरिक्ष की इस अनोखी स्थिति में",
+      "visual_description": "Microgravity laboratory environment simulation inside space station",
+      "duration_seconds": 4.0,
+      "motion": "Pan left"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "shot_4_2",
+      "image_prompt": "A close macro view of dense spherical stem cell aggregates floating in a simulated microgravity fluid drop, vertical 9:16 composition, foreground showing a clear droplet boundary, midground displaying tightly packed, smaller, spherical cell clusters glowing with soft internal teal light, background featuring a clean dark matte microscopic field, illuminated by even diffuse backlighting, rendered in a clean educational 3D style with matte textures. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इन कोशिकाओं ने अधिक छोटे, घने और गोलाकार समूह बना लिए।",
+      "visual_description": "Microscopy figure from Communications Biology showing dense spherical cell aggregates",
+      "duration_seconds": 4.0,
+      "motion": "Zoom in to clusters"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "shot_5_1",
+      "image_prompt": "A detailed 3D cutaway cross-section of a single eukaryotic cell highlighting the internal nucleus and surrounding cytoplasm, vertical 9:16 framing, foreground showing the outer cell membrane cross-section, midground displaying the prominent spherical nucleus and fluid cytoplasm with internal organelles, background showing a clean neutral dark void, illuminated by soft even internal biological glow, rendered with matte surfaces and precise biological structures. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इसके साथ ही कोशिकाओं के केंद्रक और कोशिकाद्रव्य",
+      "visual_description": "Detailed 3D animation of a eukaryotic cell highlighting nucleus and cytoplasm",
+      "duration_seconds": 4.0,
+      "motion": "Dynamic camera rotation"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "shot_5_2",
+      "image_prompt": "A microscopic visualization image showing altered nuclear-cytoplasmic organization within stem cells under spaceflight, vertical 9:16 aspect ratio, foreground showing distinct cellular boundaries, midground displaying restructured nuclei with shifted internal density and modified cytoplasmic ratios, background featuring a uniform dark matte scientific backdrop, illuminated by clean even fluorescent-style lighting, rendered in a restrained educational style. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "के बीच की आंतरिक संरचना में भी स्पष्ट बदलाव देखा गया।",
+      "visual_description": "Confocal microscopy image showing altered nuclear-cytoplasmic organization in space",
+      "duration_seconds": 4.0,
+      "motion": "Static zoom"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "shot_6_1",
+      "image_prompt": "An isometric educational diagram visualizing molecular analysis and protein expression data through abstract geometrical graphs, vertical 9:16 layout, foreground showing clean baseline coordinate grids, midground displaying ascending interactive data bars and glowing molecular connection nodes, background featuring a sterile matte grey background, illuminated by flat even analytical lighting, rendered with precise matte surfaces and a restricted technical palette. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "आणविक और प्रोटीन स्तर पर किए गए विश्लेषण से पता चला",
+      "visual_description": "Molecular analysis and protein expression data visualization graph",
+      "duration_seconds": 4.0,
+      "motion": "Scrolling vertical pan"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "shot_6_2",
+      "image_prompt": "A dynamic 3D illustrative scene of enhanced pluripotency markers and glowing biological pathways inside a cell, vertical 9:16 framing, foreground showing active signaling pathways as bright linear networks, midground displaying surging waves of bioluminescent biological activity spreading across cellular structures, background featuring a dark matte intracellular matrix, illuminated by soft even internal glow, rendered with clean matte surfaces and no text. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "कि अंतरिक्ष उड़ान के दौरान कोशिकाओं में बहुआयामी विशेषताओं से जुड़ी गतिविधियां तेज हो गईं।",
+      "visual_description": "Abstract animation of enhanced pluripotency markers and glowing biological pathways",
+      "duration_seconds": 5.0,
+      "motion": "Fast zoom in"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "shot_7_1",
+      "image_prompt": "A microscopic view of stem cell aggregates shifting transcriptional states in a vertical 9:16 composition, foreground showing individual cells transitioning shape within a tight cluster, midground displaying flowing kinetic changes across the aggregate surface indicating gene expression shifts, background featuring a neutral dark biological fluid gradient, illuminated by even diffuse lighting, rendered in a clean 3D educational style with matte textures. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वैज्ञानिकों ने पाया कि कोशिकाओं का यह समूह",
+      "visual_description": "Microscopic view of stem cell aggregates shifting transcriptional states",
+      "duration_seconds": 4.0,
+      "motion": "Slow pan"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "shot_7_2",
+      "image_prompt": "An isometric educational diagram showing an RNA sequencing transcriptomic chart highlighting naïve pluripotency shifts, vertical 9:16 framing, foreground showing orderly parallel gene expression tracks, midground displaying a distinct upward transition curve representing a naïve transcriptional program, background featuring a clean matte scientific surface, illuminated by even flat lighting, rendered with restrained matte colors and zero text or numbers. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "एक शुरुआती और अधिक बुनियादी प्रतिलेखन कार्यक्रम की तरफ स्थानांतरित हो गया।",
+      "visual_description": "RNA sequencing transcriptomic chart showing naïve pluripotency shift",
+      "duration_seconds": 4.0,
+      "motion": "Static zoom"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "shot_8_1",
+      "image_prompt": "A detailed 3D animation of a cellular signal transduction pathway with glowing molecular components, vertical 9:16 view, foreground showing receptor proteins on a cell membrane surface, midground displaying sequential molecular binding interactions passing signals inward through the cytoplasm, background featuring a clean dark intracellular space, illuminated by even soft biological luminescence, rendered with matte surfaces and clean geometry. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस पूरी प्रक्रिया के दौरान कोशिकाओं में",
+      "visual_description": "Cellular signal transduction pathway animation with glowing molecules",
+      "duration_seconds": 4.0,
+      "motion": "Dynamic zoom"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "shot_8_2",
+      "image_prompt": "An isometric educational pathway activation diagram showing structured protein interactions, vertical 9:16 framing, foreground showing geometric representations of regulatory proteins, midground displaying interconnected activation nodes representing specific pathways, background featuring a uniform matte dark backdrop, illuminated by clean flat studio lighting, rendered with restrained matte surfaces and no readable letters or labels. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "कुछ खास आणविक रास्ते भी सक्रिय हो गए।",
+      "visual_description": "YAP and TEAD4 pathway activation diagram from research paper",
+      "duration_seconds": 3.0,
+      "motion": "Static zoom"
+    },
+    {
+      "scene_no": 9,
+      "shot_id": "shot_9_1",
+      "image_prompt": "A grounded real-world 3D illustrative scene of a researcher looking out of a large space station observation window toward Earth, vertical 9:16 composition, foreground showing the sleek metallic interior window frame and control consoles, midground displaying the silhouette figure observing the planet, background showing the bright curve of Earth against the starry void, illuminated by soft ambient internal and external light, rendered in a clean matte style. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हालांकि यह शोध अभी अंतरिक्ष के सूक्ष्म गुरुत्वाकर्षण में कोशिकाओं की प्रारंभिक प्रतिक्रियाओं को ही उजागर करता है,",
+      "visual_description": "Astronaut looking out of space station window at Earth, reflecting on future medicine",
+      "duration_seconds": 5.0,
+      "motion": "Slow zoom out"
+    },
+    {
+      "scene_no": 9,
+      "shot_id": "shot_9_2",
+      "image_prompt": "A futuristic regenerative medicine and stem cell therapy laboratory animation in a vertical 9:16 layout, foreground showing advanced automated cell culture bioreactors with matte surfaces, midground displaying clean working bays with glowing biological growth matrices, background featuring a sterile futuristic research facility interior, illuminated by even bright clinical lighting, rendered with clean matte surfaces and a restrained scientific color palette. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "लेकिन भविष्य में अंतरिक्ष यात्रा के दौरान स्वास्थ्य सुरक्षा और चिकित्सा विज्ञान के लिहाज से इसके परिणाम बेहद महत्वपूर्ण साबित हो सकते हैं।",
+      "visual_description": "Futuristic regenerative medicine and stem cell therapy laboratory animation",
+      "duration_seconds": 6.0,
+      "motion": "Slow forward pan"
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}
