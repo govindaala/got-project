@@ -1,0 +1,79 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric diagrams, matte surfaces, restrained color palette, soft even lighting, vertical 9:16 full-bleed framing, completely free of any text, letters, numbers, watermarks, or UI elements.",
+    "continuity_guide": "Maintain consistent cool gray laboratory tones, matte metallic textures, and a uniform nanoscale perspective across all 3D illustrations and atomic scale diagrams to preserve clear visual identity.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A close-up vertical 9:16 3D animated graphic showing shrinking nanoscale particles against a clean matte background, with declining electrical conductivity waves pulsing in muted red tones, captured from a direct frontal viewpoint with soft even studio lighting, matte material surfaces, and a restrained scientific color palette."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "A medium vertical 9:16 shot of scientists working in a modern advanced nanotechnology laboratory, observing microscopic particle structures on high-resolution electron microscope monitors, viewed from a side angle with even fluorescent lighting, matte metallic equipment surfaces, and a restrained neutral color palette."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "A centered vertical 9:16 isometric conceptual illustration representing a materials science breakthrough, featuring glowing atomic structures within a stable crystal matrix, captured from a slightly elevated viewpoint with even explanatory lighting, matte atomic spheres, and a restrained scientific color palette."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A macro vertical 9:16 transmission electron microscopy style view showing antimony-doped tin oxide nanoparticles arranged neatly within a confined matrix, captured from a direct overhead viewpoint with flat even illumination, matte particle textures, and a restrained monochrome and blue color palette."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "An isometric vertical 9:16 reaction-diffusion simulation pattern depicting classic Turing topology network structures, presented from a straight-on perspective with clean diffuse lighting, matte network nodes, and a restrained blue and gray color palette."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "A close-up vertical 9:16 atomic graphic showing continuously connected grain boundaries between nanoparticles, viewed from a direct macro angle with even shadowless lighting, matte crystalline surfaces, and a restrained scientific color palette."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "A high-resolution vertical 9:16 atomic lattice illustration showing rich coherent nanotwins within nanoparticles, captured from a straight frontal viewpoint with flat explanatory lighting, matte crystal planes, and a restrained educational color palette."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "A vertical 9:16 3D animation showing smooth electron flow passing through structured nanoparticles with minimal scattering, viewed from a centered perspective with even diffuse lighting, matte particle structures, and a restrained blue and gray color palette."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "A clear vertical 9:16 scale graphic indicating a nine nanometers particle size comparison against a clean background, captured from a direct macro viewpoint with soft even lighting, matte measurement indicators, and a restrained scientific color palette."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "A vertical 9:16 scientific measurement meter and digital interface displaying a high electrical conductivity value, viewed from a direct frontal angle with even studio lighting, matte instrument casing, and a restrained educational color palette."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "A vertical 9:16 comparative bar chart showing a massive hundredfold higher electrical conductivity of Turing-like ATO compared to non-Turing ATO, captured from a straight-on illustrative viewpoint with even flat lighting, matte bar surfaces, and a restrained scientific color palette."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_2",
+        "image_prompt": "A medium vertical 9:16 shot of a futuristic cleanroom environment inside a high-tech nanotechnology research facility with glowing research displays, viewed from a balanced eye-level angle with even ambient lighting, matte interior surfaces, and a restrained neutral color palette."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_1",
+        "image_prompt": "A close-up vertical 9:16 modern next-generation flexible electronic circuit board glowing gently with energy pathways, captured from an elevated isometric viewpoint with clean diffuse lighting, matte circuit substrates, and a restrained scientific color palette."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_2",
+        "image_prompt": "A vertical 9:16 futuristic transparent conductive oxide display panel showing efficient electron flow across its surface, viewed from a direct frontal angle with soft even illumination, matte display casing, and a restrained educational color palette."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
