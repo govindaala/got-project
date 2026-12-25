@@ -1,0 +1,279 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि सिर पर गंभीर चोट लगने के बाद मरीजों की नींद और जागने का चक्र किस तरह प्रभावित होता है? हाल ही में साइंटिफिक रिपोर्ट्स जर्नल में पब्लिश एक नए प्रॉस्पेक्टिव ऑब्जर्वेशनल शोध में वैज्ञानिकों ने इस रहस्य से पर्दा उठाया है। इस शोध में मध्यम से गंभीर मस्तिष्क आघात यानी ट्रॉमेटिक ब्रेन इंजरी से जूझ रहे तैंतीस वयस्क मरीजों की नींद की आदतों का सात दिनों तक बारीकी से अध्ययन किया गया। अस्पताल के रिहैबिलिटेशन वार्ड में कलाई पर एक्टिग्राफ़ी डिवाइस बांधकर वैज्ञानिकों ने मरीजों की रात की नींद की दक्षता और दिन के वक्त उनकी सक्रियता यानी जागने की दक्षता को मापा।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=1080&q=80",
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "क्या आपको पता है कि सिर पर गंभीर चोट लगने के बाद मरीजों की नींद और जागने का चक्र किस तरह प्रभावित होता है?",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Close-up of a human head silhouette with subtle glowing neural pathways highlighting sleep and wake cycles.",
+          "search_queries": [
+            "brain injury sleep cycle concept",
+            "neural pathway glow animation",
+            "head trauma medical visual"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "brain scan sleep concept",
+            "neurology animation video"
+          ],
+          "motion": "Zoom in slowly",
+          "overlay_text": "सिर की चोट और नींद का चक्र"
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "हाल ही में साइंटिफिक रिपोर्ट्स जर्नल में पब्लिश एक नए प्रॉस्पेक्टिव ऑब्जर्वेशनल शोध में वैज्ञानिकों ने इस रहस्य से पर्दा उठाया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A scientific journal research article page on a digital tablet screen showing medical graphs.",
+          "search_queries": [
+            "Scientific Reports journal article",
+            "medical research paper tablet",
+            "neurology study publication"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Nature Publishing"
+          ],
+          "fallback_queries": [
+            "scientific study document screen",
+            "medical journal reading"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "Scientific Reports शोध"
+        },
+        {
+          "shot_id": "shot_1_3",
+          "script_text": "इस शोध में मध्यम से गंभीर मस्तिष्क आघात यानी ट्रॉमेटिक ब्रेन इंजरी से जूझ रहे तैंतीस वयस्क मरीजों की नींद की आदतों का सात दिनों तक बारीकी से अध्ययन किया गया।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A clinical rehabilitation room where medical data is being monitored on digital equipment.",
+          "search_queries": [
+            "clinical rehabilitation hospital room",
+            "medical patient monitoring room",
+            "brain injury recovery ward"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "hospital ward rehabilitation",
+            "medical clinical setting"
+          ],
+          "motion": "Static wide shot",
+          "overlay_text": "तैंतीस वयस्क मरीजों पर शोध"
+        },
+        {
+          "shot_id": "shot_1_4",
+          "script_text": "अस्पताल के रिहैबिलिटेशन वार्ड में कलाई पर एक्टिग्राफ़ी डिवाइस बांधकर वैज्ञानिकों ने मरीजों की रात की नींद की दक्षता और दिन के वक्त उनकी सक्रियता यानी जागने की दक्षता को मापा।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Close-up of a patient wearing a wrist actigraphy fitness tracker device in a hospital setting.",
+          "search_queries": [
+            "wrist actigraphy medical device",
+            "actigraphy sleep tracker wrist",
+            "clinical sleep monitoring wrist"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "wearable medical monitor wrist",
+            "smartwatch health tracking"
+          ],
+          "motion": "Slow pan across wrist",
+          "overlay_text": "कलाई पर एक्टिग्राफ़ी डिवाइस"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "brain injury sleep cycle concept",
+      "alternate_search_queries": [
+        "neural pathway glow animation",
+        "head trauma medical visual"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "परिणामों से पता चला कि जिन मरीजों में चोट के बाद का भ्रम यानी पोस्ट ट्रॉमेटिक कंफ्यूजनल स्टेट लंबे समय तक बना रहा, उनकी रात की नींद की गुणवत्ता और दिन के वक्त की सक्रियता उन मरीजों की तुलना में काफी कम थी जिनका भ्रम ठीक हो चुका था। लंबे समय तक भ्रम की स्थिति से जूझ रहे मरीजों की रात की नींद की दक्षता बेहतर मरीजों के बहत्तर प्रतिशत के मुकाबले बहत्तर दशमलव तीन प्रतिशत दर्ज की गई। वहीं दिन के वक्त जागने की दक्षता चौसठ दशमलव चार प्रतिशत पाई गई, जबकि ठीक हो चुके मरीजों में यह चौरासी दशमलव दो प्रतिशत थी।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1080&q=80",
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "परिणामों से पता चला कि जिन मरीजों में चोट के बाद का भ्रम यानी पोस्ट ट्रॉमेटिक कंफ्यूजनल स्टेट लंबे समय तक बना रहा, उनकी रात की नींद की गुणवत्ता और दिन के वक्त की सक्रियता उन मरीजों की तुलना में काफी कम थी जिनका भ्रम ठीक हो चुका था।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Infographic showing comparison of sleep quality and wakefulness in brain injury patients.",
+          "search_queries": [
+            "sleep wake efficiency infographic",
+            "medical comparison chart graph",
+            "brain injury recovery statistics"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "medical data chart infographic",
+            "health statistics graphic"
+          ],
+          "motion": "Zoom in on chart data",
+          "overlay_text": "भ्रम और नींद की गुणवत्ता"
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "लंबे समय तक भ्रम की स्थिति से जूझ रहे मरीजों की रात की नींद की दक्षता बेहतर मरीजों के बहत्तर प्रतिशत के मुकाबले बहत्तर दशमलव तीन प्रतिशत दर्ज की गई।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Animated percentage metric counter on a dark background showing 72.3 percent sleep efficiency.",
+          "search_queries": [
+            "percentage counter medical graphic",
+            "data visualization number animation",
+            "sleep efficiency percentage chart"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "digital number counter screen",
+            "statistics percentage display"
+          ],
+          "motion": "Slide up animation",
+          "overlay_text": "नींद की दक्षता: 72.3%"
+        },
+        {
+          "shot_id": "shot_2_3",
+          "script_text": "वहीं दिन के वक्त जागने की दक्षता चौसठ दशमलव चार प्रतिशत पाई गई, जबकि ठीक हो चुके मरीजों में यह चौरासी दशमलव दो प्रतिशत थी।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Bar chart comparing wake efficiency percentages between ongoing and cleared confusional state groups.",
+          "search_queries": [
+            "bar chart data comparison medical",
+            "wake efficiency statistics graph",
+            "clinical research data visualization"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "medical analytics bar chart",
+            "scientific study graph"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "जागने की दक्षता: 64.4% vs 84.2%"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "sleep wake efficiency infographic",
+      "alternate_search_queries": [
+        "medical comparison chart graph",
+        "brain injury recovery statistics"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "वैदिक सांख्यिकीय मॉडल के जरिए किए गए विश्लेषण से यह भी सामने आया कि दिन के समय जागने की दक्षता में होने वाला सुधार मरीजों में भ्रम की स्थिति को कम करने से सीधा जुड़ा हुआ है। हालांकि वैज्ञानिक अभी यह मानकर चल रहे हैं कि यह अध्ययन एक शुरुआती observational शोध है और इसके पूर्ण तंत्र को समझने के लिए अभी और बड़े पैमाने पर शोध की आवश्यकता है। फिर भी यह खोज मस्तिष्क की चोट के बाद रीहैबिलिटेशन प्रक्रिया को बेहतर बनाने में एक नया रास्ता दिखाती है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1080&q=80",
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "वैदिक सांख्यिकीय मॉडल के जरिए किए गए विश्लेषण से यह भी सामने आया कि दिन के समय जागने की दक्षता में होने वाला सुधार मरीजों में भ्रम की स्थिति को कम करने से सीधा जुड़ा हुआ है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "A digital statistical regression model animation highlighting correlation lines on a dark interface.",
+          "search_queries": [
+            "statistical regression model animation",
+            "data correlation graph screen",
+            "scientific research data analysis"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "data analytics screen tech",
+            "statistical graph animation"
+          ],
+          "motion": "Pan across interface",
+          "overlay_text": "सांख्यिकीय मॉडल विश्लेषण"
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "हालांकि वैज्ञानिक अभी यह मानकर चल रहे हैं कि यह अध्ययन एक शुरुआती observational शोध है और इसके पूर्ण तंत्र को समझने के लिए अभी और बड़े पैमाने पर शोध की आवश्यकता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Scientists working in a modern research laboratory reviewing clinical data on monitors.",
+          "search_queries": [
+            "medical researchers in laboratory",
+            "scientists reviewing data screen",
+            "clinical research team lab"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "laboratory science team working",
+            "medical research office"
+          ],
+          "motion": "Slow zoom out",
+          "overlay_text": "observational शोध"
+        },
+        {
+          "shot_id": "shot_3_3",
+          "script_text": "फिर भी यह खोज मस्तिष्क की चोट के बाद रीहैबिलिटेशन प्रक्रिया को बेहतर बनाने में एक नया रास्ता दिखाती है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A patient engaged in physical therapy and neurological rehabilitation with a medical professional supporting.",
+          "search_queries": [
+            "neurological rehabilitation therapy patient",
+            "brain injury recovery therapy",
+            "medical rehab session physical"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "physical therapy recovery hospital",
+            "medical rehabilitation care"
+          ],
+          "motion": "Slow push in",
+          "overlay_text": "रीहैबिलिटेशन में नया रास्ता"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "statistical regression model animation",
+      "alternate_search_queries": [
+        "data correlation graph screen",
+        "scientific research data analysis"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "Scientific Reports journal article",
+    "sleep wake efficiency infographic",
+    "bar chart data comparison medical",
+    "medical researchers in laboratory"
+  ],
+  "video_search_queries": [
+    "brain injury sleep cycle concept",
+    "clinical rehabilitation hospital room",
+    "wrist actigraphy medical device",
+    "percentage counter medical graphic",
+    "statistical regression model animation",
+    "neurological rehabilitation therapy patient"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
