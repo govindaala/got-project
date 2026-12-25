@@ -1,0 +1,850 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि आने वाले समय में रोबोट और ड्रोन बिना किसी बाहरी इंटरनेट सर्वर की मदद के खुद नए रास्तों का पता लगा सकेंगे?",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e",
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "क्या आपको पता है कि आने वाले समय में रोबोट",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Advanced autonomous service robot navigating inside a modern home setting",
+          "search_queries": [
+            "autonomous robot navigating indoors",
+            "modern service robot indoor movement"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "robot moving in house",
+            "autonomous machine indoor"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "स्वतंत्र रोबोट"
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "और ड्रोन बिना किसी बाहरी इंटरनेट सर्वर की मदद के खुद नए रास्तों का पता लगा सकेंगे?",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Autonomous delivery drone flying through complex outdoor environment without cloud link",
+          "search_queries": [
+            "autonomous drone flying outdoors",
+            "drone navigation without gps"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "flying drone close up",
+            "drone routing aerial"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "बिना इंटरनेट सर्वर"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "autonomous robot navigating indoors",
+      "alternate_search_queries": [
+        "modern service robot indoor movement"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में अंतरराष्ट्रीय वैज्ञानिकों ने मानव मस्तिष्क के एक बेहद खास हिस्से हिप्पोकैम्पस से प्रेरणा लेकर एक नई कृत्रिम बुद्धिमत्ता सेमीकंडक्टर चिप तैयार की है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1507413245164-6160d8298b31",
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "हाल ही में अंतरराष्ट्रीय वैज्ञानिकों ने मानव मस्तिष्क के एक बेहद खास हिस्से हिप्पोकैम्पस से प्रेरणा लेकर",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "3D medical illustration highlighting the human brain hippocampus region",
+          "search_queries": [
+            "human brain hippocampus anatomy 3d",
+            "brain hippocampus region diagram"
+          ],
+          "preferred_sources": [
+            "Wikimedia Commons",
+            "PubMed Central"
+          ],
+          "fallback_queries": [
+            "brain hippocampus structure",
+            "human brain anatomy model"
+          ],
+          "motion": "Subtle zoom in",
+          "overlay_text": "हिप्पोकैम्पस प्रेरणा"
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "एक नई कृत्रिम बुद्धिमत्ता सेमीकंडक्टर चिप तैयार की है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Close-up macro shot of advanced artificial intelligence semiconductor processor chip",
+          "search_queries": [
+            "advanced semiconductor processor chip macro",
+            "neuromorphic hardware microchip close up"
+          ],
+          "preferred_sources": [
+            "Nature",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "AI processor chip",
+            "semiconductor microchip electronics"
+          ],
+          "motion": "Dynamic push in",
+          "overlay_text": "नई एआई चिप"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "human brain hippocampus anatomy 3d",
+      "alternate_search_queries": [
+        "brain hippocampus region diagram"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "यह चिप रोबोटिक्स और एआई की दुनिया में एक बड़ा बदलाव लाने के लिए पूरी तरह तैयार है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe",
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "यह चिप रोबोटिक्स और एआई की दुनिया में",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Futuristic robotics engineering laboratory with glowing electronic circuits",
+          "search_queries": [
+            "robotics engineering lab electronics",
+            "futuristic AI hardware laboratory"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "robotics technology lab",
+            "AI hardware concept"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "रोबोटिक्स क्रांति"
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "एक बड़ा बदलाव लाने के लिए पूरी तरह तैयार है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Abstract data streams flowing through modern neural network semiconductor architecture",
+          "search_queries": [
+            "neural network hardware data flow",
+            "semiconductor chip circuits glowing"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "data stream chip",
+            "AI neural microchip"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "बड़ा बदलाव"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "robotics engineering lab electronics",
+      "alternate_search_queries": [
+        "futuristic AI hardware laboratory"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "हमारे दिमाग का हिप्पोकैम्पस हिस्सा याददाश्त और अंतरिक्ष में दिशा तय करने की क्षमता के लिए जिम्मेदार होता है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1559757175-5700dde675bc",
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "हमारे दिमाग का हिप्पोकैम्पस हिस्सा याददाश्त",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Scientific MRI scan highlighting memory retention areas in human brain",
+          "search_queries": [
+            "human brain memory function mri",
+            "brain scan neurology science"
+          ],
+          "preferred_sources": [
+            "PubMed Central",
+            "Wikimedia"
+          ],
+          "fallback_queries": [
+            "brain memory scan",
+            "neurological brain mapping"
+          ],
+          "motion": "Static with slight pulse",
+          "overlay_text": "मानव याददाश्त"
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "और अंतरिक्ष में दिशा तय करने की क्षमता के लिए जिम्मेदार होता है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "3D animation of spatial navigation pathways inside the brain network",
+          "search_queries": [
+            "brain spatial navigation animation",
+            "neural pathway mapping direction"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "neural network navigation",
+            "brain grid cells animation"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "दिशा निर्धारण"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "human brain memory function mri",
+      "alternate_search_queries": [
+        "brain scan neurology science"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "यह हिस्सा अनुभवों से सीखकर एक मानसिक नक्शा बनाता है जिसे संज्ञानात्मक नक्शा कहा जाता है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5",
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "यह हिस्सा अनुभवों से सीखकर एक मानसिक नक्शा बनाता है",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Visualizing cognitive mapping and learning nodes in artificial intelligence system",
+          "search_queries": [
+            "cognitive map neural network visualization",
+            "brain learning experience animation"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "cognitive mapping AI",
+            "mental map neural network"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "संज्ञानात्मक नक्शा"
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "जिसे संज्ञानात्मक नक्शा कहा जाता है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Graphic representation of cognitive mapping nodes and spatial interconnected links",
+          "search_queries": [
+            "cognitive map nodes connections graphic",
+            "spatial mapping network diagram"
+          ],
+          "preferred_sources": [
+            "Nature",
+            "Wikimedia"
+          ],
+          "fallback_queries": [
+            "neural map diagram",
+            "cognitive nodes graph"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "मानसिक संरचना"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "cognitive map neural network visualization",
+      "alternate_search_queries": [
+        "brain learning experience animation"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "वैज्ञानिक लंबे समय से यह कोशिश कर रहे थे कि इस तरह की जटिल क्षमता को किसी छोटी इलेक्ट्रॉनिक चिप में कैसे उतारा जाए।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158",
+      "shots": [
+        {
+          "shot_id": "shot_6_1",
+          "script_text": "वैज्ञानिक लंबे समय से यह कोशिश कर रहे थे",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Scientists working in modern cleanroom semiconductor fabrication laboratory",
+          "search_queries": [
+            "scientists cleanroom semiconductor lab",
+            "researchers examining microchip wafer"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "lab research microchip",
+            "cleanroom semiconductor research"
+          ],
+          "motion": "Slow pan",
+          "overlay_text": "वैज्ञानिक शोध"
+        },
+        {
+          "shot_id": "shot_6_2",
+          "script_text": "कि इस तरह की जटिल क्षमता को किसी छोटी इलेक्ट्रॉनिक चिप में कैसे उतारा जाए।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Microscopic view of nanoscale electronic circuit traces on a silicon wafer",
+          "search_queries": [
+            "nanoscale electronic circuit silicon wafer",
+            "microchip circuitry close up macro"
+          ],
+          "preferred_sources": [
+            "Nature Materials",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "silicon chip microscopic",
+            "electronic microchip circuits"
+          ],
+          "motion": "Push in",
+          "overlay_text": "इलेक्ट्रॉनिक चिप"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "scientists cleanroom semiconductor lab",
+      "alternate_search_queries": [
+        "researchers examining microchip wafer"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "पारंपरिक कंप्यूटर सिस्टम को नई जगह की जानकारी और रास्तों को समझने के लिए बहुत अधिक ऊर्जा और भारी कंप्यूटिंग संसाधनों की जरूरत पड़ती है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8",
+      "shots": [
+        {
+          "shot_id": "shot_7_1",
+          "script_text": "पारंपरिक कंप्यूटर सिस्टम को नई जगह की जानकारी और रास्तों को समझने के लिए",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Large server room racks with flashing indicator lights consuming high power",
+          "search_queries": [
+            "large server room data center racks",
+            "datacenter servers power consumption"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "server racks computers",
+            "data center hardware"
+          ],
+          "motion": "Tilt up",
+          "overlay_text": "पारंपरिक सर्वर"
+        },
+        {
+          "shot_id": "shot_7_2",
+          "script_text": "बहुत अधिक ऊर्जा और भारी कंप्यूटिंग संसाधनों की जरूरत पड़ती है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Infrared thermal imaging showing high heat dissipation in conventional computer servers",
+          "search_queries": [
+            "thermal imaging server rack high heat",
+            "computer hardware power heat map"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "server thermal energy",
+            "high computing resource power"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "भारी ऊर्जा खपत"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "large server room data center racks",
+      "alternate_search_queries": [
+        "datacenter servers power consumption"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "इस समस्या का समाधान निकालते हुए शोधकर्ताओं ने मेमरिस्टर तकनीक पर आधारित न्यूरोमॉर्फिक चिप पर एक नया शिक्षण तंत्र विकसित किया है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0",
+      "shots": [
+        {
+          "shot_id": "shot_8_1",
+          "script_text": "इस समस्या का समाधान निकालते हुए शोधकर्ताओं ने मेमरिस्टर तकनीक पर आधारित",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Scanning electron microscope image of memristor array semiconductor structure",
+          "search_queries": [
+            "memristor array scanning electron microscope",
+            "memristive device semiconductor structure"
+          ],
+          "preferred_sources": [
+            "Nature",
+            "PubMed Central"
+          ],
+          "fallback_queries": [
+            "memristor microchip image",
+            "nanoscale memristor device"
+          ],
+          "motion": "Subtle zoom in",
+          "overlay_text": "मेमरिस्टर तकनीक"
+        },
+        {
+          "shot_id": "shot_8_2",
+          "script_text": "न्यूरोमॉर्फिक चिप पर एक नया शिक्षण तंत्र विकसित किया है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Neuromorphic hardware chip circuit board simulation with dynamic pulse signals",
+          "search_queries": [
+            "neuromorphic hardware chip animation",
+            "neuromorphic computing circuit signal"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "neuromorphic processor architecture",
+            "brain inspired chip circuit"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "न्यूरोमॉर्फिक चिप"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "memristor array scanning electron microscope",
+      "alternate_search_queries": [
+        "memristive device semiconductor structure"
+      ]
+    },
+    {
+      "scene_no": 9,
+      "narration_excerpt": "यह चिप चिप के भीतर ही सीधे तौर पर नई चीजें सीख सकती है और रास्तों की योजना बना सकती है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1518770660439-4636190af475",
+      "shots": [
+        {
+          "shot_id": "shot_9_1",
+          "script_text": "यह चिप चिप के भीतर ही सीधे तौर पर नई चीजें सीख सकती है",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "On-chip machine learning processing visual simulation with active logic gates",
+          "search_queries": [
+            "on-device AI learning simulation",
+            "microchip internal processing animation"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "chip processing logic",
+            "on-chip training AI"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "स्वयं सीखना"
+        },
+        {
+          "shot_id": "shot_9_2",
+          "script_text": "और रास्तों की योजना बना सकती है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Autonomous route planning visualization on a microchip processing grid",
+          "search_queries": [
+            "autonomous route planning chip graphic",
+            "microchip navigation path computation"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "path planning algorithm visual",
+            "routing logic animation"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "रास्तों की योजना"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "on-device AI learning simulation",
+      "alternate_search_queries": [
+        "microchip internal processing animation"
+      ]
+    },
+    {
+      "scene_no": 10,
+      "narration_excerpt": "वैज्ञानिकों ने अमूर्त ग्राफिक पहेलियों और भूलभुलैया जैसी स्थितियों में इसका सफल परीक्षण किया है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1509228468518-180dd4864904",
+      "shots": [
+        {
+          "shot_id": "shot_10_1",
+          "script_text": "वैज्ञानिकों ने अमूर्त ग्राफिक पहेलियों",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Abstract maze puzzle solving simulation run by artificial intelligence algorithm",
+          "search_queries": [
+            "maze puzzle solving AI simulation",
+            "abstract maze algorithm animation"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "AI solving maze",
+            "labyrinth pathfinding algorithm"
+          ],
+          "motion": "Slow pan",
+          "overlay_text": "ग्राफिक पहेलियाँ"
+        },
+        {
+          "shot_id": "shot_10_2",
+          "script_text": "और भूलभुलैया जैसी स्थितियों में इसका सफल परीक्षण किया है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Graphical maze navigation routing test diagram used in neuroscience research",
+          "search_queries": [
+            "maze navigation test diagram cognitive map",
+            "labyrinth routing research graphic"
+          ],
+          "preferred_sources": [
+            "Nature",
+            "PubMed Central"
+          ],
+          "fallback_queries": [
+            "maze testing graphic",
+            "cognitive mapping experiment"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "सफल परीक्षण"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "maze puzzle solving AI simulation",
+      "alternate_search_queries": [
+        "abstract maze algorithm animation"
+      ]
+    },
+    {
+      "scene_no": 11,
+      "narration_excerpt": "परीक्षण के दौरान इस प्रणाली ने खुद अपने दम पर नक्शे की संरचना को समझा और सही रास्तों की खोज की।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71",
+      "shots": [
+        {
+          "shot_id": "shot_11_1",
+          "script_text": "परीक्षण के दौरान इस प्रणाली ने खुद अपने दम पर नक्शे की संरचना को समझा",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Autonomous mapping system analyzing network structure and environmental layout",
+          "search_queries": [
+            "autonomous mapping system structure analysis",
+            "AI map construction simulation"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "mapping network structure",
+            "AI spatial understanding"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "नक्शे की संरचना"
+        },
+        {
+          "shot_id": "shot_11_2",
+          "script_text": "और सही रास्तों की खोज की।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Successful path discovery simulation highlighting optimal route selection",
+          "search_queries": [
+            "optimal path discovery algorithm animation",
+            "route finding simulation graphic"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "path finding animation",
+            "route discovery visualization"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "सही रास्तों की खोज"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "autonomous mapping system structure analysis",
+      "alternate_search_queries": [
+        "AI map construction simulation"
+      ]
+    },
+    {
+      "scene_no": 12,
+      "narration_excerpt": "इस तकनीक के आने से भविष्य के घरेलू रोबोट और ड्रोन अनजान जगहों पर आसानी से काम कर सकेंगे।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1563770660941-20978e870e26",
+      "shots": [
+        {
+          "shot_id": "shot_12_1",
+          "script_text": "इस तकनीक के आने से भविष्य के घरेलू रोबोट",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Futuristic home domestic service robot interacting in a modern living space",
+          "search_queries": [
+            "domestic service robot home environment",
+            "household robot working indoors"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "home robot assistant",
+            "domestic robot tech"
+          ],
+          "motion": "Slow pan",
+          "overlay_text": "घरेलू रोबोट"
+        },
+        {
+          "shot_id": "shot_12_2",
+          "script_text": "और ड्रोन अनजान जगहों पर आसानी से काम कर सकेंगे।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Smart drone autonomously navigating through unfamiliar complex indoor spaces",
+          "search_queries": [
+            "drone navigating indoor space autonomous",
+            "smart drone exploring unfamiliar room"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "indoor drone flight",
+            "autonomous drone exploration"
+          ],
+          "motion": "Tilt down",
+          "overlay_text": "अनजान जगहें"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "domestic service robot home environment",
+      "alternate_search_queries": [
+        "household robot working indoors"
+      ]
+    },
+    {
+      "scene_no": 13,
+      "narration_excerpt": "उन्हें हर बार दिशा तय करने के लिए किसी दूर बैठे क्लाउड सर्वर पर निर्भर रहने की जरूरत नहीं पड़ेगी।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1541872703-74c5e44368f9",
+      "shots": [
+        {
+          "shot_id": "shot_13_1",
+          "script_text": "उन्हें हर बार दिशा तय करने के लिए किसी दूर बैठे क्लाउड सर्वर पर",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Abstract graphic representation of distant cloud server connection network",
+          "search_queries": [
+            "cloud server network connection graphic",
+            "remote cloud computing diagram"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "cloud server connection",
+            "remote server data link"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "क्लाउड सर्वर"
+        },
+        {
+          "shot_id": "shot_13_2",
+          "script_text": "निर्भर रहने की जरूरत नहीं पड़ेगी।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Independent local device processing simulation independent of external network",
+          "search_queries": [
+            "edge device local processing independent",
+            "offline AI computation animation"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "local computing chip",
+            "independent edge AI"
+          ],
+          "motion": "Static with subtle zoom",
+          "overlay_text": "स्वतंत्र नेविगेशन"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "cloud server network connection graphic",
+      "alternate_search_queries": [
+        "remote cloud computing diagram"
+      ]
+    },
+    {
+      "scene_no": 14,
+      "narration_excerpt": "हालांकि यह तकनीक शुरुआती चरण में है और इसे वास्तविक दुनिया की बेहद जटिल और विशाल चुनौतियों के अनुकूल ढालने के लिए अभी और शोध की आवश्यकता है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1532094349884-543bc11b234d",
+      "shots": [
+        {
+          "shot_id": "shot_14_1",
+          "script_text": "हालांकि यह तकनीक शुरुआती चरण में है और इसे वास्तविक दुनिया की",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Scientific laboratory research setup testing prototype semiconductor hardware",
+          "search_queries": [
+            "laboratory prototype semiconductor testing",
+            "early stage research science lab"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "lab hardware prototype",
+            "scientific equipment testing"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "शुरुआती चरण"
+        },
+        {
+          "shot_id": "shot_14_2",
+          "script_text": "बेहद जटिल और विशाल चुनौतियों के अनुकूल ढालने के लिए अभी और शोध की आवश्यकता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Complex real-world robotics deployment challenge graphic and research notes",
+          "search_queries": [
+            "complex real world robotics challenges graphic",
+            "advanced semiconductor research notes"
+          ],
+          "preferred_sources": [
+            "Nature",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "robotics challenges research",
+            "complex system engineering"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "और शोध जरूरी"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "laboratory prototype semiconductor testing",
+      "alternate_search_queries": [
+        "early stage research science lab"
+      ]
+    },
+    {
+      "scene_no": 15,
+      "narration_excerpt": "फिर भी यह खोज ऊर्जा की कम खपत के साथ स्थानीय स्तर पर स्मार्ट निर्णय लेने वाले उपकरणों के निर्माण में एक अहम मील का पत्थर साबित हो रही है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1507668077129-56e32842fceb",
+      "shots": [
+        {
+          "shot_id": "shot_15_1",
+          "script_text": "फिर भी यह खोज ऊर्जा की कम खपत के साथ स्थानीय स्तर पर",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Low power consumption electronic circuit running efficiently on microscopic scale",
+          "search_queries": [
+            "low energy consumption electronic circuit",
+            "energy efficient semiconductor microchip"
+          ],
+          "preferred_sources": [
+            "Nature Materials",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "low power chip electronics",
+            "energy efficient processor"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "कम ऊर्जा खपत"
+        },
+        {
+          "shot_id": "shot_15_2",
+          "script_text": "स्मार्ट निर्णय लेने वाले उपकरणों के निर्माण में एक अहम मील का पत्थर साबित हो रही है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Futuristic smart edge computing devices operating seamlessly with intelligent decisions",
+          "search_queries": [
+            "smart edge devices intelligent decision animation",
+            "next generation AI hardware milestone"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "smart devices technology",
+            "edge AI hardware milestone"
+          ],
+          "motion": "Push in",
+          "overlay_text": "ऐतिहासिक मील का पत्थर"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "low energy consumption electronic circuit",
+      "alternate_search_queries": [
+        "energy efficient semiconductor microchip"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "human brain hippocampus anatomy 3d",
+    "advanced semiconductor processor chip macro",
+    "human brain memory function mri",
+    "cognitive map nodes connections graphic",
+    "nanoscale electronic circuit silicon wafer",
+    "thermal imaging server rack high heat",
+    "memristor array scanning electron microscope",
+    "maze navigation test diagram cognitive map",
+    "cloud server network connection graphic",
+    "complex real world robotics challenges graphic"
+  ],
+  "video_search_queries": [
+    "autonomous robot navigating indoors",
+    "autonomous drone flying outdoors",
+    "robotics engineering lab electronics",
+    "neural network hardware data flow",
+    "brain spatial navigation animation",
+    "cognitive map neural network visualization",
+    "scientists cleanroom semiconductor lab",
+    "large server room data center racks",
+    "neuromorphic hardware chip animation",
+    "on-device AI learning simulation",
+    "autonomous route planning chip graphic",
+    "maze puzzle solving AI simulation",
+    "autonomous mapping system structure analysis",
+    "optimal path discovery algorithm animation",
+    "domestic service robot home environment",
+    "drone navigating indoor space autonomous",
+    "edge device local processing independent",
+    "laboratory prototype semiconductor testing",
+    "low energy consumption electronic circuit",
+    "smart edge devices intelligent decision animation"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
