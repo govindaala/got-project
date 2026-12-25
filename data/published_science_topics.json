@@ -1285,6 +1285,19 @@
         "https://www.dongascience.com/en/news/81564"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "बछड़ों में डायरिया की भविष्यवाणी: आंतों के डेटा और एआई का कमाल",
+      "topic_category": "पशु चिकित्सा में कृत्रिम बुद्धिमत्ता और आंतों के डेटा से बछड़ों में डायरिया की भविष्यवाणी",
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch": "पशु चिकित्सा",
+      "title": "बछड़ों में डायरिया की भविष्यवाणी: आंतों के डेटा और एआई का कमाल",
+      "selected_at": "2026-12-25T10:03:36.871364+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s44433-026-00023-8"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
