@@ -1,0 +1,37 @@
+{
+  "topic": "atmospheric-science",
+  "title": "शहरों की हवा में छिपा पानी का अनोखा आइसोटोपिक राज",
+  "narration": "क्या आपको पता है कि हमारे शहर आसमान में तैरती हवा की नमी पर एक अनूठी छाप छोड़ते हैं जो पारंपरिक आर्द्रता मापने वाले उपकरणों से कभी नजर नहीं आती? हाल ही में नेचर कम्युनिकेशंस में प्रकाशित एक नए वैज्ञानिक अध्ययन से यह बेहद दिलचस्प खुलासा हुआ है। शोधकर्ताओं ने पिछले आठ वर्षों के उपग्रह आंकड़ों का अध्ययन करके पाया है कि दुनिया भर के प्रमुख शहरी क्षेत्रों के ऊपर पानी की वाष्प में एक खास आइसोटोपिक संकेत दर्ज होता है। वैज्ञानिक भाषा में इसे डेप्युटेरियम अनुपात कहा जाता है जो हाइड्रोजन के समस्थानिकों से जुड़ा हुआ है। अध्ययन के अनुसार शहरों के ऊपर वायुमंडल की नमी ग्रामीण इलाकों की तुलना में अक्सर समृद्ध होती है और यह बदलाव शहरों के फैलाव के साथ बढ़ता जाता है। हालांकि कुल जल वाष्प के आंकड़े हमेशा इस बात की स्पष्ट जानकारी नहीं देते लेकिन पानी के अणुओं के ये आइसोटोप शहरी क्षेत्रों के हाइड्रोक्लाइमेट प्रभाव को बहुत साफ तरीके से उजागर करते हैं। वैज्ञानिकों ने एक आदर्श आइसोटोप बजट मॉडल के जरिए यह भी दिखाया है कि सीमा परत में बदलाव और शहरी व ग्रामीण पानी के स्रोतों के अंतर से इन विसंगतियों को समझा जा सकता है। यह खोज हमें यह समझने में मदद करती है कि इंसानी बस्तियां किस तरह हमारे स्थानीय पर्यावरण और वायुमंडल को गहराई से प्रभावित कर रही हैं।",
+  "caption": "शहरों का वायुमंडल पर असर: जानिए कैसे उपग्रह आंकड़ों ने खोले जल वाष्प के छिपे हुए राज। इस दिलचस्प खोज पर आपकी क्या राय है हमें कमेंट में बताएं।",
+  "hashtags": [
+    "#वयमडलयवजञन",
+    "#परयवरण",
+    "#शहरजलवय",
+    "#AtmosphericScience",
+    "#UrbanClimate",
+    "#ScienceNews",
+    "#Research",
+    "#Nature"
+  ],
+  "seo_keywords": [
+    "शहरी जल वाष्प",
+    "वायुमंडलीय विज्ञान",
+    "शहरी जलवायु प्रभाव",
+    "जल वाष्प आइसोटोप",
+    "urban hydroclimate",
+    "water vapor isotopes",
+    "climate research",
+    "nature communications"
+  ],
+  "source_notes": "The research is based on a peer-reviewed study published in Nature Communications on 23 December 2026, investigating the isotopic footprint of cities on column water vapor using eight years of satellite retrievals.",
+  "source_urls": [
+    "https://www.nature.com/articles/s41467-026-81229-6"
+  ],
+  "visual_search_queries": [],
+  "science_branch_id": "natural_sciences",
+  "science_branch": "प्राकृतिक विज्ञान",
+  "science_subbranch": "वायुमंडलीय विज्ञान",
+  "model_used": "gemini-3.5-flash-lite",
+  "narration_word_count": 222,
+  "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words"
+}
