@@ -1,0 +1,74 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style mixed with grounded 3D illustrative scenes and isometric diagrams. Features smooth matte surfaces, soft even lighting, restrained natural earth tones alongside clear diagnostic color coding (teals, blues, warm golds), and strict vertical 9:16 framing without any visible text, numbers, or UI symbols.",
+    "continuity_guide": "Maintain visual consistency for Korean brown calves (warm tan brown coats, soft dark eyes) across all real-world scenes. Keep laboratory scenes modern with crisp white, light grey, and stainless steel finishes. Diagrammatic elements use consistent geometric nodes, soft volumetric glowing pathways, and matte-finished floating platforms.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "S1_SH1",
+        "image_prompt": "Vertical 9:16 eye-level close-up shot of a young brown Korean calf lying comfortably on clean straw inside a brightly lit livestock pen. In the foreground, straw textures are softly blurred, while the calf's vulnerable face sits in sharp focus in the midground. A veterinarian in scrubs stands quietly in the background observing. Soft even studio lighting, matte render, natural earth tone palette, precise vertical composition."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "S1_SH2",
+        "image_prompt": "Vertical 9:16 medium eye-level visual of a stylized 3D calf model surrounded by glowing digital neural network nodes and flowing data streams. In the foreground, interconnected node lines branch inward towards the calf's abdominal midground area. The background features a simple dark clean matte surface. Even explanatory illumination, cyan and teal palette with matte finishes, strict 9:16 vertical composition with no text or labels."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "S2_SH1",
+        "image_prompt": "Vertical 9:16 wide eye-level 3D illustrative scene depicting a group of Korean brown calves standing in a spacious modern livestock pasture with wooden fencing. In the foreground, lush green grass frames the view, leading to several calves walking naturally in the midground. The background displays rolling green hills under a soft overcast sky. Natural daylight, matte realistic textures, restrained color palette, balanced vertical 9:16 layout."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "S2_SH2",
+        "image_prompt": "Vertical 9:16 close-up 3D cutaway cross-section of a calf's intestinal digestive tract, highlighting microscopic gut microbiome bacteria transitioning into complex metabolic molecular structures. In the foreground, detailed rod-shaped and spherical microbes float near the gut wall in the midground. The background is a clean neutral matte gradient. Soft even lighting, organic micro-level color palette, precise vertical framing without text."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "S3_SH1",
+        "image_prompt": "Vertical 9:16 eye-level medium shot of a veterinary scientist in a clean white laboratory coat using a precision pipette to draw liquid samples into test tubes. In the foreground, organized racks of clear sample vials sit on a stainless steel bench. The midground shows the scientist focused on her work, with a clean laboratory background. Bright even daylighting, matte surfaces, muted teal and white color palette, 9:16 vertical composition."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "S3_SH2",
+        "image_prompt": "Vertical 9:16 isometric 3D educational diagram depicting multi-layered metabolic data charts and multi-omics heatmaps displayed on a sleek digital monitor. In the foreground, abstract bar graphs and color-coded metabolic profile blocks rest on a floating platform in the midground. The background remains a dark neutral matte surface. Simple clear explanatory lighting, vibrant blue and amber palette, matte finish, vertical 9:16 framing without text or letters."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "S4_SH1",
+        "image_prompt": "Vertical 9:16 slightly high-angle 3D illustrative scene showing an open scientific research journal lying on a clean modern desk beside a tablet displaying health diagnostic graphics. In the foreground, a sleek digital stylus rests next to the paper document. The background features a softly blurred modern office interior. Crisp even lighting, neutral beige and white palette, matte physical textures, centered vertical framing without readable text."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "S4_SH2",
+        "image_prompt": "Vertical 9:16 isometric educational diagram of a decision tree machine learning algorithm, displaying clean branching pathways connecting glowing geometric decision nodes. In the foreground, primary input branches extend downward into multiple secondary outcome nodes in the midground. The background is a minimalist light grey matte surface. Clear direct illumination, restrained green and gold palette, smooth matte surfaces, balanced 9:16 vertical framing without text."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "S5_SH1",
+        "image_prompt": "Vertical 9:16 3D educational infographic comparison featuring two distinct raised pedestals side by side. The left midground pedestal holds microscopic gut bacteria shapes, while the right higher pedestal holds bright glowing metabolic molecular clusters to signify higher predictive accuracy. The foreground shows a clean neutral baseline plane against a smooth grey background. Simple balanced lighting, cool blue and warm gold palette, matte textures, vertical framing."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "S5_SH2",
+        "image_prompt": "Vertical 9:16 isometric 3D educational diagram representing a random forest model ensemble. In the foreground, multiple decision tree structures branch upward, converging onto a single prominent golden focal node in the upper midground to represent high statistical precision. The background is a clean dark grey matte surface. Uniform bright studio lighting, gold and slate color scheme, matte textures, clean 9:16 vertical composition."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "S6_SH1",
+        "image_prompt": "Vertical 9:16 eye-level medium shot of a veterinarian holding a modern tablet showing digital health charts while standing near a healthy Korean brown calf. In the foreground, the tablet screen displays bright graphical data. In the midground, the vet smiles gently at the calf resting inside a well-maintained barn background. Bright natural lighting, earthy brown and white color palette, matte finish, vertical framing."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "S6_SH2",
+        "image_prompt": "Vertical 9:16 wide low-angle 3D illustrative scene of a modern automated livestock farm with brown calves roaming comfortably in sunny outdoor pens. In the foreground, clean wooden fences lead toward automated feeding stations in the midground. The background features open green pastures under a warm bright sun. Vibrant natural lighting, fresh green and golden color palette, matte render, vertical 9:16 framing."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "S6_SH3",
+        "image_prompt": "Vertical 9:16 eye-level medium shot of a smiling farmer kneeling gently beside a healthy Korean brown calf in a clean, sunny pen. In the foreground, fresh straw cushions the floor around the calf's feet. In the midground, the farmer warmly pats the calf, with wooden barn walls defining the background. Soft warm sunlight, natural earthy color palette, matte physical textures, centered vertical 9:16 framing."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash"
+}
