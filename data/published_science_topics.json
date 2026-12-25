@@ -1245,6 +1245,19 @@
         "https://arxiv.org/abs/2612.39209v1"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "मस्तिष्क की चोट के बाद नींद और जागने की दक्षता का नया राज",
+      "topic_category": "traumatic brain injury sleep wake efficiency",
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch": "नींद विज्ञान",
+      "title": "मस्तिष्क की चोट के बाद नींद और जागने की दक्षता का नया राज",
+      "selected_at": "2026-12-25T01:09:22.763705+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41598-026-85567-9"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
