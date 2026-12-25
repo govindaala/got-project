@@ -1,0 +1,49 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare.",
+    "continuity_guide": "Maintain a consistent 3D illustrative and diagrammatic style with matte surfaces, muted scientific color palettes, and clear lighting. Ensure vertical 9:16 framing across all shots with the primary subject centered and unobstructed.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A vertical 9:16 educational 3D illustrative scene showing a dense modern city skyline with matte concrete skyscrapers partially blending into soft low-altitude atmospheric moisture and clouds. The foreground features a clear macro view of architectural structures, the midground displays tall buildings merging into hazy vapor layers, and the background shows a clean gradient sky. Lighting is flat, even, and explanatory, highlighting the urban atmosphere without dramatic shadows. The color palette is restrained and matte, utilizing neutral grays and pale blues."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "A vertical 9:16 isometric educational diagram illustrating a minimalist digital scientific interface screen displaying clean abstract layout shapes and research paper headings. The foreground shows a smooth glass-like tablet surface, the midground displays structured research data blocks and academic document frames, and the background is a solid muted grey matte plane. Lighting is diffuse and uniform across the interface, featuring a restrained color palette of soft whites, dark slates, and muted blues."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "A vertical 9:16 3D educational diagram depicting a digital satellite globe floating in space with glowing atmospheric moisture tracking layers across global continents. The foreground features curved orbital grid lines, the midground showcases a detailed spherical globe with highlighted urban moisture tracks, and the background is a clean dark matte space canvas. Lighting is even and soft, emphasizing the glowing data paths with a restrained palette of deep blues, teals, and matte whites."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A vertical 9:16 close macro 3D educational diagram showing a stylized molecular model of water highlighting hydrogen and deuterium isotopes with connected atomic spheres. The foreground features a single central water molecule with distinct isotope markers, the midground shows surrounding diffusing vapor molecules, and the background is a clean neutral matte plane. Lighting is bright, even, and shadowless, utilizing a restrained palette of soft blues, muted grays, and pale silvers."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "A vertical 9:16 split-composition 3D educational diagram contrasting a bustling urban concrete landscape on one side with a green rural countryside on the other under a cloudy sky. The foreground shows a clear dividing boundary line, the midground features contrasting matte models of city blocks and green hills, and the background displays a uniform pale atmosphere. Lighting is diffuse and even across both halves, using a restrained palette of matte grays, earthy greens, and soft whites."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "A vertical 9:16 isometric educational diagram showing infrared thermal and moisture mapping data overlays on a structured digital city grid. The foreground features low-level urban blocks with grid lines, the midground displays rising thermal and moisture gradient plumes, and the background is a clean matte plane. Lighting is flat and explanatory, highlighting the data layers with a restrained palette of muted oranges, soft blues, and neutral grays."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "A vertical 9:16 isometric educational diagram illustrating an isotope budget model of boundary layer atmospheric mixing between urban and rural water sources. The foreground features ground-level exchange vectors, the midground shows vertical mixing layers and isotopic flux arrows, and the background is a solid clean matte backdrop. Lighting is bright and even, avoiding harsh shadows, with a restrained palette of soft blues, muted greens, and neutral grays."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "A vertical 9:16 wide 3D illustrative scene looking down at a glowing metropolis at twilight with soft clouds drifting smoothly overhead. The foreground features stylized matte rooftops and streets, the midground displays glowing urban settlements, and the background shows a quiet atmospheric horizon. Lighting is uniform and diffuse, providing clear visibility across the entire scene with a restrained palette of deep indigos, soft ambers, and matte grays."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
