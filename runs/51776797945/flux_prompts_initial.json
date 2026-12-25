@@ -1,0 +1,74 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, matte surfaces, clean solid light-gray background, simple even explanatory lighting, restrained matte palette with science blue, teal, and soft coral accents, full-bleed vertical 9:16 framing with zero text or UI elements.",
+    "continuity_guide": "Maintain consistent scale, matte material shader, color-coded molecular structures, and professional microscopic aesthetic across all shots.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A vertical 9:16 macro view of microscopic marine algae swaying gently in crystal-clear water, transitioning into softly glowing molecular structures. The foreground features detailed green algal filaments, the midground shows luminescent blue polyketide molecules floating near the cell walls, and the background consists of soft-focus aquatic depth. Matte material finish, clean explanatory lighting, and a restrained palette of deep teal and soft cyan tones."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "An isometric 3D educational diagram showing yeast cells collapsing under a targeted chemical attack. The foreground displays a stressed fungal cell wall folding inward, the midground highlights glowing reactive molecules binding to surface receptors, and the background is a clean matte plane. Simple flat lighting, matte surfaces, and a restrained color palette featuring muted orange and slate gray."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "A grounded 3D illustrative scene of a modern biochemical research laboratory. The foreground features a detailed fluorescence microscope setup, the midground shows a transparent digital screen displaying live cellular analysis graphs, and the background reveals clean modular laboratory cabinetry. Even overhead lighting, matte surfaces, and a restrained professional palette of white, steel blue, and dark charcoal."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A 3D computer simulation of artificial lipid bilayer membranes used in scientific modeling. The foreground shows a structured double layer of amphipathic lipid molecules, the midground features intersecting coordinate grid lines representing computational models, and the background remains a uniform matte dark gray. Soft shadow illumination, matte textures, and a restrained palette of blue and neutral grey."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "A close-up microscopic image showing Brettanomyces bruxellensis yeast cells under high magnification. The foreground highlights individual oval-shaped fungal cells with distinct wall boundaries, the midground displays budding cellular structures, and the background shows a shallow depth of field with neutral gradient shading. Even annular illumination, matte organic textures, and a restrained earthy palette."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "An isometric 3D educational diagram depicting an advanced single-cell morphometry software interface. The foreground highlights an outlined cellular contour with geometric measurement grids, the midground shows data point distribution curves, and the background consists of a clean matte panel. Flat technical lighting, matte surfaces, and a restrained monochromatic palette with vibrant teal accent lines."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "A 3D scientific animation showing amphidinol molecules binding to a cell plasma membrane. The foreground features elongated polyketide chains inserting into lipid layers, the midground displays rapid structural destabilization pore formations, and the background is a neutral matte void. Clean diffuse lighting, matte chemical structures, and a restrained palette of vibrant coral and cool blue."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "A time-lapse microscopic simulation of yeast cells losing their geometry under chemical stress. The foreground shows a plump fungal cell gradually shrivelling and folding inward, the midground displays membrane wrinkling, and the background is a clean matte gradient. Even laboratory illumination, matte organic textures, and a restrained palette of muted yellow and brown."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "A fluorescence microscope visualization showing Filipin staining of altered sterol distribution in plasma membranes. The foreground highlights uneven fluorescent patches along the cell boundary, the midground shows internal compartmental stress, and the background is a dark matte field. Specialized ultraviolet-style lighting, matte membrane surfaces, and a restrained palette of glowing cyan and deep indigo."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "A biochemical leakage animation illustrating cellular energy molecules spilling out through membrane pores. The foreground displays small spherical adenylate molecules escaping through a ruptured cell wall breach, the midground shows the fluid flow path, and the background is a clean matte plane. Even explanatory lighting, matte particle surfaces, and a restrained palette of soft orange and slate."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_3",
+        "image_prompt": "A microscopic simulation of complete yeast cell disintegration and lysis. The foreground features a fragmented fungal cell wall collapsing into amorphous debris, the midground shows dispersing intracellular contents, and the background is a neutral matte gradient. Clean diffused lighting, matte organic fragments, and a restrained palette of dark gray and muted ochre."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "A grounded real-world 3D illustrative scene of a food microbiology testing laboratory. The foreground shows a researcher's gloved hand holding a glass Petri dish with microbial cultures, the midground features polished stainless steel workbenches, and the background displays organized shelving with scientific glassware. Bright even room lighting, matte surfaces, and a restrained palette of clinical white and teal."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_2",
+        "image_prompt": "An isometric 3D illustrative scene of a modern food safety inspection and automated packaging line. The foreground features sanitized conveyor belts moving sterile food containers, the midground shows optical inspection scanners, and the background displays an orderly industrial processing facility. Clean overhead lighting, matte metallic and polymer surfaces, and a restrained palette of silver, white, and soft blue."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
