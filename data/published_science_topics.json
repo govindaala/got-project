@@ -1324,6 +1324,19 @@
         "https://www.nature.com/articles/s43247-026-04310-4"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "नैनो कणों में ट्यूरिंग पैटर्न से बढ़ी बिजली की चालकता",
+      "topic_category": "नैनो प्रौद्योगिकी आधारित ट्यूरिंग पैटर्न नैनोपार्टिकल",
+      "science_branch_id": "engineering_technology",
+      "science_branch": "अभियांत्रिकी एवं प्रौद्योगिकी",
+      "science_subbranch": "नैनो प्रौद्योगिकी",
+      "title": "नैनो कणों में ट्यूरिंग पैटर्न से बढ़ी बिजली की चालकता",
+      "selected_at": "2026-12-25T16:29:38.902432+00:00",
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/43234831/"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
