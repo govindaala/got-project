@@ -1,0 +1,425 @@
+{
+  "topic": "नैनो प्रौद्योगिकी आधारित ट्यूरिंग पैटर्न नैनोपार्टिकल",
+  "title": "नैनो कणों में ट्यूरिंग पैटर्न से बढ़ी बिजली की चालकता",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि नैनो आकार के कणों का आकार छोटा होते ही उनकी बिजली ले जाने की क्षमता आम तौर पर तेजी से क्यों घट जाती है? वैज्ञानिक इस समस्या को हल करने के लिए लगातार नए तरीकों की खोज कर रहे हैं।",
+      "article_screenshot_collage": "https://pubmed.ncbi.nlm.nih.gov/43234831/",
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "क्या आप जानते हैं कि नैनो आकार के कणों का आकार छोटा होते ही उनकी बिजली ले जाने की क्षमता आम तौर पर तेजी से क्यों घट जाती है?",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A 3D animated graphic showing shrinking nanoscale particles with declining electrical conductivity waves, illustrative style.",
+          "search_queries": [
+            "nanoparticle conductivity drop nanoscale",
+            "nano size electrical conductivity decrease",
+            "nanoparticles electron scattering animation"
+          ],
+          "preferred_sources": [
+            "Nano Letters",
+            "PubMed PMID 43234831"
+          ],
+          "fallback_queries": [
+            "nanomaterial electron flow reduction",
+            "nano particle size effect conductivity"
+          ],
+          "motion": "Zoom in towards shrinking nanoparticle graphic with pulsing red warning waves.",
+          "overlay_text": "नैनो कणों में घटती चालकता"
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "वैज्ञानिक इस समस्या को हल करने के लिए लगातार नए तरीकों की खोज कर रहे हैं।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Scientists working in a modern advanced nanotechnology laboratory looking at electron microscope monitors.",
+          "search_queries": [
+            "scientists in nanotechnology lab",
+            "researchers examining electron microscope",
+            "advanced materials science laboratory"
+          ],
+          "preferred_sources": [
+            "Nature Communications",
+            "Science"
+          ],
+          "fallback_queries": [
+            "laboratory research nanotechnology",
+            "scientists working on nanomaterials"
+          ],
+          "motion": "Pan right across laboratory monitors showing microscopic particle structures.",
+          "overlay_text": "वैज्ञानिकों की नई खोज"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "nanoparticle conductivity drop nanoscale",
+      "alternate_search_queries": [
+        "nano size electrical conductivity decrease",
+        "nanoparticles electron scattering animation"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में सामने आए एक नए शोध में इस नियम को बदलते हुए एक अनोखी सफलता हासिल की गई है। शोधकर्ताओं ने बहुत छोटे आकार के एंटीमनी डोपिड टिन ऑक्साइड नैनोपार्टिकल्स को एक खास संरचना में ढाला है।",
+      "article_screenshot_collage": "https://pubmed.ncbi.nlm.nih.gov/43234831/",
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "हाल ही में सामने आए एक नए शोध में इस नियम को बदलते हुए एक अनोखी सफलता हासिल की गई है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Concept art representing a breakthrough in materials science with glowing atomic structures, illustrative=true.",
+          "search_queries": [
+            "breakthrough materials science atomic structure",
+            "novel nanotechnology breakthrough graphic",
+            "antimony doped tin oxide nanoparticles"
+          ],
+          "preferred_sources": [
+            "Nano Letters",
+            "ACS Nano"
+          ],
+          "fallback_queries": [
+            "scientific research breakthrough graphic",
+            "advanced nano particles discovery"
+          ],
+          "motion": "Slow push in on a glowing atomic crystal matrix.",
+          "overlay_text": "नया वैज्ञानिक शोध"
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "शोधकर्ताओं ने बहुत छोटे आकार के एंटीमनी डोपिड टिन ऑक्साइड नैनोपार्टिकल्स को एक खास संरचना में ढाला है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Transmission electron microscopy style view showing antimony-doped tin oxide nanoparticles arranged in a confined matrix.",
+          "search_queries": [
+            "antimony doped tin oxide nanoparticles tem",
+            "ato nanoparticles microscopy structure",
+            "nanoparticle confined growth strategy"
+          ],
+          "preferred_sources": [
+            "Nano Letters PMID 43234831",
+            "ACS Publications"
+          ],
+          "fallback_queries": [
+            "tin oxide nanoparticles tem image",
+            "doped metal oxide nanoparticles structure"
+          ],
+          "motion": "Smooth zoom into individual nanoparticle grain boundaries.",
+          "overlay_text": "एंटीमनी डोपिड टिन ऑक्साइड नैनोपार्टिकल्स"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "breakthrough materials science atomic structure",
+      "alternate_search_queries": [
+        "novel nanotechnology breakthrough graphic",
+        "antimony doped tin oxide nanoparticles"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इसे ट्यूरिंग जैसी नेटवर्क संरचना कहा जाता है। जब इन कणों को इस विशेष पैटर्न में जोड़ा जाता है तो उनके बीच के कणों की सीमाएं आपस में लगातार जुड़ी रहती हैं।",
+      "article_screenshot_collage": "https://pubmed.ncbi.nlm.nih.gov/43234831/",
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "इसे ट्यूरिंग जैसी नेटवर्क संरचना कहा जाता है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Reaction-diffusion simulation pattern depicting classic Turing topology network structures, illustrative=true.",
+          "search_queries": [
+            "turing pattern reaction diffusion simulation",
+            "turing network topology nanoparticles",
+            "spatial periodicity turing structure"
+          ],
+          "preferred_sources": [
+            "Nano Letters",
+            "Science"
+          ],
+          "fallback_queries": [
+            "turing pattern simulation graphics",
+            "network topology simulation material"
+          ],
+          "motion": "Dynamic ripple effect spreading across a Turing-like network pattern.",
+          "overlay_text": "ट्यूरिंग नेटवर्क संरचना"
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "जब इन कणों को इस विशेष पैटर्न में जोड़ा जाता है तो उनके बीच के कणों की सीमाएं आपस में लगातार जुड़ी रहती हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Close-up atomic graphic of continuously connected grain boundaries between nanoparticles, illustrative=true.",
+          "search_queries": [
+            "nanoparticle grain boundaries connection",
+            "continuous grain boundary network nano",
+            "atomic level structural characterization"
+          ],
+          "preferred_sources": [
+            "Nano Letters",
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "grain boundaries in nanomaterials",
+            "connected nanoparticle network atomic view"
+          ],
+          "motion": "Pan across tightly bound atomic crystal boundaries.",
+          "overlay_text": "जुड़ी हुई कणों की सीमाएं"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "turing pattern reaction diffusion simulation",
+      "alternate_search_queries": [
+        "turing network topology nanoparticles",
+        "spatial periodicity turing structure"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इस संरचना में नैनो ट्विन्स की मौजूदगी बहुत अधिक होती है। इसके कारण जब इलेक्ट्रॉन इन कणों से होकर गुजरते हैं तो उनका फैलाव कम हो जाता है।",
+      "article_screenshot_collage": "https://pubmed.ncbi.nlm.nih.gov/43234831/",
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "इस संरचना में नैनो ट्विन्स की मौजूदगी बहुत अधिक होती है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "High-resolution atomic lattice illustration showing rich coherent nanotwins within nanoparticles, illustrative=true.",
+          "search_queries": [
+            "coherent nanotwins nanoparticle crystal",
+            "nanotwin structure atomic lattice",
+            "nanomaterial nanotwins transmission electron"
+          ],
+          "preferred_sources": [
+            "Nano Letters",
+            "ACS Nano"
+          ],
+          "fallback_queries": [
+            "nanotwins crystal structure atomic view",
+            "twin boundaries in nanoparticles"
+          ],
+          "motion": "Subtle rotation of crystal lattice highlighting twin planes.",
+          "overlay_text": "नैनो ट्विन्स की मौजूदगी"
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "इसके कारण जब इलेक्ट्रॉन इन कणों से होकर गुजरते हैं तो उनका फैलाव कम हो जाता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Animation showing smooth electron flow passing through structured nanoparticles with minimal scattering, illustrative=true.",
+          "search_queries": [
+            "electron scattering reduction nanoparticles",
+            "electron flow nanomaterial animation",
+            "carrier scattering reduction turing nano"
+          ],
+          "preferred_sources": [
+            "Nano Letters",
+            "Nature Physics"
+          ],
+          "fallback_queries": [
+            "electron transport through nanoparticles",
+            "reduced carrier scattering simulation"
+          ],
+          "motion": "Fast forward flow of blue electron beams passing smoothly through the network.",
+          "overlay_text": "इलेक्ट्रॉन फैलाव में कमी"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "coherent nanotwins nanoparticle crystal",
+      "alternate_search_queries": [
+        "nanotwin structure atomic lattice",
+        "nanomaterial nanotwins transmission electron"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "यही कारण है कि नौ नैनोमीटर आकार वाले इन खास नैनो कणों की विद्युत चालकता चार दशमलव एक दो सीमेंस प्रति सेंटीमीटर तक पहुँच गई है।",
+      "article_screenshot_collage": "https://pubmed.ncbi.nlm.nih.gov/43234831/",
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "यही कारण है कि नौ नैनोमीटर आकार वाले इन खास नैनो कणों की विद्युत चालकता...",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Visual scale graphic indicating nine nanometers particle size comparison, illustrative=true.",
+          "search_queries": [
+            "nine nanometer particle size scale",
+            "ultrasmall nanoparticles 9 nm scale",
+            "nanoparticle size measurement graphic"
+          ],
+          "preferred_sources": [
+            "Nano Letters",
+            "PubMed PMID 43234831"
+          ],
+          "fallback_queries": [
+            "nanosized particle scale visualization",
+            "9nm nanoparticle structure"
+          ],
+          "motion": "Zoom in on 9 nm scale measurement indicator.",
+          "overlay_text": "नौ नैनोमीटर आकार"
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "...चार दशमलव एक दो सीमेंस प्रति सेंटीमीटर तक पहुँच गई है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Scientific measurement meter or digital interface displaying conductivity value of 4.12 S cm-1, illustrative=true.",
+          "search_queries": [
+            "electrical conductivity measurement S cm-1",
+            "conductivity meter digital display science",
+            "high conductivity nanomaterial metric"
+          ],
+          "preferred_sources": [
+            "Nano Letters",
+            "ACS Publications"
+          ],
+          "fallback_queries": [
+            "conductivity test scientific display",
+            "electrical measurement nanomaterials"
+          ],
+          "motion": "Digital counter rolling up quickly to 4.12 S/cm.",
+          "overlay_text": "चालकता 4.12 सीमेंस प्रति सेमी"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "nine nanometer particle size scale",
+      "alternate_search_queries": [
+        "ultrasmall nanoparticles 9 nm scale",
+        "nanoparticle size measurement graphic"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "यह चालकता इसी आकार के सामान्य ट्यूरिंग रहित कणों की तुलना में लगभग सौ गुना अधिक है। यह खोज नैनो तकनीक के क्षेत्र में एक नया मील का पत्थर साबित हो सकती है...",
+      "article_screenshot_collage": "https://pubmed.ncbi.nlm.nih.gov/43234831/",
+      "shots": [
+        {
+          "shot_id": "shot_6_1",
+          "script_text": "यह चालकता इसी आकार के सामान्य ट्यूरिंग रहित कणों की तुलना में लगभग सौ गुना अधिक है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Comparative bar chart showing 100x higher electrical conductivity of Turing-like ATO compared to non-Turing ATO, illustrative=true.",
+          "search_queries": [
+            "conductivity comparison chart nanoparticles",
+            "hundred times higher conductivity graph",
+            "turing vs non-turing conductivity comparison"
+          ],
+          "preferred_sources": [
+            "Nano Letters PMID 43234831",
+            "ACS Nano"
+          ],
+          "fallback_queries": [
+            "nanoparticle conductivity comparison bar graph",
+            "enhanced conductivity scientific chart"
+          ],
+          "motion": "Bar chart animating upwards showing a massive 100x leap.",
+          "overlay_text": "सौ गुना अधिक चालकता"
+        },
+        {
+          "shot_id": "shot_6_2",
+          "script_text": "यह खोज नैनो तकनीक के क्षेत्र में एक नया मील का पत्थर साबित हो सकती है...",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Futuristic cleanroom environment in a high-tech nanotechnology research facility with glowing screens.",
+          "search_queries": [
+            "futuristic nanotechnology cleanroom facility",
+            "advanced semiconductor cleanroom lab",
+            "high tech research facility interior"
+          ],
+          "preferred_sources": [
+            "Nature",
+            "Science"
+          ],
+          "fallback_queries": [
+            "cleanroom laboratory high tech",
+            "nanotechnology research center"
+          ],
+          "motion": "Slow forward camera movement through advanced laboratory equipment.",
+          "overlay_text": "नैनो तकनीक में मील का पत्थर"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "conductivity comparison chart nanoparticles",
+      "alternate_search_queries": [
+        "hundred times higher conductivity graph",
+        "turing vs non-turing conductivity comparison"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "...जिससे भविष्य के इलेक्ट्रॉनिक उपकरणों में उच्च चालकता वाली सामग्रियों का उपयोग आसान हो जाएगा।",
+      "article_screenshot_collage": "https://pubmed.ncbi.nlm.nih.gov/43234831/",
+      "shots": [
+        {
+          "shot_id": "shot_7_1",
+          "script_text": "जिससे भविष्य के इलेक्ट्रॉनिक उपकरणों में...",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Modern next-generation flexible electronic circuit boards glowing with energy pathways, illustrative=true.",
+          "search_queries": [
+            "next generation flexible electronic circuits",
+            "future electronics conductive materials",
+            "advanced semiconductor electronic device"
+          ],
+          "preferred_sources": [
+            "Nature Electronics",
+            "IEEE Spectrum"
+          ],
+          "fallback_queries": [
+            "futuristic circuit board glowing paths",
+            "modern electronic chip technology"
+          ],
+          "motion": "Pan across a glowing microscopic computer chip circuit.",
+          "overlay_text": "भविष्य के इलेक्ट्रॉनिक उपकरण"
+        },
+        {
+          "shot_id": "shot_7_2",
+          "script_text": "...उच्च चालकता वाली सामग्रियों का उपयोग आसान हो जाएगा।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Futuristic transparent conductive oxide display panel showing efficient electron flow, illustrative=true.",
+          "search_queries": [
+            "transparent conductive oxides display panel",
+            "high conductivity materials electronics application",
+            "futuristic smart display technology nano"
+          ],
+          "preferred_sources": [
+            "Nano Letters",
+            "Nature Materials"
+          ],
+          "fallback_queries": [
+            "transparent electronics material display",
+            "conductive oxide applications screen"
+          ],
+          "motion": "Smooth zoom out revealing a complete next-generation high-conductivity device display.",
+          "overlay_text": "उच्च चालकता सामग्री का उपयोग"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "next generation flexible electronic circuits",
+      "alternate_search_queries": [
+        "future electronics conductive materials",
+        "advanced semiconductor electronic device"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "nanoparticle conductivity drop nanoscale",
+    "breakthrough materials science atomic structure",
+    "antimony doped tin oxide nanoparticles tem",
+    "turing pattern reaction diffusion simulation",
+    "nanoparticle grain boundaries connection",
+    "coherent nanotwins nanoparticle crystal",
+    "electron scattering reduction nanoparticles",
+    "nine nanometer particle size scale",
+    "electrical conductivity measurement S cm-1",
+    "conductivity comparison chart nanoparticles",
+    "next generation flexible electronic circuits",
+    "transparent conductive oxides display panel"
+  ],
+  "video_search_queries": [
+    "scientists in nanotechnology lab",
+    "futuristic nanotechnology cleanroom facility"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
