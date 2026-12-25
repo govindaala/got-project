@@ -1,0 +1,99 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare.",
+    "continuity_guide": "Maintain a consistent visual color palette featuring deep space blues, sterile laboratory whites, teal biological accents, and soft grey matte structures. Ensure biological subjects like stem cells, hydrogel scaffolds, and molecular pathways maintain consistent proportions, smooth matte textures, and clear 3D depth across all scenes.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A close vertical 9:16 shot depicting planet Earth rotating slowly in the dark void of space, surrounded by a subtle microgravity float effect with delicate floating dust particles, viewed from a high orbital perspective, foreground showing deep space darkness, midground featuring the vibrant blue and white curvature of Earth with soft atmospheric rim lighting, background showing distant stars against a matte black void, illuminated by even ambient sunlight, rendered in a clean 3D illustrative style with matte surfaces and restrained color palette."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "A detailed 3D cutaway cross-section view of a human silhouette dissolving into glowing microscopic stem cells in a vertical 9:16 frame, foreground showing transparent human body outlines composed of matte teal lines, midground displaying clusters of luminous spherical stem cells drifting apart, background featuring a clean dark gradient void, illuminated by soft even internal biological glow, rendered in a restrained scientific style with matte textures and no extraneous icons."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "An isometric educational diagram showing the exterior view of a modular space station orbiting Earth in a vertical 9:16 composition, foreground displaying clean orbital trajectory lines, midground showing the detailed matte metallic panels and solar arrays of the Chinese Space Station, background featuring the curved blue horizon of Earth against deep space, illuminated by bright even solar lighting, rendered with matte surfaces and a precise technical color palette."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A clean 3D illustrative close-up shot of a scientific research document concept rendered abstractly in a vertical 9:16 frame, foreground showing subtle layered analytical planes, midground displaying glowing abstract graphical representations of spaceflight stem cell studies, background featuring a neutral dark matte surface, illuminated by flat even overhead lighting, designed with restrained matte surfaces and zero readable text or letters."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "A microscopic view of human induced pluripotent stem cells growing in a laboratory culture dish, framed in a vertical 9:16 aspect ratio, foreground showing translucent cellular culture medium, midground displaying healthy round stem cells clustering evenly on a flat sterile surface, background featuring a soft-focus laboratory incubator interior, illuminated by clean diffuse bright field lighting, rendered in a matte educational scientific style with a restrained color palette."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "An isometric educational diagram of a 3D hydrogel scaffold structure hosting growing cell cultures in a vertical 9:16 view, foreground showing the porous translucent matrix of the hydrogel network, midground displaying spherical stem cells embedded uniformly within the porous scaffold pores, background showing a clean neutral matte backdrop, illuminated by soft even multi-directional studio lighting, rendered with clean matte surfaces and precise geometric forms."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "A grounded real-world 3D illustrative scene simulating a microgravity laboratory environment inside a space station module, vertical 9:16 framing, foreground showing matte metallic laboratory equipment floating securely, midground displaying scientific containment units with stable internal lighting, background featuring clean utilitarian space station interior bulkheads, illuminated by even shadowless white panel lighting, rendered with matte surfaces and restrained industrial colors."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "A close macro view of dense spherical stem cell aggregates floating in a simulated microgravity fluid drop, vertical 9:16 composition, foreground showing a clear droplet boundary, midground displaying tightly packed, smaller, spherical cell clusters glowing with soft internal teal light, background featuring a clean dark matte microscopic field, illuminated by even diffuse backlighting, rendered in a clean educational 3D style with matte textures."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "A detailed 3D cutaway cross-section of a single eukaryotic cell highlighting the internal nucleus and surrounding cytoplasm, vertical 9:16 framing, foreground showing the outer cell membrane cross-section, midground displaying the prominent spherical nucleus and fluid cytoplasm with internal organelles, background showing a clean neutral dark void, illuminated by soft even internal biological glow, rendered with matte surfaces and precise biological structures."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "A microscopic visualization image showing altered nuclear-cytoplasmic organization within stem cells under spaceflight, vertical 9:16 aspect ratio, foreground showing distinct cellular boundaries, midground displaying restructured nuclei with shifted internal density and modified cytoplasmic ratios, background featuring a uniform dark matte scientific backdrop, illuminated by clean even fluorescent-style lighting, rendered in a restrained educational style."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "An isometric educational diagram visualizing molecular analysis and protein expression data through abstract geometrical graphs, vertical 9:16 layout, foreground showing clean baseline coordinate grids, midground displaying ascending interactive data bars and glowing molecular connection nodes, background featuring a sterile matte grey background, illuminated by flat even analytical lighting, rendered with precise matte surfaces and a restricted technical palette."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_2",
+        "image_prompt": "A dynamic 3D illustrative scene of enhanced pluripotency markers and glowing biological pathways inside a cell, vertical 9:16 framing, foreground showing active signaling pathways as bright linear networks, midground displaying surging waves of bioluminescent biological activity spreading across cellular structures, background featuring a dark matte intracellular matrix, illuminated by soft even internal glow, rendered with clean matte surfaces and no text."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_1",
+        "image_prompt": "A microscopic view of stem cell aggregates shifting transcriptional states in a vertical 9:16 composition, foreground showing individual cells transitioning shape within a tight cluster, midground displaying flowing kinetic changes across the aggregate surface indicating gene expression shifts, background featuring a neutral dark biological fluid gradient, illuminated by even diffuse lighting, rendered in a clean 3D educational style with matte textures."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_2",
+        "image_prompt": "An isometric educational diagram showing an RNA sequencing transcriptomic chart highlighting naïve pluripotency shifts, vertical 9:16 framing, foreground showing orderly parallel gene expression tracks, midground displaying a distinct upward transition curve representing a naïve transcriptional program, background featuring a clean matte scientific surface, illuminated by even flat lighting, rendered with restrained matte colors and zero text or numbers."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_8_1",
+        "image_prompt": "A detailed 3D animation of a cellular signal transduction pathway with glowing molecular components, vertical 9:16 view, foreground showing receptor proteins on a cell membrane surface, midground displaying sequential molecular binding interactions passing signals inward through the cytoplasm, background featuring a clean dark intracellular space, illuminated by even soft biological luminescence, rendered with matte surfaces and clean geometry."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_8_2",
+        "image_prompt": "An isometric educational pathway activation diagram showing structured protein interactions, vertical 9:16 framing, foreground showing geometric representations of regulatory proteins, midground displaying interconnected activation nodes representing specific pathways, background featuring a uniform matte dark backdrop, illuminated by clean flat studio lighting, rendered with restrained matte surfaces and no readable letters or labels."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "shot_9_1",
+        "image_prompt": "A grounded real-world 3D illustrative scene of a researcher looking out of a large space station observation window toward Earth, vertical 9:16 composition, foreground showing the sleek metallic interior window frame and control consoles, midground displaying the silhouette figure observing the planet, background showing the bright curve of Earth against the starry void, illuminated by soft ambient internal and external light, rendered in a clean matte style."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "shot_9_2",
+        "image_prompt": "A futuristic regenerative medicine and stem cell therapy laboratory animation in a vertical 9:16 layout, foreground showing advanced automated cell culture bioreactors with matte surfaces, midground displaying clean working bays with glowing biological growth matrices, background featuring a sterile futuristic research facility interior, illuminated by even bright clinical lighting, rendered with clean matte surfaces and a restrained scientific color palette."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
