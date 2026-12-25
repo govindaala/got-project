@@ -1,0 +1,41 @@
+{
+  "topic": "अंतरिक्ष में मानव स्टेम कोशिकाओं का अनोखा बदलाव",
+  "title": "अंतरिक्ष की माइक्रोग्रेविटी में कैसे बदल जाती हैं मानव स्टेम कोशिकाएं",
+  "narration": "क्या आप जानते हैं कि अंतरिक्ष के माइक्रोग्रेविटी वातावरण में रहने पर हमारे शरीर की बुनियादी कोशिकाएं किस तरह के अदृश्य बदलाव से गुजरती हैं? हाल ही में चीनी अंतरिक्ष स्टेशन पर किए गए एक नए वैज्ञानिक अध्ययन में इस रहस्य से पर्दा उठाया गया है। शोधकर्ताओं ने मानव प्रेरित बहुआयामी स्टेम कोशिकाओं को तीन आयामी हाइड्रोजेल प्रणाली में रखकर अंतरिक्ष की माइक्रोग्रेविटी मेंसंस्कृतिबद्ध किया। उन्होंने पाया कि अंतरिक्ष की इस अनोखी स्थिति में इन कोशिकाओं ने अधिक छोटे, घने और गोलाकार समूह बना लिए। इसके साथ ही कोशिकाओं के केंद्रक और कोशिकाद्रव्य के बीच की आंतरिक संरचना में भी स्पष्ट बदलाव देखा गया। आणविक और प्रोटीन स्तर पर किए गए विश्लेषण से पता चला कि अंतरिक्ष उड़ान के दौरान कोशिकाओं में बहुआयामी विशेषताओं से जुड़ी गतिविधियां तेज हो गईं। वैज्ञानिकों ने पाया कि कोशिकाओं का यह समूह एक शुरुआती और अधिक बुनियादी प्रतिलेखन कार्यक्रम की तरफ स्थानांतरित हो गया। इस पूरी प्रक्रिया के दौरान कोशिकाओं में कुछ खास आणविक रास्ते भी सक्रिय हो गए। हालांकि यह शोध अभी अंतरिक्ष के सूक्ष्म गुरुत्वाकर्षण में कोशिकाओं की प्रारंभिक प्रतिक्रियाओं को ही उजागर करता है, लेकिन भविष्य में अंतरिक्ष यात्रा के दौरान स्वास्थ्य सुरक्षा और चिकित्सा विज्ञान के लिहाज से इसके परिणाम बेहद महत्वपूर्ण साबित हो सकते हैं।",
+  "caption": "अंतरिक्ष की माइक्रोग्रेविटी में मानव स्टेम कोशिकाओं में हुए हैरान करने वाले बदलाव। जानिए कैसे अंतरिक्ष स्टेशन पर हुए नए शोध ने खोली कोशिकाओं की दुनिया। #SpaceBiology #StemCells #SpaceResearch #ScienceNews #अंतरिक्षविज्ञान #जीवविज्ञान",
+  "hashtags": [
+    "#SpaceBiology",
+    "#StemCells",
+    "#SpaceResearch",
+    "#ScienceNews",
+    "#अतरकषवजञन",
+    "#जववजञन",
+    "#वजञन"
+  ],
+  "seo_keywords": [
+    "मानव स्टेम कोशिकाएं",
+    "अंतरिक्ष माइक्रोग्रेविटी",
+    "चीनी अंतरिक्ष स्टेशन",
+    "कोशिकीय बदलाव",
+    "अंतरिक्ष जीव विज्ञान"
+  ],
+  "source_notes": "Study on human induced pluripotent stem cells cultured aboard the Chinese Space Station under microgravity conditions published in Communications Biology.",
+  "source_urls": [
+    "https://www.nature.com/articles/s42003-026-11429-9"
+  ],
+  "visual_search_queries": [],
+  "science_branch_id": "interdisciplinary_emerging",
+  "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+  "science_subbranch": "अंतरिक्ष जैव विज्ञान",
+  "model_used": "gemini-3.5-flash-lite",
+  "narration_word_count": 206,
+  "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "verdict": "The script is factual, fully supported by the research, appropriately reflects the study's scope without overstating uncertainty, and has coherent Hindi narration with a suitable title and caption.",
+    "model_used": "gemini-3.5-flash-lite"
+  },
+  "topic_history_recorded": true
+}
