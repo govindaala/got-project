@@ -768,6 +768,7 @@ def discover_unique_script(published_history: list[dict] | None = None) -> tuple
     """Find a fresh story; if factual QA rejects one, discard it and restart research."""
     history = published_history or []
     attempted_branches: set[str] = set()
+    rejected_story_history: list[dict] = []
     checkpoint_names = ("exa_research", "reviewed_research", "draft_script", "approved_script")
     max_candidates = 5
 
@@ -780,11 +781,12 @@ def discover_unique_script(published_history: list[dict] | None = None) -> tuple
                 attempted_branches.add(str(selected_branch.get("science_branch_id") or ""))
                 print("SCIENCE_BRANCH_SELECTED:", selected_branch["science_branch"], "/",
                       selected_branch["science_subbranch"], flush=True)
-                research = exa_topic(
-                    [{"topic": x.get("topic", ""), "title": x.get("title", ""),
-                      "source_urls": x.get("source_urls", [])} for x in history if isinstance(x, dict)],
-                    selected_branch,
-                )
+                exclusion_history = [
+                    {"topic": x.get("topic", ""), "title": x.get("title", ""),
+                     "source_urls": x.get("source_urls", [])}
+                    for x in history if isinstance(x, dict)
+                ] + rejected_story_history
+                research = exa_topic(exclusion_history, selected_branch)
                 save_checkpoint("exa_research", research)
                 (OUT / "exa_research.json").write_text(
                     json.dumps(research, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -835,6 +837,13 @@ def discover_unique_script(published_history: list[dict] | None = None) -> tuple
                 raise
             print("SCIENCE_STORY_REJECTED_BY_FACTUAL_QA:", candidate_no,
                   str(exc)[:500], flush=True)
+            for source in (research.get("results", []) if isinstance(research, dict) else []):
+                if isinstance(source, dict):
+                    rejected_story_history.append({
+                        "title": str(source.get("title") or ""),
+                        "topic": str(source.get("title") or ""),
+                        "source_urls": [str(source.get("url") or "")] if source.get("url") else [],
+                    })
             for checkpoint in checkpoint_names:
                 clear_checkpoint(checkpoint)
             if candidate_no >= max_candidates:
