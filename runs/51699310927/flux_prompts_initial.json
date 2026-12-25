@@ -1,0 +1,59 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, matte surfaces, scientific minimalist lighting, muted corporate neutral palette with soft medical teal and slate blue accents, vertical 9:16 composition, high detail without clutter, completely free of any text, letters, numbers, or watermarks.",
+    "continuity_guide": "Consistent visual language featuring clinical educational 3D illustrations, uniform matte shaders, soft studio lighting from a top-left source, and distinct focal subjects centered in vertical 9:16 framing across all scenes.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A vertical 9:16 close-up 3D illustrative render of a human head silhouette in profile, featuring subtle glowing neural pathways across the brain region to highlight sleep and wake cycles, set against a dark matte slate-blue background, composed with soft even studio lighting, matte surfaces, restrained color palette, and sharp focus on the central head subject."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "A vertical 9:16 grounded real-world 3D illustrative scene of an open digital tablet resting on a clean laboratory desk, displaying medical graphs and abstract research data curves on its screen, composed with a medium shot viewpoint, soft top-down educational lighting, matte surfaces, neutral color palette, and crisp foreground clarity."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_3",
+        "image_prompt": "A vertical 9:16 isometric educational diagram of a clinical rehabilitation room, featuring simplified modern medical monitoring equipment and neatly arranged patient recovery beds, viewed from a high-angle perspective, illuminated by clean even diffused lighting, rendered in matte textures with a restrained medical teal and gray palette."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_4",
+        "image_prompt": "A vertical 9:16 close macro view of a patient wrist wearing a sleek modern actigraphy fitness tracker device, set in a clean hospital room environment, captured with a shallow depth of field, soft even clinical lighting, matte material finishes, and a restrained monochromatic color palette emphasizing the wearable band."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "A vertical 9:16 isometric educational diagram comparing sleep quality and wakefulness metrics using clean geometric bars and nodes on a dark matte surface, featuring soft ambient medical lighting, restrained slate and teal color palette, sharp focus, and zero textual elements."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A vertical 9:16 close-up 3D illustrative scene of a minimalist circular metric ring indicator glowing softly on a dark matte background, rendered with clean geometric lines, soft edge illumination, matte surfaces, restrained color palette, and centered composition for vertical framing."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_3",
+        "image_prompt": "A vertical 9:16 isometric educational diagram showing two distinct vertical comparative bar heights on a clean medical platform, illuminated by even flat educational lighting, matte textures, restrained slate-blue and teal palette, and a clear uncluttered composition."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "A vertical 9:16 isometric educational diagram of a digital statistical regression model, featuring interconnected glowing correlation lines and nodes on a dark matte interface plate, lit by soft blue technical lighting, matte surfaces, and a clean minimalist design."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "A vertical 9:16 grounded real-world 3D illustrative scene of scientists working in a modern research laboratory, reviewing clinical data on large minimalist monitors in the background while a clean desk setup occupies the foreground, bathed in even neutral lighting with matte surfaces and a restrained color palette."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_3",
+        "image_prompt": "A vertical 9:16 grounded real-world 3D illustrative scene depicting a patient engaged in physical therapy and neurological rehabilitation, supported by a professional medical figure in a clean clinical setting, captured with a medium shot viewpoint, soft even lighting, matte surfaces, and a restrained color scheme."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
