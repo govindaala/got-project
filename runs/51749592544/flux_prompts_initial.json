@@ -1,0 +1,159 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric diagrams, matte surfaces, restrained color palette, and vertical 9:16 framing without any text, labels, or watermarks.",
+    "continuity_guide": "Maintain consistent lighting, matte surface finishes, and a cohesive scientific color palette of neutral grays, muted blues, and soft copper accents across all shots to ensure a unified educational reel.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A modern autonomous domestic service robot navigating across a clean minimalist living room floor, captured in a vertical 9:16 full-bleed composition with a medium shot size. The foreground shows smooth polished wooden flooring, the midground features the sleek matte white robot with subtle glowing indicator lines, and the background contains soft-focused contemporary furniture under simple even ambient lighting with matte surfaces and a restrained cool gray and white palette."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "An autonomous delivery drone flying smoothly through a complex outdoor urban environment with clear spatial depth, captured in a vertical 9:16 full-bleed framing with a wide angle viewpoint. The foreground displays clean architectural lines, the midground features the matte dark gray drone hovering precisely between structures, and the background shows simplified modern buildings under even daylight with a restrained slate and neutral palette."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "A detailed 3D medical illustration highlighting the human brain hippocampus region in a distinct muted blue tone, presented in a vertical 9:16 full-bleed composition with a close-up shot size. The foreground features smooth translucent cerebral cortex layers, the midground highlights the curved hippocampal formation with soft internal pathways, and the background remains a clean dark neutral void under even clinical lighting with matte finishes."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A close-up macro view of an advanced artificial intelligence semiconductor processor chip with intricate micro-circuitry, composed in a vertical 9:16 full-bleed frame from a direct overhead viewpoint. The foreground reveals sharp microscopic silicon traces, the midground centers on the polished dark gray processor die with metallic interconnects, and the background is a uniform matte dark surface illuminated by flat, even technical lighting using a restrained metallic palette."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "A futuristic robotics engineering laboratory workspace featuring advanced electronic testing equipment, arranged in a vertical 9:16 full-bleed composition with a medium eye-level shot. The foreground shows a clean dark workbench surface, the midground displays sleek matte black testing modules with subtle glowing circuits, and the background presents orderly organized laboratory shelves under soft even overhead lighting using a restrained industrial gray palette."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "An abstract visualization of data streams flowing through a modern neural network semiconductor architecture, captured in a vertical 9:16 full-bleed frame with a wide perspective view. The foreground features clean geometric silicon pathways, the midground shows interconnected glowing logic nodes transmitting signals, and the background is a deep matte dark gray space illuminated by soft even illumination with a restrained blue and copper color scheme."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "A clean scientific brain scan graphic highlighting memory retention areas within the cerebral structure, designed in a vertical 9:16 full-bleed composition with a medium close-up shot. The foreground shows a crisp cross-sectional brain outline, the midground highlights active neural clusters with soft pulsing illumination, and the background is a solid matte dark surface under flat even lighting using a restrained monochrome and blue palette."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "A 3D animation of spatial navigation pathways forming complex interconnecting networks inside the brain, composed in a vertical 9:16 full-bleed frame with a dynamic eye-level viewpoint. The foreground features delicate synaptic filaments, the midground displays structured neural pathways tracing spatial routes, and the background consists of soft matte neural tissue under even diffuse lighting with a restrained teal and gray palette."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "A visual representation of cognitive mapping and learning nodes operating within an artificial intelligence system, presented in a vertical 9:16 full-bleed layout with a medium isometric shot size. The foreground shows structured grid lines, the midground features interconnected learning nodes pulsing softly to indicate active processing, and the background is a clean matte dark surface illuminated by even diffuse lighting with a restrained blue and neutral palette."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "A clean graphic representation of cognitive mapping nodes and spatial interconnected links, captured in a vertical 9:16 full-bleed composition from a direct top-down viewpoint. The foreground displays neat geometric routing nodes, the midground highlights connecting pathways forming a logical grid, and the background is a solid matte dark background under flat even illumination using a restrained monochromatic palette."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "A cleanroom semiconductor fabrication laboratory interior with specialized manufacturing equipment, arranged in a vertical 9:16 full-bleed frame with a wide eye-level shot. The foreground shows a polished metallic workstation surface, the midground features high-precision robotic assembly units with matte white housings, and the background displays sterile cleanroom walls under bright even overhead lighting with a restrained white and gray palette."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_2",
+        "image_prompt": "A microscopic view of nanoscale electronic circuit traces etched onto a polished silicon wafer, composed in a vertical 9:16 full-bleed layout with an extreme macro closeup viewpoint. The foreground reveals sharp microscopic interconnect lines, the midground shows complex semiconductor gates with matte surfaces, and the background fades into a uniform dark neutral space under flat even technical lighting with a restrained metallic copper palette."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_1",
+        "image_prompt": "Large server room racks containing enterprise computing hardware with status indicator lights, captured in a vertical 9:16 full-bleed composition with a wide upward-tilted shot. The foreground displays a clean server floor tile pattern, the midground features orderly matte black server chassis units, and the background shows repeating rack columns under even fluorescent ceiling lighting with a restrained dark gray and blue palette."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_2",
+        "image_prompt": "An infrared thermal imaging simulation showing high heat dissipation patterns across conventional computer server racks, presented in a vertical 9:16 full-bleed frame with a medium wide shot. The foreground shows server cabinet edges, the midground highlights intense thermal gradients shifting from cool blue to warm orange across the hardware units, and the background is a matte dark environment under neutral ambient lighting."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_8_1",
+        "image_prompt": "A scanning electron microscope style rendering of a memristor array semiconductor structure, composed in a vertical 9:16 full-bleed layout with a close-up macro viewpoint. The foreground features microscopic cross-bar grid intersections, the midground reveals precise nanoscale switching junctions with matte finishes, and the background is a uniform dark gray plane under flat even illumination using a restrained monochrome palette."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_8_2",
+        "image_prompt": "A neuromorphic hardware chip circuit board simulation featuring dynamic electrical pulse signals, captured in a vertical 9:16 full-bleed frame with a medium isometric viewpoint. The foreground shows clean printed circuit traces, the midground features the central neuromorphic processor die with soft glowing pathways, and the background is a matte dark backing plate under even diffuse lighting using a restrained blue and copper palette."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "shot_9_1",
+        "image_prompt": "An on-chip machine learning processing visual simulation highlighting active logic gates, presented in a vertical 9:16 full-bleed composition with a close-up shot size. The foreground displays microscopic silicon layers, the midground shows localized processing units exchanging data packets with soft illumination, and the background is a solid matte dark surface under flat even technical lighting with a restrained neutral palette."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "shot_9_2",
+        "image_prompt": "An autonomous route planning visualization operating on a microchip processing grid, composed in a vertical 9:16 full-bleed frame with an overhead technical viewpoint. The foreground features a structured silicon grid, the midground highlights an optimized pathway tracing across processing nodes, and the background is a clean matte dark surface illuminated by even diffuse lighting with a restrained blue and gray palette."
+      },
+      {
+        "scene_no": 10,
+        "shot_id": "shot_10_1",
+        "image_prompt": "An abstract maze puzzle solving simulation executed by an artificial intelligence algorithm, captured in a vertical 9:16 full-bleed layout with a medium isometric shot size. The foreground shows clean geometric maze walls, the midground features a clear pathway finding its way through the structure, and the background is a solid matte dark gray plane under flat even lighting using a restrained monochrome palette."
+      },
+      {
+        "scene_no": 10,
+        "shot_id": "shot_10_2",
+        "image_prompt": "A graphical maze navigation routing test diagram used in neuroscience research, presented in a vertical 9:16 full-bleed frame with a direct top-down viewpoint. The foreground displays structured maze corridors, the midground highlights a calculated transit trajectory line, and the background is a clean matte background illuminated by even diffuse lighting using a restrained blue and white palette."
+      },
+      {
+        "scene_no": 11,
+        "shot_id": "shot_11_1",
+        "image_prompt": "An autonomous mapping system analyzing network structure and environmental layout data, composed in a vertical 9:16 full-bleed composition with a medium eye-level shot. The foreground shows clean interface grid lines, the midground features a developing spatial layout being rendered in real-time, and the background is a matte dark space under even ambient lighting using a restrained neutral gray palette."
+      },
+      {
+        "scene_no": 11,
+        "shot_id": "shot_11_2",
+        "image_prompt": "A successful path discovery simulation highlighting optimal route selection across a structured grid, captured in a vertical 9:16 full-bleed frame with a close-up isometric view. The foreground features clean grid coordinates, the midground shows a highlighted route glowing softly to indicate completion, and the background is a solid matte dark plane under flat even lighting with a restrained blue palette."
+      },
+      {
+        "scene_no": 12,
+        "shot_id": "shot_12_1",
+        "image_prompt": "A futuristic home domestic service robot interacting naturally within a modern minimalist living space, presented in a vertical 9:16 full-bleed layout with a medium shot size. The foreground shows a polished floor surface, the midground features the sleek matte white robot positioned near contemporary furnishings, and the background displays clean architectural walls under soft even daylight with a restrained neutral palette."
+      },
+      {
+        "scene_no": 12,
+        "shot_id": "shot_12_2",
+        "image_prompt": "A smart delivery drone autonomously navigating through an unfamiliar complex indoor architectural space, composed in a vertical 9:16 full-bleed frame with a wide tracking viewpoint. The foreground features clean interior architectural elements, the midground shows the matte dark drone moving steadily through the corridor, and the background presents simplified indoor structures under even ambient lighting with a restrained gray palette."
+      },
+      {
+        "scene_no": 13,
+        "shot_id": "shot_13_1",
+        "image_prompt": "An abstract graphic representation of a distant cloud server connection network with data nodes, captured in a vertical 9:16 full-bleed composition with a wide perspective shot. The foreground shows local processing nodes, the midground features extended communication links stretching toward remote clusters, and the background is a deep matte dark void under even illumination with a restrained blue and gray palette."
+      },
+      {
+        "scene_no": 13,
+        "shot_id": "shot_13_2",
+        "image_prompt": "An independent local device processing simulation operating completely self-contained without external network links, presented in a vertical 9:16 full-bleed frame with a medium close-up shot. The foreground displays a polished microchip surface, the midground shows internal logic loops executing tasks locally with soft pulsing activity, and the background is a matte dark plane under flat even lighting using a restrained neutral palette."
+      },
+      {
+        "scene_no": 14,
+        "shot_id": "shot_14_1",
+        "image_prompt": "A scientific laboratory research setup testing prototype semiconductor hardware on an optical table, composed in a vertical 9:16 full-bleed layout with a medium eye-level shot. The foreground shows a clean stainless steel optical bench, the midground features precision micro-probes resting on a silicon wafer, and the background displays organized laboratory equipment under soft even overhead lighting with a restrained industrial gray palette."
+      },
+      {
+        "scene_no": 14,
+        "shot_id": "shot_14_2",
+        "image_prompt": "A complex real-world robotics deployment challenge graphic depicting layered technological hurdles, captured in a vertical 9:16 full-bleed frame with a wide educational viewpoint. The foreground shows structured analytical layers, the midground features interconnected challenge nodes representing environmental variables, and the background is a clean matte dark surface under even diffuse illumination using a restrained blue and gray palette."
+      },
+      {
+        "scene_no": 15,
+        "shot_id": "shot_15_1",
+        "image_prompt": "A low power consumption electronic circuit operating efficiently on a microscopic scale with minimal thermal output, presented in a vertical 9:16 full-bleed composition with a close-up macro shot. The foreground reveals fine nanoscale conductive traces, the midground highlights active low-voltage switching elements with matte finishes, and the background is a uniform dark gray space under flat even technical lighting with a restrained metallic palette."
+      },
+      {
+        "scene_no": 15,
+        "shot_id": "shot_15_2",
+        "image_prompt": "Futuristic smart edge computing devices operating seamlessly with intelligent decision-making capabilities, composed in a vertical 9:16 full-bleed frame with a medium isometric viewpoint. The foreground shows a clean minimalist mounting surface, the midground features sleek matte processing modules with subtle active indicators, and the background presents a modern technical environment under simple even lighting with a restrained neutral and blue palette."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
