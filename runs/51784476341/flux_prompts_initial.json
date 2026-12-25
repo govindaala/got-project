@@ -1,0 +1,94 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions, titles, legends, logos, watermarks, borders, or UI.",
+    "continuity_guide": "Maintain a consistent color palette of earthy tones (deep browns, warm ochres, muted forest greens, and soft mineral grays) with matte surfaces and even, diffused educational lighting. All subjects are rendered with clear, precise 3D forms suited for vertical 9:16 framing without clutter.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot1",
+        "image_prompt": "A vertical 9:16 close-up macro shot of healthy dark soil texture with vibrant green plant roots running through the rich earth. The foreground features detailed soil aggregates, the midground shows fine root hairs intertwining with mineral particles, and the background fades into a soft, out-of-focus earthy gradient. The lighting is simple, even, and diffuse, highlighting the natural matte surfaces and restrained color palette of deep browns and organic greens. There is no text, labels, or watermarks."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot1",
+        "image_prompt": "A vertical 9:16 medium shot of a digital scientific journal abstract interface displayed on a sleek, matte grey workstation screen. The foreground shows clean desk edges, the midground highlights the structured academic layout with abstract academic graphs, and the soft background is a modern geochemical laboratory. The lighting is even and shadowless, emphasizing matte surfaces and a restrained neutral palette of grays and whites. Absolutely no readable text or letters are visible."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot2",
+        "image_prompt": "A vertical 9:16 medium shot of researchers analyzing soil samples inside a modern geochemical laboratory. The foreground features a polished stainless steel lab bench, the midground shows scientists examining clear glassware containing soil textures under balanced lighting, and the background exhibits clean, out-of-focus laboratory shelving. The scene utilizes soft, even educational lighting, matte surfaces, and a restrained color palette of steel gray and earthy tones. No text or UI elements."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot1",
+        "image_prompt": "A vertical 9:16 3D animated visualization showing carbon molecules binding with mineral particles inside soil. The foreground displays detailed spherical carbon atoms, the midground features structured crystalline mineral surfaces interacting with the carbon, and the background is a clean, uniform gradient of earthy brown. The lighting is simple, even, and explanatory, casting soft shadows on matte surfaces with a restrained palette of browns and muted blues. There are no numbers, letters, or labels."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot2",
+        "image_prompt": "A vertical 9:16 microscopic 3D view highlighting organic carbon composition versus fine mineral particle abundance. The foreground presents complex organic carbon chains, the midground shows dense crystalline mineral abundance matrices, and the background remains a neutral, uncluttered matte gray space. The scene features simple even educational lighting, matte surfaces, and a restrained palette of muted ochre and slate gray. Absolutely no text, watermarks, or symbols."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot1",
+        "image_prompt": "A vertical 9:16 medium shot of advanced laboratory equipment performing X-ray absorption spectroscopy on soil samples. The foreground shows a polished instrument platform, the midground features precision analytical chambers housing a soil specimen, and the background displays clean, muted laboratory walls. The lighting is simple, even, and diffuse, emphasizing matte metallic and ceramic surfaces with a restrained neutral palette. No text, labels, or logos are present."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot2",
+        "image_prompt": "A vertical 9:16 close-up shot of an infrared spectrum graph shifting on a computer monitor screen during soil sample testing. The foreground features the curved bezel of the display, the midground shows abstract undulating spectral curves against a dark grid, and the background is a softly lit, neutral lab interior. The lighting is even and flat, designed for educational clarity, utilizing matte display surfaces and a restrained dark palette. No readable text or letters appear anywhere."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot1",
+        "image_prompt": "A vertical 9:16 studio shot featuring a side-by-side comparison of three distinct soil textures: clay, loam, and sand in clear glass containers. The foreground displays clean wooden staging, the midground shows the three vertical glass tubes filled with graded soil layers from fine clay to coarse sand, and the background is a minimalist solid matte gray wall. The lighting is bright, even, and diffuse, highlighting matte particle surfaces and a restrained natural color palette. No text or labels."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot2",
+        "image_prompt": "A vertical 9:16 animated micro-level view showing carbon atoms anchoring onto mineral surfaces across different soil types. The foreground highlights individual carbon particles, the midground depicts varied soil mineral matrices receiving the anchor points, and the background is a clean, featureless matte gradient. The lighting is simple, even, and explanatory, utilizing matte surfaces and a restrained educational palette of earthy browns and grays. No text, letters, or overlays."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_shot1",
+        "image_prompt": "A vertical 9:16 microscopic visualization zooming into fine soil fractions smaller than twenty micrometers. The foreground presents highly magnified soil micro-aggregates, the midground shows dense particulate fractions interacting under gentle physical forces, and the background fades into a clean, uniform matte dark tone. The lighting is even, diffuse, and educational, emphasizing matte organic surfaces and a restrained palette of deep earth tones. Absolutely no text or symbols."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_shot2",
+        "image_prompt": "A vertical 9:16 scientific graphic highlighting oxidized organic carbon compounds in soil samples. The foreground shows detailed molecular structures of oxidized carbon, the midground presents surrounding mineral lattices, and the background is a clean, uncluttered matte educational backdrop. The lighting is simple, even, and shadowless, utilizing matte surfaces and a restrained, sophisticated color palette of rust, brown, and gray. No text, labels, or numbers."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_shot1",
+        "image_prompt": "A vertical 9:16 cinematic drone shot over a lush green forest landscape absorbing carbon under sunlight. The foreground features dense canopy tree tops, the midground shows rolling forested hills stretching into the distance, and the background shows a clear, soft atmospheric horizon. The lighting is simple, even, and natural, highlighting matte foliage surfaces and a restrained palette of deep greens and earthy browns. No text, watermarks, or UI elements."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_shot2",
+        "image_prompt": "A vertical 9:16 animated global carbon cycle diagram linking soil, atmosphere, and climate indicators in an isometric style. The foreground displays a stylized soil layer, the midground shows upward carbon flow arrows toward the atmosphere, and the background is a clean, uniform matte blue-gray field. The lighting is even and flat for educational clarity, utilizing matte 3D surfaces and a restrained scientific color palette. No text, letters, or numbers are present."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_shot1",
+        "image_prompt": "A vertical 9:16 close-up microscopic image showing soil minerals stabilizing carbon compounds. The foreground highlights sharp mineral crystal faces, the midground shows organic carbon layers securely bound to the mineral structures, and the background is a soft, out-of-focus matte earthy void. The lighting is simple, even, and diffuse, emphasizing matte textures and a restrained palette of natural minerals and organic browns. No text or labels."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_shot2",
+        "image_prompt": "A vertical 9:16 scientific research animation clarifying organic and mineral interactions in soil. The foreground features interacting 3D molecular nodes, the midground shows structural stabilization pathways between organic matter and mineral surfaces, and the background is a clean, matte neutral canvas. The lighting is even, diffuse, and explanatory, utilizing matte surfaces and a restrained palette of professional scientific colors. Absolutely no text, symbols, or watermarks."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "s9_shot1",
+        "image_prompt": "A vertical 9:16 medium shot of a modern sustainable agriculture field equipped with smart soil management technology sensors. The foreground shows clean agricultural rows, the midground features a sleek green sensor rod inserted neatly into rich loamy soil, and the background displays a gentle rolling green landscape under an even sky. The lighting is simple, natural, and diffuse, highlighting matte soil and crop surfaces with a restrained earthy palette. No text or UI."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "s9_shot2",
+        "image_prompt": "A vertical 9:16 wide shot of a green lush ecosystem representing environmental conservation and climate action success. The foreground features vibrant native vegetation and healthy soil, the midground shows a balanced, thriving natural habitat, and the background fades into a clean, serene atmospheric gradient. The lighting is even, soft, and natural, emphasizing matte organic surfaces and a restrained palette of rich greens, browns, and soft grays. No text, logos, or watermarks."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
