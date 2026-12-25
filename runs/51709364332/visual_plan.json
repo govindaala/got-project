@@ -1,0 +1,530 @@
+{
+  "topic": "अंतरिक्ष में मानव स्टेम कोशिकाओं का अनोखा बदलाव",
+  "title": "अंतरिक्ष की माइक्रोग्रेविटी में कैसे बदल जाती हैं मानव स्टेम कोशिकाएं",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि अंतरिक्ष के माइक्रोग्रेविटी वातावरण में रहने पर हमारे शरीर की बुनियादी कोशिकाएं किस तरह के अदृश्य बदलाव से गुजरती हैं?",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s42003-026-11429-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "क्या आप जानते हैं कि अंतरिक्ष के माइक्रोग्रेविटी वातावरण में रहने पर",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Cinematic shot of Earth from space with subtle microgravity float effect",
+          "search_queries": [
+            "earth from space microgravity",
+            "astronaut floating in space station"
+          ],
+          "preferred_sources": [
+            "NASA",
+            "ESA"
+          ],
+          "fallback_queries": [
+            "space station orbit view",
+            "microgravity conceptual animation"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "अंतरिक्ष की माइक्रोग्रेविटी"
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "हमारे शरीर की बुनियादी कोशिकाएं किस तरह के अदृश्य बदलाव से गुजरती हैं?",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "3D animated human body dissolving into glowing microscopic stem cells",
+          "search_queries": [
+            "glowing human stem cells 3d",
+            "microscopic human cells animation"
+          ],
+          "preferred_sources": [
+            "BioRender",
+            "Scientific Animation"
+          ],
+          "fallback_queries": [
+            "cells under microscope",
+            "cellular biology animation"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "कोशिकाओं में अदृश्य बदलाव"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "earth from space microgravity",
+      "alternate_search_queries": [
+        "astronaut floating in space station"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में चीनी अंतरिक्ष स्टेशन पर किए गए एक नए वैज्ञानिक अध्ययन में इस रहस्य से पर्दा उठाया गया है।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s42003-026-11429-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "हाल ही में चीनी अंतरिक्ष स्टेशन पर किए गए एक नए वैज्ञानिक अध्ययन",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Exterior view of the Chinese Space Station orbiting Earth",
+          "search_queries": [
+            "chinese space station orbit",
+            "tiangong space station animation"
+          ],
+          "preferred_sources": [
+            "CNSA",
+            "Reuters Space"
+          ],
+          "fallback_queries": [
+            "space station in orbit",
+            "satellite in space"
+          ],
+          "motion": "Orbiting pan",
+          "overlay_text": "चीनी अंतरिक्ष स्टेशन"
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "में इस रहस्य से पर्दा उठाया गया है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Communications Biology paper screenshot highlighting spaceflight stem cell study",
+          "search_queries": [
+            "communications biology stem cells space",
+            "nature scientific paper layout"
+          ],
+          "preferred_sources": [
+            "Nature Communications Biology"
+          ],
+          "fallback_queries": [
+            "scientific research paper snippet",
+            "biology study article"
+          ],
+          "motion": "Static zoom",
+          "overlay_text": "नया वैज्ञानिक अध्ययन"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "chinese space station orbit",
+      "alternate_search_queries": [
+        "tiangong space station animation"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "शोधकर्ताओं ने मानव प्रेरित बहुआयामी स्टेम कोशिकाओं को तीन आयामी हाइड्रोजेल प्रणाली में रखकर अंतरिक्ष की माइक्रोग्रेविटी मेंसंस्कृतिबद्ध किया।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s42003-026-11429-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "शोधकर्ताओं ने मानव प्रेरित बहुआयामी स्टेम कोशिकाओं को",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Microscopic view of human induced pluripotent stem cells in lab culture",
+          "search_queries": [
+            "human induced pluripotent stem cells",
+            "hiPSC cell culture microscope"
+          ],
+          "preferred_sources": [
+            "PubMed Central",
+            "Nature"
+          ],
+          "fallback_queries": [
+            "stem cells laboratory view",
+            "cell culture research"
+          ],
+          "motion": "Gentle zoom",
+          "overlay_text": "मानव स्टेम कोशिकाएं"
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "तीन आयामी हाइड्रोजेल प्रणाली में रखकर अंतरिक्ष की माइक्रोग्रेविटी में संस्कृतिबद्ध किया।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "3D hydrogel scaffold structure hosting growing cell cultures",
+          "search_queries": [
+            "3d hydrogel cell culture system",
+            "hydrogel scaffold biomedical animation"
+          ],
+          "preferred_sources": [
+            "Science Direct",
+            "BioRender"
+          ],
+          "fallback_queries": [
+            "hydrogel matrix cellular growth",
+            "3d biomaterial scaffold"
+          ],
+          "motion": "Rotating 3D view",
+          "overlay_text": "3D हाइड्रोजेल प्रणाली"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "human induced pluripotent stem cells",
+      "alternate_search_queries": [
+        "hiPSC cell culture microscope"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "उन्होंने पाया कि अंतरिक्ष की इस अनोखी स्थिति में इन कोशिकाओं ने अधिक छोटे, घने और गोलाकार समूह बना लिए।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s42003-026-11429-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "उन्होंने पाया कि अंतरिक्ष की इस अनोखी स्थिति में",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Microgravity laboratory environment simulation inside space station",
+          "search_queries": [
+            "microgravity lab experiment space",
+            "astronaut conducting biology experiment"
+          ],
+          "preferred_sources": [
+            "NASA",
+            "ESA Science"
+          ],
+          "fallback_queries": [
+            "space research laboratory",
+            "zero gravity science"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "अनोखी अंतरिक्ष स्थिति"
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "इन कोशिकाओं ने अधिक छोटे, घने और गोलाकार समूह बना लिए।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Microscopy figure from Communications Biology showing dense spherical cell aggregates",
+          "search_queries": [
+            "spherical cell aggregates microgravity",
+            "stem cell spheroid microscopy nature"
+          ],
+          "preferred_sources": [
+            "Communications Biology"
+          ],
+          "fallback_queries": [
+            "cell spheroids microscope image",
+            "dense cell clusters culture"
+          ],
+          "motion": "Zoom in to clusters",
+          "overlay_text": "घने और गोलाकार समूह"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "microgravity lab experiment space",
+      "alternate_search_queries": [
+        "astronaut conducting biology experiment"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इसके साथ ही कोशिकाओं के केंद्रक और कोशिकाद्रव्य के बीच की आंतरिक संरचना में भी स्पष्ट बदलाव देखा गया।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s42003-026-11429-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "इसके साथ ही कोशिकाओं के केंद्रक और कोशिकाद्रव्य",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Detailed 3D animation of a eukaryotic cell highlighting nucleus and cytoplasm",
+          "search_queries": [
+            "cell nucleus and cytoplasm 3d animation",
+            "eukaryotic cell structure close up"
+          ],
+          "preferred_sources": [
+            "BioRender",
+            "Nucleus Medical Media"
+          ],
+          "fallback_queries": [
+            "cell anatomy animation",
+            "cellular organelles 3d"
+          ],
+          "motion": "Dynamic camera rotation",
+          "overlay_text": "केंद्रक और कोशिकाद्रव्य"
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "के बीच की आंतरिक संरचना में भी स्पष्ट बदलाव देखा गया।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Confocal microscopy image showing altered nuclear-cytoplasmic organization in space",
+          "search_queries": [
+            "nuclear cytoplasmic organization microscopy",
+            "cell morphology confocal image"
+          ],
+          "preferred_sources": [
+            "Nature Publishing Group",
+            "PubMed"
+          ],
+          "fallback_queries": [
+            "fluorescence microscopy cells",
+            "cellular structural changes"
+          ],
+          "motion": "Static zoom",
+          "overlay_text": "आंतरिक संरचना में बदलाव"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "cell nucleus and cytoplasm 3d animation",
+      "alternate_search_queries": [
+        "eukaryotic cell structure close up"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "आणविक और प्रोटीन स्तर पर किए गए विश्लेषण से पता चला कि अंतरिक्ष उड़ान के दौरान कोशिकाओं में बहुआयामी विशेषताओं से जुड़ी गतिविधियां तेज हो गईं।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s42003-026-11429-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_6_1",
+          "script_text": "आणविक और प्रोटीन स्तर पर किए गए विश्लेषण से पता चला",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Molecular analysis and protein expression data visualization graph",
+          "search_queries": [
+            "protein level analysis heatmap bioinformatics",
+            "molecular biology data visualization"
+          ],
+          "preferred_sources": [
+            "Nature",
+            "Science Direct"
+          ],
+          "fallback_queries": [
+            "gene expression heatmap research",
+            "proteomics data chart"
+          ],
+          "motion": "Scrolling vertical pan",
+          "overlay_text": "आणविक और प्रोटीन विश्लेषण"
+        },
+        {
+          "shot_id": "shot_6_2",
+          "script_text": "कि अंतरिक्ष उड़ान के दौरान कोशिकाओं में बहुआयामी विशेषताओं से जुड़ी गतिविधियां तेज हो गईं।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Abstract animation of enhanced pluripotency markers and glowing biological pathways",
+          "search_queries": [
+            "pluripotency markers activation animation",
+            "stem cell pluripotency signaling pathway"
+          ],
+          "preferred_sources": [
+            "BioRender",
+            "Cell Press"
+          ],
+          "fallback_queries": [
+            "cellular signaling pathways glowing",
+            "molecular biology animation"
+          ],
+          "motion": "Fast zoom in",
+          "overlay_text": "सक्रिय हुई बहुआयामी विशेषताएं"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "protein level analysis heatmap bioinformatics",
+      "alternate_search_queries": [
+        "molecular biology data visualization"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "वैज्ञानिकों ने पाया कि कोशिकाओं का यह समूह एक शुरुआती और अधिक बुनियादी प्रतिलेखन कार्यक्रम की तरफ स्थानांतरित हो गया।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s42003-026-11429-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_7_1",
+          "script_text": "वैज्ञानिकों ने पाया कि कोशिकाओं का यह समूह",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Microscopic view of stem cell aggregates shifting transcriptional states",
+          "search_queries": [
+            "naïve pluripotency transcriptional program cells",
+            "stem cell genetic transcription animation"
+          ],
+          "preferred_sources": [
+            "Nature Communications",
+            "PubMed"
+          ],
+          "fallback_queries": [
+            "gene transcription process animation",
+            "cellular reprogramming biology"
+          ],
+          "motion": "Slow pan",
+          "overlay_text": "कोशिकाओं का नया समूह"
+        },
+        {
+          "shot_id": "shot_7_2",
+          "script_text": "एक शुरुआती और अधिक बुनियादी प्रतिलेखन कार्यक्रम की तरफ स्थानांतरित हो गया।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "RNA sequencing transcriptomic chart showing naïve pluripotency shift",
+          "search_queries": [
+            "transcriptomic analysis chart naíve pluripotency",
+            "rna seq bar plot research paper"
+          ],
+          "preferred_sources": [
+            "Communications Biology"
+          ],
+          "fallback_queries": [
+            "transcriptome profiling graph",
+            "genomic research chart"
+          ],
+          "motion": "Static zoom",
+          "overlay_text": "बुनियादी प्रतिलेखन कार्यक्रम"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "naïve pluripotency transcriptional program cells",
+      "alternate_search_queries": [
+        "stem cell genetic transcription animation"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "इस पूरी प्रक्रिया के दौरान कोशिकाओं में कुछ खास आणविक रास्ते भी सक्रिय हो गए।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s42003-026-11429-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_8_1",
+          "script_text": "इस पूरी प्रक्रिया के दौरान कोशिकाओं में",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Cellular signal transduction pathway animation with glowing molecules",
+          "search_queries": [
+            "yap tead4 signaling pathway animation",
+            "cellular molecular pathway active glowing"
+          ],
+          "preferred_sources": [
+            "BioRender",
+            "Nature"
+          ],
+          "fallback_queries": [
+            "signal transduction pathway animation",
+            "molecular interaction cell"
+          ],
+          "motion": "Dynamic zoom",
+          "overlay_text": "सक्रिय आणविक रास्ते"
+        },
+        {
+          "shot_id": "shot_8_2",
+          "script_text": "कुछ खास आणविक रास्ते भी सक्रिय हो गए।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "YAP and TEAD4 pathway activation diagram from research paper",
+          "search_queries": [
+            "yap tead4 pathway activation diagram",
+            "molecular pathway scientific illustration"
+          ],
+          "preferred_sources": [
+            "Communications Biology"
+          ],
+          "fallback_queries": [
+            "signaling pathway diagram nature",
+            "biochemical pathway chart"
+          ],
+          "motion": "Static zoom",
+          "overlay_text": "YAP और TEAD4 सक्रियता"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "yap tead4 signaling pathway animation",
+      "alternate_search_queries": [
+        "cellular molecular pathway active glowing"
+      ]
+    },
+    {
+      "scene_no": 9,
+      "narration_excerpt": "हालांकि यह शोध अभी अंतरिक्ष के सूक्ष्म गुरुत्वाकर्षण में कोशिकाओं की प्रारंभिक प्रतिक्रियाओं को ही उजागर करता है, लेकिन भविष्य में अंतरिक्ष यात्रा के दौरान स्वास्थ्य सुरक्षा और चिकित्सा विज्ञान के लिहाज से इसके परिणाम बेहद महत्वपूर्ण साबित हो सकते हैं।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s42003-026-11429-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_9_1",
+          "script_text": "हालांकि यह शोध अभी अंतरिक्ष के सूक्ष्म गुरुत्वाकर्षण में कोशिकाओं की प्रारंभिक प्रतिक्रियाओं को ही उजागर करता है,",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Astronaut looking out of space station window at Earth, reflecting on future medicine",
+          "search_queries": [
+            "astronaut looking at earth window space station",
+            "future space medicine conceptual video"
+          ],
+          "preferred_sources": [
+            "NASA",
+            "ESA"
+          ],
+          "fallback_queries": [
+            "space exploration future vision",
+            "astronaut in cupola view"
+          ],
+          "motion": "Slow zoom out",
+          "overlay_text": "प्रारंभिक प्रतिक्रियाएं"
+        },
+        {
+          "shot_id": "shot_9_2",
+          "script_text": "लेकिन भविष्य में अंतरिक्ष यात्रा के दौरान स्वास्थ्य सुरक्षा और चिकित्सा विज्ञान के लिहाज से इसके परिणाम बेहद महत्वपूर्ण साबित हो सकते हैं।",
+          "duration_seconds": 6.0,
+          "asset_type": "video",
+          "visual_description": "Futuristic regenerative medicine and stem cell therapy laboratory animation",
+          "search_queries": [
+            "regenerative medicine stem cell therapy future",
+            "advanced medical laboratory glowing animation"
+          ],
+          "preferred_sources": [
+            "Science News",
+            "BioRender"
+          ],
+          "fallback_queries": [
+            "medical biotechnology animation",
+            "future healthcare science"
+          ],
+          "motion": "Slow forward pan",
+          "overlay_text": "चिकित्सा विज्ञान के लिए महत्व"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "astronaut looking at earth window space station",
+      "alternate_search_queries": [
+        "future space medicine conceptual video"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "communications biology stem cells space",
+    "spherical cell aggregates microgravity",
+    "nuclear cytoplasmic organization microscopy",
+    "transcriptomic analysis chart naíve pluripotency",
+    "yap tead4 pathway activation diagram"
+  ],
+  "video_search_queries": [
+    "earth from space microgravity",
+    "glowing human stem cells 3d",
+    "chinese space station orbit",
+    "human induced pluripotent stem cells",
+    "3d hydrogel cell culture system",
+    "microgravity lab experiment space",
+    "cell nucleus and cytoplasm 3d animation",
+    "protein level analysis heatmap bioinformatics",
+    "pluripotency markers activation animation",
+    "naïve pluripotency transcriptional program cells",
+    "yap tead4 signaling pathway animation",
+    "astronaut looking at earth window space station",
+    "regenerative medicine stem cell therapy future"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
