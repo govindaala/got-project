@@ -1,0 +1,432 @@
+{
+  "topic": "पशु चिकित्सा में कृत्रिम बुद्धिमत्ता और आंतों के डेटा से बछड़ों में डायरिया की भविष्यवाणी",
+  "title": "बछड़ों में डायरिया की भविष्यवाणी: आंतों के डेटा और एआई का कमाल",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि पशुपालन में बछड़ों को होने वाली डायरिया की गंभीर समस्या का समाधान अब कृत्रिम बुद्धिमत्ता और आधुनिक विज्ञान के पास है?",
+      "article_screenshot_collage": {
+        "show_collage": false,
+        "description": "N/A"
+      },
+      "shots": [
+        {
+          "shot_id": "S1_SH1",
+          "script_text": "क्या आपको पता है कि पशुपालन में बछड़ों को होने वाली डायरिया की गंभीर समस्या का समाधान",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "illustrative": false,
+          "visual_description": "Vertical 9:16 close-up of a young calf resting in a clean farm pen, looking vulnerable while a vet observes from a distance.",
+          "search_queries": [
+            "sick young calf farm close up",
+            "veterinary calf healthcare barn",
+            "calf diarrhea livestock health"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock",
+            "Storyblocks"
+          ],
+          "fallback_queries": [
+            "young calf resting in barn",
+            "cattle calf health problem"
+          ],
+          "motion": "Slow inward push-in zoom toward the calf's eyes.",
+          "overlay_text": "बछड़ों में डायरिया की समस्या"
+        },
+        {
+          "shot_id": "S1_SH2",
+          "script_text": "अब कृत्रिम बुद्धिमत्ता और आधुनिक विज्ञान के पास है?",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Vertical 9:16 futuristic digital animation overlay showing neural network nodes and glowing AI data lines connecting to a calf diagnostic symbol.",
+          "search_queries": [
+            "AI veterinary diagnostic technology concept",
+            "digital healthcare AI neural network futuristic",
+            "artificial intelligence animal care graphics"
+          ],
+          "preferred_sources": [
+            "Motion Array",
+            "Envato Elements",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "abstract AI network digital overlay",
+            "future tech health graphics"
+          ],
+          "motion": "Fast pan up with glowing particle effects.",
+          "overlay_text": "AI + आधुनिक विज्ञान का समाधान"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "sick young calf farm close up",
+      "alternate_search_queries": [
+        "veterinary calf healthcare barn",
+        "calf diarrhea livestock health"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में वैज्ञानिक शोधकर्ताओं ने कोरियाई भूरे रंग के पांच सौ पैंसठ बछड़ों के आंतों के माइक्रोबायोम और चयापचय यानी मेटाबोलोम डेटा का विस्तृत अध्ययन किया है।",
+      "article_screenshot_collage": {
+        "show_collage": false,
+        "description": "N/A"
+      },
+      "shots": [
+        {
+          "shot_id": "S2_SH1",
+          "script_text": "हाल ही में वैज्ञानिक शोधकर्ताओं ने कोरियाई भूरे रंग के पांच सौ पैंसठ बछड़ों के",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "illustrative": false,
+          "visual_description": "Vertical 9:16 wide shot of Korean Hanwoo brown cattle calves standing in a spacious modern livestock farm pasture.",
+          "search_queries": [
+            "Korean brown cattle calves farm",
+            "Hanwoo calves livestock Korea",
+            "brown cattle herd farm vertical"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "brown calves in pasture",
+            "cattle farm livestock group"
+          ],
+          "motion": "Smooth right-to-left camera tracking shot.",
+          "overlay_text": "565 कोरियाई भूरे बछड़ों पर शोध"
+        },
+        {
+          "shot_id": "S2_SH2",
+          "script_text": "आंतों के माइक्रोबायोम और चयापचय यानी मेटाबोलोम डेटा का विस्तृत अध्ययन किया है।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Vertical 9:16 3D motion graphic showing a gut microbiome microbe illustration transitioning into metabolic molecular structures.",
+          "search_queries": [
+            "gut microbiome bacteria 3d animation",
+            "metabolomics data science graphic concept",
+            "intestinal microflora gut health graphic"
+          ],
+          "preferred_sources": [
+            "Science Photo Library",
+            "Shutterstock",
+            "Envato Elements"
+          ],
+          "fallback_queries": [
+            "gut bacteria animation 3d",
+            "molecules metabolism graphics"
+          ],
+          "motion": "Continuous smooth camera rotation around glowing molecular cluster.",
+          "overlay_text": "माइक्रोबायोम + मेटाबोलोम डेटा"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "Korean brown cattle calves farm",
+      "alternate_search_queries": [
+        "Hanwoo calves livestock Korea",
+        "brown cattle herd farm vertical"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इस अध्ययन में तीन सौ आठ स्वस्थ और दो सौ सत्तावन डायरिया से पीड़ित बछड़ों के मल के नमूनों की जांच की गई और एक सौ उनचास बछड़ों के चयापचय प्रोफाइल तैयार किए गए।",
+      "article_screenshot_collage": {
+        "show_collage": false,
+        "description": "N/A"
+      },
+      "shots": [
+        {
+          "shot_id": "S3_SH1",
+          "script_text": "इस अध्ययन में तीन सौ आठ स्वस्थ और दो सौ सत्तावन डायरिया से पीड़ित बछड़ों के मल के नमूनों की जांच की गई",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "illustrative": false,
+          "visual_description": "Vertical 9:16 medium shot of a veterinary scientist in a clean laboratory using a pipette to analyze bio-samples in test tubes.",
+          "search_queries": [
+            "veterinary research laboratory scientist pipette",
+            "stool sample biological analysis lab",
+            "veterinary medical lab test tubes"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock",
+            "Storyblocks"
+          ],
+          "fallback_queries": [
+            "laboratory science testing sample",
+            "vet laboratory work close up"
+          ],
+          "motion": "Slow tilt down from scientist face to micro-pipette and vials.",
+          "overlay_text": "308 स्वस्थ | 257 डायरिया-पीड़ित"
+        },
+        {
+          "shot_id": "S3_SH2",
+          "script_text": "और एक सौ उनचास बछड़ों के चयापचय प्रोफाइल तैयार किए गए।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "illustrative": true,
+          "visual_description": "Vertical 9:16 UI visualization showing metabolic profiling heatmaps and multi-omics bar charts on a digital monitor.",
+          "search_queries": [
+            "metabolic profiling heatmap data visualization",
+            "bioinformatics clinical graph screen",
+            "omics data visualization medical screen"
+          ],
+          "preferred_sources": [
+            "Science Photo Library",
+            "iStock",
+            "Envato Elements"
+          ],
+          "fallback_queries": [
+            "data heatmap screen scientific",
+            "medical computer analysis graph"
+          ],
+          "motion": "Slow upward subtle pan across UI data interface.",
+          "overlay_text": "149 बछड़ों का मेटाबोलिक प्रोफाइल"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "veterinary research laboratory scientist pipette",
+      "alternate_search_queries": [
+        "stool sample biological analysis lab",
+        "veterinary medical lab test tubes"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "वैज्ञानिकों ने पाया कि मशीन लर्निंग मॉडल इस बीमारी की भविष्यवाणी करने में बेहद सटीक साबित हो सकते हैं। खास तौर पर ट्री-आधारित मॉडल ने इस विश्लेषण में सबसे बेहतरीन और लगातार परिणाम दिए हैं।",
+      "article_screenshot_collage": {
+        "show_collage": true,
+        "description": "Collage featuring screenshot excerpt of paper 'AI-based calf diarrhea prediction using gut microbiome and metabolome data' from npj Veterinary Sciences published December 2026."
+      },
+      "shots": [
+        {
+          "shot_id": "S4_SH1",
+          "script_text": "वैज्ञानिकों ने पाया कि मशीन लर्निंग मॉडल इस बीमारी की भविष्यवाणी करने में बेहद सटीक साबित हो सकते हैं।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "illustrative": false,
+          "visual_description": "Vertical 9:16 high-resolution screenshot highlight of the paper title 'AI-based calf diarrhea prediction using gut microbiome and metabolome data' from npj Veterinary Sciences journal.",
+          "search_queries": [
+            "npj Veterinary Sciences journal paper article",
+            "AI calf diarrhea prediction research paper",
+            "Nature journal published paper screenshot"
+          ],
+          "preferred_sources": [
+            "Nature Publishing Group",
+            "npj Veterinary Sciences"
+          ],
+          "fallback_queries": [
+            "scientific journal research paper online",
+            "nature journal header screenshot"
+          ],
+          "motion": "Static graphic with smooth digital highlight glow.",
+          "overlay_text": "npj Veterinary Sciences (2026)"
+        },
+        {
+          "shot_id": "S4_SH2",
+          "script_text": "खास तौर पर ट्री-आधारित मॉडल ने इस विश्लेषण में सबसे बेहतरीन और लगातार परिणाम दिए हैं।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Vertical 9:16 motion graphic depicting a Decision Tree machine learning algorithm branching out with accuracy percentage nodes.",
+          "search_queries": [
+            "decision tree machine learning algorithm visualization",
+            "tree based machine learning model graphic",
+            "data branching algorithm visualization"
+          ],
+          "preferred_sources": [
+            "Motion Array",
+            "Shutterstock",
+            "Envato Elements"
+          ],
+          "fallback_queries": [
+            "decision tree graphic animation",
+            "AI algorithm branching chart"
+          ],
+          "motion": "Dynamic branching animation unfolding downwards.",
+          "overlay_text": "ट्री-आधारित मशीन लर्निंग मॉडल"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "npj Veterinary Sciences journal paper article",
+      "alternate_search_queries": [
+        "AI calf diarrhea prediction research paper",
+        "Nature journal published paper screenshot"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "शोध के नतीजों से यह भी पता चला कि केवल मेटाबोलोम यानी चयापचय डेटा पर आधारित मॉडल ने माइक्रोबायोम डेटा पर आधारित मॉडल की तुलना में अधिक सटीक भविष्यवाणियां कीं। रैंडम फॉरेस्ट मॉडल का उपयोग करने पर मेटाबोलोम मॉडल ने शून्य दशमलव नौ नौ पांच की उच्च सटीकता दर दिखाई।",
+      "article_screenshot_collage": {
+        "show_collage": false,
+        "description": "N/A"
+      },
+      "shots": [
+        {
+          "shot_id": "S5_SH1",
+          "script_text": "शोध के नतीजों से यह भी पता चला कि केवल मेटाबोलोम यानी चयापचय डेटा पर आधारित मॉडल ने माइक्रोबायोम डेटा पर आधारित मॉडल की तुलना में अधिक सटीक भविष्यवाणियां कीं।",
+          "duration_seconds": 5.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Vertical 9:16 visual comparison split screen: left showing microbiome model ROC curve, right showing higher metabolome model ROC curve.",
+          "search_queries": [
+            "ROC curve AUROC data comparison graph",
+            "metabolome vs microbiome model accuracy chart",
+            "scientific performance evaluation graph visual"
+          ],
+          "preferred_sources": [
+            "Envato Elements",
+            "Shutterstock",
+            "Motion Array"
+          ],
+          "fallback_queries": [
+            "split screen data comparison chart",
+            "AUROC graph dynamic visual"
+          ],
+          "motion": "Pan across split screen highlighting high performance bar.",
+          "overlay_text": "मेटाबोलोम डेटा > माइक्रोबायोम डेटा"
+        },
+        {
+          "shot_id": "S5_SH2",
+          "script_text": "रैंडम फॉरेस्ट मॉडल का उपयोग करने पर मेटाबोलोम मॉडल ने शून्य दशमलव नौ नौ पांच की उच्च सटीकता दर दिखाई।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "illustrative": true,
+          "visual_description": "Vertical 9:16 bold motion graphic displaying number '0.995 AUROC' in glowing gold neon font with Random Forest algorithm icons behind.",
+          "search_queries": [
+            "Random forest algorithm high accuracy graphic",
+            "0.995 accuracy percentage sci-fi visual screen",
+            "high AUROC score data graphics"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "iStock",
+            "Freepik"
+          ],
+          "fallback_queries": [
+            "high accuracy rate data score screen",
+            "random forest AI text display"
+          ],
+          "motion": "Scale-in pulse effect on 0.995 statistic.",
+          "overlay_text": "रैंडम फॉरेस्ट सटीकता: 0.995 AUROC"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "ROC curve AUROC data comparison graph",
+      "alternate_search_queries": [
+        "metabolome vs microbiome model accuracy chart",
+        "scientific performance evaluation graph visual"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "यह वैज्ञानिक खोज पशुपालन उद्योग में पशुओं की सेहत सुधारने और समय पर सही इलाज करने के नए रास्ते खोलती है। क्या आपके अनुसार ऐसी तकनीकें भविष्य में पशुओं की देखभाल का तरीका पूरी तरह बदल देंगी? इस अनूठी तकनीक से पशुपालकों को समय रहते बीमारी का पता लगाने में बड़ी मदद मिल सकती है।",
+      "article_screenshot_collage": {
+        "show_collage": false,
+        "description": "N/A"
+      },
+      "shots": [
+        {
+          "shot_id": "S6_SH1",
+          "script_text": "यह वैज्ञानिक खोज पशुपालन उद्योग में पशुओं की सेहत सुधारने और समय पर सही इलाज करने के नए रास्ते खोलती है।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "illustrative": false,
+          "visual_description": "Vertical 9:16 clip of a veterinarian holding a modern tablet device next to a healthy young calf in a well-lit barn.",
+          "search_queries": [
+            "veterinarian using tablet calf barn",
+            "smart farming livestock health tablet",
+            "modern cattle healthcare vet"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "vet examining calf with digital screen",
+            "dairy farm digital healthcare"
+          ],
+          "motion": "Pan up from tablet screen to smiling vet and healthy calf.",
+          "overlay_text": "पशुओं का समय पर सटीक इलाज"
+        },
+        {
+          "shot_id": "S6_SH2",
+          "script_text": "क्या आपके अनुसार ऐसी तकनीकें भविष्य में पशुओं की देखभाल का तरीका पूरी तरह बदल देंगी?",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "illustrative": false,
+          "visual_description": "Vertical 9:16 shot of a modern automated livestock farm with cattle grazing peacefully under sunshine.",
+          "search_queries": [
+            "modern smart dairy farm technology",
+            "future livestock farming automated",
+            "healthy calves sunshine farm"
+          ],
+          "preferred_sources": [
+            "Storyblocks",
+            "Getty Images",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "dairy cattle farm sunny day",
+            "smart animal farming vertical"
+          ],
+          "motion": "Slow tilt up towards sunny farm landscape.",
+          "overlay_text": "क्या पशुपालन का भविष्य बदलेगा?"
+        },
+        {
+          "shot_id": "S6_SH3",
+          "script_text": "इस अनूठी तकनीक से पशुपालकों को समय रहते बीमारी का पता लगाने में बड़ी मदद मिल सकती है।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "illustrative": false,
+          "visual_description": "Vertical 9:16 medium shot of a cheerful farmer inspecting a healthy calf, with end-screen prompt to like and follow.",
+          "search_queries": [
+            "happy farmer holding calf cattle farm",
+            "livestock farmer smiling calf care",
+            "veterinary care successful farmer calf"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "farmer with calf outdoors",
+            "cattle farmer smiling"
+          ],
+          "motion": "Slow zoom out with final channel branding overlay.",
+          "overlay_text": "समय रहते बीमारी की पहचान | Like & Share"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "veterinarian using tablet calf barn",
+      "alternate_search_queries": [
+        "smart farming livestock health tablet",
+        "modern cattle healthcare vet"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "metabolic profiling heatmap data visualization",
+    "npj Veterinary Sciences journal paper article",
+    "Random forest algorithm high accuracy graphic"
+  ],
+  "video_search_queries": [
+    "sick young calf farm close up",
+    "AI veterinary diagnostic technology concept",
+    "Korean brown cattle calves farm",
+    "gut microbiome bacteria 3d animation",
+    "veterinary research laboratory scientist pipette",
+    "decision tree machine learning algorithm visualization",
+    "ROC curve AUROC data comparison graph",
+    "veterinarian using tablet calf barn",
+    "modern smart dairy farm technology",
+    "happy farmer holding calf cattle farm"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash"
+}
