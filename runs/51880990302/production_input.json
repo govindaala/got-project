@@ -1,0 +1,1345 @@
+{
+  "script": {
+    "topic": "Sodium-ion batteries anionic redox structural origin",
+    "title": "सोडियम बैटरी की छिपी संरचना का राज आया सामने",
+    "narration": "क्या आपको पता है कि भविष्य की सोडियम बैटरी के भीतर छिपी एक खास चुंबकीय व्यवस्था उसकी ऊर्जा क्षमता का नया राज खोल रही है? हाल ही में हुए एक वैज्ञानिक शोध में यह खुलासा हुआ है कि सोडियम आयन बैटरी के अंदर ऑक्सीजन आधारित ऊर्जा प्रतिक्रिया का गहरा संबंध परमाणुओं की लंबी दूरी की संरचना और उनके भीतर की चुंबकीय व्यवस्था से होता है। शोधकर्ताओं ने पाया कि जब सामग्री के भीतर एंटीफेरोमैग्नेटिक कपलिंग यानी प्रतिलोम लौहचुंबकीय क्रम बनता है तो वह वास्तव में ऑक्सीजन ऑर्बिटल्स के बीच होने वाली अदृश्य आपसी क्रिया को समझने का एक बेहतरीन जरिया बन जाता है। इस खोज से वैज्ञानिकों को यह समझने में मदद मिली है कि कैसे सामग्री की आंतरिक बनावट और इलेक्ट्रॉनों का विन्यास बैटरी के भीतर चार्ज संचय करने की क्षमता को सीधे तौर पर प्रभावित करते हैं। पारंपरिक रूप से बैटरी के भीतर होने वाले इन रासायनिक बदलावों को देखना बेहद कठिन माना जाता था क्योंकि यह बहुत सूक्ष्म स्तर पर होते हैं। लेकिन इस नई परिकल्पना के आधार पर वैज्ञानिकों ने इन छिपे हुए अंतर्संबंधों को डिकोड करना शुरू कर दिया है। आने वाले समय में इस समझ का उपयोग करके ऐसी उन्नत ऊर्जा भंडारण प्रणालियों को डिजाइन किया जा सकेगा जो अधिक टिकाऊ और शक्तिशाली होंगी।",
+    "caption": "सोडियम आयन बैटरी की आंतरिक संरचना में छिपे एंटीफेरोमैग्नेटिक क्रम ने ऑक्सीजन रिडॉक्स के अनसुलझे रहस्यों से पर्दा उठा दिया है। जानिए कैसे यह नई खोज भविष्य की ऊर्जा भंडारण तकनीकों को पूरी तरह बदल सकती है।",
+    "hashtags": [
+      "#SodiumIonBatteries",
+      "#EnergyStorage",
+      "#MaterialsScience",
+      "#Chemistry",
+      "#BatteryTech",
+      "#वजञन",
+      "#रसरच"
+    ],
+    "seo_keywords": [
+      "sodium-ion batteries",
+      "anionic redox",
+      "antiferromagnetic order",
+      "oxygen redox",
+      "energy storage devices",
+      "orbital hybridization",
+      "materials science"
+    ],
+    "source_notes": "Study published in Nature Communications on 23 December 2026 regarding antiferromagnetic order unveiling structural origin of anionic redox for sodium-ion batteries.",
+    "source_urls": [
+      "https://www.nature.com/articles/s41467-026-81323-9"
+    ],
+    "visual_search_queries": [],
+    "science_branch_id": "natural_sciences",
+    "science_branch": "प्राकृतिक विज्ञान",
+    "science_subbranch": "अकार्बनिक रसायन",
+    "model_used": "gemini-3.5-flash-lite",
+    "narration_word_count": 210,
+    "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "verdict": "The script, title, and caption are fully supported by the provided Exa research and accurately reflect the scientific findings without exaggeration.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_recorded": true,
+    "visual_plan": {
+      "topic": "Sodium-ion batteries anionic redox structural origin",
+      "title": "सोडियम बैटरी की छिपी संरचना का राज आया सामने",
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "क्या आपको पता है कि भविष्य की सोडियम बैटरी के भीतर छिपी एक खास चुंबकीय व्यवस्था उसकी ऊर्जा क्षमता का नया राज खोल रही है?",
+          "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81323-9",
+          "shots": [
+            {
+              "shot_id": "s1_1",
+              "script_text": "क्या आपको पता है कि भविष्य की सोडियम बैटरी के भीतर छिपी एक खास चुंबकीय व्यवस्था",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Close-up cinematic shot of futuristic sodium-ion battery cells glowing with subtle blue energy pulses inside a modern laboratory.",
+              "search_queries": [
+                "sodium ion battery closeup",
+                "advanced battery energy storage",
+                "futuristic battery interior animation"
+              ],
+              "preferred_sources": [
+                "Nature Communications",
+                "Lab archives"
+              ],
+              "fallback_queries": [
+                "battery cell technology video",
+                "energy storage concept"
+              ],
+              "motion": "Zoom in",
+              "overlay_text": "सोडियम बैटरी का नया राज",
+              "image_prompt": "Vertical 9:16 isometric educational diagram of a futuristic sodium-ion battery cell interior, showcasing layered transition metal oxide cathode structures with subtle blue energy pulses. In the foreground, neat atomic channels are visible; in the midground, sodium ions rest within the lattice; in the background, a clean matte dark gray laboratory test bench sits under soft, even, shadowless lighting. The surface finish is completely matte with a restrained palette of slate gray, navy blue, and muted teal. Exact visible subject features structured battery layers with clear physical depth and scale without clutter or text. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s1_2",
+              "script_text": "उसकी ऊर्जा क्षमता का नया राज खोल रही है?",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Microscopic visualization graphic highlighting magnetic field lines intertwining within crystal lattices.",
+              "search_queries": [
+                "magnetic arrangement crystal lattice",
+                "atomic structure visualization",
+                "battery material science graphics"
+              ],
+              "preferred_sources": [
+                "Nature Communications"
+              ],
+              "fallback_queries": [
+                "magnetic coupling diagram",
+                "molecular structure render"
+              ],
+              "motion": "Pan right",
+              "overlay_text": "चुंबकीय व्यवस्था और ऊर्जा क्षमता",
+              "image_prompt": "Vertical 9:16 close-up macro visualization graphic highlighting magnetic field lines intertwining within orderly crystal lattices of a battery cathode. The foreground features glowing magnetic dipole vectors; the midground displays repeating transition metal atoms arranged in a periodic grid; the background consists of a solid, neutral matte dark blue plane. Lighting is simple, even, and explanatory with no dramatic lens flares. The color palette is strictly restrained to navy, cyan, and neutral gray tones, rendering an accurate scientific schematic without text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "sodium ion battery closeup",
+          "alternate_search_queries": [
+            "advanced battery energy storage",
+            "futuristic battery interior animation"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "हाल ही में हुए एक वैज्ञानिक शोध में यह खुलासा हुआ है कि सोडियम आयन बैटरी के अंदर ऑक्सीजन आधारित ऊर्जा प्रतिक्रिया का गहरा संबंध परमाणुओं की लंबी दूरी की संरचना और उनके भीतर की चुंबकीय व्यवस्था से होता है।",
+          "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81323-9",
+          "shots": [
+            {
+              "shot_id": "s2_1",
+              "script_text": "हाल ही में हुए एक वैज्ञानिक शोध में यह खुलासा हुआ है कि",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Screenshot excerpt of the Nature Communications paper highlighting the abstract and publication details.",
+              "search_queries": [
+                "nature communications research paper",
+                "scientific study screenshot battery",
+                "anionic redox research article"
+              ],
+              "preferred_sources": [
+                "Nature Communications"
+              ],
+              "fallback_queries": [
+                "scientific journal page",
+                "research publication snippet"
+              ],
+              "motion": "Static zoom",
+              "overlay_text": "हालिया वैज्ञानिक शोध",
+              "image_prompt": "Vertical 9:16 grounded 3D illustrative scene depicting a scientific research study workspace with an open digital research publication interface on a matte dark slate tablet. The foreground displays the device resting on a clean workbench; the midground shows abstract geometric publication layouts without legible text; the background is a soft-focus minimalist laboratory wall in muted gray. Lighting is even and diffuse. The composition uses a restrained color palette of charcoal, white, and soft teal, maintaining a professional educational aesthetic. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s2_2",
+              "script_text": "सोडियम आयन बैटरी के अंदर ऑक्सीजन आधारित ऊर्जा प्रतिक्रिया का गहरा संबंध",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Animated graphic showing oxygen atoms reacting inside a layered transition metal oxide cathode structure.",
+              "search_queries": [
+                "oxygen redox mechanism animation",
+                "sodium battery cathode reaction",
+                "atomic redox process video"
+              ],
+              "preferred_sources": [
+                "Nature Communications"
+              ],
+              "fallback_queries": [
+                "battery chemistry animation",
+                "oxygen ion transfer"
+              ],
+              "motion": "Slow pan",
+              "overlay_text": "ऑक्सीजन आधारित ऊर्जा प्रतिक्रिया",
+              "image_prompt": "Vertical 9:16 3D cutaway cross-section animation showing oxygen atoms reacting inside a layered transition metal oxide cathode structure. The foreground reveals oxygen spheres shifting positions; the midground highlights transition metal sheets interacting with the oxygen ions; the background is a clean, solid matte dark gray field. Lighting is flat, even, and educational. The matte surfaces feature a restrained palette of teal, orange, and slate gray, accurately depicting the chemical reaction mechanism without any text or floating icons. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s2_3",
+              "script_text": "परमाणुओं की लंबी दूरी की संरचना और उनके भीतर की चुंबकीय व्यवस्था से होता है।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Detailed 3D crystal structure render showing long-range atomic ordering and magnetic dipole orientations.",
+              "search_queries": [
+                "long range crystal structure",
+                "atomic lattice magnetic order",
+                "solid state chemistry model"
+              ],
+              "preferred_sources": [
+                "Nature Communications"
+              ],
+              "fallback_queries": [
+                "crystal lattice rendering",
+                "atomic arrangement diagram"
+              ],
+              "motion": "Rotate 3D",
+              "overlay_text": "लंबी दूरी की परमाणु संरचना",
+              "image_prompt": "Vertical 9:16 detailed 3D crystal structure render showcasing long-range atomic ordering and magnetic dipole orientations. The foreground presents prominent atomic nodes connected by rigid bond lines; the midground extends into a repeating crystalline lattice; the background is an uncluttered, matte navy blue backdrop. Lighting is even and diffuse from all angles to highlight geometry. The matte surfaces use a restrained palette of blue, gray, and subtle amber accents, providing a clear educational visualization. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "nature communications research paper",
+          "alternate_search_queries": [
+            "scientific study screenshot battery",
+            "anionic redox research article"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "शोधकर्ताओं ने पाया कि जब सामग्री के भीतर एंटीफेरोमैग्नेटिक कपलिंग यानी प्रतिलोम लौहचुंबकीय क्रम बनता है तो वह वास्तव में ऑक्सीजन ऑर्बिटल्स के बीच होने वाली अदृश्य आपसी क्रिया को समझने का एक बेहतरीन जरिया बन जाता है।",
+          "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81323-9",
+          "shots": [
+            {
+              "shot_id": "s3_1",
+              "script_text": "शोधकर्ताओं ने पाया कि जब सामग्री के भीतर एंटीफेरोमैग्नेटिक कपलिंग यानी",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Scientific diagram illustrating antiferromagnetic coupling alignment of atomic spins in opposite directions.",
+              "search_queries": [
+                "antiferromagnetic coupling diagram",
+                "spin alignment physics model",
+                "magnetic moments orientation"
+              ],
+              "preferred_sources": [
+                "Nature Communications"
+              ],
+              "fallback_queries": [
+                "antiferromagnetism graphic",
+                "spin structure physics"
+              ],
+              "motion": "Zoom in",
+              "overlay_text": "एंटीफेरोमैग्नेटिक कपलिंग",
+              "image_prompt": "Vertical 9:16 isometric educational diagram illustrating antiferromagnetic coupling alignment of atomic spins pointing in opposite directions. The foreground highlights a pair of opposing arrow vectors on metal atoms; the midground shows the extended alternating spin lattice; the background is a clean, matte dark gray plane. Lighting is simple and even. The matte surfaces utilize a restrained color palette of slate gray, contrasting blue, and muted red vectors, ensuring precise scientific clarity without text or labels. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s3_2",
+              "script_text": "प्रतिलोम लौहचुंबकीय क्रम बनता है तो वह वास्तव में",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Close-up macro animation of alternating spin vectors forming an ordered magnetic lattice pattern.",
+              "search_queries": [
+                "magnetic spin lattice animation",
+                "antiferromagnetic order video",
+                "quantum magnetism visual"
+              ],
+              "preferred_sources": [
+                "Nature Communications"
+              ],
+              "fallback_queries": [
+                "magnetic order simulation",
+                "spin dynamics animation"
+              ],
+              "motion": "Pan left",
+              "overlay_text": "प्रतिलोम लौहचुंबकीय क्रम",
+              "image_prompt": "Vertical 9:16 close-up macro animation of alternating spin vectors forming an ordered magnetic lattice pattern within a cathode material. The foreground features two distinct rows of opposing magnetic dipoles; the midground displays the repeating crystalline matrix; the background is a solid, neutral matte dark surface. Lighting is even and shadowless. The matte palette consists of deep navy, slate gray, and soft teal highlights, illustrating the ordered magnetic state clearly and cleanly. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s3_3",
+              "script_text": "ऑक्सीजन ऑर्बिटल्स के बीच होने वाली अदृश्य आपसी क्रिया को समझने का एक बेहतरीन जरिया बन जाता है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Orbital hybridization overlap model showing electron cloud interactions between metal and oxygen atoms.",
+              "search_queries": [
+                "orbital hybridization texture",
+                "oxygen orbital overlap diagram",
+                "electron cloud interaction model"
+              ],
+              "preferred_sources": [
+                "Nature Communications"
+              ],
+              "fallback_queries": [
+                "molecular orbital diagram",
+                "orbital interaction graphics"
+              ],
+              "motion": "Rotate slow",
+              "overlay_text": "ऑक्सीजन ऑर्बिटल्स की आपसी क्रिया",
+              "image_prompt": "Vertical 9:16 3D educational cutaway model showing orbital hybridization overlap with electron cloud interactions between metal and oxygen atoms. The foreground presents overlapping translucent teardrop orbital lobes; the midground displays the central atomic nuclei; the background is an uncluttered matte dark slate field. Lighting is even, soft, and explanatory. The matte surfaces employ a restrained palette of purple, cyan, and gray, accurately visualizing the invisible atomic interaction without clutter. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "antiferromagnetic coupling diagram",
+          "alternate_search_queries": [
+            "spin alignment physics model",
+            "magnetic moments orientation"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "इस खोज से वैज्ञानिकों को यह समझने में मदद मिली है कि कैसे सामग्री की आंतरिक बनावट और इलेक्ट्रॉनों का विन्यास बैटरी के भीतर चार्ज संचय करने की क्षमता को सीधे तौर पर प्रभावित करते हैं।",
+          "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81323-9",
+          "shots": [
+            {
+              "shot_id": "s4_1",
+              "script_text": "इस खोज से वैज्ञानिकों को यह समझने में मदद मिली है कि कैसे सामग्री की आंतरिक बनावट",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Dynamic visualization of sodium ions moving through internal crystal channels during charging cycles.",
+              "search_queries": [
+                "sodium ion intercalation animation",
+                "battery internal channels video",
+                "ion diffusion crystal structure"
+              ],
+              "preferred_sources": [
+                "Nature Communications"
+              ],
+              "fallback_queries": [
+                "battery charging mechanism",
+                "ion transport simulation"
+              ],
+              "motion": "Forward tracking",
+              "overlay_text": "सामग्री की आंतरिक बनावट",
+              "image_prompt": "Vertical 9:16 dynamic 3D cutaway visualization of sodium ions moving smoothly through internal crystal channels during charging cycles. The foreground shows glowing spherical sodium ions traversing a layered pathway; the midground reveals the surrounding oxide framework; the background is a clean, matte dark navy backdrop. Lighting is even and diffuse. The matte surfaces feature a restrained palette of orange, blue, and gray, effectively illustrating ion transport physics without extraneous elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s4_2",
+              "script_text": "और इलेक्ट्रॉनों का विन्यास बैटरी के भीतर चार्ज संचय करने की क्षमता को सीधे तौर पर प्रभावित करते हैं।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Infographic depicting electron configuration states and energy storage capacity metrics in battery cathodes.",
+              "search_queries": [
+                "electron configuration energy storage",
+                "battery charge capacity graph",
+                "electronic structure battery cathode"
+              ],
+              "preferred_sources": [
+                "Nature Communications"
+              ],
+              "fallback_queries": [
+                "battery capacity analytics",
+                "electronic states diagram"
+              ],
+              "motion": "Static zoom",
+              "overlay_text": "इलेक्ट्रॉनों का विन्यास और चार्ज संचय",
+              "image_prompt": "Vertical 9:16 isometric infographic depicting electron configuration states and energy storage capacity metrics in battery cathodes. The foreground shows tiered energy level blocks; the midground displays electron distribution nodes; the background is a clean, matte dark slate gray plane. Lighting is flat, even, and explanatory. The color palette is strictly restrained to matte gray, teal, and muted yellow, presenting a clean educational diagram without any text, numbers, or UI elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "sodium ion intercalation animation",
+          "alternate_search_queries": [
+            "battery internal channels video",
+            "ion diffusion crystal structure"
+          ]
+        },
+        {
+          "scene_no": 5,
+          "narration_excerpt": "पारंपरिक रूप से बैटरी के भीतर होने वाले इन रासायनिक बदलावों को देखना बेहद कठिन माना जाता था क्योंकि यह बहुत सूक्ष्म स्तर पर होते हैं।",
+          "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81323-9",
+          "shots": [
+            {
+              "shot_id": "s5_1",
+              "script_text": "पारंपरिक रूप से बैटरी के भीतर होने वाले इन रासायनिक बदलावों को देखना",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Abstract conceptual graphic showing a dark, complex labyrinth representing traditional challenges in materials characterization.",
+              "search_queries": [
+                "complex chemical changes visualization",
+                "battery characterization challenge",
+                "microscopic chemical analysis"
+              ],
+              "preferred_sources": [
+                "Nature Communications"
+              ],
+              "fallback_queries": [
+                "chemical analysis challenge",
+                "microscopic view graphic"
+              ],
+              "motion": "Pan right",
+              "overlay_text": "रासायनिक बदलावों की जटिलता",
+              "image_prompt": "Vertical 9:16 conceptual 3D graphic showing a dark, complex labyrinth representing traditional challenges in materials characterization. The foreground features intricate geometric walls; the midground shows a recessed pathway fading into shadow; the background is a clean, matte dark navy surface. Lighting is even and shadow-free. The matte surfaces utilize a strictly restrained palette of charcoal gray and dark slate, portraying structural complexity without random floating objects. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s5_2",
+              "script_text": "बेहद कठिन माना जाता था क्योंकि यह बहुत सूक्ष्म स्तर पर होते हैं।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Microscopic scale zoom-in fading into deep atomic blur to emphasize nanometer-level chemical reactions.",
+              "search_queries": [
+                "nanoscale atomic blur animation",
+                "microscopic chemical scale video",
+                "subatomic scale visualization"
+              ],
+              "preferred_sources": [
+                "Nature Communications"
+              ],
+              "fallback_queries": [
+                "nanoscale zoom video",
+                "atomic scale view"
+              ],
+              "motion": "Zoom deep",
+              "overlay_text": "सूक्ष्म स्तर पर होने वाले बदलाव",
+              "image_prompt": "Vertical 9:16 microscopic scale zoom-in fading into a deep atomic blur to emphasize nanometer-level chemical reactions. The foreground presents out-of-focus atomic spheres; the midground transitions into a smooth gradient of particulate matter; the background is a solid, neutral matte dark gray expanse. Lighting is simple, soft, and even. The matte palette consists of muted blue and gray tones, conveying extreme microscopic scale accurately and cleanly. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "complex chemical changes visualization",
+          "alternate_search_queries": [
+            "battery characterization challenge",
+            "microscopic chemical analysis"
+          ]
+        },
+        {
+          "scene_no": 6,
+          "narration_excerpt": "लेकिन इस नई परिकल्पना के आधार पर वैज्ञानिकों ने इन छिपे हुए अंतर्संबंधों को डिकोड करना शुरू कर दिया है।",
+          "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81323-9",
+          "shots": [
+            {
+              "shot_id": "s6_1",
+              "script_text": "लेकिन इस नई परिकल्पना के आधार पर वैज्ञानिकों ने इन छिपे हुए अंतर्संबंधों को",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Data decoding animation with glowing digital grid lines mapping structural relationships across atomic nodes.",
+              "search_queries": [
+                "data decoding animation science",
+                "structural relationships mapping",
+                "scientific discovery digital grid"
+              ],
+              "preferred_sources": [
+                "Nature Communications"
+              ],
+              "fallback_queries": [
+                "data analysis animation",
+                "digital mapping graphic"
+              ],
+              "motion": "Pan up",
+              "overlay_text": "छिपे हुए अंतर्संबंधों की डिकोडिंग",
+              "image_prompt": "Vertical 9:16 data decoding animation featuring glowing digital grid lines mapping structural relationships across atomic nodes. The foreground displays interconnected geometric vector lines; the midground reveals underlying crystalline nodes; the background is a clean, matte dark slate plane. Lighting is even and diffuse. The matte surfaces maintain a restrained palette of cyan, navy blue, and gray, illustrating analytical mapping cleanly without any text or numbers. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s6_2",
+              "script_text": "डिकोड करना शुरू कर दिया है।",
+              "duration_seconds": 2.5,
+              "asset_type": "image",
+              "visual_description": "Analytical chart showing successfully parsed structural correlations and orbital hybridization markers.",
+              "search_queries": [
+                "parsed structural correlations chart",
+                "orbital hybridization analysis",
+                "scientific decoding graph"
+              ],
+              "preferred_sources": [
+                "Nature Communications"
+              ],
+              "fallback_queries": [
+                "analytical science graph",
+                "research findings chart"
+              ],
+              "motion": "Static zoom",
+              "overlay_text": "वैज्ञानिक सफलता",
+              "image_prompt": "Vertical 9:16 analytical isometric chart showing successfully parsed structural correlations and orbital hybridization markers. The foreground presents clear geometric correlation bars; the midground displays intersecting alignment planes; the background is a clean, matte dark gray backdrop. Lighting is flat and explanatory. The color palette is restricted to matte slate, soft teal, and muted orange highlights, presenting scientific data visualization cleanly without text. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "data decoding animation science",
+          "alternate_search_queries": [
+            "structural relationships mapping",
+            "scientific discovery digital grid"
+          ]
+        },
+        {
+          "scene_no": 7,
+          "narration_excerpt": "आने वाले समय में इस समझ का उपयोग करके ऐसी उन्नत ऊर्जा भंडारण प्रणालियों को डिजाइन किया जा सकेगा जो अधिक टिकाऊ और शक्तिशाली होंगी।",
+          "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81323-9",
+          "shots": [
+            {
+              "shot_id": "s7_1",
+              "script_text": "आने वाले समय में इस समझ का उपयोग करके ऐसी उन्नत ऊर्जा भंडारण प्रणालियों को डिजाइन किया जा सकेगा",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Futuristic clean energy storage facility simulation with glowing battery packs powering sustainable green tech grids.",
+              "search_queries": [
+                "advanced energy storage systems",
+                "sustainable battery design video",
+                "future green energy technology"
+              ],
+              "preferred_sources": [
+                "Nature Communications"
+              ],
+              "fallback_queries": [
+                "energy storage facility render",
+                "sustainable battery animation"
+              ],
+              "motion": "Forward tracking",
+              "overlay_text": "उन्नत ऊर्जा भंडारण प्रणालियाँ",
+              "image_prompt": "Vertical 9:16 futuristic clean energy storage facility simulation featuring modular battery packs powering sustainable green technology grids. The foreground showcases a neatly arranged bank of high-capacity battery units; the midground shows clean power distribution lines; the background is a minimalist matte dark laboratory wall. Lighting is even, bright, and shadowless. The matte surfaces use a restrained palette of slate gray, forest green, and navy blue, rendering an advanced sustainable energy scene. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s7_2",
+              "script_text": "जो अधिक टिकाऊ और शक्तिशाली होंगी।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Sleek, next-generation high-capacity battery prototype resting on a high-tech clean energy test bench.",
+              "search_queries": [
+                "next generation battery prototype",
+                "high capacity sustainable battery",
+                "advanced battery tech mockup"
+              ],
+              "preferred_sources": [
+                "Nature Communications"
+              ],
+              "fallback_queries": [
+                "modern battery design image",
+                "powerful battery cell"
+              ],
+              "motion": "Zoom out",
+              "overlay_text": "टिकाऊ और शक्तिशाली भविष्य",
+              "image_prompt": "Vertical 9:16 sleek, next-generation high-capacity battery prototype resting centrally on a high-tech clean energy test bench. The foreground features the polished matte casing of the battery cell; the midground shows clean metallic contact terminals; the background is an uncluttered, matte dark gray laboratory environment. Lighting is simple, even, and diffuse. The color palette is strictly restrained to charcoal, silver-gray, and subtle teal, presenting a realistic prototype visualization without text. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "advanced energy storage systems",
+          "alternate_search_queries": [
+            "sustainable battery design video",
+            "future green energy technology"
+          ]
+        }
+      ],
+      "image_search_queries": [
+        "magnetic arrangement crystal lattice",
+        "nature communications research paper",
+        "long range crystal structure",
+        "antiferromagnetic coupling diagram",
+        "orbital hybridization texture",
+        "electron configuration energy storage",
+        "complex chemical changes visualization",
+        "parsed structural correlations chart",
+        "next generation battery prototype"
+      ],
+      "video_search_queries": [
+        "sodium ion battery closeup",
+        "oxygen redox mechanism animation",
+        "magnetic spin lattice animation",
+        "sodium ion intercalation animation",
+        "nanoscale atomic blur animation",
+        "data decoding animation science",
+        "advanced energy storage systems"
+      ],
+      "fallback_search_queries": [],
+      "model_used": "gemini-3.5-flash-lite",
+      "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Maintain consistent visual language and recurring subject identity featuring sodium-ion battery cathode structures, oxygen orbitals, and antiferromagnetic coupling indicators across all shots. Use a restrained palette of matte slate gray, deep navy blue, soft teal, and subtle warm orange highlights for energy states.",
+      "prompt_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "Antiferromagnetic order unveils hidden structural origin of anionic redox for sodium-ion batteries | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-81323-9",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Antiferromagnetic order unveils hidden structural origin of anionic redox for sodium-ion batteries | Nature Communications\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# Antiferromagnetic order unveils hidden structural origin of anionic redox for sodium-ion batteries\n\n- Yingli Li<sup>1</sup><sup> na1</sup>, \n- Fengling Zhang<sup>1</sup><sup> na1</sup>, \n- Wenxuan Zhu<sup>2</sup><sup> na1</sup>, \n- Zihao Miao<sup>1</sup>, \n- Zhaohui Li ORCID: orcid.org/0009-0002-3030-7436<sup>3</sup>, \n- Zengqing Zhuo ORCID: orcid.org/0000-0001-6602-760X<sup>4</sup>, \n- Zhongjun Zhao<sup>1</sup>, \n- Junjie Xiao<sup>1</sup>, \n- Hongye Zhang<sup>1</sup>, \n- Xiaoshan Wang<sup>1</sup>, \n- Yan He<sup>1</sup>, \n- Qinghao Li ORCID: orcid.org/0000-0002-5498-5066<sup>1</sup>, \n- Guo-Xing Miao ORCID: orcid.org/0000-0002-4354-5540<sup>5</sup> & \n- …\n- Qiang Li ORCID: orcid.org/0000-0001-8891-260X<sup>1, 5</sup>\n\n## Abstract\n\nAnionic redox electrochemistry has reshaped the foundational principles of designing advanced energy storage devices. The chemical origin of oxygen redox is widely recognized to arise from the special transition metals −oxygen orbital interaction, which is tunable at a short range via non-bonding oxygen states or 4 d (5 d) elements incorporation. Although long-range crystal structural order fundamentally governs orbital degrees of freedom and hybridization, its role on oxygen redox remains elusive. Herein, antiferromagnetic coupling, emerging from long-range structural and orbital order, serves as a probe of the orbital hybridization texture underlying oxygen redox. Fir"
+      },
+      {
+        "title": "Ion-modulated transport in functionalized vermiculite membranes for selective lithium extraction | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-80315-z",
+        "published_date": "2026-12-22T00:00:00.000Z",
+        "text": "Ion-modulated transport in functionalized vermiculite membranes for selective lithium extraction | Nature Communications\n\n- Article\n- Open access\n- Published: 22 December 2026\n\n# Ion-modulated transport in functionalized vermiculite membranes for selective lithium extraction\n\n- Yining Liu<sup>1, 2, 3</sup>, \n- Shelvey Swett<sup>4</sup>, \n- Bratin Sengupta ORCID: orcid.org/0000-0003-2694-5582<sup>1, 5, 6</sup>, \n- Yuqin Wang ORCID: orcid.org/0000-0003-4444-2487<sup>1, 2, 3</sup>, \n- Min A. Kim ORCID: orcid.org/0000-0002-6575-6410<sup>1, 2</sup>, \n- Rameshwar L. Kumawat<sup>7</sup>, \n- Reginaldo J. Gomes<sup>1, 8</sup>, \n- Shao-Wei Tsai ORCID: orcid.org/0000-0003-2905-5059<sup>1, 2</sup>, \n- Omar A. Kazi<sup>1, 2, 3</sup>, \n- Wei Chen ORCID: orcid.org/0000-0001-8906-4278<sup>8</sup>, \n- Yuepeng Zhang ORCID: orcid.org/0000-0002-6520-2880<sup>5</sup>, \n- Alex B. F. Martinson ORCID: orcid.org/0000-0003-3916-1672<sup>1, 8</sup>, \n- George C. Schatz ORCID: orcid.org/0000-0001-5837-4740<sup>7</sup>, \n- Jeffrey W. Elam ORCID: orcid.org/0000-0002-5861-2996<sup>1, 5</sup> & \n- …\n- Seth B. Darling ORCID: orcid.org/0000-0002-5461-6965<sup>1, 2, 3</sup>\n\n Nature Communications volume 17, Article number: 12574 (2026) Cite this article \n\n## Abstract\n\nTwo-dimensional (2D) laminar membranes are promising for selective lithium extraction from aqueous resources owing to their tunable subnanometer transport channels that enable precise ion separation. However, realistic lithium separation is often complicated by coexisting ions at much higher concentrations, which are typically regarded as inte"
+      },
+      {
+        "title": "Reversible fluorine chemistry in graphitic cathode for all-solid-state lithium metal batteries | Nature Materials",
+        "url": "https://www.nature.com/articles/s41563-026-02814-0",
+        "published_date": "2026-12-21T00:00:00.000Z",
+        "text": "Reversible fluorine chemistry in graphitic cathode for all-solid-state lithium metal batteries | Nature Materials\n\n- Article\n- Published: 21 December 2026\n\n# Reversible fluorine chemistry in graphitic cathode for all-solid-state lithium metal batteries\n\n- Zeyi Wang ORCID: orcid.org/0009-0007-9340-3907<sup>1</sup><sup> na1</sup>, \n- Tengrui Wang<sup>1</sup><sup> na1</sup>, \n- Yijie Liu<sup>1</sup><sup> na1</sup>, \n- Hongchang Hao ORCID: orcid.org/0000-0003-4190-4105<sup>2</sup>, \n- Nan Zhang ORCID: orcid.org/0000-0002-1856-1880<sup>1</sup>, \n- Pei Li ORCID: orcid.org/0000-0001-6964-702X<sup>1</sup>, \n- Weiran Zhang<sup>1</sup>, \n- Fu Chen<sup>3</sup>, \n- Xueli Zheng ORCID: orcid.org/0000-0002-6800-2649<sup>2</sup> & \n- …\n- Chunsheng Wang ORCID: orcid.org/0000-0002-8626-6381<sup>1</sup>\n\n## Abstract\n\nLi||CF<sub>1.1</sub> primary batteries offer a high theoretical energy density, but strong C–F and Li–F bonds hinder reversibility. Here we enable reversible fluorine intercalation and deintercalation in graphite-based all-solid-state batteries using Br and I as redox mediators. A halide catholyte, Li<sub>3.3</sub>Al<sub>0.8</sub>Nb<sub>0.2</sub>F<sub>5.7</sub>Br<sub>0.5</sub>I<sub>0.5</sub>, supplies Br and I, which electrochemically form interhalogen IBrF<sub>2</sub> within graphite during charging. This interaction lowers the C–F binding energy from 6.3 eV to 0.1 eV and increases the discharge potential from 2.4 V to 3.8 V. Forming IBrF<sub>2</sub> instead of F<sub>2</sub> also reduces the LiF oxidation voltage from above 6.3 V to 4.1 V, facilitating Li–F bond cleavage and yie"
+      },
+      {
+        "title": "Ultrafast collective dynamics emerges from nanoscale structural heterogeneities in supercritical fluids | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-80309-x",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Ultrafast collective dynamics emerges from nanoscale structural heterogeneities in supercritical fluids | Nature Communications\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# Ultrafast collective dynamics emerges from nanoscale structural heterogeneities in supercritical fluids\n\n- Arijit Majumdar<sup>1</sup><sup> na1</sup>, \n- Haoyuan Li ORCID: orcid.org/0000-0003-1845-3748<sup>1, 2</sup><sup> na1</sup>, \n- Yanwen Sun ORCID: orcid.org/0000-0001-5926-6565<sup>2</sup>, \n- Sanghoon Song ORCID: orcid.org/0000-0003-3493-1850<sup>2</sup>, \n- Guillaume Vignat ORCID: orcid.org/0000-0002-5050-0009<sup>1</sup>, \n- Priyanka Muhunthan<sup>1</sup>, \n- Takahiro Sato<sup>2</sup>, \n- Khaled Younes ORCID: orcid.org/0000-0001-9562-0963<sup>1</sup>, \n- Aliaksei Halavanau<sup>2</sup>, \n- Alberto Lutman<sup>2</sup>, \n- Dimosthenis Sokaras ORCID: orcid.org/0000-0001-8117-1933<sup>2</sup>, \n- Diling Zhu ORCID: orcid.org/0009-0001-4941-9799<sup>2</sup> & \n- …\n- Matthias Ihme ORCID: orcid.org/0000-0002-4158-7050<sup>1, 2, 3</sup>\n\n## Abstract\n\nCollective dynamics arising from coherent molecular motion govern the thermodynamic properties and transport processes of supercritical fluids (SCFs). However, direct experimental observations of these dynamical processes are difficult due to the existence of nanoscale structural heterogeneities and fast diffusive damping that evolve on picosecond time scales. To capture the collective dynamics at the nanoscale, we perform ultrafast time-domain measurements of protonated (H<sub>2</sub>O) and deuterated water (D<sub>2</sub>O) under supercritical con"
+      },
+      {
+        "title": "Dynamic magnetic ground state in the rhombus lattice of LiYbSiO4 | Communications Physics",
+        "url": "https://www.nature.com/articles/s42005-026-02978-w",
+        "published_date": "2026-12-22T00:00:00.000Z",
+        "text": "Dynamic magnetic ground state in the rhombus lattice of LiYbSiO4 | Communications Physics\n\n- Article\n- Open access\n- Published: 22 December 2026\n\n# Dynamic magnetic ground state in the rhombus lattice of LiYbSiO<sub>4</sub>\n\n- Rahul Kumar<sup>1</sup><sup> nAff8</sup>, \n- Arijit Sinha<sup>2</sup>, \n- Rhea Stewart ORCID: orcid.org/0000-0001-5737-1863<sup>3</sup>, \n- Peter J. Baker ORCID: orcid.org/0000-0002-2306-2648<sup>3</sup>, \n- Premakumar Yanda ORCID: orcid.org/0000-0001-9798-1236<sup>4</sup>, \n- Fabio Orlandi ORCID: orcid.org/0000-0001-6333-521X<sup>3</sup>, \n- Pascal Manuel ORCID: orcid.org/0000-0002-8845-6576<sup>3</sup>, \n- Devashibhai T. Adroja ORCID: orcid.org/0000-0003-2280-079X<sup>3, 5</sup>, \n- Franz Demmel ORCID: orcid.org/0000-0003-3203-4136<sup>3</sup>, \n- Ralf Feyerherm ORCID: orcid.org/0000-0003-3034-4210<sup>6</sup>, \n- Bella Lake ORCID: orcid.org/0000-0003-0034-0964<sup>6, 7</sup>, \n- Umesh V. Waghmare ORCID: orcid.org/0000-0002-9378-155X<sup>2</sup> & \n- …\n- Athinarayanan Sundaresan ORCID: orcid.org/0000-0002-1613-3030<sup>1</sup>\n\n## Abstract\n\nFrustrated quantum magnets on square lattices are promising platforms for realizing quantum spin liquids, yet structurally ordered, nearly disorder-free materials remain scarce. This scarcity limits our understanding of how competing interactions stabilize unconventional magnetic ground states without substantial disorder. Here we show that LiYbSiO<sub>4</sub>, whose effective spin-1/2 moments form a rhombic, pseudo-square lattice, hosts persistent spin dynamics without detectable long-range magnetic order down t"
+      },
+      {
+        "title": "Structure of active methyl-CoM reductase, Earth’s main methane producer | Nature",
+        "url": "https://www.nature.com/articles/s41586-026-11442-2",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Structure of active methyl-CoM reductase, Earth’s main methane producer | Nature\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# Structure of active methyl-CoM reductase, Earth’s main methane producer\n\n- Christopher J. Ohmer<sup>1, 2</sup>, \n- Macon J. Abernathy<sup>2</sup>, \n- Darya Marchany-Rivera ORCID: orcid.org/0000-0001-5462-4562<sup>2</sup>, \n- David G. Villarreal<sup>1, 3</sup>, \n- Philipp S. Simon ORCID: orcid.org/0000-0002-2859-4475<sup>4</sup>, \n- Artem Lyubimov<sup>2</sup>, \n- Asmit Bhowmick ORCID: orcid.org/0000-0002-6154-6635<sup>4</sup>, \n- Anjali Patwardhan ORCID: orcid.org/0000-0002-9479-220X<sup>1</sup>, \n- Kuntal Chatterjee<sup>4</sup>, \n- Hiroki Makita ORCID: orcid.org/0000-0002-4968-914X<sup>4</sup>, \n- Vandana Tiwari<sup>4, 5, 6</sup>, \n- Medhanjali Dasgupta<sup>4, 7</sup>, \n- Stephen M. Keable<sup>4, 8</sup>, \n- David Mittan-Moreau ORCID: orcid.org/0000-0002-3193-571X<sup>4</sup>, \n- Daniel W. Paley ORCID: orcid.org/0000-0003-1161-5142<sup>4</sup>, \n- Nigel W. Moriarty ORCID: orcid.org/0000-0001-8857-9464<sup>4</sup>, \n- Humberto Sanchez<sup>5</sup>, \n- Daniel J. Rosenberg<sup>5</sup>, \n- Leland B. Gee ORCID: orcid.org/0000-0002-5817-3997<sup>5</sup>, \n- Roberto Alonso-Mori ORCID: orcid.org/0000-0002-5357-0934<sup>5</sup>, \n- Nicholas K. Sauter ORCID: orcid.org/0000-0003-2786-6552<sup>4</sup>, \n- Aaron S. Brewster ORCID: orcid.org/0000-0002-0908-7822<sup>4</sup>, \n- Uwe Bergmann ORCID: orcid.org/0000-0001-5639-166X<sup>9</sup>, \n- Vittal K. Yachandra ORCID: orcid.org/0000-0002-3983-7858<sup>4</sup>, \n- Aina E. Cohen ORCID: orcid.org/0000-000"
+      },
+      {
+        "title": "Antiferromagnetic dimers in the parent phase of a correlated kagome superconductor | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-80094-7",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Antiferromagnetic dimers in the parent phase of a correlated kagome superconductor | Nature Communications\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# Antiferromagnetic dimers in the parent phase of a correlated kagome superconductor\n\n- Yifan Wang ORCID: orcid.org/0009-0002-4353-3264<sup>1</sup><sup> na1</sup>, \n- Chenchao Xu ORCID: orcid.org/0000-0001-9768-2404<sup>2</sup><sup> na1</sup>, \n- Yi Liu<sup>3, 4</sup>, \n- Jinke Bao<sup>2</sup>, \n- Jiayu Guo<sup>1</sup>, \n- Xiaoran Yang ORCID: orcid.org/0009-0007-7675-6794<sup>1</sup>, \n- Yuiga Nakamura<sup>5</sup>, \n- Hiroshi Fukui ORCID: orcid.org/0000-0002-7880-635X<sup>6</sup>, \n- Taishun Manjo<sup>6</sup>, \n- Daisuke Ishikawa<sup>6, 7</sup>, \n- Alfred Q. R. Baron ORCID: orcid.org/0000-0002-5899-2116<sup>6, 7</sup>, \n- Saizheng Cao ORCID: orcid.org/0000-0002-1201-6961<sup>1</sup>, \n- Rui Li<sup>1</sup>, \n- Zilong Li<sup>1</sup>, \n- Yanan Zhang<sup>1</sup>, \n- Ruihan Chen ORCID: orcid.org/0009-0006-8138-2646<sup>1</sup>, \n- Ming Shi ORCID: orcid.org/0000-0002-6090-8219<sup>1, 8</sup>, \n- Huiqiu Yuan ORCID: orcid.org/0000-0002-9787-4884<sup>1, 9, 10</sup>, \n- Guanghan Cao ORCID: orcid.org/0000-0002-9669-5761<sup>3, 9, 10</sup>, \n- Chao Cao ORCID: orcid.org/0000-0002-5934-0072<sup>1</sup> & \n- …\n- Yu Song ORCID: orcid.org/0000-0002-8835-9071<sup>1</sup>\n\n## Abstract\n\nKagome metals are prone to charge-density wave (CDW), magnetic, and superconducting phases, with their flat electronic band conducive to correlated physics. In contrast to the weakly correlated A V<sub>3</sub>Sb<sub>5</sub> (A = K, Rb, Cs) kagome meta"
+      },
+      {
+        "title": "Long-lived room-temperature electron spin polarization in lead-free perovskite quantum dots enabled by sn(IV) defect engineering | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-81341-7",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Long-lived room-temperature electron spin polarization in lead-free perovskite quantum dots enabled by sn(IV) defect engineering | Nature Communications\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# Long-lived room-temperature electron spin polarization in lead-free perovskite quantum dots enabled by sn(IV) defect engineering\n\n- Boyu Zhang<sup>1</sup>, \n- Zixi Yin ORCID: orcid.org/0009-0000-3595-6174<sup>2</sup>, \n- Rongxin Zhang<sup>2</sup>, \n- Lei Wang<sup>2</sup>, \n- Yunlong Liu<sup>1</sup>, \n- Yongge Yang<sup>1</sup>, \n- Ze Liu<sup>1</sup>, \n- Yuyao Wei<sup>1</sup>, \n- Shikai Chen<sup>1</sup>, \n- Sujun Ji<sup>1</sup>, \n- Napasuda Wichaiyo<sup>1</sup>, \n- Qiao Li<sup>1</sup>, \n- Yusheng Li<sup>1</sup>, \n- Dandan Wang<sup>1</sup>, \n- Menglong Gao<sup>3</sup>, \n- Jibin Zhang ORCID: orcid.org/0000-0001-5554-0950<sup>1</sup>, \n- Shuzi Hayase ORCID: orcid.org/0000-0002-0756-4808<sup>1</sup>, \n- Guijie Liang ORCID: orcid.org/0000-0003-3005-5929<sup>2</sup>, \n- Yao Guo ORCID: orcid.org/0000-0002-3964-8002<sup>3</sup> & \n- …\n- Qing Shen ORCID: orcid.org/0000-0001-8359-3275<sup>1</sup>\n\n## Abstract\n\nTin halide perovskite quantum dots are promising for room-temperature opto-spintronics, yet reported spin lifetimes vary widely. The role of typically detrimental Sn(IV)-related defects in this variability remains unclear. Here, we systematically vary the nominal Sn(IV) content in lead-free CsSnI<sub>3</sub> quantum dots and track spin relaxation using circularly polarized broadband transient absorption spectroscopy together with optical selection-rule analysis, thereby di"
+      },
+      {
+        "title": "Dynamic hybridity in the ultrafast lattice dynamics of a Peierls-distorted solid | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-80248-7",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Dynamic hybridity in the ultrafast lattice dynamics of a Peierls-distorted solid | Nature Communications\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# Dynamic hybridity in the ultrafast lattice dynamics of a Peierls-distorted solid\n\n- Tomoki Fujita ORCID: orcid.org/0009-0005-8746-5461<sup>1, 2</sup>, \n- Thies Johannes Albert ORCID: orcid.org/0000-0002-8117-9334<sup>3, 4</sup>, \n- Mianzhen Mo ORCID: orcid.org/0000-0002-2962-0815<sup>5</sup>, \n- Laurenz Kremeyer ORCID: orcid.org/0000-0002-7091-2887<sup>3, 6</sup>, \n- Peter Zalden ORCID: orcid.org/0000-0002-8530-0576<sup>4</sup>, \n- Simon Wall ORCID: orcid.org/0000-0002-6136-0224<sup>7</sup>, \n- Yanwen Sun ORCID: orcid.org/0000-0001-5926-6565<sup>5</sup>, \n- Xiaozhe Shen ORCID: orcid.org/0000-0002-6844-608X<sup>5</sup>, \n- Duan Luo<sup>5</sup>, \n- Fuhao Ji ORCID: orcid.org/0009-0003-9601-6233<sup>5</sup>, \n- Mingfu Lin ORCID: orcid.org/0000-0001-8086-2484<sup>5</sup>, \n- Alexander Reid ORCID: orcid.org/0000-0002-7587-295X<sup>5</sup>, \n- Moritz Stolpe<sup>8</sup>, \n- Robert Joel England ORCID: orcid.org/0000-0003-4093-0213<sup>5</sup>, \n- Patrick Kramer ORCID: orcid.org/0000-0001-8589-1540<sup>5</sup>, \n- Klaus Sokolowski-Tinten ORCID: orcid.org/0000-0002-7979-5357<sup>3</sup> & \n- …\n- Shuai Wei ORCID: orcid.org/0000-0003-3051-2480<sup>1</sup>\n\n## Abstract\n\nPhotoexcited ultrafast lattice dynamics are commonly interpreted within a dichotomy between coherent phonons and incoherent lattice disordering. Although growing evidence suggests that these responses can coexist, a quantitative framework disentangling and compa"
+      },
+      {
+        "title": "Black Phosphorus-Based Semiconductor Heterointerface Initiating In Situ Photopolymerization for Ultrathin Conformal PEDOT Coating Toward High-Stable Lithium Storage.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13894180/",
+        "published_date": "2026-12-22T00:00:00.000Z",
+        "text": "# Black Phosphorus-Based Semiconductor Heterointerface Initiating In Situ Photopolymerization for Ultrathin Conformal PEDOT Coating Toward High-Stable Lithium Storage.\n\nPublished: 2026-12-22.\n\n## Identifiers\n\n- DOI: https://doi.org/10.1002/advs.78773\n- PMID: 43225044\n- PMCID: PMC13894180\n\n## Abstract\n\nThe severe volume expansion of high‐capacity alloying anodes such as black phosphorus (BP) remains a major challenge for durable lithium‐ion batteries. Although conductive surface coatings can improve structural stability, developing a mild and controllable coating strategy for BP is difficult because of its sensitivity to air and high temperatures. Here, exploiting the semiconducting nature of BP, a photo‐driven surface‐coating strategy is developed to achieve low‐temperature in situ photopolymerization for stable lithium storage. A BP‐based semiconductor heterojunction generates photogenerated holes under ultraviolet irradiation, which are considered to initiate EDOT polymerization at the heterointerface to form a conformal PEDOT coating without conventional oxidants. The resulting intimate PEDOT/BP interface and the absence of free polymer byproducts enhance mechanical confinement and interfacial stability. Density functional theory calculations suggest that the heterojunction favors EDOT radical cation formation, which is proposed to facilitate interfacial polymerization. Experimental characterization and finite‐element simulations further demonstrate that the PEDOT coating effectively accommodates volume changes and suppresses electrode pulverization during cycling. This "
+      }
+    ],
+    "excluded_recent_topics": [
+      "सुपरकंडक्टर ने तोड़ा तापमान का रिकॉर्ड | physics | https://www.nature.com/articles/s41586-026-11437-z | https://www.nature.com/articles/d41586-026-04102-y",
+      "बन्नू क्षुद्रग्रह के नमूनों में मिले जीवन के शुरुआती संकेत | asteroid bennu polyphosphates | https://www.nature.com/articles/s41550-026-03037-8 | https://www.nature.com/articles/s41586-026-11329-2",
+      "पृथ्वी जैसे रहने योग्य ग्रह की खोज | space-science | https://www.nature.com/articles/s41586-026-11395-6",
+      "कोशिकाओं की छिपी दुनिया का नक्शा बनाने वाला नया कृत्रिम बुद्धिमत्ता मॉडल | biology | https://www.nature.com/articles/d41586-026-04042-7",
+      "पानी के जमने के तापमान पर अतिचालकता | materials-science | https://www.nature.com/articles/s41586-026-11438-y | https://www.nature.com/articles/d41586-026-04102-y | https://www.nature.com/articles/d41586-026-03861-y",
+      "एआई आधारित नया मॉडल कोशिकाओं के भीतर छिपे रासायनिक संकेत करेगा मैप | artificial-intelligence | https://www.nature.com/articles/d41586-026-04042-7",
+      "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | tuberculosis-antibiotic-discovery | https://www.nature.com/news",
+      "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | seawater-electrolysis-hydrogen | https://www.nature.com/articles/s41467-026-80731-1",
+      "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | जैविक पेसमेकर और हृदय रोग उपचार | https://www.nature.com/articles/s41467-026-79370-3",
+      "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | मानव इतिहास में हाथी के शिकार और कटाई के सबसे पुराने साक्ष्य | https://www.nature.com/articles/s41586-026-11386-7",
+      "समुद्र के भीतर कंक्रीट छापने की नई तकनीक | underwater 3d concrete printing | https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/",
+      "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | क्वांटम ऊष्मागतिकी और चक्रीय क्वांटम इंजन | https://www.science.org/doi/10.1126/sciadv.aef9880",
+      "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | रीढ़ की हड्डी की चोट में सेल्यूलर रीप्रोग्रामिंग और न्यूरॉन पुनर्जनन | https://www.nature.com/articles/s41467-026-80038-1",
+      "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | क्वांटम सेंसिंग एमआरआई द्वारा अल्जाइमर मरीजों में न्यूरॉन फायरिंग की पहचान | https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/",
+      "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | मैक्रोस्कोपिक यांत्रिक दोलक में क्वांटम स्क्वीजिंग | https://www.nature.com/articles/s41567-026-03537-4",
+      "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | पेट स्कैन तकनीक द्वारा मानव शरीर में जॉम्बी कोशिकाओं की पहली बार पहचान | https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग से हॉर्मेसिस प्रभाव की खोज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना मस्तिष्क वाले जेनोबॉट्स में याददाश्त और व्यवहारिक बदलाव की खोज | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से कीटों के दिमाग पर असर और जैविक कीट नियंत्रण | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों का सीधा स्थानांतरण और स्टारशिप ट्रांसपोसॉन की खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | 3D बायोलॉजिकल न्यूरल सर्किट और जैविक कंप्यूटिंग | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणितीय ट्रैवलिंग सेल्सपर्सन समस्या को स्लाइम मोल्ड द्वारा हल करने की खोज | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और सामाजिक तनाव का शारीरिक स्वास्थ्य पर प्रभाव | https://www.nature.com/articles/s44271-026-00592-8",
+      "एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला | एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला | https://www.nature.com/articles/s41563-026-02819-9 | https://physics.cornell.edu/news/chemical-clue-leads-custom-ai-model-new-family-superconductors",
+      "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | https://www.nature.com/news",
+      "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | https://www.nature.com/articles/s41467-026-80731-1",
+      "एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता | एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता | https://arxiv.org/abs/2612.24987",
+      "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | https://www.nature.com/articles/s41467-026-79370-3",
+      "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | https://www.nature.com/articles/s41586-026-11386-7",
+      "स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क | स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क | https://link.springer.com/article/10.1007/s42835-026-03023-0",
+      "समुद्र के भीतर कंक्रीट छापने की नई तकनीक | समुद्र के भीतर कंक्रीट छापने की नई तकनीक | https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/",
+      "गेहूं प्रजनन में नई वैज्ञानिक सफलता | गेहूं प्रजनन में नई वैज्ञानिक सफलता | https://www.nature.com/articles/s41477-026-02477-4",
+      "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | https://www.science.org/doi/10.1126/sciadv.aef9880",
+      "नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल | नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल | https://www.nature.com/articles/s41586-026-11358-x",
+      "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | https://www.nature.com/articles/s41467-026-80038-1",
+      "पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट | पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट | https://www.nature.com/articles/s44172-026-00832-z",
+      "इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव | इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव | https://www.nature.com/articles/s41567-026-03508-9",
+      "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/",
+      "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | https://www.nature.com/articles/s41567-026-03537-4",
+      "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | https://www.science.org/doi/full/10.1126/sciadv.adw1292",
+      "अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | https://pmc.ncbi.nlm.nih.gov/articles/PMC13450700/",
+      "शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | https://pmc.ncbi.nlm.nih.gov/articles/PMC13850554/",
+      "खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | https://www.nature.com/articles/s41467-026-80236-x",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | https://www.nature.com/articles/s44271-026-00592-8",
+      "तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | https://www.science.org/doi/10.1126/science.aeg9760 | https://www.nature.com/articles/d41586-026-03983-3",
+      "अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | https://www.nature.com/articles/s41467-026-80657-8",
+      "जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | https://www.nature.com/articles/s41522-026-01194-2",
+      "धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | https://pure.kaist.ac.kr/en/publications/photoelectrocatalytic-plastic-upcycling-for-biocatalytic-cosub2su/",
+      "सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | https://www.nature.com/articles/s41467-026-79967-8",
+      "कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | https://www.nature.com/articles/s41928-026-01755-5",
+      "बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | https://pubmed.ncbi.nlm.nih.gov/43197851/",
+      "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | https://www.nature.com/articles/s41563-026-02805-1",
+      "मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | https://www.pnas.org/doi/full/10.1073/pnas.2610278123",
+      "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | https://www.nature.com/articles/s41467-026-81180-6",
+      "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | https://www.nature.com/articles/s41598-026-80608-9",
+      "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg",
+      "तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | https://www.nature.com/articles/s41550-026-03022-1",
+      "समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | https://www.nature.com/articles/s41467-026-79807-9",
+      "बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | https://www.nature.com/articles/s43588-026-01089-4",
+      "बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/",
+      "मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos",
+      "क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/",
+      "पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | https://www.nature.com/articles/s41467-026-80461-4",
+      "इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | https://www.nature.com/articles/s43588-026-01111-9",
+      "एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | https://www.nature.com/articles/s41592-026-03388-0",
+      "सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | https://www.nature.com/articles/s41467-026-81238-5",
+      "क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | https://pmc.ncbi.nlm.nih.gov/articles/PMC13875322/",
+      "प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | https://www.science.org/doi/10.1126/sciadv.aej6537",
+      "मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/",
+      "पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | https://www.pnas.org/doi/10.1073/pnas.2623677123",
+      "डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | https://www.nature.com/articles/s41467-026-79645-9",
+      "अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | https://www.nature.com/articles/s41467-026-81273-2",
+      "भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | https://www.nature.com/articles/s41591-026-04764-1",
+      "भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | https://www.nature.com/articles/s42003-026-11522-z",
+      "यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | https://www.nature.com/articles/s41538-026-01283-8",
+      "कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | https://sheffield.ac.uk/news/endangered-birds-thrive-nature-boosts-decades-long-new-zealand-reforestation-project",
+      "मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | https://www.science.org/doi/10.1126/sciadv.aef9614",
+      "समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient",
+      "घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | https://www.nature.com/articles/s41467-026-79627-x",
+      "क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज | क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज | https://www.nature.com/articles/s41550-026-03020-3",
+      "चक्रवात के समय लोग कैसे लेते हैं फैसले | चक्रवात के समय लोग कैसे लेते हैं फैसले | https://www.nature.com/articles/s43247-026-04288-z",
+      "टाइटन के वायुमंडल में बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया की नई खोज | टाइटन के वायुमंडल में बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया की नई खोज | https://www.science.org/doi/full/10.1126/sciadv.aec6421",
+      "दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग | दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग | https://www.nature.com/articles/s41593-026-02521-8",
+      "बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण | बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण | https://arxiv.org/abs/2612.34333",
+      "पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम | पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम | https://www.nature.com/articles/s41598-026-84643-4",
+      "नई जगहों पर कैसे काम करता है हमारा दिमाग, वैज्ञानिकों ने खोजा न्यूरॉन्स का राज | नई जगहों पर कैसे काम करता है हमारा दिमाग, वैज्ञानिकों ने खोजा न्यूरॉन्स का राज | https://www.nature.com/articles/s41467-026-81288-9",
+      "जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव | जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव | https://www.nature.com/articles/s41558-026-02824-5",
+      "क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ? | क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ? | https://www.nature.com/articles/s42256-026-01360-3",
+      "टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु | टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु | https://pmc.ncbi.nlm.nih.gov/articles/PMC13885342/",
+      "याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक | याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक | https://www.nature.com/articles/s41538-026-01315-3",
+      "राजनीतिक झुकाव कैसे बदलता है जानकारी खोजने का तरीका | राजनीतिक झुकाव कैसे बदलता है जानकारी खोजने का तरीका | https://www.nature.com/articles/s44271-026-00589-3",
+      "तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज | तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज | https://arxiv.org/abs/2612.00026",
+      "गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज | गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज | https://www.nature.com/articles/s41467-026-80393-z",
+      "प्लैज्मा ऊर्जा को सुरक्षित रखने के लिए एंटीना में फराडे शील्ड का नया डिजाइन | प्लैज्मा ऊर्जा को सुरक्षित रखने के लिए एंटीना में फराडे शील्ड का नया डिजाइन | https://arxiv.org/abs/2612.39209v1",
+      "मस्तिष्क की चोट के बाद नींद और जागने की दक्षता का नया राज | मस्तिष्क की चोट के बाद नींद और जागने की दक्षता का नया राज | https://www.nature.com/articles/s41598-026-85567-9",
+      "अंतरिक्ष की माइक्रोग्रेविटी में कैसे बदल जाती हैं मानव स्टेम कोशिकाएं | अंतरिक्ष की माइक्रोग्रेविटी में कैसे बदल जाती हैं मानव स्टेम कोशिकाएं | https://www.nature.com/articles/s42003-026-11429-9",
+      "इंसानी दिमाग की तरह खुद सोचने वाली नई एआई चिप | इंसानी दिमाग की तरह खुद सोचने वाली नई एआई चिप | https://pubmed.ncbi.nlm.nih.gov/43234963/ | https://www.dongascience.com/en/news/81564",
+      "बछड़ों में डायरिया की भविष्यवाणी: आंतों के डेटा और एआई का कमाल | बछड़ों में डायरिया की भविष्यवाणी: आंतों के डेटा और एआई का कमाल | https://www.nature.com/articles/s44433-026-00023-8",
+      "फंगस मिटाने वाले एम्फिडिनोल अणुओं का नया जैविक रहस्य | फंगस मिटाने वाले एम्फिडिनोल अणुओं का नया जैविक रहस्य | https://www.nature.com/articles/s41538-026-01284-7",
+      "मिट्टी के भीतर कैसे टिकता है कार्बन, वैज्ञानिकों ने खोजा नया राज | मिट्टी के भीतर कैसे टिकता है कार्बन, वैज्ञानिकों ने खोजा नया राज | https://www.nature.com/articles/s43247-026-04310-4",
+      "नैनो कणों में ट्यूरिंग पैटर्न से बढ़ी बिजली की चालकता | नैनो कणों में ट्यूरिंग पैटर्न से बढ़ी बिजली की चालकता | https://pubmed.ncbi.nlm.nih.gov/43234831/",
+      "शहरों की हवा में छिपा पानी का अनोखा आइसोटोपिक राज | शहरों की हवा में छिपा पानी का अनोखा आइसोटोपिक राज | https://www.nature.com/articles/s41467-026-81229-6",
+      "मल्टी-एजेंट एआई से बनी वर्चुअल कोशिका, बदलेगी जीवविज्ञान की समझ | मल्टी-एजेंट एआई से बनी वर्चुअल कोशिका, बदलेगी जीवविज्ञान की समझ | https://www.nature.com/articles/s43588-026-01102-w"
+    ],
+    "selected_branch": {
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch_group": "chemistry",
+      "science_subbranch": "अकार्बनिक रसायन"
+    },
+    "model_review": {
+      "supported_findings": [
+        "A study published in Nature Communications on 23 December 2026 discusses how antiferromagnetic coupling, emerging from long-range structural and orbital order, serves as a probe of the orbital hybridization texture underlying oxygen redox in sodium-ion batteries (https://www.nature.com/articles/s41467-026-81323-9).",
+        "Research published in Nature Materials on 21 December 2026 reports enabling reversible fluorine intercalation and deintercalation in graphite-based all-solid-state batteries using Br and I as redox mediators, specifically via a halide catholyte (Li3.3Al0.8Nb0.2F5.7Br0.5I0.5) that forms interhalogen IBrF2 (https://www.nature.com/articles/s41563-026-02814-0).",
+        "A study published on 22 December 2026 in Advanced Science (PMCID: PMC13894180) details a photo-driven surface-coating strategy using a black phosphorus (BP)-based semiconductor heterojunction to initiate low-temperature in situ photopolymerization for a conformal PEDOT coating (https://pmc.ncbi.nlm.nih.gov/articles/PMC13894180/)."
+      ],
+      "uncertain_or_unverified": [
+        "Specific electrochemical metrics or long-term cycling life improvements beyond what is stated in the abstract snippets require complete verification from the full-text articles."
+      ],
+      "source_quality_notes": [
+        "All supplied snippets originate from peer-reviewed scientific journals (Nature Communications, Nature Materials, Advanced Science) published in late December 2026.",
+        "Only short abstract excerpts were provided for review, limiting the context of full experimental setups and data sets."
+      ],
+      "contradictions": [],
+      "safe_topic_angle": "Recent advancements in inorganic chemistry and materials science focusing on redox mechanisms, halide catholytes, and surface modifications for advanced energy storage systems.",
+      "model_used": "gemini-3.5-flash-lite"
+    }
+  },
+  "visual_plan": {
+    "topic": "Sodium-ion batteries anionic redox structural origin",
+    "title": "सोडियम बैटरी की छिपी संरचना का राज आया सामने",
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "क्या आपको पता है कि भविष्य की सोडियम बैटरी के भीतर छिपी एक खास चुंबकीय व्यवस्था उसकी ऊर्जा क्षमता का नया राज खोल रही है?",
+        "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81323-9",
+        "shots": [
+          {
+            "shot_id": "s1_1",
+            "script_text": "क्या आपको पता है कि भविष्य की सोडियम बैटरी के भीतर छिपी एक खास चुंबकीय व्यवस्था",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Close-up cinematic shot of futuristic sodium-ion battery cells glowing with subtle blue energy pulses inside a modern laboratory.",
+            "search_queries": [
+              "sodium ion battery closeup",
+              "advanced battery energy storage",
+              "futuristic battery interior animation"
+            ],
+            "preferred_sources": [
+              "Nature Communications",
+              "Lab archives"
+            ],
+            "fallback_queries": [
+              "battery cell technology video",
+              "energy storage concept"
+            ],
+            "motion": "Zoom in",
+            "overlay_text": "सोडियम बैटरी का नया राज",
+            "image_prompt": "Vertical 9:16 isometric educational diagram of a futuristic sodium-ion battery cell interior, showcasing layered transition metal oxide cathode structures with subtle blue energy pulses. In the foreground, neat atomic channels are visible; in the midground, sodium ions rest within the lattice; in the background, a clean matte dark gray laboratory test bench sits under soft, even, shadowless lighting. The surface finish is completely matte with a restrained palette of slate gray, navy blue, and muted teal. Exact visible subject features structured battery layers with clear physical depth and scale without clutter or text. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s1_2",
+            "script_text": "उसकी ऊर्जा क्षमता का नया राज खोल रही है?",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Microscopic visualization graphic highlighting magnetic field lines intertwining within crystal lattices.",
+            "search_queries": [
+              "magnetic arrangement crystal lattice",
+              "atomic structure visualization",
+              "battery material science graphics"
+            ],
+            "preferred_sources": [
+              "Nature Communications"
+            ],
+            "fallback_queries": [
+              "magnetic coupling diagram",
+              "molecular structure render"
+            ],
+            "motion": "Pan right",
+            "overlay_text": "चुंबकीय व्यवस्था और ऊर्जा क्षमता",
+            "image_prompt": "Vertical 9:16 close-up macro visualization graphic highlighting magnetic field lines intertwining within orderly crystal lattices of a battery cathode. The foreground features glowing magnetic dipole vectors; the midground displays repeating transition metal atoms arranged in a periodic grid; the background consists of a solid, neutral matte dark blue plane. Lighting is simple, even, and explanatory with no dramatic lens flares. The color palette is strictly restrained to navy, cyan, and neutral gray tones, rendering an accurate scientific schematic without text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "sodium ion battery closeup",
+        "alternate_search_queries": [
+          "advanced battery energy storage",
+          "futuristic battery interior animation"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "हाल ही में हुए एक वैज्ञानिक शोध में यह खुलासा हुआ है कि सोडियम आयन बैटरी के अंदर ऑक्सीजन आधारित ऊर्जा प्रतिक्रिया का गहरा संबंध परमाणुओं की लंबी दूरी की संरचना और उनके भीतर की चुंबकीय व्यवस्था से होता है।",
+        "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81323-9",
+        "shots": [
+          {
+            "shot_id": "s2_1",
+            "script_text": "हाल ही में हुए एक वैज्ञानिक शोध में यह खुलासा हुआ है कि",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Screenshot excerpt of the Nature Communications paper highlighting the abstract and publication details.",
+            "search_queries": [
+              "nature communications research paper",
+              "scientific study screenshot battery",
+              "anionic redox research article"
+            ],
+            "preferred_sources": [
+              "Nature Communications"
+            ],
+            "fallback_queries": [
+              "scientific journal page",
+              "research publication snippet"
+            ],
+            "motion": "Static zoom",
+            "overlay_text": "हालिया वैज्ञानिक शोध",
+            "image_prompt": "Vertical 9:16 grounded 3D illustrative scene depicting a scientific research study workspace with an open digital research publication interface on a matte dark slate tablet. The foreground displays the device resting on a clean workbench; the midground shows abstract geometric publication layouts without legible text; the background is a soft-focus minimalist laboratory wall in muted gray. Lighting is even and diffuse. The composition uses a restrained color palette of charcoal, white, and soft teal, maintaining a professional educational aesthetic. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s2_2",
+            "script_text": "सोडियम आयन बैटरी के अंदर ऑक्सीजन आधारित ऊर्जा प्रतिक्रिया का गहरा संबंध",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Animated graphic showing oxygen atoms reacting inside a layered transition metal oxide cathode structure.",
+            "search_queries": [
+              "oxygen redox mechanism animation",
+              "sodium battery cathode reaction",
+              "atomic redox process video"
+            ],
+            "preferred_sources": [
+              "Nature Communications"
+            ],
+            "fallback_queries": [
+              "battery chemistry animation",
+              "oxygen ion transfer"
+            ],
+            "motion": "Slow pan",
+            "overlay_text": "ऑक्सीजन आधारित ऊर्जा प्रतिक्रिया",
+            "image_prompt": "Vertical 9:16 3D cutaway cross-section animation showing oxygen atoms reacting inside a layered transition metal oxide cathode structure. The foreground reveals oxygen spheres shifting positions; the midground highlights transition metal sheets interacting with the oxygen ions; the background is a clean, solid matte dark gray field. Lighting is flat, even, and educational. The matte surfaces feature a restrained palette of teal, orange, and slate gray, accurately depicting the chemical reaction mechanism without any text or floating icons. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s2_3",
+            "script_text": "परमाणुओं की लंबी दूरी की संरचना और उनके भीतर की चुंबकीय व्यवस्था से होता है।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Detailed 3D crystal structure render showing long-range atomic ordering and magnetic dipole orientations.",
+            "search_queries": [
+              "long range crystal structure",
+              "atomic lattice magnetic order",
+              "solid state chemistry model"
+            ],
+            "preferred_sources": [
+              "Nature Communications"
+            ],
+            "fallback_queries": [
+              "crystal lattice rendering",
+              "atomic arrangement diagram"
+            ],
+            "motion": "Rotate 3D",
+            "overlay_text": "लंबी दूरी की परमाणु संरचना",
+            "image_prompt": "Vertical 9:16 detailed 3D crystal structure render showcasing long-range atomic ordering and magnetic dipole orientations. The foreground presents prominent atomic nodes connected by rigid bond lines; the midground extends into a repeating crystalline lattice; the background is an uncluttered, matte navy blue backdrop. Lighting is even and diffuse from all angles to highlight geometry. The matte surfaces use a restrained palette of blue, gray, and subtle amber accents, providing a clear educational visualization. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "nature communications research paper",
+        "alternate_search_queries": [
+          "scientific study screenshot battery",
+          "anionic redox research article"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "शोधकर्ताओं ने पाया कि जब सामग्री के भीतर एंटीफेरोमैग्नेटिक कपलिंग यानी प्रतिलोम लौहचुंबकीय क्रम बनता है तो वह वास्तव में ऑक्सीजन ऑर्बिटल्स के बीच होने वाली अदृश्य आपसी क्रिया को समझने का एक बेहतरीन जरिया बन जाता है।",
+        "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81323-9",
+        "shots": [
+          {
+            "shot_id": "s3_1",
+            "script_text": "शोधकर्ताओं ने पाया कि जब सामग्री के भीतर एंटीफेरोमैग्नेटिक कपलिंग यानी",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Scientific diagram illustrating antiferromagnetic coupling alignment of atomic spins in opposite directions.",
+            "search_queries": [
+              "antiferromagnetic coupling diagram",
+              "spin alignment physics model",
+              "magnetic moments orientation"
+            ],
+            "preferred_sources": [
+              "Nature Communications"
+            ],
+            "fallback_queries": [
+              "antiferromagnetism graphic",
+              "spin structure physics"
+            ],
+            "motion": "Zoom in",
+            "overlay_text": "एंटीफेरोमैग्नेटिक कपलिंग",
+            "image_prompt": "Vertical 9:16 isometric educational diagram illustrating antiferromagnetic coupling alignment of atomic spins pointing in opposite directions. The foreground highlights a pair of opposing arrow vectors on metal atoms; the midground shows the extended alternating spin lattice; the background is a clean, matte dark gray plane. Lighting is simple and even. The matte surfaces utilize a restrained color palette of slate gray, contrasting blue, and muted red vectors, ensuring precise scientific clarity without text or labels. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s3_2",
+            "script_text": "प्रतिलोम लौहचुंबकीय क्रम बनता है तो वह वास्तव में",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Close-up macro animation of alternating spin vectors forming an ordered magnetic lattice pattern.",
+            "search_queries": [
+              "magnetic spin lattice animation",
+              "antiferromagnetic order video",
+              "quantum magnetism visual"
+            ],
+            "preferred_sources": [
+              "Nature Communications"
+            ],
+            "fallback_queries": [
+              "magnetic order simulation",
+              "spin dynamics animation"
+            ],
+            "motion": "Pan left",
+            "overlay_text": "प्रतिलोम लौहचुंबकीय क्रम",
+            "image_prompt": "Vertical 9:16 close-up macro animation of alternating spin vectors forming an ordered magnetic lattice pattern within a cathode material. The foreground features two distinct rows of opposing magnetic dipoles; the midground displays the repeating crystalline matrix; the background is a solid, neutral matte dark surface. Lighting is even and shadowless. The matte palette consists of deep navy, slate gray, and soft teal highlights, illustrating the ordered magnetic state clearly and cleanly. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s3_3",
+            "script_text": "ऑक्सीजन ऑर्बिटल्स के बीच होने वाली अदृश्य आपसी क्रिया को समझने का एक बेहतरीन जरिया बन जाता है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Orbital hybridization overlap model showing electron cloud interactions between metal and oxygen atoms.",
+            "search_queries": [
+              "orbital hybridization texture",
+              "oxygen orbital overlap diagram",
+              "electron cloud interaction model"
+            ],
+            "preferred_sources": [
+              "Nature Communications"
+            ],
+            "fallback_queries": [
+              "molecular orbital diagram",
+              "orbital interaction graphics"
+            ],
+            "motion": "Rotate slow",
+            "overlay_text": "ऑक्सीजन ऑर्बिटल्स की आपसी क्रिया",
+            "image_prompt": "Vertical 9:16 3D educational cutaway model showing orbital hybridization overlap with electron cloud interactions between metal and oxygen atoms. The foreground presents overlapping translucent teardrop orbital lobes; the midground displays the central atomic nuclei; the background is an uncluttered matte dark slate field. Lighting is even, soft, and explanatory. The matte surfaces employ a restrained palette of purple, cyan, and gray, accurately visualizing the invisible atomic interaction without clutter. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "antiferromagnetic coupling diagram",
+        "alternate_search_queries": [
+          "spin alignment physics model",
+          "magnetic moments orientation"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "इस खोज से वैज्ञानिकों को यह समझने में मदद मिली है कि कैसे सामग्री की आंतरिक बनावट और इलेक्ट्रॉनों का विन्यास बैटरी के भीतर चार्ज संचय करने की क्षमता को सीधे तौर पर प्रभावित करते हैं।",
+        "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81323-9",
+        "shots": [
+          {
+            "shot_id": "s4_1",
+            "script_text": "इस खोज से वैज्ञानिकों को यह समझने में मदद मिली है कि कैसे सामग्री की आंतरिक बनावट",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Dynamic visualization of sodium ions moving through internal crystal channels during charging cycles.",
+            "search_queries": [
+              "sodium ion intercalation animation",
+              "battery internal channels video",
+              "ion diffusion crystal structure"
+            ],
+            "preferred_sources": [
+              "Nature Communications"
+            ],
+            "fallback_queries": [
+              "battery charging mechanism",
+              "ion transport simulation"
+            ],
+            "motion": "Forward tracking",
+            "overlay_text": "सामग्री की आंतरिक बनावट",
+            "image_prompt": "Vertical 9:16 dynamic 3D cutaway visualization of sodium ions moving smoothly through internal crystal channels during charging cycles. The foreground shows glowing spherical sodium ions traversing a layered pathway; the midground reveals the surrounding oxide framework; the background is a clean, matte dark navy backdrop. Lighting is even and diffuse. The matte surfaces feature a restrained palette of orange, blue, and gray, effectively illustrating ion transport physics without extraneous elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s4_2",
+            "script_text": "और इलेक्ट्रॉनों का विन्यास बैटरी के भीतर चार्ज संचय करने की क्षमता को सीधे तौर पर प्रभावित करते हैं।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Infographic depicting electron configuration states and energy storage capacity metrics in battery cathodes.",
+            "search_queries": [
+              "electron configuration energy storage",
+              "battery charge capacity graph",
+              "electronic structure battery cathode"
+            ],
+            "preferred_sources": [
+              "Nature Communications"
+            ],
+            "fallback_queries": [
+              "battery capacity analytics",
+              "electronic states diagram"
+            ],
+            "motion": "Static zoom",
+            "overlay_text": "इलेक्ट्रॉनों का विन्यास और चार्ज संचय",
+            "image_prompt": "Vertical 9:16 isometric infographic depicting electron configuration states and energy storage capacity metrics in battery cathodes. The foreground shows tiered energy level blocks; the midground displays electron distribution nodes; the background is a clean, matte dark slate gray plane. Lighting is flat, even, and explanatory. The color palette is strictly restrained to matte gray, teal, and muted yellow, presenting a clean educational diagram without any text, numbers, or UI elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "sodium ion intercalation animation",
+        "alternate_search_queries": [
+          "battery internal channels video",
+          "ion diffusion crystal structure"
+        ]
+      },
+      {
+        "scene_no": 5,
+        "narration_excerpt": "पारंपरिक रूप से बैटरी के भीतर होने वाले इन रासायनिक बदलावों को देखना बेहद कठिन माना जाता था क्योंकि यह बहुत सूक्ष्म स्तर पर होते हैं।",
+        "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81323-9",
+        "shots": [
+          {
+            "shot_id": "s5_1",
+            "script_text": "पारंपरिक रूप से बैटरी के भीतर होने वाले इन रासायनिक बदलावों को देखना",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Abstract conceptual graphic showing a dark, complex labyrinth representing traditional challenges in materials characterization.",
+            "search_queries": [
+              "complex chemical changes visualization",
+              "battery characterization challenge",
+              "microscopic chemical analysis"
+            ],
+            "preferred_sources": [
+              "Nature Communications"
+            ],
+            "fallback_queries": [
+              "chemical analysis challenge",
+              "microscopic view graphic"
+            ],
+            "motion": "Pan right",
+            "overlay_text": "रासायनिक बदलावों की जटिलता",
+            "image_prompt": "Vertical 9:16 conceptual 3D graphic showing a dark, complex labyrinth representing traditional challenges in materials characterization. The foreground features intricate geometric walls; the midground shows a recessed pathway fading into shadow; the background is a clean, matte dark navy surface. Lighting is even and shadow-free. The matte surfaces utilize a strictly restrained palette of charcoal gray and dark slate, portraying structural complexity without random floating objects. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s5_2",
+            "script_text": "बेहद कठिन माना जाता था क्योंकि यह बहुत सूक्ष्म स्तर पर होते हैं।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Microscopic scale zoom-in fading into deep atomic blur to emphasize nanometer-level chemical reactions.",
+            "search_queries": [
+              "nanoscale atomic blur animation",
+              "microscopic chemical scale video",
+              "subatomic scale visualization"
+            ],
+            "preferred_sources": [
+              "Nature Communications"
+            ],
+            "fallback_queries": [
+              "nanoscale zoom video",
+              "atomic scale view"
+            ],
+            "motion": "Zoom deep",
+            "overlay_text": "सूक्ष्म स्तर पर होने वाले बदलाव",
+            "image_prompt": "Vertical 9:16 microscopic scale zoom-in fading into a deep atomic blur to emphasize nanometer-level chemical reactions. The foreground presents out-of-focus atomic spheres; the midground transitions into a smooth gradient of particulate matter; the background is a solid, neutral matte dark gray expanse. Lighting is simple, soft, and even. The matte palette consists of muted blue and gray tones, conveying extreme microscopic scale accurately and cleanly. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "complex chemical changes visualization",
+        "alternate_search_queries": [
+          "battery characterization challenge",
+          "microscopic chemical analysis"
+        ]
+      },
+      {
+        "scene_no": 6,
+        "narration_excerpt": "लेकिन इस नई परिकल्पना के आधार पर वैज्ञानिकों ने इन छिपे हुए अंतर्संबंधों को डिकोड करना शुरू कर दिया है।",
+        "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81323-9",
+        "shots": [
+          {
+            "shot_id": "s6_1",
+            "script_text": "लेकिन इस नई परिकल्पना के आधार पर वैज्ञानिकों ने इन छिपे हुए अंतर्संबंधों को",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Data decoding animation with glowing digital grid lines mapping structural relationships across atomic nodes.",
+            "search_queries": [
+              "data decoding animation science",
+              "structural relationships mapping",
+              "scientific discovery digital grid"
+            ],
+            "preferred_sources": [
+              "Nature Communications"
+            ],
+            "fallback_queries": [
+              "data analysis animation",
+              "digital mapping graphic"
+            ],
+            "motion": "Pan up",
+            "overlay_text": "छिपे हुए अंतर्संबंधों की डिकोडिंग",
+            "image_prompt": "Vertical 9:16 data decoding animation featuring glowing digital grid lines mapping structural relationships across atomic nodes. The foreground displays interconnected geometric vector lines; the midground reveals underlying crystalline nodes; the background is a clean, matte dark slate plane. Lighting is even and diffuse. The matte surfaces maintain a restrained palette of cyan, navy blue, and gray, illustrating analytical mapping cleanly without any text or numbers. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s6_2",
+            "script_text": "डिकोड करना शुरू कर दिया है।",
+            "duration_seconds": 2.5,
+            "asset_type": "image",
+            "visual_description": "Analytical chart showing successfully parsed structural correlations and orbital hybridization markers.",
+            "search_queries": [
+              "parsed structural correlations chart",
+              "orbital hybridization analysis",
+              "scientific decoding graph"
+            ],
+            "preferred_sources": [
+              "Nature Communications"
+            ],
+            "fallback_queries": [
+              "analytical science graph",
+              "research findings chart"
+            ],
+            "motion": "Static zoom",
+            "overlay_text": "वैज्ञानिक सफलता",
+            "image_prompt": "Vertical 9:16 analytical isometric chart showing successfully parsed structural correlations and orbital hybridization markers. The foreground presents clear geometric correlation bars; the midground displays intersecting alignment planes; the background is a clean, matte dark gray backdrop. Lighting is flat and explanatory. The color palette is restricted to matte slate, soft teal, and muted orange highlights, presenting scientific data visualization cleanly without text. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "data decoding animation science",
+        "alternate_search_queries": [
+          "structural relationships mapping",
+          "scientific discovery digital grid"
+        ]
+      },
+      {
+        "scene_no": 7,
+        "narration_excerpt": "आने वाले समय में इस समझ का उपयोग करके ऐसी उन्नत ऊर्जा भंडारण प्रणालियों को डिजाइन किया जा सकेगा जो अधिक टिकाऊ और शक्तिशाली होंगी।",
+        "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81323-9",
+        "shots": [
+          {
+            "shot_id": "s7_1",
+            "script_text": "आने वाले समय में इस समझ का उपयोग करके ऐसी उन्नत ऊर्जा भंडारण प्रणालियों को डिजाइन किया जा सकेगा",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Futuristic clean energy storage facility simulation with glowing battery packs powering sustainable green tech grids.",
+            "search_queries": [
+              "advanced energy storage systems",
+              "sustainable battery design video",
+              "future green energy technology"
+            ],
+            "preferred_sources": [
+              "Nature Communications"
+            ],
+            "fallback_queries": [
+              "energy storage facility render",
+              "sustainable battery animation"
+            ],
+            "motion": "Forward tracking",
+            "overlay_text": "उन्नत ऊर्जा भंडारण प्रणालियाँ",
+            "image_prompt": "Vertical 9:16 futuristic clean energy storage facility simulation featuring modular battery packs powering sustainable green technology grids. The foreground showcases a neatly arranged bank of high-capacity battery units; the midground shows clean power distribution lines; the background is a minimalist matte dark laboratory wall. Lighting is even, bright, and shadowless. The matte surfaces use a restrained palette of slate gray, forest green, and navy blue, rendering an advanced sustainable energy scene. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s7_2",
+            "script_text": "जो अधिक टिकाऊ और शक्तिशाली होंगी।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Sleek, next-generation high-capacity battery prototype resting on a high-tech clean energy test bench.",
+            "search_queries": [
+              "next generation battery prototype",
+              "high capacity sustainable battery",
+              "advanced battery tech mockup"
+            ],
+            "preferred_sources": [
+              "Nature Communications"
+            ],
+            "fallback_queries": [
+              "modern battery design image",
+              "powerful battery cell"
+            ],
+            "motion": "Zoom out",
+            "overlay_text": "टिकाऊ और शक्तिशाली भविष्य",
+            "image_prompt": "Vertical 9:16 sleek, next-generation high-capacity battery prototype resting centrally on a high-tech clean energy test bench. The foreground features the polished matte casing of the battery cell; the midground shows clean metallic contact terminals; the background is an uncluttered, matte dark gray laboratory environment. Lighting is simple, even, and diffuse. The color palette is strictly restrained to charcoal, silver-gray, and subtle teal, presenting a realistic prototype visualization without text. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "advanced energy storage systems",
+        "alternate_search_queries": [
+          "sustainable battery design video",
+          "future green energy technology"
+        ]
+      }
+    ],
+    "image_search_queries": [
+      "magnetic arrangement crystal lattice",
+      "nature communications research paper",
+      "long range crystal structure",
+      "antiferromagnetic coupling diagram",
+      "orbital hybridization texture",
+      "electron configuration energy storage",
+      "complex chemical changes visualization",
+      "parsed structural correlations chart",
+      "next generation battery prototype"
+    ],
+    "video_search_queries": [
+      "sodium ion battery closeup",
+      "oxygen redox mechanism animation",
+      "magnetic spin lattice animation",
+      "sodium ion intercalation animation",
+      "nanoscale atomic blur animation",
+      "data decoding animation science",
+      "advanced energy storage systems"
+    ],
+    "fallback_search_queries": [],
+    "model_used": "gemini-3.5-flash-lite",
+    "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Maintain consistent visual language and recurring subject identity featuring sodium-ion battery cathode structures, oxygen orbitals, and antiferromagnetic coupling indicators across all shots. Use a restrained palette of matte slate gray, deep navy blue, soft teal, and subtle warm orange highlights for energy states.",
+    "prompt_model": "gemini-3.5-flash-lite"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "s1_1",
+      "image_prompt": "Vertical 9:16 isometric educational diagram of a futuristic sodium-ion battery cell interior, showcasing layered transition metal oxide cathode structures with subtle blue energy pulses. In the foreground, neat atomic channels are visible; in the midground, sodium ions rest within the lattice; in the background, a clean matte dark gray laboratory test bench sits under soft, even, shadowless lighting. The surface finish is completely matte with a restrained palette of slate gray, navy blue, and muted teal. Exact visible subject features structured battery layers with clear physical depth and scale without clutter or text. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "क्या आपको पता है कि भविष्य की सोडियम बैटरी के भीतर छिपी एक खास चुंबकीय व्यवस्था",
+      "visual_description": "Close-up cinematic shot of futuristic sodium-ion battery cells glowing with subtle blue energy pulses inside a modern laboratory.",
+      "duration_seconds": 3.5,
+      "motion": "Zoom in"
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "s1_2",
+      "image_prompt": "Vertical 9:16 close-up macro visualization graphic highlighting magnetic field lines intertwining within orderly crystal lattices of a battery cathode. The foreground features glowing magnetic dipole vectors; the midground displays repeating transition metal atoms arranged in a periodic grid; the background consists of a solid, neutral matte dark blue plane. Lighting is simple, even, and explanatory with no dramatic lens flares. The color palette is strictly restrained to navy, cyan, and neutral gray tones, rendering an accurate scientific schematic without text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "उसकी ऊर्जा क्षमता का नया राज खोल रही है?",
+      "visual_description": "Microscopic visualization graphic highlighting magnetic field lines intertwining within crystal lattices.",
+      "duration_seconds": 3.0,
+      "motion": "Pan right"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_1",
+      "image_prompt": "Vertical 9:16 grounded 3D illustrative scene depicting a scientific research study workspace with an open digital research publication interface on a matte dark slate tablet. The foreground displays the device resting on a clean workbench; the midground shows abstract geometric publication layouts without legible text; the background is a soft-focus minimalist laboratory wall in muted gray. Lighting is even and diffuse. The composition uses a restrained color palette of charcoal, white, and soft teal, maintaining a professional educational aesthetic. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हाल ही में हुए एक वैज्ञानिक शोध में यह खुलासा हुआ है कि",
+      "visual_description": "Screenshot excerpt of the Nature Communications paper highlighting the abstract and publication details.",
+      "duration_seconds": 3.0,
+      "motion": "Static zoom"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_2",
+      "image_prompt": "Vertical 9:16 3D cutaway cross-section animation showing oxygen atoms reacting inside a layered transition metal oxide cathode structure. The foreground reveals oxygen spheres shifting positions; the midground highlights transition metal sheets interacting with the oxygen ions; the background is a clean, solid matte dark gray field. Lighting is flat, even, and educational. The matte surfaces feature a restrained palette of teal, orange, and slate gray, accurately depicting the chemical reaction mechanism without any text or floating icons. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "सोडियम आयन बैटरी के अंदर ऑक्सीजन आधारित ऊर्जा प्रतिक्रिया का गहरा संबंध",
+      "visual_description": "Animated graphic showing oxygen atoms reacting inside a layered transition metal oxide cathode structure.",
+      "duration_seconds": 4.0,
+      "motion": "Slow pan"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_3",
+      "image_prompt": "Vertical 9:16 detailed 3D crystal structure render showcasing long-range atomic ordering and magnetic dipole orientations. The foreground presents prominent atomic nodes connected by rigid bond lines; the midground extends into a repeating crystalline lattice; the background is an uncluttered, matte navy blue backdrop. Lighting is even and diffuse from all angles to highlight geometry. The matte surfaces use a restrained palette of blue, gray, and subtle amber accents, providing a clear educational visualization. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "परमाणुओं की लंबी दूरी की संरचना और उनके भीतर की चुंबकीय व्यवस्था से होता है।",
+      "visual_description": "Detailed 3D crystal structure render showing long-range atomic ordering and magnetic dipole orientations.",
+      "duration_seconds": 3.5,
+      "motion": "Rotate 3D"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_1",
+      "image_prompt": "Vertical 9:16 isometric educational diagram illustrating antiferromagnetic coupling alignment of atomic spins pointing in opposite directions. The foreground highlights a pair of opposing arrow vectors on metal atoms; the midground shows the extended alternating spin lattice; the background is a clean, matte dark gray plane. Lighting is simple and even. The matte surfaces utilize a restrained color palette of slate gray, contrasting blue, and muted red vectors, ensuring precise scientific clarity without text or labels. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "शोधकर्ताओं ने पाया कि जब सामग्री के भीतर एंटीफेरोमैग्नेटिक कपलिंग यानी",
+      "visual_description": "Scientific diagram illustrating antiferromagnetic coupling alignment of atomic spins in opposite directions.",
+      "duration_seconds": 3.5,
+      "motion": "Zoom in"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_2",
+      "image_prompt": "Vertical 9:16 close-up macro animation of alternating spin vectors forming an ordered magnetic lattice pattern within a cathode material. The foreground features two distinct rows of opposing magnetic dipoles; the midground displays the repeating crystalline matrix; the background is a solid, neutral matte dark surface. Lighting is even and shadowless. The matte palette consists of deep navy, slate gray, and soft teal highlights, illustrating the ordered magnetic state clearly and cleanly. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "प्रतिलोम लौहचुंबकीय क्रम बनता है तो वह वास्तव में",
+      "visual_description": "Close-up macro animation of alternating spin vectors forming an ordered magnetic lattice pattern.",
+      "duration_seconds": 3.0,
+      "motion": "Pan left"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_3",
+      "image_prompt": "Vertical 9:16 3D educational cutaway model showing orbital hybridization overlap with electron cloud interactions between metal and oxygen atoms. The foreground presents overlapping translucent teardrop orbital lobes; the midground displays the central atomic nuclei; the background is an uncluttered matte dark slate field. Lighting is even, soft, and explanatory. The matte surfaces employ a restrained palette of purple, cyan, and gray, accurately visualizing the invisible atomic interaction without clutter. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "ऑक्सीजन ऑर्बिटल्स के बीच होने वाली अदृश्य आपसी क्रिया को समझने का एक बेहतरीन जरिया बन जाता है।",
+      "visual_description": "Orbital hybridization overlap model showing electron cloud interactions between metal and oxygen atoms.",
+      "duration_seconds": 4.0,
+      "motion": "Rotate slow"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_1",
+      "image_prompt": "Vertical 9:16 dynamic 3D cutaway visualization of sodium ions moving smoothly through internal crystal channels during charging cycles. The foreground shows glowing spherical sodium ions traversing a layered pathway; the midground reveals the surrounding oxide framework; the background is a clean, matte dark navy backdrop. Lighting is even and diffuse. The matte surfaces feature a restrained palette of orange, blue, and gray, effectively illustrating ion transport physics without extraneous elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस खोज से वैज्ञानिकों को यह समझने में मदद मिली है कि कैसे सामग्री की आंतरिक बनावट",
+      "visual_description": "Dynamic visualization of sodium ions moving through internal crystal channels during charging cycles.",
+      "duration_seconds": 4.0,
+      "motion": "Forward tracking"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_2",
+      "image_prompt": "Vertical 9:16 isometric infographic depicting electron configuration states and energy storage capacity metrics in battery cathodes. The foreground shows tiered energy level blocks; the midground displays electron distribution nodes; the background is a clean, matte dark slate gray plane. Lighting is flat, even, and explanatory. The color palette is strictly restrained to matte gray, teal, and muted yellow, presenting a clean educational diagram without any text, numbers, or UI elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "और इलेक्ट्रॉनों का विन्यास बैटरी के भीतर चार्ज संचय करने की क्षमता को सीधे तौर पर प्रभावित करते हैं।",
+      "visual_description": "Infographic depicting electron configuration states and energy storage capacity metrics in battery cathodes.",
+      "duration_seconds": 4.0,
+      "motion": "Static zoom"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_1",
+      "image_prompt": "Vertical 9:16 conceptual 3D graphic showing a dark, complex labyrinth representing traditional challenges in materials characterization. The foreground features intricate geometric walls; the midground shows a recessed pathway fading into shadow; the background is a clean, matte dark navy surface. Lighting is even and shadow-free. The matte surfaces utilize a strictly restrained palette of charcoal gray and dark slate, portraying structural complexity without random floating objects. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "पारंपरिक रूप से बैटरी के भीतर होने वाले इन रासायनिक बदलावों को देखना",
+      "visual_description": "Abstract conceptual graphic showing a dark, complex labyrinth representing traditional challenges in materials characterization.",
+      "duration_seconds": 3.5,
+      "motion": "Pan right"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_2",
+      "image_prompt": "Vertical 9:16 microscopic scale zoom-in fading into a deep atomic blur to emphasize nanometer-level chemical reactions. The foreground presents out-of-focus atomic spheres; the midground transitions into a smooth gradient of particulate matter; the background is a solid, neutral matte dark gray expanse. Lighting is simple, soft, and even. The matte palette consists of muted blue and gray tones, conveying extreme microscopic scale accurately and cleanly. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "बेहद कठिन माना जाता था क्योंकि यह बहुत सूक्ष्म स्तर पर होते हैं।",
+      "visual_description": "Microscopic scale zoom-in fading into deep atomic blur to emphasize nanometer-level chemical reactions.",
+      "duration_seconds": 3.5,
+      "motion": "Zoom deep"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "s6_1",
+      "image_prompt": "Vertical 9:16 data decoding animation featuring glowing digital grid lines mapping structural relationships across atomic nodes. The foreground displays interconnected geometric vector lines; the midground reveals underlying crystalline nodes; the background is a clean, matte dark slate plane. Lighting is even and diffuse. The matte surfaces maintain a restrained palette of cyan, navy blue, and gray, illustrating analytical mapping cleanly without any text or numbers. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "लेकिन इस नई परिकल्पना के आधार पर वैज्ञानिकों ने इन छिपे हुए अंतर्संबंधों को",
+      "visual_description": "Data decoding animation with glowing digital grid lines mapping structural relationships across atomic nodes.",
+      "duration_seconds": 3.5,
+      "motion": "Pan up"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "s6_2",
+      "image_prompt": "Vertical 9:16 analytical isometric chart showing successfully parsed structural correlations and orbital hybridization markers. The foreground presents clear geometric correlation bars; the midground displays intersecting alignment planes; the background is a clean, matte dark gray backdrop. Lighting is flat and explanatory. The color palette is restricted to matte slate, soft teal, and muted orange highlights, presenting scientific data visualization cleanly without text. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "डिकोड करना शुरू कर दिया है।",
+      "visual_description": "Analytical chart showing successfully parsed structural correlations and orbital hybridization markers.",
+      "duration_seconds": 2.5,
+      "motion": "Static zoom"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "s7_1",
+      "image_prompt": "Vertical 9:16 futuristic clean energy storage facility simulation featuring modular battery packs powering sustainable green technology grids. The foreground showcases a neatly arranged bank of high-capacity battery units; the midground shows clean power distribution lines; the background is a minimalist matte dark laboratory wall. Lighting is even, bright, and shadowless. The matte surfaces use a restrained palette of slate gray, forest green, and navy blue, rendering an advanced sustainable energy scene. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "आने वाले समय में इस समझ का उपयोग करके ऐसी उन्नत ऊर्जा भंडारण प्रणालियों को डिजाइन किया जा सकेगा",
+      "visual_description": "Futuristic clean energy storage facility simulation with glowing battery packs powering sustainable green tech grids.",
+      "duration_seconds": 4.0,
+      "motion": "Forward tracking"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "s7_2",
+      "image_prompt": "Vertical 9:16 sleek, next-generation high-capacity battery prototype resting centrally on a high-tech clean energy test bench. The foreground features the polished matte casing of the battery cell; the midground shows clean metallic contact terminals; the background is an uncluttered, matte dark gray laboratory environment. Lighting is simple, even, and diffuse. The color palette is strictly restrained to charcoal, silver-gray, and subtle teal, presenting a realistic prototype visualization without text. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "जो अधिक टिकाऊ और शक्तिशाली होंगी।",
+      "visual_description": "Sleek, next-generation high-capacity battery prototype resting on a high-tech clean energy test bench.",
+      "duration_seconds": 3.5,
+      "motion": "Zoom out"
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}
