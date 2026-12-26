@@ -1389,6 +1389,19 @@
         "https://www.mdpi.com/1422-0067/27/24/11616"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "जीन थेरेपी पर नियंत्रण: मानव कोशिकाओं से बनी नई मौखिक तकनीक",
+      "topic_category": "जीन और सेल थेरेपी में नई सफलता: मानव घटकों से बनी मौखिक नियंत्रण प्रणाली",
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch": "जैव सूचना विज्ञान",
+      "title": "जीन थेरेपी पर नियंत्रण: मानव कोशिकाओं से बनी नई मौखिक तकनीक",
+      "selected_at": "2026-12-26T11:04:10.078463+00:00",
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/43233283/"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
