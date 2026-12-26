@@ -1,0 +1,109 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare.",
+    "continuity_guide": "Maintain a consistent visual language with matte surfaces, restrained color palettes of muted blues, soft greys, and warm neutral tones, ensuring clear depth and singular focal points across all vertical 9:16 frames.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot1",
+        "image_prompt": "An isometric educational diagram showing a stylized crime scene surface with a glowing microscopic DNA double helix floating directly above it. The scene features clean matte surfaces, a restrained neutral palette of soft greys and muted blues, and even explanatory lighting. The vertical 9:16 framing places the DNA double helix as the unobstructed primary subject in the upper midground against a clean solid background."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot2",
+        "image_prompt": "A close macro view of a digital analytical screen displaying a stylized trace DNA profile curve alongside subtle conceptual question mark shapes. The composition uses a vertical 9:16 framing, matte textured surfaces, a restrained color palette, and even, shadowless illumination. The digital screen fills the central midground as the primary focused subject with a clean, uncluttered background."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot1",
+        "image_prompt": "A macro 3D illustrative scene depicting a forensic brush gently dusting a smooth metallic surface where microscopic trace DNA particles reside as tiny glowing spheres. The viewpoint is a close-up macro shot with vertical 9:16 framing. The matte metallic object occupies the lower midground while the brush interacts precisely in the center, rendered with a restrained palette and flat educational lighting."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot2",
+        "image_prompt": "A 3D educational diagram illustrating the physical transfer of touch DNA from a human finger silhouette onto a metallic surface. The vertical 9:16 framing captures the interactive moment in the upper midground with matte textures, a clean solid background, and a restrained color palette of cool greys and soft blue highlights under even studio illumination."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot1",
+        "image_prompt": "An isometric educational diagram representing an academic research publication layout, featuring clean abstract layout blocks and a stylized molecule symbol. The vertical 9:16 composition employs matte surfaces, a restrained palette of muted blues and greys, and even ambient lighting. The document abstraction serves as the primary focal point in the central midground against a clean background."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot2",
+        "image_prompt": "A 3D illustrative scene of two stylized researcher figures collaborating in a modern, minimal laboratory, looking at analytical data charts on a central transparent screen. The vertical 9:16 framing positions the figures in the midground with matte surfaces, a restrained color palette, and clean, shadowless educational lighting against a plain background."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot1",
+        "image_prompt": "A grounded 3D illustrative scene showing a transparent evidence bag containing a metallic tool inside a clean, modern forensic examination room. The vertical 9:16 framing highlights the evidence bag in the center midground with matte surfaces, a restrained neutral palette, and even, diffused lighting against a simple, uncluttered background."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot2",
+        "image_prompt": "A close macro view of an analytical flowchart graphic illustrating DNA transfer pathways and activity levels with clean connecting lines. The vertical 9:16 composition places the primary node chart in the upper midground, utilizing matte paper-like textures, a restrained palette of muted tones, and even, shadowless educational lighting."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot1",
+        "image_prompt": "An isometric educational diagram displaying a traditional DNA profiling electropherogram graph with sharp peaks on a clean computer monitor surface. The vertical 9:16 frame centers the graph in the midground, utilizing matte surfaces, a restrained palette of soft blues and greys, and flat, explanatory lighting against a solid background."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot2",
+        "image_prompt": "An isometric educational infographic comparing activity-level evaluation versus sub-source identification using clean geometric blocks and directional arrows. The vertical 9:16 layout features the comparison diagram clearly in the center midground, rendered with matte surfaces, a restrained color palette, and even, shadowless studio lighting."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_shot1",
+        "image_prompt": "A grounded 3D illustrative scene showing a precise robotic pipette dispensing liquid into a sample plate wells inside a bright molecular biology laboratory. The vertical 9:16 framing focuses on the pipette tip and sample well in the center midground, featuring matte plastic surfaces, a restrained color palette, and even, clean lighting."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_shot2",
+        "image_prompt": "A conceptual 3D educational diagram illustrating direct touch transfer versus secondary transfer of trace DNA particles between two distinct surfaces. The vertical 9:16 framing places the pathway diagram in the center midground, utilizing matte surfaces, a restrained palette of muted tones, and clean, even educational lighting."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_shot1",
+        "image_prompt": "A grounded 3D illustrative scene of a forensic expert workspace featuring a clean tablet displaying analytical graphs and organized notes. The vertical 9:16 composition places the tablet in the center midground, rendered with matte surfaces, a restrained neutral color palette, and even, diffused educational lighting against a simple background."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_shot2",
+        "image_prompt": "A close macro 3D illustrative view of stacked legal documents overlaid by a minimalist magnifying glass symbol, representing disputed forensic evidence. The vertical 9:16 framing centers the magnifying glass in the midground, using matte paper textures, a restrained palette of soft greys and muted blues, and flat, even lighting."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_shot1",
+        "image_prompt": "An isometric educational diagram representing academic author affiliations with stylized institutional building blocks and university icons. The vertical 9:16 composition places the academic hierarchy diagram in the center midground, featuring matte surfaces, a restrained color palette, and even explanatory lighting against a clean background."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_shot2",
+        "image_prompt": "A grounded 3D illustrative scene of a wooden judge gavel resting squarely on a matching wooden block inside a minimalist courtroom setting. The vertical 9:16 framing positions the gavel in the center midground, utilizing matte wooden textures, a restrained palette of warm neutrals and soft greys, and even, shadowless ambient lighting."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "s9_shot1",
+        "image_prompt": "A grounded 3D illustrative scene of an advanced genetic sequencer machine operating with glowing internal sample chambers inside a high-tech laboratory. The vertical 9:16 framing highlights the machine in the center midground, featuring matte metallic surfaces, a restrained color palette, and even, clean educational lighting."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "s9_shot2",
+        "image_prompt": "An isometric educational diagram depicting a balanced scales of justice symbol integrated next to clean digital data streams and code blocks. The vertical 9:16 composition centers the scales in the midground, rendered with matte surfaces, a restrained palette of muted blues and greys, and flat explanatory lighting."
+      },
+      {
+        "scene_no": 10,
+        "shot_id": "s10_shot1",
+        "image_prompt": "An isometric educational diagram showing an abstract academic abstract page layout detailing a trace DNA review framework with clean structural blocks. The vertical 9:16 framing places the layout in the center midground, utilizing matte paper textures, a restrained color palette, and even, shadowless lighting against a solid background."
+      },
+      {
+        "scene_no": 10,
+        "shot_id": "s10_shot2",
+        "image_prompt": "A stylized 3D illustrative scene of a modern city architectural skyline at dusk, symbolizing institutional progress and justice with clean geometric towers. The vertical 9:16 composition positions the skyline in the midground, featuring matte surfaces, a restrained palette of soft blues and greys, and even, flat educational lighting."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
