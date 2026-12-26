@@ -1,0 +1,1703 @@
+{
+  "script": {
+    "topic": "फॉरेंसिक विज्ञान में ट्रेस डीएनए और गतिविधि स्तर का मूल्यांकन",
+    "title": "फॉरेंसिक जांच में ट्रेस डीएनए और गतिविधि स्तर का नया ढांचा",
+    "narration": "क्या आपको पता है कि अपराध स्थल से मिला डीएनए यह साबित करने के लिए काफी नहीं है कि कोई व्यक्ति उस घटना में किस तरह शामिल था? फॉरेंसिक विज्ञान में यह सवाल हमेशा से जटिल रहा है कि किसी वस्तु पर मौजूद सूक्ष्म डीएनए यानी ट्रेस डीएनए वहां कैसे और कब पहुंचा। हाल ही में अंतरराष्ट्रीय आणविक विज्ञान पत्रिका में प्रकाशित एक नए शोध में वैज्ञानिकों ने इस समस्या के समाधान के लिए एक व्यवस्थित समीक्षा और नया ढांचा पेश किया है। अपराध की जांच के दौरान जब किसी संदिग्ध का डीएनए किसी वस्तु पर मिल जाता है, तो असली चुनौती यह साबित करने की होती है कि वह डीएनए वहां किस गतिविधि के दौरान स्थानांतरित हुआ था। पारंपरिक तरीकों में अक्सर केवल यह देखा जाता है कि डीएनए किसका है, लेकिन नया शोध इस बात पर जोर देता है कि गतिविधि स्तर का मूल्यांकन करना भी उतना ही आवश्यक है। वैज्ञानिक बताते हैं कि डीएनए के स्रोत की पहचान अपनी जगह महत्वपूर्ण है, लेकिन यह समझना भी जरूरी है कि वह प्रत्यक्ष संपर्क से आया या किसी और माध्यम से वहां पहुंचा। इस नए ढांचे का उद्देश्य फॉरेंसिक विशेषज्ञों को ऐसी परिस्थितियों में अधिक सटीक निष्कर्ष तक पहुंचने में मदद करना है जहां डीएनए के हस्तांतरण का तरीका विवादित होता है। इस समीक्षा से जुड़े शोधकर्ताओं का मानना है कि अदालती मामलों में सबूतों की सही व्याख्या के लिए यह दृष्टिकोण बहुत उपयोगी साबित हो सकता है। विज्ञान अभी इस क्षेत्र में और अधिक सटीक डेटा जुटाने पर काम कर रहा है ताकि आपराधिक न्याय प्रणाली को और मजबूत बनाया जा सके। इस प्रकार फॉरेंसिक जांच में यह नया अध्ययन न केवल वैज्ञानिक समझ को गहरा करता है बल्कि न्याय प्रक्रिया में भी एक महत्वपूर्ण बदलाव लाने की दिशा में आगे बढ़ रहा है।",
+    "caption": "फॉरेंसिक विज्ञान में ट्रेस डीएनए और गतिविधि स्तर के मूल्यांकन पर आधारित नया शोध। जानिए कैसे डीएनए के हस्तांतरण का सही विश्लेषण अदालती मामलों और आपराधिक जांच की दिशा बदल सकता है। क्या आपके अनुसार फॉरेंसिक सबूतों में यह नया दृष्टिकोण न्याय प्रणाली को और पारदर्शी बनाएगा? अपनी राय नीचे टिप्पणी में साझा करें।",
+    "hashtags": [
+      "#ForensicScience",
+      "#TraceDNA",
+      "#DNAAnalysis",
+      "#फरसक",
+      "#वजञन",
+      "#ScienceNews",
+      "#Research"
+    ],
+    "seo_keywords": [
+      "फॉरेंसिक विज्ञान",
+      "ट्रेस डीएनए",
+      "गतिविधि स्तर मूल्यांकन",
+      "डीएनए हस्तांतरण",
+      "अपराध जांच तकनीक",
+      "आणविक विज्ञान",
+      "फॉरेंसिक रिसर्च"
+    ],
+    "source_notes": "यह शोध 'इंटरनेशनल जर्नल ऑफ मॉलिक्यूलर साइंसेज' में इक्कीस दिसंबर दो हजार छब्बीस को प्रकाशित हुआ है, जिसमें फॉरेंसिक जांच के दौरान ट्रेस डीएनए के संग्रह, हस्तांतरण और गतिविधि स्तर के मूल्यांकन के लिए एक नए ढांचे की रूपरेखा प्रस्तुत की गई है।",
+    "source_urls": [
+      "https://www.mdpi.com/1422-0067/27/24/11616"
+    ],
+    "visual_search_queries": [],
+    "science_branch_id": "interdisciplinary_emerging",
+    "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+    "science_subbranch": "फॉरेंसिक विज्ञान",
+    "model_used": "gemini-3.5-flash-lite",
+    "narration_word_count": 296,
+    "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "verdict": "The script, title, and caption are fully factual, directly supported by the provided research abstract, accurately reflect the level of scientific certainty without exaggeration, directly answer the opening question, and are written in clear, coherent Hindi.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_recorded": true,
+    "visual_plan": {
+      "topic": "फॉरेंसिक विज्ञान में ट्रेस डीएनए और गतिविधि स्तर का मूल्यांकन",
+      "title": "फॉरेंसिक जांच में ट्रेस डीएनए और गतिविधि स्तर का नया ढांचा",
+      "narration": "क्या आपको पता है कि अपराध स्थल से मिला डीएनए यह साबित करने के लिए काफी नहीं है कि कोई व्यक्ति उस घटना में किस तरह शामिल था? फॉरेंसिक विज्ञान में यह सवाल हमेशा से जटिल रहा है कि किसी वस्तु पर मौजूद सूक्ष्म डीएनए यानी ट्रेस डीएनए वहां कैसे और कब पहुंचा। हाल ही में अंतरराष्ट्रीय आणविक विज्ञान पत्रिका में प्रकाशित एक नए शोध में वैज्ञानिकों ने इस समस्या के समाधान के लिए एक व्यवस्थित समीक्षा और नया ढांचा पेश किया है। अपराध की जांच के दौरान जब किसी संदिग्ध का डीएनए किसी वस्तु पर मिल जाता है, तो असली चुनौती यह साबित करने की होती है कि वह डीएनए वहां किस गतिविधि के दौरान स्थानांतरित हुआ था। पारंपरिक तरीकों में अक्सर केवल यह देखा जाता है कि डीएनए किसका है, लेकिन नया शोध इस बात पर जोर देता है कि गतिविधि स्तर का मूल्यांकन करना भी उतना ही आवश्यक है। वैज्ञानिक बताते हैं कि डीएनए के स्रोत की पहचान अपनी जगह महत्वपूर्ण है, लेकिन यह समझना भी जरूरी है कि वह प्रत्यक्ष संपर्क से आया या किसी और माध्यम से वहां पहुंचा। इस नए ढांचे का उद्देश्य फॉरेंसिक विशेषज्ञों को ऐसी परिस्थितियों में अधिक सटीक निष्कर्ष तक पहुंचने में मदद करना है जहां डीएनए के हस्तांतरण का तरीका विवादित होता है। इस समीक्षा से जुड़े शोधकर्ताओं का मानना है कि अदालती मामलों में सबूतों की सही व्याख्या के लिए यह दृष्टिकोण बहुत उपयोगी साबित हो सकता है। विज्ञान अभी इस क्षेत्र में और अधिक सटीक डेटा जुटाने पर काम कर रहा है ताकि आपराधिक न्याय प्रणाली को और मजबूत बनाया जा सके। इस प्रकार फॉरेंसिक जांच में यह नया अध्ययन न केवल वैज्ञानिक समझ को गहरा करता है बल्कि न्याय प्रक्रिया में भी एक महत्वपूर्ण बदलाव लाने की दिशा में आगे बढ़ रहा है.",
+      "caption": "फॉरेंसिक विज्ञान में ट्रेस डीएनए और गतिविधि स्तर के मूल्यांकन पर आधारित नया शोध। जानिए कैसे डीएनए के हस्तांतरण का सही विश्लेषण अदालती मामलों और आपराधिक जांच की दिशा बदल सकता है। क्या आपके अनुसार फॉरेंसिक सबूतों में यह नया दृष्टिकोण न्याय प्रणाली को और पारदर्शी बनाएगा? अपनी राय नीचे टिप्पणी में साझा करें।",
+      "hashtags": [
+        "#ForensicScience",
+        "#TraceDNA",
+        "#DNAAnalysis",
+        "#फरसक",
+        "#वजञन",
+        "#ScienceNews",
+        "#Research"
+      ],
+      "seo_keywords": [
+        "फॉरेंसिक विज्ञान",
+        "ट्रेस डीएनए",
+        "गतिविधि स्तर मूल्यांकन",
+        "डीएनए हस्तांतरण",
+        "अपराध जांच तकनीक",
+        "आणविक विज्ञान",
+        "फॉरेंसिक रिसर्च"
+      ],
+      "source_notes": "यह शोध 'इंटरनेशनल जर्नल ऑफ मॉलिक्यूलर साइंसेज' में इक्कीस दिसंबर दो हजार छब्बीस को प्रकाशित हुआ है, जिसमें फॉरेंसिक जांच के दौरान ट्रेस डीएनए के संग्रह, हस्तांतरण और गतिविधि स्तर के मूल्यांकन के लिए एक नए ढांचे की रूपरेखा प्रस्तुत की गई है।",
+      "source_urls": [
+        "https://www.mdpi.com/1422-0067/27/24/11616"
+      ],
+      "science_branch_id": "interdisciplinary_emerging",
+      "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+      "science_subbranch": "फॉरेंसिक विज्ञान",
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "क्या आपको पता है कि अपराध स्थल से मिला डीएनए यह साबित करने के लिए काफी नहीं है कि कोई व्यक्ति उस घटना में किस तरह शामिल था?",
+          "article_screenshot_collage": false,
+          "shots": [
+            {
+              "shot_id": "s1_shot1",
+              "script_text": "क्या आपको पता है कि अपराध स्थल से मिला डीएनए...",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "A crime scene investigation setup with a glowing DNA double helix overlay in the background.",
+              "search_queries": [
+                "crime scene investigation dna",
+                "forensic science lab",
+                "dna evidence concept"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pexels"
+              ],
+              "fallback_queries": [
+                "police crime scene",
+                "forensic investigation"
+              ],
+              "motion": "slow zoom in",
+              "overlay_text": "डीएनए सबूत और अपराध स्थल",
+              "image_prompt": "An isometric educational diagram showing a stylized crime scene surface with a glowing microscopic DNA double helix floating directly above it. The scene features clean matte surfaces, a restrained neutral palette of soft greys and muted blues, and even explanatory lighting. The vertical 9:16 framing places the DNA double helix as the unobstructed primary subject in the upper midground against a clean solid background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s1_shot2",
+              "script_text": "...यह साबित करने के लिए काफी नहीं है कि कोई व्यक्ति उस घटना में किस तरह शामिल था?",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Close up of a forensic scientist analyzing a sample on a digital screen with question marks.",
+              "search_queries": [
+                "forensic expert analyzing dna",
+                "dna transfer doubt",
+                "crime scene evidence analysis"
+              ],
+              "preferred_sources": [
+                "Getty Images",
+                "Unsplash"
+              ],
+              "fallback_queries": [
+                "science lab doubt",
+                "forensic analysis"
+              ],
+              "motion": "pan left",
+              "overlay_text": "घटना में भागीदारी का सवाल",
+              "image_prompt": "A close macro view of a digital analytical screen displaying a stylized trace DNA profile curve alongside subtle conceptual question mark shapes. The composition uses a vertical 9:16 framing, matte textured surfaces, a restrained color palette, and even, shadowless illumination. The digital screen fills the central midground as the primary focused subject with a clean, uncluttered background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "crime scene investigation dna",
+          "alternate_search_queries": [
+            "forensic science lab",
+            "dna evidence concept"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "फॉरेंसिक विज्ञान में यह सवाल हमेशा से जटिल रहा है कि किसी वस्तु पर मौजूद सूक्ष्म डीएनए यानी ट्रेस डीएनए वहां कैसे और कब पहुंचा।",
+          "article_screenshot_collage": false,
+          "shots": [
+            {
+              "shot_id": "s2_shot1",
+              "script_text": "फॉरेंसिक विज्ञान में यह सवाल हमेशा से जटिल रहा है...",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Macro shot of dusting a surface for fingerprints or touching an object where trace DNA might reside.",
+              "search_queries": [
+                "trace dna collection",
+                "forensic touch dna",
+                "swabbing evidence object"
+              ],
+              "preferred_sources": [
+                "Pexels",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "forensic swabbing",
+                "crime lab object test"
+              ],
+              "motion": "smooth tracking",
+              "overlay_text": "ट्रेस डीएनए की जटिलता",
+              "image_prompt": "A macro 3D illustrative scene depicting a forensic brush gently dusting a smooth metallic surface where microscopic trace DNA particles reside as tiny glowing spheres. The viewpoint is a close-up macro shot with vertical 9:16 framing. The matte metallic object occupies the lower midground while the brush interacts precisely in the center, rendered with a restrained palette and flat educational lighting. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s2_shot2",
+              "script_text": "...कि किसी वस्तु पर मौजूद सूक्ष्म डीएनए यानी ट्रेस डीएनए वहां कैसे और कब पहुंचा।",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "3D graphic representation of touch DNA transfer on a metallic surface.",
+              "search_queries": [
+                "dna transfer mechanism",
+                "microscopic dna particles",
+                "trace dna graphic"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Adobe Stock"
+              ],
+              "fallback_queries": [
+                "molecular dna",
+                "dna transfer"
+              ],
+              "motion": "zoom out",
+              "overlay_text": "कब और कैसे पहुँचा डीएनए?",
+              "image_prompt": "A 3D educational diagram illustrating the physical transfer of touch DNA from a human finger silhouette onto a metallic surface. The vertical 9:16 framing captures the interactive moment in the upper midground with matte textures, a clean solid background, and a restrained color palette of cool greys and soft blue highlights under even studio illumination. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "trace dna collection",
+          "alternate_search_queries": [
+            "forensic touch dna",
+            "swabbing evidence object"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "हाल ही में अंतरराष्ट्रीय आणविक विज्ञान पत्रिका में प्रकाशित एक नए शोध में वैज्ञानिकों ने इस समस्या के समाधान के लिए एक व्यवस्थित समीक्षा और नया ढांचा पेश किया है।",
+          "article_screenshot_collage": true,
+          "shots": [
+            {
+              "shot_id": "s3_shot1",
+              "script_text": "हाल ही में अंतरराष्ट्रीय आणविक विज्ञान पत्रिका में प्रकाशित एक नए शोध में...",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Screenshot of the research paper title from International Journal of Molecular Sciences highlighting trace dna review.",
+              "search_queries": [
+                "MDPI journal molecular sciences",
+                "trace dna research paper",
+                "scientific review article"
+              ],
+              "preferred_sources": [
+                "MDPI publisher site"
+              ],
+              "fallback_queries": [
+                "molecular sciences journal",
+                "research study publication"
+              ],
+              "motion": "gentle pan down",
+              "overlay_text": "अंतरराष्ट्रीय शोध प्रकाशन",
+              "image_prompt": "An isometric educational diagram representing an academic research publication layout, featuring clean abstract layout blocks and a stylized molecule symbol. The vertical 9:16 composition employs matte surfaces, a restrained palette of muted blues and greys, and even ambient lighting. The document abstraction serves as the primary focal point in the central midground against a clean background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s3_shot2",
+              "script_text": "...वैज्ञानिकों ने इस समस्या के समाधान के लिए एक व्यवस्थित समीक्षा और नया ढांचा पेश किया है।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Researchers collaborating in a modern laboratory looking at analytical data on screens.",
+              "search_queries": [
+                "scientists working in lab",
+                "forensic research team",
+                "laboratory data analysis"
+              ],
+              "preferred_sources": [
+                "Pexels",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "researchers discussing",
+                "lab research"
+              ],
+              "motion": "push in",
+              "overlay_text": "नया विश्लेषणात्मक ढांचा",
+              "image_prompt": "A 3D illustrative scene of two stylized researcher figures collaborating in a modern, minimal laboratory, looking at analytical data charts on a central transparent screen. The vertical 9:16 framing positions the figures in the midground with matte surfaces, a restrained color palette, and clean, shadowless educational lighting against a plain background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "MDPI journal molecular sciences",
+          "alternate_search_queries": [
+            "trace dna research paper",
+            "scientific review article"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "अपराध की जांच के दौरान जब किसी संदिग्ध का डीएनए किसी वस्तु पर मिल जाता है, तो असली चुनौती यह साबित करने की होती है कि वह डीएनए वहां किस गतिविधि के दौरान स्थानांतरित हुआ था।",
+          "article_screenshot_collage": false,
+          "shots": [
+            {
+              "shot_id": "s4_shot1",
+              "script_text": "अपराध की जांच के दौरान जब किसी संदिग्ध का डीएनए किसी वस्तु पर मिल जाता है...",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Detective examining evidence bag with a tag in a forensic examination room.",
+              "search_queries": [
+                "detective examining evidence",
+                "forensic evidence bag",
+                "crime investigation room"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pexels"
+              ],
+              "fallback_queries": [
+                "police evidence",
+                "crime scene bag"
+              ],
+              "motion": "slow pan right",
+              "overlay_text": "संदिग्ध का डीएनए मिलना",
+              "image_prompt": "A grounded 3D illustrative scene showing a transparent evidence bag containing a metallic tool inside a clean, modern forensic examination room. The vertical 9:16 framing highlights the evidence bag in the center midground with matte surfaces, a restrained neutral palette, and even, diffused lighting against a simple, uncluttered background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s4_shot2",
+              "script_text": "...तो असली चुनौती यह साबित करने की होती है कि वह डीएनए वहां किस गतिविधि के दौरान स्थानांतरित हुआ था।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Close up of analytical chart showing DNA transfer pathways and activity levels.",
+              "search_queries": [
+                "activity level evaluation dna",
+                "dna transfer pathways",
+                "forensic casework chart"
+              ],
+              "preferred_sources": [
+                "Getty Images",
+                "Adobe Stock"
+              ],
+              "fallback_queries": [
+                "forensic statistics",
+                "dna transfer study"
+              ],
+              "motion": "zoom in",
+              "overlay_text": "गतिविधि स्तर की चुनौती",
+              "image_prompt": "A close macro view of an analytical flowchart graphic illustrating DNA transfer pathways and activity levels with clean connecting lines. The vertical 9:16 composition places the primary node chart in the upper midground, utilizing matte paper-like textures, a restrained palette of muted tones, and even, shadowless educational lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "detective examining evidence",
+          "alternate_search_queries": [
+            "forensic evidence bag",
+            "crime investigation room"
+          ]
+        },
+        {
+          "scene_no": 5,
+          "narration_excerpt": "पारंपरिक तरीकों में अक्सर केवल यह देखा जाता है कि डीएनए किसका है, लेकिन नया शोध इस बात पर जोर देता है कि गतिविधि स्तर का मूल्यांकन करना भी उतना ही आवश्यक है।",
+          "article_screenshot_collage": false,
+          "shots": [
+            {
+              "shot_id": "s5_shot1",
+              "script_text": "पारंपरिक तरीकों में अक्सर केवल यह देखा जाता है कि डीएनए किसका है...",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Traditional DNA profiling electropherogram graph on a computer monitor.",
+              "search_queries": [
+                "dna profiling graph",
+                "electropherogram forensic",
+                "traditional dna testing"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pexels"
+              ],
+              "fallback_queries": [
+                "dna chart",
+                "laboratory monitor"
+              ],
+              "motion": "static shot",
+              "overlay_text": "पारंपरिक डीएनए परीक्षण",
+              "image_prompt": "An isometric educational diagram displaying a traditional DNA profiling electropherogram graph with sharp peaks on a clean computer monitor surface. The vertical 9:16 frame centers the graph in the midground, utilizing matte surfaces, a restrained palette of soft blues and greys, and flat, explanatory lighting against a solid background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s5_shot2",
+              "script_text": "...लेकिन नया शोध इस बात पर जोर देता है कि गतिविधि स्तर का मूल्यांकन करना भी उतना ही आवश्यक है।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Infographic highlighting activity-level evaluation versus sub-source identification in forensics.",
+              "search_queries": [
+                "activity level forensic evaluation",
+                "forensic science infographic",
+                "dna source vs activity"
+              ],
+              "preferred_sources": [
+                "Adobe Stock",
+                "Getty Images"
+              ],
+              "fallback_queries": [
+                "science infographic",
+                "forensic framework"
+              ],
+              "motion": "pan up",
+              "overlay_text": "गतिविधि स्तर का मूल्यांकन",
+              "image_prompt": "An isometric educational infographic comparing activity-level evaluation versus sub-source identification using clean geometric blocks and directional arrows. The vertical 9:16 layout features the comparison diagram clearly in the center midground, rendered with matte surfaces, a restrained color palette, and even, shadowless studio lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "dna profiling graph",
+          "alternate_search_queries": [
+            "electropherogram forensic",
+            "traditional dna testing"
+          ]
+        },
+        {
+          "scene_no": 6,
+          "narration_excerpt": "वैज्ञानिक बताते हैं कि डीएनए के स्रोत की पहचान अपनी जगह महत्वपूर्ण है, लेकिन यह समझना भी जरूरी है कि वह प्रत्यक्ष संपर्क से आया या किसी और माध्यम से वहां पहुंचा।",
+          "article_screenshot_collage": false,
+          "shots": [
+            {
+              "shot_id": "s6_shot1",
+              "script_text": "वैज्ञानिक बताते हैं कि डीएनए के स्रोत की पहचान अपनी जगह महत्वपूर्ण है...",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Scientist pipetting liquid into a sample plate in a bright molecular biology laboratory.",
+              "search_queries": [
+                "molecular biology laboratory",
+                "scientist pipetting sample",
+                "dna extraction lab"
+              ],
+              "preferred_sources": [
+                "Pexels",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "lab pipette",
+                "biology research"
+              ],
+              "motion": "slow zoom in",
+              "overlay_text": "स्रोत की पहचान",
+              "image_prompt": "A grounded 3D illustrative scene showing a precise robotic pipette dispensing liquid into a sample plate wells inside a bright molecular biology laboratory. The vertical 9:16 framing focuses on the pipette tip and sample well in the center midground, featuring matte plastic surfaces, a restrained color palette, and even, clean lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s6_shot2",
+              "script_text": "...लेकिन यह समझना भी जरूरी है कि वह प्रत्यक्ष संपर्क से आया या किसी और माध्यम से वहां पहुंचा।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Conceptual illustration showing direct touch versus secondary transfer of trace dna.",
+              "search_queries": [
+                "direct vs secondary dna transfer",
+                "touch dna secondary transfer",
+                "forensic transfer concept"
+              ],
+              "preferred_sources": [
+                "Adobe Stock",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "dna transfer concept",
+                "touch evidence"
+              ],
+              "motion": "pan left",
+              "overlay_text": "प्रत्यक्ष या अप्रत्यक्ष संपर्क",
+              "image_prompt": "A conceptual 3D educational diagram illustrating direct touch transfer versus secondary transfer of trace DNA particles between two distinct surfaces. The vertical 9:16 framing places the pathway diagram in the center midground, utilizing matte surfaces, a restrained palette of muted tones, and clean, even educational lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "molecular biology laboratory",
+          "alternate_search_queries": [
+            "scientist pipetting sample",
+            "dna extraction lab"
+          ]
+        },
+        {
+          "scene_no": 7,
+          "narration_excerpt": "इस नए ढांचे का उद्देश्य फॉरेंसिक विशेषज्ञों को ऐसी परिस्थितियों में अधिक सटीक निष्कर्ष तक पहुंचने में मदद करना है जहां डीएनए के हस्तांतरण का तरीका विवादित होता है।",
+          "article_screenshot_collage": false,
+          "shots": [
+            {
+              "shot_id": "s7_shot1",
+              "script_text": "इस नए ढांचे का उद्देश्य फॉरेंसिक विशेषज्ञों को अधिक सटीक निष्कर्ष तक पहुंचने में मदद करना है...",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Forensic expert examining data results on a tablet in an organized workspace.",
+              "search_queries": [
+                "forensic expert working",
+                "expert analyzing data",
+                "forensic conclusion tablet"
+              ],
+              "preferred_sources": [
+                "Pexels",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "forensic professional",
+                "lab analysis"
+              ],
+              "motion": "slow tracking",
+              "overlay_text": "सटीक निष्कर्ष की ओर",
+              "image_prompt": "A grounded 3D illustrative scene of a forensic expert workspace featuring a clean tablet displaying analytical graphs and organized notes. The vertical 9:16 composition places the tablet in the center midground, rendered with matte surfaces, a restrained neutral color palette, and even, diffused educational lighting against a simple background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s7_shot2",
+              "script_text": "...जहां डीएनए के हस्तांतरण का तरीका विवादित होता है।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Close up of court room documents and magnifying glass over disputed forensic evidence.",
+              "search_queries": [
+                "disputed forensic evidence court",
+                "courtroom legal documents",
+                "forensic case work disputed"
+              ],
+              "preferred_sources": [
+                "Getty Images",
+                "Unsplash"
+              ],
+              "fallback_queries": [
+                "legal evidence",
+                "court case files"
+              ],
+              "motion": "zoom out",
+              "overlay_text": "विवादित हस्तांतरण के मामले",
+              "image_prompt": "A close macro 3D illustrative view of stacked legal documents overlaid by a minimalist magnifying glass symbol, representing disputed forensic evidence. The vertical 9:16 framing centers the magnifying glass in the midground, using matte paper textures, a restrained palette of soft greys and muted blues, and flat, even lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "forensic expert working",
+          "alternate_search_queries": [
+            "expert analyzing data",
+            "forensic conclusion tablet"
+          ]
+        },
+        {
+          "scene_no": 8,
+          "narration_excerpt": "इस समीक्षा से जुड़े शोधकर्ताओं का मानना है कि अदालती मामलों में सबूतों की सही व्याख्या के लिए यह दृष्टिकोण बहुत उपयोगी साबित हो सकता है।",
+          "article_screenshot_collage": true,
+          "shots": [
+            {
+              "shot_id": "s8_shot1",
+              "script_text": "इस समीक्षा से जुड़े शोधकर्ताओं का मानना है कि...",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Screenshot snippet highlighting authors from University Magna Graecia in the MDPI article.",
+              "search_queries": [
+                "researchers university magna graecia",
+                "forensic study authors",
+                "systematic review researchers"
+              ],
+              "preferred_sources": [
+                "MDPI publisher site"
+              ],
+              "fallback_queries": [
+                "scientific authors list",
+                "research publication"
+              ],
+              "motion": "gentle scroll",
+              "overlay_text": "शोधकर्ताओं का दृष्टिकोण",
+              "image_prompt": "An isometric educational diagram representing academic author affiliations with stylized institutional building blocks and university icons. The vertical 9:16 composition places the academic hierarchy diagram in the center midground, featuring matte surfaces, a restrained color palette, and even explanatory lighting against a clean background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s8_shot2",
+              "script_text": "...अदालती मामलों में सबूतों की सही व्याख्या के लिए यह दृष्टिकोण बहुत उपयोगी साबित हो सकता है।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Gavel resting on a wooden block inside a courtroom with soft ambient lighting.",
+              "search_queries": [
+                "courtroom gavel justice",
+                "legal gavel close up",
+                "court trial evidence"
+              ],
+              "preferred_sources": [
+                "Pexels",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "judge gavel",
+                "court of law"
+              ],
+              "motion": "push in",
+              "overlay_text": "अदालती मामलों में उपयोगिता",
+              "image_prompt": "A grounded 3D illustrative scene of a wooden judge gavel resting squarely on a matching wooden block inside a minimalist courtroom setting. The vertical 9:16 framing positions the gavel in the center midground, utilizing matte wooden textures, a restrained palette of warm neutrals and soft greys, and even, shadowless ambient lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "researchers university magna graecia",
+          "alternate_search_queries": [
+            "forensic study authors",
+            "systematic review researchers"
+          ]
+        },
+        {
+          "scene_no": 9,
+          "narration_excerpt": "विज्ञान अभी इस क्षेत्र में और अधिक सटीक डेटा जुटाने पर काम कर रहा है ताकि आपराधिक न्याय प्रणाली को और मजबूत बनाया जा सके।",
+          "article_screenshot_collage": false,
+          "shots": [
+            {
+              "shot_id": "s9_shot1",
+              "script_text": "विज्ञान अभी इस क्षेत्र में और अधिक सटीक डेटा जुटाने पर काम कर रहा है...",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Advanced genetic sequencer machine operating in a high tech laboratory.",
+              "search_queries": [
+                "genetic sequencer lab",
+                "advanced dna testing equipment",
+                "scientific data collection"
+              ],
+              "preferred_sources": [
+                "Pexels",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "dna sequencer",
+                "science technology lab"
+              ],
+              "motion": "pan right",
+              "overlay_text": "सटीक डेटा जुटाना",
+              "image_prompt": "A grounded 3D illustrative scene of an advanced genetic sequencer machine operating with glowing internal sample chambers inside a high-tech laboratory. The vertical 9:16 framing highlights the machine in the center midground, featuring matte metallic surfaces, a restrained color palette, and even, clean educational lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s9_shot2",
+              "script_text": "...ताकि आपराधिक न्याय प्रणाली को और मजबूत बनाया जा सके।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Scales of justice symbol placed next to digital forensic code and data streams.",
+              "search_queries": [
+                "scales of justice digital",
+                "criminal justice system tech",
+                "forensic justice scales"
+              ],
+              "preferred_sources": [
+                "Getty Images",
+                "Adobe Stock"
+              ],
+              "fallback_queries": [
+                "justice scales",
+                "legal system concept"
+              ],
+              "motion": "zoom in",
+              "overlay_text": "मजबूत न्याय प्रणाली",
+              "image_prompt": "An isometric educational diagram depicting a balanced scales of justice symbol integrated next to clean digital data streams and code blocks. The vertical 9:16 composition centers the scales in the midground, rendered with matte surfaces, a restrained palette of muted blues and greys, and flat explanatory lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "genetic sequencer lab",
+          "alternate_search_queries": [
+            "advanced dna testing equipment",
+            "scientific data collection"
+          ]
+        },
+        {
+          "scene_no": 10,
+          "narration_excerpt": "इस प्रकार फॉरेंसिक जांच में यह नया अध्ययन न केवल वैज्ञानिक समझ को गहरा करता है बल्कि न्याय प्रक्रिया में भी एक महत्वपूर्ण बदलाव लाने की दिशा में आगे बढ़ रहा है.",
+          "article_screenshot_collage": true,
+          "shots": [
+            {
+              "shot_id": "s10_shot1",
+              "script_text": "इस प्रकार फॉरेंसिक जांच में यह नया अध्ययन न केवल वैज्ञानिक समझ को गहरा करता है...",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Full view screenshot of the IJMS abstract page detailing the trace DNA review framework.",
+              "search_queries": [
+                "ijms abstract trace dna",
+                "forensic journal article view",
+                "scientific paper abstract"
+              ],
+              "preferred_sources": [
+                "MDPI publisher site"
+              ],
+              "fallback_queries": [
+                "research abstract page",
+                "journal publication online"
+              ],
+              "motion": "slow zoom out",
+              "overlay_text": "वैज्ञानिक समझ का विस्तार",
+              "image_prompt": "An isometric educational diagram showing an abstract academic abstract page layout detailing a trace DNA review framework with clean structural blocks. The vertical 9:16 framing places the layout in the center midground, utilizing matte paper textures, a restrained color palette, and even, shadowless lighting against a solid background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s10_shot2",
+              "script_text": "...बल्कि न्याय प्रक्रिया में भी एक महत्वपूर्ण बदलाव लाने की दिशा में आगे बढ़ रहा है.",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Cinematic shot of a modern city skyline at dusk symbolizing progress and justice.",
+              "search_queries": [
+                "city skyline dusk cinematic",
+                "modern progress justice concept",
+                "future justice system"
+              ],
+              "preferred_sources": [
+                "Pexels",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "city lights evening",
+                "progress concept"
+              ],
+              "motion": "slow upward pan",
+              "overlay_text": "न्याय प्रक्रिया में बदलाव",
+              "image_prompt": "A stylized 3D illustrative scene of a modern city architectural skyline at dusk, symbolizing institutional progress and justice with clean geometric towers. The vertical 9:16 composition positions the skyline in the midground, featuring matte surfaces, a restrained palette of soft blues and greys, and even, flat educational lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "ijms abstract trace dna",
+          "alternate_search_queries": [
+            "forensic journal article view",
+            "scientific paper abstract"
+          ]
+        }
+      ],
+      "image_search_queries": [
+        "forensic expert analyzing dna",
+        "dna transfer mechanism",
+        "MDPI journal molecular sciences",
+        "activity level evaluation dna",
+        "activity level forensic evaluation",
+        "direct vs secondary dna transfer",
+        "disputed forensic evidence court",
+        "researchers university magna graecia",
+        "scales of justice digital",
+        "ijms abstract trace dna"
+      ],
+      "video_search_queries": [
+        "crime scene investigation dna",
+        "trace dna collection",
+        "scientists working in lab",
+        "detective examining evidence",
+        "dna profiling graph",
+        "molecular biology laboratory",
+        "forensic expert working",
+        "courtroom gavel justice",
+        "genetic sequencer lab",
+        "city skyline dusk cinematic"
+      ],
+      "fallback_search_queries": [],
+      "model_used": "gemini-3.5-flash-lite",
+      "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Maintain a consistent visual language with matte surfaces, restrained color palettes of muted blues, soft greys, and warm neutral tones, ensuring clear depth and singular focal points across all vertical 9:16 frames.",
+      "prompt_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "From Sampling to Significance: A Systematic Review of Trace DNA Collection, Transfer and Activity-Level Evaluation, with a Proposed Framework for Casework with Disputed Activities",
+        "url": "https://www.mdpi.com/1422-0067/27/24/11616",
+        "published_date": "2026-12-21T00:00:00.000Z",
+        "text": "From Sampling to Significance: A Systematic Review of Trace DNA Collection, Transfer and Activity-Level Evaluation, with a Proposed Framework for Casework with Disputed Activities\n\nIJMS IJMS International Journal of Molecular Sciences\n\n21 December 2026\n\n40 Pages\n\n# From Sampling to Significance: A Systematic Review of Trace DNA Collection, Transfer and Activity-Level Evaluation, with a Proposed Framework for Casework with Disputed Activities\n\nIsabella Aquila<sup> \\*</sup>, Mattia Solano, Roberto Raffaele and Matteo Antonio Sacco\n\nInstitute of Legal Medicine, Department of Medical and Surgical Sciences, University “Magna Graecia” of Catanzaro, 88100 Catanzaro, Italy\n\nAuthor to whom correspondence should be addressed.\n\nInt. J. Mol. Sci. 2026, 27(24), 11616; https://doi.org/10.3390/ijms272411616\n\nAcademic Editor\n\nSalvatore Saccone\n\nSalvatore Saccone\n\nPublication History\n\n- Received: 20 November 2026\n- Revised: 14 December 2026\n- Accepted: 17 December 2026\n- Published: 21 December 2026\n\nArticle Figures (5)\n\nArticle Figures (5)\n\nSupplementary Material\n\nZIP-Document (ZIP, 152 KB) \n\n These concepts have been generated using an AI system. \n\n## Abstract\n\nWhen the presence of a person’s DNA on an item is not disputed, the forensic question often moves to how and when the trace was deposited. The relative weight of sub-source and activity-level questions depends on the circumstances of each case and on the propositions advanced by the parties, and an activity-level evaluation does not reduce the importance of establishing the source of the material. This systematic review, conducted a"
+      },
+      {
+        "title": "Methylome-derived m6-dAMP triggers nucleotide-depleting PUA-Cal+HAD filaments for phage defense | Science",
+        "url": "https://www.science.org/doi/10.1126/science.aeg3532",
+        "published_date": "2026-12-24T00:00:00.000Z",
+        "text": "Methylome-derived m6-dAMP triggers nucleotide-depleting PUA-Cal+HAD filaments for phage defense | Science\n\n# Methylome-derived m<sup>6</sup>-dAMP triggers nucleotide-depleting PUA-Cal+HAD filaments for phage defense\n\nZhiying Zhang https://orcid.org/0000-0002-5690-9796, Yi Wu https://orcid.org/0000-0001-5965-0399, [...] , Yan-Jiun Lee, Gianlucca G. Nicastro https://orcid.org/0000-0002-3133-2441, [...] , Arpita Chakravarti https://orcid.org/0009-0009-3267-8450, Hui Fang https://orcid.org/0009-0005-6160-059X, Daniela Taverner https://orcid.org/0009-0005-2647-6941, Chengliang Liu https://orcid.org/0000-0002-7322-8589, James A. Milton https://orcid.org/0000-0003-4245-5532, [...] , Matthew J. Cooper https://orcid.org/0000-0002-2130-2759, Peter R. Weigele https://orcid.org/0000-0003-3696-4541, L. Aravind https://orcid.org/0000-0003-0771-253X, Dinshaw J. Patel https://orcid.org/0000-0002-9779-7778, and Franklin L. Nobrega https://orcid.org/0000-0002-8238-1083 +11 authors +9 authors +4 authors fewer Authors Info & Affiliations\n\nScience 24 Dec 2026 Vol 394, Issue 6831 DOI: 10.1126/science.aeg3532\n\n## Editor’s summary\n\nSome viruses that infect bacteria break down bacterial DNA to recycle its components into new viral genomes. However, this strategy can also expose them. Zhang et al. showed that DNA degradation releases a chemically modified building block that activates a bacterial immune system. In response, proteins assemble into long filaments, activating two enzymes that deplete the nucleotides needed for viral replication. Virus production stops, but the infected bacterium also s"
+      },
+      {
+        "title": "Long-lived room-temperature electron spin polarization in lead-free perovskite quantum dots enabled by sn(IV) defect engineering | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-81341-7",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Long-lived room-temperature electron spin polarization in lead-free perovskite quantum dots enabled by sn(IV) defect engineering | Nature Communications\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# Long-lived room-temperature electron spin polarization in lead-free perovskite quantum dots enabled by sn(IV) defect engineering\n\n- Boyu Zhang<sup>1</sup>, \n- Zixi Yin ORCID: orcid.org/0009-0000-3595-6174<sup>2</sup>, \n- Rongxin Zhang<sup>2</sup>, \n- Lei Wang<sup>2</sup>, \n- Yunlong Liu<sup>1</sup>, \n- Yongge Yang<sup>1</sup>, \n- Ze Liu<sup>1</sup>, \n- Yuyao Wei<sup>1</sup>, \n- Shikai Chen<sup>1</sup>, \n- Sujun Ji<sup>1</sup>, \n- Napasuda Wichaiyo<sup>1</sup>, \n- Qiao Li<sup>1</sup>, \n- Yusheng Li<sup>1</sup>, \n- Dandan Wang<sup>1</sup>, \n- Menglong Gao<sup>3</sup>, \n- Jibin Zhang ORCID: orcid.org/0000-0001-5554-0950<sup>1</sup>, \n- Shuzi Hayase ORCID: orcid.org/0000-0002-0756-4808<sup>1</sup>, \n- Guijie Liang ORCID: orcid.org/0000-0003-3005-5929<sup>2</sup>, \n- Yao Guo ORCID: orcid.org/0000-0002-3964-8002<sup>3</sup> & \n- …\n- Qing Shen ORCID: orcid.org/0000-0001-8359-3275<sup>1</sup>\n\n## Abstract\n\nTin halide perovskite quantum dots are promising for room-temperature opto-spintronics, yet reported spin lifetimes vary widely. The role of typically detrimental Sn(IV)-related defects in this variability remains unclear. Here, we systematically vary the nominal Sn(IV) content in lead-free CsSnI<sub>3</sub> quantum dots and track spin relaxation using circularly polarized broadband transient absorption spectroscopy together with optical selection-rule analysis, thereby di"
+      },
+      {
+        "title": "Black Phosphorus-Based Semiconductor Heterointerface Initiating In Situ Photopolymerization for Ultrathin Conformal PEDOT Coating Toward High-Stable Lithium Storage.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13894180/",
+        "published_date": "2026-12-22T00:00:00.000Z",
+        "text": "# Black Phosphorus-Based Semiconductor Heterointerface Initiating In Situ Photopolymerization for Ultrathin Conformal PEDOT Coating Toward High-Stable Lithium Storage.\n\nPublished: 2026-12-22.\n\n## Identifiers\n\n- DOI: https://doi.org/10.1002/advs.78773\n- PMID: 43225044\n- PMCID: PMC13894180\n\n## Abstract\n\nThe severe volume expansion of high‐capacity alloying anodes such as black phosphorus (BP) remains a major challenge for durable lithium‐ion batteries. Although conductive surface coatings can improve structural stability, developing a mild and controllable coating strategy for BP is difficult because of its sensitivity to air and high temperatures. Here, exploiting the semiconducting nature of BP, a photo‐driven surface‐coating strategy is developed to achieve low‐temperature in situ photopolymerization for stable lithium storage. A BP‐based semiconductor heterojunction generates photogenerated holes under ultraviolet irradiation, which are considered to initiate EDOT polymerization at the heterointerface to form a conformal PEDOT coating without conventional oxidants. The resulting intimate PEDOT/BP interface and the absence of free polymer byproducts enhance mechanical confinement and interfacial stability. Density functional theory calculations suggest that the heterojunction favors EDOT radical cation formation, which is proposed to facilitate interfacial polymerization. Experimental characterization and finite‐element simulations further demonstrate that the PEDOT coating effectively accommodates volume changes and suppresses electrode pulverization during cycling. This "
+      },
+      {
+        "title": "Asgard archaea move lipids between membranes, hinting that this ability predates complex cells",
+        "url": "https://phys.org/news/2026-12-asgard-archaea-lipids-membranes-hinting.html",
+        "published_date": "2026-12-23T02:40:01.000Z",
+        "text": "Asgard archaea move lipids between membranes, hinting that this ability predates complex cells\n\n December 22, 2026 \n\n# Asgard archaea move lipids between membranes, hinting that this ability predates complex cells\n\n by Michelle Franklin, University of California - San Diego \n\n edited by Gaby Clark, reviewed by Robert Egan \n\n This article has been reviewed according to Science X's editorial process and policies. Editors have highlighted the following attributes while ensuring the content's credibility: \n\nAsgard archaea have conserved proteins that transfer lipids between membranes, much like eukaryotic lipid transporters. This similarity suggests that lipid transfer proteins predate eukaryotic cells and may have helped support the evolution of membrane-bound organelles.\n\n Scanning electron microscopy image of MK-D1, a cultured strain of Asgard archaea. Credit: Hiroyuki Imachi et al. via Wikimedia Commons (CC BY-SA 4.0). \n\nThe cells of complex organisms like animals, plants and fungi are eukaryotic—they contain a membrane-bound nucleus and organelles. The building blocks of these membranes are fatty molecules called lipids, which are insoluble and thus rely on dozens of lipid transfer proteins (LTPs) to shuttle them around the cell.\n\nA key question in biology is how complex cells with organelles first evolved. Cells lacking organelles (prokaryotic cells) do not require extensive lipid transport networks, so it is unclear whether such machinery arose during the evolution of eukaryotic cells.\n\nUC San Diego researchers have now shown that Asgard archaea—now considered the closes"
+      },
+      {
+        "title": "Lithium‐Deficient Amorphous ZrCl 4 – x Li 2 O Solid Electrolytes Enabling All‐Solid‐State Batteries Beyond 4.5 V",
+        "url": "https://doi.org/10.1002/adma.76177",
+        "published_date": "2026-12-20T00:00:00.000Z",
+        "text": "# Lithium‐Deficient Amorphous ZrCl 4 – x Li 2 O Solid Electrolytes Enabling All‐Solid‐State Batteries Beyond 4.5 V\n\nAdvanced Materials. Published: 2026-12-20. 0 citations.\n\n## Identifiers\n\n- DOI: https://doi.org/10.1002/adma.76177\n- PMID: 43219204\n\n## Abstract\n\nSolid-state electrolytes are central to realizing high-performance all-solid-state batteries (ASSBs), requiring high ionic conductivity, a wide electrochemical stability window, and effective cathode interfacial contact. Here, we report a lithium-deficient amorphous zirconium oxychloride electrolyte, ZrCl4-0.7Li2O, with a room-temperature ionic conductivity of 2.23 mS cm-1 and an activation energy of 0.22 eV. Detailed structural characterization reveals that the conductivity maximum at Li/Zr = 1.4 is associated with a homogeneous Li+ population (∼100%), favoring rapid Li+ transport over that in lithium-richer ZrCl4-Li2O. Suppression of LiCl precipitation preserves favorable Cl--rich Li+ hopping environments and minimizes insulating domains that may increase interfacial current inhomogeneity and drive oxygen-triggered oxidative degradation. ASSBs with LiNi0.92Co0.04Mn0.04O2 deliver 211.69 mAh g-1 at 4.5 V and 0.1 C, retaining 83.97% after 2000 cycles at 5 C. LiCoO2-based cells maintain 85.07% after 100 cycles at 4.8 V. These results establish lithium-deficient composition control as an effective and mechanistically grounded strategy for high-voltage amorphous oxyhalide SSEs.\n\n## Authors\n\n- Bing Li (Chinese Academy of Sciences)\n- Ting‐Ting Wu (Chinese Academy of Sciences)\n- Wenbo Ma (Chinese Academy of Sciences)\n- Chen"
+      }
+    ],
+    "excluded_recent_topics": [
+      "सुपरकंडक्टर ने तोड़ा तापमान का रिकॉर्ड | physics | https://www.nature.com/articles/s41586-026-11437-z | https://www.nature.com/articles/d41586-026-04102-y",
+      "बन्नू क्षुद्रग्रह के नमूनों में मिले जीवन के शुरुआती संकेत | asteroid bennu polyphosphates | https://www.nature.com/articles/s41550-026-03037-8 | https://www.nature.com/articles/s41586-026-11329-2",
+      "पृथ्वी जैसे रहने योग्य ग्रह की खोज | space-science | https://www.nature.com/articles/s41586-026-11395-6",
+      "कोशिकाओं की छिपी दुनिया का नक्शा बनाने वाला नया कृत्रिम बुद्धिमत्ता मॉडल | biology | https://www.nature.com/articles/d41586-026-04042-7",
+      "पानी के जमने के तापमान पर अतिचालकता | materials-science | https://www.nature.com/articles/s41586-026-11438-y | https://www.nature.com/articles/d41586-026-04102-y | https://www.nature.com/articles/d41586-026-03861-y",
+      "एआई आधारित नया मॉडल कोशिकाओं के भीतर छिपे रासायनिक संकेत करेगा मैप | artificial-intelligence | https://www.nature.com/articles/d41586-026-04042-7",
+      "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | tuberculosis-antibiotic-discovery | https://www.nature.com/news",
+      "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | seawater-electrolysis-hydrogen | https://www.nature.com/articles/s41467-026-80731-1",
+      "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | जैविक पेसमेकर और हृदय रोग उपचार | https://www.nature.com/articles/s41467-026-79370-3",
+      "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | मानव इतिहास में हाथी के शिकार और कटाई के सबसे पुराने साक्ष्य | https://www.nature.com/articles/s41586-026-11386-7",
+      "समुद्र के भीतर कंक्रीट छापने की नई तकनीक | underwater 3d concrete printing | https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/",
+      "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | क्वांटम ऊष्मागतिकी और चक्रीय क्वांटम इंजन | https://www.science.org/doi/10.1126/sciadv.aef9880",
+      "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | रीढ़ की हड्डी की चोट में सेल्यूलर रीप्रोग्रामिंग और न्यूरॉन पुनर्जनन | https://www.nature.com/articles/s41467-026-80038-1",
+      "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | क्वांटम सेंसिंग एमआरआई द्वारा अल्जाइमर मरीजों में न्यूरॉन फायरिंग की पहचान | https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/",
+      "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | मैक्रोस्कोपिक यांत्रिक दोलक में क्वांटम स्क्वीजिंग | https://www.nature.com/articles/s41567-026-03537-4",
+      "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | पेट स्कैन तकनीक द्वारा मानव शरीर में जॉम्बी कोशिकाओं की पहली बार पहचान | https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग से हॉर्मेसिस प्रभाव की खोज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना मस्तिष्क वाले जेनोबॉट्स में याददाश्त और व्यवहारिक बदलाव की खोज | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से कीटों के दिमाग पर असर और जैविक कीट नियंत्रण | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों का सीधा स्थानांतरण और स्टारशिप ट्रांसपोसॉन की खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | 3D बायोलॉजिकल न्यूरल सर्किट और जैविक कंप्यूटिंग | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणितीय ट्रैवलिंग सेल्सपर्सन समस्या को स्लाइम मोल्ड द्वारा हल करने की खोज | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और सामाजिक तनाव का शारीरिक स्वास्थ्य पर प्रभाव | https://www.nature.com/articles/s44271-026-00592-8",
+      "एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला | एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला | https://www.nature.com/articles/s41563-026-02819-9 | https://physics.cornell.edu/news/chemical-clue-leads-custom-ai-model-new-family-superconductors",
+      "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | https://www.nature.com/news",
+      "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | https://www.nature.com/articles/s41467-026-80731-1",
+      "एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता | एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता | https://arxiv.org/abs/2612.24987",
+      "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | https://www.nature.com/articles/s41467-026-79370-3",
+      "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | https://www.nature.com/articles/s41586-026-11386-7",
+      "स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क | स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क | https://link.springer.com/article/10.1007/s42835-026-03023-0",
+      "समुद्र के भीतर कंक्रीट छापने की नई तकनीक | समुद्र के भीतर कंक्रीट छापने की नई तकनीक | https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/",
+      "गेहूं प्रजनन में नई वैज्ञानिक सफलता | गेहूं प्रजनन में नई वैज्ञानिक सफलता | https://www.nature.com/articles/s41477-026-02477-4",
+      "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | https://www.science.org/doi/10.1126/sciadv.aef9880",
+      "नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल | नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल | https://www.nature.com/articles/s41586-026-11358-x",
+      "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | https://www.nature.com/articles/s41467-026-80038-1",
+      "पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट | पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट | https://www.nature.com/articles/s44172-026-00832-z",
+      "इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव | इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव | https://www.nature.com/articles/s41567-026-03508-9",
+      "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/",
+      "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | https://www.nature.com/articles/s41567-026-03537-4",
+      "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | https://www.science.org/doi/full/10.1126/sciadv.adw1292",
+      "अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | https://pmc.ncbi.nlm.nih.gov/articles/PMC13450700/",
+      "शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | https://pmc.ncbi.nlm.nih.gov/articles/PMC13850554/",
+      "खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | https://www.nature.com/articles/s41467-026-80236-x",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | https://www.nature.com/articles/s44271-026-00592-8",
+      "तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | https://www.science.org/doi/10.1126/science.aeg9760 | https://www.nature.com/articles/d41586-026-03983-3",
+      "अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | https://www.nature.com/articles/s41467-026-80657-8",
+      "जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | https://www.nature.com/articles/s41522-026-01194-2",
+      "धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | https://pure.kaist.ac.kr/en/publications/photoelectrocatalytic-plastic-upcycling-for-biocatalytic-cosub2su/",
+      "सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | https://www.nature.com/articles/s41467-026-79967-8",
+      "कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | https://www.nature.com/articles/s41928-026-01755-5",
+      "बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | https://pubmed.ncbi.nlm.nih.gov/43197851/",
+      "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | https://www.nature.com/articles/s41563-026-02805-1",
+      "मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | https://www.pnas.org/doi/full/10.1073/pnas.2610278123",
+      "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | https://www.nature.com/articles/s41467-026-81180-6",
+      "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | https://www.nature.com/articles/s41598-026-80608-9",
+      "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg",
+      "तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | https://www.nature.com/articles/s41550-026-03022-1",
+      "समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | https://www.nature.com/articles/s41467-026-79807-9",
+      "बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | https://www.nature.com/articles/s43588-026-01089-4",
+      "बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/",
+      "मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos",
+      "क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/",
+      "पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | https://www.nature.com/articles/s41467-026-80461-4",
+      "इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | https://www.nature.com/articles/s43588-026-01111-9",
+      "एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | https://www.nature.com/articles/s41592-026-03388-0",
+      "सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | https://www.nature.com/articles/s41467-026-81238-5",
+      "क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | https://pmc.ncbi.nlm.nih.gov/articles/PMC13875322/",
+      "प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | https://www.science.org/doi/10.1126/sciadv.aej6537",
+      "मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/",
+      "पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | https://www.pnas.org/doi/10.1073/pnas.2623677123",
+      "डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | https://www.nature.com/articles/s41467-026-79645-9",
+      "अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | https://www.nature.com/articles/s41467-026-81273-2",
+      "भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | https://www.nature.com/articles/s41591-026-04764-1",
+      "भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | https://www.nature.com/articles/s42003-026-11522-z",
+      "यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | https://www.nature.com/articles/s41538-026-01283-8",
+      "कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | https://sheffield.ac.uk/news/endangered-birds-thrive-nature-boosts-decades-long-new-zealand-reforestation-project",
+      "मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | https://www.science.org/doi/10.1126/sciadv.aef9614",
+      "समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient",
+      "घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | https://www.nature.com/articles/s41467-026-79627-x",
+      "क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज | क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज | https://www.nature.com/articles/s41550-026-03020-3",
+      "चक्रवात के समय लोग कैसे लेते हैं फैसले | चक्रवात के समय लोग कैसे लेते हैं फैसले | https://www.nature.com/articles/s43247-026-04288-z",
+      "टाइटन के वायुमंडल में बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया की नई खोज | टाइटन के वायुमंडल में बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया की नई खोज | https://www.science.org/doi/full/10.1126/sciadv.aec6421",
+      "दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग | दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग | https://www.nature.com/articles/s41593-026-02521-8",
+      "बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण | बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण | https://arxiv.org/abs/2612.34333",
+      "पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम | पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम | https://www.nature.com/articles/s41598-026-84643-4",
+      "नई जगहों पर कैसे काम करता है हमारा दिमाग, वैज्ञानिकों ने खोजा न्यूरॉन्स का राज | नई जगहों पर कैसे काम करता है हमारा दिमाग, वैज्ञानिकों ने खोजा न्यूरॉन्स का राज | https://www.nature.com/articles/s41467-026-81288-9",
+      "जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव | जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव | https://www.nature.com/articles/s41558-026-02824-5",
+      "क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ? | क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ? | https://www.nature.com/articles/s42256-026-01360-3",
+      "टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु | टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु | https://pmc.ncbi.nlm.nih.gov/articles/PMC13885342/",
+      "याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक | याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक | https://www.nature.com/articles/s41538-026-01315-3",
+      "राजनीतिक झुकाव कैसे बदलता है जानकारी खोजने का तरीका | राजनीतिक झुकाव कैसे बदलता है जानकारी खोजने का तरीका | https://www.nature.com/articles/s44271-026-00589-3",
+      "तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज | तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज | https://arxiv.org/abs/2612.00026",
+      "गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज | गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज | https://www.nature.com/articles/s41467-026-80393-z",
+      "प्लैज्मा ऊर्जा को सुरक्षित रखने के लिए एंटीना में फराडे शील्ड का नया डिजाइन | प्लैज्मा ऊर्जा को सुरक्षित रखने के लिए एंटीना में फराडे शील्ड का नया डिजाइन | https://arxiv.org/abs/2612.39209v1",
+      "मस्तिष्क की चोट के बाद नींद और जागने की दक्षता का नया राज | मस्तिष्क की चोट के बाद नींद और जागने की दक्षता का नया राज | https://www.nature.com/articles/s41598-026-85567-9",
+      "अंतरिक्ष की माइक्रोग्रेविटी में कैसे बदल जाती हैं मानव स्टेम कोशिकाएं | अंतरिक्ष की माइक्रोग्रेविटी में कैसे बदल जाती हैं मानव स्टेम कोशिकाएं | https://www.nature.com/articles/s42003-026-11429-9",
+      "इंसानी दिमाग की तरह खुद सोचने वाली नई एआई चिप | इंसानी दिमाग की तरह खुद सोचने वाली नई एआई चिप | https://pubmed.ncbi.nlm.nih.gov/43234963/ | https://www.dongascience.com/en/news/81564",
+      "बछड़ों में डायरिया की भविष्यवाणी: आंतों के डेटा और एआई का कमाल | बछड़ों में डायरिया की भविष्यवाणी: आंतों के डेटा और एआई का कमाल | https://www.nature.com/articles/s44433-026-00023-8",
+      "फंगस मिटाने वाले एम्फिडिनोल अणुओं का नया जैविक रहस्य | फंगस मिटाने वाले एम्फिडिनोल अणुओं का नया जैविक रहस्य | https://www.nature.com/articles/s41538-026-01284-7",
+      "मिट्टी के भीतर कैसे टिकता है कार्बन, वैज्ञानिकों ने खोजा नया राज | मिट्टी के भीतर कैसे टिकता है कार्बन, वैज्ञानिकों ने खोजा नया राज | https://www.nature.com/articles/s43247-026-04310-4",
+      "नैनो कणों में ट्यूरिंग पैटर्न से बढ़ी बिजली की चालकता | नैनो कणों में ट्यूरिंग पैटर्न से बढ़ी बिजली की चालकता | https://pubmed.ncbi.nlm.nih.gov/43234831/",
+      "शहरों की हवा में छिपा पानी का अनोखा आइसोटोपिक राज | शहरों की हवा में छिपा पानी का अनोखा आइसोटोपिक राज | https://www.nature.com/articles/s41467-026-81229-6",
+      "मल्टी-एजेंट एआई से बनी वर्चुअल कोशिका, बदलेगी जीवविज्ञान की समझ | मल्टी-एजेंट एआई से बनी वर्चुअल कोशिका, बदलेगी जीवविज्ञान की समझ | https://www.nature.com/articles/s43588-026-01102-w",
+      "सोडियम बैटरी की छिपी संरचना का राज आया सामने | सोडियम बैटरी की छिपी संरचना का राज आया सामने | https://www.nature.com/articles/s41467-026-81323-9"
+    ],
+    "selected_branch": {
+      "science_branch_id": "interdisciplinary_emerging",
+      "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+      "science_subbranch_group": "forensic",
+      "science_subbranch": "फॉरेंसिक विज्ञान"
+    },
+    "model_review": {
+      "supported_findings": [
+        "A systematic review regarding trace DNA collection, transfer, and activity-level evaluation was published in the International Journal of Molecular Sciences on 21 December 2026 (https://www.mdpi.com/1422-0067/27/24/11616)."
+      ],
+      "uncertain_or_unverified": [
+        "Specific methodological details, comprehensive findings, and conclusions of the systematic review beyond the abstract introduction remain unverified due to the absence of full-text data in the supplied source text."
+      ],
+      "source_quality_notes": [
+        "The source is a peer-reviewed journal article metadata/abstract published in the International Journal of Molecular Sciences (MDPI), providing clear publication dates and author details but limited textual body for extensive verification."
+      ],
+      "contradictions": [],
+      "safe_topic_angle": "Systematic evaluation of trace DNA collection, transfer, and activity-level frameworks in forensic casework based on recent literature.",
+      "model_used": "gemini-3.5-flash-lite"
+    }
+  },
+  "visual_plan": {
+    "topic": "फॉरेंसिक विज्ञान में ट्रेस डीएनए और गतिविधि स्तर का मूल्यांकन",
+    "title": "फॉरेंसिक जांच में ट्रेस डीएनए और गतिविधि स्तर का नया ढांचा",
+    "narration": "क्या आपको पता है कि अपराध स्थल से मिला डीएनए यह साबित करने के लिए काफी नहीं है कि कोई व्यक्ति उस घटना में किस तरह शामिल था? फॉरेंसिक विज्ञान में यह सवाल हमेशा से जटिल रहा है कि किसी वस्तु पर मौजूद सूक्ष्म डीएनए यानी ट्रेस डीएनए वहां कैसे और कब पहुंचा। हाल ही में अंतरराष्ट्रीय आणविक विज्ञान पत्रिका में प्रकाशित एक नए शोध में वैज्ञानिकों ने इस समस्या के समाधान के लिए एक व्यवस्थित समीक्षा और नया ढांचा पेश किया है। अपराध की जांच के दौरान जब किसी संदिग्ध का डीएनए किसी वस्तु पर मिल जाता है, तो असली चुनौती यह साबित करने की होती है कि वह डीएनए वहां किस गतिविधि के दौरान स्थानांतरित हुआ था। पारंपरिक तरीकों में अक्सर केवल यह देखा जाता है कि डीएनए किसका है, लेकिन नया शोध इस बात पर जोर देता है कि गतिविधि स्तर का मूल्यांकन करना भी उतना ही आवश्यक है। वैज्ञानिक बताते हैं कि डीएनए के स्रोत की पहचान अपनी जगह महत्वपूर्ण है, लेकिन यह समझना भी जरूरी है कि वह प्रत्यक्ष संपर्क से आया या किसी और माध्यम से वहां पहुंचा। इस नए ढांचे का उद्देश्य फॉरेंसिक विशेषज्ञों को ऐसी परिस्थितियों में अधिक सटीक निष्कर्ष तक पहुंचने में मदद करना है जहां डीएनए के हस्तांतरण का तरीका विवादित होता है। इस समीक्षा से जुड़े शोधकर्ताओं का मानना है कि अदालती मामलों में सबूतों की सही व्याख्या के लिए यह दृष्टिकोण बहुत उपयोगी साबित हो सकता है। विज्ञान अभी इस क्षेत्र में और अधिक सटीक डेटा जुटाने पर काम कर रहा है ताकि आपराधिक न्याय प्रणाली को और मजबूत बनाया जा सके। इस प्रकार फॉरेंसिक जांच में यह नया अध्ययन न केवल वैज्ञानिक समझ को गहरा करता है बल्कि न्याय प्रक्रिया में भी एक महत्वपूर्ण बदलाव लाने की दिशा में आगे बढ़ रहा है.",
+    "caption": "फॉरेंसिक विज्ञान में ट्रेस डीएनए और गतिविधि स्तर के मूल्यांकन पर आधारित नया शोध। जानिए कैसे डीएनए के हस्तांतरण का सही विश्लेषण अदालती मामलों और आपराधिक जांच की दिशा बदल सकता है। क्या आपके अनुसार फॉरेंसिक सबूतों में यह नया दृष्टिकोण न्याय प्रणाली को और पारदर्शी बनाएगा? अपनी राय नीचे टिप्पणी में साझा करें।",
+    "hashtags": [
+      "#ForensicScience",
+      "#TraceDNA",
+      "#DNAAnalysis",
+      "#फरसक",
+      "#वजञन",
+      "#ScienceNews",
+      "#Research"
+    ],
+    "seo_keywords": [
+      "फॉरेंसिक विज्ञान",
+      "ट्रेस डीएनए",
+      "गतिविधि स्तर मूल्यांकन",
+      "डीएनए हस्तांतरण",
+      "अपराध जांच तकनीक",
+      "आणविक विज्ञान",
+      "फॉरेंसिक रिसर्च"
+    ],
+    "source_notes": "यह शोध 'इंटरनेशनल जर्नल ऑफ मॉलिक्यूलर साइंसेज' में इक्कीस दिसंबर दो हजार छब्बीस को प्रकाशित हुआ है, जिसमें फॉरेंसिक जांच के दौरान ट्रेस डीएनए के संग्रह, हस्तांतरण और गतिविधि स्तर के मूल्यांकन के लिए एक नए ढांचे की रूपरेखा प्रस्तुत की गई है।",
+    "source_urls": [
+      "https://www.mdpi.com/1422-0067/27/24/11616"
+    ],
+    "science_branch_id": "interdisciplinary_emerging",
+    "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+    "science_subbranch": "फॉरेंसिक विज्ञान",
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "क्या आपको पता है कि अपराध स्थल से मिला डीएनए यह साबित करने के लिए काफी नहीं है कि कोई व्यक्ति उस घटना में किस तरह शामिल था?",
+        "article_screenshot_collage": false,
+        "shots": [
+          {
+            "shot_id": "s1_shot1",
+            "script_text": "क्या आपको पता है कि अपराध स्थल से मिला डीएनए...",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "A crime scene investigation setup with a glowing DNA double helix overlay in the background.",
+            "search_queries": [
+              "crime scene investigation dna",
+              "forensic science lab",
+              "dna evidence concept"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pexels"
+            ],
+            "fallback_queries": [
+              "police crime scene",
+              "forensic investigation"
+            ],
+            "motion": "slow zoom in",
+            "overlay_text": "डीएनए सबूत और अपराध स्थल",
+            "image_prompt": "An isometric educational diagram showing a stylized crime scene surface with a glowing microscopic DNA double helix floating directly above it. The scene features clean matte surfaces, a restrained neutral palette of soft greys and muted blues, and even explanatory lighting. The vertical 9:16 framing places the DNA double helix as the unobstructed primary subject in the upper midground against a clean solid background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s1_shot2",
+            "script_text": "...यह साबित करने के लिए काफी नहीं है कि कोई व्यक्ति उस घटना में किस तरह शामिल था?",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Close up of a forensic scientist analyzing a sample on a digital screen with question marks.",
+            "search_queries": [
+              "forensic expert analyzing dna",
+              "dna transfer doubt",
+              "crime scene evidence analysis"
+            ],
+            "preferred_sources": [
+              "Getty Images",
+              "Unsplash"
+            ],
+            "fallback_queries": [
+              "science lab doubt",
+              "forensic analysis"
+            ],
+            "motion": "pan left",
+            "overlay_text": "घटना में भागीदारी का सवाल",
+            "image_prompt": "A close macro view of a digital analytical screen displaying a stylized trace DNA profile curve alongside subtle conceptual question mark shapes. The composition uses a vertical 9:16 framing, matte textured surfaces, a restrained color palette, and even, shadowless illumination. The digital screen fills the central midground as the primary focused subject with a clean, uncluttered background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "crime scene investigation dna",
+        "alternate_search_queries": [
+          "forensic science lab",
+          "dna evidence concept"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "फॉरेंसिक विज्ञान में यह सवाल हमेशा से जटिल रहा है कि किसी वस्तु पर मौजूद सूक्ष्म डीएनए यानी ट्रेस डीएनए वहां कैसे और कब पहुंचा।",
+        "article_screenshot_collage": false,
+        "shots": [
+          {
+            "shot_id": "s2_shot1",
+            "script_text": "फॉरेंसिक विज्ञान में यह सवाल हमेशा से जटिल रहा है...",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Macro shot of dusting a surface for fingerprints or touching an object where trace DNA might reside.",
+            "search_queries": [
+              "trace dna collection",
+              "forensic touch dna",
+              "swabbing evidence object"
+            ],
+            "preferred_sources": [
+              "Pexels",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "forensic swabbing",
+              "crime lab object test"
+            ],
+            "motion": "smooth tracking",
+            "overlay_text": "ट्रेस डीएनए की जटिलता",
+            "image_prompt": "A macro 3D illustrative scene depicting a forensic brush gently dusting a smooth metallic surface where microscopic trace DNA particles reside as tiny glowing spheres. The viewpoint is a close-up macro shot with vertical 9:16 framing. The matte metallic object occupies the lower midground while the brush interacts precisely in the center, rendered with a restrained palette and flat educational lighting. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s2_shot2",
+            "script_text": "...कि किसी वस्तु पर मौजूद सूक्ष्म डीएनए यानी ट्रेस डीएनए वहां कैसे और कब पहुंचा।",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "3D graphic representation of touch DNA transfer on a metallic surface.",
+            "search_queries": [
+              "dna transfer mechanism",
+              "microscopic dna particles",
+              "trace dna graphic"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Adobe Stock"
+            ],
+            "fallback_queries": [
+              "molecular dna",
+              "dna transfer"
+            ],
+            "motion": "zoom out",
+            "overlay_text": "कब और कैसे पहुँचा डीएनए?",
+            "image_prompt": "A 3D educational diagram illustrating the physical transfer of touch DNA from a human finger silhouette onto a metallic surface. The vertical 9:16 framing captures the interactive moment in the upper midground with matte textures, a clean solid background, and a restrained color palette of cool greys and soft blue highlights under even studio illumination. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "trace dna collection",
+        "alternate_search_queries": [
+          "forensic touch dna",
+          "swabbing evidence object"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "हाल ही में अंतरराष्ट्रीय आणविक विज्ञान पत्रिका में प्रकाशित एक नए शोध में वैज्ञानिकों ने इस समस्या के समाधान के लिए एक व्यवस्थित समीक्षा और नया ढांचा पेश किया है।",
+        "article_screenshot_collage": true,
+        "shots": [
+          {
+            "shot_id": "s3_shot1",
+            "script_text": "हाल ही में अंतरराष्ट्रीय आणविक विज्ञान पत्रिका में प्रकाशित एक नए शोध में...",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Screenshot of the research paper title from International Journal of Molecular Sciences highlighting trace dna review.",
+            "search_queries": [
+              "MDPI journal molecular sciences",
+              "trace dna research paper",
+              "scientific review article"
+            ],
+            "preferred_sources": [
+              "MDPI publisher site"
+            ],
+            "fallback_queries": [
+              "molecular sciences journal",
+              "research study publication"
+            ],
+            "motion": "gentle pan down",
+            "overlay_text": "अंतरराष्ट्रीय शोध प्रकाशन",
+            "image_prompt": "An isometric educational diagram representing an academic research publication layout, featuring clean abstract layout blocks and a stylized molecule symbol. The vertical 9:16 composition employs matte surfaces, a restrained palette of muted blues and greys, and even ambient lighting. The document abstraction serves as the primary focal point in the central midground against a clean background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s3_shot2",
+            "script_text": "...वैज्ञानिकों ने इस समस्या के समाधान के लिए एक व्यवस्थित समीक्षा और नया ढांचा पेश किया है।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Researchers collaborating in a modern laboratory looking at analytical data on screens.",
+            "search_queries": [
+              "scientists working in lab",
+              "forensic research team",
+              "laboratory data analysis"
+            ],
+            "preferred_sources": [
+              "Pexels",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "researchers discussing",
+              "lab research"
+            ],
+            "motion": "push in",
+            "overlay_text": "नया विश्लेषणात्मक ढांचा",
+            "image_prompt": "A 3D illustrative scene of two stylized researcher figures collaborating in a modern, minimal laboratory, looking at analytical data charts on a central transparent screen. The vertical 9:16 framing positions the figures in the midground with matte surfaces, a restrained color palette, and clean, shadowless educational lighting against a plain background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "MDPI journal molecular sciences",
+        "alternate_search_queries": [
+          "trace dna research paper",
+          "scientific review article"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "अपराध की जांच के दौरान जब किसी संदिग्ध का डीएनए किसी वस्तु पर मिल जाता है, तो असली चुनौती यह साबित करने की होती है कि वह डीएनए वहां किस गतिविधि के दौरान स्थानांतरित हुआ था।",
+        "article_screenshot_collage": false,
+        "shots": [
+          {
+            "shot_id": "s4_shot1",
+            "script_text": "अपराध की जांच के दौरान जब किसी संदिग्ध का डीएनए किसी वस्तु पर मिल जाता है...",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Detective examining evidence bag with a tag in a forensic examination room.",
+            "search_queries": [
+              "detective examining evidence",
+              "forensic evidence bag",
+              "crime investigation room"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pexels"
+            ],
+            "fallback_queries": [
+              "police evidence",
+              "crime scene bag"
+            ],
+            "motion": "slow pan right",
+            "overlay_text": "संदिग्ध का डीएनए मिलना",
+            "image_prompt": "A grounded 3D illustrative scene showing a transparent evidence bag containing a metallic tool inside a clean, modern forensic examination room. The vertical 9:16 framing highlights the evidence bag in the center midground with matte surfaces, a restrained neutral palette, and even, diffused lighting against a simple, uncluttered background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s4_shot2",
+            "script_text": "...तो असली चुनौती यह साबित करने की होती है कि वह डीएनए वहां किस गतिविधि के दौरान स्थानांतरित हुआ था।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Close up of analytical chart showing DNA transfer pathways and activity levels.",
+            "search_queries": [
+              "activity level evaluation dna",
+              "dna transfer pathways",
+              "forensic casework chart"
+            ],
+            "preferred_sources": [
+              "Getty Images",
+              "Adobe Stock"
+            ],
+            "fallback_queries": [
+              "forensic statistics",
+              "dna transfer study"
+            ],
+            "motion": "zoom in",
+            "overlay_text": "गतिविधि स्तर की चुनौती",
+            "image_prompt": "A close macro view of an analytical flowchart graphic illustrating DNA transfer pathways and activity levels with clean connecting lines. The vertical 9:16 composition places the primary node chart in the upper midground, utilizing matte paper-like textures, a restrained palette of muted tones, and even, shadowless educational lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "detective examining evidence",
+        "alternate_search_queries": [
+          "forensic evidence bag",
+          "crime investigation room"
+        ]
+      },
+      {
+        "scene_no": 5,
+        "narration_excerpt": "पारंपरिक तरीकों में अक्सर केवल यह देखा जाता है कि डीएनए किसका है, लेकिन नया शोध इस बात पर जोर देता है कि गतिविधि स्तर का मूल्यांकन करना भी उतना ही आवश्यक है।",
+        "article_screenshot_collage": false,
+        "shots": [
+          {
+            "shot_id": "s5_shot1",
+            "script_text": "पारंपरिक तरीकों में अक्सर केवल यह देखा जाता है कि डीएनए किसका है...",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Traditional DNA profiling electropherogram graph on a computer monitor.",
+            "search_queries": [
+              "dna profiling graph",
+              "electropherogram forensic",
+              "traditional dna testing"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pexels"
+            ],
+            "fallback_queries": [
+              "dna chart",
+              "laboratory monitor"
+            ],
+            "motion": "static shot",
+            "overlay_text": "पारंपरिक डीएनए परीक्षण",
+            "image_prompt": "An isometric educational diagram displaying a traditional DNA profiling electropherogram graph with sharp peaks on a clean computer monitor surface. The vertical 9:16 frame centers the graph in the midground, utilizing matte surfaces, a restrained palette of soft blues and greys, and flat, explanatory lighting against a solid background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s5_shot2",
+            "script_text": "...लेकिन नया शोध इस बात पर जोर देता है कि गतिविधि स्तर का मूल्यांकन करना भी उतना ही आवश्यक है।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Infographic highlighting activity-level evaluation versus sub-source identification in forensics.",
+            "search_queries": [
+              "activity level forensic evaluation",
+              "forensic science infographic",
+              "dna source vs activity"
+            ],
+            "preferred_sources": [
+              "Adobe Stock",
+              "Getty Images"
+            ],
+            "fallback_queries": [
+              "science infographic",
+              "forensic framework"
+            ],
+            "motion": "pan up",
+            "overlay_text": "गतिविधि स्तर का मूल्यांकन",
+            "image_prompt": "An isometric educational infographic comparing activity-level evaluation versus sub-source identification using clean geometric blocks and directional arrows. The vertical 9:16 layout features the comparison diagram clearly in the center midground, rendered with matte surfaces, a restrained color palette, and even, shadowless studio lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "dna profiling graph",
+        "alternate_search_queries": [
+          "electropherogram forensic",
+          "traditional dna testing"
+        ]
+      },
+      {
+        "scene_no": 6,
+        "narration_excerpt": "वैज्ञानिक बताते हैं कि डीएनए के स्रोत की पहचान अपनी जगह महत्वपूर्ण है, लेकिन यह समझना भी जरूरी है कि वह प्रत्यक्ष संपर्क से आया या किसी और माध्यम से वहां पहुंचा।",
+        "article_screenshot_collage": false,
+        "shots": [
+          {
+            "shot_id": "s6_shot1",
+            "script_text": "वैज्ञानिक बताते हैं कि डीएनए के स्रोत की पहचान अपनी जगह महत्वपूर्ण है...",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Scientist pipetting liquid into a sample plate in a bright molecular biology laboratory.",
+            "search_queries": [
+              "molecular biology laboratory",
+              "scientist pipetting sample",
+              "dna extraction lab"
+            ],
+            "preferred_sources": [
+              "Pexels",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "lab pipette",
+              "biology research"
+            ],
+            "motion": "slow zoom in",
+            "overlay_text": "स्रोत की पहचान",
+            "image_prompt": "A grounded 3D illustrative scene showing a precise robotic pipette dispensing liquid into a sample plate wells inside a bright molecular biology laboratory. The vertical 9:16 framing focuses on the pipette tip and sample well in the center midground, featuring matte plastic surfaces, a restrained color palette, and even, clean lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s6_shot2",
+            "script_text": "...लेकिन यह समझना भी जरूरी है कि वह प्रत्यक्ष संपर्क से आया या किसी और माध्यम से वहां पहुंचा।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Conceptual illustration showing direct touch versus secondary transfer of trace dna.",
+            "search_queries": [
+              "direct vs secondary dna transfer",
+              "touch dna secondary transfer",
+              "forensic transfer concept"
+            ],
+            "preferred_sources": [
+              "Adobe Stock",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "dna transfer concept",
+              "touch evidence"
+            ],
+            "motion": "pan left",
+            "overlay_text": "प्रत्यक्ष या अप्रत्यक्ष संपर्क",
+            "image_prompt": "A conceptual 3D educational diagram illustrating direct touch transfer versus secondary transfer of trace DNA particles between two distinct surfaces. The vertical 9:16 framing places the pathway diagram in the center midground, utilizing matte surfaces, a restrained palette of muted tones, and clean, even educational lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "molecular biology laboratory",
+        "alternate_search_queries": [
+          "scientist pipetting sample",
+          "dna extraction lab"
+        ]
+      },
+      {
+        "scene_no": 7,
+        "narration_excerpt": "इस नए ढांचे का उद्देश्य फॉरेंसिक विशेषज्ञों को ऐसी परिस्थितियों में अधिक सटीक निष्कर्ष तक पहुंचने में मदद करना है जहां डीएनए के हस्तांतरण का तरीका विवादित होता है।",
+        "article_screenshot_collage": false,
+        "shots": [
+          {
+            "shot_id": "s7_shot1",
+            "script_text": "इस नए ढांचे का उद्देश्य फॉरेंसिक विशेषज्ञों को अधिक सटीक निष्कर्ष तक पहुंचने में मदद करना है...",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Forensic expert examining data results on a tablet in an organized workspace.",
+            "search_queries": [
+              "forensic expert working",
+              "expert analyzing data",
+              "forensic conclusion tablet"
+            ],
+            "preferred_sources": [
+              "Pexels",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "forensic professional",
+              "lab analysis"
+            ],
+            "motion": "slow tracking",
+            "overlay_text": "सटीक निष्कर्ष की ओर",
+            "image_prompt": "A grounded 3D illustrative scene of a forensic expert workspace featuring a clean tablet displaying analytical graphs and organized notes. The vertical 9:16 composition places the tablet in the center midground, rendered with matte surfaces, a restrained neutral color palette, and even, diffused educational lighting against a simple background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s7_shot2",
+            "script_text": "...जहां डीएनए के हस्तांतरण का तरीका विवादित होता है।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Close up of court room documents and magnifying glass over disputed forensic evidence.",
+            "search_queries": [
+              "disputed forensic evidence court",
+              "courtroom legal documents",
+              "forensic case work disputed"
+            ],
+            "preferred_sources": [
+              "Getty Images",
+              "Unsplash"
+            ],
+            "fallback_queries": [
+              "legal evidence",
+              "court case files"
+            ],
+            "motion": "zoom out",
+            "overlay_text": "विवादित हस्तांतरण के मामले",
+            "image_prompt": "A close macro 3D illustrative view of stacked legal documents overlaid by a minimalist magnifying glass symbol, representing disputed forensic evidence. The vertical 9:16 framing centers the magnifying glass in the midground, using matte paper textures, a restrained palette of soft greys and muted blues, and flat, even lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "forensic expert working",
+        "alternate_search_queries": [
+          "expert analyzing data",
+          "forensic conclusion tablet"
+        ]
+      },
+      {
+        "scene_no": 8,
+        "narration_excerpt": "इस समीक्षा से जुड़े शोधकर्ताओं का मानना है कि अदालती मामलों में सबूतों की सही व्याख्या के लिए यह दृष्टिकोण बहुत उपयोगी साबित हो सकता है।",
+        "article_screenshot_collage": true,
+        "shots": [
+          {
+            "shot_id": "s8_shot1",
+            "script_text": "इस समीक्षा से जुड़े शोधकर्ताओं का मानना है कि...",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Screenshot snippet highlighting authors from University Magna Graecia in the MDPI article.",
+            "search_queries": [
+              "researchers university magna graecia",
+              "forensic study authors",
+              "systematic review researchers"
+            ],
+            "preferred_sources": [
+              "MDPI publisher site"
+            ],
+            "fallback_queries": [
+              "scientific authors list",
+              "research publication"
+            ],
+            "motion": "gentle scroll",
+            "overlay_text": "शोधकर्ताओं का दृष्टिकोण",
+            "image_prompt": "An isometric educational diagram representing academic author affiliations with stylized institutional building blocks and university icons. The vertical 9:16 composition places the academic hierarchy diagram in the center midground, featuring matte surfaces, a restrained color palette, and even explanatory lighting against a clean background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s8_shot2",
+            "script_text": "...अदालती मामलों में सबूतों की सही व्याख्या के लिए यह दृष्टिकोण बहुत उपयोगी साबित हो सकता है।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Gavel resting on a wooden block inside a courtroom with soft ambient lighting.",
+            "search_queries": [
+              "courtroom gavel justice",
+              "legal gavel close up",
+              "court trial evidence"
+            ],
+            "preferred_sources": [
+              "Pexels",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "judge gavel",
+              "court of law"
+            ],
+            "motion": "push in",
+            "overlay_text": "अदालती मामलों में उपयोगिता",
+            "image_prompt": "A grounded 3D illustrative scene of a wooden judge gavel resting squarely on a matching wooden block inside a minimalist courtroom setting. The vertical 9:16 framing positions the gavel in the center midground, utilizing matte wooden textures, a restrained palette of warm neutrals and soft greys, and even, shadowless ambient lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "researchers university magna graecia",
+        "alternate_search_queries": [
+          "forensic study authors",
+          "systematic review researchers"
+        ]
+      },
+      {
+        "scene_no": 9,
+        "narration_excerpt": "विज्ञान अभी इस क्षेत्र में और अधिक सटीक डेटा जुटाने पर काम कर रहा है ताकि आपराधिक न्याय प्रणाली को और मजबूत बनाया जा सके।",
+        "article_screenshot_collage": false,
+        "shots": [
+          {
+            "shot_id": "s9_shot1",
+            "script_text": "विज्ञान अभी इस क्षेत्र में और अधिक सटीक डेटा जुटाने पर काम कर रहा है...",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Advanced genetic sequencer machine operating in a high tech laboratory.",
+            "search_queries": [
+              "genetic sequencer lab",
+              "advanced dna testing equipment",
+              "scientific data collection"
+            ],
+            "preferred_sources": [
+              "Pexels",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "dna sequencer",
+              "science technology lab"
+            ],
+            "motion": "pan right",
+            "overlay_text": "सटीक डेटा जुटाना",
+            "image_prompt": "A grounded 3D illustrative scene of an advanced genetic sequencer machine operating with glowing internal sample chambers inside a high-tech laboratory. The vertical 9:16 framing highlights the machine in the center midground, featuring matte metallic surfaces, a restrained color palette, and even, clean educational lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s9_shot2",
+            "script_text": "...ताकि आपराधिक न्याय प्रणाली को और मजबूत बनाया जा सके।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Scales of justice symbol placed next to digital forensic code and data streams.",
+            "search_queries": [
+              "scales of justice digital",
+              "criminal justice system tech",
+              "forensic justice scales"
+            ],
+            "preferred_sources": [
+              "Getty Images",
+              "Adobe Stock"
+            ],
+            "fallback_queries": [
+              "justice scales",
+              "legal system concept"
+            ],
+            "motion": "zoom in",
+            "overlay_text": "मजबूत न्याय प्रणाली",
+            "image_prompt": "An isometric educational diagram depicting a balanced scales of justice symbol integrated next to clean digital data streams and code blocks. The vertical 9:16 composition centers the scales in the midground, rendered with matte surfaces, a restrained palette of muted blues and greys, and flat explanatory lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "genetic sequencer lab",
+        "alternate_search_queries": [
+          "advanced dna testing equipment",
+          "scientific data collection"
+        ]
+      },
+      {
+        "scene_no": 10,
+        "narration_excerpt": "इस प्रकार फॉरेंसिक जांच में यह नया अध्ययन न केवल वैज्ञानिक समझ को गहरा करता है बल्कि न्याय प्रक्रिया में भी एक महत्वपूर्ण बदलाव लाने की दिशा में आगे बढ़ रहा है.",
+        "article_screenshot_collage": true,
+        "shots": [
+          {
+            "shot_id": "s10_shot1",
+            "script_text": "इस प्रकार फॉरेंसिक जांच में यह नया अध्ययन न केवल वैज्ञानिक समझ को गहरा करता है...",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Full view screenshot of the IJMS abstract page detailing the trace DNA review framework.",
+            "search_queries": [
+              "ijms abstract trace dna",
+              "forensic journal article view",
+              "scientific paper abstract"
+            ],
+            "preferred_sources": [
+              "MDPI publisher site"
+            ],
+            "fallback_queries": [
+              "research abstract page",
+              "journal publication online"
+            ],
+            "motion": "slow zoom out",
+            "overlay_text": "वैज्ञानिक समझ का विस्तार",
+            "image_prompt": "An isometric educational diagram showing an abstract academic abstract page layout detailing a trace DNA review framework with clean structural blocks. The vertical 9:16 framing places the layout in the center midground, utilizing matte paper textures, a restrained color palette, and even, shadowless lighting against a solid background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s10_shot2",
+            "script_text": "...बल्कि न्याय प्रक्रिया में भी एक महत्वपूर्ण बदलाव लाने की दिशा में आगे बढ़ रहा है.",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Cinematic shot of a modern city skyline at dusk symbolizing progress and justice.",
+            "search_queries": [
+              "city skyline dusk cinematic",
+              "modern progress justice concept",
+              "future justice system"
+            ],
+            "preferred_sources": [
+              "Pexels",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "city lights evening",
+              "progress concept"
+            ],
+            "motion": "slow upward pan",
+            "overlay_text": "न्याय प्रक्रिया में बदलाव",
+            "image_prompt": "A stylized 3D illustrative scene of a modern city architectural skyline at dusk, symbolizing institutional progress and justice with clean geometric towers. The vertical 9:16 composition positions the skyline in the midground, featuring matte surfaces, a restrained palette of soft blues and greys, and even, flat educational lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "ijms abstract trace dna",
+        "alternate_search_queries": [
+          "forensic journal article view",
+          "scientific paper abstract"
+        ]
+      }
+    ],
+    "image_search_queries": [
+      "forensic expert analyzing dna",
+      "dna transfer mechanism",
+      "MDPI journal molecular sciences",
+      "activity level evaluation dna",
+      "activity level forensic evaluation",
+      "direct vs secondary dna transfer",
+      "disputed forensic evidence court",
+      "researchers university magna graecia",
+      "scales of justice digital",
+      "ijms abstract trace dna"
+    ],
+    "video_search_queries": [
+      "crime scene investigation dna",
+      "trace dna collection",
+      "scientists working in lab",
+      "detective examining evidence",
+      "dna profiling graph",
+      "molecular biology laboratory",
+      "forensic expert working",
+      "courtroom gavel justice",
+      "genetic sequencer lab",
+      "city skyline dusk cinematic"
+    ],
+    "fallback_search_queries": [],
+    "model_used": "gemini-3.5-flash-lite",
+    "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Maintain a consistent visual language with matte surfaces, restrained color palettes of muted blues, soft greys, and warm neutral tones, ensuring clear depth and singular focal points across all vertical 9:16 frames.",
+    "prompt_model": "gemini-3.5-flash-lite"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "s1_shot1",
+      "image_prompt": "An isometric educational diagram showing a stylized crime scene surface with a glowing microscopic DNA double helix floating directly above it. The scene features clean matte surfaces, a restrained neutral palette of soft greys and muted blues, and even explanatory lighting. The vertical 9:16 framing places the DNA double helix as the unobstructed primary subject in the upper midground against a clean solid background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "क्या आपको पता है कि अपराध स्थल से मिला डीएनए...",
+      "visual_description": "A crime scene investigation setup with a glowing DNA double helix overlay in the background.",
+      "duration_seconds": 3.0,
+      "motion": "slow zoom in"
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "s1_shot2",
+      "image_prompt": "A close macro view of a digital analytical screen displaying a stylized trace DNA profile curve alongside subtle conceptual question mark shapes. The composition uses a vertical 9:16 framing, matte textured surfaces, a restrained color palette, and even, shadowless illumination. The digital screen fills the central midground as the primary focused subject with a clean, uncluttered background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "...यह साबित करने के लिए काफी नहीं है कि कोई व्यक्ति उस घटना में किस तरह शामिल था?",
+      "visual_description": "Close up of a forensic scientist analyzing a sample on a digital screen with question marks.",
+      "duration_seconds": 3.0,
+      "motion": "pan left"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_shot1",
+      "image_prompt": "A macro 3D illustrative scene depicting a forensic brush gently dusting a smooth metallic surface where microscopic trace DNA particles reside as tiny glowing spheres. The viewpoint is a close-up macro shot with vertical 9:16 framing. The matte metallic object occupies the lower midground while the brush interacts precisely in the center, rendered with a restrained palette and flat educational lighting. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "फॉरेंसिक विज्ञान में यह सवाल हमेशा से जटिल रहा है...",
+      "visual_description": "Macro shot of dusting a surface for fingerprints or touching an object where trace DNA might reside.",
+      "duration_seconds": 3.0,
+      "motion": "smooth tracking"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_shot2",
+      "image_prompt": "A 3D educational diagram illustrating the physical transfer of touch DNA from a human finger silhouette onto a metallic surface. The vertical 9:16 framing captures the interactive moment in the upper midground with matte textures, a clean solid background, and a restrained color palette of cool greys and soft blue highlights under even studio illumination. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "...कि किसी वस्तु पर मौजूद सूक्ष्म डीएनए यानी ट्रेस डीएनए वहां कैसे और कब पहुंचा।",
+      "visual_description": "3D graphic representation of touch DNA transfer on a metallic surface.",
+      "duration_seconds": 3.0,
+      "motion": "zoom out"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_shot1",
+      "image_prompt": "An isometric educational diagram representing an academic research publication layout, featuring clean abstract layout blocks and a stylized molecule symbol. The vertical 9:16 composition employs matte surfaces, a restrained palette of muted blues and greys, and even ambient lighting. The document abstraction serves as the primary focal point in the central midground against a clean background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हाल ही में अंतरराष्ट्रीय आणविक विज्ञान पत्रिका में प्रकाशित एक नए शोध में...",
+      "visual_description": "Screenshot of the research paper title from International Journal of Molecular Sciences highlighting trace dna review.",
+      "duration_seconds": 3.5,
+      "motion": "gentle pan down"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_shot2",
+      "image_prompt": "A 3D illustrative scene of two stylized researcher figures collaborating in a modern, minimal laboratory, looking at analytical data charts on a central transparent screen. The vertical 9:16 framing positions the figures in the midground with matte surfaces, a restrained color palette, and clean, shadowless educational lighting against a plain background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "...वैज्ञानिकों ने इस समस्या के समाधान के लिए एक व्यवस्थित समीक्षा और नया ढांचा पेश किया है।",
+      "visual_description": "Researchers collaborating in a modern laboratory looking at analytical data on screens.",
+      "duration_seconds": 3.5,
+      "motion": "push in"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_shot1",
+      "image_prompt": "A grounded 3D illustrative scene showing a transparent evidence bag containing a metallic tool inside a clean, modern forensic examination room. The vertical 9:16 framing highlights the evidence bag in the center midground with matte surfaces, a restrained neutral palette, and even, diffused lighting against a simple, uncluttered background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "अपराध की जांच के दौरान जब किसी संदिग्ध का डीएनए किसी वस्तु पर मिल जाता है...",
+      "visual_description": "Detective examining evidence bag with a tag in a forensic examination room.",
+      "duration_seconds": 3.5,
+      "motion": "slow pan right"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_shot2",
+      "image_prompt": "A close macro view of an analytical flowchart graphic illustrating DNA transfer pathways and activity levels with clean connecting lines. The vertical 9:16 composition places the primary node chart in the upper midground, utilizing matte paper-like textures, a restrained palette of muted tones, and even, shadowless educational lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "...तो असली चुनौती यह साबित करने की होती है कि वह डीएनए वहां किस गतिविधि के दौरान स्थानांतरित हुआ था।",
+      "visual_description": "Close up of analytical chart showing DNA transfer pathways and activity levels.",
+      "duration_seconds": 3.5,
+      "motion": "zoom in"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_shot1",
+      "image_prompt": "An isometric educational diagram displaying a traditional DNA profiling electropherogram graph with sharp peaks on a clean computer monitor surface. The vertical 9:16 frame centers the graph in the midground, utilizing matte surfaces, a restrained palette of soft blues and greys, and flat, explanatory lighting against a solid background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "पारंपरिक तरीकों में अक्सर केवल यह देखा जाता है कि डीएनए किसका है...",
+      "visual_description": "Traditional DNA profiling electropherogram graph on a computer monitor.",
+      "duration_seconds": 3.5,
+      "motion": "static shot"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_shot2",
+      "image_prompt": "An isometric educational infographic comparing activity-level evaluation versus sub-source identification using clean geometric blocks and directional arrows. The vertical 9:16 layout features the comparison diagram clearly in the center midground, rendered with matte surfaces, a restrained color palette, and even, shadowless studio lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "...लेकिन नया शोध इस बात पर जोर देता है कि गतिविधि स्तर का मूल्यांकन करना भी उतना ही आवश्यक है।",
+      "visual_description": "Infographic highlighting activity-level evaluation versus sub-source identification in forensics.",
+      "duration_seconds": 3.5,
+      "motion": "pan up"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "s6_shot1",
+      "image_prompt": "A grounded 3D illustrative scene showing a precise robotic pipette dispensing liquid into a sample plate wells inside a bright molecular biology laboratory. The vertical 9:16 framing focuses on the pipette tip and sample well in the center midground, featuring matte plastic surfaces, a restrained color palette, and even, clean lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वैज्ञानिक बताते हैं कि डीएनए के स्रोत की पहचान अपनी जगह महत्वपूर्ण है...",
+      "visual_description": "Scientist pipetting liquid into a sample plate in a bright molecular biology laboratory.",
+      "duration_seconds": 3.5,
+      "motion": "slow zoom in"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "s6_shot2",
+      "image_prompt": "A conceptual 3D educational diagram illustrating direct touch transfer versus secondary transfer of trace DNA particles between two distinct surfaces. The vertical 9:16 framing places the pathway diagram in the center midground, utilizing matte surfaces, a restrained palette of muted tones, and clean, even educational lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "...लेकिन यह समझना भी जरूरी है कि वह प्रत्यक्ष संपर्क से आया या किसी और माध्यम से वहां पहुंचा।",
+      "visual_description": "Conceptual illustration showing direct touch versus secondary transfer of trace dna.",
+      "duration_seconds": 3.5,
+      "motion": "pan left"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "s7_shot1",
+      "image_prompt": "A grounded 3D illustrative scene of a forensic expert workspace featuring a clean tablet displaying analytical graphs and organized notes. The vertical 9:16 composition places the tablet in the center midground, rendered with matte surfaces, a restrained neutral color palette, and even, diffused educational lighting against a simple background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस नए ढांचे का उद्देश्य फॉरेंसिक विशेषज्ञों को अधिक सटीक निष्कर्ष तक पहुंचने में मदद करना है...",
+      "visual_description": "Forensic expert examining data results on a tablet in an organized workspace.",
+      "duration_seconds": 3.5,
+      "motion": "slow tracking"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "s7_shot2",
+      "image_prompt": "A close macro 3D illustrative view of stacked legal documents overlaid by a minimalist magnifying glass symbol, representing disputed forensic evidence. The vertical 9:16 framing centers the magnifying glass in the midground, using matte paper textures, a restrained palette of soft greys and muted blues, and flat, even lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "...जहां डीएनए के हस्तांतरण का तरीका विवादित होता है।",
+      "visual_description": "Close up of court room documents and magnifying glass over disputed forensic evidence.",
+      "duration_seconds": 3.5,
+      "motion": "zoom out"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "s8_shot1",
+      "image_prompt": "An isometric educational diagram representing academic author affiliations with stylized institutional building blocks and university icons. The vertical 9:16 composition places the academic hierarchy diagram in the center midground, featuring matte surfaces, a restrained color palette, and even explanatory lighting against a clean background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस समीक्षा से जुड़े शोधकर्ताओं का मानना है कि...",
+      "visual_description": "Screenshot snippet highlighting authors from University Magna Graecia in the MDPI article.",
+      "duration_seconds": 3.5,
+      "motion": "gentle scroll"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "s8_shot2",
+      "image_prompt": "A grounded 3D illustrative scene of a wooden judge gavel resting squarely on a matching wooden block inside a minimalist courtroom setting. The vertical 9:16 framing positions the gavel in the center midground, utilizing matte wooden textures, a restrained palette of warm neutrals and soft greys, and even, shadowless ambient lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "...अदालती मामलों में सबूतों की सही व्याख्या के लिए यह दृष्टिकोण बहुत उपयोगी साबित हो सकता है।",
+      "visual_description": "Gavel resting on a wooden block inside a courtroom with soft ambient lighting.",
+      "duration_seconds": 3.5,
+      "motion": "push in"
+    },
+    {
+      "scene_no": 9,
+      "shot_id": "s9_shot1",
+      "image_prompt": "A grounded 3D illustrative scene of an advanced genetic sequencer machine operating with glowing internal sample chambers inside a high-tech laboratory. The vertical 9:16 framing highlights the machine in the center midground, featuring matte metallic surfaces, a restrained color palette, and even, clean educational lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "विज्ञान अभी इस क्षेत्र में और अधिक सटीक डेटा जुटाने पर काम कर रहा है...",
+      "visual_description": "Advanced genetic sequencer machine operating in a high tech laboratory.",
+      "duration_seconds": 3.5,
+      "motion": "pan right"
+    },
+    {
+      "scene_no": 9,
+      "shot_id": "s9_shot2",
+      "image_prompt": "An isometric educational diagram depicting a balanced scales of justice symbol integrated next to clean digital data streams and code blocks. The vertical 9:16 composition centers the scales in the midground, rendered with matte surfaces, a restrained palette of muted blues and greys, and flat explanatory lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "...ताकि आपराधिक न्याय प्रणाली को और मजबूत बनाया जा सके।",
+      "visual_description": "Scales of justice symbol placed next to digital forensic code and data streams.",
+      "duration_seconds": 3.5,
+      "motion": "zoom in"
+    },
+    {
+      "scene_no": 10,
+      "shot_id": "s10_shot1",
+      "image_prompt": "An isometric educational diagram showing an abstract academic abstract page layout detailing a trace DNA review framework with clean structural blocks. The vertical 9:16 framing places the layout in the center midground, utilizing matte paper textures, a restrained color palette, and even, shadowless lighting against a solid background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस प्रकार फॉरेंसिक जांच में यह नया अध्ययन न केवल वैज्ञानिक समझ को गहरा करता है...",
+      "visual_description": "Full view screenshot of the IJMS abstract page detailing the trace DNA review framework.",
+      "duration_seconds": 3.5,
+      "motion": "slow zoom out"
+    },
+    {
+      "scene_no": 10,
+      "shot_id": "s10_shot2",
+      "image_prompt": "A stylized 3D illustrative scene of a modern city architectural skyline at dusk, symbolizing institutional progress and justice with clean geometric towers. The vertical 9:16 composition positions the skyline in the midground, featuring matte surfaces, a restrained palette of soft blues and greys, and even, flat educational lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "...बल्कि न्याय प्रक्रिया में भी एक महत्वपूर्ण बदलाव लाने की दिशा में आगे बढ़ रहा है.",
+      "visual_description": "Cinematic shot of a modern city skyline at dusk symbolizing progress and justice.",
+      "duration_seconds": 3.5,
+      "motion": "slow upward pan"
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}
