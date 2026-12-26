@@ -1,0 +1,1691 @@
+{
+  "script": {
+    "topic": "जीन और सेल थेरेपी में नई सफलता: मानव घटकों से बनी मौखिक नियंत्रण प्रणाली",
+    "title": "जीन थेरेपी पर नियंत्रण: मानव कोशिकाओं से बनी नई मौखिक तकनीक",
+    "narration": "क्या आप जानते हैं कि वैज्ञानिक अब जीन और सेल थेरेपी को केवल एक गोली या मौखिक दवा के जरिए नियंत्रित करने के करीब पहुंच गए हैं? हाल ही में चिकित्सा विज्ञान से जुड़े शोधकर्ताओं ने एक ऐसी मानव-आधारित आनुवंशिक कोड विस्तार प्रणाली विकसित की है जो भविष्य में उपचार के तरीकों को पूरी तरह बदल सकती है। इस नई तकनीक का मुख्य आधार हमारी कोशिकाओं के भीतर मौजूद माइटोकॉन्ड्रिया और कोशिका द्रव्य के बीच का विकास संबंधी अंतर है। वैज्ञानिकों ने मानव माइटोकॉन्ड्रिया के अनुवाद घटकों को नए सिरे से तैयार किया है ताकि वे बिना किसी दुष्प्रभाव के कोशिका द्रव्य के भीतर भी काम कर सकें। इस प्रणाली में एक विशेष रूप से इंजीनियर की गई माइटोकॉन्ड्रियल अमीनोएकाईल ट्रांसफर आरएनए सिंथेटेज और एक सप्रेसर आरएनए का उपयोग किया जाता है। जब शरीर में एक गैर-पारंपरिक अमीनो एसिड दिया जाता है तो यह पूरी लंबाई वाले प्रोटीन के निर्माण को सक्रिय कर देता है। प्रयोगशाला में किए गए परीक्षणों से यह पता चला है कि इस प्रणाली के घटक मानव रक्त कोशिकाओं और प्राथमिक टी कोशिकाओं में न्यूनतम प्रतिरक्षा प्रतिक्रिया उत्पन्न करते हैं। स्तनधारी कोशिकाओं पर किए गए परीक्षणों में इस तकनीक ने खुराक के अनुसार प्रोटीन के उत्पादन को सफलतापूर्वक प्रेरित किया है। हालांकि इस प्रणाली को पूरी तरह से इंसानी इलाज में उतारने से पहले इसके सुरक्षा और प्रभावकारिता के लंबे नैदानिक परीक्षण होना अभी बाकी है। फिर भी यह प्रारंभिक शोध आनुवंशिक चिकित्सा के क्षेत्र में एक सुरक्षित और सटीक नियंत्रण की उम्मीद जगाता है।",
+    "caption": "जीन और सेल थेरेपी के क्षेत्र में बड़ी सफलता, मानव घटकों से तैयार मौखिक नियंत्रण प्रणाली। जानिए कैसे यह तकनीक भविष्य में चिकित्सा को अधिक सुरक्षित और सटीक बनाएगी। इस बारे में आपकी क्या राय है, हमें कमेंट में बताएं।",
+    "hashtags": [
+      "#जनथरप",
+      "#सलथरप",
+      "#सवसथयवजञन",
+      "#medicalscience",
+      "#biotechnology",
+      "#health_life_sciences",
+      "#science"
+    ],
+    "seo_keywords": [
+      "जीन थेरेपी",
+      "सेल थेरेपी",
+      "मौखिक नियंत्रण",
+      "मानव घटक",
+      "बायोटेक्नोलॉजी",
+      "आनुवंशिक कोड",
+      "चिकित्सा विज्ञान"
+    ],
+    "source_notes": "यह शोध विज्ञान और चिकित्सा से जुड़े प्रतिष्ठित प्रकाशन पर आधारित है जिसमें मानव माइटोकॉन्ड्रियल घटकों का उपयोग करके जीन और सेल थेरेपी को मौखिक रूप से नियंत्रित करने की नई प्रणाली का वर्णन किया गया है।",
+    "source_urls": [
+      "https://pubmed.ncbi.nlm.nih.gov/43233283/"
+    ],
+    "visual_search_queries": [],
+    "science_branch_id": "health_life_sciences",
+    "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+    "science_subbranch": "जैव सूचना विज्ञान",
+    "model_used": "gemini-3.5-flash-lite",
+    "narration_word_count": 249,
+    "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "verdict": "The script, title, and caption are fully supported by the research findings, accurately state the uncertainties, and provide clear and coherent Hindi narration.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_recorded": true,
+    "visual_plan": {
+      "topic": "जीन और सेल थेरेपी में नई सफलता: मानव घटकों से बनी मौखिक नियंत्रण प्रणाली",
+      "title": "जीन थेरेपी पर नियंत्रण: मानव कोशिकाओं से बनी नई मौखिक तकनीक",
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "क्या आप जानते हैं कि वैज्ञानिक अब जीन और सेल थेरेपी को केवल एक गोली या मौखिक दवा के जरिए नियंत्रित करने के करीब पहुंच गए हैं?",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&auto=format&fit=crop&q=60",
+          "shots": [
+            {
+              "shot_id": "s1_shot1",
+              "script_text": "क्या आप जानते हैं कि वैज्ञानिक अब जीन और सेल थेरेपी",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Close up of a scientist holding a transparent capsule pill in a modern biomedical laboratory setting with glowing molecular graphics.",
+              "search_queries": [
+                "oral gene therapy pill lab",
+                "biomedical scientist capsule holding",
+                "cellular therapy medicine concept"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pond5"
+              ],
+              "fallback_queries": [
+                "medical pill research video",
+                "lab scientist molecular graphics"
+              ],
+              "motion": "Zoom In",
+              "overlay_text": "जीन और सेल थेरेपी पर नियंत्रण",
+              "image_prompt": "Vertical 9:16 close-up shot of a biomedical researcher in a clean laboratory setting, holding a transparent capsule pill between thumb and index finger. In the foreground and midground, glowing molecular graphics and subtle cellular structures float in the air. The background features a softly blurred modern laboratory with matte surfaces. Even diffuse overhead lighting illuminates the scene with a restrained palette of slate gray, navy blue, and soft teal accents. No text or labels are present. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s1_shot2",
+              "script_text": "को केवल एक गोली या मौखिक दवा के जरिए नियंत्रित करने के करीब पहुंच गए हैं?",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Macro shot of colorful medical capsules dissolving near microscopic cellular structures with soft glowing blue light.",
+              "search_queries": [
+                "dissolving pill cellular background",
+                "oral medication molecular interaction",
+                "pharmaceutical pill macro view"
+              ],
+              "preferred_sources": [
+                "Unsplash",
+                "Pexels"
+              ],
+              "fallback_queries": [
+                "medicine pill close up",
+                "microscopic cellular structure"
+              ],
+              "motion": "Pan Right",
+              "overlay_text": "मौखिक दवा से नियंत्रण",
+              "image_prompt": "Vertical 9:16 macro shot of colorful medical capsules dissolving near microscopic cellular structures inside a fluid medium. The foreground shows capsule membranes breaking down, while the midground reveals intricate cellular walls and organelles. The background consists of a clean, softly illuminated biological matrix. Even diffuse lighting highlights the matte textures of the cells and capsule debris using a restrained color palette of deep blue, white, and muted orange. No text or markings are visible. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "oral gene therapy pill lab",
+          "alternate_search_queries": [
+            "biomedical scientist capsule holding",
+            "cellular therapy medicine concept"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "हाल ही में चिकित्सा विज्ञान से जुड़े शोधकर्ताओं ने एक ऐसी मानव-आधारित आनुवंशिक कोड विस्तार प्रणाली विकसित की है जो भविष्य में उपचार के तरीकों को पूरी तरह बदल सकती है।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1507668077129-56e32842fceb?w=800&auto=format&fit=crop&q=60",
+          "shots": [
+            {
+              "shot_id": "s2_shot1",
+              "script_text": "हाल ही में चिकित्सा विज्ञान से जुड़े शोधकर्ताओं ने एक ऐसी मानव-आधारित आनुवंशिक कोड विस्तार प्रणाली विकसित की है",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Advanced DNA double helix rotating with glowing genetic code letters and digital data stream in a research laboratory.",
+              "search_queries": [
+                "dna code expansion animation",
+                "genetic code digital strand",
+                "human genetic research visual"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Getty Images"
+              ],
+              "fallback_queries": [
+                "rotating dna helix",
+                "genetic system animation"
+              ],
+              "motion": "Rotate",
+              "overlay_text": "आनुवंशिक कोड विस्तार प्रणाली",
+              "image_prompt": "Vertical 9:16 medium shot of an advanced DNA double helix rotating smoothly in the center of a research laboratory. The foreground features subtle floating data particles, the midground highlights the detailed double-stranded DNA structure with glowing genetic code representations, and the background shows a dark matte laboratory wall with faint technical equipment. Even diffuse lighting casts soft shadows across the molecular surfaces, rendered in a restrained palette of teal, gray, and dark blue. Absolutely no text or letters. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s2_shot2",
+              "script_text": "जो भविष्य में उपचार के तरीकों को पूरी तरह बदल सकती है।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Futuristic medical treatment interface showing glowing human biological models and cellular pathways.",
+              "search_queries": [
+                "future medical treatment tech",
+                "biotechnology digital interface",
+                "cellular therapy innovation"
+              ],
+              "preferred_sources": [
+                "Unsplash",
+                "Pixabay"
+              ],
+              "fallback_queries": [
+                "futuristic medicine graphic",
+                "biotech innovation concept"
+              ],
+              "motion": "Zoom Out",
+              "overlay_text": "उपचार के नए तरीके",
+              "image_prompt": "Vertical 9:16 wide shot of a futuristic medical treatment interface displaying glowing human biological models and cellular pathways suspended in space. The foreground has a clean glass desk surface, the midground features the transparent holographic biological model showing internal pathways, and the background is a minimalist biomedical research facility. Even diffuse lighting illuminates the matte metallic and glass surfaces with a restrained palette of cool blues and slate grays. No text, numbers, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "dna code expansion animation",
+          "alternate_search_queries": [
+            "genetic code digital strand",
+            "human genetic research visual"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "इस नई तकनीक का मुख्य आधार हमारी कोशिकाओं के भीतर मौजूद माइटोकॉन्ड्रिया और कोशिका द्रव्य के बीच का विकास संबंधी अंतर है।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1576086213369-97a306d36557?w=800&auto=format&fit=crop&q=60",
+          "shots": [
+            {
+              "shot_id": "s3_shot1",
+              "script_text": "इस नई तकनीक का मुख्य आधार हमारी कोशिकाओं के भीतर मौजूद माइटोकॉन्ड्रिया",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Detailed 3D animation of mitochondria inside a human cell showing energy production and inner membrane structure.",
+              "search_queries": [
+                "mitochondria inside cell animation",
+                "cell cytoplasm mitochondrial structure",
+                "biological cell power plant"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pond5"
+              ],
+              "fallback_queries": [
+                "mitochondria 3d model",
+                "cell interior animation"
+              ],
+              "motion": "Pan Left",
+              "overlay_text": "कोशिकाओं के भीतर माइटोकॉन्ड्रिया",
+              "image_prompt": "Vertical 9:16 close-up 3D cutaway animation of mitochondria inside a human cell, clearly showing energy production sites and folded inner membrane structures. The foreground displays the outer cell membrane cross-section, the midground features the detailed mitochondrion with distinct cristae, and the background shows surrounding cytoplasm matrix. Even diffuse explanatory lighting highlights the matte biological textures using a restrained palette of deep purple, soft blue, and gray. No text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s3_shot2",
+              "script_text": "और कोशिका द्रव्य के बीच का विकास संबंधी अंतर है।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Microscopic visualization highlighting cytoplasm fluid surrounding cell organelles with contrasting neon indicators.",
+              "search_queries": [
+                "cell cytoplasm microscopic view",
+                "cytosol and mitochondria difference",
+                "cellular organelle biology"
+              ],
+              "preferred_sources": [
+                "Unsplash",
+                "Pexels"
+              ],
+              "fallback_queries": [
+                "cytoplasm microscopic image",
+                "cell biology graphic"
+              ],
+              "motion": "Zoom In",
+              "overlay_text": "कोशिका द्रव्य और माइटोकॉन्ड्रिया",
+              "image_prompt": "Vertical 9:16 microscopic visualization highlighting cytoplasm fluid surrounding cell organelles with contrasting neon indicators. The foreground shows dense cytoskeletal filaments, the midground features various cellular organelles suspended in the cytosol fluid, and the background fades into a deep cellular matrix. Even diffuse lighting emphasizes the matte surfaces of the structural components in a restrained palette of dark teal, gray, and subtle blue highlights. No text or numbers. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "mitochondria inside cell animation",
+          "alternate_search_queries": [
+            "cell cytoplasm mitochondrial structure",
+            "biological cell power plant"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "वैज्ञानिकों ने मानव माइटोकॉन्ड्रिया के अनुवाद घटकों को नए सिरे से तैयार किया है ताकि वे बिना किसी दुष्प्रभाव के कोशिका द्रव्य के भीतर भी काम कर सकें।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=800&auto=format&fit=crop&q=60",
+          "shots": [
+            {
+              "shot_id": "s4_shot1",
+              "script_text": "वैज्ञानिकों ने मानव माइटोकॉन्ड्रिया के अनुवाद घटकों को नए सिरे से तैयार किया है",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Scientists working with advanced genetic engineering tools and molecular models on glowing transparent computer screens.",
+              "search_queries": [
+                "genetic engineering laboratory scientists",
+                "mitochondrial translation components",
+                "molecular biology research team"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Getty Images"
+              ],
+              "fallback_queries": [
+                "lab research scientists video",
+                "molecular engineering screen"
+              ],
+              "motion": "Pan Right",
+              "overlay_text": "अनुवाद घटकों का पुनरुत्पादन",
+              "image_prompt": "Vertical 9:16 medium shot of scientists working with advanced genetic engineering tools and interactive molecular models displayed on glowing transparent computer screens in a modern laboratory. The foreground shows a sleek workbench with scientific instruments, the midground features researchers examining complex 3D DNA structures, and the background exhibits a clean, softly lit research facility. Even diffuse lighting illuminates matte metallic and glass surfaces with a restrained palette of blue and gray. No text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s4_shot2",
+              "script_text": "ताकि वे बिना किसी दुष्प्रभाव के कोशिका द्रव्य के भीतर भी काम कर सकें।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Scientific illustration showing safe protein synthesis inside the cell cytosol without toxic immune reactions.",
+              "search_queries": [
+                "safe protein synthesis cytosol",
+                "cellular translation mechanism",
+                "biomedical safety illustration"
+              ],
+              "preferred_sources": [
+                "Unsplash",
+                "Pixabay"
+              ],
+              "fallback_queries": [
+                "protein synthesis graphic",
+                "cell cytoplasm activity"
+              ],
+              "motion": "Zoom Out",
+              "overlay_text": "बिना दुष्प्रभाव के कार्य",
+              "image_prompt": "Vertical 9:16 close-up 3D illustrative scene showing safe protein synthesis occurring inside the cell cytosol without toxic immune reactions. The foreground displays ribosome complexes assembling peptide chains, the midground shows orderly protein folding, and the background features a clean cellular interior. Even diffuse lighting highlights matte molecular surfaces using a restrained palette of soft blue, gray, and muted green. Absolutely no text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "genetic engineering laboratory scientists",
+          "alternate_search_queries": [
+            "mitochondrial translation components",
+            "molecular biology research team"
+          ]
+        },
+        {
+          "scene_no": 5,
+          "narration_excerpt": "इस प्रणाली में एक विशेष रूप से इंजीनियर की गई माइटोकॉन्ड्रियल अमीनोएकाईल ट्रांसफर आरएनए सिंथेटेज और एक सप्रेसर आरएनए का उपयोग किया जाता है।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=800&auto=format&fit=crop&q=60",
+          "shots": [
+            {
+              "shot_id": "s5_shot1",
+              "script_text": "इस प्रणाली में एक विशेष रूप से इंजीनियर की गई माइटोकॉन्ड्रियल अमीनोएकाईल ट्रांसफर आरएनए सिंथेटेज",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "3D molecular animation of aminoacyl tRNA synthetase enzyme interacting with transfer RNA molecules.",
+              "search_queries": [
+                "aminoacyl trna synthetase 3d animation",
+                "mitochondrial trna synthetase enzyme",
+                "molecular protein synthesis enzyme"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pond5"
+              ],
+              "fallback_queries": [
+                "trna synthetase animation",
+                "enzyme molecular structure"
+              ],
+              "motion": "Rotate",
+              "overlay_text": "अमीनोएकाईल ट्रांसफर आरएनए सिंथेटेज",
+              "image_prompt": "Vertical 9:16 close-up 3D molecular animation of aminoacyl tRNA synthetase enzyme interacting directly with transfer RNA molecules. The foreground shows the active site of the enzyme, the midground captures the precise binding interaction with the tRNA strand, and the background provides a clean dark molecular space. Even diffuse lighting reveals the matte textures of the protein structures in a restrained palette of slate blue and teal. No text or letters. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s5_shot2",
+              "script_text": "और एक सप्रेसर आरएनए का उपयोग किया जाता है।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Detailed graphic representation of suppressor RNA strand binding to genetic code sequences.",
+              "search_queries": [
+                "suppressor rna molecular structure",
+                "rna strand binding graphic",
+                "genetic suppression mechanism"
+              ],
+              "preferred_sources": [
+                "Unsplash",
+                "Pexels"
+              ],
+              "fallback_queries": [
+                "rna molecule graphic",
+                "genetic sequencing image"
+              ],
+              "motion": "Zoom In",
+              "overlay_text": "सप्रेसर आरएनए तकनीक",
+              "image_prompt": "Vertical 9:16 macro view of a suppressor RNA strand binding precisely to specific genetic code sequences. The foreground features the incoming RNA strand, the midground shows the exact molecular docking point on the target sequence, and the background consists of a softly blurred cellular matrix. Even diffuse lighting illuminates the matte nucleotide surfaces using a restrained color palette of deep navy blue, gray, and soft teal. No text, numbers, or watermarks. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "aminoacyl trna synthetase 3d animation",
+          "alternate_search_queries": [
+            "mitochondrial trna synthetase enzyme",
+            "molecular protein synthesis enzyme"
+          ]
+        },
+        {
+          "scene_no": 6,
+          "narration_excerpt": "जब शरीर में एक गैर-पारंपरिक अमीनो एसिड दिया जाता है तो यह पूरी लंबाई वाले प्रोटीन के निर्माण को सक्रिय कर देता है।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=800&auto=format&fit=crop&q=60",
+          "shots": [
+            {
+              "shot_id": "s6_shot1",
+              "script_text": "जब शरीर में एक गैर-पारंपरिक अमीनो एसिड दिया जाता है",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Animation of noncanonical amino acid molecules entering cell membrane channels and triggering internal responses.",
+              "search_queries": [
+                "noncanonical amino acid cell entry",
+                "amino acid molecule animation",
+                "cellular signaling activation"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pond5"
+              ],
+              "fallback_queries": [
+                "amino acid video",
+                "cell membrane transport"
+              ],
+              "motion": "Pan Left",
+              "overlay_text": "गैर-पारंपरिक अमीनो एसिड",
+              "image_prompt": "Vertical 9:16 close-up animation of noncanonical amino acid molecules entering cell membrane channels and triggering internal responses. The foreground shows lipid bilayer cross-sections with active transport channels, the midground displays amino acid molecules passing through, and the background shows the inner cell environment. Even diffuse lighting highlights matte membrane surfaces in a restrained palette of blue, gray, and dark purple. No text or symbols. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s6_shot2",
+              "script_text": "तो यह पूरी लंबाई वाले प्रोटीन के निर्माण को सक्रिय कर देता है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Microscopic view of full-length protein chains successfully building up inside a healthy mammalian cell.",
+              "search_queries": [
+                "full length protein synthesis cell",
+                "protein chain formation microscopic",
+                "biochemical protein production"
+              ],
+              "preferred_sources": [
+                "Unsplash",
+                "Pixabay"
+              ],
+              "fallback_queries": [
+                "protein structure image",
+                "cellular protein synthesis"
+              ],
+              "motion": "Zoom Out",
+              "overlay_text": "पूर्ण प्रोटीन का निर्माण",
+              "image_prompt": "Vertical 9:16 microscopic view of full-length protein chains successfully building up inside a healthy mammalian cell. The foreground shows completed folded protein structures, the midground features active polypeptide elongation, and the background displays a healthy intracellular fluid matrix. Even diffuse lighting accentuates matte biological textures with a restrained palette of teal, soft white, and slate gray. Absolutely no text or labels. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "noncanonical amino acid cell entry",
+          "alternate_search_queries": [
+            "amino acid molecule animation",
+            "cellular signaling activation"
+          ]
+        },
+        {
+          "scene_no": 7,
+          "narration_excerpt": "प्रयोगशाला में किए गए परीक्षणों से यह पता चला है कि इस प्रणाली के घटक मानव रक्त कोशिकाओं और प्राथमिक टी कोशिकाओं में न्यूनतम प्रतिरक्षा प्रतिक्रिया उत्पन्न करते हैं।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1579165466741-7f35e4755660?w=800&auto=format&fit=crop&q=60",
+          "shots": [
+            {
+              "shot_id": "s7_shot1",
+              "script_text": "प्रयोगशाला में किए गए परीक्षणों से यह पता चला है कि इस प्रणाली के घटक मानव रक्त कोशिकाओं",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Scientist looking through a sophisticated microscope in a glowing blue medical research laboratory.",
+              "search_queries": [
+                "laboratory blood cell testing",
+                "scientist microscope research video",
+                "human blood cell analysis lab"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Getty Images"
+              ],
+              "fallback_queries": [
+                "lab microscope video",
+                "blood testing science"
+              ],
+              "motion": "Zoom In",
+              "overlay_text": "मानव रक्त कोशिकाओं पर परीक्षण",
+              "image_prompt": "Vertical 9:16 medium shot of a researcher looking intently through a sophisticated laboratory microscope in a glowing blue medical research facility. The foreground shows the polished metallic body of the microscope, the midground features the focused scientist, and the background displays advanced laboratory equipment and softly illuminated glass partitions. Even diffuse lighting illuminates matte surfaces using a restrained palette of deep blue and gray. No text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s7_shot2",
+              "script_text": "और प्राथमिक टी कोशिकाओं में न्यूनतम प्रतिरक्षा प्रतिक्रिया उत्पन्न करते हैं।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Microscopic image of T cells showing calm immunological response with zero inflammation markers.",
+              "search_queries": [
+                "t cells low immune response",
+                "primary t cells microscope view",
+                "immunology cell test graphic"
+              ],
+              "preferred_sources": [
+                "Unsplash",
+                "Pexels"
+              ],
+              "fallback_queries": [
+                "t cells microscope image",
+                "immune cell graphic"
+              ],
+              "motion": "Pan Right",
+              "overlay_text": "न्यूनतम प्रतिरक्षा प्रतिक्रिया",
+              "image_prompt": "Vertical 9:16 microscopic image of human T cells showing a calm immunological response with zero inflammation markers. The foreground displays healthy rounded T cell membranes, the midground shows clean cellular interaction surfaces without activation clusters, and the background is a clear extracellular fluid. Even diffuse lighting highlights matte cell surfaces in a restrained palette of soft blue, gray, and muted teal. No text or watermarks. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "laboratory blood cell testing",
+          "alternate_search_queries": [
+            "scientist microscope research video",
+            "human blood cell analysis lab"
+          ]
+        },
+        {
+          "scene_no": 8,
+          "narration_excerpt": "स्तनधारी कोशिकाओं पर किए गए परीक्षणों में इस तकनीक ने खुराक के अनुसार प्रोटीन के उत्पादन को सफलतापूर्वक प्रेरित किया है।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&auto=format&fit=crop&q=60",
+          "shots": [
+            {
+              "shot_id": "s8_shot1",
+              "script_text": "स्तनधारी कोशिकाओं पर किए गए परीक्षणों में इस तकनीक ने",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Mammalian cells multiplying and glowing under confocal microscope fluorescence lighting.",
+              "search_queries": [
+                "mammalian cells fluorescence microscope",
+                "cell culture laboratory testing",
+                "cellular growth fluorescence video"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pond5"
+              ],
+              "fallback_queries": [
+                "mammalian cells video",
+                "cell culture lab"
+              ],
+              "motion": "Rotate",
+              "overlay_text": "स्तनधारी कोशिकाओं पर परीक्षण",
+              "image_prompt": "Vertical 9:16 close-up view of mammalian cells multiplying and glowing gently under confocal microscope fluorescence lighting. The foreground features dividing cell membranes during mitosis, the midground shows healthy adjacent cells, and the background presents a dark cellular growth medium. Even diffuse lighting illuminates the matte cellular structures using a restrained color palette of deep blue, soft purple, and gray. Absolutely no text or numbers. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s8_shot2",
+              "script_text": "खुराक के अनुसार प्रोटीन के उत्पादन को सफलतापूर्वक प्रेरित किया है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Graph and molecular indicators showing dose-dependent protein expression levels rising accurately.",
+              "search_queries": [
+                "dose dependent protein expression chart",
+                "protein production graph scientific",
+                "biochemical assay results visual"
+              ],
+              "preferred_sources": [
+                "Unsplash",
+                "Pixabay"
+              ],
+              "fallback_queries": [
+                "science graph image",
+                "protein level chart"
+              ],
+              "motion": "Zoom Out",
+              "overlay_text": "खुराक के अनुसार प्रोटीन उत्पादन",
+              "image_prompt": "Vertical 9:16 isometric educational diagram showing dose-dependent protein expression levels rising accurately. The foreground features clean geometric base platforms, the midground displays rising 3D molecular expression bars and concentration curves, and the background is a solid matte dark gray wall. Even diffuse lighting casts soft shadows across matte surfaces in a restrained palette of teal, gray, and dark blue. No text or numerical labels. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "mammalian cells fluorescence microscope",
+          "alternate_search_queries": [
+            "cell culture laboratory testing",
+            "cellular growth fluorescence video"
+          ]
+        },
+        {
+          "scene_no": 9,
+          "narration_excerpt": "हालांकि इस प्रणाली को पूरी तरह से इंसानी इलाज में उतारने से पहले इसके सुरक्षा और प्रभावकारिता के लंबे नैदानिक परीक्षण होना अभी बाकी है।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=800&auto=format&fit=crop&q=60",
+          "shots": [
+            {
+              "shot_id": "s9_shot1",
+              "script_text": "हालांकि इस प्रणाली को पूरी तरह से इंसानी इलाज में उतारने से पहले",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Clinical trial medical research facility with doctors analyzing patient safety data on holographic screens.",
+              "search_queries": [
+                "clinical trials medical research facility",
+                "human clinical testing safety data",
+                "medical trial holographic screen"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Getty Images"
+              ],
+              "fallback_queries": [
+                "clinical trial video",
+                "medical research team"
+              ],
+              "motion": "Pan Left",
+              "overlay_text": "नैदानिक परीक्षण",
+              "image_prompt": "Vertical 9:16 medium shot of a clinical trial medical research facility where doctors analyze patient safety data on large holographic screens. The foreground features a sleek research desk, the midground shows medical professionals reviewing data visualisations, and the background exhibits a clean, modern hospital research wing. Even diffuse lighting illuminates matte glass and metal surfaces with a restrained palette of blue and gray. No text or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s9_shot2",
+              "script_text": "इसके सुरक्षा और प्रभावकारिता के लंबे नैदानिक परीक्षण होना अभी बाकी है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Document showing clinical trial safety protocol and efficacy checkpoints in a modern hospital setting.",
+              "search_queries": [
+                "clinical trial safety protocol document",
+                "medical safety and efficacy check",
+                "clinical research documentation"
+              ],
+              "preferred_sources": [
+                "Unsplash",
+                "Pexels"
+              ],
+              "fallback_queries": [
+                "medical document image",
+                "clinical trial checklist"
+              ],
+              "motion": "Zoom In",
+              "overlay_text": "सुरक्षा और प्रभावकारिता परीक्षण",
+              "image_prompt": "Vertical 9:16 close-up 3D illustrative scene of a standardized clinical trial protocol document resting on a clean laboratory table, surrounded by subtle molecular safety checkpoints. The foreground shows the textured paper surface of the protocol document, the midground features glowing verification markers, and the background shows a softly blurred research lab. Even diffuse lighting highlights matte surfaces using a restrained palette of slate gray, navy blue, and soft teal. No text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "clinical trials medical research facility",
+          "alternate_search_queries": [
+            "human clinical testing safety data",
+            "medical trial holographic screen"
+          ]
+        },
+        {
+          "scene_no": 10,
+          "narration_excerpt": "फिर भी यह प्रारंभिक शोध आनुवंशिक चिकित्सा के क्षेत्र में एक सुरक्षित और सटीक नियंत्रण की उम्मीद जगाता है।",
+          "article_screenshot_collage": "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&auto=format&fit=crop&q=60",
+          "shots": [
+            {
+              "shot_id": "s10_shot1",
+              "script_text": "फिर भी यह प्रारंभिक शोध आनुवंशिक चिकित्सा के क्षेत्र में",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Hopeful futuristic biomedical laboratory glowing with golden and blue light, signifying breakthrough genetic medicine.",
+              "search_queries": [
+                "genetic medicine breakthrough glowing",
+                "future genetic therapy lab",
+                "biomedical science success concept"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pond5"
+              ],
+              "fallback_queries": [
+                "medical breakthrough video",
+                "genetic science glowing lab"
+              ],
+              "motion": "Zoom Out",
+              "overlay_text": "आनुवंशिक चिकित्सा में उम्मीद",
+              "image_prompt": "Vertical 9:16 wide shot of a hopeful futuristic biomedical laboratory glowing with soft golden and blue light, signifying a breakthrough in genetic medicine. The foreground features polished lab countertops, the midground shows advanced gene-editing equipment and glowing molecular models, and the background displays a clean architectural research hall. Even diffuse lighting creates a warm, optimistic atmosphere with a restrained palette of gold, blue, and gray. No text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s10_shot2",
+              "script_text": "एक सुरक्षित और सटीक नियंत्रण की उम्मीद जगाता है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Close up of a researcher smiling with confidence in a state-of-the-art gene therapy research center.",
+              "search_queries": [
+                "confident scientist smiling lab",
+                "gene therapy success researcher",
+                "medical science hope concept"
+              ],
+              "preferred_sources": [
+                "Unsplash",
+                "Pixabay"
+              ],
+              "fallback_queries": [
+                "scientist smiling image",
+                "research success photo"
+              ],
+              "motion": "Pan Right",
+              "overlay_text": "सुरक्षित और सटीक नियंत्रण",
+              "image_prompt": "Vertical 9:16 close-up shot of a lead researcher smiling with confidence in a state-of-the-art gene therapy research center. The foreground shows the researcher from the chest up with a calm, reassuring expression, the midground features subtle laboratory shelving, and the background is softly out of focus. Even diffuse lighting illuminates matte clothing and skin tones with a restrained palette of natural tones, deep blue, and gray. Absolutely no text or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "genetic medicine breakthrough glowing",
+          "alternate_search_queries": [
+            "future genetic therapy lab",
+            "biomedical science success concept"
+          ]
+        }
+      ],
+      "image_search_queries": [
+        "dissolving pill cellular background",
+        "future medical treatment tech",
+        "cell cytoplasm microscopic view",
+        "safe protein synthesis cytosol",
+        "suppressor rna molecular structure",
+        "full length protein synthesis cell",
+        "t cells low immune response",
+        "dose dependent protein expression chart",
+        "clinical trial safety protocol document",
+        "confident scientist smiling lab"
+      ],
+      "video_search_queries": [
+        "oral gene therapy pill lab",
+        "dna code expansion animation",
+        "mitochondria inside cell animation",
+        "genetic engineering laboratory scientists",
+        "aminoacyl trna synthetase 3d animation",
+        "noncanonical amino acid cell entry",
+        "laboratory blood cell testing",
+        "mammalian cells fluorescence microscope",
+        "clinical trials medical research facility",
+        "genetic medicine breakthrough glowing"
+      ],
+      "fallback_search_queries": [],
+      "model_used": "gemini-3.5-flash-lite",
+      "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Maintain consistent scale and scientific visual language across all shots, featuring clean 3D molecular models, distinct color-coded organelles, and realistic biomedical laboratory aesthetics with matte finishes and soft volumetric lighting.",
+      "prompt_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "SARS-CoV-2 maturation driven by a mechano-active nucleocapsid–RNA condensate | Nature",
+        "url": "https://www.nature.com/articles/s41586-026-11420-8",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "SARS-CoV-2 maturation driven by a mechano-active nucleocapsid–RNA condensate | Nature\n\n- Article\n- Published: 23 December 2026\n\n# SARS-CoV-2 maturation driven by a mechano-active nucleocapsid–RNA condensate\n\n- Rini Ravindran ORCID: orcid.org/0000-0002-2581-5164<sup>1</sup><sup> na1</sup>, \n- Benjamin Guérin<sup>2</sup><sup> na1</sup>, \n- Ahmad Mahmood<sup>3</sup>, \n- Sherry See Wai Leung<sup>1</sup>, \n- Haytham M. Wahba ORCID: orcid.org/0000-0003-4426-1395<sup>1, 4</sup>, \n- Pierre Dagenais ORCID: orcid.org/0000-0002-6003-6676<sup>1</sup>, \n- Kaushal Baid<sup>5</sup>, \n- Sauhard Shrivastava ORCID: orcid.org/0000-0002-8747-0368<sup>5, 6</sup>, \n- Arkadeb Bhuinya<sup>5, 6</sup>, \n- Sydney Williams ORCID: orcid.org/0009-0000-9615-8811<sup>1</sup>, \n- Alisa Sandolache ORCID: orcid.org/0009-0001-7746-3359<sup>1</sup>, \n- Pascale Legault ORCID: orcid.org/0000-0003-1782-5204<sup>1, 7</sup>, \n- James G. Omichinski ORCID: orcid.org/0000-0002-3543-1914<sup>1</sup>, \n- Arinjay Banerjee ORCID: orcid.org/0000-0002-2821-8357<sup>5, 6, 8, 9, 10</sup>, \n- Paul W. Wiseman ORCID: orcid.org/0000-0002-5732-2858<sup>3, 11</sup>, \n- Adam G. Hendricks ORCID: orcid.org/0000-0003-3635-1577<sup>2</sup> & \n- …\n- Stephen W. Michnick ORCID: orcid.org/0000-0002-9366-6762<sup>1</sup>\n\n## Abstract\n\nThe nucleocapsid (N) protein—the core component of the SARS-CoV-2 virus—binds to the 30-kb viral genomic RNA (vgRNA) to form ribonucleoprotein assemblies that are packaged into membrane-enclosed virions of approximately 100 nm. In addition to viral assembly, the N protein performs other functions, including rol"
+      },
+      {
+        "title": "RNA-templated gene synthesis converges on membrane depolarization for antiviral defense: Cell",
+        "url": "https://www.cell.com/cell/fulltext/S0092-8674(26)01449-2?rss=yes",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "RNA-templated gene synthesis converges on membrane depolarization for antiviral defense: Cell\n\n# RNA-templated gene synthesis converges on membrane depolarization for antiviral defense\n\nMurat Buyukyoruk<sup>1, 2</sup> ∙ Royce A. Wilkinson<sup>1, 2</sup> ∙ Timothy Scott<sup>1</sup> ∙ … ∙ Shishir Pandey<sup>1</sup> ∙ Gavin Jones<sup>1</sup> ∙ Tyler K. Nygaard<sup>1</sup> ∙ Steven Deluca<sup>1</sup> ∙ Blake Wiedenheft<sup>1, 3</sup> Send email to [email protected] (bwiedenheft@gmail.com) … Show more Show less\n\nAffiliations & Notes\n\n1 Department of Microbiology and Cell Biology, Montana State University, Bozeman, MT, 59717, USA\n\n2\n\nThese authors contributed equally\n\n3\n\nLead contact\n\nArticle Info\n\nPublication History:\n\nReceived August 13, 2026; Revised October 15, 2026; Accepted November 24, 2026; Published online December 23, 2026\n\nDOI: 10.1016/j.cell.2026.11.034 External Link Also available on ScienceDirect External Link\n\nCopyright: © 2026 The Author(s). Published by Elsevier Inc.\n\nUser License: Creative Commons Attribution – NonCommercial – NoDerivs (CC BY-NC-ND 4.0) | Elsevier's open access license policy\n\n## Highlights\n\nDRT2 systems encode a diverse class of NEO proteins absent from chromosomal DNA\n\nNEO proteins diversify extensively within and across the DRT2 phylogeny\n\nDiverse NEOs converge on membrane localization and depolarization\n\nNEO-driven depolarization rapidly depletes NTPs and arrests growth\n\n## Summary\n\nDefense-associated reverse transcriptase 2 (DRT2) uses rolling-circle reverse transcription to synthesize protein-coding genes from a non-coding RNA template, re"
+      },
+      {
+        "title": "Methylome-derived m6-dAMP triggers nucleotide-depleting PUA-Cal+HAD filaments for phage defense | Science",
+        "url": "https://www.science.org/doi/abs/10.1126/science.aeg3532",
+        "published_date": "2026-12-24T00:00:00.000Z",
+        "text": "Methylome-derived m6-dAMP triggers nucleotide-depleting PUA-Cal+HAD filaments for phage defense | Science\n\n# Methylome-derived m<sup>6</sup>-dAMP triggers nucleotide-depleting PUA-Cal+HAD filaments for phage defense\n\nZhiying Zhang https://orcid.org/0000-0002-5690-9796, Yi Wu https://orcid.org/0000-0001-5965-0399, [...] , Yan-Jiun Lee, Gianlucca G. Nicastro https://orcid.org/0000-0002-3133-2441, [...] , Arpita Chakravarti https://orcid.org/0009-0009-3267-8450, Hui Fang https://orcid.org/0009-0005-6160-059X, Daniela Taverner https://orcid.org/0009-0005-2647-6941, Chengliang Liu https://orcid.org/0000-0002-7322-8589, James A. Milton https://orcid.org/0000-0003-4245-5532, [...] , Matthew J. Cooper https://orcid.org/0000-0002-2130-2759, Peter R. Weigele https://orcid.org/0000-0003-3696-4541, L. Aravind https://orcid.org/0000-0003-0771-253X, Dinshaw J. Patel https://orcid.org/0000-0002-9779-7778, and Franklin L. Nobrega https://orcid.org/0000-0002-8238-1083+11 authors +9 authors +4 authors fewer Authors Info & Affiliations\n\nScience 24 Dec 2026 Vol 394, Issue 6831\n\n## Editor’s summary\n\nSome viruses that infect bacteria break down bacterial DNA to recycle its components into new viral genomes. However, this strategy can also expose them. Zhang et al. showed that DNA degradation releases a chemically modified building block that activates a bacterial immune system. In response, proteins assemble into long filaments, activating two enzymes that deplete the nucleotides needed for viral replication. Virus production stops, but the infected bacterium also stops growing. In turn, the vir"
+      },
+      {
+        "title": "Discovery and functional characterization of SARS-CoV-2 Nsp3-N heterotetramer enable de novo design of antiviral peptides | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-81303-z",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Discovery and functional characterization of SARS-CoV-2 Nsp3-N heterotetramer enable de novo design of antiviral peptides | Nature Communications\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# Discovery and functional characterization of SARS-CoV-2 Nsp3-N heterotetramer enable de novo design of antiviral peptides\n\n- Xincheng Ni ORCID: orcid.org/0000-0002-9723-4756<sup>1, 2</sup><sup> na1</sup>, \n- Peilin Ruan<sup>1, 3</sup><sup> na1</sup>, \n- Yichen Wei ORCID: orcid.org/0009-0002-5463-8723<sup>4</sup><sup> na1</sup>, \n- Jintao Liu<sup>5</sup><sup> na1</sup>, \n- Cong Liu ORCID: orcid.org/0000-0003-3425-6672<sup>6, 7</sup>, \n- Yu Chen ORCID: orcid.org/0000-0003-1300-4652<sup>3, 5</sup>, \n- Jiaojiao Hu<sup>6</sup> & \n- …\n- Jian Lei ORCID: orcid.org/0000-0001-9326-0554<sup>1</sup>\n\n## Abstract\n\nCoronavirus non-structural protein 3 (Nsp3) interacts with nucleocapsid (N) protein to facilitate viral replication; however, the structural and functional basis of Nsp3-N interactions remains limited, and both inhibitor design and antiviral evaluation targeting this interface are unexplored. Here, we demonstrate that ubiquitin-like domain 1 (Ubl1), a critical domain of Nsp3 mediating interaction with N, is essential for SARS-CoV-2 replicon replication, and its deletion substantially abolishes replicon activity. Subsequently, the structure of SARS-CoV-2 Ubl1 in complex with N<sub>LC</sub> (the LKR-CTD region of N protein) is reported. Two Ubl1 molecules interacting with one N<sub>LC</sub> homodimer constitute a stable heterotetramer. The critical residues mediating the Ubl1-N<"
+      },
+      {
+        "title": "Repurposing human mitochondrial translation components enables oral control of gene and cell therapies via a noncanonical amino acid.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43233283/",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "# Repurposing human mitochondrial translation components enables oral control of gene and cell therapies via a noncanonical amino acid.\n\nPMID 43233283. Science translational medicine, 18(881):eaeb6273. Published 2026-12-23.\n\n## Details\n\n- Journal: Science translational medicine\n- Publication Date: 2026-12-23\n- PMID: 43233283 (https://pubmed.ncbi.nlm.nih.gov/43233283/)\n- DOI: https://doi.org/10.1126/scitranslmed.aeb6273\n- Status: MEDLINE\n- Publication types: Journal Article\n\n## Authors\n\nXuewen Qin, Yi Zuo, Yang Zhou, Xue Wang, Handan Yan, Fangdi Yang, Yingao Gao, Jiawei Zhao, Dan Wu, Yujia Huang, Haifeng Ye, Tao Liu\n\n## Abstract\n\nOrthogonal, externally controllable gene and cell therapy systems based on human-derived components are desired to enable precise and safe regulation. Here, we developed a human-derived genetic code expansion (hGCE) system for oral control of gene and cell therapies using a noncanonical amino acid (ncAA). Exploiting the evolutionary differences between mitochondrial and cytosolic translation, we repurposed human mitochondrial translation components to function in the cytosol without disrupting endogenous protein synthesis. The system combines an engineered mitochondrial aminoacyl-transfer RNA (tRNA) synthetase with a suppressor tRNA to read through an introduced stop codon and enable full-length protein synthesis in response to the ncAA. The hGCE components exhibited minimal immunogenicity in assays using human peripheral blood mononuclear cells and primary T cells. In mammalian cells, the hGCE system induced dose-dependent protein expression upon a"
+      },
+      {
+        "title": "Locking RNA-binding proteins using macrocyclic peptides as a strategy for antibiotic development | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-81100-8",
+        "published_date": "2026-12-22T00:00:00.000Z",
+        "text": "Locking RNA-binding proteins using macrocyclic peptides as a strategy for antibiotic development | Nature Communications\n\n- Article\n- Open access\n- Published: 22 December 2026\n\n# Locking RNA-binding proteins using macrocyclic peptides as a strategy for antibiotic development\n\n- Madeline S. McRae ORCID: orcid.org/0000-0002-6746-6265<sup>1</sup>, \n- Patrick W. Carlos<sup>2</sup>, \n- Toby Passioura<sup>2</sup>, \n- Jasmine Webb ORCID: orcid.org/0009-0007-2423-4513<sup>1</sup>, \n- Jameel Abduljalil<sup>1</sup>, \n- Nicolas Z. Y. Cheah ORCID: orcid.org/0009-0003-6171-5907<sup>1</sup>, \n- Jennifer Zhao<sup>1</sup>, \n- Anthony P. Duff<sup>3</sup>, \n- Alanah G. Eisenhuth ORCID: orcid.org/0000-0002-4313-5680<sup>4</sup>, \n- Matthew T. Doyle ORCID: orcid.org/0000-0002-1876-1209<sup>4</sup>, \n- Richard J. Payne ORCID: orcid.org/0000-0002-3618-9226<sup>2</sup>, \n- Ann H. Kwan ORCID: orcid.org/0000-0002-1506-2226<sup>1, 5</sup> & \n- …\n- Sandro F. Ataide ORCID: orcid.org/0000-0003-1807-5708<sup>1</sup>\n\n## Abstract\n\nRNA-binding proteins (RBPs) regulate RNA metabolism and are implicated in diseases across all domains of life. Their therapeutic potential remains underexploited due to the difficulty of inhibiting their extended RNA-binding domains (RBDs) with small molecules. FtsY, a conserved bacterial RBP essential for the signal recognition particle (SRP) pathway, is a promising antibiotic target, though previous inhibitors showed only weak affinity. Here, we report the discovery of a macrocyclic peptide, P3K, identified via a mRNA display screen of cyclic peptides. P3K binds a cryptic sit"
+      },
+      {
+        "title": "Seasonal and vitamin D3-mediated methylome reprogramming of peripheral immune cells and viral responses | PNAS",
+        "url": "https://www.pnas.org/doi/10.1073/pnas.2620943123",
+        "published_date": "2026-12-22T00:00:00.000Z",
+        "text": "Seasonal and vitamin D3-mediated methylome reprogramming of peripheral immune cells and viral responses | PNAS\n\n# Seasonal and vitamin D<sub>3</sub>-mediated methylome reprogramming of peripheral immune cells and viral responses\n\nAbhimanyu https://orcid.org/0000-0001-7888-8722 abhimanyua@uchicago.edu, François Lefebvre, Elisa Nemes https://orcid.org/0000-0003-1662-4961, +2 , Nina G. Jablonski https://orcid.org/0000-0001-7644-874X ngj2@psu.edu, Robert J. Wilkinson, and Anna K. Coussens https://orcid.org/0000-0002-7086-2621 anna.coussens@uct.ac.za -2 Authors Info & Affiliations\n\nContributed by Nina G. Jablonski; received July 1, 2026; accepted November 6, 2026; reviewed by Boris Novakovic and Berta Rodés\n\nDecember 22, 2026 123 (52) e2620943123 https://doi.org/10.1073/pnas.2620943123\n\n## Significance\n\nSeasonal variation in infectious disease burden is well-recognized but poorly understood. Immune cell programming, influenced by DNA methylation upstream of gene expression, may contribute to increased vulnerability to infections in winter. Here, we show the peripheral blood immune methylome undergoes seasonal remodeling, with a component of winter-associated methylation changes, occurring during temporal vitamin D deficiency, reverting to summer-like patterns following 6-wk high-dose vitamin D<sub>3</sub> supplementation. Most notably, genes similarly methylated in summer and by vitamin D<sub>3</sub> have seasonal transcriptional patterns and are involved in broad immune cell processes including cellular stress, metabolism, and host–virus interactions. Together, these findings p"
+      },
+      {
+        "title": "Polygenic risk for schizophrenia is associated with alternative polyadenylation as a molecular mechanism contributing to synaptic impairment | Nature Genetics",
+        "url": "https://www.nature.com/articles/s41588-026-02878-3",
+        "published_date": "2026-12-21T00:00:00.000Z",
+        "text": "Polygenic risk for schizophrenia is associated with alternative polyadenylation as a molecular mechanism contributing to synaptic impairment | Nature Genetics\n\n- Article\n- Open access\n- Published: 21 December 2026\n\n# Polygenic risk for schizophrenia is associated with alternative polyadenylation as a molecular mechanism contributing to synaptic impairment\n\n- Florian J. Raabe ORCID: orcid.org/0000-0001-8538-0783<sup>1, 2, 3</sup><sup> na1</sup>, \n- Alessia Atella<sup>4, 5</sup><sup> na1</sup>, \n- Anna Hausruckinger ORCID: orcid.org/0009-0000-0814-2386<sup>1, 4</sup><sup> na1</sup>, \n- Miriam Gagliardi<sup>4, 5</sup><sup> na1</sup>, \n- Valeria Almeida<sup>4, 5, 6</sup><sup> na1</sup>, \n- Ruhel Ahmad<sup>1, 7</sup>, \n- Sabrina Galinski<sup>2, 8</sup>, \n- Tengjia Jiang ORCID: orcid.org/0000-0002-7354-2199<sup>9</sup>, \n- Anke Hoffmann<sup>7</sup>, \n- Liesa Weigert<sup>1</sup>, \n- Christin Struffert ORCID: orcid.org/0009-0008-8122-2698<sup>4, 5</sup>, \n- Christine K. Rummel ORCID: orcid.org/0000-0002-0146-0370<sup>1, 3</sup>, \n- Georgii Dolgalev<sup>4, 5</sup>, \n- Ruofan Li<sup>2</sup>, \n- Vanessa Murek<sup>1</sup>, \n- Lucia Trastulla ORCID: orcid.org/0000-0001-8749-475X<sup>1</sup>, \n- Laura T. Jiménez-Barrón<sup>1, 3</sup>, \n- Susanne Maidl<sup>1</sup>, \n- Danusa Menegaz<sup>9</sup>, \n- Barbara Hauger<sup>9</sup>, \n- Eva-Maria Wagner<sup>9</sup>, \n- Nadia Gabellini<sup>2</sup>, \n- Sara Riccardo<sup>10</sup>, \n- Beate Kauschat<sup>2</sup>, \n- Marcella Cesana<sup>11, 12</sup>, \n- Sergi Papiol ORCID: orcid.org/0000-0001-9366-8728<sup>2, 9, 13</sup>, \n- Vincenza Sportelli<sup>7</s"
+      },
+      {
+        "title": "Label-free optical differentiation of single diffusing amino acids at picomolar concentrations | Nature Nanotechnology",
+        "url": "https://www.nature.com/articles/s41565-026-02364-1",
+        "published_date": "2026-12-21T00:00:00.000Z",
+        "text": "Label-free optical differentiation of single diffusing amino acids at picomolar concentrations | Nature Nanotechnology\n\n- Article\n- Open access\n- Published: 21 December 2026\n\n# Label-free optical differentiation of single diffusing amino acids at picomolar concentrations\n\n- Julia K. Rasch ORCID: orcid.org/0009-0004-6556-6272<sup>1</sup>, \n- Anna L. Clayborn<sup>1</sup>, \n- Daniel Sole-Barber<sup>1</sup>, \n- Carlos A. Saavedra ORCID: orcid.org/0000-0003-3165-9521<sup>1</sup>, \n- Sushu Wan ORCID: orcid.org/0000-0001-8666-9255<sup>1</sup>, \n- Alex J. Fairhall ORCID: orcid.org/0009-0007-5657-7027<sup>1</sup>, \n- Frank Hu<sup>2</sup>, \n- Jeffrey Bartz ORCID: orcid.org/0000-0002-6842-4120<sup>1</sup>, \n- Yulia Elsner<sup>1</sup>, \n- Anders J. Bergsten ORCID: orcid.org/0009-0009-3084-2376<sup>1</sup>, \n- Z. Donte’ Young<sup>1</sup>, \n- Itzel D. Ruiz Barrera<sup>1</sup>, \n- T. H. Kendrixe Mone<sup>1</sup>, \n- Nasrin Asgari<sup>1</sup>, \n- Thomas E. Markland<sup>2</sup> & \n- …\n- Randall H. Goldsmith ORCID: orcid.org/0000-0001-9083-8592<sup>1</sup>\n\n## Abstract\n\nDirect identification of single amino acids is a major goal for next-generation single-molecule protein sequencing. Here we show that locked high-finesse fibre-based Fabry–Pérot microcavities enable label-free detection at the single-amino-acid limit, including glycine. By exploiting enhanced light–matter interactions and tunable cavity sensitivity, we demonstrate that distinct amino acids be differentially detected, arising from molecule-specific optical and thermal perturbations, enabling their discrimination at picomolar c"
+      },
+      {
+        "title": "Monocyte lineage expansion is associated with transcriptomic individuality in genetically identical armadillos | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-81377-9",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Monocyte lineage expansion is associated with transcriptomic individuality in genetically identical armadillos | Nature Communications\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# Monocyte lineage expansion is associated with transcriptomic individuality in genetically identical armadillos\n\n- Risa Karakida Kawaguchi<sup>1, 2, 3</sup><sup> na1</sup>, \n- Sara Ballouz<sup>1</sup><sup> na1</sup><sup> nAff8</sup>, \n- Maria T. Pena<sup>4</sup>, \n- Leon French ORCID: orcid.org/0000-0002-9409-4583<sup>5, 6</sup>, \n- Frank M. Knight<sup>7</sup>, \n- Linda B. Adams ORCID: orcid.org/0000-0001-6265-3531<sup>4</sup> & \n- …\n- Jesse Gillis ORCID: orcid.org/0000-0002-0936-9774<sup>5, 6</sup>\n\n## Abstract\n\nGenetic diversity shapes phenotypes, yet even genetically identical individuals differ. In nine-banded armadillo (Dasypus novemcinctus) quadruplets, it was previously shown that allele-specific expression (ASE) imbalances provide a stable molecular fingerprint of individuality among genetically identical siblings. Here, we investigate whether individuality extends beyond this allelic fingerprint to total gene expression and measurable cellular differences. We profile bulk blood transcriptomes from five cohorts of genetically identical quadruplets across three time points and find persistent gene-expression signatures that predict individual identity. Focusing on a highly variable cohort, we then perform single-cell RNA-seq and ATAC-seq. In this litter, the most stably distinct individual shows an expanded monocyte-lineage compartment with enrichment of inflammatory and differe"
+      }
+    ],
+    "excluded_recent_topics": [
+      "सुपरकंडक्टर ने तोड़ा तापमान का रिकॉर्ड | physics | https://www.nature.com/articles/s41586-026-11437-z | https://www.nature.com/articles/d41586-026-04102-y",
+      "बन्नू क्षुद्रग्रह के नमूनों में मिले जीवन के शुरुआती संकेत | asteroid bennu polyphosphates | https://www.nature.com/articles/s41550-026-03037-8 | https://www.nature.com/articles/s41586-026-11329-2",
+      "पृथ्वी जैसे रहने योग्य ग्रह की खोज | space-science | https://www.nature.com/articles/s41586-026-11395-6",
+      "कोशिकाओं की छिपी दुनिया का नक्शा बनाने वाला नया कृत्रिम बुद्धिमत्ता मॉडल | biology | https://www.nature.com/articles/d41586-026-04042-7",
+      "पानी के जमने के तापमान पर अतिचालकता | materials-science | https://www.nature.com/articles/s41586-026-11438-y | https://www.nature.com/articles/d41586-026-04102-y | https://www.nature.com/articles/d41586-026-03861-y",
+      "एआई आधारित नया मॉडल कोशिकाओं के भीतर छिपे रासायनिक संकेत करेगा मैप | artificial-intelligence | https://www.nature.com/articles/d41586-026-04042-7",
+      "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | tuberculosis-antibiotic-discovery | https://www.nature.com/news",
+      "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | seawater-electrolysis-hydrogen | https://www.nature.com/articles/s41467-026-80731-1",
+      "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | जैविक पेसमेकर और हृदय रोग उपचार | https://www.nature.com/articles/s41467-026-79370-3",
+      "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | मानव इतिहास में हाथी के शिकार और कटाई के सबसे पुराने साक्ष्य | https://www.nature.com/articles/s41586-026-11386-7",
+      "समुद्र के भीतर कंक्रीट छापने की नई तकनीक | underwater 3d concrete printing | https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/",
+      "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | क्वांटम ऊष्मागतिकी और चक्रीय क्वांटम इंजन | https://www.science.org/doi/10.1126/sciadv.aef9880",
+      "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | रीढ़ की हड्डी की चोट में सेल्यूलर रीप्रोग्रामिंग और न्यूरॉन पुनर्जनन | https://www.nature.com/articles/s41467-026-80038-1",
+      "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | क्वांटम सेंसिंग एमआरआई द्वारा अल्जाइमर मरीजों में न्यूरॉन फायरिंग की पहचान | https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/",
+      "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | मैक्रोस्कोपिक यांत्रिक दोलक में क्वांटम स्क्वीजिंग | https://www.nature.com/articles/s41567-026-03537-4",
+      "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | पेट स्कैन तकनीक द्वारा मानव शरीर में जॉम्बी कोशिकाओं की पहली बार पहचान | https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग से हॉर्मेसिस प्रभाव की खोज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना मस्तिष्क वाले जेनोबॉट्स में याददाश्त और व्यवहारिक बदलाव की खोज | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से कीटों के दिमाग पर असर और जैविक कीट नियंत्रण | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों का सीधा स्थानांतरण और स्टारशिप ट्रांसपोसॉन की खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | 3D बायोलॉजिकल न्यूरल सर्किट और जैविक कंप्यूटिंग | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणितीय ट्रैवलिंग सेल्सपर्सन समस्या को स्लाइम मोल्ड द्वारा हल करने की खोज | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और सामाजिक तनाव का शारीरिक स्वास्थ्य पर प्रभाव | https://www.nature.com/articles/s44271-026-00592-8",
+      "एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला | एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला | https://www.nature.com/articles/s41563-026-02819-9 | https://physics.cornell.edu/news/chemical-clue-leads-custom-ai-model-new-family-superconductors",
+      "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | https://www.nature.com/news",
+      "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | https://www.nature.com/articles/s41467-026-80731-1",
+      "एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता | एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता | https://arxiv.org/abs/2612.24987",
+      "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | https://www.nature.com/articles/s41467-026-79370-3",
+      "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | https://www.nature.com/articles/s41586-026-11386-7",
+      "स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क | स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क | https://link.springer.com/article/10.1007/s42835-026-03023-0",
+      "समुद्र के भीतर कंक्रीट छापने की नई तकनीक | समुद्र के भीतर कंक्रीट छापने की नई तकनीक | https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/",
+      "गेहूं प्रजनन में नई वैज्ञानिक सफलता | गेहूं प्रजनन में नई वैज्ञानिक सफलता | https://www.nature.com/articles/s41477-026-02477-4",
+      "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | https://www.science.org/doi/10.1126/sciadv.aef9880",
+      "नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल | नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल | https://www.nature.com/articles/s41586-026-11358-x",
+      "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | https://www.nature.com/articles/s41467-026-80038-1",
+      "पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट | पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट | https://www.nature.com/articles/s44172-026-00832-z",
+      "इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव | इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव | https://www.nature.com/articles/s41567-026-03508-9",
+      "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/",
+      "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | https://www.nature.com/articles/s41567-026-03537-4",
+      "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | https://www.science.org/doi/full/10.1126/sciadv.adw1292",
+      "अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | https://pmc.ncbi.nlm.nih.gov/articles/PMC13450700/",
+      "शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | https://pmc.ncbi.nlm.nih.gov/articles/PMC13850554/",
+      "खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | https://www.nature.com/articles/s41467-026-80236-x",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | https://www.nature.com/articles/s44271-026-00592-8",
+      "तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | https://www.science.org/doi/10.1126/science.aeg9760 | https://www.nature.com/articles/d41586-026-03983-3",
+      "अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | https://www.nature.com/articles/s41467-026-80657-8",
+      "जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | https://www.nature.com/articles/s41522-026-01194-2",
+      "धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | https://pure.kaist.ac.kr/en/publications/photoelectrocatalytic-plastic-upcycling-for-biocatalytic-cosub2su/",
+      "सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | https://www.nature.com/articles/s41467-026-79967-8",
+      "कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | https://www.nature.com/articles/s41928-026-01755-5",
+      "बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | https://pubmed.ncbi.nlm.nih.gov/43197851/",
+      "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | https://www.nature.com/articles/s41563-026-02805-1",
+      "मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | https://www.pnas.org/doi/full/10.1073/pnas.2610278123",
+      "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | https://www.nature.com/articles/s41467-026-81180-6",
+      "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | https://www.nature.com/articles/s41598-026-80608-9",
+      "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg",
+      "तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | https://www.nature.com/articles/s41550-026-03022-1",
+      "समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | https://www.nature.com/articles/s41467-026-79807-9",
+      "बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | https://www.nature.com/articles/s43588-026-01089-4",
+      "बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/",
+      "मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos",
+      "क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/",
+      "पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | https://www.nature.com/articles/s41467-026-80461-4",
+      "इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | https://www.nature.com/articles/s43588-026-01111-9",
+      "एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | https://www.nature.com/articles/s41592-026-03388-0",
+      "सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | https://www.nature.com/articles/s41467-026-81238-5",
+      "क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | https://pmc.ncbi.nlm.nih.gov/articles/PMC13875322/",
+      "प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | https://www.science.org/doi/10.1126/sciadv.aej6537",
+      "मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/",
+      "पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | https://www.pnas.org/doi/10.1073/pnas.2623677123",
+      "डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | https://www.nature.com/articles/s41467-026-79645-9",
+      "अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | https://www.nature.com/articles/s41467-026-81273-2",
+      "भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | https://www.nature.com/articles/s41591-026-04764-1",
+      "भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | https://www.nature.com/articles/s42003-026-11522-z",
+      "यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | https://www.nature.com/articles/s41538-026-01283-8",
+      "कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | https://sheffield.ac.uk/news/endangered-birds-thrive-nature-boosts-decades-long-new-zealand-reforestation-project",
+      "मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | https://www.science.org/doi/10.1126/sciadv.aef9614",
+      "समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient",
+      "घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | https://www.nature.com/articles/s41467-026-79627-x",
+      "क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज | क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज | https://www.nature.com/articles/s41550-026-03020-3",
+      "चक्रवात के समय लोग कैसे लेते हैं फैसले | चक्रवात के समय लोग कैसे लेते हैं फैसले | https://www.nature.com/articles/s43247-026-04288-z",
+      "टाइटन के वायुमंडल में बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया की नई खोज | टाइटन के वायुमंडल में बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया की नई खोज | https://www.science.org/doi/full/10.1126/sciadv.aec6421",
+      "दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग | दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग | https://www.nature.com/articles/s41593-026-02521-8",
+      "बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण | बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण | https://arxiv.org/abs/2612.34333",
+      "पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम | पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम | https://www.nature.com/articles/s41598-026-84643-4",
+      "नई जगहों पर कैसे काम करता है हमारा दिमाग, वैज्ञानिकों ने खोजा न्यूरॉन्स का राज | नई जगहों पर कैसे काम करता है हमारा दिमाग, वैज्ञानिकों ने खोजा न्यूरॉन्स का राज | https://www.nature.com/articles/s41467-026-81288-9",
+      "जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव | जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव | https://www.nature.com/articles/s41558-026-02824-5",
+      "क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ? | क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ? | https://www.nature.com/articles/s42256-026-01360-3",
+      "टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु | टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु | https://pmc.ncbi.nlm.nih.gov/articles/PMC13885342/",
+      "याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक | याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक | https://www.nature.com/articles/s41538-026-01315-3",
+      "राजनीतिक झुकाव कैसे बदलता है जानकारी खोजने का तरीका | राजनीतिक झुकाव कैसे बदलता है जानकारी खोजने का तरीका | https://www.nature.com/articles/s44271-026-00589-3",
+      "तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज | तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज | https://arxiv.org/abs/2612.00026",
+      "गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज | गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज | https://www.nature.com/articles/s41467-026-80393-z",
+      "प्लैज्मा ऊर्जा को सुरक्षित रखने के लिए एंटीना में फराडे शील्ड का नया डिजाइन | प्लैज्मा ऊर्जा को सुरक्षित रखने के लिए एंटीना में फराडे शील्ड का नया डिजाइन | https://arxiv.org/abs/2612.39209v1",
+      "मस्तिष्क की चोट के बाद नींद और जागने की दक्षता का नया राज | मस्तिष्क की चोट के बाद नींद और जागने की दक्षता का नया राज | https://www.nature.com/articles/s41598-026-85567-9",
+      "अंतरिक्ष की माइक्रोग्रेविटी में कैसे बदल जाती हैं मानव स्टेम कोशिकाएं | अंतरिक्ष की माइक्रोग्रेविटी में कैसे बदल जाती हैं मानव स्टेम कोशिकाएं | https://www.nature.com/articles/s42003-026-11429-9",
+      "इंसानी दिमाग की तरह खुद सोचने वाली नई एआई चिप | इंसानी दिमाग की तरह खुद सोचने वाली नई एआई चिप | https://pubmed.ncbi.nlm.nih.gov/43234963/ | https://www.dongascience.com/en/news/81564",
+      "बछड़ों में डायरिया की भविष्यवाणी: आंतों के डेटा और एआई का कमाल | बछड़ों में डायरिया की भविष्यवाणी: आंतों के डेटा और एआई का कमाल | https://www.nature.com/articles/s44433-026-00023-8",
+      "फंगस मिटाने वाले एम्फिडिनोल अणुओं का नया जैविक रहस्य | फंगस मिटाने वाले एम्फिडिनोल अणुओं का नया जैविक रहस्य | https://www.nature.com/articles/s41538-026-01284-7",
+      "मिट्टी के भीतर कैसे टिकता है कार्बन, वैज्ञानिकों ने खोजा नया राज | मिट्टी के भीतर कैसे टिकता है कार्बन, वैज्ञानिकों ने खोजा नया राज | https://www.nature.com/articles/s43247-026-04310-4",
+      "नैनो कणों में ट्यूरिंग पैटर्न से बढ़ी बिजली की चालकता | नैनो कणों में ट्यूरिंग पैटर्न से बढ़ी बिजली की चालकता | https://pubmed.ncbi.nlm.nih.gov/43234831/",
+      "शहरों की हवा में छिपा पानी का अनोखा आइसोटोपिक राज | शहरों की हवा में छिपा पानी का अनोखा आइसोटोपिक राज | https://www.nature.com/articles/s41467-026-81229-6",
+      "मल्टी-एजेंट एआई से बनी वर्चुअल कोशिका, बदलेगी जीवविज्ञान की समझ | मल्टी-एजेंट एआई से बनी वर्चुअल कोशिका, बदलेगी जीवविज्ञान की समझ | https://www.nature.com/articles/s43588-026-01102-w",
+      "सोडियम बैटरी की छिपी संरचना का राज आया सामने | सोडियम बैटरी की छिपी संरचना का राज आया सामने | https://www.nature.com/articles/s41467-026-81323-9",
+      "फॉरेंसिक जांच में ट्रेस डीएनए और गतिविधि स्तर का नया ढांचा | फॉरेंसिक जांच में ट्रेस डीएनए और गतिविधि स्तर का नया ढांचा | https://www.mdpi.com/1422-0067/27/24/11616"
+    ],
+    "selected_branch": {
+      "science_branch_id": "health_life_sciences",
+      "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+      "science_subbranch_group": "biomedical",
+      "science_subbranch": "जैव सूचना विज्ञान"
+    },
+    "model_review": {
+      "supported_findings": [
+        "SARS-CoV-2 nucleocapsid (N) protein binds to the 30-kb viral genomic RNA to form ribonucleoprotein assemblies packaged into ~100 nm virions, with N maturation driven by a mechano-active condensate (https://www.nature.com/articles/s41586-026-11420-8, 2026-12-23).",
+        "DRT2 systems encode a diverse class of NEO proteins that use rolling-circle reverse transcription to synthesize genes from non-coding RNA, converging on membrane depolarization that depletes NTPs and arrests growth for antiviral defense (https://www.cell.com/cell/fulltext/S0092-8674(26)01449-2?rss=yes, 2026-12-23).",
+        "Viral DNA degradation releases methylome-derived m6-dAMP which triggers PUA-Cal+HAD filament formation and nucleotide depletion for phage defense, stopping virus replication and bacterial growth (https://www.science.org/doi/abs/10.1126/science.aeg3532, 2026-12-24).",
+        "SARS-CoV-2 Nsp3 Ubl1 domain interacts with NLC to form a stable heterotetramer essential for replicon replication, enabling de novo antiviral peptide design (https://www.nature.com/articles/s41467-026-81303-z, 2026-12-23).",
+        "A human-derived genetic code expansion system repurposes human mitochondrial translation components to function in the cytosol, enabling oral control of gene and cell therapies via a noncanonical amino acid (https://pubmed.ncbi.nlm.nih.gov/43233283/, 2026-12-23).",
+        "Macrocyclic peptide P3K binds a cryptic site on the essential bacterial RNA-binding protein FtsY, offering a strategy for antibiotic development against extended RNA-binding domains (https://www.nature.com/articles/s41467-026-81100-8, 2026-12-22).",
+        "Peripheral blood immune methylomes undergo seasonal remodeling where winter-associated methylation patterns revert to summer-like states after 6 weeks of high-dose vitamin D3 supplementation (https://www.pnas.org/doi/10.1073/pnas.2620943123, 2026-12-22).",
+        "Polygenic risk for schizophrenia is associated with alternative polyadenylation, acting as a molecular mechanism contributing to synaptic impairment (https://www.nature.com/articles/s41588-026-02878-3, 2026-12-21).",
+        "Locked high-finesse fiber-based Fabry–Perot microcavities enable label-free optical differentiation of single diffusing amino acids, including glycine, at picomolar concentrations (https://www.nature.com/articles/s41565-026-02364-1, 2026-12-21).",
+        "In genetically identical armadillo quadruplets, persistent transcriptomic individuality and cell-type variations such as monocyte-lineage expansion occur alongside stable allele-specific expression fingerprints (https://www.nature.com/articles/s41467-026-81377-9, 2026-12-23)."
+      ],
+      "uncertain_or_unverified": [
+        "Specific in vivo efficacy and clinical translation outcomes of the newly designed antiviral peptides, macrocyclic antibiotics, and hGCE gene-therapy systems remain unverified outside of reported laboratory models."
+      ],
+      "source_quality_notes": [
+        "All supplied sources are published in peer-reviewed scientific journals (Nature, Cell, Science, PNAS, Nature Communications, Science Translational Medicine, Nature Genetics, Nature Nanotechnology) with explicit publication dates around late December 2026."
+      ],
+      "contradictions": [
+        "No explicit contradictions were found among the supplied Exa results, as they cover distinct molecular biology, structural biology, immunology, and biophysics topics."
+      ],
+      "safe_topic_angle": "Recent peer-reviewed advancements in molecular biology, viral defense mechanisms, transcriptomic individuality, and genetic regulation published in late December 2026.",
+      "model_used": "gemini-3.5-flash-lite"
+    }
+  },
+  "visual_plan": {
+    "topic": "जीन और सेल थेरेपी में नई सफलता: मानव घटकों से बनी मौखिक नियंत्रण प्रणाली",
+    "title": "जीन थेरेपी पर नियंत्रण: मानव कोशिकाओं से बनी नई मौखिक तकनीक",
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "क्या आप जानते हैं कि वैज्ञानिक अब जीन और सेल थेरेपी को केवल एक गोली या मौखिक दवा के जरिए नियंत्रित करने के करीब पहुंच गए हैं?",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&auto=format&fit=crop&q=60",
+        "shots": [
+          {
+            "shot_id": "s1_shot1",
+            "script_text": "क्या आप जानते हैं कि वैज्ञानिक अब जीन और सेल थेरेपी",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Close up of a scientist holding a transparent capsule pill in a modern biomedical laboratory setting with glowing molecular graphics.",
+            "search_queries": [
+              "oral gene therapy pill lab",
+              "biomedical scientist capsule holding",
+              "cellular therapy medicine concept"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pond5"
+            ],
+            "fallback_queries": [
+              "medical pill research video",
+              "lab scientist molecular graphics"
+            ],
+            "motion": "Zoom In",
+            "overlay_text": "जीन और सेल थेरेपी पर नियंत्रण",
+            "image_prompt": "Vertical 9:16 close-up shot of a biomedical researcher in a clean laboratory setting, holding a transparent capsule pill between thumb and index finger. In the foreground and midground, glowing molecular graphics and subtle cellular structures float in the air. The background features a softly blurred modern laboratory with matte surfaces. Even diffuse overhead lighting illuminates the scene with a restrained palette of slate gray, navy blue, and soft teal accents. No text or labels are present. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s1_shot2",
+            "script_text": "को केवल एक गोली या मौखिक दवा के जरिए नियंत्रित करने के करीब पहुंच गए हैं?",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Macro shot of colorful medical capsules dissolving near microscopic cellular structures with soft glowing blue light.",
+            "search_queries": [
+              "dissolving pill cellular background",
+              "oral medication molecular interaction",
+              "pharmaceutical pill macro view"
+            ],
+            "preferred_sources": [
+              "Unsplash",
+              "Pexels"
+            ],
+            "fallback_queries": [
+              "medicine pill close up",
+              "microscopic cellular structure"
+            ],
+            "motion": "Pan Right",
+            "overlay_text": "मौखिक दवा से नियंत्रण",
+            "image_prompt": "Vertical 9:16 macro shot of colorful medical capsules dissolving near microscopic cellular structures inside a fluid medium. The foreground shows capsule membranes breaking down, while the midground reveals intricate cellular walls and organelles. The background consists of a clean, softly illuminated biological matrix. Even diffuse lighting highlights the matte textures of the cells and capsule debris using a restrained color palette of deep blue, white, and muted orange. No text or markings are visible. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "oral gene therapy pill lab",
+        "alternate_search_queries": [
+          "biomedical scientist capsule holding",
+          "cellular therapy medicine concept"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "हाल ही में चिकित्सा विज्ञान से जुड़े शोधकर्ताओं ने एक ऐसी मानव-आधारित आनुवंशिक कोड विस्तार प्रणाली विकसित की है जो भविष्य में उपचार के तरीकों को पूरी तरह बदल सकती है।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1507668077129-56e32842fceb?w=800&auto=format&fit=crop&q=60",
+        "shots": [
+          {
+            "shot_id": "s2_shot1",
+            "script_text": "हाल ही में चिकित्सा विज्ञान से जुड़े शोधकर्ताओं ने एक ऐसी मानव-आधारित आनुवंशिक कोड विस्तार प्रणाली विकसित की है",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Advanced DNA double helix rotating with glowing genetic code letters and digital data stream in a research laboratory.",
+            "search_queries": [
+              "dna code expansion animation",
+              "genetic code digital strand",
+              "human genetic research visual"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Getty Images"
+            ],
+            "fallback_queries": [
+              "rotating dna helix",
+              "genetic system animation"
+            ],
+            "motion": "Rotate",
+            "overlay_text": "आनुवंशिक कोड विस्तार प्रणाली",
+            "image_prompt": "Vertical 9:16 medium shot of an advanced DNA double helix rotating smoothly in the center of a research laboratory. The foreground features subtle floating data particles, the midground highlights the detailed double-stranded DNA structure with glowing genetic code representations, and the background shows a dark matte laboratory wall with faint technical equipment. Even diffuse lighting casts soft shadows across the molecular surfaces, rendered in a restrained palette of teal, gray, and dark blue. Absolutely no text or letters. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s2_shot2",
+            "script_text": "जो भविष्य में उपचार के तरीकों को पूरी तरह बदल सकती है।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Futuristic medical treatment interface showing glowing human biological models and cellular pathways.",
+            "search_queries": [
+              "future medical treatment tech",
+              "biotechnology digital interface",
+              "cellular therapy innovation"
+            ],
+            "preferred_sources": [
+              "Unsplash",
+              "Pixabay"
+            ],
+            "fallback_queries": [
+              "futuristic medicine graphic",
+              "biotech innovation concept"
+            ],
+            "motion": "Zoom Out",
+            "overlay_text": "उपचार के नए तरीके",
+            "image_prompt": "Vertical 9:16 wide shot of a futuristic medical treatment interface displaying glowing human biological models and cellular pathways suspended in space. The foreground has a clean glass desk surface, the midground features the transparent holographic biological model showing internal pathways, and the background is a minimalist biomedical research facility. Even diffuse lighting illuminates the matte metallic and glass surfaces with a restrained palette of cool blues and slate grays. No text, numbers, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "dna code expansion animation",
+        "alternate_search_queries": [
+          "genetic code digital strand",
+          "human genetic research visual"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "इस नई तकनीक का मुख्य आधार हमारी कोशिकाओं के भीतर मौजूद माइटोकॉन्ड्रिया और कोशिका द्रव्य के बीच का विकास संबंधी अंतर है।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1576086213369-97a306d36557?w=800&auto=format&fit=crop&q=60",
+        "shots": [
+          {
+            "shot_id": "s3_shot1",
+            "script_text": "इस नई तकनीक का मुख्य आधार हमारी कोशिकाओं के भीतर मौजूद माइटोकॉन्ड्रिया",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Detailed 3D animation of mitochondria inside a human cell showing energy production and inner membrane structure.",
+            "search_queries": [
+              "mitochondria inside cell animation",
+              "cell cytoplasm mitochondrial structure",
+              "biological cell power plant"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pond5"
+            ],
+            "fallback_queries": [
+              "mitochondria 3d model",
+              "cell interior animation"
+            ],
+            "motion": "Pan Left",
+            "overlay_text": "कोशिकाओं के भीतर माइटोकॉन्ड्रिया",
+            "image_prompt": "Vertical 9:16 close-up 3D cutaway animation of mitochondria inside a human cell, clearly showing energy production sites and folded inner membrane structures. The foreground displays the outer cell membrane cross-section, the midground features the detailed mitochondrion with distinct cristae, and the background shows surrounding cytoplasm matrix. Even diffuse explanatory lighting highlights the matte biological textures using a restrained palette of deep purple, soft blue, and gray. No text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s3_shot2",
+            "script_text": "और कोशिका द्रव्य के बीच का विकास संबंधी अंतर है।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Microscopic visualization highlighting cytoplasm fluid surrounding cell organelles with contrasting neon indicators.",
+            "search_queries": [
+              "cell cytoplasm microscopic view",
+              "cytosol and mitochondria difference",
+              "cellular organelle biology"
+            ],
+            "preferred_sources": [
+              "Unsplash",
+              "Pexels"
+            ],
+            "fallback_queries": [
+              "cytoplasm microscopic image",
+              "cell biology graphic"
+            ],
+            "motion": "Zoom In",
+            "overlay_text": "कोशिका द्रव्य और माइटोकॉन्ड्रिया",
+            "image_prompt": "Vertical 9:16 microscopic visualization highlighting cytoplasm fluid surrounding cell organelles with contrasting neon indicators. The foreground shows dense cytoskeletal filaments, the midground features various cellular organelles suspended in the cytosol fluid, and the background fades into a deep cellular matrix. Even diffuse lighting emphasizes the matte surfaces of the structural components in a restrained palette of dark teal, gray, and subtle blue highlights. No text or numbers. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "mitochondria inside cell animation",
+        "alternate_search_queries": [
+          "cell cytoplasm mitochondrial structure",
+          "biological cell power plant"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "वैज्ञानिकों ने मानव माइटोकॉन्ड्रिया के अनुवाद घटकों को नए सिरे से तैयार किया है ताकि वे बिना किसी दुष्प्रभाव के कोशिका द्रव्य के भीतर भी काम कर सकें।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=800&auto=format&fit=crop&q=60",
+        "shots": [
+          {
+            "shot_id": "s4_shot1",
+            "script_text": "वैज्ञानिकों ने मानव माइटोकॉन्ड्रिया के अनुवाद घटकों को नए सिरे से तैयार किया है",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Scientists working with advanced genetic engineering tools and molecular models on glowing transparent computer screens.",
+            "search_queries": [
+              "genetic engineering laboratory scientists",
+              "mitochondrial translation components",
+              "molecular biology research team"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Getty Images"
+            ],
+            "fallback_queries": [
+              "lab research scientists video",
+              "molecular engineering screen"
+            ],
+            "motion": "Pan Right",
+            "overlay_text": "अनुवाद घटकों का पुनरुत्पादन",
+            "image_prompt": "Vertical 9:16 medium shot of scientists working with advanced genetic engineering tools and interactive molecular models displayed on glowing transparent computer screens in a modern laboratory. The foreground shows a sleek workbench with scientific instruments, the midground features researchers examining complex 3D DNA structures, and the background exhibits a clean, softly lit research facility. Even diffuse lighting illuminates matte metallic and glass surfaces with a restrained palette of blue and gray. No text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s4_shot2",
+            "script_text": "ताकि वे बिना किसी दुष्प्रभाव के कोशिका द्रव्य के भीतर भी काम कर सकें।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Scientific illustration showing safe protein synthesis inside the cell cytosol without toxic immune reactions.",
+            "search_queries": [
+              "safe protein synthesis cytosol",
+              "cellular translation mechanism",
+              "biomedical safety illustration"
+            ],
+            "preferred_sources": [
+              "Unsplash",
+              "Pixabay"
+            ],
+            "fallback_queries": [
+              "protein synthesis graphic",
+              "cell cytoplasm activity"
+            ],
+            "motion": "Zoom Out",
+            "overlay_text": "बिना दुष्प्रभाव के कार्य",
+            "image_prompt": "Vertical 9:16 close-up 3D illustrative scene showing safe protein synthesis occurring inside the cell cytosol without toxic immune reactions. The foreground displays ribosome complexes assembling peptide chains, the midground shows orderly protein folding, and the background features a clean cellular interior. Even diffuse lighting highlights matte molecular surfaces using a restrained palette of soft blue, gray, and muted green. Absolutely no text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "genetic engineering laboratory scientists",
+        "alternate_search_queries": [
+          "mitochondrial translation components",
+          "molecular biology research team"
+        ]
+      },
+      {
+        "scene_no": 5,
+        "narration_excerpt": "इस प्रणाली में एक विशेष रूप से इंजीनियर की गई माइटोकॉन्ड्रियल अमीनोएकाईल ट्रांसफर आरएनए सिंथेटेज और एक सप्रेसर आरएनए का उपयोग किया जाता है।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=800&auto=format&fit=crop&q=60",
+        "shots": [
+          {
+            "shot_id": "s5_shot1",
+            "script_text": "इस प्रणाली में एक विशेष रूप से इंजीनियर की गई माइटोकॉन्ड्रियल अमीनोएकाईल ट्रांसफर आरएनए सिंथेटेज",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "3D molecular animation of aminoacyl tRNA synthetase enzyme interacting with transfer RNA molecules.",
+            "search_queries": [
+              "aminoacyl trna synthetase 3d animation",
+              "mitochondrial trna synthetase enzyme",
+              "molecular protein synthesis enzyme"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pond5"
+            ],
+            "fallback_queries": [
+              "trna synthetase animation",
+              "enzyme molecular structure"
+            ],
+            "motion": "Rotate",
+            "overlay_text": "अमीनोएकाईल ट्रांसफर आरएनए सिंथेटेज",
+            "image_prompt": "Vertical 9:16 close-up 3D molecular animation of aminoacyl tRNA synthetase enzyme interacting directly with transfer RNA molecules. The foreground shows the active site of the enzyme, the midground captures the precise binding interaction with the tRNA strand, and the background provides a clean dark molecular space. Even diffuse lighting reveals the matte textures of the protein structures in a restrained palette of slate blue and teal. No text or letters. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s5_shot2",
+            "script_text": "और एक सप्रेसर आरएनए का उपयोग किया जाता है।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Detailed graphic representation of suppressor RNA strand binding to genetic code sequences.",
+            "search_queries": [
+              "suppressor rna molecular structure",
+              "rna strand binding graphic",
+              "genetic suppression mechanism"
+            ],
+            "preferred_sources": [
+              "Unsplash",
+              "Pexels"
+            ],
+            "fallback_queries": [
+              "rna molecule graphic",
+              "genetic sequencing image"
+            ],
+            "motion": "Zoom In",
+            "overlay_text": "सप्रेसर आरएनए तकनीक",
+            "image_prompt": "Vertical 9:16 macro view of a suppressor RNA strand binding precisely to specific genetic code sequences. The foreground features the incoming RNA strand, the midground shows the exact molecular docking point on the target sequence, and the background consists of a softly blurred cellular matrix. Even diffuse lighting illuminates the matte nucleotide surfaces using a restrained color palette of deep navy blue, gray, and soft teal. No text, numbers, or watermarks. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "aminoacyl trna synthetase 3d animation",
+        "alternate_search_queries": [
+          "mitochondrial trna synthetase enzyme",
+          "molecular protein synthesis enzyme"
+        ]
+      },
+      {
+        "scene_no": 6,
+        "narration_excerpt": "जब शरीर में एक गैर-पारंपरिक अमीनो एसिड दिया जाता है तो यह पूरी लंबाई वाले प्रोटीन के निर्माण को सक्रिय कर देता है।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=800&auto=format&fit=crop&q=60",
+        "shots": [
+          {
+            "shot_id": "s6_shot1",
+            "script_text": "जब शरीर में एक गैर-पारंपरिक अमीनो एसिड दिया जाता है",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Animation of noncanonical amino acid molecules entering cell membrane channels and triggering internal responses.",
+            "search_queries": [
+              "noncanonical amino acid cell entry",
+              "amino acid molecule animation",
+              "cellular signaling activation"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pond5"
+            ],
+            "fallback_queries": [
+              "amino acid video",
+              "cell membrane transport"
+            ],
+            "motion": "Pan Left",
+            "overlay_text": "गैर-पारंपरिक अमीनो एसिड",
+            "image_prompt": "Vertical 9:16 close-up animation of noncanonical amino acid molecules entering cell membrane channels and triggering internal responses. The foreground shows lipid bilayer cross-sections with active transport channels, the midground displays amino acid molecules passing through, and the background shows the inner cell environment. Even diffuse lighting highlights matte membrane surfaces in a restrained palette of blue, gray, and dark purple. No text or symbols. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s6_shot2",
+            "script_text": "तो यह पूरी लंबाई वाले प्रोटीन के निर्माण को सक्रिय कर देता है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Microscopic view of full-length protein chains successfully building up inside a healthy mammalian cell.",
+            "search_queries": [
+              "full length protein synthesis cell",
+              "protein chain formation microscopic",
+              "biochemical protein production"
+            ],
+            "preferred_sources": [
+              "Unsplash",
+              "Pixabay"
+            ],
+            "fallback_queries": [
+              "protein structure image",
+              "cellular protein synthesis"
+            ],
+            "motion": "Zoom Out",
+            "overlay_text": "पूर्ण प्रोटीन का निर्माण",
+            "image_prompt": "Vertical 9:16 microscopic view of full-length protein chains successfully building up inside a healthy mammalian cell. The foreground shows completed folded protein structures, the midground features active polypeptide elongation, and the background displays a healthy intracellular fluid matrix. Even diffuse lighting accentuates matte biological textures with a restrained palette of teal, soft white, and slate gray. Absolutely no text or labels. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "noncanonical amino acid cell entry",
+        "alternate_search_queries": [
+          "amino acid molecule animation",
+          "cellular signaling activation"
+        ]
+      },
+      {
+        "scene_no": 7,
+        "narration_excerpt": "प्रयोगशाला में किए गए परीक्षणों से यह पता चला है कि इस प्रणाली के घटक मानव रक्त कोशिकाओं और प्राथमिक टी कोशिकाओं में न्यूनतम प्रतिरक्षा प्रतिक्रिया उत्पन्न करते हैं।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1579165466741-7f35e4755660?w=800&auto=format&fit=crop&q=60",
+        "shots": [
+          {
+            "shot_id": "s7_shot1",
+            "script_text": "प्रयोगशाला में किए गए परीक्षणों से यह पता चला है कि इस प्रणाली के घटक मानव रक्त कोशिकाओं",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Scientist looking through a sophisticated microscope in a glowing blue medical research laboratory.",
+            "search_queries": [
+              "laboratory blood cell testing",
+              "scientist microscope research video",
+              "human blood cell analysis lab"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Getty Images"
+            ],
+            "fallback_queries": [
+              "lab microscope video",
+              "blood testing science"
+            ],
+            "motion": "Zoom In",
+            "overlay_text": "मानव रक्त कोशिकाओं पर परीक्षण",
+            "image_prompt": "Vertical 9:16 medium shot of a researcher looking intently through a sophisticated laboratory microscope in a glowing blue medical research facility. The foreground shows the polished metallic body of the microscope, the midground features the focused scientist, and the background displays advanced laboratory equipment and softly illuminated glass partitions. Even diffuse lighting illuminates matte surfaces using a restrained palette of deep blue and gray. No text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s7_shot2",
+            "script_text": "और प्राथमिक टी कोशिकाओं में न्यूनतम प्रतिरक्षा प्रतिक्रिया उत्पन्न करते हैं।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Microscopic image of T cells showing calm immunological response with zero inflammation markers.",
+            "search_queries": [
+              "t cells low immune response",
+              "primary t cells microscope view",
+              "immunology cell test graphic"
+            ],
+            "preferred_sources": [
+              "Unsplash",
+              "Pexels"
+            ],
+            "fallback_queries": [
+              "t cells microscope image",
+              "immune cell graphic"
+            ],
+            "motion": "Pan Right",
+            "overlay_text": "न्यूनतम प्रतिरक्षा प्रतिक्रिया",
+            "image_prompt": "Vertical 9:16 microscopic image of human T cells showing a calm immunological response with zero inflammation markers. The foreground displays healthy rounded T cell membranes, the midground shows clean cellular interaction surfaces without activation clusters, and the background is a clear extracellular fluid. Even diffuse lighting highlights matte cell surfaces in a restrained palette of soft blue, gray, and muted teal. No text or watermarks. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "laboratory blood cell testing",
+        "alternate_search_queries": [
+          "scientist microscope research video",
+          "human blood cell analysis lab"
+        ]
+      },
+      {
+        "scene_no": 8,
+        "narration_excerpt": "स्तनधारी कोशिकाओं पर किए गए परीक्षणों में इस तकनीक ने खुराक के अनुसार प्रोटीन के उत्पादन को सफलतापूर्वक प्रेरित किया है।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&auto=format&fit=crop&q=60",
+        "shots": [
+          {
+            "shot_id": "s8_shot1",
+            "script_text": "स्तनधारी कोशिकाओं पर किए गए परीक्षणों में इस तकनीक ने",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Mammalian cells multiplying and glowing under confocal microscope fluorescence lighting.",
+            "search_queries": [
+              "mammalian cells fluorescence microscope",
+              "cell culture laboratory testing",
+              "cellular growth fluorescence video"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pond5"
+            ],
+            "fallback_queries": [
+              "mammalian cells video",
+              "cell culture lab"
+            ],
+            "motion": "Rotate",
+            "overlay_text": "स्तनधारी कोशिकाओं पर परीक्षण",
+            "image_prompt": "Vertical 9:16 close-up view of mammalian cells multiplying and glowing gently under confocal microscope fluorescence lighting. The foreground features dividing cell membranes during mitosis, the midground shows healthy adjacent cells, and the background presents a dark cellular growth medium. Even diffuse lighting illuminates the matte cellular structures using a restrained color palette of deep blue, soft purple, and gray. Absolutely no text or numbers. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s8_shot2",
+            "script_text": "खुराक के अनुसार प्रोटीन के उत्पादन को सफलतापूर्वक प्रेरित किया है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Graph and molecular indicators showing dose-dependent protein expression levels rising accurately.",
+            "search_queries": [
+              "dose dependent protein expression chart",
+              "protein production graph scientific",
+              "biochemical assay results visual"
+            ],
+            "preferred_sources": [
+              "Unsplash",
+              "Pixabay"
+            ],
+            "fallback_queries": [
+              "science graph image",
+              "protein level chart"
+            ],
+            "motion": "Zoom Out",
+            "overlay_text": "खुराक के अनुसार प्रोटीन उत्पादन",
+            "image_prompt": "Vertical 9:16 isometric educational diagram showing dose-dependent protein expression levels rising accurately. The foreground features clean geometric base platforms, the midground displays rising 3D molecular expression bars and concentration curves, and the background is a solid matte dark gray wall. Even diffuse lighting casts soft shadows across matte surfaces in a restrained palette of teal, gray, and dark blue. No text or numerical labels. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "mammalian cells fluorescence microscope",
+        "alternate_search_queries": [
+          "cell culture laboratory testing",
+          "cellular growth fluorescence video"
+        ]
+      },
+      {
+        "scene_no": 9,
+        "narration_excerpt": "हालांकि इस प्रणाली को पूरी तरह से इंसानी इलाज में उतारने से पहले इसके सुरक्षा और प्रभावकारिता के लंबे नैदानिक परीक्षण होना अभी बाकी है।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=800&auto=format&fit=crop&q=60",
+        "shots": [
+          {
+            "shot_id": "s9_shot1",
+            "script_text": "हालांकि इस प्रणाली को पूरी तरह से इंसानी इलाज में उतारने से पहले",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Clinical trial medical research facility with doctors analyzing patient safety data on holographic screens.",
+            "search_queries": [
+              "clinical trials medical research facility",
+              "human clinical testing safety data",
+              "medical trial holographic screen"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Getty Images"
+            ],
+            "fallback_queries": [
+              "clinical trial video",
+              "medical research team"
+            ],
+            "motion": "Pan Left",
+            "overlay_text": "नैदानिक परीक्षण",
+            "image_prompt": "Vertical 9:16 medium shot of a clinical trial medical research facility where doctors analyze patient safety data on large holographic screens. The foreground features a sleek research desk, the midground shows medical professionals reviewing data visualisations, and the background exhibits a clean, modern hospital research wing. Even diffuse lighting illuminates matte glass and metal surfaces with a restrained palette of blue and gray. No text or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s9_shot2",
+            "script_text": "इसके सुरक्षा और प्रभावकारिता के लंबे नैदानिक परीक्षण होना अभी बाकी है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Document showing clinical trial safety protocol and efficacy checkpoints in a modern hospital setting.",
+            "search_queries": [
+              "clinical trial safety protocol document",
+              "medical safety and efficacy check",
+              "clinical research documentation"
+            ],
+            "preferred_sources": [
+              "Unsplash",
+              "Pexels"
+            ],
+            "fallback_queries": [
+              "medical document image",
+              "clinical trial checklist"
+            ],
+            "motion": "Zoom In",
+            "overlay_text": "सुरक्षा और प्रभावकारिता परीक्षण",
+            "image_prompt": "Vertical 9:16 close-up 3D illustrative scene of a standardized clinical trial protocol document resting on a clean laboratory table, surrounded by subtle molecular safety checkpoints. The foreground shows the textured paper surface of the protocol document, the midground features glowing verification markers, and the background shows a softly blurred research lab. Even diffuse lighting highlights matte surfaces using a restrained palette of slate gray, navy blue, and soft teal. No text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "clinical trials medical research facility",
+        "alternate_search_queries": [
+          "human clinical testing safety data",
+          "medical trial holographic screen"
+        ]
+      },
+      {
+        "scene_no": 10,
+        "narration_excerpt": "फिर भी यह प्रारंभिक शोध आनुवंशिक चिकित्सा के क्षेत्र में एक सुरक्षित और सटीक नियंत्रण की उम्मीद जगाता है।",
+        "article_screenshot_collage": "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&auto=format&fit=crop&q=60",
+        "shots": [
+          {
+            "shot_id": "s10_shot1",
+            "script_text": "फिर भी यह प्रारंभिक शोध आनुवंशिक चिकित्सा के क्षेत्र में",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Hopeful futuristic biomedical laboratory glowing with golden and blue light, signifying breakthrough genetic medicine.",
+            "search_queries": [
+              "genetic medicine breakthrough glowing",
+              "future genetic therapy lab",
+              "biomedical science success concept"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pond5"
+            ],
+            "fallback_queries": [
+              "medical breakthrough video",
+              "genetic science glowing lab"
+            ],
+            "motion": "Zoom Out",
+            "overlay_text": "आनुवंशिक चिकित्सा में उम्मीद",
+            "image_prompt": "Vertical 9:16 wide shot of a hopeful futuristic biomedical laboratory glowing with soft golden and blue light, signifying a breakthrough in genetic medicine. The foreground features polished lab countertops, the midground shows advanced gene-editing equipment and glowing molecular models, and the background displays a clean architectural research hall. Even diffuse lighting creates a warm, optimistic atmosphere with a restrained palette of gold, blue, and gray. No text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s10_shot2",
+            "script_text": "एक सुरक्षित और सटीक नियंत्रण की उम्मीद जगाता है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Close up of a researcher smiling with confidence in a state-of-the-art gene therapy research center.",
+            "search_queries": [
+              "confident scientist smiling lab",
+              "gene therapy success researcher",
+              "medical science hope concept"
+            ],
+            "preferred_sources": [
+              "Unsplash",
+              "Pixabay"
+            ],
+            "fallback_queries": [
+              "scientist smiling image",
+              "research success photo"
+            ],
+            "motion": "Pan Right",
+            "overlay_text": "सुरक्षित और सटीक नियंत्रण",
+            "image_prompt": "Vertical 9:16 close-up shot of a lead researcher smiling with confidence in a state-of-the-art gene therapy research center. The foreground shows the researcher from the chest up with a calm, reassuring expression, the midground features subtle laboratory shelving, and the background is softly out of focus. Even diffuse lighting illuminates matte clothing and skin tones with a restrained palette of natural tones, deep blue, and gray. Absolutely no text or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "genetic medicine breakthrough glowing",
+        "alternate_search_queries": [
+          "future genetic therapy lab",
+          "biomedical science success concept"
+        ]
+      }
+    ],
+    "image_search_queries": [
+      "dissolving pill cellular background",
+      "future medical treatment tech",
+      "cell cytoplasm microscopic view",
+      "safe protein synthesis cytosol",
+      "suppressor rna molecular structure",
+      "full length protein synthesis cell",
+      "t cells low immune response",
+      "dose dependent protein expression chart",
+      "clinical trial safety protocol document",
+      "confident scientist smiling lab"
+    ],
+    "video_search_queries": [
+      "oral gene therapy pill lab",
+      "dna code expansion animation",
+      "mitochondria inside cell animation",
+      "genetic engineering laboratory scientists",
+      "aminoacyl trna synthetase 3d animation",
+      "noncanonical amino acid cell entry",
+      "laboratory blood cell testing",
+      "mammalian cells fluorescence microscope",
+      "clinical trials medical research facility",
+      "genetic medicine breakthrough glowing"
+    ],
+    "fallback_search_queries": [],
+    "model_used": "gemini-3.5-flash-lite",
+    "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Maintain consistent scale and scientific visual language across all shots, featuring clean 3D molecular models, distinct color-coded organelles, and realistic biomedical laboratory aesthetics with matte finishes and soft volumetric lighting.",
+    "prompt_model": "gemini-3.5-flash-lite"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "s1_shot1",
+      "image_prompt": "Vertical 9:16 close-up shot of a biomedical researcher in a clean laboratory setting, holding a transparent capsule pill between thumb and index finger. In the foreground and midground, glowing molecular graphics and subtle cellular structures float in the air. The background features a softly blurred modern laboratory with matte surfaces. Even diffuse overhead lighting illuminates the scene with a restrained palette of slate gray, navy blue, and soft teal accents. No text or labels are present. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "क्या आप जानते हैं कि वैज्ञानिक अब जीन और सेल थेरेपी",
+      "visual_description": "Close up of a scientist holding a transparent capsule pill in a modern biomedical laboratory setting with glowing molecular graphics.",
+      "duration_seconds": 3.5,
+      "motion": "Zoom In"
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "s1_shot2",
+      "image_prompt": "Vertical 9:16 macro shot of colorful medical capsules dissolving near microscopic cellular structures inside a fluid medium. The foreground shows capsule membranes breaking down, while the midground reveals intricate cellular walls and organelles. The background consists of a clean, softly illuminated biological matrix. Even diffuse lighting highlights the matte textures of the cells and capsule debris using a restrained color palette of deep blue, white, and muted orange. No text or markings are visible. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "को केवल एक गोली या मौखिक दवा के जरिए नियंत्रित करने के करीब पहुंच गए हैं?",
+      "visual_description": "Macro shot of colorful medical capsules dissolving near microscopic cellular structures with soft glowing blue light.",
+      "duration_seconds": 4.0,
+      "motion": "Pan Right"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_shot1",
+      "image_prompt": "Vertical 9:16 medium shot of an advanced DNA double helix rotating smoothly in the center of a research laboratory. The foreground features subtle floating data particles, the midground highlights the detailed double-stranded DNA structure with glowing genetic code representations, and the background shows a dark matte laboratory wall with faint technical equipment. Even diffuse lighting casts soft shadows across the molecular surfaces, rendered in a restrained palette of teal, gray, and dark blue. Absolutely no text or letters. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हाल ही में चिकित्सा विज्ञान से जुड़े शोधकर्ताओं ने एक ऐसी मानव-आधारित आनुवंशिक कोड विस्तार प्रणाली विकसित की है",
+      "visual_description": "Advanced DNA double helix rotating with glowing genetic code letters and digital data stream in a research laboratory.",
+      "duration_seconds": 4.5,
+      "motion": "Rotate"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_shot2",
+      "image_prompt": "Vertical 9:16 wide shot of a futuristic medical treatment interface displaying glowing human biological models and cellular pathways suspended in space. The foreground has a clean glass desk surface, the midground features the transparent holographic biological model showing internal pathways, and the background is a minimalist biomedical research facility. Even diffuse lighting illuminates the matte metallic and glass surfaces with a restrained palette of cool blues and slate grays. No text, numbers, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "जो भविष्य में उपचार के तरीकों को पूरी तरह बदल सकती है।",
+      "visual_description": "Futuristic medical treatment interface showing glowing human biological models and cellular pathways.",
+      "duration_seconds": 3.5,
+      "motion": "Zoom Out"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_shot1",
+      "image_prompt": "Vertical 9:16 close-up 3D cutaway animation of mitochondria inside a human cell, clearly showing energy production sites and folded inner membrane structures. The foreground displays the outer cell membrane cross-section, the midground features the detailed mitochondrion with distinct cristae, and the background shows surrounding cytoplasm matrix. Even diffuse explanatory lighting highlights the matte biological textures using a restrained palette of deep purple, soft blue, and gray. No text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस नई तकनीक का मुख्य आधार हमारी कोशिकाओं के भीतर मौजूद माइटोकॉन्ड्रिया",
+      "visual_description": "Detailed 3D animation of mitochondria inside a human cell showing energy production and inner membrane structure.",
+      "duration_seconds": 4.0,
+      "motion": "Pan Left"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_shot2",
+      "image_prompt": "Vertical 9:16 microscopic visualization highlighting cytoplasm fluid surrounding cell organelles with contrasting neon indicators. The foreground shows dense cytoskeletal filaments, the midground features various cellular organelles suspended in the cytosol fluid, and the background fades into a deep cellular matrix. Even diffuse lighting emphasizes the matte surfaces of the structural components in a restrained palette of dark teal, gray, and subtle blue highlights. No text or numbers. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "और कोशिका द्रव्य के बीच का विकास संबंधी अंतर है।",
+      "visual_description": "Microscopic visualization highlighting cytoplasm fluid surrounding cell organelles with contrasting neon indicators.",
+      "duration_seconds": 3.5,
+      "motion": "Zoom In"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_shot1",
+      "image_prompt": "Vertical 9:16 medium shot of scientists working with advanced genetic engineering tools and interactive molecular models displayed on glowing transparent computer screens in a modern laboratory. The foreground shows a sleek workbench with scientific instruments, the midground features researchers examining complex 3D DNA structures, and the background exhibits a clean, softly lit research facility. Even diffuse lighting illuminates matte metallic and glass surfaces with a restrained palette of blue and gray. No text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वैज्ञानिकों ने मानव माइटोकॉन्ड्रिया के अनुवाद घटकों को नए सिरे से तैयार किया है",
+      "visual_description": "Scientists working with advanced genetic engineering tools and molecular models on glowing transparent computer screens.",
+      "duration_seconds": 4.5,
+      "motion": "Pan Right"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_shot2",
+      "image_prompt": "Vertical 9:16 close-up 3D illustrative scene showing safe protein synthesis occurring inside the cell cytosol without toxic immune reactions. The foreground displays ribosome complexes assembling peptide chains, the midground shows orderly protein folding, and the background features a clean cellular interior. Even diffuse lighting highlights matte molecular surfaces using a restrained palette of soft blue, gray, and muted green. Absolutely no text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "ताकि वे बिना किसी दुष्प्रभाव के कोशिका द्रव्य के भीतर भी काम कर सकें।",
+      "visual_description": "Scientific illustration showing safe protein synthesis inside the cell cytosol without toxic immune reactions.",
+      "duration_seconds": 4.0,
+      "motion": "Zoom Out"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_shot1",
+      "image_prompt": "Vertical 9:16 close-up 3D molecular animation of aminoacyl tRNA synthetase enzyme interacting directly with transfer RNA molecules. The foreground shows the active site of the enzyme, the midground captures the precise binding interaction with the tRNA strand, and the background provides a clean dark molecular space. Even diffuse lighting reveals the matte textures of the protein structures in a restrained palette of slate blue and teal. No text or letters. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस प्रणाली में एक विशेष रूप से इंजीनियर की गई माइटोकॉन्ड्रियल अमीनोएकाईल ट्रांसफर आरएनए सिंथेटेज",
+      "visual_description": "3D molecular animation of aminoacyl tRNA synthetase enzyme interacting with transfer RNA molecules.",
+      "duration_seconds": 4.5,
+      "motion": "Rotate"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_shot2",
+      "image_prompt": "Vertical 9:16 macro view of a suppressor RNA strand binding precisely to specific genetic code sequences. The foreground features the incoming RNA strand, the midground shows the exact molecular docking point on the target sequence, and the background consists of a softly blurred cellular matrix. Even diffuse lighting illuminates the matte nucleotide surfaces using a restrained color palette of deep navy blue, gray, and soft teal. No text, numbers, or watermarks. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "और एक सप्रेसर आरएनए का उपयोग किया जाता है।",
+      "visual_description": "Detailed graphic representation of suppressor RNA strand binding to genetic code sequences.",
+      "duration_seconds": 3.5,
+      "motion": "Zoom In"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "s6_shot1",
+      "image_prompt": "Vertical 9:16 close-up animation of noncanonical amino acid molecules entering cell membrane channels and triggering internal responses. The foreground shows lipid bilayer cross-sections with active transport channels, the midground displays amino acid molecules passing through, and the background shows the inner cell environment. Even diffuse lighting highlights matte membrane surfaces in a restrained palette of blue, gray, and dark purple. No text or symbols. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "जब शरीर में एक गैर-पारंपरिक अमीनो एसिड दिया जाता है",
+      "visual_description": "Animation of noncanonical amino acid molecules entering cell membrane channels and triggering internal responses.",
+      "duration_seconds": 3.5,
+      "motion": "Pan Left"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "s6_shot2",
+      "image_prompt": "Vertical 9:16 microscopic view of full-length protein chains successfully building up inside a healthy mammalian cell. The foreground shows completed folded protein structures, the midground features active polypeptide elongation, and the background displays a healthy intracellular fluid matrix. Even diffuse lighting accentuates matte biological textures with a restrained palette of teal, soft white, and slate gray. Absolutely no text or labels. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "तो यह पूरी लंबाई वाले प्रोटीन के निर्माण को सक्रिय कर देता है।",
+      "visual_description": "Microscopic view of full-length protein chains successfully building up inside a healthy mammalian cell.",
+      "duration_seconds": 4.0,
+      "motion": "Zoom Out"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "s7_shot1",
+      "image_prompt": "Vertical 9:16 medium shot of a researcher looking intently through a sophisticated laboratory microscope in a glowing blue medical research facility. The foreground shows the polished metallic body of the microscope, the midground features the focused scientist, and the background displays advanced laboratory equipment and softly illuminated glass partitions. Even diffuse lighting illuminates matte surfaces using a restrained palette of deep blue and gray. No text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "प्रयोगशाला में किए गए परीक्षणों से यह पता चला है कि इस प्रणाली के घटक मानव रक्त कोशिकाओं",
+      "visual_description": "Scientist looking through a sophisticated microscope in a glowing blue medical research laboratory.",
+      "duration_seconds": 4.5,
+      "motion": "Zoom In"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "s7_shot2",
+      "image_prompt": "Vertical 9:16 microscopic image of human T cells showing a calm immunological response with zero inflammation markers. The foreground displays healthy rounded T cell membranes, the midground shows clean cellular interaction surfaces without activation clusters, and the background is a clear extracellular fluid. Even diffuse lighting highlights matte cell surfaces in a restrained palette of soft blue, gray, and muted teal. No text or watermarks. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "और प्राथमिक टी कोशिकाओं में न्यूनतम प्रतिरक्षा प्रतिक्रिया उत्पन्न करते हैं।",
+      "visual_description": "Microscopic image of T cells showing calm immunological response with zero inflammation markers.",
+      "duration_seconds": 4.0,
+      "motion": "Pan Right"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "s8_shot1",
+      "image_prompt": "Vertical 9:16 close-up view of mammalian cells multiplying and glowing gently under confocal microscope fluorescence lighting. The foreground features dividing cell membranes during mitosis, the midground shows healthy adjacent cells, and the background presents a dark cellular growth medium. Even diffuse lighting illuminates the matte cellular structures using a restrained color palette of deep blue, soft purple, and gray. Absolutely no text or numbers. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "स्तनधारी कोशिकाओं पर किए गए परीक्षणों में इस तकनीक ने",
+      "visual_description": "Mammalian cells multiplying and glowing under confocal microscope fluorescence lighting.",
+      "duration_seconds": 3.5,
+      "motion": "Rotate"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "s8_shot2",
+      "image_prompt": "Vertical 9:16 isometric educational diagram showing dose-dependent protein expression levels rising accurately. The foreground features clean geometric base platforms, the midground displays rising 3D molecular expression bars and concentration curves, and the background is a solid matte dark gray wall. Even diffuse lighting casts soft shadows across matte surfaces in a restrained palette of teal, gray, and dark blue. No text or numerical labels. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "खुराक के अनुसार प्रोटीन के उत्पादन को सफलतापूर्वक प्रेरित किया है।",
+      "visual_description": "Graph and molecular indicators showing dose-dependent protein expression levels rising accurately.",
+      "duration_seconds": 4.0,
+      "motion": "Zoom Out"
+    },
+    {
+      "scene_no": 9,
+      "shot_id": "s9_shot1",
+      "image_prompt": "Vertical 9:16 medium shot of a clinical trial medical research facility where doctors analyze patient safety data on large holographic screens. The foreground features a sleek research desk, the midground shows medical professionals reviewing data visualisations, and the background exhibits a clean, modern hospital research wing. Even diffuse lighting illuminates matte glass and metal surfaces with a restrained palette of blue and gray. No text or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हालांकि इस प्रणाली को पूरी तरह से इंसानी इलाज में उतारने से पहले",
+      "visual_description": "Clinical trial medical research facility with doctors analyzing patient safety data on holographic screens.",
+      "duration_seconds": 4.0,
+      "motion": "Pan Left"
+    },
+    {
+      "scene_no": 9,
+      "shot_id": "s9_shot2",
+      "image_prompt": "Vertical 9:16 close-up 3D illustrative scene of a standardized clinical trial protocol document resting on a clean laboratory table, surrounded by subtle molecular safety checkpoints. The foreground shows the textured paper surface of the protocol document, the midground features glowing verification markers, and the background shows a softly blurred research lab. Even diffuse lighting highlights matte surfaces using a restrained palette of slate gray, navy blue, and soft teal. No text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इसके सुरक्षा और प्रभावकारिता के लंबे नैदानिक परीक्षण होना अभी बाकी है।",
+      "visual_description": "Document showing clinical trial safety protocol and efficacy checkpoints in a modern hospital setting.",
+      "duration_seconds": 4.0,
+      "motion": "Zoom In"
+    },
+    {
+      "scene_no": 10,
+      "shot_id": "s10_shot1",
+      "image_prompt": "Vertical 9:16 wide shot of a hopeful futuristic biomedical laboratory glowing with soft golden and blue light, signifying a breakthrough in genetic medicine. The foreground features polished lab countertops, the midground shows advanced gene-editing equipment and glowing molecular models, and the background displays a clean architectural research hall. Even diffuse lighting creates a warm, optimistic atmosphere with a restrained palette of gold, blue, and gray. No text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "फिर भी यह प्रारंभिक शोध आनुवंशिक चिकित्सा के क्षेत्र में",
+      "visual_description": "Hopeful futuristic biomedical laboratory glowing with golden and blue light, signifying breakthrough genetic medicine.",
+      "duration_seconds": 3.5,
+      "motion": "Zoom Out"
+    },
+    {
+      "scene_no": 10,
+      "shot_id": "s10_shot2",
+      "image_prompt": "Vertical 9:16 close-up shot of a lead researcher smiling with confidence in a state-of-the-art gene therapy research center. The foreground shows the researcher from the chest up with a calm, reassuring expression, the midground features subtle laboratory shelving, and the background is softly out of focus. Even diffuse lighting illuminates matte clothing and skin tones with a restrained palette of natural tones, deep blue, and gray. Absolutely no text or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "एक सुरक्षित और सटीक नियंत्रण की उम्मीद जगाता है।",
+      "visual_description": "Close up of a researcher smiling with confidence in a state-of-the-art gene therapy research center.",
+      "duration_seconds": 4.0,
+      "motion": "Pan Right"
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}
