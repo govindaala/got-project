@@ -1,0 +1,109 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, matte surfaces, restrained color palette with deep navy blue, slate gray, and soft teal accents, even diffuse explanatory lighting, vertical 9:16 full-bleed composition, no text or watermarks.",
+    "continuity_guide": "Maintain consistent scale and scientific visual language across all shots, featuring clean 3D molecular models, distinct color-coded organelles, and realistic biomedical laboratory aesthetics with matte finishes and soft volumetric lighting.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot1",
+        "image_prompt": "Vertical 9:16 close-up shot of a biomedical researcher in a clean laboratory setting, holding a transparent capsule pill between thumb and index finger. In the foreground and midground, glowing molecular graphics and subtle cellular structures float in the air. The background features a softly blurred modern laboratory with matte surfaces. Even diffuse overhead lighting illuminates the scene with a restrained palette of slate gray, navy blue, and soft teal accents. No text or labels are present."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot2",
+        "image_prompt": "Vertical 9:16 macro shot of colorful medical capsules dissolving near microscopic cellular structures inside a fluid medium. The foreground shows capsule membranes breaking down, while the midground reveals intricate cellular walls and organelles. The background consists of a clean, softly illuminated biological matrix. Even diffuse lighting highlights the matte textures of the cells and capsule debris using a restrained color palette of deep blue, white, and muted orange. No text or markings are visible."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot1",
+        "image_prompt": "Vertical 9:16 medium shot of an advanced DNA double helix rotating smoothly in the center of a research laboratory. The foreground features subtle floating data particles, the midground highlights the detailed double-stranded DNA structure with glowing genetic code representations, and the background shows a dark matte laboratory wall with faint technical equipment. Even diffuse lighting casts soft shadows across the molecular surfaces, rendered in a restrained palette of teal, gray, and dark blue. Absolutely no text or letters."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot2",
+        "image_prompt": "Vertical 9:16 wide shot of a futuristic medical treatment interface displaying glowing human biological models and cellular pathways suspended in space. The foreground has a clean glass desk surface, the midground features the transparent holographic biological model showing internal pathways, and the background is a minimalist biomedical research facility. Even diffuse lighting illuminates the matte metallic and glass surfaces with a restrained palette of cool blues and slate grays. No text, numbers, or UI elements."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot1",
+        "image_prompt": "Vertical 9:16 close-up 3D cutaway animation of mitochondria inside a human cell, clearly showing energy production sites and folded inner membrane structures. The foreground displays the outer cell membrane cross-section, the midground features the detailed mitochondrion with distinct cristae, and the background shows surrounding cytoplasm matrix. Even diffuse explanatory lighting highlights the matte biological textures using a restrained palette of deep purple, soft blue, and gray. No text or labels."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot2",
+        "image_prompt": "Vertical 9:16 microscopic visualization highlighting cytoplasm fluid surrounding cell organelles with contrasting neon indicators. The foreground shows dense cytoskeletal filaments, the midground features various cellular organelles suspended in the cytosol fluid, and the background fades into a deep cellular matrix. Even diffuse lighting emphasizes the matte surfaces of the structural components in a restrained palette of dark teal, gray, and subtle blue highlights. No text or numbers."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot1",
+        "image_prompt": "Vertical 9:16 medium shot of scientists working with advanced genetic engineering tools and interactive molecular models displayed on glowing transparent computer screens in a modern laboratory. The foreground shows a sleek workbench with scientific instruments, the midground features researchers examining complex 3D DNA structures, and the background exhibits a clean, softly lit research facility. Even diffuse lighting illuminates matte metallic and glass surfaces with a restrained palette of blue and gray. No text."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot2",
+        "image_prompt": "Vertical 9:16 close-up 3D illustrative scene showing safe protein synthesis occurring inside the cell cytosol without toxic immune reactions. The foreground displays ribosome complexes assembling peptide chains, the midground shows orderly protein folding, and the background features a clean cellular interior. Even diffuse lighting highlights matte molecular surfaces using a restrained palette of soft blue, gray, and muted green. Absolutely no text or labels."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot1",
+        "image_prompt": "Vertical 9:16 close-up 3D molecular animation of aminoacyl tRNA synthetase enzyme interacting directly with transfer RNA molecules. The foreground shows the active site of the enzyme, the midground captures the precise binding interaction with the tRNA strand, and the background provides a clean dark molecular space. Even diffuse lighting reveals the matte textures of the protein structures in a restrained palette of slate blue and teal. No text or letters."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot2",
+        "image_prompt": "Vertical 9:16 macro view of a suppressor RNA strand binding precisely to specific genetic code sequences. The foreground features the incoming RNA strand, the midground shows the exact molecular docking point on the target sequence, and the background consists of a softly blurred cellular matrix. Even diffuse lighting illuminates the matte nucleotide surfaces using a restrained color palette of deep navy blue, gray, and soft teal. No text, numbers, or watermarks."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_shot1",
+        "image_prompt": "Vertical 9:16 close-up animation of noncanonical amino acid molecules entering cell membrane channels and triggering internal responses. The foreground shows lipid bilayer cross-sections with active transport channels, the midground displays amino acid molecules passing through, and the background shows the inner cell environment. Even diffuse lighting highlights matte membrane surfaces in a restrained palette of blue, gray, and dark purple. No text or symbols."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_shot2",
+        "image_prompt": "Vertical 9:16 microscopic view of full-length protein chains successfully building up inside a healthy mammalian cell. The foreground shows completed folded protein structures, the midground features active polypeptide elongation, and the background displays a healthy intracellular fluid matrix. Even diffuse lighting accentuates matte biological textures with a restrained palette of teal, soft white, and slate gray. Absolutely no text or labels."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_shot1",
+        "image_prompt": "Vertical 9:16 medium shot of a researcher looking intently through a sophisticated laboratory microscope in a glowing blue medical research facility. The foreground shows the polished metallic body of the microscope, the midground features the focused scientist, and the background displays advanced laboratory equipment and softly illuminated glass partitions. Even diffuse lighting illuminates matte surfaces using a restrained palette of deep blue and gray. No text."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_shot2",
+        "image_prompt": "Vertical 9:16 microscopic image of human T cells showing a calm immunological response with zero inflammation markers. The foreground displays healthy rounded T cell membranes, the midground shows clean cellular interaction surfaces without activation clusters, and the background is a clear extracellular fluid. Even diffuse lighting highlights matte cell surfaces in a restrained palette of soft blue, gray, and muted teal. No text or watermarks."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_shot1",
+        "image_prompt": "Vertical 9:16 close-up view of mammalian cells multiplying and glowing gently under confocal microscope fluorescence lighting. The foreground features dividing cell membranes during mitosis, the midground shows healthy adjacent cells, and the background presents a dark cellular growth medium. Even diffuse lighting illuminates the matte cellular structures using a restrained color palette of deep blue, soft purple, and gray. Absolutely no text or numbers."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_shot2",
+        "image_prompt": "Vertical 9:16 isometric educational diagram showing dose-dependent protein expression levels rising accurately. The foreground features clean geometric base platforms, the midground displays rising 3D molecular expression bars and concentration curves, and the background is a solid matte dark gray wall. Even diffuse lighting casts soft shadows across matte surfaces in a restrained palette of teal, gray, and dark blue. No text or numerical labels."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "s9_shot1",
+        "image_prompt": "Vertical 9:16 medium shot of a clinical trial medical research facility where doctors analyze patient safety data on large holographic screens. The foreground features a sleek research desk, the midground shows medical professionals reviewing data visualisations, and the background exhibits a clean, modern hospital research wing. Even diffuse lighting illuminates matte glass and metal surfaces with a restrained palette of blue and gray. No text or UI elements."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "s9_shot2",
+        "image_prompt": "Vertical 9:16 close-up 3D illustrative scene of a standardized clinical trial protocol document resting on a clean laboratory table, surrounded by subtle molecular safety checkpoints. The foreground shows the textured paper surface of the protocol document, the midground features glowing verification markers, and the background shows a softly blurred research lab. Even diffuse lighting highlights matte surfaces using a restrained palette of slate gray, navy blue, and soft teal. No text."
+      },
+      {
+        "scene_no": 10,
+        "shot_id": "s10_shot1",
+        "image_prompt": "Vertical 9:16 wide shot of a hopeful futuristic biomedical laboratory glowing with soft golden and blue light, signifying a breakthrough in genetic medicine. The foreground features polished lab countertops, the midground shows advanced gene-editing equipment and glowing molecular models, and the background displays a clean architectural research hall. Even diffuse lighting creates a warm, optimistic atmosphere with a restrained palette of gold, blue, and gray. No text."
+      },
+      {
+        "scene_no": 10,
+        "shot_id": "s10_shot2",
+        "image_prompt": "Vertical 9:16 close-up shot of a lead researcher smiling with confidence in a state-of-the-art gene therapy research center. The foreground shows the researcher from the chest up with a calm, reassuring expression, the midground features subtle laboratory shelving, and the background is softly out of focus. Even diffuse lighting illuminates matte clothing and skin tones with a restrained palette of natural tones, deep blue, and gray. Absolutely no text or watermarks."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
