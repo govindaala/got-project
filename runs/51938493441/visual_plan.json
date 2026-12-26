@@ -1,0 +1,602 @@
+{
+  "topic": "जीन और सेल थेरेपी में नई सफलता: मानव घटकों से बनी मौखिक नियंत्रण प्रणाली",
+  "title": "जीन थेरेपी पर नियंत्रण: मानव कोशिकाओं से बनी नई मौखिक तकनीक",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि वैज्ञानिक अब जीन और सेल थेरेपी को केवल एक गोली या मौखिक दवा के जरिए नियंत्रित करने के करीब पहुंच गए हैं?",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&auto=format&fit=crop&q=60",
+      "shots": [
+        {
+          "shot_id": "s1_shot1",
+          "script_text": "क्या आप जानते हैं कि वैज्ञानिक अब जीन और सेल थेरेपी",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Close up of a scientist holding a transparent capsule pill in a modern biomedical laboratory setting with glowing molecular graphics.",
+          "search_queries": [
+            "oral gene therapy pill lab",
+            "biomedical scientist capsule holding",
+            "cellular therapy medicine concept"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "medical pill research video",
+            "lab scientist molecular graphics"
+          ],
+          "motion": "Zoom In",
+          "overlay_text": "जीन और सेल थेरेपी पर नियंत्रण"
+        },
+        {
+          "shot_id": "s1_shot2",
+          "script_text": "को केवल एक गोली या मौखिक दवा के जरिए नियंत्रित करने के करीब पहुंच गए हैं?",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Macro shot of colorful medical capsules dissolving near microscopic cellular structures with soft glowing blue light.",
+          "search_queries": [
+            "dissolving pill cellular background",
+            "oral medication molecular interaction",
+            "pharmaceutical pill macro view"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "medicine pill close up",
+            "microscopic cellular structure"
+          ],
+          "motion": "Pan Right",
+          "overlay_text": "मौखिक दवा से नियंत्रण"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "oral gene therapy pill lab",
+      "alternate_search_queries": [
+        "biomedical scientist capsule holding",
+        "cellular therapy medicine concept"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में चिकित्सा विज्ञान से जुड़े शोधकर्ताओं ने एक ऐसी मानव-आधारित आनुवंशिक कोड विस्तार प्रणाली विकसित की है जो भविष्य में उपचार के तरीकों को पूरी तरह बदल सकती है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1507668077129-56e32842fceb?w=800&auto=format&fit=crop&q=60",
+      "shots": [
+        {
+          "shot_id": "s2_shot1",
+          "script_text": "हाल ही में चिकित्सा विज्ञान से जुड़े शोधकर्ताओं ने एक ऐसी मानव-आधारित आनुवंशिक कोड विस्तार प्रणाली विकसित की है",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Advanced DNA double helix rotating with glowing genetic code letters and digital data stream in a research laboratory.",
+          "search_queries": [
+            "dna code expansion animation",
+            "genetic code digital strand",
+            "human genetic research visual"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "rotating dna helix",
+            "genetic system animation"
+          ],
+          "motion": "Rotate",
+          "overlay_text": "आनुवंशिक कोड विस्तार प्रणाली"
+        },
+        {
+          "shot_id": "s2_shot2",
+          "script_text": "जो भविष्य में उपचार के तरीकों को पूरी तरह बदल सकती है।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Futuristic medical treatment interface showing glowing human biological models and cellular pathways.",
+          "search_queries": [
+            "future medical treatment tech",
+            "biotechnology digital interface",
+            "cellular therapy innovation"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pixabay"
+          ],
+          "fallback_queries": [
+            "futuristic medicine graphic",
+            "biotech innovation concept"
+          ],
+          "motion": "Zoom Out",
+          "overlay_text": "उपचार के नए तरीके"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "dna code expansion animation",
+      "alternate_search_queries": [
+        "genetic code digital strand",
+        "human genetic research visual"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इस नई तकनीक का मुख्य आधार हमारी कोशिकाओं के भीतर मौजूद माइटोकॉन्ड्रिया और कोशिका द्रव्य के बीच का विकास संबंधी अंतर है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1576086213369-97a306d36557?w=800&auto=format&fit=crop&q=60",
+      "shots": [
+        {
+          "shot_id": "s3_shot1",
+          "script_text": "इस नई तकनीक का मुख्य आधार हमारी कोशिकाओं के भीतर मौजूद माइटोकॉन्ड्रिया",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Detailed 3D animation of mitochondria inside a human cell showing energy production and inner membrane structure.",
+          "search_queries": [
+            "mitochondria inside cell animation",
+            "cell cytoplasm mitochondrial structure",
+            "biological cell power plant"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "mitochondria 3d model",
+            "cell interior animation"
+          ],
+          "motion": "Pan Left",
+          "overlay_text": "कोशिकाओं के भीतर माइटोकॉन्ड्रिया"
+        },
+        {
+          "shot_id": "s3_shot2",
+          "script_text": "और कोशिका द्रव्य के बीच का विकास संबंधी अंतर है।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Microscopic visualization highlighting cytoplasm fluid surrounding cell organelles with contrasting neon indicators.",
+          "search_queries": [
+            "cell cytoplasm microscopic view",
+            "cytosol and mitochondria difference",
+            "cellular organelle biology"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "cytoplasm microscopic image",
+            "cell biology graphic"
+          ],
+          "motion": "Zoom In",
+          "overlay_text": "कोशिका द्रव्य और माइटोकॉन्ड्रिया"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "mitochondria inside cell animation",
+      "alternate_search_queries": [
+        "cell cytoplasm mitochondrial structure",
+        "biological cell power plant"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "वैज्ञानिकों ने मानव माइटोकॉन्ड्रिया के अनुवाद घटकों को नए सिरे से तैयार किया है ताकि वे बिना किसी दुष्प्रभाव के कोशिका द्रव्य के भीतर भी काम कर सकें।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=800&auto=format&fit=crop&q=60",
+      "shots": [
+        {
+          "shot_id": "s4_shot1",
+          "script_text": "वैज्ञानिकों ने मानव माइटोकॉन्ड्रिया के अनुवाद घटकों को नए सिरे से तैयार किया है",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Scientists working with advanced genetic engineering tools and molecular models on glowing transparent computer screens.",
+          "search_queries": [
+            "genetic engineering laboratory scientists",
+            "mitochondrial translation components",
+            "molecular biology research team"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "lab research scientists video",
+            "molecular engineering screen"
+          ],
+          "motion": "Pan Right",
+          "overlay_text": "अनुवाद घटकों का पुनरुत्पादन"
+        },
+        {
+          "shot_id": "s4_shot2",
+          "script_text": "ताकि वे बिना किसी दुष्प्रभाव के कोशिका द्रव्य के भीतर भी काम कर सकें।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Scientific illustration showing safe protein synthesis inside the cell cytosol without toxic immune reactions.",
+          "search_queries": [
+            "safe protein synthesis cytosol",
+            "cellular translation mechanism",
+            "biomedical safety illustration"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pixabay"
+          ],
+          "fallback_queries": [
+            "protein synthesis graphic",
+            "cell cytoplasm activity"
+          ],
+          "motion": "Zoom Out",
+          "overlay_text": "बिना दुष्प्रभाव के कार्य"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "genetic engineering laboratory scientists",
+      "alternate_search_queries": [
+        "mitochondrial translation components",
+        "molecular biology research team"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इस प्रणाली में एक विशेष रूप से इंजीनियर की गई माइटोकॉन्ड्रियल अमीनोएकाईल ट्रांसफर आरएनए सिंथेटेज और एक सप्रेसर आरएनए का उपयोग किया जाता है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=800&auto=format&fit=crop&q=60",
+      "shots": [
+        {
+          "shot_id": "s5_shot1",
+          "script_text": "इस प्रणाली में एक विशेष रूप से इंजीनियर की गई माइटोकॉन्ड्रियल अमीनोएकाईल ट्रांसफर आरएनए सिंथेटेज",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "3D molecular animation of aminoacyl tRNA synthetase enzyme interacting with transfer RNA molecules.",
+          "search_queries": [
+            "aminoacyl trna synthetase 3d animation",
+            "mitochondrial trna synthetase enzyme",
+            "molecular protein synthesis enzyme"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "trna synthetase animation",
+            "enzyme molecular structure"
+          ],
+          "motion": "Rotate",
+          "overlay_text": "अमीनोएकाईल ट्रांसफर आरएनए सिंथेटेज"
+        },
+        {
+          "shot_id": "s5_shot2",
+          "script_text": "और एक सप्रेसर आरएनए का उपयोग किया जाता है।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Detailed graphic representation of suppressor RNA strand binding to genetic code sequences.",
+          "search_queries": [
+            "suppressor rna molecular structure",
+            "rna strand binding graphic",
+            "genetic suppression mechanism"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "rna molecule graphic",
+            "genetic sequencing image"
+          ],
+          "motion": "Zoom In",
+          "overlay_text": "सप्रेसर आरएनए तकनीक"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "aminoacyl trna synthetase 3d animation",
+      "alternate_search_queries": [
+        "mitochondrial trna synthetase enzyme",
+        "molecular protein synthesis enzyme"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "जब शरीर में एक गैर-पारंपरिक अमीनो एसिड दिया जाता है तो यह पूरी लंबाई वाले प्रोटीन के निर्माण को सक्रिय कर देता है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=800&auto=format&fit=crop&q=60",
+      "shots": [
+        {
+          "shot_id": "s6_shot1",
+          "script_text": "जब शरीर में एक गैर-पारंपरिक अमीनो एसिड दिया जाता है",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Animation of noncanonical amino acid molecules entering cell membrane channels and triggering internal responses.",
+          "search_queries": [
+            "noncanonical amino acid cell entry",
+            "amino acid molecule animation",
+            "cellular signaling activation"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "amino acid video",
+            "cell membrane transport"
+          ],
+          "motion": "Pan Left",
+          "overlay_text": "गैर-पारंपरिक अमीनो एसिड"
+        },
+        {
+          "shot_id": "s6_shot2",
+          "script_text": "तो यह पूरी लंबाई वाले प्रोटीन के निर्माण को सक्रिय कर देता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Microscopic view of full-length protein chains successfully building up inside a healthy mammalian cell.",
+          "search_queries": [
+            "full length protein synthesis cell",
+            "protein chain formation microscopic",
+            "biochemical protein production"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pixabay"
+          ],
+          "fallback_queries": [
+            "protein structure image",
+            "cellular protein synthesis"
+          ],
+          "motion": "Zoom Out",
+          "overlay_text": "पूर्ण प्रोटीन का निर्माण"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "noncanonical amino acid cell entry",
+      "alternate_search_queries": [
+        "amino acid molecule animation",
+        "cellular signaling activation"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "प्रयोगशाला में किए गए परीक्षणों से यह पता चला है कि इस प्रणाली के घटक मानव रक्त कोशिकाओं और प्राथमिक टी कोशिकाओं में न्यूनतम प्रतिरक्षा प्रतिक्रिया उत्पन्न करते हैं।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1579165466741-7f35e4755660?w=800&auto=format&fit=crop&q=60",
+      "shots": [
+        {
+          "shot_id": "s7_shot1",
+          "script_text": "प्रयोगशाला में किए गए परीक्षणों से यह पता चला है कि इस प्रणाली के घटक मानव रक्त कोशिकाओं",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Scientist looking through a sophisticated microscope in a glowing blue medical research laboratory.",
+          "search_queries": [
+            "laboratory blood cell testing",
+            "scientist microscope research video",
+            "human blood cell analysis lab"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "lab microscope video",
+            "blood testing science"
+          ],
+          "motion": "Zoom In",
+          "overlay_text": "मानव रक्त कोशिकाओं पर परीक्षण"
+        },
+        {
+          "shot_id": "s7_shot2",
+          "script_text": "और प्राथमिक टी कोशिकाओं में न्यूनतम प्रतिरक्षा प्रतिक्रिया उत्पन्न करते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Microscopic image of T cells showing calm immunological response with zero inflammation markers.",
+          "search_queries": [
+            "t cells low immune response",
+            "primary t cells microscope view",
+            "immunology cell test graphic"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "t cells microscope image",
+            "immune cell graphic"
+          ],
+          "motion": "Pan Right",
+          "overlay_text": "न्यूनतम प्रतिरक्षा प्रतिक्रिया"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "laboratory blood cell testing",
+      "alternate_search_queries": [
+        "scientist microscope research video",
+        "human blood cell analysis lab"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "स्तनधारी कोशिकाओं पर किए गए परीक्षणों में इस तकनीक ने खुराक के अनुसार प्रोटीन के उत्पादन को सफलतापूर्वक प्रेरित किया है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&auto=format&fit=crop&q=60",
+      "shots": [
+        {
+          "shot_id": "s8_shot1",
+          "script_text": "स्तनधारी कोशिकाओं पर किए गए परीक्षणों में इस तकनीक ने",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Mammalian cells multiplying and glowing under confocal microscope fluorescence lighting.",
+          "search_queries": [
+            "mammalian cells fluorescence microscope",
+            "cell culture laboratory testing",
+            "cellular growth fluorescence video"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "mammalian cells video",
+            "cell culture lab"
+          ],
+          "motion": "Rotate",
+          "overlay_text": "स्तनधारी कोशिकाओं पर परीक्षण"
+        },
+        {
+          "shot_id": "s8_shot2",
+          "script_text": "खुराक के अनुसार प्रोटीन के उत्पादन को सफलतापूर्वक प्रेरित किया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Graph and molecular indicators showing dose-dependent protein expression levels rising accurately.",
+          "search_queries": [
+            "dose dependent protein expression chart",
+            "protein production graph scientific",
+            "biochemical assay results visual"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pixabay"
+          ],
+          "fallback_queries": [
+            "science graph image",
+            "protein level chart"
+          ],
+          "motion": "Zoom Out",
+          "overlay_text": "खुराक के अनुसार प्रोटीन उत्पादन"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "mammalian cells fluorescence microscope",
+      "alternate_search_queries": [
+        "cell culture laboratory testing",
+        "cellular growth fluorescence video"
+      ]
+    },
+    {
+      "scene_no": 9,
+      "narration_excerpt": "हालांकि इस प्रणाली को पूरी तरह से इंसानी इलाज में उतारने से पहले इसके सुरक्षा और प्रभावकारिता के लंबे नैदानिक परीक्षण होना अभी बाकी है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=800&auto=format&fit=crop&q=60",
+      "shots": [
+        {
+          "shot_id": "s9_shot1",
+          "script_text": "हालांकि इस प्रणाली को पूरी तरह से इंसानी इलाज में उतारने से पहले",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Clinical trial medical research facility with doctors analyzing patient safety data on holographic screens.",
+          "search_queries": [
+            "clinical trials medical research facility",
+            "human clinical testing safety data",
+            "medical trial holographic screen"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "clinical trial video",
+            "medical research team"
+          ],
+          "motion": "Pan Left",
+          "overlay_text": "नैदानिक परीक्षण"
+        },
+        {
+          "shot_id": "s9_shot2",
+          "script_text": "इसके सुरक्षा और प्रभावकारिता के लंबे नैदानिक परीक्षण होना अभी बाकी है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Document showing clinical trial safety protocol and efficacy checkpoints in a modern hospital setting.",
+          "search_queries": [
+            "clinical trial safety protocol document",
+            "medical safety and efficacy check",
+            "clinical research documentation"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "medical document image",
+            "clinical trial checklist"
+          ],
+          "motion": "Zoom In",
+          "overlay_text": "सुरक्षा और प्रभावकारिता परीक्षण"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "clinical trials medical research facility",
+      "alternate_search_queries": [
+        "human clinical testing safety data",
+        "medical trial holographic screen"
+      ]
+    },
+    {
+      "scene_no": 10,
+      "narration_excerpt": "फिर भी यह प्रारंभिक शोध आनुवंशिक चिकित्सा के क्षेत्र में एक सुरक्षित और सटीक नियंत्रण की उम्मीद जगाता है।",
+      "article_screenshot_collage": "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&auto=format&fit=crop&q=60",
+      "shots": [
+        {
+          "shot_id": "s10_shot1",
+          "script_text": "फिर भी यह प्रारंभिक शोध आनुवंशिक चिकित्सा के क्षेत्र में",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Hopeful futuristic biomedical laboratory glowing with golden and blue light, signifying breakthrough genetic medicine.",
+          "search_queries": [
+            "genetic medicine breakthrough glowing",
+            "future genetic therapy lab",
+            "biomedical science success concept"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "medical breakthrough video",
+            "genetic science glowing lab"
+          ],
+          "motion": "Zoom Out",
+          "overlay_text": "आनुवंशिक चिकित्सा में उम्मीद"
+        },
+        {
+          "shot_id": "s10_shot2",
+          "script_text": "एक सुरक्षित और सटीक नियंत्रण की उम्मीद जगाता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Close up of a researcher smiling with confidence in a state-of-the-art gene therapy research center.",
+          "search_queries": [
+            "confident scientist smiling lab",
+            "gene therapy success researcher",
+            "medical science hope concept"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pixabay"
+          ],
+          "fallback_queries": [
+            "scientist smiling image",
+            "research success photo"
+          ],
+          "motion": "Pan Right",
+          "overlay_text": "सुरक्षित और सटीक नियंत्रण"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "genetic medicine breakthrough glowing",
+      "alternate_search_queries": [
+        "future genetic therapy lab",
+        "biomedical science success concept"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "dissolving pill cellular background",
+    "future medical treatment tech",
+    "cell cytoplasm microscopic view",
+    "safe protein synthesis cytosol",
+    "suppressor rna molecular structure",
+    "full length protein synthesis cell",
+    "t cells low immune response",
+    "dose dependent protein expression chart",
+    "clinical trial safety protocol document",
+    "confident scientist smiling lab"
+  ],
+  "video_search_queries": [
+    "oral gene therapy pill lab",
+    "dna code expansion animation",
+    "mitochondria inside cell animation",
+    "genetic engineering laboratory scientists",
+    "aminoacyl trna synthetase 3d animation",
+    "noncanonical amino acid cell entry",
+    "laboratory blood cell testing",
+    "mammalian cells fluorescence microscope",
+    "clinical trials medical research facility",
+    "genetic medicine breakthrough glowing"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
