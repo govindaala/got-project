@@ -1,0 +1,456 @@
+{
+  "topic": "Sodium-ion batteries anionic redox structural origin",
+  "title": "सोडियम बैटरी की छिपी संरचना का राज आया सामने",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि भविष्य की सोडियम बैटरी के भीतर छिपी एक खास चुंबकीय व्यवस्था उसकी ऊर्जा क्षमता का नया राज खोल रही है?",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81323-9",
+      "shots": [
+        {
+          "shot_id": "s1_1",
+          "script_text": "क्या आपको पता है कि भविष्य की सोडियम बैटरी के भीतर छिपी एक खास चुंबकीय व्यवस्था",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Close-up cinematic shot of futuristic sodium-ion battery cells glowing with subtle blue energy pulses inside a modern laboratory.",
+          "search_queries": [
+            "sodium ion battery closeup",
+            "advanced battery energy storage",
+            "futuristic battery interior animation"
+          ],
+          "preferred_sources": [
+            "Nature Communications",
+            "Lab archives"
+          ],
+          "fallback_queries": [
+            "battery cell technology video",
+            "energy storage concept"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "सोडियम बैटरी का नया राज"
+        },
+        {
+          "shot_id": "s1_2",
+          "script_text": "उसकी ऊर्जा क्षमता का नया राज खोल रही है?",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Microscopic visualization graphic highlighting magnetic field lines intertwining within crystal lattices.",
+          "search_queries": [
+            "magnetic arrangement crystal lattice",
+            "atomic structure visualization",
+            "battery material science graphics"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "magnetic coupling diagram",
+            "molecular structure render"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "चुंबकीय व्यवस्था और ऊर्जा क्षमता"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "sodium ion battery closeup",
+      "alternate_search_queries": [
+        "advanced battery energy storage",
+        "futuristic battery interior animation"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में हुए एक वैज्ञानिक शोध में यह खुलासा हुआ है कि सोडियम आयन बैटरी के अंदर ऑक्सीजन आधारित ऊर्जा प्रतिक्रिया का गहरा संबंध परमाणुओं की लंबी दूरी की संरचना और उनके भीतर की चुंबकीय व्यवस्था से होता है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81323-9",
+      "shots": [
+        {
+          "shot_id": "s2_1",
+          "script_text": "हाल ही में हुए एक वैज्ञानिक शोध में यह खुलासा हुआ है कि",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Screenshot excerpt of the Nature Communications paper highlighting the abstract and publication details.",
+          "search_queries": [
+            "nature communications research paper",
+            "scientific study screenshot battery",
+            "anionic redox research article"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "scientific journal page",
+            "research publication snippet"
+          ],
+          "motion": "Static zoom",
+          "overlay_text": "हालिया वैज्ञानिक शोध"
+        },
+        {
+          "shot_id": "s2_2",
+          "script_text": "सोडियम आयन बैटरी के अंदर ऑक्सीजन आधारित ऊर्जा प्रतिक्रिया का गहरा संबंध",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Animated graphic showing oxygen atoms reacting inside a layered transition metal oxide cathode structure.",
+          "search_queries": [
+            "oxygen redox mechanism animation",
+            "sodium battery cathode reaction",
+            "atomic redox process video"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "battery chemistry animation",
+            "oxygen ion transfer"
+          ],
+          "motion": "Slow pan",
+          "overlay_text": "ऑक्सीजन आधारित ऊर्जा प्रतिक्रिया"
+        },
+        {
+          "shot_id": "s2_3",
+          "script_text": "परमाणुओं की लंबी दूरी की संरचना और उनके भीतर की चुंबकीय व्यवस्था से होता है।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Detailed 3D crystal structure render showing long-range atomic ordering and magnetic dipole orientations.",
+          "search_queries": [
+            "long range crystal structure",
+            "atomic lattice magnetic order",
+            "solid state chemistry model"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "crystal lattice rendering",
+            "atomic arrangement diagram"
+          ],
+          "motion": "Rotate 3D",
+          "overlay_text": "लंबी दूरी की परमाणु संरचना"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "nature communications research paper",
+      "alternate_search_queries": [
+        "scientific study screenshot battery",
+        "anionic redox research article"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "शोधकर्ताओं ने पाया कि जब सामग्री के भीतर एंटीफेरोमैग्नेटिक कपलिंग यानी प्रतिलोम लौहचुंबकीय क्रम बनता है तो वह वास्तव में ऑक्सीजन ऑर्बिटल्स के बीच होने वाली अदृश्य आपसी क्रिया को समझने का एक बेहतरीन जरिया बन जाता है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81323-9",
+      "shots": [
+        {
+          "shot_id": "s3_1",
+          "script_text": "शोधकर्ताओं ने पाया कि जब सामग्री के भीतर एंटीफेरोमैग्नेटिक कपलिंग यानी",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Scientific diagram illustrating antiferromagnetic coupling alignment of atomic spins in opposite directions.",
+          "search_queries": [
+            "antiferromagnetic coupling diagram",
+            "spin alignment physics model",
+            "magnetic moments orientation"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "antiferromagnetism graphic",
+            "spin structure physics"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "एंटीफेरोमैग्नेटिक कपलिंग"
+        },
+        {
+          "shot_id": "s3_2",
+          "script_text": "प्रतिलोम लौहचुंबकीय क्रम बनता है तो वह वास्तव में",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Close-up macro animation of alternating spin vectors forming an ordered magnetic lattice pattern.",
+          "search_queries": [
+            "magnetic spin lattice animation",
+            "antiferromagnetic order video",
+            "quantum magnetism visual"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "magnetic order simulation",
+            "spin dynamics animation"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "प्रतिलोम लौहचुंबकीय क्रम"
+        },
+        {
+          "shot_id": "s3_3",
+          "script_text": "ऑक्सीजन ऑर्बिटल्स के बीच होने वाली अदृश्य आपसी क्रिया को समझने का एक बेहतरीन जरिया बन जाता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Orbital hybridization overlap model showing electron cloud interactions between metal and oxygen atoms.",
+          "search_queries": [
+            "orbital hybridization texture",
+            "oxygen orbital overlap diagram",
+            "electron cloud interaction model"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "molecular orbital diagram",
+            "orbital interaction graphics"
+          ],
+          "motion": "Rotate slow",
+          "overlay_text": "ऑक्सीजन ऑर्बिटल्स की आपसी क्रिया"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "antiferromagnetic coupling diagram",
+      "alternate_search_queries": [
+        "spin alignment physics model",
+        "magnetic moments orientation"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इस खोज से वैज्ञानिकों को यह समझने में मदद मिली है कि कैसे सामग्री की आंतरिक बनावट और इलेक्ट्रॉनों का विन्यास बैटरी के भीतर चार्ज संचय करने की क्षमता को सीधे तौर पर प्रभावित करते हैं।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81323-9",
+      "shots": [
+        {
+          "shot_id": "s4_1",
+          "script_text": "इस खोज से वैज्ञानिकों को यह समझने में मदद मिली है कि कैसे सामग्री की आंतरिक बनावट",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Dynamic visualization of sodium ions moving through internal crystal channels during charging cycles.",
+          "search_queries": [
+            "sodium ion intercalation animation",
+            "battery internal channels video",
+            "ion diffusion crystal structure"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "battery charging mechanism",
+            "ion transport simulation"
+          ],
+          "motion": "Forward tracking",
+          "overlay_text": "सामग्री की आंतरिक बनावट"
+        },
+        {
+          "shot_id": "s4_2",
+          "script_text": "और इलेक्ट्रॉनों का विन्यास बैटरी के भीतर चार्ज संचय करने की क्षमता को सीधे तौर पर प्रभावित करते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Infographic depicting electron configuration states and energy storage capacity metrics in battery cathodes.",
+          "search_queries": [
+            "electron configuration energy storage",
+            "battery charge capacity graph",
+            "electronic structure battery cathode"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "battery capacity analytics",
+            "electronic states diagram"
+          ],
+          "motion": "Static zoom",
+          "overlay_text": "इलेक्ट्रॉनों का विन्यास और चार्ज संचय"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "sodium ion intercalation animation",
+      "alternate_search_queries": [
+        "battery internal channels video",
+        "ion diffusion crystal structure"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "पारंपरिक रूप से बैटरी के भीतर होने वाले इन रासायनिक बदलावों को देखना बेहद कठिन माना जाता था क्योंकि यह बहुत सूक्ष्म स्तर पर होते हैं।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81323-9",
+      "shots": [
+        {
+          "shot_id": "s5_1",
+          "script_text": "पारंपरिक रूप से बैटरी के भीतर होने वाले इन रासायनिक बदलावों को देखना",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Abstract conceptual graphic showing a dark, complex labyrinth representing traditional challenges in materials characterization.",
+          "search_queries": [
+            "complex chemical changes visualization",
+            "battery characterization challenge",
+            "microscopic chemical analysis"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "chemical analysis challenge",
+            "microscopic view graphic"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "रासायनिक बदलावों की जटिलता"
+        },
+        {
+          "shot_id": "s5_2",
+          "script_text": "बेहद कठिन माना जाता था क्योंकि यह बहुत सूक्ष्म स्तर पर होते हैं।",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Microscopic scale zoom-in fading into deep atomic blur to emphasize nanometer-level chemical reactions.",
+          "search_queries": [
+            "nanoscale atomic blur animation",
+            "microscopic chemical scale video",
+            "subatomic scale visualization"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "nanoscale zoom video",
+            "atomic scale view"
+          ],
+          "motion": "Zoom deep",
+          "overlay_text": "सूक्ष्म स्तर पर होने वाले बदलाव"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "complex chemical changes visualization",
+      "alternate_search_queries": [
+        "battery characterization challenge",
+        "microscopic chemical analysis"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "लेकिन इस नई परिकल्पना के आधार पर वैज्ञानिकों ने इन छिपे हुए अंतर्संबंधों को डिकोड करना शुरू कर दिया है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81323-9",
+      "shots": [
+        {
+          "shot_id": "s6_1",
+          "script_text": "लेकिन इस नई परिकल्पना के आधार पर वैज्ञानिकों ने इन छिपे हुए अंतर्संबंधों को",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Data decoding animation with glowing digital grid lines mapping structural relationships across atomic nodes.",
+          "search_queries": [
+            "data decoding animation science",
+            "structural relationships mapping",
+            "scientific discovery digital grid"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "data analysis animation",
+            "digital mapping graphic"
+          ],
+          "motion": "Pan up",
+          "overlay_text": "छिपे हुए अंतर्संबंधों की डिकोडिंग"
+        },
+        {
+          "shot_id": "s6_2",
+          "script_text": "डिकोड करना शुरू कर दिया है।",
+          "duration_seconds": 2.5,
+          "asset_type": "image",
+          "visual_description": "Analytical chart showing successfully parsed structural correlations and orbital hybridization markers.",
+          "search_queries": [
+            "parsed structural correlations chart",
+            "orbital hybridization analysis",
+            "scientific decoding graph"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "analytical science graph",
+            "research findings chart"
+          ],
+          "motion": "Static zoom",
+          "overlay_text": "वैज्ञानिक सफलता"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "data decoding animation science",
+      "alternate_search_queries": [
+        "structural relationships mapping",
+        "scientific discovery digital grid"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "आने वाले समय में इस समझ का उपयोग करके ऐसी उन्नत ऊर्जा भंडारण प्रणालियों को डिजाइन किया जा सकेगा जो अधिक टिकाऊ और शक्तिशाली होंगी।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s41467-026-81323-9",
+      "shots": [
+        {
+          "shot_id": "s7_1",
+          "script_text": "आने वाले समय में इस समझ का उपयोग करके ऐसी उन्नत ऊर्जा भंडारण प्रणालियों को डिजाइन किया जा सकेगा",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Futuristic clean energy storage facility simulation with glowing battery packs powering sustainable green tech grids.",
+          "search_queries": [
+            "advanced energy storage systems",
+            "sustainable battery design video",
+            "future green energy technology"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "energy storage facility render",
+            "sustainable battery animation"
+          ],
+          "motion": "Forward tracking",
+          "overlay_text": "उन्नत ऊर्जा भंडारण प्रणालियाँ"
+        },
+        {
+          "shot_id": "s7_2",
+          "script_text": "जो अधिक टिकाऊ और शक्तिशाली होंगी।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Sleek, next-generation high-capacity battery prototype resting on a high-tech clean energy test bench.",
+          "search_queries": [
+            "next generation battery prototype",
+            "high capacity sustainable battery",
+            "advanced battery tech mockup"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "modern battery design image",
+            "powerful battery cell"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "टिकाऊ और शक्तिशाली भविष्य"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "advanced energy storage systems",
+      "alternate_search_queries": [
+        "sustainable battery design video",
+        "future green energy technology"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "magnetic arrangement crystal lattice",
+    "nature communications research paper",
+    "long range crystal structure",
+    "antiferromagnetic coupling diagram",
+    "orbital hybridization texture",
+    "electron configuration energy storage",
+    "complex chemical changes visualization",
+    "parsed structural correlations chart",
+    "next generation battery prototype"
+  ],
+  "video_search_queries": [
+    "sodium ion battery closeup",
+    "oxygen redox mechanism animation",
+    "magnetic spin lattice animation",
+    "sodium ion intercalation animation",
+    "nanoscale atomic blur animation",
+    "data decoding animation science",
+    "advanced energy storage systems"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
