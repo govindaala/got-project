@@ -1,0 +1,411 @@
+{
+  "title": "मल्टी-एजेंट एआई से बनी वर्चुअल कोशिका, बदलेगी जीवविज्ञान की समझ",
+  "topic": "virtual cell dynamics reinforcement learning",
+  "aspect_ratio": "9:16",
+  "target_platform": "Instagram Reels / YouTube Shorts",
+  "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+  "science_subbranch": "कम्प्यूटेशनल विज्ञान",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि जीवविज्ञान के वैज्ञानिक अब कंप्यूटर के भीतर एक पूरी वर्चुअल कोशिका तैयार कर रहे हैं जो असल कोशिकाओं की तरह बदलती है? कोशिकाओं और उनके आसपास का माहौल बहुत तेजी से बदलता है।",
+      "article_screenshot_collage": {
+        "is_applicable": false,
+        "description": "Introductory conceptual visuals establishing virtual cells"
+      },
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "क्या आपको पता है कि जीवविज्ञान के वैज्ञानिक अब कंप्यूटर के भीतर एक पूरी वर्चुअल कोशिका तैयार कर रहे हैं जो असल कोशिकाओं की तरह बदलती है?",
+          "duration_seconds": 6.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "A scientist in a dark modern computational biology laboratory looking at a vertical monitor displaying a glowing 3D computer simulation of a dynamic biological cell.",
+          "search_queries": [
+            "3d digital virtual cell computer simulation",
+            "scientist examining digital cell model laboratory",
+            "computational biology glowing cell visual"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "futuristic digital biology laboratory monitor",
+            "3d cell animation computational simulation"
+          ],
+          "motion": "Slow push-in toward the glowing blue and magenta 3D cell model on screen.",
+          "overlay_text": "कंप्यूटर में वर्चुअल कोशिका (Virtual Cell in Computer)"
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "कोशिकाओं और उनके आसपास का माहौल बहुत तेजी से बदलता है।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Cinematic macro visualization of living microscopic cells morphing and reacting dynamically in real time within microenvironment fluid.",
+          "search_queries": [
+            "dynamic cell microenvironment fluid movement animation",
+            "microscopic dynamic cell membrane flexing render",
+            "living cell environment rapid changes visualization"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Adobe Stock",
+            "Science Photo Library"
+          ],
+          "fallback_queries": [
+            "cellular movement microscopic fluid dynamic",
+            "biological cell animation dynamic motion"
+          ],
+          "motion": "Fast macro zoom panning across flexing cell membranes.",
+          "overlay_text": "गतिशील कोशिका माहौल (Dynamic Cell Environment)"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "3d digital virtual cell computer simulation",
+      "alternate_search_queries": [
+        "scientist examining digital cell model laboratory",
+        "computational biology glowing cell visual"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "पारंपरिक तरीके से सिंगल-सेल डेटा का विश्लेषण करने पर हमें केवल एक स्थिर तस्वीर मिलती है, जिससे कोशिकाओं के भीतर चल रही असली हलचल छिप जाती है।",
+      "article_screenshot_collage": {
+        "is_applicable": false,
+        "description": "Comparison between static data and dynamic reality"
+      },
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "पारंपरिक तरीके से सिंगल-सेल डेटा का विश्लेषण करने पर हमें केवल एक स्थिर तस्वीर मिलती है,",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "illustrative": true,
+          "visual_description": "A flat two-dimensional scatter plot diagram of single-cell RNA sequencing data turning static like a frozen frame photograph.",
+          "search_queries": [
+            "single cell rna sequencing plot static chart",
+            "2d single cell data scatter plot visualization",
+            "genomic data analysis scatter plot matrix"
+          ],
+          "preferred_sources": [
+            "BioRender",
+            "Science Photo Library",
+            "Wikimedia Commons"
+          ],
+          "fallback_queries": [
+            "bioinformatics scatter plot graph screen",
+            "genetic data cluster graph static plot"
+          ],
+          "motion": "Freeze frame effect fading into monochrome snapshot visual.",
+          "overlay_text": "पारंपरिक सिंगल-सेल डेटा: स्थिर (Static Single-Cell Data)"
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "जिससे कोशिकाओं के भीतर चल रही असली हलचल छिप जाती है।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Contrast view showing internal molecular machinery and proteins moving rapidly inside a cell, highlighted under a glowing microscope blur effect.",
+          "search_queries": [
+            "molecular transport inside cell cytoplasm motion",
+            "intracellular dynamics biological machinery animation",
+            "fast protein movement inside microscopic cell"
+          ],
+          "preferred_sources": [
+            "Nature Video Archive",
+            "Shutterstock Science",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "cell cytoplasm dynamic movement bio-render",
+            "microscopic cellular activity dynamic speed"
+          ],
+          "motion": "Quick pan across rapidly moving organelles and molecular tracks.",
+          "overlay_text": "छिपी हुई असली हलचल (Hidden Internal Dynamics)"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "single cell rna sequencing plot static chart",
+      "alternate_search_queries": [
+        "2d single cell data scatter plot visualization",
+        "genomic data analysis scatter plot matrix"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इस कमी को दूर करने के लिए शोधकर्ताओं ने सेल-ट्रिप नाम की एक नई तकनीक विकसित की है। यह मल्टी-एजेंट रीइंफोर्समेंट लर्निंग पर आधारित एक अभिनव प्रणाली है जो सिंगल-सेल डेटा के पीछे छुपी कोशिका गतिशीलता का अनुकरण करती है।",
+      "article_screenshot_collage": {
+        "is_applicable": true,
+        "description": "Screenshot collage of Nature Computational Science paper title and abstract featuring CellTRIP."
+      },
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "इस कमी को दूर करने के लिए शोधकर्ताओं ने सेल-ट्रिप नाम की एक नई तकनीक विकसित की है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "illustrative": false,
+          "visual_description": "Clean screenshot of Nature Computational Science article title 'Using multi-agent reinforcement learning to infer virtual cell models representing cell dynamics and interactions with CellTRIP' with journal banner.",
+          "search_queries": [
+            "Nature Computational Science journal paper screenshot",
+            "CellTRIP paper title Nature Computational Science",
+            "Nature research paper CellTRIP multi agent reinforcement learning"
+          ],
+          "preferred_sources": [
+            "Nature Computational Science",
+            "Nature.com"
+          ],
+          "fallback_queries": [
+            "scientific journal publication Nature paper header",
+            "computational biology publication screenshot Nature"
+          ],
+          "motion": "Subtle slow pan up along paper header and author list.",
+          "overlay_text": "CellTRIP तकनीक (Nature Computational Science)"
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "यह मल्टी-एजेंट रीइंफोर्समेंट लर्निंग पर आधारित एक अभिनव प्रणाली है जो सिंगल-सेल डेटा के पीछे छुपी कोशिका गतिशीलता का अनुकरण करती है।",
+          "duration_seconds": 6.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Conceptual 3D animation showing digital autonomous agents moving inside a simulated grid, representing cells learning dynamic trajectories.",
+          "search_queries": [
+            "multi agent reinforcement learning simulation network grid",
+            "ai agents moving computational simulation network",
+            "reinforcement learning dynamic agents 3d render"
+          ],
+          "preferred_sources": [
+            "Adobe Stock",
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "ai neural network agent simulation visual",
+            "computational model agents grid movement"
+          ],
+          "motion": "Dynamic 3D orbit around glowing interactive node agents.",
+          "overlay_text": "मल्टी-एजेंट रीइंफोर्समेंट लर्निंग (Multi-Agent RL)"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Nature Computational Science journal paper screenshot",
+      "alternate_search_queries": [
+        "CellTRIP paper title Nature Computational Science",
+        "Nature research paper CellTRIP multi agent reinforcement learning"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इस मॉडल में प्रत्येक कोशिका को एक रिइन्फोर्समेंट लर्निंग वातावरण में स्वतंत्र एजेंट के रूप में देखा जाता है। इसे सेल्फ-अटेंशन और टार्गेटेड रिवार्ड तकनीक के जरिए पूरी तरह से ऑप्टिमाइज़ किया गया है।",
+      "article_screenshot_collage": {
+        "is_applicable": false,
+        "description": "Architectural representation of reinforcement learning model"
+      },
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "इस मॉडल में प्रत्येक कोशिका को एक रिइन्फोर्समेंट लर्निंग वातावरण में स्वतंत्र एजेंट के रूप में देखा जाता है।",
+          "duration_seconds": 5.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Visualization showing individual virtual cells isolated as glowing autonomous sphere agents interacting inside a virtual computational matrix.",
+          "search_queries": [
+            "autonomous cell agents dynamic environment simulation",
+            "virtual cell sphere interactive nodes environment",
+            "computational biology dynamic system agents visual"
+          ],
+          "preferred_sources": [
+            "Science Photo Library",
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "virtual agent nodes in digital environment",
+            "3d visual cell autonomous system model"
+          ],
+          "motion": "Focus transition zooming onto one specific cell agent node.",
+          "overlay_text": "स्वतंत्र कोशिका एजेंट (Independent Cell Agent)"
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "इसे सेल्फ-अटेंशन और टार्गेटेड रिवार्ड तकनीक के जरिए पूरी तरह से ऑप्टिमाइज़ किया गया है।",
+          "duration_seconds": 5.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Over-the-shoulder view of computational researcher examining self-attention heatmaps and targeted reward optimization curves on dual screen displays.",
+          "search_queries": [
+            "attention heatmap neural network machine learning visualization",
+            "reinforcement learning reward curve optimization screen",
+            "bioinformatics scientist reviewing machine learning algorithm"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "ai optimization chart on computer screen",
+            "data scientist analyzing neural network heatmap"
+          ],
+          "motion": "Pan across glowing heatmap graphs and optimization code.",
+          "overlay_text": "सेल्फ-अटेंशन और टार्गेटेड रिवार्ड्स (Self-Attention & Rewards)"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "autonomous cell agents dynamic environment simulation",
+      "alternate_search_queries": [
+        "virtual cell sphere interactive nodes environment",
+        "computational biology dynamic system agents visual"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "शुरुआती परिकल्पना के अनुसार यह तकनीक वैज्ञानिकों को जटिल जैविक प्रणालियों को समझने और भविष्य के प्रयोगों को गहराई से परखने में मदद कर सकती है। हालांकि यह अभी शुरुआती शोध का हिस्सा है और जीवित ऊतकों पर इसके व्यापक प्रभाव का अभी और परीक्षण होना बाकी है।",
+      "article_screenshot_collage": {
+        "is_applicable": false,
+        "description": "Simulation to wet lab validation journey"
+      },
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "शुरुआती परिकल्पना के अनुसार यह तकनीक वैज्ञानिकों को जटिल जैविक प्रणालियों को समझने और भविष्य के प्रयोगों को गहराई से परखने में मदद कर सकती है।",
+          "duration_seconds": 6.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Complex 3D digital tissue model evolving dynamically on screen, predicting cellular pathways and organoid tissue development.",
+          "search_queries": [
+            "complex biological tissue simulation digital model",
+            "organoid development computational simulation 3d",
+            "multicellular tissue growth simulation computer visual"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Science Photo Library",
+            "Adobe Stock"
+          ],
+          "fallback_queries": [
+            "tissue architecture simulation computer render",
+            "biological system modeling futuristic screen"
+          ],
+          "motion": "Slow zoom out revealing interconnected biological neural-like networks.",
+          "overlay_text": "जटिल जैविक प्रणालियाँ (Complex Biological Systems)"
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "हालांकि यह अभी शुरुआती शोध का हिस्सा है और जीवित ऊतकों पर इसके व्यापक प्रभाव का अभी और परीक्षण होना बाकी है।",
+          "duration_seconds": 6.5,
+          "asset_type": "video",
+          "illustrative": false,
+          "visual_description": "Laboratory scientist carefully placing cell culture plates inside an incubator and preparing experimental verification under biosafety hood.",
+          "search_queries": [
+            "biologist microplate pipette lab experiment testing",
+            "wet lab cell culture testing biological validation",
+            "scientist cell tissue sample microplate examination"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock",
+            "Envato Elements"
+          ],
+          "fallback_queries": [
+            "laboratory pipette cell assay preparation",
+            "biology researcher testing bio samples lab"
+          ],
+          "motion": "Steady medium tracking shot following researcher hands and microplate.",
+          "overlay_text": "व्यापक प्रभाव का परीक्षण जारी (Ongoing Testing & Validation)"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "complex biological tissue simulation digital model",
+      "alternate_search_queries": [
+        "organoid development computational simulation 3d",
+        "multicellular tissue growth simulation computer visual"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "इस तकनीक के आने से भविष्य में बीमारियों के इलाज और नई दवाओं की खोज में एक बड़ी क्रांति आ सकती है।",
+      "article_screenshot_collage": {
+        "is_applicable": false,
+        "description": "Future outlook on medicine and drug discovery"
+      },
+      "shots": [
+        {
+          "shot_id": "shot_6_1",
+          "script_text": "इस तकनीक के आने से भविष्य में बीमारियों के इलाज",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "3D molecular visualization of targeted medicine docking precisely onto cell surface receptors in vertical dynamic camera move.",
+          "search_queries": [
+            "drug discovery targeted medicine molecular docking render",
+            "pharmaceutical molecule cell receptor binding animation",
+            "computational drug discovery 3d visual"
+          ],
+          "preferred_sources": [
+            "Science Photo Library",
+            "Shutterstock",
+            "Adobe Stock"
+          ],
+          "fallback_queries": [
+            "molecular docking medicine interaction render",
+            "pharmaceutical cell therapy visual design"
+          ],
+          "motion": "Dynamic rotating push-in to molecular binding site.",
+          "overlay_text": "बीमारियों का सटीक इलाज (Precision Disease Treatment)"
+        },
+        {
+          "shot_id": "shot_6_2",
+          "script_text": "और नई दवाओं की खोज में एक बड़ी क्रांति आ सकती है।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Futuristic high-throughput automated robotic arm analyzing microplates alongside glowing digital drug discovery simulations.",
+          "search_queries": [
+            "high throughput robotic drug discovery lab automation",
+            "futuristic pharmaceutical research laboratory robotics",
+            "automated biotechnology drug screening system"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Getty Images",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "robotic laboratory arm high tech research",
+            "biotech drug discovery automated machine"
+          ],
+          "motion": "Cinematic slow tilt up from robotic arm to futuristic glowing screens.",
+          "overlay_text": "नई दवाओं की खोज में क्रांति (Revolution in Drug Discovery)"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "drug discovery targeted medicine molecular docking render",
+      "alternate_search_queries": [
+        "pharmaceutical molecule cell receptor binding animation",
+        "computational drug discovery 3d visual"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "single cell rna sequencing plot static chart",
+    "Nature Computational Science journal paper screenshot"
+  ],
+  "video_search_queries": [
+    "3d digital virtual cell computer simulation",
+    "dynamic cell microenvironment fluid movement animation",
+    "molecular transport inside cell cytoplasm motion",
+    "multi agent reinforcement learning simulation network grid",
+    "autonomous cell agents dynamic environment simulation",
+    "attention heatmap neural network machine learning visualization",
+    "complex biological tissue simulation digital model",
+    "biologist microplate pipette lab experiment testing",
+    "drug discovery targeted medicine molecular docking render",
+    "high throughput robotic drug discovery lab automation"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash"
+}
