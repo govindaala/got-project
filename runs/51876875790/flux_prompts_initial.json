@@ -1,0 +1,69 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage.",
+    "continuity_guide": "Maintain consistent cool blue and teal digital color palettes, sleek matte UI surface textures, and uniform glowing node representations across all computational biology scenes to establish a coherent visual identity.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A vertical 9:16 shot of a computational scientist working in a dark modern laboratory, illuminated by the soft cool glow of a vertical computer monitor displaying a detailed 3D digital cell model with interactive glowing nodes, matte dark surfaces, simple even backlighting, foreground out-of-focus desk elements, midground researcher profile, and background server racks with restrained blue ambient lighting."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "A vertical 9:16 close macro view of living microscopic cells morphing dynamically within a translucent microenvironment fluid, featuring soft matte cell membranes flexing in real time, simple diffuse overhead lighting, clean dark background, fine compositional depth showing foreground membrane curves and background floating molecular particles with a restrained teal and blue color palette."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "A vertical 9:16 isometric educational diagram of a two-dimensional scatter plot showing single-cell RNA sequencing data freezing into a rigid monochrome static grid, featuring clean matte analytical surfaces, flat geometric axes, simple even frontal illumination, a restrained grey and slate color scheme, and an uncluttered background composition focusing entirely on the frozen data points."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A vertical 9:16 3D cutaway cross-section of a biological cell revealing internal molecular machinery, proteins, and active filaments moving rapidly, highlighted by a subtle glowing microscope blur effect, matte organic surfaces, soft top-down educational lighting, clean dark background, and clear compositional depth separating foreground organelles from deep internal pathways."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "A vertical 9:16 clean screenshot of a high-end scientific journal article title displayed on a sleek vertical digital tablet, featuring structured header banners, author lists, matte glass screen finish, simple bright educational lighting, foreground tablet bezel, midground typographic layout, and a neutral dark grey laboratory background."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "A vertical 9:16 conceptual 3D animation showing digital autonomous agents moving inside a simulated grid, representing cells learning dynamic trajectories, featuring glowing interactive node agents, matte geometric grid lines, simple even illumination, clean dark blue background, and distinct foreground and background layers demonstrating multi-agent reinforcement learning pathways."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "A vertical 9:16 close-up visualization of individual virtual cells isolated as glowing autonomous sphere agents interacting inside a virtual computational matrix, featuring clean matte sphere surfaces, precise connection lines, soft cyan backlighting, minimalist dark background, and clear focal depth isolating one primary agent in the midground."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "A vertical 9:16 over-the-shoulder view of a computational researcher examining self-attention heatmaps and targeted reward optimization curves on dual vertical screen displays, featuring matte monitor frames, soft ambient desk lighting, clean dark background, and sharp focus on glowing graphical optimization curves in the midground."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "A vertical 9:16 complex 3D digital tissue model evolving dynamically on a vertical screen, predicting cellular pathways and organoid tissue development, featuring interconnected biological neural-like networks, matte node structures, simple cool lighting, clean dark background, and an uncluttered composition emphasizing growth trajectories."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "A vertical 9:16 medium tracking shot of a laboratory scientist carefully placing cell culture microplates inside an incubator under a biosafety hood, featuring clean matte stainless steel surfaces, bright neutral functional lighting, foreground gloved hands holding a transparent plate, and a tidy laboratory background."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "A vertical 9:16 3D molecular visualization of targeted medicine docking precisely onto cell surface receptors, featuring matte protein receptor shapes, a glowing drug molecule, clean vertical framing, soft diffuse studio lighting, deep blue background, and clear depth separating foreground binding sites from background structures."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_2",
+        "image_prompt": "A vertical 9:16 cinematic slow tilt shot of a futuristic high-throughput automated robotic arm analyzing microplates alongside glowing digital drug discovery simulations on vertical screens, featuring matte metallic surfaces, clean laboratory environment, cool blue and white ambient lighting, and well-balanced foreground and background composition."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
