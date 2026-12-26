@@ -1350,6 +1350,19 @@
         "https://www.nature.com/articles/s41467-026-81229-6"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "मल्टी-एजेंट एआई से बनी वर्चुअल कोशिका, बदलेगी जीवविज्ञान की समझ",
+      "topic_category": "virtual cell dynamics reinforcement learning",
+      "science_branch_id": "interdisciplinary_emerging",
+      "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+      "science_subbranch": "कम्प्यूटेशनल विज्ञान",
+      "title": "मल्टी-एजेंट एआई से बनी वर्चुअल कोशिका, बदलेगी जीवविज्ञान की समझ",
+      "selected_at": "2026-12-26T01:22:30.054497+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s43588-026-01102-w"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
