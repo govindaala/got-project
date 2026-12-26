@@ -1376,6 +1376,19 @@
         "https://www.nature.com/articles/s41467-026-81323-9"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "फॉरेंसिक जांच में ट्रेस डीएनए और गतिविधि स्तर का नया ढांचा",
+      "topic_category": "फॉरेंसिक विज्ञान में ट्रेस डीएनए और गतिविधि स्तर का मूल्यांकन",
+      "science_branch_id": "interdisciplinary_emerging",
+      "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+      "science_subbranch": "फॉरेंसिक विज्ञान",
+      "title": "फॉरेंसिक जांच में ट्रेस डीएनए और गतिविधि स्तर का नया ढांचा",
+      "selected_at": "2026-12-26T04:04:16.028078+00:00",
+      "source_urls": [
+        "https://www.mdpi.com/1422-0067/27/24/11616"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
