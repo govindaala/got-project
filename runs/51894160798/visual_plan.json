@@ -1,0 +1,626 @@
+{
+  "topic": "फॉरेंसिक विज्ञान में ट्रेस डीएनए और गतिविधि स्तर का मूल्यांकन",
+  "title": "फॉरेंसिक जांच में ट्रेस डीएनए और गतिविधि स्तर का नया ढांचा",
+  "narration": "क्या आपको पता है कि अपराध स्थल से मिला डीएनए यह साबित करने के लिए काफी नहीं है कि कोई व्यक्ति उस घटना में किस तरह शामिल था? फॉरेंसिक विज्ञान में यह सवाल हमेशा से जटिल रहा है कि किसी वस्तु पर मौजूद सूक्ष्म डीएनए यानी ट्रेस डीएनए वहां कैसे और कब पहुंचा। हाल ही में अंतरराष्ट्रीय आणविक विज्ञान पत्रिका में प्रकाशित एक नए शोध में वैज्ञानिकों ने इस समस्या के समाधान के लिए एक व्यवस्थित समीक्षा और नया ढांचा पेश किया है। अपराध की जांच के दौरान जब किसी संदिग्ध का डीएनए किसी वस्तु पर मिल जाता है, तो असली चुनौती यह साबित करने की होती है कि वह डीएनए वहां किस गतिविधि के दौरान स्थानांतरित हुआ था। पारंपरिक तरीकों में अक्सर केवल यह देखा जाता है कि डीएनए किसका है, लेकिन नया शोध इस बात पर जोर देता है कि गतिविधि स्तर का मूल्यांकन करना भी उतना ही आवश्यक है। वैज्ञानिक बताते हैं कि डीएनए के स्रोत की पहचान अपनी जगह महत्वपूर्ण है, लेकिन यह समझना भी जरूरी है कि वह प्रत्यक्ष संपर्क से आया या किसी और माध्यम से वहां पहुंचा। इस नए ढांचे का उद्देश्य फॉरेंसिक विशेषज्ञों को ऐसी परिस्थितियों में अधिक सटीक निष्कर्ष तक पहुंचने में मदद करना है जहां डीएनए के हस्तांतरण का तरीका विवादित होता है। इस समीक्षा से जुड़े शोधकर्ताओं का मानना है कि अदालती मामलों में सबूतों की सही व्याख्या के लिए यह दृष्टिकोण बहुत उपयोगी साबित हो सकता है। विज्ञान अभी इस क्षेत्र में और अधिक सटीक डेटा जुटाने पर काम कर रहा है ताकि आपराधिक न्याय प्रणाली को और मजबूत बनाया जा सके। इस प्रकार फॉरेंसिक जांच में यह नया अध्ययन न केवल वैज्ञानिक समझ को गहरा करता है बल्कि न्याय प्रक्रिया में भी एक महत्वपूर्ण बदलाव लाने की दिशा में आगे बढ़ रहा है.",
+  "caption": "फॉरेंसिक विज्ञान में ट्रेस डीएनए और गतिविधि स्तर के मूल्यांकन पर आधारित नया शोध। जानिए कैसे डीएनए के हस्तांतरण का सही विश्लेषण अदालती मामलों और आपराधिक जांच की दिशा बदल सकता है। क्या आपके अनुसार फॉरेंसिक सबूतों में यह नया दृष्टिकोण न्याय प्रणाली को और पारदर्शी बनाएगा? अपनी राय नीचे टिप्पणी में साझा करें।",
+  "hashtags": [
+    "#ForensicScience",
+    "#TraceDNA",
+    "#DNAAnalysis",
+    "#फरसक",
+    "#वजञन",
+    "#ScienceNews",
+    "#Research"
+  ],
+  "seo_keywords": [
+    "फॉरेंसिक विज्ञान",
+    "ट्रेस डीएनए",
+    "गतिविधि स्तर मूल्यांकन",
+    "डीएनए हस्तांतरण",
+    "अपराध जांच तकनीक",
+    "आणविक विज्ञान",
+    "फॉरेंसिक रिसर्च"
+  ],
+  "source_notes": "यह शोध 'इंटरनेशनल जर्नल ऑफ मॉलिक्यूलर साइंसेज' में इक्कीस दिसंबर दो हजार छब्बीस को प्रकाशित हुआ है, जिसमें फॉरेंसिक जांच के दौरान ट्रेस डीएनए के संग्रह, हस्तांतरण और गतिविधि स्तर के मूल्यांकन के लिए एक नए ढांचे की रूपरेखा प्रस्तुत की गई है।",
+  "source_urls": [
+    "https://www.mdpi.com/1422-0067/27/24/11616"
+  ],
+  "science_branch_id": "interdisciplinary_emerging",
+  "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+  "science_subbranch": "फॉरेंसिक विज्ञान",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि अपराध स्थल से मिला डीएनए यह साबित करने के लिए काफी नहीं है कि कोई व्यक्ति उस घटना में किस तरह शामिल था?",
+      "article_screenshot_collage": false,
+      "shots": [
+        {
+          "shot_id": "s1_shot1",
+          "script_text": "क्या आपको पता है कि अपराध स्थल से मिला डीएनए...",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "A crime scene investigation setup with a glowing DNA double helix overlay in the background.",
+          "search_queries": [
+            "crime scene investigation dna",
+            "forensic science lab",
+            "dna evidence concept"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "police crime scene",
+            "forensic investigation"
+          ],
+          "motion": "slow zoom in",
+          "overlay_text": "डीएनए सबूत और अपराध स्थल"
+        },
+        {
+          "shot_id": "s1_shot2",
+          "script_text": "...यह साबित करने के लिए काफी नहीं है कि कोई व्यक्ति उस घटना में किस तरह शामिल था?",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Close up of a forensic scientist analyzing a sample on a digital screen with question marks.",
+          "search_queries": [
+            "forensic expert analyzing dna",
+            "dna transfer doubt",
+            "crime scene evidence analysis"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "science lab doubt",
+            "forensic analysis"
+          ],
+          "motion": "pan left",
+          "overlay_text": "घटना में भागीदारी का सवाल"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "crime scene investigation dna",
+      "alternate_search_queries": [
+        "forensic science lab",
+        "dna evidence concept"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "फॉरेंसिक विज्ञान में यह सवाल हमेशा से जटिल रहा है कि किसी वस्तु पर मौजूद सूक्ष्म डीएनए यानी ट्रेस डीएनए वहां कैसे और कब पहुंचा।",
+      "article_screenshot_collage": false,
+      "shots": [
+        {
+          "shot_id": "s2_shot1",
+          "script_text": "फॉरेंसिक विज्ञान में यह सवाल हमेशा से जटिल रहा है...",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Macro shot of dusting a surface for fingerprints or touching an object where trace DNA might reside.",
+          "search_queries": [
+            "trace dna collection",
+            "forensic touch dna",
+            "swabbing evidence object"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "forensic swabbing",
+            "crime lab object test"
+          ],
+          "motion": "smooth tracking",
+          "overlay_text": "ट्रेस डीएनए की जटिलता"
+        },
+        {
+          "shot_id": "s2_shot2",
+          "script_text": "...कि किसी वस्तु पर मौजूद सूक्ष्म डीएनए यानी ट्रेस डीएनए वहां कैसे और कब पहुंचा।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "3D graphic representation of touch DNA transfer on a metallic surface.",
+          "search_queries": [
+            "dna transfer mechanism",
+            "microscopic dna particles",
+            "trace dna graphic"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Adobe Stock"
+          ],
+          "fallback_queries": [
+            "molecular dna",
+            "dna transfer"
+          ],
+          "motion": "zoom out",
+          "overlay_text": "कब और कैसे पहुँचा डीएनए?"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "trace dna collection",
+      "alternate_search_queries": [
+        "forensic touch dna",
+        "swabbing evidence object"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "हाल ही में अंतरराष्ट्रीय आणविक विज्ञान पत्रिका में प्रकाशित एक नए शोध में वैज्ञानिकों ने इस समस्या के समाधान के लिए एक व्यवस्थित समीक्षा और नया ढांचा पेश किया है।",
+      "article_screenshot_collage": true,
+      "shots": [
+        {
+          "shot_id": "s3_shot1",
+          "script_text": "हाल ही में अंतरराष्ट्रीय आणविक विज्ञान पत्रिका में प्रकाशित एक नए शोध में...",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Screenshot of the research paper title from International Journal of Molecular Sciences highlighting trace dna review.",
+          "search_queries": [
+            "MDPI journal molecular sciences",
+            "trace dna research paper",
+            "scientific review article"
+          ],
+          "preferred_sources": [
+            "MDPI publisher site"
+          ],
+          "fallback_queries": [
+            "molecular sciences journal",
+            "research study publication"
+          ],
+          "motion": "gentle pan down",
+          "overlay_text": "अंतरराष्ट्रीय शोध प्रकाशन"
+        },
+        {
+          "shot_id": "s3_shot2",
+          "script_text": "...वैज्ञानिकों ने इस समस्या के समाधान के लिए एक व्यवस्थित समीक्षा और नया ढांचा पेश किया है।",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Researchers collaborating in a modern laboratory looking at analytical data on screens.",
+          "search_queries": [
+            "scientists working in lab",
+            "forensic research team",
+            "laboratory data analysis"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "researchers discussing",
+            "lab research"
+          ],
+          "motion": "push in",
+          "overlay_text": "नया विश्लेषणात्मक ढांचा"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "MDPI journal molecular sciences",
+      "alternate_search_queries": [
+        "trace dna research paper",
+        "scientific review article"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "अपराध की जांच के दौरान जब किसी संदिग्ध का डीएनए किसी वस्तु पर मिल जाता है, तो असली चुनौती यह साबित करने की होती है कि वह डीएनए वहां किस गतिविधि के दौरान स्थानांतरित हुआ था।",
+      "article_screenshot_collage": false,
+      "shots": [
+        {
+          "shot_id": "s4_shot1",
+          "script_text": "अपराध की जांच के दौरान जब किसी संदिग्ध का डीएनए किसी वस्तु पर मिल जाता है...",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Detective examining evidence bag with a tag in a forensic examination room.",
+          "search_queries": [
+            "detective examining evidence",
+            "forensic evidence bag",
+            "crime investigation room"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "police evidence",
+            "crime scene bag"
+          ],
+          "motion": "slow pan right",
+          "overlay_text": "संदिग्ध का डीएनए मिलना"
+        },
+        {
+          "shot_id": "s4_shot2",
+          "script_text": "...तो असली चुनौती यह साबित करने की होती है कि वह डीएनए वहां किस गतिविधि के दौरान स्थानांतरित हुआ था।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Close up of analytical chart showing DNA transfer pathways and activity levels.",
+          "search_queries": [
+            "activity level evaluation dna",
+            "dna transfer pathways",
+            "forensic casework chart"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Adobe Stock"
+          ],
+          "fallback_queries": [
+            "forensic statistics",
+            "dna transfer study"
+          ],
+          "motion": "zoom in",
+          "overlay_text": "गतिविधि स्तर की चुनौती"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "detective examining evidence",
+      "alternate_search_queries": [
+        "forensic evidence bag",
+        "crime investigation room"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "पारंपरिक तरीकों में अक्सर केवल यह देखा जाता है कि डीएनए किसका है, लेकिन नया शोध इस बात पर जोर देता है कि गतिविधि स्तर का मूल्यांकन करना भी उतना ही आवश्यक है।",
+      "article_screenshot_collage": false,
+      "shots": [
+        {
+          "shot_id": "s5_shot1",
+          "script_text": "पारंपरिक तरीकों में अक्सर केवल यह देखा जाता है कि डीएनए किसका है...",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Traditional DNA profiling electropherogram graph on a computer monitor.",
+          "search_queries": [
+            "dna profiling graph",
+            "electropherogram forensic",
+            "traditional dna testing"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "dna chart",
+            "laboratory monitor"
+          ],
+          "motion": "static shot",
+          "overlay_text": "पारंपरिक डीएनए परीक्षण"
+        },
+        {
+          "shot_id": "s5_shot2",
+          "script_text": "...लेकिन नया शोध इस बात पर जोर देता है कि गतिविधि स्तर का मूल्यांकन करना भी उतना ही आवश्यक है।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Infographic highlighting activity-level evaluation versus sub-source identification in forensics.",
+          "search_queries": [
+            "activity level forensic evaluation",
+            "forensic science infographic",
+            "dna source vs activity"
+          ],
+          "preferred_sources": [
+            "Adobe Stock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "science infographic",
+            "forensic framework"
+          ],
+          "motion": "pan up",
+          "overlay_text": "गतिविधि स्तर का मूल्यांकन"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "dna profiling graph",
+      "alternate_search_queries": [
+        "electropherogram forensic",
+        "traditional dna testing"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "वैज्ञानिक बताते हैं कि डीएनए के स्रोत की पहचान अपनी जगह महत्वपूर्ण है, लेकिन यह समझना भी जरूरी है कि वह प्रत्यक्ष संपर्क से आया या किसी और माध्यम से वहां पहुंचा।",
+      "article_screenshot_collage": false,
+      "shots": [
+        {
+          "shot_id": "s6_shot1",
+          "script_text": "वैज्ञानिक बताते हैं कि डीएनए के स्रोत की पहचान अपनी जगह महत्वपूर्ण है...",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Scientist pipetting liquid into a sample plate in a bright molecular biology laboratory.",
+          "search_queries": [
+            "molecular biology laboratory",
+            "scientist pipetting sample",
+            "dna extraction lab"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "lab pipette",
+            "biology research"
+          ],
+          "motion": "slow zoom in",
+          "overlay_text": "स्रोत की पहचान"
+        },
+        {
+          "shot_id": "s6_shot2",
+          "script_text": "...लेकिन यह समझना भी जरूरी है कि वह प्रत्यक्ष संपर्क से आया या किसी और माध्यम से वहां पहुंचा।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Conceptual illustration showing direct touch versus secondary transfer of trace dna.",
+          "search_queries": [
+            "direct vs secondary dna transfer",
+            "touch dna secondary transfer",
+            "forensic transfer concept"
+          ],
+          "preferred_sources": [
+            "Adobe Stock",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "dna transfer concept",
+            "touch evidence"
+          ],
+          "motion": "pan left",
+          "overlay_text": "प्रत्यक्ष या अप्रत्यक्ष संपर्क"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "molecular biology laboratory",
+      "alternate_search_queries": [
+        "scientist pipetting sample",
+        "dna extraction lab"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "इस नए ढांचे का उद्देश्य फॉरेंसिक विशेषज्ञों को ऐसी परिस्थितियों में अधिक सटीक निष्कर्ष तक पहुंचने में मदद करना है जहां डीएनए के हस्तांतरण का तरीका विवादित होता है।",
+      "article_screenshot_collage": false,
+      "shots": [
+        {
+          "shot_id": "s7_shot1",
+          "script_text": "इस नए ढांचे का उद्देश्य फॉरेंसिक विशेषज्ञों को अधिक सटीक निष्कर्ष तक पहुंचने में मदद करना है...",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Forensic expert examining data results on a tablet in an organized workspace.",
+          "search_queries": [
+            "forensic expert working",
+            "expert analyzing data",
+            "forensic conclusion tablet"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "forensic professional",
+            "lab analysis"
+          ],
+          "motion": "slow tracking",
+          "overlay_text": "सटीक निष्कर्ष की ओर"
+        },
+        {
+          "shot_id": "s7_shot2",
+          "script_text": "...जहां डीएनए के हस्तांतरण का तरीका विवादित होता है।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Close up of court room documents and magnifying glass over disputed forensic evidence.",
+          "search_queries": [
+            "disputed forensic evidence court",
+            "courtroom legal documents",
+            "forensic case work disputed"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "legal evidence",
+            "court case files"
+          ],
+          "motion": "zoom out",
+          "overlay_text": "विवादित हस्तांतरण के मामले"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "forensic expert working",
+      "alternate_search_queries": [
+        "expert analyzing data",
+        "forensic conclusion tablet"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "इस समीक्षा से जुड़े शोधकर्ताओं का मानना है कि अदालती मामलों में सबूतों की सही व्याख्या के लिए यह दृष्टिकोण बहुत उपयोगी साबित हो सकता है।",
+      "article_screenshot_collage": true,
+      "shots": [
+        {
+          "shot_id": "s8_shot1",
+          "script_text": "इस समीक्षा से जुड़े शोधकर्ताओं का मानना है कि...",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Screenshot snippet highlighting authors from University Magna Graecia in the MDPI article.",
+          "search_queries": [
+            "researchers university magna graecia",
+            "forensic study authors",
+            "systematic review researchers"
+          ],
+          "preferred_sources": [
+            "MDPI publisher site"
+          ],
+          "fallback_queries": [
+            "scientific authors list",
+            "research publication"
+          ],
+          "motion": "gentle scroll",
+          "overlay_text": "शोधकर्ताओं का दृष्टिकोण"
+        },
+        {
+          "shot_id": "s8_shot2",
+          "script_text": "...अदालती मामलों में सबूतों की सही व्याख्या के लिए यह दृष्टिकोण बहुत उपयोगी साबित हो सकता है।",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Gavel resting on a wooden block inside a courtroom with soft ambient lighting.",
+          "search_queries": [
+            "courtroom gavel justice",
+            "legal gavel close up",
+            "court trial evidence"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "judge gavel",
+            "court of law"
+          ],
+          "motion": "push in",
+          "overlay_text": "अदालती मामलों में उपयोगिता"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "researchers university magna graecia",
+      "alternate_search_queries": [
+        "forensic study authors",
+        "systematic review researchers"
+      ]
+    },
+    {
+      "scene_no": 9,
+      "narration_excerpt": "विज्ञान अभी इस क्षेत्र में और अधिक सटीक डेटा जुटाने पर काम कर रहा है ताकि आपराधिक न्याय प्रणाली को और मजबूत बनाया जा सके।",
+      "article_screenshot_collage": false,
+      "shots": [
+        {
+          "shot_id": "s9_shot1",
+          "script_text": "विज्ञान अभी इस क्षेत्र में और अधिक सटीक डेटा जुटाने पर काम कर रहा है...",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Advanced genetic sequencer machine operating in a high tech laboratory.",
+          "search_queries": [
+            "genetic sequencer lab",
+            "advanced dna testing equipment",
+            "scientific data collection"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "dna sequencer",
+            "science technology lab"
+          ],
+          "motion": "pan right",
+          "overlay_text": "सटीक डेटा जुटाना"
+        },
+        {
+          "shot_id": "s9_shot2",
+          "script_text": "...ताकि आपराधिक न्याय प्रणाली को और मजबूत बनाया जा सके।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Scales of justice symbol placed next to digital forensic code and data streams.",
+          "search_queries": [
+            "scales of justice digital",
+            "criminal justice system tech",
+            "forensic justice scales"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Adobe Stock"
+          ],
+          "fallback_queries": [
+            "justice scales",
+            "legal system concept"
+          ],
+          "motion": "zoom in",
+          "overlay_text": "मजबूत न्याय प्रणाली"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "genetic sequencer lab",
+      "alternate_search_queries": [
+        "advanced dna testing equipment",
+        "scientific data collection"
+      ]
+    },
+    {
+      "scene_no": 10,
+      "narration_excerpt": "इस प्रकार फॉरेंसिक जांच में यह नया अध्ययन न केवल वैज्ञानिक समझ को गहरा करता है बल्कि न्याय प्रक्रिया में भी एक महत्वपूर्ण बदलाव लाने की दिशा में आगे बढ़ रहा है.",
+      "article_screenshot_collage": true,
+      "shots": [
+        {
+          "shot_id": "s10_shot1",
+          "script_text": "इस प्रकार फॉरेंसिक जांच में यह नया अध्ययन न केवल वैज्ञानिक समझ को गहरा करता है...",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Full view screenshot of the IJMS abstract page detailing the trace DNA review framework.",
+          "search_queries": [
+            "ijms abstract trace dna",
+            "forensic journal article view",
+            "scientific paper abstract"
+          ],
+          "preferred_sources": [
+            "MDPI publisher site"
+          ],
+          "fallback_queries": [
+            "research abstract page",
+            "journal publication online"
+          ],
+          "motion": "slow zoom out",
+          "overlay_text": "वैज्ञानिक समझ का विस्तार"
+        },
+        {
+          "shot_id": "s10_shot2",
+          "script_text": "...बल्कि न्याय प्रक्रिया में भी एक महत्वपूर्ण बदलाव लाने की दिशा में आगे बढ़ रहा है.",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Cinematic shot of a modern city skyline at dusk symbolizing progress and justice.",
+          "search_queries": [
+            "city skyline dusk cinematic",
+            "modern progress justice concept",
+            "future justice system"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "city lights evening",
+            "progress concept"
+          ],
+          "motion": "slow upward pan",
+          "overlay_text": "न्याय प्रक्रिया में बदलाव"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "ijms abstract trace dna",
+      "alternate_search_queries": [
+        "forensic journal article view",
+        "scientific paper abstract"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "forensic expert analyzing dna",
+    "dna transfer mechanism",
+    "MDPI journal molecular sciences",
+    "activity level evaluation dna",
+    "activity level forensic evaluation",
+    "direct vs secondary dna transfer",
+    "disputed forensic evidence court",
+    "researchers university magna graecia",
+    "scales of justice digital",
+    "ijms abstract trace dna"
+  ],
+  "video_search_queries": [
+    "crime scene investigation dna",
+    "trace dna collection",
+    "scientists working in lab",
+    "detective examining evidence",
+    "dna profiling graph",
+    "molecular biology laboratory",
+    "forensic expert working",
+    "courtroom gavel justice",
+    "genetic sequencer lab",
+    "city skyline dusk cinematic"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
