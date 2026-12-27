@@ -1,0 +1,39 @@
+{
+  "topic": "earthquake-induced hydrothermal fluid venting",
+  "title": "क्या भूकंप के झटके समुद्र की गहराई में गर्म पानी के स्रोतों को बढ़ा देते हैं?",
+  "narration": "क्या भूकंप के झटके समुद्र की गहराई में स्थित गर्म पानी के स्रोतों की रफ़्तार को बढ़ा देते हैं? हाल ही में किए गए वैज्ञानिक अध्ययन से इस बात का दिलचस्प खुलासा हुआ है। समुद्र की गहराई में चलने वाली तकनीकी पट्टियों और ज्वालामुखीय श्रृंखलाओं के पास गर्म पानी के झरने या जलथपीय वेंट मौजूद होते हैं। वैज्ञानिक लंबे समय से यह समझने की कोशिश कर रहे थे कि क्या ज़मीनी या समुद्री भूकंप इन गहरे जल स्रोतों को प्रभावित करते हैं। इस विषय पर सटीक जानकारी के लिए शोधकर्ताओं ने वोकान-वन नामक जलथपीय क्षेत्र के पास दो विशेष पानी के सेंसर तैनात किए। ये सेंसर सक्रिय वेंट से शून्य दशमलव तीन किलोमीटर और एक किलोमीटर की दूरी पर लगाए गए थे। इन सेंसरों ने दो सौ इकावन दिनों तक लगातार पानी की उथल-पुथल और turbidity के रिकॉर्ड दर्ज किए। अध्ययन के दौरान वैज्ञानिकों ने पाया कि क्षेत्रीय भूकंपीय घटनाओं के बाद पानी के स्तर में तीन बड़े उतार-चढ़ाव देखे गए। भूकंप आने के आधे दिन से लेकर तेईस दिनों के भीतर इन गर्म पानी के झरनों में अचानक तेज़ी या गतिविधि शुरू हुई। यह अनोखी हलचल सत्रह से पैंतालीस दिनों तक जारी रही। सबसे बड़ा बदलाव तब देखा गया जब पानी का बहाव सामान्य स्तर से लगभग आठ गुना ज़्यादा बढ़ गया। इस प्रक्रिया से यह बात सामने आती है कि ज़मीन के भीतर होने वाले भूकंप इन जल प्रणालियों को गहराई से हिला देते हैं। हालांकि यह अभी शुरुआती परिकल्पना और अवलोकन पर आधारित है कि हर क्षेत्र में यह प्रभाव कैसा होगा। फिर भी यह खोज भूविज्ञान के क्षेत्र में एक नया मील का पत्थर साबित हो रही है।",
+  "caption": "भूकंपीय गतिविधियों और समुद्र की गहराई में छिपे गर्म पानी के झरनों के बीच संबंध का नया खुलासा। जानिए कैसे भूकंप समुद्र के भीतर थर्मल स्रोतों की कार्यप्रणाली को प्रभावित करते हैं। क्या आप गहराई में होने वाली इन हलचलों के बारे में जानते हैं?",
+  "hashtags": [
+    "#भकप",
+    "#भवजञन",
+    "#समदरवजञन",
+    "#earthquake",
+    "#hydrothermal",
+    "#geology",
+    "#science",
+    "#vijnan"
+  ],
+  "seo_keywords": [
+    "earthquake hydrothermal venting",
+    "Carlsberg Ridge Wocan-1",
+    "seismic fluid flux",
+    "marine geology research",
+    "ocean bottom sensors",
+    "भूकंप और समुद्र",
+    "जलथपीय वेंट",
+    "भूविज्ञान शोध"
+  ],
+  "source_notes": [
+    "The narration is strictly based on the open-access research published in Communications Earth & Environment on December 23, 2026, regarding earthquake-induced hydrothermal fluid venting enhancement at Wocan-1 on the Carlsberg Ridge."
+  ],
+  "source_urls": [
+    "https://www.nature.com/articles/s43247-026-04295-0"
+  ],
+  "visual_search_queries": [],
+  "science_branch_id": "natural_sciences",
+  "science_branch": "प्राकृतिक विज्ञान",
+  "science_subbranch": "भूविज्ञान",
+  "model_used": "gemini-3.5-flash-lite",
+  "narration_word_count": 272,
+  "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words"
+}
