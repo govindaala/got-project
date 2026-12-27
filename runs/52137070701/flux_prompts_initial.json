@@ -1,0 +1,79 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare.",
+    "continuity_guide": "Maintain a consistent vertical 9:16 framing, a restrained and cohesive color palette of deep oceanic blues, dark basalt grays, and warm mineral-rich orange accents, with matte physical surfaces and even diffused educational lighting across all shots.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_1",
+        "image_prompt": "A vertical 9:16 grounded 3D illustrative scene of a deep ocean hydrothermal vent on a dark basalt seafloor, emitting a dark mineral-rich fluid plume into cold dark blue water. Foreground features jagged black rock textures, midground shows the towering chimney structure with rising hydrothermal fluid, and background displays deep abyss with diffuse ambient light. Matte surfaces, restrained blue and earthy palette, simple even explanatory lighting, clear depth and composition."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_2",
+        "image_prompt": "A vertical 9:16 clean 3D isometric educational diagram representing scientific research on deep-sea hydrothermal fields. Foreground features a stylized data graph platform, midground shows an open-access study interface model floating above a rocky ridge model, and background is a clean matte dark blue gradient. Matte surfaces, restrained technical color palette, simple even lighting, highly structured composition without any readable text or letters."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_1",
+        "image_prompt": "A vertical 9:16 3D cutaway cross-section illustrating tectonic plates and underwater volcanic ridge activity deep beneath the ocean floor. Foreground shows the fractured oceanic crust, midground reveals magma chambers feeding underwater thermal vents, and background displays deep mantle layers in muted tones. Matte geological surfaces, restrained earthy palette, even educational lighting, showing clear structural depth and physical interactions."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_2",
+        "image_prompt": "A vertical 9:16 grounded 3D illustrative scene in an oceanography research laboratory setting. Foreground features a simplified matte computer monitor displaying seismic waves, midground shows oceanographic analysis tools on a clean desk, and background is a softly blurred dark laboratory wall. Matte surfaces, restrained professional blue and grey palette, even diffuse lighting, clean vertical composition focusing on the scientific analysis."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_1",
+        "image_prompt": "A vertical 9:16 grounded 3D illustrative scene showing an oceanographic mooring sensor equipment deployed in a deep-sea marine environment. Foreground features the anchored sensor cylinder on the seafloor, midground shows the vertical tether rising into the water column, and background depicts the dark deep-sea abyss. Matte metallic and dark surfaces, restrained steel-blue palette, even ambient lighting, clean vertical composition."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_2",
+        "image_prompt": "A vertical 9:16 clean 3D isometric educational diagram illustrating sensor mooring distances from an active hydrothermal vent field. Foreground shows a hydrothermal vent chimney model, midground features two distinct vertical mooring sensor markers positioned at calculated intervals, and background is a matte neutral dark blue plane. Matte surfaces, restrained color palette with warm vent accents, even educational lighting, clean spatial layout."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_1",
+        "image_prompt": "A vertical 9:16 clean 3D isometric educational graph illustrating continuous water column turbidity records over a multi-day period. Foreground features a baseline data plane, midground shows a rising 3D wave curve representing turbidity anomalies, and background consists of a matte dark blue gradient field. Matte surfaces, restrained blue and white palette, simple even lighting, clear structural composition showing data progression without text."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_2",
+        "image_prompt": "A vertical 9:16 clean 3D isometric educational diagram displaying seismograph waveforms and water fluctuation anomalies. Foreground features a flat seismic monitor surface model, midground shows three distinct elevated wave spikes representing regional seismic episodes, and background is a clean matte dark blue backdrop. Matte surfaces, restrained technical color palette, even lighting, clear focal point on the wave anomalies."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_1",
+        "image_prompt": "A vertical 9:16 grounded 3D illustrative scene of an intensified hydrothermal fluid plume erupting vigorously from an ocean floor vent following a seismic event. Foreground shows cracked basalt rock formations, midground features a powerful turbulent mineral plume ascending rapidly, and background shows murky deep ocean water. Matte surfaces, restrained dark earth and mineral-orange palette, even lighting, dynamic upward flow composition."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_2",
+        "image_prompt": "A vertical 9:16 clean 3D isometric educational chart illustrating the prolonged duration of post-seismic hydrothermal surges. Foreground features a timeline baseline block, midground shows an elongated 3D duration bar extending across the field, and background is a matte dark blue technical plane. Matte surfaces, restrained cool-tone palette, even lighting, clear compositional depth without any letters or numbers."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_1",
+        "image_prompt": "A vertical 9:16 grounded 3D illustrative scene depicting a massive high-pressure hydrothermal plume expanding dramatically from a seafloor vent. Foreground shows rugged black volcanic rock, midground features an oversized, dense mineral-rich fluid plume billowing outward to multiple times its baseline width, and background is deep dark water. Matte surfaces, restrained dark grey and intense orange-brown palette, even explanatory lighting, powerful central focus."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_2",
+        "image_prompt": "A vertical 9:16 3D cutaway cross-section representation of seismic waves propagating through the Earth's crust to disturb deep underwater fluid pathways. Foreground shows subsurface rock strata layers, midground illustrates pulsing seismic wave rings interacting with vertical fluid channels, and background shows deep mantle depth. Matte geological surfaces, restrained earthy and blue palette, even educational lighting, clear structural interaction."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_1",
+        "image_prompt": "A vertical 9:16 clean 3D isometric educational diagram showing global ridge systems and seismic zone overlays. Foreground features a stylized oceanic ridge relief model, midground shows interconnected tectonic plate boundary lines, and background is a matte dark navy blue grid plane. Matte surfaces, restrained technical color palette, even diffuse lighting, clear spatial composition representing global geographical distribution."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_2",
+        "image_prompt": "A vertical 9:16 grounded 3D illustrative scene of a specialized deep-sea research vessel floating calmly on a dark ocean surface under a starry night sky, symbolizing a major scientific milestone discovery. Foreground features gentle dark ocean ripples touching the hull, midground shows the sleek scientific research ship with subtle deck lighting, and background displays a vast starry sky. Matte surfaces, restrained night-blue and silver palette, even ambient lighting, serene and balanced vertical composition."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
