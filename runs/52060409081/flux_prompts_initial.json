@@ -1,0 +1,74 @@
+{
+  "result": {
+    "visual_style": "clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare. Do not invent scientific details.",
+    "continuity_guide": "Consistent 3D educational illustrative aesthetic with matte surfaces, restrained color palettes, soft even lighting, and vertical 9:16 framing. Maintain clear subject proportions and avoid any text, labels, or UI overlays across all shots.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A vertical 9:16 shot of diverse individuals working together around a minimalist wooden table in a brightly lit modern workspace, collaborating on a shared physical task with matte surfaces and a restrained pastel palette, captured from a medium-high angle with soft even diffuse lighting and a clean out-of-focus background, showing clear physical interaction and precise depth."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "A vertical 9:16 medium shot of a diverse group of friends gathered evenly around a simple dining table, equitably sharing food from shared bowls with matte ceramic textures and a muted earthy palette, illuminated by flat even overhead lighting against a clean neutral background, emphasizing balanced composition and cooperative human interaction."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "A vertical 9:16 close-up isometric diagram of a scientific research publication interface displayed on a sleek matte tablet screen, featuring minimalist layout grids and abstract graphical representation blocks with a restrained blue and gray palette, rendered under clean even studio lighting against a solid neutral background."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A vertical 9:16 3D cutaway cross-section of a human brain showing glowing neural pathways during decision making, with soft matte neural structures and subtle pulsing light nodes in a restrained blue and teal palette, viewed from a straight-on perspective under even explanatory lighting against a dark matte background."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_3",
+        "image_prompt": "A vertical 9:16 medium shot of researchers in a modern cognitive science laboratory conducting behavioral experiments, interacting with modular testing apparatuses featuring matte plastic and brushed metal surfaces in a restrained neutral color scheme, captured from a straight-on eye-level viewpoint with soft even ambient lighting."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "A vertical 9:16 isometric educational diagram illustrating a behavioral economics decision-making experiment, featuring two distinct interaction pathways with clean matte blocks and simple connected pathways in a restrained blue and orange palette, set against a solid light gray background with even shadowless lighting."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "A vertical 9:16 close-up shot of minimalist data charts and graphical trend lines shifting upwards on a matte white surface, rendered in a restrained monochrome and accent orange color palette under clean even overhead lighting against a solid neutral background."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_3",
+        "image_prompt": "A vertical 9:16 dynamic close-up shot of individuals collaborating on a shared foraging and resource allocation setup, showing hands evenly dividing stylized food items on a matte wooden surface with a restrained earth-toned palette, captured under soft even lighting against a clean neutral background."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "A vertical 9:16 medium shot of two collaborative partners sharing resources evenly during an experimental test, featuring matte textured objects and simple clothing in a restrained neutral color palette, captured from a straight-on viewpoint with soft even lighting against a clean minimalist background."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "A vertical 9:16 abstract 3D animation graphic comparing risk pooling versus direct collaboration patterns, utilizing clean matte geometric shapes and contrasting pathways in a restrained blue and green color scheme under flat even lighting against a solid neutral background."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "A vertical 9:16 close-up shot of a scientist reviewing behavioral economic charts and game theory models on a matte digital tablet interface, featuring clean vector diagrams in a restrained slate and white palette under soft even overhead lighting against a neutral background."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "A vertical 9:16 cinematic 3D animation of interconnected human cognitive networks glowing softly with specialized neural pathways, rendered in a restrained blue and purple matte palette under even explanatory lighting against a clean dark background."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "A vertical 9:16 wide cinematic shot of a diverse community collaborating and building a human society together, featuring stylized architectural structures and cooperative figures with matte surfaces in a restrained warm palette, illuminated by soft even morning light against a clean background."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
