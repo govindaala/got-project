@@ -1,0 +1,387 @@
+{
+  "topic": "सहयोग और भोजन बांटने के सामाजिक व्यवहार का नया संज्ञानात्मक विज्ञान शोध",
+  "title": "मिलकर शिकार करने पर क्यों बराबर बंटता है खाना, वैज्ञानिकों ने सुलझाया राज",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि जब इंसान मिलकर किसी लक्ष्य को हासिल करते हैं तो उनके मन में भोजन या संसाधनों को बराबर बांटने की सहज भावना क्यों जाग उठती है?",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=800&q=80"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "क्या आपको पता है कि जब इंसान मिलकर किसी लक्ष्य को हासिल करते हैं",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Group of people collaborating together on a shared task in a modern workspace, close-up shot.",
+          "search_queries": [
+            "people collaborating teamwork close up",
+            "humans working together group goal",
+            "collaborative effort teamwork footage"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "teamwork video",
+            "people working together"
+          ],
+          "motion": "zoom_in",
+          "overlay_text": "मानव सहयोग का नया राज"
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "तो उनके मन में भोजन या संसाधनों को बराबर बांटने की सहज भावना क्यों जाग उठती है?",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Diverse group of friends sharing food equally at a dinner table, medium shot.",
+          "search_queries": [
+            "people sharing food equally table",
+            "equal resource sharing human behavior",
+            "group sharing meal happily"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "sharing food video",
+            "people eating together"
+          ],
+          "motion": "pan_left",
+          "overlay_text": "बराबर बंटवारे की सहज भावना"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "people collaborating teamwork close up",
+      "alternate_search_queries": [
+        "humans working together group goal",
+        "collaborative effort teamwork footage"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में पीएनएएस पत्रिका में प्रकाशित एक नए वैज्ञानिक अध्ययन में इस दिलचस्प व्यवहार के पीछे छिपे संज्ञानात्मक कारणों का खुलासा हुआ है। शोधकर्ताओं ने परीक्षण के दौरान यह परिकल्पना की थी कि इंसानों में सहयोग को नियंत्रित करने वाले दिमागी तंत्र विशेष रूप से इसी कार्य के लिए बने होते हैं।",
+      "article_screenshot_collage": [
+        "https://www.pnas.org/doi/full/10.1073/pnas.2609984123"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "हाल ही में पीएनएएस पत्रिका में प्रकाशित एक नए वैज्ञानिक अध्ययन में",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Screenshot of the PNAS scientific journal homepage highlighting the cognitive adaptations for collaboration study.",
+          "search_queries": [
+            "PNAS journal cognitive adaptations study",
+            "scientific journal article screenshot"
+          ],
+          "preferred_sources": [
+            "PNAS website",
+            "Scholarly database"
+          ],
+          "fallback_queries": [
+            "scientific paper screenshot",
+            "research journal page"
+          ],
+          "motion": "static",
+          "overlay_text": "पीएनएएस पत्रिका में प्रकाशित शोध"
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "इस दिलचस्प व्यवहार के पीछे छिपे संज्ञानात्मक कारणों का खुलासा हुआ है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Brain scan visualization showing active neural pathways during decision making, 3D animation.",
+          "search_queries": [
+            "brain scan cognitive neural pathways",
+            "neuroscience cognitive function animation"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "brain activity video",
+            "neural network animation"
+          ],
+          "motion": "zoom_out",
+          "overlay_text": "संज्ञानात्मक कारण"
+        },
+        {
+          "shot_id": "shot_2_3",
+          "script_text": "शोधकर्ताओं ने परीक्षण के दौरान यह परिकल्पना की थी कि इंसानों में सहयोग को नियंत्रित करने वाले दिमागी तंत्र विशेष रूप से इसी कार्य के लिए बने होते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Researchers conducting behavioral experiments in a modern cognitive science laboratory, medium shot.",
+          "search_queries": [
+            "cognitive science laboratory experiment",
+            "behavioral research psychology lab"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "science lab experiment video",
+            "researchers working"
+          ],
+          "motion": "pan_right",
+          "overlay_text": "विशेष दिमागी तंत्र"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "PNAS journal cognitive adaptations study",
+      "alternate_search_queries": [
+        "scientific journal article screenshot"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "प्रयोगों में जब लोगों को दो अलग तरीकों से यानी मिलकर भोजन खोजने या जोखिम बांटने वाले स्वतंत्र तौर पर सहयोग करने के लिए कहा गया तो इसके परिणाम बहुत चौंकाने वाले थे। मिलकर भोजन खोजने की प्रक्रिया ने प्रतिभागियों के भीतर यह मजबूत अंतर्ज्ञान सक्रिय कर दिया कि पकड़े गए शिकार को सभी में बिल्कुल बराबर बांटा जाना चाहिए।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "प्रयोगों में जब लोगों को दो अलग तरीकों से यानी मिलकर भोजन खोजने या जोखिम बांटने वाले स्वतंत्र तौर पर सहयोग करने के लिए कहा गया",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Participants interacting in a behavioral economics decision-making experiment, split-screen effect.",
+          "search_queries": [
+            "behavioral experiment decision making",
+            "psychology experiment participants"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "experiment participants video",
+            "lab testing video"
+          ],
+          "motion": "zoom_in",
+          "overlay_text": "सहयोग के दो अलग तरीके"
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "तो इसके परिणाम बहुत चौंकाने वाले थे।",
+          "duration_seconds": 2.0,
+          "asset_type": "video",
+          "visual_description": "Data charts and graphs showing surprising shifts in experimental results, close-up shot.",
+          "search_queries": [
+            "scientific data analysis charts graph",
+            "research results analytics screen"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "data analysis video",
+            "charts animation"
+          ],
+          "motion": "pan_left",
+          "overlay_text": "चौंकाने वाले परिणाम"
+        },
+        {
+          "shot_id": "shot_3_3",
+          "script_text": "मिलकर भोजन खोजने की प्रक्रिया ने प्रतिभागियों के भीतर यह मजबूत अंतर्ज्ञान सक्रिय कर दिया कि पकड़े गए शिकार को सभी में बिल्कुल बराबर बांटा जाना चाहिए।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "People collaborating on foraging and resource sharing in an experimental setup, dynamic close-up.",
+          "search_queries": [
+            "collaborative foraging equal sharing experiment",
+            "equal distribution resource sharing humans"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "sharing resources video",
+            "equal division teamwork"
+          ],
+          "motion": "zoom_out",
+          "overlay_text": "बराबर बंटवारे का अंतर्ज्ञान"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "behavioral experiment decision making",
+      "alternate_search_queries": [
+        "psychology experiment participants"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "यह नियम तब भी लागू हुआ जब इसके कारण किसी को अपने अधिक भाग्यशाली साथी से मछली लेकर बांटनी पड़ी। इसके विपरीत जोखिम बांटने वाले पारंपरिक सहयोग में बंटवारे का पैटर्न पूरी तरह अलग था।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "यह नियम तब भी लागू हुआ जब इसके कारण किसी को अपने अधिक भाग्यशाली साथी से मछली लेकर बांटनी पड़ी।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Person sharing catch or resource with partner in a collaborative test, medium shot.",
+          "search_queries": [
+            "resource sharing partner experiment",
+            "fair distribution sharing catch"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "sharing experiment video",
+            "people dividing items"
+          ],
+          "motion": "pan_right",
+          "overlay_text": "साझा करने का कड़ा नियम"
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "इसके विपरीत जोखिम बांटने वाले पारंपरिक सहयोग में बंटवारे का पैटर्न पूरी तरह अलग था।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Comparative graphics showing risk pooling vs direct collaboration, abstract animation.",
+          "search_queries": [
+            "risk pooling cooperation diagram",
+            "behavioral economics risk sharing graph"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "risk chart animation",
+            "economic theory visual"
+          ],
+          "motion": "zoom_in",
+          "overlay_text": "जोखिम बांटने का अलग पैटर्न"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "resource sharing partner experiment",
+      "alternate_search_queries": [
+        "fair distribution sharing catch"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "वैज्ञानिकों ने यह पाया कि व्यवहार अर्थशास्त्र या गेम थ्योरी के पुराने सिद्धांत इस अनूठे अंतर को पूरी तरह समझाने में असमर्थ हैं। इस शोध से यह स्थापित होता है कि इंसानी समाजों में सहयोग के ये अलग रूप अलग और विशिष्ट संज्ञानात्मक प्रणालियों द्वारा संचालित होते हैं।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "वैज्ञानिकों ने यह पाया कि व्यवहार अर्थशास्त्र या गेम थ्योरी के पुराने सिद्धांत इस अनूठे अंतर को पूरी तरह समझाने में असमर्थ हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Scientist reviewing game theory models and behavioral economic charts on a digital tablet, close-up.",
+          "search_queries": [
+            "behavioral economics game theory research",
+            "scientist analyzing economic models"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "economics analysis video",
+            "researcher reviewing data"
+          ],
+          "motion": "pan_left",
+          "overlay_text": "पुराने सिद्धांत असमर्थ"
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "इस शोध से यह स्थापित होता है कि इंसानी समाजों में सहयोग के ये अलग रूप अलग और विशिष्ट संज्ञानात्मक प्रणालियों द्वारा संचालित होते हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Human cognitive networks and brain interconnectivity glowing animation, cinematic style.",
+          "search_queries": [
+            "cognitive systems human brain network",
+            "neural connectivity specialized systems"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "brain network animation",
+            "cognitive process video"
+          ],
+          "motion": "zoom_out",
+          "overlay_text": "विशिष्ट संज्ञानात्मक प्रणालियाँ"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "behavioral economics game theory research",
+      "alternate_search_queries": [
+        "scientist analyzing economic models"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "यह खोज हमें इंसानी समाज और उसके सामाजिक विकास को समझने की एक बिल्कुल नई दृष्टि देती है।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_6_1",
+          "script_text": "यह खोज हमें इंसानी समाज और उसके सामाजिक विकास को समझने की एक बिल्कुल नई दृष्टि देती है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Diverse community collaborating and building human society together, bright sunrise background, wide cinematic shot.",
+          "search_queries": [
+            "human society social evolution community",
+            "diverse people collaborating sunrise"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "community teamwork video",
+            "human evolution social progress"
+          ],
+          "motion": "zoom_in",
+          "overlay_text": "समाज को समझने की नई दृष्टि"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "human society social evolution community",
+      "alternate_search_queries": [
+        "diverse people collaborating sunrise"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "PNAS journal cognitive adaptations study"
+  ],
+  "video_search_queries": [
+    "people collaborating teamwork close up",
+    "people sharing food equally table",
+    "brain scan cognitive neural pathways",
+    "cognitive science laboratory experiment",
+    "behavioral experiment decision making",
+    "scientific data analysis charts graph",
+    "collaborative foraging equal sharing experiment",
+    "resource sharing partner experiment",
+    "risk pooling cooperation diagram",
+    "behavioral economics game theory research",
+    "cognitive systems human brain network",
+    "human society social evolution community"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
