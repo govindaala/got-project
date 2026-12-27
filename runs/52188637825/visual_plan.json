@@ -1,0 +1,736 @@
+{
+  "topic": "social-behavior-teamwork-cooperation",
+  "title": "क्या वीडियो गेम खेलने से इंसानों में आपसी सहयोग और टीम भावना बढ़ती है?",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि वीडियो गेम खेलने जैसी साझा गतिविधियाँ इंसानों के सामाजिक व्यवहार और आपसी सहयोग को किस तरह बदल सकती हैं?",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41598-026-84630-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "s1_shot1",
+          "script_text": "क्या आपको पता है कि वीडियो गेम खेलने जैसी साझा गतिविधियाँ",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Close-up of young adults smiling while playing a multiplayer mobile game together on smartphones in a modern room.",
+          "search_queries": [
+            "friends playing mobile game",
+            "group gaming together",
+            "people playing multiplayer game"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "gamers smiling together",
+            "people playing video games"
+          ],
+          "motion": "Zoom in slightly",
+          "overlay_text": "क्या गेम खेलने से सहयोग बढ़ता है?"
+        },
+        {
+          "shot_id": "s1_shot2",
+          "script_text": "इंसानों के सामाजिक व्यवहार और आपसी सहयोग को किस तरह बदल सकती हैं?",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Overhead shot of diverse people collaborating around a glowing digital interface or gaming screen.",
+          "search_queries": [
+            "social behavior and teamwork",
+            "people cooperating in team",
+            "group teamwork interaction"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "human social behavior",
+            "cooperation concept video"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "सामाजिक व्यवहार में बदलाव"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "friends playing mobile game",
+      "alternate_search_queries": [
+        "group gaming together",
+        "people playing multiplayer game"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में वैज्ञानिक रिपोर्ट पत्रिका में पब्लिश एक नए शोध में इस दिलचस्प विषय पर से पर्दा उठाया गया है।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41598-026-84630-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "s2_shot1",
+          "script_text": "हाल ही में वैज्ञानिक रिपोर्ट पत्रिका में पब्लिश एक नए शोध में",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Screenshot of Scientific Reports journal article header titled 'From playing together to contributing together'.",
+          "search_queries": [
+            "scientific reports journal article",
+            "nature scientific reports paper",
+            "scientific research publication"
+          ],
+          "preferred_sources": [
+            "Nature Publishing Group"
+          ],
+          "fallback_queries": [
+            "scientific journal webpage",
+            "research paper screenshot"
+          ],
+          "motion": "Static zoom",
+          "overlay_text": "Scientific Reports 2026"
+        },
+        {
+          "shot_id": "s2_shot2",
+          "script_text": "इस दिलचस्प विषय पर से पर्दा उठाया गया है।",
+          "duration_seconds": 2.0,
+          "asset_type": "video",
+          "visual_description": "A scientist analyzing data charts on a computer screen in a bright research lab.",
+          "search_queries": [
+            "scientist analyzing research data",
+            "behavioral science study",
+            "researcher looking at monitor"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "scientific research lab",
+            "data analysis concept"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "नया वैज्ञानिक शोध"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "scientific reports journal article",
+      "alternate_search_queries": [
+        "nature scientific reports paper",
+        "scientific research publication"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "शोधकर्ताओं ने यह जानने के लिए सात दिन का एक फील्ड एक्सपेरिमेंट किया कि मल्टीप्लेयर गेम्स में मिलकर खेलने से लोगों की मानसिकता पर क्या असर पड़ता है।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41598-026-84630-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "s3_shot1",
+          "script_text": "शोधकर्ताओं ने यह जानने के लिए सात दिन का एक फील्ड एक्सपेरिमेंट किया",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Calendar graphic or countdown timer showing seven days over a background of digital graphics.",
+          "search_queries": [
+            "seven day experiment concept",
+            "calendar days countdown",
+            "field experiment research"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "time passing concept",
+            "research timeline"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "सात दिन का फील्ड एक्सपेरिमेंट"
+        },
+        {
+          "shot_id": "s3_shot2",
+          "script_text": "कि मल्टीप्लेयर गेम्स में मिलकर खेलने से लोगों की मानसिकता पर क्या असर पड़ता है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Group of friends intensely playing a cooperative video game on a large screen display.",
+          "search_queries": [
+            "multiplayer video game session",
+            "people playing online games",
+            "cooperative gaming session"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "gamers playing together",
+            "video game teamwork"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "मल्टीप्लेयर गेमिंग प्रभाव"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "seven day experiment concept",
+      "alternate_search_queries": [
+        "calendar days countdown",
+        "field experiment research"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इस अध्ययन में दो सौ अड़सठ प्रतिभागियों को शामिल किया गया जिन्हें अलग अलग प्रशासनिक समूहों में बांटा गया था।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41598-026-84630-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "s4_shot1",
+          "script_text": "इस अध्ययन में दो सौ अड़सठ प्रतिभागियों को शामिल किया गया",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Animation of multiple human silhouettes connecting into structured groups on a blue background.",
+          "search_queries": [
+            "study participants group animation",
+            "human network connection graphic",
+            "research participants infographic"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "group of people silhouette",
+            "network nodes animation"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "268 प्रतिभागी"
+        },
+        {
+          "shot_id": "s4_shot2",
+          "script_text": "जिन्हें अलग अलग प्रशासनिक समूहों में बांटा गया था।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Split screen or graphic boxes showing organized administrative study groups or teams.",
+          "search_queries": [
+            "organized administrative groups",
+            "team segmentation graphic",
+            "divided groups research"
+          ],
+          "preferred_sources": [
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "group categorization chart",
+            "team division concept"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "प्रशासनिक समूह"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "study participants group animation",
+      "alternate_search_queries": [
+        "human network connection graphic",
+        "research participants infographic"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इन खिलाड़ियों को अकेले खेलने, दो लोगों की जोड़ी में खेलने और चार लोगों की टीम में खेलने के अलग अलग मोड दिए गए।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41598-026-84630-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "s5_shot1",
+          "script_text": "इन खिलाड़ियों को अकेले खेलने, दो लोगों की जोड़ी में खेलने",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "A person playing a game alone on a smartphone versus two people sitting side by side playing together.",
+          "search_queries": [
+            "solo player vs duo gaming",
+            "single player and duo mode",
+            "people playing games in pairs"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "solo vs team gaming",
+            "two gamers playing"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "सोलो और जोड़ी मोड"
+        },
+        {
+          "shot_id": "s5_shot2",
+          "script_text": "और चार लोगों की टीम में खेलने के अलग अलग मोड दिए गए।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Four team members collaborating and strategizing together while gaming on devices.",
+          "search_queries": [
+            "four person team gaming",
+            "quad team strategy game",
+            "group of four gamers"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "team gaming session",
+            "four players collaborating"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "चार लोगों की टीम"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "solo player vs duo gaming",
+      "alternate_search_queries": [
+        "single player and duo mode",
+        "people playing games in pairs"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "शोध के नतीजे बताते हैं कि अकेले खेलने की तुलना में टीम मोड में खेलने वाले खिलाड़ियों में आपसी जुड़ाव और समूह की पहचान की भावना काफी अधिक बढ़ गई।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41598-026-84630-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "s6_shot1",
+          "script_text": "शोध के नतीजे बताते हैं कि अकेले खेलने की तुलना में टीम मोड में",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Bar chart graphic rising up rapidly comparing solo versus team play outcomes.",
+          "search_queries": [
+            "research findings bar chart",
+            "data comparison graph rising",
+            "statistical results animation"
+          ],
+          "preferred_sources": [
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "chart growth animation",
+            "research statistics graphic"
+          ],
+          "motion": "Pan up",
+          "overlay_text": "शोध के नतीजे"
+        },
+        {
+          "shot_id": "s6_shot2",
+          "script_text": "खेलने वाले खिलाड़ियों में आपसी जुड़ाव और समूह की पहचान की भावना काफी अधिक बढ़ गई।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Team members high-fiving and celebrating a successful game victory together.",
+          "search_queries": [
+            "team members celebrating victory",
+            "group identity and bonding",
+            "players high fiving success"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "team success celebration",
+            "group bonding moment"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "समूह की पहचान और जुड़ाव"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "research findings bar chart",
+      "alternate_search_queries": [
+        "data comparison graph rising",
+        "statistical results animation"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "वैज्ञानिकों ने पाया कि टीम में खेलने से लोगों के बीच सामूहिक इरादे और एक दूसरे पर भरोसा करने की उम्मीदें भी तेजी से मजबूत हुईं।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41598-026-84630-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "s7_shot1",
+          "script_text": "वैज्ञानिकों ने पाया कि टीम में खेलने से लोगों के बीच सामूहिक इरादे",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Animation of glowing interconnected puzzle pieces or nodes representing collective intention.",
+          "search_queries": [
+            "collective intention animation",
+            "shared goal conceptual graphics",
+            "team alignment digital graphic"
+          ],
+          "preferred_sources": [
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "interconnected nodes animation",
+            "teamwork conceptual video"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "सामूहिक इरादे"
+        },
+        {
+          "shot_id": "s7_shot2",
+          "script_text": "और एक दूसरे पर भरोसा करने की उम्मीदें भी तेजी से मजबूत हुईं।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Two gamers shaking hands or giving strong reassuring nods of trust during gameplay.",
+          "search_queries": [
+            "trust and reciprocity in team",
+            "gamers showing mutual trust",
+            "team members supporting each other"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "trust handshake concept",
+            "team mutual trust"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "भरोसा और उम्मीदें"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "collective intention animation",
+      "alternate_search_queries": [
+        "shared goal conceptual graphics",
+        "team alignment digital graphic"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "इतना ही नहीं सार्वजनिक सामान के खेल में इन खिलाड़ियों का सहयोग स्तर बारह दशमलव एक नौ यूनिट तक बढ़ गया।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41598-026-84630-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "s8_shot1",
+          "script_text": "इतना ही नहीं सार्वजनिक सामान के खेल में इन खिलाड़ियों का",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Graphic showing economic public goods game experiment tokens being shared among players.",
+          "search_queries": [
+            "public goods game experiment",
+            "economic cooperation experiment",
+            "sharing resources game graphic"
+          ],
+          "preferred_sources": [
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "resource sharing concept",
+            "cooperative economy game"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "सार्वजनिक सामान का खेल"
+        },
+        {
+          "shot_id": "s8_shot2",
+          "script_text": "सहयोग स्तर बारह दशमलव एक नौ यूनिट तक बढ़ गया।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "A rising data graph highlighting an increase of 12.19 units with glowing numeric indicators.",
+          "search_queries": [
+            "statistical increase graph 12.19",
+            "data metrics growth indicator",
+            "research result metrics display"
+          ],
+          "preferred_sources": [
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "growth statistics chart",
+            "scientific metric increase"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "+12.19 यूनिट सहयोग वृद्धि"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "public goods game experiment",
+      "alternate_search_queries": [
+        "economic cooperation experiment",
+        "sharing resources game graphic"
+      ]
+    },
+    {
+      "scene_no": 9,
+      "narration_excerpt": "यह खास बदलाव खेल के पहले सत्र के बाद से ही नजर आने लगा था और सातवें दिन तक पूरी तरह बना रहा।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41598-026-84630-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "s9_shot1",
+          "script_text": "यह खास बदलाव खेल के पहले सत्र के बाद से ही नजर आने लगा था",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Digital clock or session timer ticking rapidly to show the start of the first gaming session.",
+          "search_queries": [
+            "first session game start",
+            "timer ticking fast animation",
+            "initial research phase start"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "game session beginning",
+            "quick progress animation"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "पहले सत्र से ही बदलाव"
+        },
+        {
+          "shot_id": "s9_shot2",
+          "script_text": "और सातवें दिन तक पूरी तरह बना रहा।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Timeline progress bar filling up to Day 7 with a stable high cooperation level indicator.",
+          "search_queries": [
+            "day 7 timeline progress",
+            "stable long term results graph",
+            "experiment duration timeline"
+          ],
+          "preferred_sources": [
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "seven day timeline",
+            "persistent results graph"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "सातवें दिन तक निरंतरता"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "first session game start",
+      "alternate_search_queries": [
+        "timer ticking fast animation",
+        "initial research phase start"
+      ]
+    },
+    {
+      "scene_no": 10,
+      "narration_excerpt": "इस खोज से यह वैज्ञानिक समझ मिलती है कि जब लोग किसी साझा लक्ष्य के लिए मिलकर काम करते हैं तो उनके भीतर समूह की पहचान और आपसी सहयोग की भावना प्राकृतिक रूप से पैदा होती है।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41598-026-84630-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "s10_shot1",
+          "script_text": "इस खोज से यह वैज्ञानिक समझ मिलती है कि जब लोग किसी साझा लक्ष्य के लिए मिलकर काम करते हैं",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Diverse group of people placing hands together in the center representing a shared goal.",
+          "search_queries": [
+            "shared goal team hands together",
+            "people working for common goal",
+            "team unity collaboration"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "team collaboration hands",
+            "unified goal concept"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "साझा लक्ष्य"
+        },
+        {
+          "shot_id": "s10_shot2",
+          "script_text": "तो उनके भीतर समूह की पहचान और आपसी सहयोग की भावना प्राकृतिक रूप से पैदा होती है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Joyful group of friends collaborating and laughing together in a brightly lit room.",
+          "search_queries": [
+            "natural cooperation and identity",
+            "friends enjoying teamwork together",
+            "positive social interaction"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "happy team collaboration",
+            "natural teamwork emotion"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "प्राकृतिक सहयोग भावना"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "shared goal team hands together",
+      "alternate_search_queries": [
+        "people working for common goal",
+        "team unity collaboration"
+      ]
+    },
+    {
+      "scene_no": 11,
+      "narration_excerpt": "हालांकि यह शोध एक वर्चुअल गेमिंग माहौल पर आधारित है लेकिन इसके निष्कर्ष हमारे दैनिक जीवन के सामाजिक और सामूहिक व्यवहार को समझने में बहुत मददगार साबित हो सकते हैं।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41598-026-84630-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "s11_shot1",
+          "script_text": "हालांकि यह शोध एक वर्चुअल गेमिंग माहौल पर आधारित है",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Futuristic virtual reality or digital gaming world simulation graphic.",
+          "search_queries": [
+            "virtual gaming environment simulation",
+            "metaverse digital world graphic",
+            "virtual reality cyberspace"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "virtual reality animation",
+            "digital world background"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "वर्चुअल गेमिंग माहौल"
+        },
+        {
+          "shot_id": "s11_shot2",
+          "script_text": "लेकिन इसके निष्कर्ष हमारे दैनिक जीवन के सामाजिक और सामूहिक व्यवहार को समझने में बहुत मददगार साबित हो सकते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "People interacting in a bustling modern city street, representing daily social life.",
+          "search_queries": [
+            "daily social life urban people",
+            "human social behavior everyday",
+            "community interaction city life"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "people in city street",
+            "everyday social behavior"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "दैनिक जीवन पर असर"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "virtual gaming environment simulation",
+      "alternate_search_queries": [
+        "metaverse digital world graphic",
+        "virtual reality cyberspace"
+      ]
+    },
+    {
+      "scene_no": 12,
+      "narration_excerpt": "इससे हमें यह सीखने को मिलता है कि इंसानी समाजों में एकजुटता और भरोसे को बढ़ावा देने के लिए सामूहिक संरचना कितनी अहम होती है।",
+      "article_screenshot_collage": [
+        "https://www.nature.com/articles/s41598-026-84630-9"
+      ],
+      "shots": [
+        {
+          "shot_id": "s12_shot1",
+          "script_text": "इससे हमें यह सीखने को मिलता है कि इंसानी समाजों में एकजुटता और भरोसे को",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "A diverse community group working together on a collaborative project or community building.",
+          "search_queries": [
+            "community solidarity and trust",
+            "human society unity teamwork",
+            "building trust in community"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "community unity concept",
+            "social solidarity teamwork"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "एजुटता और भरोसा"
+        },
+        {
+          "shot_id": "s12_shot2",
+          "script_text": "बढ़ावा देने के लिए सामूहिक संरचना कितनी अहम होती है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Abstract structural network glowing brightly, symbolizing robust collective social structures.",
+          "search_queries": [
+            "robust collective social structure",
+            "social framework network graphics",
+            "community structural design"
+          ],
+          "preferred_sources": [
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "network structure animation",
+            "social framework concept"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "सामूहिक संरचना की अहमियत"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "community solidarity and trust",
+      "alternate_search_queries": [
+        "human society unity teamwork",
+        "building trust in community"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "scientific reports journal article"
+  ],
+  "video_search_queries": [
+    "friends playing mobile game",
+    "social behavior and teamwork",
+    "scientist analyzing research data",
+    "seven day experiment concept",
+    "multiplayer video game session",
+    "study participants group animation",
+    "organized administrative groups",
+    "solo player vs duo gaming",
+    "four person team gaming",
+    "research findings bar chart",
+    "team members celebrating victory",
+    "collective intention animation",
+    "trust and reciprocity in team",
+    "public goods game experiment",
+    "statistical increase graph 12.19",
+    "first session game start",
+    "day 7 timeline progress",
+    "shared goal team hands together",
+    "natural cooperation and identity",
+    "virtual gaming environment simulation",
+    "daily social life urban people",
+    "community solidarity and trust",
+    "robust collective social structure"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
