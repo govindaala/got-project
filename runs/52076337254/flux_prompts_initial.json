@@ -1,0 +1,54 @@
+{
+  "result": {
+    "visual_style": "clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare.",
+    "continuity_guide": "Maintain a consistent 3D educational illustrative aesthetic with matte textures, muted natural color palettes of earthy greens and soft browns, soft ambient global illumination, and a fixed vertical 9:16 aspect ratio across all shots to ensure a cohesive scientific reel.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "Medium vertical shot of a single brown cow grazing on lush green grass in a vibrant open field under soft daylight. The camera smoothly zooms in toward the cow's abdomen, transitioning into a 3D animated medical cutaway graphic showing colorful microscopic bacteria moving inside the digestive rumen ecosystem. Foreground features blurry blades of grass, midground showcases the detailed bovine subject, and background displays rolling hills under even diffuse lighting with matte surfaces and a restrained natural color palette."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "Clean vertical close-up shot of a digital academic research paper interface on a sleek matte screen, featuring scientific headings about cattle microbiome plasticity and rewilded livestock adaptation. The camera executes a smooth upward tilt across the title text and author list. Foreground is clean and unobstructed, midground centers on the structured document layout, and background is a neutral professional workstation under flat even lighting. The palette utilizes muted blues, grays, and whites with clean matte textures and no extraneous elements."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "Vertical split composition style or smooth transition showing industrial feedlot cattle on one side and free-ranging rewilded cattle roaming wild natural pastures on the other. A clean vertical wipe moves across the frame. Foreground contains sparse dry earth, midground features robust cattle interacting with diverse natural vegetation, and background displays expansive open woodlands under bright even daylight. The visual style relies on matte surfaces, earthy tones, and clear biological contrasts without any distracting clutter."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "Macro vertical close-up shot focusing on the mouth of a healthy brown cow chewing nutritious leaves and fibrous twigs from wild shrubs. Floating minimal graphical digestion indicators appear subtly near the jawline to represent nutrient processing. Foreground highlights textured green foliage, midground centers sharply on the cow's jaw and mouth action, and background features softly blurred natural greenery. Lighting is even and ambient, utilizing matte textures and a restrained palette of organic greens and browns."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "Conceptual 3D medical illustration showing a vibrant biological ecosystem inside an animal gut, where diverse bacterial communities shift composition and adapt dynamically. A subtle slow pan moves across the microscopic structures with a gentle glowing highlight on a central bacterial cluster. Foreground displays interacting microbial filaments, midground features shifting cellular clusters, and background is a clean abstract biological void. Lighting is soft and even, rendered with matte surfaces and a scientific color palette of muted blues and greens."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "Wide vertical shot of a herd of healthy rewilded cattle walking purposefully through high brush and natural grass in a protected nature reserve under bright sunlight. The camera tracks slowly alongside the moving animals. Foreground features tall swaying wild grasses, midground frames the muscular cattle herd, and background depicts sparse trees under bright diffuse daylight. The color palette is composed of natural greens and earthy browns with flat matte surfaces and clear spatial depth."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "Medium vertical shot of a veterinary scientist in practical field gear taking health samples from a calm livestock animal on a modern eco-farm. The camera performs a slow tilt down from the scientist's focused expression to the examination tools. Foreground shows clean medical equipment, midground features the scientist and the animal, and background displays structured agricultural pens under bright even lighting. The visual style employs matte surfaces and a restrained professional color palette."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "Low-angle vertical heroic shot of a strong, robust cow standing resiliently in a lush open grassy ecosystem, representing enhanced physiological health and endurance. The camera executes a slow upward pedestal movement. Foreground features detailed blades of grass, midground highlights the powerful stance of the animal, and background consists of open pasture under clean diffuse daylight. The scene utilizes matte textures, natural earthy tones, and balanced compositional framing."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "Scenic vertical aerial drone shot of a modern sustainable cattle ranch integrated seamlessly with natural forests and rotational grazing land. The camera executes a smooth backward aerial flyover ascending slowly. Foreground shows patterned pasture boundaries, midground reveals well-managed grazing zones and scattered livestock, and background displays rolling green hills under soft morning sunlight. The color palette emphasizes natural greens and browns with clean matte surfaces and high topographic clarity."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
