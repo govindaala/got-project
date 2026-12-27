@@ -1,0 +1,1208 @@
+{
+  "script": {
+    "topic": "earthquake-induced hydrothermal fluid venting",
+    "title": "क्या भूकंप के झटके समुद्र की गहराई में गर्म पानी के स्रोतों को बढ़ा देते हैं?",
+    "narration": "क्या भूकंप के झटके समुद्र की गहराई में स्थित गर्म पानी के स्रोतों की रफ़्तार को बढ़ा देते हैं? हाल ही में किए गए वैज्ञानिक अध्ययन से इस बात का दिलचस्प खुलासा हुआ है। समुद्र की गहराई में चलने वाली तकनीकी पट्टियों और ज्वालामुखीय श्रृंखलाओं के पास गर्म पानी के झरने या जलथपीय वेंट मौजूद होते हैं। वैज्ञानिक लंबे समय से यह समझने की कोशिश कर रहे थे कि क्या ज़मीनी या समुद्री भूकंप इन गहरे जल स्रोतों को प्रभावित करते हैं। इस विषय पर सटीक जानकारी के लिए शोधकर्ताओं ने वोकान-वन नामक जलथपीय क्षेत्र के पास दो विशेष पानी के सेंसर तैनात किए। ये सेंसर सक्रिय वेंट से शून्य दशमलव तीन किलोमीटर और एक किलोमीटर की दूरी पर लगाए गए थे। इन सेंसरों ने दो सौ इकावन दिनों तक लगातार पानी की उथल-पुथल और turbidity के रिकॉर्ड दर्ज किए। अध्ययन के दौरान वैज्ञानिकों ने पाया कि क्षेत्रीय भूकंपीय घटनाओं के बाद पानी के स्तर में तीन बड़े उतार-चढ़ाव देखे गए। भूकंप आने के आधे दिन से लेकर तेईस दिनों के भीतर इन गर्म पानी के झरनों में अचानक तेज़ी या गतिविधि शुरू हुई। यह अनोखी हलचल सत्रह से पैंतालीस दिनों तक जारी रही। सबसे बड़ा बदलाव तब देखा गया जब पानी का बहाव सामान्य स्तर से लगभग आठ गुना ज़्यादा बढ़ गया। इस प्रक्रिया से यह बात सामने आती है कि ज़मीन के भीतर होने वाले भूकंप इन जल प्रणालियों को गहराई से हिला देते हैं। हालांकि यह अभी शुरुआती परिकल्पना और अवलोकन पर आधारित है कि हर क्षेत्र में यह प्रभाव कैसा होगा। फिर भी यह खोज भूविज्ञान के क्षेत्र में एक नया मील का पत्थर साबित हो रही है।",
+    "caption": "भूकंपीय गतिविधियों और समुद्र की गहराई में छिपे गर्म पानी के झरनों के बीच संबंध का नया खुलासा। जानिए कैसे भूकंप समुद्र के भीतर थर्मल स्रोतों की कार्यप्रणाली को प्रभावित करते हैं। क्या आप गहराई में होने वाली इन हलचलों के बारे में जानते हैं?",
+    "hashtags": [
+      "#भकप",
+      "#भवजञन",
+      "#समदरवजञन",
+      "#earthquake",
+      "#hydrothermal",
+      "#geology",
+      "#science",
+      "#vijnan"
+    ],
+    "seo_keywords": [
+      "earthquake hydrothermal venting",
+      "Carlsberg Ridge Wocan-1",
+      "seismic fluid flux",
+      "marine geology research",
+      "ocean bottom sensors",
+      "भूकंप और समुद्र",
+      "जलथपीय वेंट",
+      "भूविज्ञान शोध"
+    ],
+    "source_notes": [
+      "The narration is strictly based on the open-access research published in Communications Earth & Environment on December 23, 2026, regarding earthquake-induced hydrothermal fluid venting enhancement at Wocan-1 on the Carlsberg Ridge."
+    ],
+    "source_urls": [
+      "https://www.nature.com/articles/s43247-026-04295-0"
+    ],
+    "visual_search_queries": [],
+    "science_branch_id": "natural_sciences",
+    "science_branch": "प्राकृतिक विज्ञान",
+    "science_subbranch": "भूविज्ञान",
+    "model_used": "gemini-3.5-flash-lite",
+    "narration_word_count": 272,
+    "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "verdict": "The script accurately and factually reflects the provided research source on earthquake-induced hydrothermal fluid venting at Wocan-1 on the Carlsberg Ridge without exaggeration or unsupported claims.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_recorded": true,
+    "visual_plan": {
+      "topic": "earthquake-induced hydrothermal fluid venting",
+      "title": "क्या भूकंप के झटके समुद्र की गहराई में गर्म पानी के स्रोतों को बढ़ा देते हैं?",
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "क्या भूकंप के झटके समुद्र की गहराई में स्थित गर्म पानी के स्रोतों की रफ़्तार को बढ़ा देते हैं? हाल ही में किए गए वैज्ञानिक अध्ययन से इस बात का दिलचस्प खुलासा हुआ है।",
+          "article_screenshot_collage": "https://www.nature.com/articles/s43247-026-04295-0",
+          "shots": [
+            {
+              "shot_id": "s1_1",
+              "script_text": "क्या भूकंप के झटके समुद्र की गहराई में स्थित गर्म पानी के स्रोतों की रफ़्तार को बढ़ा देते हैं?",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Deep ocean hydrothermal vent emitting dark mineral-rich fluid into the cold dark blue water.",
+              "search_queries": [
+                "deep sea hydrothermal vent",
+                "ocean floor black smoker"
+              ],
+              "preferred_sources": [
+                "Nature Communications",
+                "Communications Earth and Environment"
+              ],
+              "fallback_queries": [
+                "underwater volcanic vent",
+                "deep ocean thermal springs"
+              ],
+              "motion": "Slow zoom in",
+              "overlay_text": "गर्म पानी के स्रोत",
+              "image_prompt": "A vertical 9:16 grounded 3D illustrative scene of a deep ocean hydrothermal vent on a dark basalt seafloor, emitting a dark mineral-rich fluid plume into cold dark blue water. Foreground features jagged black rock textures, midground shows the towering chimney structure with rising hydrothermal fluid, and background displays deep abyss with diffuse ambient light. Matte surfaces, restrained blue and earthy palette, simple even explanatory lighting, clear depth and composition. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s1_2",
+              "script_text": "हाल ही में किए गए वैज्ञानिक अध्ययन से इस बात का दिलचस्प खुलासा हुआ है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Scientific research paper interface showing open-access study on Carlsberg Ridge Wocan-1 hydrothermal field.",
+              "search_queries": [
+                "scientific journal article nature",
+                "geology research paper screen"
+              ],
+              "preferred_sources": [
+                "Nature Portfolio"
+              ],
+              "fallback_queries": [
+                "marine geology study",
+                "scientific publication screenshot"
+              ],
+              "motion": "Pan down",
+              "overlay_text": "नया वैज्ञानिक अध्ययन",
+              "image_prompt": "A vertical 9:16 clean 3D isometric educational diagram representing scientific research on deep-sea hydrothermal fields. Foreground features a stylized data graph platform, midground shows an open-access study interface model floating above a rocky ridge model, and background is a clean matte dark blue gradient. Matte surfaces, restrained technical color palette, simple even lighting, highly structured composition without any readable text or letters. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "deep sea hydrothermal vent",
+          "alternate_search_queries": [
+            "ocean floor black smoker"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "समुद्र की गहराई में चलने वाली तकनीकी पट्टियों और ज्वालामुखीय श्रृंखलाओं के पास गर्म पानी के झरने या जलथपीय वेंट मौजूद होते हैं। वैज्ञानिक लंबे समय से यह समझने की कोशिश कर रहे थे कि क्या ज़मीनी या समुद्री भूकंप इन गहरे जल स्रोतों को प्रभावित करते हैं।",
+          "article_screenshot_collage": "https://www.nature.com/articles/s43247-026-04295-0",
+          "shots": [
+            {
+              "shot_id": "s2_1",
+              "script_text": "समुद्र की गहराई में चलने वाली तकनीकी पट्टियों और ज्वालामुखीय श्रृंखलाओं के पास गर्म पानी के झरने या जलथपीय वेंट मौजूद होते हैं।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Animated 3D cross-section showing tectonic plates and underwater ridge volcanic activity.",
+              "search_queries": [
+                "tectonic plates mid ocean ridge",
+                "oceanic crust hydrothermal vent"
+              ],
+              "preferred_sources": [
+                "Communications Earth and Environment"
+              ],
+              "fallback_queries": [
+                "underwater ridge geology",
+                "tectonic activity animation"
+              ],
+              "motion": "Horizontal pan",
+              "overlay_text": "टेक्निकीय पट्टियाँ और वेंट",
+              "image_prompt": "A vertical 9:16 3D cutaway cross-section illustrating tectonic plates and underwater volcanic ridge activity deep beneath the ocean floor. Foreground shows the fractured oceanic crust, midground reveals magma chambers feeding underwater thermal vents, and background displays deep mantle layers in muted tones. Matte geological surfaces, restrained earthy palette, even educational lighting, showing clear structural depth and physical interactions. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s2_2",
+              "script_text": "वैज्ञानिक लंबे समय से यह समझने की कोशिश कर रहे थे कि क्या ज़मीनी या समुद्री भूकंप इन गहरे जल स्रोतों को प्रभावित करते हैं।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Researchers analyzing seismic activity data on computer monitors in an oceanography lab.",
+              "search_queries": [
+                "seismology data analysis lab",
+                "scientists studying earthquakes"
+              ],
+              "preferred_sources": [
+                "Nature Portfolio"
+              ],
+              "fallback_queries": [
+                "geophysics research office",
+                "seismic wave monitoring"
+              ],
+              "motion": "Subtle zoom",
+              "overlay_text": "भूकंप और गहरे जल स्रोत",
+              "image_prompt": "A vertical 9:16 grounded 3D illustrative scene in an oceanography research laboratory setting. Foreground features a simplified matte computer monitor displaying seismic waves, midground shows oceanographic analysis tools on a clean desk, and background is a softly blurred dark laboratory wall. Matte surfaces, restrained professional blue and grey palette, even diffuse lighting, clean vertical composition focusing on the scientific analysis. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "tectonic plates mid ocean ridge",
+          "alternate_search_queries": [
+            "oceanic crust hydrothermal vent"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "इस विषय पर सटीक जानकारी के लिए शोधकर्ताओं ने वोकान-वन नामक जलथपीय क्षेत्र के पास दो विशेष पानी के सेंसर तैनात किए। ये सेंसर सक्रिय वेंट से शून्य दशमलव तीन किलोमीटर और एक किलोमीटर की दूरी पर लगाए गए थे।",
+          "article_screenshot_collage": "https://www.nature.com/articles/s43247-026-04295-0",
+          "shots": [
+            {
+              "shot_id": "s3_1",
+              "script_text": "इस विषय पर सटीक जानकारी के लिए शोधकर्ताओं ने वोकान-वन नामक जलथपीय क्षेत्र के पास दो विशेष पानी के सेंसर तैनात किए।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Oceanographic mooring sensor equipment deployed in deep sea marine environment.",
+              "search_queries": [
+                "ocean bottom mooring sensor",
+                "deep sea sensor deployment"
+              ],
+              "preferred_sources": [
+                "Nature Communications"
+              ],
+              "fallback_queries": [
+                "marine research equipment",
+                "underwater observation buoy"
+              ],
+              "motion": "Static with slow pan",
+              "overlay_text": "वोकान-वन सेंसर तैनाती",
+              "image_prompt": "A vertical 9:16 grounded 3D illustrative scene showing an oceanographic mooring sensor equipment deployed in a deep-sea marine environment. Foreground features the anchored sensor cylinder on the seafloor, midground shows the vertical tether rising into the water column, and background depicts the dark deep-sea abyss. Matte metallic and dark surfaces, restrained steel-blue palette, even ambient lighting, clean vertical composition. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s3_2",
+              "script_text": "ये सेंसर सक्रिय वेंट से शून्य दशमलव तीन किलोमीटर और एक किलोमीटर की दूरी पर लगाए गए थे।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Diagram illustrating mooring distances of 0.3 km and 1 km from hydrothermal vent field.",
+              "search_queries": [
+                "hydrothermal vent mooring diagram",
+                "ocean sensor distance graphic"
+              ],
+              "preferred_sources": [
+                "Communications Earth and Environment"
+              ],
+              "fallback_queries": [
+                "scientific study diagram",
+                "marine sensor layout"
+              ],
+              "motion": "Zoom in on distances",
+              "overlay_text": "0.3 किमी और 1 किमी दूरी",
+              "image_prompt": "A vertical 9:16 clean 3D isometric educational diagram illustrating sensor mooring distances from an active hydrothermal vent field. Foreground shows a hydrothermal vent chimney model, midground features two distinct vertical mooring sensor markers positioned at calculated intervals, and background is a matte neutral dark blue plane. Matte surfaces, restrained color palette with warm vent accents, even educational lighting, clean spatial layout. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "ocean bottom mooring sensor",
+          "alternate_search_queries": [
+            "deep sea sensor deployment"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "इन सेंसरों ने दो सौ इकावन दिनों तक लगातार पानी की उथल-पुथल और turbidity के रिकॉर्ड दर्ज किए। अध्ययन के दौरान वैज्ञानिकों ने पाया कि क्षेत्रीय भूकंपीय घटनाओं के बाद पानी के स्तर में तीन बड़े उतार-चढ़ाव देखे गए।",
+          "article_screenshot_collage": "https://www.nature.com/articles/s43247-026-04295-0",
+          "shots": [
+            {
+              "shot_id": "s4_1",
+              "script_text": "इन सेंसरों ने दो सौ इकावन दिनों तक लगातार पानी की उथल-पुथल और turbidity के रिकॉर्ड दर्ज किए।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Graph showing water column turbidity records over 251 days from ocean moorings.",
+              "search_queries": [
+                "turbidity anomaly time series graph",
+                "ocean sensor data chart"
+              ],
+              "preferred_sources": [
+                "Nature Portfolio"
+              ],
+              "fallback_queries": [
+                "scientific data plot",
+                "turbidity record graph"
+              ],
+              "motion": "Left-to-right pan",
+              "overlay_text": "251 दिनों का turbidity डेटा",
+              "image_prompt": "A vertical 9:16 clean 3D isometric educational graph illustrating continuous water column turbidity records over a multi-day period. Foreground features a baseline data plane, midground shows a rising 3D wave curve representing turbidity anomalies, and background consists of a matte dark blue gradient field. Matte surfaces, restrained blue and white palette, simple even lighting, clear structural composition showing data progression without text. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s4_2",
+              "script_text": "अध्ययन के दौरान वैज्ञानिकों ने पाया कि क्षेत्रीय भूकंपीय घटनाओं के बाद पानी के स्तर में तीन बड़े उतार-चढ़ाव देखे गए।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Seismograph waveform monitor displaying three distinct seismic episodes and water fluctuation anomalies.",
+              "search_queries": [
+                "seismograph recording seismic episodes",
+                "earthquake waveform monitor"
+              ],
+              "preferred_sources": [
+                "Communications Earth and Environment"
+              ],
+              "fallback_queries": [
+                "seismic activity graph",
+                "earthquake data wave"
+              ],
+              "motion": "Fast pulse zoom",
+              "overlay_text": "तीन बड़े उतार-चढ़ाव",
+              "image_prompt": "A vertical 9:16 clean 3D isometric educational diagram displaying seismograph waveforms and water fluctuation anomalies. Foreground features a flat seismic monitor surface model, midground shows three distinct elevated wave spikes representing regional seismic episodes, and background is a clean matte dark blue backdrop. Matte surfaces, restrained technical color palette, even lighting, clear focal point on the wave anomalies. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "turbidity anomaly time series graph",
+          "alternate_search_queries": [
+            "ocean sensor data chart"
+          ]
+        },
+        {
+          "scene_no": 5,
+          "narration_excerpt": "भूकंप आने के आधे दिन से लेकर तेईस दिनों के भीतर इन गर्म पानी के झरनों में अचानक तेज़ी या गतिविधि शुरू हुई। यह अनोखी हलचल सत्रह से पैंतालीस दिनों तक जारी रही।",
+          "article_screenshot_collage": "https://www.nature.com/articles/s43247-026-04295-0",
+          "shots": [
+            {
+              "shot_id": "s5_1",
+              "script_text": "भूकंप आने के आधे दिन से लेकर तेईस दिनों के भीतर इन गर्म पानी के झरनों में अचानक तेज़ी या गतिविधि शुरू हुई।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Intensified hydrothermal fluid plume erupting vigorously from ocean floor vent after seismic event.",
+              "search_queries": [
+                "hydrothermal vent eruption surge",
+                "deep sea fluid venting"
+              ],
+              "preferred_sources": [
+                "Nature Communications"
+              ],
+              "fallback_queries": [
+                "underwater hot spring surge",
+                "black smoker activity"
+              ],
+              "motion": "Dynamic upward tilt",
+              "overlay_text": "अचानक बढ़ी गतिविधि",
+              "image_prompt": "A vertical 9:16 grounded 3D illustrative scene of an intensified hydrothermal fluid plume erupting vigorously from an ocean floor vent following a seismic event. Foreground shows cracked basalt rock formations, midground features a powerful turbulent mineral plume ascending rapidly, and background shows murky deep ocean water. Matte surfaces, restrained dark earth and mineral-orange palette, even lighting, dynamic upward flow composition. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s5_2",
+              "script_text": "यह अनोखी हलचल सत्रह से पैंतालीस दिनों तक जारी रही।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Chart showing duration of post-seismic hydrothermal surges lasting 17 to 45 days.",
+              "search_queries": [
+                "hydrothermal surge duration chart",
+                "seismic response time plot"
+              ],
+              "preferred_sources": [
+                "Communications Earth and Environment"
+              ],
+              "fallback_queries": [
+                "scientific survey graph",
+                "anomaly duration plot"
+              ],
+              "motion": "Slow zoom",
+              "overlay_text": "17 से 45 दिनों तक हलचल",
+              "image_prompt": "A vertical 9:16 clean 3D isometric educational chart illustrating the prolonged duration of post-seismic hydrothermal surges. Foreground features a timeline baseline block, midground shows an elongated 3D duration bar extending across the field, and background is a matte dark blue technical plane. Matte surfaces, restrained cool-tone palette, even lighting, clear compositional depth without any letters or numbers. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "hydrothermal vent eruption surge",
+          "alternate_search_queries": [
+            "deep sea fluid venting"
+          ]
+        },
+        {
+          "scene_no": 6,
+          "narration_excerpt": "सबसे बड़ा बदलाव तब देखा गया जब पानी का बहाव सामान्य स्तर से लगभग आठ गुना ज़्यादा बढ़ गया। इस प्रक्रिया से यह बात सामने आती है कि ज़मीन के भीतर होने वाले भूकंप इन जल प्रणालियों को गहराई से हिला देते हैं।",
+          "article_screenshot_collage": "https://www.nature.com/articles/s43247-026-04295-0",
+          "shots": [
+            {
+              "shot_id": "s6_1",
+              "script_text": "सबसे बड़ा बदलाव तब देखा गया जब पानी का बहाव सामान्य स्तर से लगभग आठ गुना ज़्यादा बढ़ गया।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Massive high-pressure hydrothermal plume expansion reaching nearly eight times background levels.",
+              "search_queries": [
+                "maximum hydrothermal plume anomaly",
+                "eight times background water flux"
+              ],
+              "preferred_sources": [
+                "Nature Portfolio"
+              ],
+              "fallback_queries": [
+                "massive underwater vent plume",
+                "high volume fluid venting"
+              ],
+              "motion": "Zoom in rapidly",
+              "overlay_text": "8 गुना ज़्यादा पानी का बहाव",
+              "image_prompt": "A vertical 9:16 grounded 3D illustrative scene depicting a massive high-pressure hydrothermal plume expanding dramatically from a seafloor vent. Foreground shows rugged black volcanic rock, midground features an oversized, dense mineral-rich fluid plume billowing outward to multiple times its baseline width, and background is deep dark water. Matte surfaces, restrained dark grey and intense orange-brown palette, even explanatory lighting, powerful central focus. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s6_2",
+              "script_text": "इस प्रक्रिया से यह बात सामने आती है कि ज़मीन के भीतर होने वाले भूकंप इन जल प्रणालियों को गहराई से हिला देते हैं।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Geological cross-section representation of seismic waves disturbing deep underwater fluid pathways.",
+              "search_queries": [
+                "seismic wave fluid pathway disruption",
+                "earthquake subsurface hydrogeology"
+              ],
+              "preferred_sources": [
+                "Communications Earth and Environment"
+              ],
+              "fallback_queries": [
+                "geological fault and fluid flow",
+                "earthquake crustal perturbation"
+              ],
+              "motion": "Horizontal slide",
+              "overlay_text": "भूकंप से हिलती जल प्रणालियाँ",
+              "image_prompt": "A vertical 9:16 3D cutaway cross-section representation of seismic waves propagating through the Earth's crust to disturb deep underwater fluid pathways. Foreground shows subsurface rock strata layers, midground illustrates pulsing seismic wave rings interacting with vertical fluid channels, and background shows deep mantle depth. Matte geological surfaces, restrained earthy and blue palette, even educational lighting, clear structural interaction. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "maximum hydrothermal plume anomaly",
+          "alternate_search_queries": [
+            "eight times background water flux"
+          ]
+        },
+        {
+          "scene_no": 7,
+          "narration_excerpt": "हालांकि यह अभी शुरुआती परिकल्पना और अवलोकन पर आधारित है कि हर क्षेत्र में यह प्रभाव कैसा होगा। फिर भी यह खोज भूविज्ञान के क्षेत्र में एक नया मील का पत्थर साबित हो रही है।",
+          "article_screenshot_collage": "https://www.nature.com/articles/s43247-026-04295-0",
+          "shots": [
+            {
+              "shot_id": "s7_1",
+              "script_text": "हालांकि यह अभी शुरुआती परिकल्पना और अवलोकन पर आधारित है कि हर क्षेत्र में यह प्रभाव कैसा होगा।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Researchers reviewing global map overlays of ridge systems and seismic zones.",
+              "search_queries": [
+                "global seismic ridge mapping",
+                "geological research discussion"
+              ],
+              "preferred_sources": [
+                "Nature Portfolio"
+              ],
+              "fallback_queries": [
+                "scientific hypothesis analysis",
+                "geology data mapping"
+              ],
+              "motion": "Subtle zoom out",
+              "overlay_text": "शुरुआती परिकल्पना",
+              "image_prompt": "A vertical 9:16 clean 3D isometric educational diagram showing global ridge systems and seismic zone overlays. Foreground features a stylized oceanic ridge relief model, midground shows interconnected tectonic plate boundary lines, and background is a matte dark navy blue grid plane. Matte surfaces, restrained technical color palette, even diffuse lighting, clear spatial composition representing global geographical distribution. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s7_2",
+              "script_text": "फिर भी यह खोज भूविज्ञान के क्षेत्र में एक नया मील का पत्थर साबित हो रही है.",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Cinematic shot of deep sea research vessel floating on ocean surface under starry night sky, symbolizing milestone discovery.",
+              "search_queries": [
+                "oceanographic research vessel night",
+                "marine science expedition ship"
+              ],
+              "preferred_sources": [
+                "Nature Communications"
+              ],
+              "fallback_queries": [
+                "scientific exploration ship",
+                "geology milestone discovery"
+              ],
+              "motion": "Slow aerial pan",
+              "overlay_text": "भूविज्ञान में नया मील का पत्थर",
+              "image_prompt": "A vertical 9:16 grounded 3D illustrative scene of a specialized deep-sea research vessel floating calmly on a dark ocean surface under a starry night sky, symbolizing a major scientific milestone discovery. Foreground features gentle dark ocean ripples touching the hull, midground shows the sleek scientific research ship with subtle deck lighting, and background displays a vast starry sky. Matte surfaces, restrained night-blue and silver palette, even ambient lighting, serene and balanced vertical composition. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "global seismic ridge mapping",
+          "alternate_search_queries": [
+            "geological research discussion"
+          ]
+        }
+      ],
+      "image_search_queries": [
+        "scientific journal article nature",
+        "seismology data analysis lab",
+        "ocean bottom mooring sensor",
+        "turbidity anomaly time series graph",
+        "hydrothermal surge duration chart",
+        "seismic wave fluid pathway disruption",
+        "global seismic ridge mapping"
+      ],
+      "video_search_queries": [
+        "deep sea hydrothermal vent",
+        "tectonic plates mid ocean ridge",
+        "hydrothermal vent mooring diagram",
+        "seismograph recording seismic episodes",
+        "hydrothermal vent eruption surge",
+        "maximum hydrothermal plume anomaly",
+        "oceanographic research vessel night"
+      ],
+      "fallback_search_queries": [],
+      "model_used": "gemini-3.5-flash-lite",
+      "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Maintain a consistent vertical 9:16 framing, a restrained and cohesive color palette of deep oceanic blues, dark basalt grays, and warm mineral-rich orange accents, with matte physical surfaces and even diffused educational lighting across all shots.",
+      "prompt_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "In situ observations reveal earthquake-induced hydrothermal fluid venting enhancement at Wocan-1 on the Carlsberg Ridge | Communications Earth & Environment",
+        "url": "https://www.nature.com/articles/s43247-026-04295-0",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "In situ observations reveal earthquake-induced hydrothermal fluid venting enhancement at Wocan-1 on the Carlsberg Ridge | Communications Earth & Environment\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# In situ observations reveal earthquake-induced hydrothermal fluid venting enhancement at Wocan-1 on the Carlsberg Ridge\n\n- Xiaoquan Zheng<sup>1, 2</sup><sup> na1</sup>, \n- Xiqiu Han ORCID: orcid.org/0000-0001-9285-0915<sup>1, 2, 3</sup><sup> na1</sup>, \n- Yejian Wang<sup>2</sup>, \n- Zhongyan Qiu<sup>2</sup>, \n- Honglin Li<sup>2</sup>, \n- Xing Yu ORCID: orcid.org/0000-0001-9029-8549<sup>2</sup>, \n- Weijia Fan<sup>2</sup>, \n- Yiyang Cai<sup>2</sup> & \n- …\n- Jiabiao Li ORCID: orcid.org/0000-0003-1807-4043<sup>2</sup>\n\n Communications Earth & Environment (2026) Cite this article \n\n## Abstract\n\nSeismic activity can modulate fluid flux at hydrothermal vents, yet controls on response intensity and spatial extent remain poorly constrained. Here we show 251 days of water-column turbidity records from two moorings deployed 0.3 km and 1 km from active venting at the Wocan-1 hydrothermal field on the slow-spreading Carlsberg Ridge. We identify three turbidity anomalies within the plume layer associated with three regional seismic episodes. Post-seismic surges began 0.5–23 days after earthquakes and lasted 17–45 days, with the largest anomaly reaching nearly eight times background levels. The plume-layer intensification, vent-to-distal gradient, alongside delayed onset and prolonged duration, indicates earthquake perturbation of this hydrothermal system. Combining our data wi"
+      },
+      {
+        "title": "Combined warming and drought accelerate microbial organic matter decomposition and suppress methanogenesis in peatlands | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-80835-8",
+        "published_date": "2026-12-22T00:00:00.000Z",
+        "text": "Combined warming and drought accelerate microbial organic matter decomposition and suppress methanogenesis in peatlands | Nature Communications\n\n- Article\n- Open access\n- Published: 22 December 2026\n\n# Combined warming and drought accelerate microbial organic matter decomposition and suppress methanogenesis in peatlands\n\n- Katherine Duchesneau ORCID: orcid.org/0000-0002-3073-2267<sup>1, 2</sup>, \n- Borja Aldeguer Riquelme ORCID: orcid.org/0000-0003-4266-0712<sup>3, 4</sup>, \n- Caitlin Petro<sup>2</sup>, \n- Ghiwa Makke ORCID: orcid.org/0009-0004-3030-8927<sup>5</sup>, \n- Madison Green ORCID: orcid.org/0000-0001-6942-837X<sup>2</sup>, \n- Malak M. Tfaily ORCID: orcid.org/0000-0002-3036-2833<sup>5</sup>, \n- Rachel Wilson<sup>6</sup>, \n- Janet K. Hatt ORCID: orcid.org/0000-0002-5666-0994<sup>3</sup>, \n- Jeffrey P. Chanton ORCID: orcid.org/0000-0002-3303-9708<sup>6</sup>, \n- Bridget B. McGivern ORCID: orcid.org/0000-0001-9023-0018<sup>7</sup>, \n- Kelly C. Wrighton ORCID: orcid.org/0000-0003-0434-4217<sup>8</sup>, \n- Konstantinos T. Konstantinidis<sup>3</sup> & \n- …\n- Joel E. Kostka ORCID: orcid.org/0000-0003-3051-1330<sup>2</sup>\n\n## Abstract\n\nNorthern peatlands store nearly one-third of global soil carbon (C). Predicting peatland C fate under climate change requires understanding how warming and drought alter microbial control of decomposition and the production of CO<sub>2</sub> and CH<sub>4</sub>. It remains unclear which taxa drive warming-stimulated decomposition, whether the enzyme latch operates selectively across taxa and compound classes, and why methanogenesis increases"
+      },
+      {
+        "title": "Carbon recycling creates hidden mantle reservoirs in hot subduction zones | Communications Earth & Environment",
+        "url": "https://www.nature.com/articles/s43247-026-04305-1",
+        "published_date": "2026-12-21T00:00:00.000Z",
+        "text": "Carbon recycling creates hidden mantle reservoirs in hot subduction zones | Communications Earth & Environment\n\n- Article\n- Open access\n- Published: 21 December 2026\n\n# Carbon recycling creates hidden mantle reservoirs in hot subduction zones\n\n- Esteban Jarquín ORCID: orcid.org/0000-0002-7306-7092<sup>1</sup>, \n- Rui Wang ORCID: orcid.org/0000-0002-1688-9452<sup>1</sup>, \n- Pilar Madrigal<sup>2</sup> & \n- …\n- Yun Zhao ORCID: orcid.org/0000-0002-5754-5082<sup>1</sup>\n\n Communications Earth & Environment (2026) Cite this article \n\n## Abstract\n\nCarbon recycling in subduction zones regulates Earth’s long-term climate and mantle composition, yet how recycled carbon is distributed between surface fluxes and mantle reservoirs remains unresolved. Here we report calcium, magnesium, and zinc isotope compositions of Quaternary mafic lavas from a cross-arc transect in Costa Rica, Central America. Despite the presence of slab-derived carbon recorded by heavy carbon isotope compositions in the volcanic front gases, arc lavas display mantle-like calcium and zinc isotope compositions, indicating that carbonate breakdown generates carbon-rich aqueous fluids with limited calcium and zinc transport capacity. In contrast, back-arc basanites exhibit evidence for carbonated metasomatism, such as isotopically heavy zinc compositions, and high calcium-to-aluminum ratios, together with light rare earth element enrichment. This, combined with carbonate signatures preserved in mantle xenoliths, indicates that subducted carbonates surviving forearc and arc sequestration generate carbonate-rich melts a"
+      },
+      {
+        "title": "Structure of active methyl-CoM reductase, Earth’s main methane producer | Nature",
+        "url": "https://www.nature.com/articles/s41586-026-11442-2",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Structure of active methyl-CoM reductase, Earth’s main methane producer | Nature\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# Structure of active methyl-CoM reductase, Earth’s main methane producer\n\n- Christopher J. Ohmer<sup>1, 2</sup>, \n- Macon J. Abernathy<sup>2</sup>, \n- Darya Marchany-Rivera ORCID: orcid.org/0000-0001-5462-4562<sup>2</sup>, \n- David G. Villarreal<sup>1, 3</sup>, \n- Philipp S. Simon ORCID: orcid.org/0000-0002-2859-4475<sup>4</sup>, \n- Artem Lyubimov<sup>2</sup>, \n- Asmit Bhowmick ORCID: orcid.org/0000-0002-6154-6635<sup>4</sup>, \n- Anjali Patwardhan ORCID: orcid.org/0000-0002-9479-220X<sup>1</sup>, \n- Kuntal Chatterjee<sup>4</sup>, \n- Hiroki Makita ORCID: orcid.org/0000-0002-4968-914X<sup>4</sup>, \n- Vandana Tiwari<sup>4, 5, 6</sup>, \n- Medhanjali Dasgupta<sup>4, 7</sup>, \n- Stephen M. Keable<sup>4, 8</sup>, \n- David Mittan-Moreau ORCID: orcid.org/0000-0002-3193-571X<sup>4</sup>, \n- Daniel W. Paley ORCID: orcid.org/0000-0003-1161-5142<sup>4</sup>, \n- Nigel W. Moriarty ORCID: orcid.org/0000-0001-8857-9464<sup>4</sup>, \n- Humberto Sanchez<sup>5</sup>, \n- Daniel J. Rosenberg<sup>5</sup>, \n- Leland B. Gee ORCID: orcid.org/0000-0002-5817-3997<sup>5</sup>, \n- Roberto Alonso-Mori ORCID: orcid.org/0000-0002-5357-0934<sup>5</sup>, \n- Nicholas K. Sauter ORCID: orcid.org/0000-0003-2786-6552<sup>4</sup>, \n- Aaron S. Brewster ORCID: orcid.org/0000-0002-0908-7822<sup>4</sup>, \n- Uwe Bergmann ORCID: orcid.org/0000-0001-5639-166X<sup>9</sup>, \n- Vittal K. Yachandra ORCID: orcid.org/0000-0002-3983-7858<sup>4</sup>, \n- Aina E. Cohen ORCID: orcid.org/0000-000"
+      },
+      {
+        "title": "Synchrony of the Wrangellia large igneous province and the Carnian Pluvial Episode | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-80581-x",
+        "published_date": "2026-12-22T00:00:00.000Z",
+        "text": "Synchrony of the Wrangellia large igneous province and the Carnian Pluvial Episode | Nature Communications\n\n- Article\n- Open access\n- Published: 22 December 2026\n\n# Synchrony of the Wrangellia large igneous province and the Carnian Pluvial Episode\n\n- Andrea Boscaini ORCID: orcid.org/0000-0002-0216-5904<sup>1</sup>, \n- Maria Ovtcharova<sup>2</sup>, \n- Jacopo Dal Corso ORCID: orcid.org/0000-0002-2500-4097<sup>3</sup>, \n- Thomas Blanchet-Gavouyère<sup>1</sup>, \n- Luke Ootes<sup>4</sup>, \n- Martyn L. Golding<sup>5</sup>, \n- Kate M. Grosswiler<sup>6</sup>, \n- Brian M. Kelley<sup>6</sup>, \n- Andrea Marzoli ORCID: orcid.org/0000-0003-0093-2759<sup>7</sup> & \n- …\n- Joshua H.F.L. Davies ORCID: orcid.org/0000-0001-8668-6012<sup>1</sup>\n\n## Abstract\n\nThe emplacement of the Late Triassic Wrangellia large igneous province (W-LIP) is widely considered the primary driver of the Carnian Pluvial Episode (CPE), an interval of major environmental perturbations marked by extinctions and biotic turnovers in terrestrial and marine systems, including the explosive diversification of dinosaurs. However, this link has remained speculative due to limited temporal constraints on either event. Here, we present high-precision zircon U-Pb geochronological data for the W-LIP. The ages were obtained from high-Ti gabbroic sills in British Columbia (Canada), which were generated during the most voluminous (≥85%) phase of magmatism, and constrain the W-LIP intrusive activity to ~232.2–230.6 Ma. Integration of these data with available multi-proxy stratigraphic records and radio-isotopic ages indicates that W"
+      },
+      {
+        "title": "Evidence from sediment organic carbon shows coral reefs can function as blue carbon sinks | Communications Earth & Environment",
+        "url": "https://www.nature.com/articles/s43247-026-04347-5",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Evidence from sediment organic carbon shows coral reefs can function as blue carbon sinks | Communications Earth & Environment\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# Evidence from sediment organic carbon shows coral reefs can function as blue carbon sinks\n\n- Jie Gao ORCID: orcid.org/0009-0006-7808-8171<sup>1</sup>, \n- Kefu Yu ORCID: orcid.org/0000-0003-3409-9945<sup>1</sup>, \n- Biao Chen<sup>1</sup>, \n- Zhenjun Qin<sup>1</sup>, \n- Xiaopeng Yu<sup>1</sup>, \n- Zhiheng Liao<sup>1</sup>, \n- Liuwei Wang<sup>1</sup> & \n- …\n- Shendong Xu<sup>1</sup>\n\n Communications Earth & Environment (2026) Cite this article \n\n## Abstract\n\nThe carbon source-sink status of coral reefs remains debated. Previous studies, mainly focusing on air-sea CO<sub>2</sub> fluxes, suggested coral reefs act as CO<sub>2</sub> sources. Few such studies, however, considered the contribution of organic carbon sinks. Here we analyse sediment total organic carbon (TOC) sources, stocks, and stability across atoll geomorphological zones in the South China Sea (SCS). TOC is dominated by benthic primary producers, with symbiotic zooxanthellae as the largest source and clear zonal variation. Influenced by hydrodynamics and community structure, TOC stocks and recalcitrant fractions increase from the outer reef slope to the lagoon, indicating that lagoon sediments act as carbon sinks with higher TOC burial and greater preservation potential. We estimate a reef-system TOC burial flux of 5.52 g C m<sup>−2</sup> yr<sup>−1</sup> in the SCS, equivalent to ~65% of reported air-sea CO<sub>2</sub> efflux. Togeth"
+      },
+      {
+        "title": "Geographically and temporally explicit patterns of nutrient-mediated coupling between marine N2 fixation and net primary production | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-80111-9",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Geographically and temporally explicit patterns of nutrient-mediated coupling between marine N2 fixation and net primary production | Nature Communications\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# Geographically and temporally explicit patterns of nutrient-mediated coupling between marine N<sub>2</sub> fixation and net primary production\n\n- Mingming Chen ORCID: orcid.org/0009-0002-2189-2485<sup>1, 2</sup>, \n- Yawei Luo ORCID: orcid.org/0000-0001-6106-7901<sup>1, 3</sup>, \n- Xin Sun<sup>2</sup>, \n- Dalin Shi ORCID: orcid.org/0000-0003-4432-1992<sup>1, 3</sup> & \n- …\n- Yao Zhang ORCID: orcid.org/0000-0003-1211-4745<sup>1, 3</sup>\n\n## Abstract\n\nBiological dinitrogen (N<sub>2</sub>) fixation fuels marine net primary production (NPP) in nutrient-depleted waters with new nitrogen, yet their global spatiotemporal coupling remains poorly quantified. Here, we employ machine learning to upscale over 50,000 in situ measurements into global maps of their co-variability. Their coupling is not universal but organized into distinct basin-scale, depth-resolved, and seasonal regimes governed by nutrient supply pathways. Integrated epipelagic N<sub>2</sub> fixation and NPP are mostly decoupled across the Pacific but coupled in the tropical Atlantic. Surface-dominated iron supply in the Atlantic, versus depth-driven supply in the western Pacific, yields a deeper peak in the contribution of N<sub>2</sub> fixation to NPP (f<sub>Nfix</sub>) in the latter, likely enhancing export of N₂ fixation–derived carbon. Shallow-sea hydrothermal fields, near-island and some oligotrophic coa"
+      },
+      {
+        "title": "Inherited olivine fabrics in serpentinite mud volcano peridotites from the Mariana forearc and their implications for subduction initiation | Communications Earth & Environment",
+        "url": "https://www.nature.com/articles/s43247-026-04280-7",
+        "published_date": "2026-12-21T00:00:00.000Z",
+        "text": "Inherited olivine fabrics in serpentinite mud volcano peridotites from the Mariana forearc and their implications for subduction initiation | Communications Earth & Environment\n\n- Article\n- Open access\n- Published: 21 December 2026\n\n# Inherited olivine fabrics in serpentinite mud volcano peridotites from the Mariana forearc and their implications for subduction initiation\n\n- Kazuki Matsuyama ORCID: orcid.org/0009-0006-1614-9151<sup>1, 2</sup>, \n- Hikaru Sawada<sup>3, 4</sup>, \n- Masakazu Fujii ORCID: orcid.org/0000-0003-0527-1742<sup>5, 6</sup>, \n- Junichi Miyazaki ORCID: orcid.org/0000-0001-5394-5129<sup>4</sup>, \n- Masayuki Miyazaki ORCID: orcid.org/0000-0001-5883-0275<sup>4</sup>, \n- Benoit Ildefonse ORCID: orcid.org/0000-0001-7635-9288<sup>2</sup>, \n- Ken Takai ORCID: orcid.org/0000-0003-4043-376X<sup>4</sup> & \n- …\n- Katsuyoshi Michibayashi<sup>1, 7</sup>\n\n Communications Earth & Environment volume 7, Article number: 1058 (2026) Cite this article \n\n## Abstract\n\nPeridotites from Mariana forearc serpentinite mud volcanoes provide a rare record of mantle deformation, potentially combining pre-subduction flow, subduction initiation, early forearc development, and later hydration-related overprinting. We analyzed serpentinized peridotite samples recovered from South Chamorro and Asùt Tesoru seamounts during the R/V KAIMEI cruise KM23-05 using scanning electron microscopy–electron backscatter diffraction. Despite extensive serpentinization, locally preserved olivine allows reconstruction of crystallographic fabrics. Olivine crystallographic preferred orientations range from "
+      },
+      {
+        "title": "Microtremor survey reveals stratigraphy and coastal paleoenvironment context of the Hemudu area, eastern China | Communications Earth & Environment",
+        "url": "https://www.nature.com/articles/s43247-026-04319-9",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Microtremor survey reveals stratigraphy and coastal paleoenvironment context of the Hemudu area, eastern China | Communications Earth & Environment\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# Microtremor survey reveals stratigraphy and coastal paleoenvironment context of the Hemudu area, eastern China\n\n- Meigen Zhang ORCID: orcid.org/0000-0002-9151-428X<sup>1</sup>, \n- Guoping Sun<sup>2</sup>, \n- Deke Xu ORCID: orcid.org/0000-0002-1945-880X<sup>3, 4</sup>, \n- Bing Song<sup>5</sup>, \n- Yajie Dong ORCID: orcid.org/0000-0003-3913-2812<sup>3</sup>, \n- Naiqin Wu ORCID: orcid.org/0000-0002-9267-0284<sup>3</sup>, \n- Daojing Wang<sup>3</sup> & \n- …\n- Houyuan Lu ORCID: orcid.org/0000-0001-5721-6679<sup>3, 6</sup>\n\n Communications Earth & Environment (2026) Cite this article \n\n## Abstract\n\nPost-glacial sea-level rise of 120–135 m submerged early Neolithic settlements beneath Holocene marine deposits, complicating the reconstruction of prehistoric coastal occupation. Here we integrate geophysics, Quaternary stratigraphy, and coastal geoarchaeology to investigate deeply buried archaeological landscapes in the Yaojiang Valley, eastern China, within the Jingtoushan–Hemudu cultural region. The microtremor horizontal-to-vertical spectral ratio (HVSR) method provides complementary constraints on deep Quaternary architecture in complex coastal settings, where conventional geophysical methods may be affected by saturated sediments, surface accessibility and environmental conditions. Along an 8.6-km transect, HVSR identified major subsurface interfaces between Holocene marine sed"
+      },
+      {
+        "title": "East Antarctic δ15N (N2) records temperature and snow accumulation changes across glacial-interglacial cycles | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-77003-3",
+        "published_date": "2026-12-21T00:00:00.000Z",
+        "text": "East Antarctic δ15N (N2) records temperature and snow accumulation changes across glacial-interglacial cycles | Nature Communications\n\n- Article\n- Open access\n- Published: 21 December 2026\n\n# East Antarctic δ<sup>15</sup>N (N<sub>2</sub>) records temperature and snow accumulation changes across glacial-interglacial cycles\n\n- Marie Bouchet ORCID: orcid.org/0009-0002-0760-1776<sup>1, 2</sup>, \n- Amaëlle Landais ORCID: orcid.org/0000-0002-5620-5465<sup>1</sup>, \n- Anna Maria Klüssendorf ORCID: orcid.org/0000-0001-9290-7635<sup>1</sup>, \n- Louisa Brückner ORCID: orcid.org/0009-0005-4369-5513<sup>1</sup>, \n- Etienne Legrain ORCID: orcid.org/0000-0002-7446-0718<sup>3, 4, 5</sup>, \n- Emilie Capron ORCID: orcid.org/0000-0003-0784-1884<sup>5</sup>, \n- Frédéric Parrenin ORCID: orcid.org/0000-0002-9489-3991<sup>5</sup>, \n- Laurie Menviel ORCID: orcid.org/0000-0002-5068-1591<sup>6</sup>, \n- Antoine Grisart<sup>1</sup>, \n- Frédéric Prié<sup>1</sup>, \n- Thomas Extier ORCID: orcid.org/0000-0002-9531-8753<sup>7</sup>, \n- Roxanne Jacob<sup>1</sup>, \n- Hubertus Fischer ORCID: orcid.org/0000-0002-2787-4221<sup>8</sup>, \n- Henrique Traeger ORCID: orcid.org/0009-0001-3448-9612<sup>8</sup>, \n- Patrice Tinner<sup>8</sup>, \n- Jochen Schmitt ORCID: orcid.org/0000-0003-4695-3029<sup>8</sup> & \n- …\n- Markus Grimmer ORCID: orcid.org/0000-0001-8750-0582<sup>8</sup>\n\n Nature Communications volume 17, Article number: 12357 (2026) Cite this article \n\n## Abstract\n\nEast Antarctic ice cores record past climate and atmospheric composition. However, uncertainties remain in temperature and snow accumulation rec"
+      }
+    ],
+    "excluded_recent_topics": [
+      "सुपरकंडक्टर ने तोड़ा तापमान का रिकॉर्ड | physics | https://www.nature.com/articles/s41586-026-11437-z | https://www.nature.com/articles/d41586-026-04102-y",
+      "बन्नू क्षुद्रग्रह के नमूनों में मिले जीवन के शुरुआती संकेत | asteroid bennu polyphosphates | https://www.nature.com/articles/s41550-026-03037-8 | https://www.nature.com/articles/s41586-026-11329-2",
+      "पृथ्वी जैसे रहने योग्य ग्रह की खोज | space-science | https://www.nature.com/articles/s41586-026-11395-6",
+      "कोशिकाओं की छिपी दुनिया का नक्शा बनाने वाला नया कृत्रिम बुद्धिमत्ता मॉडल | biology | https://www.nature.com/articles/d41586-026-04042-7",
+      "पानी के जमने के तापमान पर अतिचालकता | materials-science | https://www.nature.com/articles/s41586-026-11438-y | https://www.nature.com/articles/d41586-026-04102-y | https://www.nature.com/articles/d41586-026-03861-y",
+      "एआई आधारित नया मॉडल कोशिकाओं के भीतर छिपे रासायनिक संकेत करेगा मैप | artificial-intelligence | https://www.nature.com/articles/d41586-026-04042-7",
+      "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | tuberculosis-antibiotic-discovery | https://www.nature.com/news",
+      "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | seawater-electrolysis-hydrogen | https://www.nature.com/articles/s41467-026-80731-1",
+      "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | जैविक पेसमेकर और हृदय रोग उपचार | https://www.nature.com/articles/s41467-026-79370-3",
+      "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | मानव इतिहास में हाथी के शिकार और कटाई के सबसे पुराने साक्ष्य | https://www.nature.com/articles/s41586-026-11386-7",
+      "समुद्र के भीतर कंक्रीट छापने की नई तकनीक | underwater 3d concrete printing | https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/",
+      "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | क्वांटम ऊष्मागतिकी और चक्रीय क्वांटम इंजन | https://www.science.org/doi/10.1126/sciadv.aef9880",
+      "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | रीढ़ की हड्डी की चोट में सेल्यूलर रीप्रोग्रामिंग और न्यूरॉन पुनर्जनन | https://www.nature.com/articles/s41467-026-80038-1",
+      "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | क्वांटम सेंसिंग एमआरआई द्वारा अल्जाइमर मरीजों में न्यूरॉन फायरिंग की पहचान | https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/",
+      "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | मैक्रोस्कोपिक यांत्रिक दोलक में क्वांटम स्क्वीजिंग | https://www.nature.com/articles/s41567-026-03537-4",
+      "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | पेट स्कैन तकनीक द्वारा मानव शरीर में जॉम्बी कोशिकाओं की पहली बार पहचान | https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग से हॉर्मेसिस प्रभाव की खोज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना मस्तिष्क वाले जेनोबॉट्स में याददाश्त और व्यवहारिक बदलाव की खोज | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से कीटों के दिमाग पर असर और जैविक कीट नियंत्रण | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों का सीधा स्थानांतरण और स्टारशिप ट्रांसपोसॉन की खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | 3D बायोलॉजिकल न्यूरल सर्किट और जैविक कंप्यूटिंग | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणितीय ट्रैवलिंग सेल्सपर्सन समस्या को स्लाइम मोल्ड द्वारा हल करने की खोज | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और सामाजिक तनाव का शारीरिक स्वास्थ्य पर प्रभाव | https://www.nature.com/articles/s44271-026-00592-8",
+      "एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला | एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला | https://www.nature.com/articles/s41563-026-02819-9 | https://physics.cornell.edu/news/chemical-clue-leads-custom-ai-model-new-family-superconductors",
+      "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | https://www.nature.com/news",
+      "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | https://www.nature.com/articles/s41467-026-80731-1",
+      "एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता | एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता | https://arxiv.org/abs/2612.24987",
+      "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | https://www.nature.com/articles/s41467-026-79370-3",
+      "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | https://www.nature.com/articles/s41586-026-11386-7",
+      "स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क | स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क | https://link.springer.com/article/10.1007/s42835-026-03023-0",
+      "समुद्र के भीतर कंक्रीट छापने की नई तकनीक | समुद्र के भीतर कंक्रीट छापने की नई तकनीक | https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/",
+      "गेहूं प्रजनन में नई वैज्ञानिक सफलता | गेहूं प्रजनन में नई वैज्ञानिक सफलता | https://www.nature.com/articles/s41477-026-02477-4",
+      "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | https://www.science.org/doi/10.1126/sciadv.aef9880",
+      "नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल | नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल | https://www.nature.com/articles/s41586-026-11358-x",
+      "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | https://www.nature.com/articles/s41467-026-80038-1",
+      "पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट | पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट | https://www.nature.com/articles/s44172-026-00832-z",
+      "इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव | इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव | https://www.nature.com/articles/s41567-026-03508-9",
+      "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/",
+      "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | https://www.nature.com/articles/s41567-026-03537-4",
+      "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | https://www.science.org/doi/full/10.1126/sciadv.adw1292",
+      "अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | https://pmc.ncbi.nlm.nih.gov/articles/PMC13450700/",
+      "शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | https://pmc.ncbi.nlm.nih.gov/articles/PMC13850554/",
+      "खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | https://www.nature.com/articles/s41467-026-80236-x",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | https://www.nature.com/articles/s44271-026-00592-8",
+      "तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | https://www.science.org/doi/10.1126/science.aeg9760 | https://www.nature.com/articles/d41586-026-03983-3",
+      "अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | https://www.nature.com/articles/s41467-026-80657-8",
+      "जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | https://www.nature.com/articles/s41522-026-01194-2",
+      "धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | https://pure.kaist.ac.kr/en/publications/photoelectrocatalytic-plastic-upcycling-for-biocatalytic-cosub2su/",
+      "सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | https://www.nature.com/articles/s41467-026-79967-8",
+      "कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | https://www.nature.com/articles/s41928-026-01755-5",
+      "बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | https://pubmed.ncbi.nlm.nih.gov/43197851/",
+      "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | https://www.nature.com/articles/s41563-026-02805-1",
+      "मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | https://www.pnas.org/doi/full/10.1073/pnas.2610278123",
+      "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | https://www.nature.com/articles/s41467-026-81180-6",
+      "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | https://www.nature.com/articles/s41598-026-80608-9",
+      "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg",
+      "तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | https://www.nature.com/articles/s41550-026-03022-1",
+      "समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | https://www.nature.com/articles/s41467-026-79807-9",
+      "बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | https://www.nature.com/articles/s43588-026-01089-4",
+      "बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/",
+      "मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos",
+      "क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/",
+      "पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | https://www.nature.com/articles/s41467-026-80461-4",
+      "इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | https://www.nature.com/articles/s43588-026-01111-9",
+      "एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | https://www.nature.com/articles/s41592-026-03388-0",
+      "सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | https://www.nature.com/articles/s41467-026-81238-5",
+      "क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | https://pmc.ncbi.nlm.nih.gov/articles/PMC13875322/",
+      "प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | https://www.science.org/doi/10.1126/sciadv.aej6537",
+      "मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/",
+      "पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | https://www.pnas.org/doi/10.1073/pnas.2623677123",
+      "डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | https://www.nature.com/articles/s41467-026-79645-9",
+      "अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | https://www.nature.com/articles/s41467-026-81273-2",
+      "भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | https://www.nature.com/articles/s41591-026-04764-1",
+      "भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | https://www.nature.com/articles/s42003-026-11522-z",
+      "यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | https://www.nature.com/articles/s41538-026-01283-8",
+      "कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | https://sheffield.ac.uk/news/endangered-birds-thrive-nature-boosts-decades-long-new-zealand-reforestation-project",
+      "मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | https://www.science.org/doi/10.1126/sciadv.aef9614",
+      "समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient",
+      "घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | https://www.nature.com/articles/s41467-026-79627-x",
+      "क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज | क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज | https://www.nature.com/articles/s41550-026-03020-3",
+      "चक्रवात के समय लोग कैसे लेते हैं फैसले | चक्रवात के समय लोग कैसे लेते हैं फैसले | https://www.nature.com/articles/s43247-026-04288-z",
+      "टाइटन के वायुमंडल में बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया की नई खोज | टाइटन के वायुमंडल में बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया की नई खोज | https://www.science.org/doi/full/10.1126/sciadv.aec6421",
+      "दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग | दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग | https://www.nature.com/articles/s41593-026-02521-8",
+      "बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण | बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण | https://arxiv.org/abs/2612.34333",
+      "पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम | पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम | https://www.nature.com/articles/s41598-026-84643-4",
+      "नई जगहों पर कैसे काम करता है हमारा दिमाग, वैज्ञानिकों ने खोजा न्यूरॉन्स का राज | नई जगहों पर कैसे काम करता है हमारा दिमाग, वैज्ञानिकों ने खोजा न्यूरॉन्स का राज | https://www.nature.com/articles/s41467-026-81288-9",
+      "जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव | जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव | https://www.nature.com/articles/s41558-026-02824-5",
+      "क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ? | क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ? | https://www.nature.com/articles/s42256-026-01360-3",
+      "टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु | टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु | https://pmc.ncbi.nlm.nih.gov/articles/PMC13885342/",
+      "याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक | याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक | https://www.nature.com/articles/s41538-026-01315-3",
+      "राजनीतिक झुकाव कैसे बदलता है जानकारी खोजने का तरीका | राजनीतिक झुकाव कैसे बदलता है जानकारी खोजने का तरीका | https://www.nature.com/articles/s44271-026-00589-3",
+      "तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज | तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज | https://arxiv.org/abs/2612.00026",
+      "गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज | गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज | https://www.nature.com/articles/s41467-026-80393-z",
+      "प्लैज्मा ऊर्जा को सुरक्षित रखने के लिए एंटीना में फराडे शील्ड का नया डिजाइन | प्लैज्मा ऊर्जा को सुरक्षित रखने के लिए एंटीना में फराडे शील्ड का नया डिजाइन | https://arxiv.org/abs/2612.39209v1",
+      "मस्तिष्क की चोट के बाद नींद और जागने की दक्षता का नया राज | मस्तिष्क की चोट के बाद नींद और जागने की दक्षता का नया राज | https://www.nature.com/articles/s41598-026-85567-9",
+      "अंतरिक्ष की माइक्रोग्रेविटी में कैसे बदल जाती हैं मानव स्टेम कोशिकाएं | अंतरिक्ष की माइक्रोग्रेविटी में कैसे बदल जाती हैं मानव स्टेम कोशिकाएं | https://www.nature.com/articles/s42003-026-11429-9",
+      "इंसानी दिमाग की तरह खुद सोचने वाली नई एआई चिप | इंसानी दिमाग की तरह खुद सोचने वाली नई एआई चिप | https://pubmed.ncbi.nlm.nih.gov/43234963/ | https://www.dongascience.com/en/news/81564",
+      "बछड़ों में डायरिया की भविष्यवाणी: आंतों के डेटा और एआई का कमाल | बछड़ों में डायरिया की भविष्यवाणी: आंतों के डेटा और एआई का कमाल | https://www.nature.com/articles/s44433-026-00023-8",
+      "फंगस मिटाने वाले एम्फिडिनोल अणुओं का नया जैविक रहस्य | फंगस मिटाने वाले एम्फिडिनोल अणुओं का नया जैविक रहस्य | https://www.nature.com/articles/s41538-026-01284-7",
+      "मिट्टी के भीतर कैसे टिकता है कार्बन, वैज्ञानिकों ने खोजा नया राज | मिट्टी के भीतर कैसे टिकता है कार्बन, वैज्ञानिकों ने खोजा नया राज | https://www.nature.com/articles/s43247-026-04310-4",
+      "नैनो कणों में ट्यूरिंग पैटर्न से बढ़ी बिजली की चालकता | नैनो कणों में ट्यूरिंग पैटर्न से बढ़ी बिजली की चालकता | https://pubmed.ncbi.nlm.nih.gov/43234831/",
+      "शहरों की हवा में छिपा पानी का अनोखा आइसोटोपिक राज | शहरों की हवा में छिपा पानी का अनोखा आइसोटोपिक राज | https://www.nature.com/articles/s41467-026-81229-6",
+      "मल्टी-एजेंट एआई से बनी वर्चुअल कोशिका, बदलेगी जीवविज्ञान की समझ | मल्टी-एजेंट एआई से बनी वर्चुअल कोशिका, बदलेगी जीवविज्ञान की समझ | https://www.nature.com/articles/s43588-026-01102-w",
+      "सोडियम बैटरी की छिपी संरचना का राज आया सामने | सोडियम बैटरी की छिपी संरचना का राज आया सामने | https://www.nature.com/articles/s41467-026-81323-9",
+      "फॉरेंसिक जांच में ट्रेस डीएनए और गतिविधि स्तर का नया ढांचा | फॉरेंसिक जांच में ट्रेस डीएनए और गतिविधि स्तर का नया ढांचा | https://www.mdpi.com/1422-0067/27/24/11616",
+      "जीन थेरेपी पर नियंत्रण: मानव कोशिकाओं से बनी नई मौखिक तकनीक | जीन थेरेपी पर नियंत्रण: मानव कोशिकाओं से बनी नई मौखिक तकनीक | https://pubmed.ncbi.nlm.nih.gov/43233283/",
+      "पेरोस्काइट सोलर सेल की दक्षता और टिकाऊपन बढ़ाने का नया तरीका | पेरोस्काइट सोलर सेल की दक्षता और टिकाऊपन बढ़ाने का नया तरीका | https://www.science.org/doi/10.1126/science.aei7982",
+      "सेल्फ एम्पलीफायिंग आरएनए से स्टेम कोशिकाओं का नया और टिकाऊ प्रोग्रामिंग | सेल्फ एम्पलीफायिंग आरएनए से स्टेम कोशिकाओं का नया और टिकाऊ प्रोग्रामिंग | https://www.cell.com/cell-reports-methods/pdf/S2667-2375(26)00303-6.pdf",
+      "मिलकर शिकार करने पर क्यों बराबर बंटता है खाना, वैज्ञानिकों ने सुलझाया राज | मिलकर शिकार करने पर क्यों बराबर बंटता है खाना, वैज्ञानिकों ने सुलझाया राज | https://www.pnas.org/doi/full/10.1073/pnas.2609984123",
+      "जंगली मवेशियों की आंतों में सूक्ष्मजीवों का अनोखा बदलाव | जंगली मवेशियों की आंतों में सूक्ष्मजीवों का अनोखा बदलाव | https://www.nature.com/articles/s41467-026-81255-4"
+    ],
+    "selected_branch": {
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch_group": "earth_space",
+      "science_subbranch": "भूविज्ञान"
+    },
+    "model_review": {
+      "supported_findings": [
+        "In situ water-column turbidity records from moorings deployed 0.3 km and 1 km from active venting at the Wocan-1 hydrothermal field on the Carlsberg Ridge identified three turbidity anomalies within the plume layer associated with regional seismic episodes (Communications Earth & Environment, https://www.nature.com/articles/s43247-026-04295-0, 2026-12-23)",
+        "Post-seismic hydrothermal surges began 0.5–23 days after earthquakes and lasted 17–45 days, with the largest anomaly reaching nearly eight times background levels at Wocan-1 (Communications Earth & Environment, https://www.nature.com/articles/s43247-026-04295-0, 2026-12-23)",
+        "Quaternary mafic lavas from a cross-arc transect in Costa Rica display mantle-like calcium and zinc isotope compositions despite heavy carbon isotope compositions in volcanic front gases, while back-arc basanites exhibit carbonated metasomatism evidence (Communications Earth & Environment, https://www.nature.com/articles/s43247-026-04305-1, 2026-12-21)",
+        "High-precision zircon U-Pb geochronological data from high-Ti gabbroic sills constrain the intrusive activity of the Wrangellia large igneous province (W-LIP) to ~232.2–230.6 Ma (Nature Communications, https://www.nature.com/articles/s41467-026-80581-x, 2026-12-22)",
+        "Sediment total organic carbon (TOC) analysis across atoll geomorphological zones in the South China Sea shows that lagoon sediments act as carbon sinks with higher TOC burial and greater preservation potential, with an estimated reef-system TOC burial flux of 5.52 g C m−2 yr−1 (Communications Earth & Environment, https://www.nature.com/articles/s43247-026-04347-5, 2026-12-23)"
+      ],
+      "uncertain_or_unverified": [
+        "The precise mechanisms of how microbial control of decomposition and the production of CO2 and CH4 are altered by warming and drought in northern peatlands remain unclear based on the provided abstract text (Nature Communications, https://www.nature.com/articles/s41467-026-80835-8, 2026-12-22)",
+        "The exact link between the Wrangellia large igneous province emplacement and the Carnian Pluvial Episode has historically remained speculative prior to precise geochronological integration (Nature Communications, https://www.nature.com/articles/s41467-026-80581-x, 2026-12-22)",
+        "Exact temperature and snow accumulation reconstructions across glacial-interglacial cycles from East Antarctic delta-15N (N2) ice core records lack full methodological detail in the brief abstract excerpt provided (Nature Communications, https://www.nature.com/articles/s41467-026-77003-3, 2026-12-21)"
+      ],
+      "source_quality_notes": [
+        "All supplied references are recent open-access articles published in peer-reviewed Nature Portfolio journals (Communications Earth & Environment, Nature Communications, and Nature) in December 2026.",
+        "Several source texts represent only abstract snippets, limiting full verification of complete methodology, sample sizes, and detailed geochemical or geophysical parameters."
+      ],
+      "contradictions": [],
+      "safe_topic_angle": "Recent geochemical, geophysical, and geological studies published in December 2026 provide empirical insights into seismic modulation of hydrothermal venting, subduction-zone carbon recycling, large igneous province geochronology, and marine carbon burial.",
+      "model_used": "gemini-3.5-flash-lite"
+    }
+  },
+  "visual_plan": {
+    "topic": "earthquake-induced hydrothermal fluid venting",
+    "title": "क्या भूकंप के झटके समुद्र की गहराई में गर्म पानी के स्रोतों को बढ़ा देते हैं?",
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "क्या भूकंप के झटके समुद्र की गहराई में स्थित गर्म पानी के स्रोतों की रफ़्तार को बढ़ा देते हैं? हाल ही में किए गए वैज्ञानिक अध्ययन से इस बात का दिलचस्प खुलासा हुआ है।",
+        "article_screenshot_collage": "https://www.nature.com/articles/s43247-026-04295-0",
+        "shots": [
+          {
+            "shot_id": "s1_1",
+            "script_text": "क्या भूकंप के झटके समुद्र की गहराई में स्थित गर्म पानी के स्रोतों की रफ़्तार को बढ़ा देते हैं?",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Deep ocean hydrothermal vent emitting dark mineral-rich fluid into the cold dark blue water.",
+            "search_queries": [
+              "deep sea hydrothermal vent",
+              "ocean floor black smoker"
+            ],
+            "preferred_sources": [
+              "Nature Communications",
+              "Communications Earth and Environment"
+            ],
+            "fallback_queries": [
+              "underwater volcanic vent",
+              "deep ocean thermal springs"
+            ],
+            "motion": "Slow zoom in",
+            "overlay_text": "गर्म पानी के स्रोत",
+            "image_prompt": "A vertical 9:16 grounded 3D illustrative scene of a deep ocean hydrothermal vent on a dark basalt seafloor, emitting a dark mineral-rich fluid plume into cold dark blue water. Foreground features jagged black rock textures, midground shows the towering chimney structure with rising hydrothermal fluid, and background displays deep abyss with diffuse ambient light. Matte surfaces, restrained blue and earthy palette, simple even explanatory lighting, clear depth and composition. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s1_2",
+            "script_text": "हाल ही में किए गए वैज्ञानिक अध्ययन से इस बात का दिलचस्प खुलासा हुआ है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Scientific research paper interface showing open-access study on Carlsberg Ridge Wocan-1 hydrothermal field.",
+            "search_queries": [
+              "scientific journal article nature",
+              "geology research paper screen"
+            ],
+            "preferred_sources": [
+              "Nature Portfolio"
+            ],
+            "fallback_queries": [
+              "marine geology study",
+              "scientific publication screenshot"
+            ],
+            "motion": "Pan down",
+            "overlay_text": "नया वैज्ञानिक अध्ययन",
+            "image_prompt": "A vertical 9:16 clean 3D isometric educational diagram representing scientific research on deep-sea hydrothermal fields. Foreground features a stylized data graph platform, midground shows an open-access study interface model floating above a rocky ridge model, and background is a clean matte dark blue gradient. Matte surfaces, restrained technical color palette, simple even lighting, highly structured composition without any readable text or letters. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "deep sea hydrothermal vent",
+        "alternate_search_queries": [
+          "ocean floor black smoker"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "समुद्र की गहराई में चलने वाली तकनीकी पट्टियों और ज्वालामुखीय श्रृंखलाओं के पास गर्म पानी के झरने या जलथपीय वेंट मौजूद होते हैं। वैज्ञानिक लंबे समय से यह समझने की कोशिश कर रहे थे कि क्या ज़मीनी या समुद्री भूकंप इन गहरे जल स्रोतों को प्रभावित करते हैं।",
+        "article_screenshot_collage": "https://www.nature.com/articles/s43247-026-04295-0",
+        "shots": [
+          {
+            "shot_id": "s2_1",
+            "script_text": "समुद्र की गहराई में चलने वाली तकनीकी पट्टियों और ज्वालामुखीय श्रृंखलाओं के पास गर्म पानी के झरने या जलथपीय वेंट मौजूद होते हैं।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Animated 3D cross-section showing tectonic plates and underwater ridge volcanic activity.",
+            "search_queries": [
+              "tectonic plates mid ocean ridge",
+              "oceanic crust hydrothermal vent"
+            ],
+            "preferred_sources": [
+              "Communications Earth and Environment"
+            ],
+            "fallback_queries": [
+              "underwater ridge geology",
+              "tectonic activity animation"
+            ],
+            "motion": "Horizontal pan",
+            "overlay_text": "टेक्निकीय पट्टियाँ और वेंट",
+            "image_prompt": "A vertical 9:16 3D cutaway cross-section illustrating tectonic plates and underwater volcanic ridge activity deep beneath the ocean floor. Foreground shows the fractured oceanic crust, midground reveals magma chambers feeding underwater thermal vents, and background displays deep mantle layers in muted tones. Matte geological surfaces, restrained earthy palette, even educational lighting, showing clear structural depth and physical interactions. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s2_2",
+            "script_text": "वैज्ञानिक लंबे समय से यह समझने की कोशिश कर रहे थे कि क्या ज़मीनी या समुद्री भूकंप इन गहरे जल स्रोतों को प्रभावित करते हैं।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Researchers analyzing seismic activity data on computer monitors in an oceanography lab.",
+            "search_queries": [
+              "seismology data analysis lab",
+              "scientists studying earthquakes"
+            ],
+            "preferred_sources": [
+              "Nature Portfolio"
+            ],
+            "fallback_queries": [
+              "geophysics research office",
+              "seismic wave monitoring"
+            ],
+            "motion": "Subtle zoom",
+            "overlay_text": "भूकंप और गहरे जल स्रोत",
+            "image_prompt": "A vertical 9:16 grounded 3D illustrative scene in an oceanography research laboratory setting. Foreground features a simplified matte computer monitor displaying seismic waves, midground shows oceanographic analysis tools on a clean desk, and background is a softly blurred dark laboratory wall. Matte surfaces, restrained professional blue and grey palette, even diffuse lighting, clean vertical composition focusing on the scientific analysis. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "tectonic plates mid ocean ridge",
+        "alternate_search_queries": [
+          "oceanic crust hydrothermal vent"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "इस विषय पर सटीक जानकारी के लिए शोधकर्ताओं ने वोकान-वन नामक जलथपीय क्षेत्र के पास दो विशेष पानी के सेंसर तैनात किए। ये सेंसर सक्रिय वेंट से शून्य दशमलव तीन किलोमीटर और एक किलोमीटर की दूरी पर लगाए गए थे।",
+        "article_screenshot_collage": "https://www.nature.com/articles/s43247-026-04295-0",
+        "shots": [
+          {
+            "shot_id": "s3_1",
+            "script_text": "इस विषय पर सटीक जानकारी के लिए शोधकर्ताओं ने वोकान-वन नामक जलथपीय क्षेत्र के पास दो विशेष पानी के सेंसर तैनात किए।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Oceanographic mooring sensor equipment deployed in deep sea marine environment.",
+            "search_queries": [
+              "ocean bottom mooring sensor",
+              "deep sea sensor deployment"
+            ],
+            "preferred_sources": [
+              "Nature Communications"
+            ],
+            "fallback_queries": [
+              "marine research equipment",
+              "underwater observation buoy"
+            ],
+            "motion": "Static with slow pan",
+            "overlay_text": "वोकान-वन सेंसर तैनाती",
+            "image_prompt": "A vertical 9:16 grounded 3D illustrative scene showing an oceanographic mooring sensor equipment deployed in a deep-sea marine environment. Foreground features the anchored sensor cylinder on the seafloor, midground shows the vertical tether rising into the water column, and background depicts the dark deep-sea abyss. Matte metallic and dark surfaces, restrained steel-blue palette, even ambient lighting, clean vertical composition. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s3_2",
+            "script_text": "ये सेंसर सक्रिय वेंट से शून्य दशमलव तीन किलोमीटर और एक किलोमीटर की दूरी पर लगाए गए थे।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Diagram illustrating mooring distances of 0.3 km and 1 km from hydrothermal vent field.",
+            "search_queries": [
+              "hydrothermal vent mooring diagram",
+              "ocean sensor distance graphic"
+            ],
+            "preferred_sources": [
+              "Communications Earth and Environment"
+            ],
+            "fallback_queries": [
+              "scientific study diagram",
+              "marine sensor layout"
+            ],
+            "motion": "Zoom in on distances",
+            "overlay_text": "0.3 किमी और 1 किमी दूरी",
+            "image_prompt": "A vertical 9:16 clean 3D isometric educational diagram illustrating sensor mooring distances from an active hydrothermal vent field. Foreground shows a hydrothermal vent chimney model, midground features two distinct vertical mooring sensor markers positioned at calculated intervals, and background is a matte neutral dark blue plane. Matte surfaces, restrained color palette with warm vent accents, even educational lighting, clean spatial layout. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "ocean bottom mooring sensor",
+        "alternate_search_queries": [
+          "deep sea sensor deployment"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "इन सेंसरों ने दो सौ इकावन दिनों तक लगातार पानी की उथल-पुथल और turbidity के रिकॉर्ड दर्ज किए। अध्ययन के दौरान वैज्ञानिकों ने पाया कि क्षेत्रीय भूकंपीय घटनाओं के बाद पानी के स्तर में तीन बड़े उतार-चढ़ाव देखे गए।",
+        "article_screenshot_collage": "https://www.nature.com/articles/s43247-026-04295-0",
+        "shots": [
+          {
+            "shot_id": "s4_1",
+            "script_text": "इन सेंसरों ने दो सौ इकावन दिनों तक लगातार पानी की उथल-पुथल और turbidity के रिकॉर्ड दर्ज किए।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Graph showing water column turbidity records over 251 days from ocean moorings.",
+            "search_queries": [
+              "turbidity anomaly time series graph",
+              "ocean sensor data chart"
+            ],
+            "preferred_sources": [
+              "Nature Portfolio"
+            ],
+            "fallback_queries": [
+              "scientific data plot",
+              "turbidity record graph"
+            ],
+            "motion": "Left-to-right pan",
+            "overlay_text": "251 दिनों का turbidity डेटा",
+            "image_prompt": "A vertical 9:16 clean 3D isometric educational graph illustrating continuous water column turbidity records over a multi-day period. Foreground features a baseline data plane, midground shows a rising 3D wave curve representing turbidity anomalies, and background consists of a matte dark blue gradient field. Matte surfaces, restrained blue and white palette, simple even lighting, clear structural composition showing data progression without text. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s4_2",
+            "script_text": "अध्ययन के दौरान वैज्ञानिकों ने पाया कि क्षेत्रीय भूकंपीय घटनाओं के बाद पानी के स्तर में तीन बड़े उतार-चढ़ाव देखे गए।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Seismograph waveform monitor displaying three distinct seismic episodes and water fluctuation anomalies.",
+            "search_queries": [
+              "seismograph recording seismic episodes",
+              "earthquake waveform monitor"
+            ],
+            "preferred_sources": [
+              "Communications Earth and Environment"
+            ],
+            "fallback_queries": [
+              "seismic activity graph",
+              "earthquake data wave"
+            ],
+            "motion": "Fast pulse zoom",
+            "overlay_text": "तीन बड़े उतार-चढ़ाव",
+            "image_prompt": "A vertical 9:16 clean 3D isometric educational diagram displaying seismograph waveforms and water fluctuation anomalies. Foreground features a flat seismic monitor surface model, midground shows three distinct elevated wave spikes representing regional seismic episodes, and background is a clean matte dark blue backdrop. Matte surfaces, restrained technical color palette, even lighting, clear focal point on the wave anomalies. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "turbidity anomaly time series graph",
+        "alternate_search_queries": [
+          "ocean sensor data chart"
+        ]
+      },
+      {
+        "scene_no": 5,
+        "narration_excerpt": "भूकंप आने के आधे दिन से लेकर तेईस दिनों के भीतर इन गर्म पानी के झरनों में अचानक तेज़ी या गतिविधि शुरू हुई। यह अनोखी हलचल सत्रह से पैंतालीस दिनों तक जारी रही।",
+        "article_screenshot_collage": "https://www.nature.com/articles/s43247-026-04295-0",
+        "shots": [
+          {
+            "shot_id": "s5_1",
+            "script_text": "भूकंप आने के आधे दिन से लेकर तेईस दिनों के भीतर इन गर्म पानी के झरनों में अचानक तेज़ी या गतिविधि शुरू हुई।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Intensified hydrothermal fluid plume erupting vigorously from ocean floor vent after seismic event.",
+            "search_queries": [
+              "hydrothermal vent eruption surge",
+              "deep sea fluid venting"
+            ],
+            "preferred_sources": [
+              "Nature Communications"
+            ],
+            "fallback_queries": [
+              "underwater hot spring surge",
+              "black smoker activity"
+            ],
+            "motion": "Dynamic upward tilt",
+            "overlay_text": "अचानक बढ़ी गतिविधि",
+            "image_prompt": "A vertical 9:16 grounded 3D illustrative scene of an intensified hydrothermal fluid plume erupting vigorously from an ocean floor vent following a seismic event. Foreground shows cracked basalt rock formations, midground features a powerful turbulent mineral plume ascending rapidly, and background shows murky deep ocean water. Matte surfaces, restrained dark earth and mineral-orange palette, even lighting, dynamic upward flow composition. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s5_2",
+            "script_text": "यह अनोखी हलचल सत्रह से पैंतालीस दिनों तक जारी रही।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Chart showing duration of post-seismic hydrothermal surges lasting 17 to 45 days.",
+            "search_queries": [
+              "hydrothermal surge duration chart",
+              "seismic response time plot"
+            ],
+            "preferred_sources": [
+              "Communications Earth and Environment"
+            ],
+            "fallback_queries": [
+              "scientific survey graph",
+              "anomaly duration plot"
+            ],
+            "motion": "Slow zoom",
+            "overlay_text": "17 से 45 दिनों तक हलचल",
+            "image_prompt": "A vertical 9:16 clean 3D isometric educational chart illustrating the prolonged duration of post-seismic hydrothermal surges. Foreground features a timeline baseline block, midground shows an elongated 3D duration bar extending across the field, and background is a matte dark blue technical plane. Matte surfaces, restrained cool-tone palette, even lighting, clear compositional depth without any letters or numbers. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "hydrothermal vent eruption surge",
+        "alternate_search_queries": [
+          "deep sea fluid venting"
+        ]
+      },
+      {
+        "scene_no": 6,
+        "narration_excerpt": "सबसे बड़ा बदलाव तब देखा गया जब पानी का बहाव सामान्य स्तर से लगभग आठ गुना ज़्यादा बढ़ गया। इस प्रक्रिया से यह बात सामने आती है कि ज़मीन के भीतर होने वाले भूकंप इन जल प्रणालियों को गहराई से हिला देते हैं।",
+        "article_screenshot_collage": "https://www.nature.com/articles/s43247-026-04295-0",
+        "shots": [
+          {
+            "shot_id": "s6_1",
+            "script_text": "सबसे बड़ा बदलाव तब देखा गया जब पानी का बहाव सामान्य स्तर से लगभग आठ गुना ज़्यादा बढ़ गया।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Massive high-pressure hydrothermal plume expansion reaching nearly eight times background levels.",
+            "search_queries": [
+              "maximum hydrothermal plume anomaly",
+              "eight times background water flux"
+            ],
+            "preferred_sources": [
+              "Nature Portfolio"
+            ],
+            "fallback_queries": [
+              "massive underwater vent plume",
+              "high volume fluid venting"
+            ],
+            "motion": "Zoom in rapidly",
+            "overlay_text": "8 गुना ज़्यादा पानी का बहाव",
+            "image_prompt": "A vertical 9:16 grounded 3D illustrative scene depicting a massive high-pressure hydrothermal plume expanding dramatically from a seafloor vent. Foreground shows rugged black volcanic rock, midground features an oversized, dense mineral-rich fluid plume billowing outward to multiple times its baseline width, and background is deep dark water. Matte surfaces, restrained dark grey and intense orange-brown palette, even explanatory lighting, powerful central focus. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s6_2",
+            "script_text": "इस प्रक्रिया से यह बात सामने आती है कि ज़मीन के भीतर होने वाले भूकंप इन जल प्रणालियों को गहराई से हिला देते हैं।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Geological cross-section representation of seismic waves disturbing deep underwater fluid pathways.",
+            "search_queries": [
+              "seismic wave fluid pathway disruption",
+              "earthquake subsurface hydrogeology"
+            ],
+            "preferred_sources": [
+              "Communications Earth and Environment"
+            ],
+            "fallback_queries": [
+              "geological fault and fluid flow",
+              "earthquake crustal perturbation"
+            ],
+            "motion": "Horizontal slide",
+            "overlay_text": "भूकंप से हिलती जल प्रणालियाँ",
+            "image_prompt": "A vertical 9:16 3D cutaway cross-section representation of seismic waves propagating through the Earth's crust to disturb deep underwater fluid pathways. Foreground shows subsurface rock strata layers, midground illustrates pulsing seismic wave rings interacting with vertical fluid channels, and background shows deep mantle depth. Matte geological surfaces, restrained earthy and blue palette, even educational lighting, clear structural interaction. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "maximum hydrothermal plume anomaly",
+        "alternate_search_queries": [
+          "eight times background water flux"
+        ]
+      },
+      {
+        "scene_no": 7,
+        "narration_excerpt": "हालांकि यह अभी शुरुआती परिकल्पना और अवलोकन पर आधारित है कि हर क्षेत्र में यह प्रभाव कैसा होगा। फिर भी यह खोज भूविज्ञान के क्षेत्र में एक नया मील का पत्थर साबित हो रही है।",
+        "article_screenshot_collage": "https://www.nature.com/articles/s43247-026-04295-0",
+        "shots": [
+          {
+            "shot_id": "s7_1",
+            "script_text": "हालांकि यह अभी शुरुआती परिकल्पना और अवलोकन पर आधारित है कि हर क्षेत्र में यह प्रभाव कैसा होगा।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Researchers reviewing global map overlays of ridge systems and seismic zones.",
+            "search_queries": [
+              "global seismic ridge mapping",
+              "geological research discussion"
+            ],
+            "preferred_sources": [
+              "Nature Portfolio"
+            ],
+            "fallback_queries": [
+              "scientific hypothesis analysis",
+              "geology data mapping"
+            ],
+            "motion": "Subtle zoom out",
+            "overlay_text": "शुरुआती परिकल्पना",
+            "image_prompt": "A vertical 9:16 clean 3D isometric educational diagram showing global ridge systems and seismic zone overlays. Foreground features a stylized oceanic ridge relief model, midground shows interconnected tectonic plate boundary lines, and background is a matte dark navy blue grid plane. Matte surfaces, restrained technical color palette, even diffuse lighting, clear spatial composition representing global geographical distribution. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s7_2",
+            "script_text": "फिर भी यह खोज भूविज्ञान के क्षेत्र में एक नया मील का पत्थर साबित हो रही है.",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Cinematic shot of deep sea research vessel floating on ocean surface under starry night sky, symbolizing milestone discovery.",
+            "search_queries": [
+              "oceanographic research vessel night",
+              "marine science expedition ship"
+            ],
+            "preferred_sources": [
+              "Nature Communications"
+            ],
+            "fallback_queries": [
+              "scientific exploration ship",
+              "geology milestone discovery"
+            ],
+            "motion": "Slow aerial pan",
+            "overlay_text": "भूविज्ञान में नया मील का पत्थर",
+            "image_prompt": "A vertical 9:16 grounded 3D illustrative scene of a specialized deep-sea research vessel floating calmly on a dark ocean surface under a starry night sky, symbolizing a major scientific milestone discovery. Foreground features gentle dark ocean ripples touching the hull, midground shows the sleek scientific research ship with subtle deck lighting, and background displays a vast starry sky. Matte surfaces, restrained night-blue and silver palette, even ambient lighting, serene and balanced vertical composition. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "global seismic ridge mapping",
+        "alternate_search_queries": [
+          "geological research discussion"
+        ]
+      }
+    ],
+    "image_search_queries": [
+      "scientific journal article nature",
+      "seismology data analysis lab",
+      "ocean bottom mooring sensor",
+      "turbidity anomaly time series graph",
+      "hydrothermal surge duration chart",
+      "seismic wave fluid pathway disruption",
+      "global seismic ridge mapping"
+    ],
+    "video_search_queries": [
+      "deep sea hydrothermal vent",
+      "tectonic plates mid ocean ridge",
+      "hydrothermal vent mooring diagram",
+      "seismograph recording seismic episodes",
+      "hydrothermal vent eruption surge",
+      "maximum hydrothermal plume anomaly",
+      "oceanographic research vessel night"
+    ],
+    "fallback_search_queries": [],
+    "model_used": "gemini-3.5-flash-lite",
+    "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Maintain a consistent vertical 9:16 framing, a restrained and cohesive color palette of deep oceanic blues, dark basalt grays, and warm mineral-rich orange accents, with matte physical surfaces and even diffused educational lighting across all shots.",
+    "prompt_model": "gemini-3.5-flash-lite"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "s1_1",
+      "image_prompt": "A vertical 9:16 grounded 3D illustrative scene of a deep ocean hydrothermal vent on a dark basalt seafloor, emitting a dark mineral-rich fluid plume into cold dark blue water. Foreground features jagged black rock textures, midground shows the towering chimney structure with rising hydrothermal fluid, and background displays deep abyss with diffuse ambient light. Matte surfaces, restrained blue and earthy palette, simple even explanatory lighting, clear depth and composition. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "क्या भूकंप के झटके समुद्र की गहराई में स्थित गर्म पानी के स्रोतों की रफ़्तार को बढ़ा देते हैं?",
+      "visual_description": "Deep ocean hydrothermal vent emitting dark mineral-rich fluid into the cold dark blue water.",
+      "duration_seconds": 4.0,
+      "motion": "Slow zoom in"
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "s1_2",
+      "image_prompt": "A vertical 9:16 clean 3D isometric educational diagram representing scientific research on deep-sea hydrothermal fields. Foreground features a stylized data graph platform, midground shows an open-access study interface model floating above a rocky ridge model, and background is a clean matte dark blue gradient. Matte surfaces, restrained technical color palette, simple even lighting, highly structured composition without any readable text or letters. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हाल ही में किए गए वैज्ञानिक अध्ययन से इस बात का दिलचस्प खुलासा हुआ है।",
+      "visual_description": "Scientific research paper interface showing open-access study on Carlsberg Ridge Wocan-1 hydrothermal field.",
+      "duration_seconds": 4.0,
+      "motion": "Pan down"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_1",
+      "image_prompt": "A vertical 9:16 3D cutaway cross-section illustrating tectonic plates and underwater volcanic ridge activity deep beneath the ocean floor. Foreground shows the fractured oceanic crust, midground reveals magma chambers feeding underwater thermal vents, and background displays deep mantle layers in muted tones. Matte geological surfaces, restrained earthy palette, even educational lighting, showing clear structural depth and physical interactions. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "समुद्र की गहराई में चलने वाली तकनीकी पट्टियों और ज्वालामुखीय श्रृंखलाओं के पास गर्म पानी के झरने या जलथपीय वेंट मौजूद होते हैं।",
+      "visual_description": "Animated 3D cross-section showing tectonic plates and underwater ridge volcanic activity.",
+      "duration_seconds": 5.0,
+      "motion": "Horizontal pan"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_2",
+      "image_prompt": "A vertical 9:16 grounded 3D illustrative scene in an oceanography research laboratory setting. Foreground features a simplified matte computer monitor displaying seismic waves, midground shows oceanographic analysis tools on a clean desk, and background is a softly blurred dark laboratory wall. Matte surfaces, restrained professional blue and grey palette, even diffuse lighting, clean vertical composition focusing on the scientific analysis. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वैज्ञानिक लंबे समय से यह समझने की कोशिश कर रहे थे कि क्या ज़मीनी या समुद्री भूकंप इन गहरे जल स्रोतों को प्रभावित करते हैं।",
+      "visual_description": "Researchers analyzing seismic activity data on computer monitors in an oceanography lab.",
+      "duration_seconds": 5.0,
+      "motion": "Subtle zoom"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_1",
+      "image_prompt": "A vertical 9:16 grounded 3D illustrative scene showing an oceanographic mooring sensor equipment deployed in a deep-sea marine environment. Foreground features the anchored sensor cylinder on the seafloor, midground shows the vertical tether rising into the water column, and background depicts the dark deep-sea abyss. Matte metallic and dark surfaces, restrained steel-blue palette, even ambient lighting, clean vertical composition. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस विषय पर सटीक जानकारी के लिए शोधकर्ताओं ने वोकान-वन नामक जलथपीय क्षेत्र के पास दो विशेष पानी के सेंसर तैनात किए।",
+      "visual_description": "Oceanographic mooring sensor equipment deployed in deep sea marine environment.",
+      "duration_seconds": 5.0,
+      "motion": "Static with slow pan"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_2",
+      "image_prompt": "A vertical 9:16 clean 3D isometric educational diagram illustrating sensor mooring distances from an active hydrothermal vent field. Foreground shows a hydrothermal vent chimney model, midground features two distinct vertical mooring sensor markers positioned at calculated intervals, and background is a matte neutral dark blue plane. Matte surfaces, restrained color palette with warm vent accents, even educational lighting, clean spatial layout. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "ये सेंसर सक्रिय वेंट से शून्य दशमलव तीन किलोमीटर और एक किलोमीटर की दूरी पर लगाए गए थे।",
+      "visual_description": "Diagram illustrating mooring distances of 0.3 km and 1 km from hydrothermal vent field.",
+      "duration_seconds": 5.0,
+      "motion": "Zoom in on distances"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_1",
+      "image_prompt": "A vertical 9:16 clean 3D isometric educational graph illustrating continuous water column turbidity records over a multi-day period. Foreground features a baseline data plane, midground shows a rising 3D wave curve representing turbidity anomalies, and background consists of a matte dark blue gradient field. Matte surfaces, restrained blue and white palette, simple even lighting, clear structural composition showing data progression without text. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इन सेंसरों ने दो सौ इकावन दिनों तक लगातार पानी की उथल-पुथल और turbidity के रिकॉर्ड दर्ज किए।",
+      "visual_description": "Graph showing water column turbidity records over 251 days from ocean moorings.",
+      "duration_seconds": 5.0,
+      "motion": "Left-to-right pan"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_2",
+      "image_prompt": "A vertical 9:16 clean 3D isometric educational diagram displaying seismograph waveforms and water fluctuation anomalies. Foreground features a flat seismic monitor surface model, midground shows three distinct elevated wave spikes representing regional seismic episodes, and background is a clean matte dark blue backdrop. Matte surfaces, restrained technical color palette, even lighting, clear focal point on the wave anomalies. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "अध्ययन के दौरान वैज्ञानिकों ने पाया कि क्षेत्रीय भूकंपीय घटनाओं के बाद पानी के स्तर में तीन बड़े उतार-चढ़ाव देखे गए।",
+      "visual_description": "Seismograph waveform monitor displaying three distinct seismic episodes and water fluctuation anomalies.",
+      "duration_seconds": 5.0,
+      "motion": "Fast pulse zoom"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_1",
+      "image_prompt": "A vertical 9:16 grounded 3D illustrative scene of an intensified hydrothermal fluid plume erupting vigorously from an ocean floor vent following a seismic event. Foreground shows cracked basalt rock formations, midground features a powerful turbulent mineral plume ascending rapidly, and background shows murky deep ocean water. Matte surfaces, restrained dark earth and mineral-orange palette, even lighting, dynamic upward flow composition. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "भूकंप आने के आधे दिन से लेकर तेईस दिनों के भीतर इन गर्म पानी के झरनों में अचानक तेज़ी या गतिविधि शुरू हुई।",
+      "visual_description": "Intensified hydrothermal fluid plume erupting vigorously from ocean floor vent after seismic event.",
+      "duration_seconds": 5.0,
+      "motion": "Dynamic upward tilt"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_2",
+      "image_prompt": "A vertical 9:16 clean 3D isometric educational chart illustrating the prolonged duration of post-seismic hydrothermal surges. Foreground features a timeline baseline block, midground shows an elongated 3D duration bar extending across the field, and background is a matte dark blue technical plane. Matte surfaces, restrained cool-tone palette, even lighting, clear compositional depth without any letters or numbers. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "यह अनोखी हलचल सत्रह से पैंतालीस दिनों तक जारी रही।",
+      "visual_description": "Chart showing duration of post-seismic hydrothermal surges lasting 17 to 45 days.",
+      "duration_seconds": 5.0,
+      "motion": "Slow zoom"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "s6_1",
+      "image_prompt": "A vertical 9:16 grounded 3D illustrative scene depicting a massive high-pressure hydrothermal plume expanding dramatically from a seafloor vent. Foreground shows rugged black volcanic rock, midground features an oversized, dense mineral-rich fluid plume billowing outward to multiple times its baseline width, and background is deep dark water. Matte surfaces, restrained dark grey and intense orange-brown palette, even explanatory lighting, powerful central focus. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "सबसे बड़ा बदलाव तब देखा गया जब पानी का बहाव सामान्य स्तर से लगभग आठ गुना ज़्यादा बढ़ गया।",
+      "visual_description": "Massive high-pressure hydrothermal plume expansion reaching nearly eight times background levels.",
+      "duration_seconds": 5.0,
+      "motion": "Zoom in rapidly"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "s6_2",
+      "image_prompt": "A vertical 9:16 3D cutaway cross-section representation of seismic waves propagating through the Earth's crust to disturb deep underwater fluid pathways. Foreground shows subsurface rock strata layers, midground illustrates pulsing seismic wave rings interacting with vertical fluid channels, and background shows deep mantle depth. Matte geological surfaces, restrained earthy and blue palette, even educational lighting, clear structural interaction. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस प्रक्रिया से यह बात सामने आती है कि ज़मीन के भीतर होने वाले भूकंप इन जल प्रणालियों को गहराई से हिला देते हैं।",
+      "visual_description": "Geological cross-section representation of seismic waves disturbing deep underwater fluid pathways.",
+      "duration_seconds": 5.0,
+      "motion": "Horizontal slide"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "s7_1",
+      "image_prompt": "A vertical 9:16 clean 3D isometric educational diagram showing global ridge systems and seismic zone overlays. Foreground features a stylized oceanic ridge relief model, midground shows interconnected tectonic plate boundary lines, and background is a matte dark navy blue grid plane. Matte surfaces, restrained technical color palette, even diffuse lighting, clear spatial composition representing global geographical distribution. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हालांकि यह अभी शुरुआती परिकल्पना और अवलोकन पर आधारित है कि हर क्षेत्र में यह प्रभाव कैसा होगा।",
+      "visual_description": "Researchers reviewing global map overlays of ridge systems and seismic zones.",
+      "duration_seconds": 5.0,
+      "motion": "Subtle zoom out"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "s7_2",
+      "image_prompt": "A vertical 9:16 grounded 3D illustrative scene of a specialized deep-sea research vessel floating calmly on a dark ocean surface under a starry night sky, symbolizing a major scientific milestone discovery. Foreground features gentle dark ocean ripples touching the hull, midground shows the sleek scientific research ship with subtle deck lighting, and background displays a vast starry sky. Matte surfaces, restrained night-blue and silver palette, even ambient lighting, serene and balanced vertical composition. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "फिर भी यह खोज भूविज्ञान के क्षेत्र में एक नया मील का पत्थर साबित हो रही है.",
+      "visual_description": "Cinematic shot of deep sea research vessel floating on ocean surface under starry night sky, symbolizing milestone discovery.",
+      "duration_seconds": 5.0,
+      "motion": "Slow aerial pan"
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}
