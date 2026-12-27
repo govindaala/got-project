@@ -1454,6 +1454,19 @@
         "https://www.nature.com/articles/s41467-026-81255-4"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "क्या भूकंप के झटके समुद्र की गहराई में गर्म पानी के स्रोतों को बढ़ा देते हैं?",
+      "topic_category": "earthquake-induced hydrothermal fluid venting",
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch": "भूविज्ञान",
+      "title": "क्या भूकंप के झटके समुद्र की गहराई में गर्म पानी के स्रोतों को बढ़ा देते हैं?",
+      "selected_at": "2026-12-27T16:23:49.602117+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s43247-026-04295-0"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
