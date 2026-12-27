@@ -1,0 +1,49 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, vertical 9:16 framing, no cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare, completely free of text, letters, numbers, labels, captions, logos, watermarks, UI, borders, or panels.",
+    "continuity_guide": "Consistent visual language featuring glowing neon blue and soft violet molecular structures, matte dark navy and grey laboratory backgrounds, even diffused scientific lighting, and a clear vertical 9:16 aspect ratio across all shots.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_sh1",
+        "image_prompt": "A close macro view of human induced pluripotent stem cells glowing softly with fluorescent blue markers under clean laboratory conditions. The vertical 9:16 frame centers a cluster of healthy spherical stem cells with visible nuclei against a matte dark navy background. Even explanatory lighting illuminates the microscopic cellular membranes. Foreground features crisp cell outlines, midground shows glowing internal molecular activity, and background remains a clean dark gradient. Matte surfaces and a restrained blue and grey color palette ensure clarity without any text or symbols."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_sh1",
+        "image_prompt": "An isometric educational diagram of a scientific journal publication page rendered in a clean 3D style. The vertical 9:16 composition displays a stylized graphical abstract layout with abstract data charts and molecular pathway icons arranged neatly on matte white and grey paper textures. Even overhead studio lighting creates a shadowless scientific aesthetic. Foreground exhibits a raised paper border, midground displays abstract research graphs and RNA structures, and background is a solid neutral grey. Matte surfaces and a restrained palette maintain professional clarity without letters or text."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_sh2",
+        "image_prompt": "A detailed 3D molecular illustration of a self-amplifying RNA molecule replicating inside a cellular cytoplasm environment. The vertical 9:16 frame centers a winding fluorescent RNA strand emitting bright blue replication signals. Even diffuse lighting highlights the biochemical interaction. Foreground shows expanding nucleotide chains, midground features the replicating RNA core, and background displays a soft-focused semi-transparent cell membrane boundary. Matte surfaces, a restrained blue and grey palette, and clean scientific depth provide an unobstructed view of the molecular process."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_sh1",
+        "image_prompt": "An isometric educational diagram illustrating traditional genomic integration with warning indicators of safety risks. The vertical 9:16 composition shows a double-stranded DNA helix being forcefully spliced by an external vector represented as a geometric block. Even overhead lighting casts soft matte shadows. Foreground displays the host DNA strand, midground features the insertion site with subtle warning color accents, and background is a clean neutral grey plane. Matte surfaces and a restrained palette ensure an educational and uncluttered presentation without any text."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_sh2",
+        "image_prompt": "A clean cellular diagram showing integration-free RNA functioning safely in the cytoplasm without altering host DNA. The vertical 9:16 frame features a cutaway view of a cell nucleus safely separated from freely floating fluorescent RNA strands in the cytoplasm. Even diffused lighting illuminates the nuclear membrane boundary. Foreground displays the undisturbed nuclear envelope, midground highlights active cytoplasmic RNA translation, and background is a matte dark teal. Matte surfaces and a restrained color palette maintain a clear educational focus."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_sh1",
+        "image_prompt": "A high-magnification microscopic view showing stem cells differentiating into neurons with branching axons and dendrites. The vertical 9:16 frame centers a cluster of glowing neural progenitor cells extending delicate fibrous processes outward. Even scientific backlighting highlights the structural morphology. Foreground exhibits growing axonal tips, midground shows the main cell bodies transforming shape, and background is a dark matte cellular matrix. Matte surfaces, a restrained blue and violet palette, and precise biological forms deliver an accurate educational depiction."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_sh1",
+        "image_prompt": "A 3D cardiac spheroid tissue model showing fluorescent calcium signaling activity under microscope observation. The vertical 9:16 composition presents a spherical multi-cellular tissue aggregate pulsing with soft glowing calcium waves across its surface. Even top-down laboratory lighting illuminates the cellular matrix. Foreground displays the outer cellular layer, midground highlights wave-like calcium propagation pulses, and background consists of a dark matte optical field. Matte surfaces and a restrained palette create a clean scientific visualization without text."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_sh1",
+        "image_prompt": "A futuristic regenerative medicine laboratory concept showing clean scientific instruments observing healthy cell growth and cellular programming. The vertical 9:16 frame features an isometric 3D workstation holding a glowing multi-well plate with stem cell cultures. Even ambient white laboratory lighting illuminates the sterile environment. Foreground presents the assay plate, midground shows precise automated incubator modules, and background displays a minimal matte grey wall. Matte surfaces and a restrained blue and white palette complete this professional conceptual illustration."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
