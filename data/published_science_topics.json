@@ -1402,6 +1402,19 @@
         "https://pubmed.ncbi.nlm.nih.gov/43233283/"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "पेरोस्काइट सोलर सेल की दक्षता और टिकाऊपन बढ़ाने का नया तरीका",
+      "topic_category": "perovskite solar cells electric field homogenization",
+      "science_branch_id": "engineering_technology",
+      "science_branch": "अभियांत्रिकी एवं प्रौद्योगिकी",
+      "science_subbranch": "पदार्थ विज्ञान",
+      "title": "पेरोस्काइट सोलर सेल की दक्षता और टिकाऊपन बढ़ाने का नया तरीका",
+      "selected_at": "2026-12-27T01:09:43.125336+00:00",
+      "source_urls": [
+        "https://www.science.org/doi/10.1126/science.aei7982"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
