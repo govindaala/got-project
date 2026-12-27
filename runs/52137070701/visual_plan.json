@@ -1,0 +1,391 @@
+{
+  "topic": "earthquake-induced hydrothermal fluid venting",
+  "title": "क्या भूकंप के झटके समुद्र की गहराई में गर्म पानी के स्रोतों को बढ़ा देते हैं?",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या भूकंप के झटके समुद्र की गहराई में स्थित गर्म पानी के स्रोतों की रफ़्तार को बढ़ा देते हैं? हाल ही में किए गए वैज्ञानिक अध्ययन से इस बात का दिलचस्प खुलासा हुआ है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s43247-026-04295-0",
+      "shots": [
+        {
+          "shot_id": "s1_1",
+          "script_text": "क्या भूकंप के झटके समुद्र की गहराई में स्थित गर्म पानी के स्रोतों की रफ़्तार को बढ़ा देते हैं?",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Deep ocean hydrothermal vent emitting dark mineral-rich fluid into the cold dark blue water.",
+          "search_queries": [
+            "deep sea hydrothermal vent",
+            "ocean floor black smoker"
+          ],
+          "preferred_sources": [
+            "Nature Communications",
+            "Communications Earth and Environment"
+          ],
+          "fallback_queries": [
+            "underwater volcanic vent",
+            "deep ocean thermal springs"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "गर्म पानी के स्रोत"
+        },
+        {
+          "shot_id": "s1_2",
+          "script_text": "हाल ही में किए गए वैज्ञानिक अध्ययन से इस बात का दिलचस्प खुलासा हुआ है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Scientific research paper interface showing open-access study on Carlsberg Ridge Wocan-1 hydrothermal field.",
+          "search_queries": [
+            "scientific journal article nature",
+            "geology research paper screen"
+          ],
+          "preferred_sources": [
+            "Nature Portfolio"
+          ],
+          "fallback_queries": [
+            "marine geology study",
+            "scientific publication screenshot"
+          ],
+          "motion": "Pan down",
+          "overlay_text": "नया वैज्ञानिक अध्ययन"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "deep sea hydrothermal vent",
+      "alternate_search_queries": [
+        "ocean floor black smoker"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "समुद्र की गहराई में चलने वाली तकनीकी पट्टियों और ज्वालामुखीय श्रृंखलाओं के पास गर्म पानी के झरने या जलथपीय वेंट मौजूद होते हैं। वैज्ञानिक लंबे समय से यह समझने की कोशिश कर रहे थे कि क्या ज़मीनी या समुद्री भूकंप इन गहरे जल स्रोतों को प्रभावित करते हैं।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s43247-026-04295-0",
+      "shots": [
+        {
+          "shot_id": "s2_1",
+          "script_text": "समुद्र की गहराई में चलने वाली तकनीकी पट्टियों और ज्वालामुखीय श्रृंखलाओं के पास गर्म पानी के झरने या जलथपीय वेंट मौजूद होते हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Animated 3D cross-section showing tectonic plates and underwater ridge volcanic activity.",
+          "search_queries": [
+            "tectonic plates mid ocean ridge",
+            "oceanic crust hydrothermal vent"
+          ],
+          "preferred_sources": [
+            "Communications Earth and Environment"
+          ],
+          "fallback_queries": [
+            "underwater ridge geology",
+            "tectonic activity animation"
+          ],
+          "motion": "Horizontal pan",
+          "overlay_text": "टेक्निकीय पट्टियाँ और वेंट"
+        },
+        {
+          "shot_id": "s2_2",
+          "script_text": "वैज्ञानिक लंबे समय से यह समझने की कोशिश कर रहे थे कि क्या ज़मीनी या समुद्री भूकंप इन गहरे जल स्रोतों को प्रभावित करते हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Researchers analyzing seismic activity data on computer monitors in an oceanography lab.",
+          "search_queries": [
+            "seismology data analysis lab",
+            "scientists studying earthquakes"
+          ],
+          "preferred_sources": [
+            "Nature Portfolio"
+          ],
+          "fallback_queries": [
+            "geophysics research office",
+            "seismic wave monitoring"
+          ],
+          "motion": "Subtle zoom",
+          "overlay_text": "भूकंप और गहरे जल स्रोत"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "tectonic plates mid ocean ridge",
+      "alternate_search_queries": [
+        "oceanic crust hydrothermal vent"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इस विषय पर सटीक जानकारी के लिए शोधकर्ताओं ने वोकान-वन नामक जलथपीय क्षेत्र के पास दो विशेष पानी के सेंसर तैनात किए। ये सेंसर सक्रिय वेंट से शून्य दशमलव तीन किलोमीटर और एक किलोमीटर की दूरी पर लगाए गए थे।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s43247-026-04295-0",
+      "shots": [
+        {
+          "shot_id": "s3_1",
+          "script_text": "इस विषय पर सटीक जानकारी के लिए शोधकर्ताओं ने वोकान-वन नामक जलथपीय क्षेत्र के पास दो विशेष पानी के सेंसर तैनात किए।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Oceanographic mooring sensor equipment deployed in deep sea marine environment.",
+          "search_queries": [
+            "ocean bottom mooring sensor",
+            "deep sea sensor deployment"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "marine research equipment",
+            "underwater observation buoy"
+          ],
+          "motion": "Static with slow pan",
+          "overlay_text": "वोकान-वन सेंसर तैनाती"
+        },
+        {
+          "shot_id": "s3_2",
+          "script_text": "ये सेंसर सक्रिय वेंट से शून्य दशमलव तीन किलोमीटर और एक किलोमीटर की दूरी पर लगाए गए थे।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Diagram illustrating mooring distances of 0.3 km and 1 km from hydrothermal vent field.",
+          "search_queries": [
+            "hydrothermal vent mooring diagram",
+            "ocean sensor distance graphic"
+          ],
+          "preferred_sources": [
+            "Communications Earth and Environment"
+          ],
+          "fallback_queries": [
+            "scientific study diagram",
+            "marine sensor layout"
+          ],
+          "motion": "Zoom in on distances",
+          "overlay_text": "0.3 किमी और 1 किमी दूरी"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "ocean bottom mooring sensor",
+      "alternate_search_queries": [
+        "deep sea sensor deployment"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इन सेंसरों ने दो सौ इकावन दिनों तक लगातार पानी की उथल-पुथल और turbidity के रिकॉर्ड दर्ज किए। अध्ययन के दौरान वैज्ञानिकों ने पाया कि क्षेत्रीय भूकंपीय घटनाओं के बाद पानी के स्तर में तीन बड़े उतार-चढ़ाव देखे गए।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s43247-026-04295-0",
+      "shots": [
+        {
+          "shot_id": "s4_1",
+          "script_text": "इन सेंसरों ने दो सौ इकावन दिनों तक लगातार पानी की उथल-पुथल और turbidity के रिकॉर्ड दर्ज किए।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Graph showing water column turbidity records over 251 days from ocean moorings.",
+          "search_queries": [
+            "turbidity anomaly time series graph",
+            "ocean sensor data chart"
+          ],
+          "preferred_sources": [
+            "Nature Portfolio"
+          ],
+          "fallback_queries": [
+            "scientific data plot",
+            "turbidity record graph"
+          ],
+          "motion": "Left-to-right pan",
+          "overlay_text": "251 दिनों का turbidity डेटा"
+        },
+        {
+          "shot_id": "s4_2",
+          "script_text": "अध्ययन के दौरान वैज्ञानिकों ने पाया कि क्षेत्रीय भूकंपीय घटनाओं के बाद पानी के स्तर में तीन बड़े उतार-चढ़ाव देखे गए।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Seismograph waveform monitor displaying three distinct seismic episodes and water fluctuation anomalies.",
+          "search_queries": [
+            "seismograph recording seismic episodes",
+            "earthquake waveform monitor"
+          ],
+          "preferred_sources": [
+            "Communications Earth and Environment"
+          ],
+          "fallback_queries": [
+            "seismic activity graph",
+            "earthquake data wave"
+          ],
+          "motion": "Fast pulse zoom",
+          "overlay_text": "तीन बड़े उतार-चढ़ाव"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "turbidity anomaly time series graph",
+      "alternate_search_queries": [
+        "ocean sensor data chart"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "भूकंप आने के आधे दिन से लेकर तेईस दिनों के भीतर इन गर्म पानी के झरनों में अचानक तेज़ी या गतिविधि शुरू हुई। यह अनोखी हलचल सत्रह से पैंतालीस दिनों तक जारी रही।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s43247-026-04295-0",
+      "shots": [
+        {
+          "shot_id": "s5_1",
+          "script_text": "भूकंप आने के आधे दिन से लेकर तेईस दिनों के भीतर इन गर्म पानी के झरनों में अचानक तेज़ी या गतिविधि शुरू हुई।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Intensified hydrothermal fluid plume erupting vigorously from ocean floor vent after seismic event.",
+          "search_queries": [
+            "hydrothermal vent eruption surge",
+            "deep sea fluid venting"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "underwater hot spring surge",
+            "black smoker activity"
+          ],
+          "motion": "Dynamic upward tilt",
+          "overlay_text": "अचानक बढ़ी गतिविधि"
+        },
+        {
+          "shot_id": "s5_2",
+          "script_text": "यह अनोखी हलचल सत्रह से पैंतालीस दिनों तक जारी रही।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Chart showing duration of post-seismic hydrothermal surges lasting 17 to 45 days.",
+          "search_queries": [
+            "hydrothermal surge duration chart",
+            "seismic response time plot"
+          ],
+          "preferred_sources": [
+            "Communications Earth and Environment"
+          ],
+          "fallback_queries": [
+            "scientific survey graph",
+            "anomaly duration plot"
+          ],
+          "motion": "Slow zoom",
+          "overlay_text": "17 से 45 दिनों तक हलचल"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "hydrothermal vent eruption surge",
+      "alternate_search_queries": [
+        "deep sea fluid venting"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "सबसे बड़ा बदलाव तब देखा गया जब पानी का बहाव सामान्य स्तर से लगभग आठ गुना ज़्यादा बढ़ गया। इस प्रक्रिया से यह बात सामने आती है कि ज़मीन के भीतर होने वाले भूकंप इन जल प्रणालियों को गहराई से हिला देते हैं।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s43247-026-04295-0",
+      "shots": [
+        {
+          "shot_id": "s6_1",
+          "script_text": "सबसे बड़ा बदलाव तब देखा गया जब पानी का बहाव सामान्य स्तर से लगभग आठ गुना ज़्यादा बढ़ गया।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Massive high-pressure hydrothermal plume expansion reaching nearly eight times background levels.",
+          "search_queries": [
+            "maximum hydrothermal plume anomaly",
+            "eight times background water flux"
+          ],
+          "preferred_sources": [
+            "Nature Portfolio"
+          ],
+          "fallback_queries": [
+            "massive underwater vent plume",
+            "high volume fluid venting"
+          ],
+          "motion": "Zoom in rapidly",
+          "overlay_text": "8 गुना ज़्यादा पानी का बहाव"
+        },
+        {
+          "shot_id": "s6_2",
+          "script_text": "इस प्रक्रिया से यह बात सामने आती है कि ज़मीन के भीतर होने वाले भूकंप इन जल प्रणालियों को गहराई से हिला देते हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Geological cross-section representation of seismic waves disturbing deep underwater fluid pathways.",
+          "search_queries": [
+            "seismic wave fluid pathway disruption",
+            "earthquake subsurface hydrogeology"
+          ],
+          "preferred_sources": [
+            "Communications Earth and Environment"
+          ],
+          "fallback_queries": [
+            "geological fault and fluid flow",
+            "earthquake crustal perturbation"
+          ],
+          "motion": "Horizontal slide",
+          "overlay_text": "भूकंप से हिलती जल प्रणालियाँ"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "maximum hydrothermal plume anomaly",
+      "alternate_search_queries": [
+        "eight times background water flux"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "हालांकि यह अभी शुरुआती परिकल्पना और अवलोकन पर आधारित है कि हर क्षेत्र में यह प्रभाव कैसा होगा। फिर भी यह खोज भूविज्ञान के क्षेत्र में एक नया मील का पत्थर साबित हो रही है।",
+      "article_screenshot_collage": "https://www.nature.com/articles/s43247-026-04295-0",
+      "shots": [
+        {
+          "shot_id": "s7_1",
+          "script_text": "हालांकि यह अभी शुरुआती परिकल्पना और अवलोकन पर आधारित है कि हर क्षेत्र में यह प्रभाव कैसा होगा।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Researchers reviewing global map overlays of ridge systems and seismic zones.",
+          "search_queries": [
+            "global seismic ridge mapping",
+            "geological research discussion"
+          ],
+          "preferred_sources": [
+            "Nature Portfolio"
+          ],
+          "fallback_queries": [
+            "scientific hypothesis analysis",
+            "geology data mapping"
+          ],
+          "motion": "Subtle zoom out",
+          "overlay_text": "शुरुआती परिकल्पना"
+        },
+        {
+          "shot_id": "s7_2",
+          "script_text": "फिर भी यह खोज भूविज्ञान के क्षेत्र में एक नया मील का पत्थर साबित हो रही है.",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Cinematic shot of deep sea research vessel floating on ocean surface under starry night sky, symbolizing milestone discovery.",
+          "search_queries": [
+            "oceanographic research vessel night",
+            "marine science expedition ship"
+          ],
+          "preferred_sources": [
+            "Nature Communications"
+          ],
+          "fallback_queries": [
+            "scientific exploration ship",
+            "geology milestone discovery"
+          ],
+          "motion": "Slow aerial pan",
+          "overlay_text": "भूविज्ञान में नया मील का पत्थर"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "global seismic ridge mapping",
+      "alternate_search_queries": [
+        "geological research discussion"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "scientific journal article nature",
+    "seismology data analysis lab",
+    "ocean bottom mooring sensor",
+    "turbidity anomaly time series graph",
+    "hydrothermal surge duration chart",
+    "seismic wave fluid pathway disruption",
+    "global seismic ridge mapping"
+  ],
+  "video_search_queries": [
+    "deep sea hydrothermal vent",
+    "tectonic plates mid ocean ridge",
+    "hydrothermal vent mooring diagram",
+    "seismograph recording seismic episodes",
+    "hydrothermal vent eruption surge",
+    "maximum hydrothermal plume anomaly",
+    "oceanographic research vessel night"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
