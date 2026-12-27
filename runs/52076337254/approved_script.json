@@ -1,0 +1,42 @@
+{
+  "topic": "agriculture_food",
+  "title": "जंगली मवेशियों की आंतों में सूक्ष्मजीवों का अनोखा बदलाव",
+  "narration": "क्या आप जानते हैं कि मवेशियों की आंतों में रहने वाले सूक्ष्मजीव उनके खानपान के अनुसार खुद को कैसे ढाल लेते हैं? हाल ही में नेचर कम्युनिकेशंस पत्रिका में प्रकाशित एक नए शोध में वैज्ञानिकों ने इस बात का खुलासा किया है। शोधकर्ताओं ने पाया है कि जब औद्योगिक रूप से पाले गए मवेशियों को फिर से खुले जंगल या प्राकृतिक वातावरण में छोड़ा जाता है तो उनकी आंतों का माइक्रोबायोम यानी सूक्ष्मजीव तंत्र तेजी से बदल जाता है। यह बदलाव मवेशियों को अलग तरह का चारा खाने और पचाने में मदद करता है। वैज्ञानिक इसे माइक्रोबियल प्लास्टिसिटी कहते हैं। इसका मतलब यह है कि मवेशी अपनी जीवनशैली बदलने के साथ-साथ अपने भीतर मौजूद बैक्टीरिया और अन्य सूक्ष्म जीवों की संरचना को भी बदल लेते हैं। इस खोज से पशुओं की आंतों के स्वास्थ्य को बेहतर बनाने और उनकी पुरानी प्राकृतिक स्थिति को वापस लाने की दिशा में नई उम्मीदें जगी हैं। इस शोध के अनुसार यह प्राकृतिक अनुकूलन पशुओं की सहनशक्ति को बढ़ाने और उनके स्वास्थ्य को बेहतर रखने में सहायक साबित हो सकता है। आने वाले समय में इस अध्ययन से पशु पालन और उनके खानपान से जुड़ी नीतियों में भी महत्वपूर्ण बदलाव देखने को मिल सकते हैं।",
+  "caption": "जंगली मवेशियों की आंतों में सूक्ष्मजीवों का अनोखा बदलाव | जानिए कैसे बदलते हैं मवेशी अपने खानपान के अनुसार | कृषि और पशु विज्ञान की ताज़ा खोज | क्या आपके मन में भी पशुओं के स्वास्थ्य से जुड़े कोई सवाल हैं? हमें कमेंट में बताएं।",
+  "hashtags": [
+    "#पशवजञन",
+    "#मइकरबयम",
+    "#कष_वजञन",
+    "#animal_science",
+    "#microbiome",
+    "#agriculture",
+    "#science_news"
+  ],
+  "seo_keywords": [
+    "rewilded cattle microbiome",
+    "cattle gut microbes",
+    "animal science research",
+    "पशु आंत माइक्रोबायोम",
+    "मवेशी स्वास्थ्य शोध",
+    "agriculture food science"
+  ],
+  "source_notes": "Nature Communications में प्रकाशित अध्ययन पर आधारित, जिसमें जंगली मवेशियों में माइक्रोबायोम प्लास्टिसिटी और आंतों के सूक्ष्मजीवों में बदलाव का विश्लेषण किया गया है।",
+  "source_urls": [
+    "https://www.nature.com/articles/s41467-026-81255-4"
+  ],
+  "visual_search_queries": [],
+  "science_branch_id": "agriculture_food",
+  "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+  "science_subbranch": "मृदा सूक्ष्मजीव",
+  "model_used": "gemini-3.5-flash-lite",
+  "narration_word_count": 200,
+  "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "verdict": "The script is factual, fully supported by the provided research, answers the opening question clearly, and maintains an appropriate tone without exaggeration.",
+    "model_used": "gemini-3.5-flash-lite"
+  },
+  "topic_history_recorded": true
+}
