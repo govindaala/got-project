@@ -1,0 +1,44 @@
+{
+  "topic": "self-amplifying rna hipsc programming",
+  "title": "सेल्फ एम्पलीफायिंग आरएनए से स्टेम कोशिकाओं का नया और टिकाऊ प्रोग्रामिंग",
+  "narration": "क्या आपको पता है कि मानव प्रेरित स्टेम कोशिकाओं में किसी जटिल जीन को बिना डीएनए में जोड़े हफ्तों तक सक्रिय रखा जा सकता है? हाल ही में सेल रिपोर्ट्स मेथड्स में प्रकाशित एक नए शोध में वैज्ञानिकों ने इस बात का खुलासा किया है। शोधकर्ताओं ने पाया कि एक खास तरह का स्व-वर्धन करने वाला आरएनए अणु, जिसे सेल्फ एम्पलीफायिंग आरएनए कहा जाता है, कोशिकाओं के भीतर बहुत तेजी से और लंबे समय तक प्रोटीन बना सकता है। पारंपरिक तरीकों में बाहरी जीन को जीनोम के भीतर जोड़ना पड़ता था, जिससे कई तरह की तकनीकी और सुरक्षा संबंधी परेशानियां आती थीं। लेकिन इस नई तकनीक में ऐसा कोई जोखिम नहीं होता है क्योंकि यह आरएनए जीनोम में स्थायी रूप से एकीकृत हुए बिना अपना काम करता है। वैज्ञानिकों ने जब इस आरएनए के जरिए स्टेम कोशिकाओं में न्यूरॉन बनाने वाले ट्रांसक्रिप्शन कारकों को पहुंचाया, तो कोशिकाओं ने बहुत मजबूत तरीके से न्यूरॉन जैसी संरचना में बदलना शुरू कर दिया। इसके अलावा, इस आरएनए आधारित तकनीक का उपयोग दिल के थ्री डी ऊतकों में कैल्शियम सेंसर के रूप में भी सफलतापूर्वक किया गया है, जिससे कोशिकाओं की अंदरूनी हलचल पर लंबे समय तक नजर रखी जा सकती है। यह तकनीक भविष्य में स्टेम सेल चिकित्सा और रीजेनेरेटिव मेडिसिन के क्षेत्र में एक बेहद शक्तिशाली और सुरक्षित माध्यम बन सकती है, जिससे बिना किसी हानिकारक बदलाव के कोशिकाओं को उनकी इच्छा के अनुसार ढालना संभव हो सकेगा।",
+  "caption": "सेल्फ एम्पलीफायिंग आरएनए तकनीक ने स्टेम कोशिकाओं के प्रोग्रामिंग को पूरी तरह बदल दिया है। जानिए कैसे बिना जीनोम में बदलाव किए कोशिकाएं हफ्तों तक सक्रिय रहती हैं। आपको यह तकनीक कैसी लगी? हमें कमेंट में बताएं।",
+  "hashtags": [
+    "#StemCells",
+    "#RNA",
+    "#CellBiology",
+    "#Biotechnology",
+    "#ScienceNews",
+    "#जववजञन",
+    "#सटमसल"
+  ],
+  "seo_keywords": [
+    "self-amplifying RNA",
+    "hiPSC programming",
+    "stem cell research",
+    "gene expression",
+    "cellular biology",
+    "आरएनए तकनीक",
+    "स्टेम कोशिका",
+    "जीवविज्ञान"
+  ],
+  "source_notes": "Self-amplifying RNA enables rapid, durable, integration-free programming of hiPSCs, Cell Reports Methods, 2026.",
+  "source_urls": [
+    "https://www.cell.com/cell-reports-methods/pdf/S2667-2375(26)00303-6.pdf"
+  ],
+  "visual_search_queries": [],
+  "science_branch_id": "natural_sciences",
+  "science_branch": "प्राकृतिक विज्ञान",
+  "science_subbranch": "कोशिका जीव विज्ञान",
+  "model_used": "gemini-3.5-flash-lite",
+  "narration_word_count": 236,
+  "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "verdict": "The script, title, and caption are fully supported by the provided research on self-amplifying RNA in hiPSCs, accurately answer the opening question, avoid overstating uncertainty, and are written in coherent, natural Hindi.",
+    "model_used": "gemini-3.5-flash-lite"
+  },
+  "topic_history_recorded": true
+}
