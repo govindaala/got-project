@@ -1441,6 +1441,19 @@
         "https://www.pnas.org/doi/full/10.1073/pnas.2609984123"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "जंगली मवेशियों की आंतों में सूक्ष्मजीवों का अनोखा बदलाव",
+      "topic_category": "agriculture_food",
+      "science_branch_id": "agriculture_food",
+      "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+      "science_subbranch": "मृदा सूक्ष्मजीव",
+      "title": "जंगली मवेशियों की आंतों में सूक्ष्मजीवों का अनोखा बदलाव",
+      "selected_at": "2026-12-27T07:40:37.190350+00:00",
+      "source_urls": [
+        "https://www.nature.com/articles/s41467-026-81255-4"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
