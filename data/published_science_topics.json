@@ -1415,6 +1415,19 @@
         "https://www.science.org/doi/10.1126/science.aei7982"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "सेल्फ एम्पलीफायिंग आरएनए से स्टेम कोशिकाओं का नया और टिकाऊ प्रोग्रामिंग",
+      "topic_category": "self-amplifying rna hipsc programming",
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch": "कोशिका जीव विज्ञान",
+      "title": "सेल्फ एम्पलीफायिंग आरएनए से स्टेम कोशिकाओं का नया और टिकाऊ प्रोग्रामिंग",
+      "selected_at": "2026-12-27T03:18:52.204324+00:00",
+      "source_urls": [
+        "https://www.cell.com/cell-reports-methods/pdf/S2667-2375(26)00303-6.pdf"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
