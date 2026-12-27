@@ -1,0 +1,129 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, matte surfaces, restrained color palette, and vertical 9:16 full-bleed composition with flat even lighting.",
+    "continuity_guide": "Maintain a consistent visual language featuring matte-textured 3D models, clean neutral backgrounds, clear focal subjects, and a cohesive corporate color scheme of soft blues, muted grays, and warm amber accents across all shots.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot1",
+        "image_prompt": "A close-up vertical 9:16 shot of diverse young adults smiling while holding smartphones and engaging in a collaborative multiplayer mobile game inside a brightly lit modern room, featuring soft matte surfaces, restrained colors, clean even lighting, detailed foreground hand gestures, and an uncluttered neutral background."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot2",
+        "image_prompt": "An overhead vertical 9:16 shot of a group of diverse individuals collaborating around a glowing minimalist digital interface table, displaying clean isometric interactive elements, matte textures, restrained color palettes, even educational lighting, and clear depth from foreground hands to the background surface."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot1",
+        "image_prompt": "A clean vertical 9:16 isometric 3D graphic representing an academic journal article layout on a matte computer monitor screen, featuring stylized scientific data graphs, restrained color tones, even diffused lighting, and a focused composition showing a research publication interface against a simple backdrop."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot2",
+        "image_prompt": "A medium vertical 9:16 shot of a researcher analyzing data charts on a dual-monitor computer setup inside a modern, brightly lit scientific laboratory, featuring matte equipment surfaces, restrained color accents, even illumination, and an uncluttered background emphasizing the data visualization."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot1",
+        "image_prompt": "An isometric 3D educational infographic vertical 9:16 shot depicting a seven-day countdown calendar interface floating against a soft neutral background, featuring clean matte blocks, restrained blue and white color tones, even lighting, and precise geometric layout representing a structured field experiment timeline."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot2",
+        "image_prompt": "A medium vertical 9:16 shot of a group of friends interacting intensely while playing a cooperative video game on a large wall-mounted display, featuring matte furniture surfaces, warm ambient indoor lighting, a focused foreground group, and a clean minimalist living room background."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot1",
+        "image_prompt": "An isometric 3D educational diagram vertical 9:16 shot showing multiple human silhouettes connecting into structured administrative groups through glowing nodes, featuring clean matte surfaces, a restrained blue color palette, even studio lighting, and an uncluttered white background."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot2",
+        "image_prompt": "An isometric 3D educational infographic vertical 9:16 composition depicting organized administrative study groups arranged in neat modular boxes, featuring clean matte surfaces, a restrained neutral color scheme, even overhead lighting, and clear hierarchical separation between foreground and background elements."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot1",
+        "image_prompt": "A split composition vertical 9:16 3D illustrative scene contrasting a single person playing a mobile game independently versus two individuals sitting side by side collaborating, featuring matte surfaces, a restrained color palette, even educational lighting, and a clean minimalist background."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot2",
+        "image_prompt": "A medium vertical 9:16 shot of four team members actively collaborating and strategizing together while interacting with mobile gaming devices around a clean wooden table, featuring matte textures, restrained colors, even indoor lighting, and an uncluttered room background."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_shot1",
+        "image_prompt": "An isometric 3D educational bar chart vertical 9:16 graphic rising rapidly to compare solo versus team play outcomes, featuring clean matte blocks, a restrained palette of blue and amber tones, even studio lighting, and a simple neutral background."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_shot2",
+        "image_prompt": "A close vertical 9:16 shot of team members sharing a high-five gesture and celebrating a successful collaborative game victory together, featuring matte clothing textures, warm indoor lighting, focused foreground action, and a clean blurred background."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_shot1",
+        "image_prompt": "An isometric 3D educational diagram vertical 9:16 shot illustrating glowing interconnected puzzle pieces and nodes representing collective intention, featuring clean matte surfaces, a restrained color scheme, even lighting, and an uncluttered neutral background."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_shot2",
+        "image_prompt": "A close-up vertical 9:16 shot of two gamers exchanging a reassuring handshake and confident nods of trust during a gaming session, featuring matte surface details, warm even lighting, focused facial expressions, and a clean minimalist room background."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_shot1",
+        "image_prompt": "An isometric 3D educational infographic vertical 9:16 shot displaying economic public goods game experiment tokens being shared among player avatars, featuring clean matte blocks, a restrained color palette, even lighting, and an organized grid layout."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_shot2",
+        "image_prompt": "An isometric 3D educational graph vertical 9:16 shot highlighting a rising data curve with precise numeric indicators, featuring clean matte lines, a restrained color scheme of blue and amber, even studio lighting, and a minimalist background grid."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "s9_shot1",
+        "image_prompt": "An isometric 3D educational infographic vertical 9:16 shot of a digital session timer ticking to mark the start of the first gaming session, featuring clean matte dials, a restrained neutral color palette, even lighting, and an uncluttered background."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "s9_shot2",
+        "image_prompt": "An isometric 3D educational timeline vertical 9:16 graphic filling up progress blocks toward Day 7 with a stable high cooperation level indicator, featuring clean matte surfaces, restrained color tones, even lighting, and a structured layout."
+      },
+      {
+        "scene_no": 10,
+        "shot_id": "s10_shot1",
+        "image_prompt": "A medium vertical 9:16 shot of a diverse group of people placing their hands together in the center of the frame to represent a shared goal, featuring matte clothing textures, warm even lighting, a focused central composition, and a clean minimalist background."
+      },
+      {
+        "scene_no": 10,
+        "shot_id": "s10_shot2",
+        "image_prompt": "A medium vertical 9:16 shot of a joyful group of friends collaborating and laughing together in a brightly lit room, featuring matte furniture and clothing textures, natural even illumination, a clear foreground focal point, and an uncluttered interior background."
+      },
+      {
+        "scene_no": 11,
+        "shot_id": "s11_shot1",
+        "image_prompt": "An isometric 3D educational diagram vertical 9:16 shot representing a futuristic virtual reality digital gaming world simulation, featuring clean matte geometric structures, a restrained blue color scheme, even illumination, and an uncluttered technological background."
+      },
+      {
+        "scene_no": 11,
+        "shot_id": "s11_shot2",
+        "image_prompt": "A medium vertical 9:16 shot of diverse people interacting on a bustling modern city street representing daily social life, featuring matte architectural textures, natural daylight, clear foreground subjects, and a well-composed urban background."
+      },
+      {
+        "scene_no": 12,
+        "shot_id": "s12_shot1",
+        "image_prompt": "A medium vertical 9:16 shot of a diverse community group working together on a collaborative building project outdoors, featuring matte clothing and tool surfaces, natural even sunlight, clear foreground interactions, and a clean uncluttered environment."
+      },
+      {
+        "scene_no": 12,
+        "shot_id": "s12_shot2",
+        "image_prompt": "An isometric 3D educational network diagram vertical 9:16 shot showing an abstract structural social network glowing brightly to symbolize robust collective social structures, featuring clean matte nodes, a restrained color palette, even lighting, and a dark neutral background."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
