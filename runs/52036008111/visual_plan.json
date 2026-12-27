@@ -1,0 +1,484 @@
+{
+  "topic": "perovskite solar cells electric field homogenization",
+  "title": "पेरोस्काइट सोलर सेल की दक्षता और टिकाऊपन बढ़ाने का नया तरीका",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि आने वाले समय में सोलर पैनल तेज धूप और नमी में भी अपनी ताकत क्यों नहीं खोएंगे?",
+      "article_screenshot_collage": "https://www.science.org/doi/10.1126/science.aei7982",
+      "shots": [
+        {
+          "shot_id": "s1_shot1",
+          "script_text": "क्या आपको पता है कि आने वाले समय में सोलर पैनल",
+          "duration_seconds": 2.5,
+          "asset_type": "video",
+          "visual_description": "Close-up cinematic shot of modern solar panels glistening under bright sunlight.",
+          "search_queries": [
+            "modern solar panels sunlight",
+            "solar panel close up",
+            "shiny solar modules"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "solar energy background",
+            "photovoltaic panels"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "सोलर पैनल की नई तकनीक"
+        },
+        {
+          "shot_id": "s1_shot2",
+          "script_text": "तेज धूप और नमी में भी अपनी ताकत क्यों नहीं खोएंगे?",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Illustrative graphic showing solar panels enduring harsh heat haze and moisture droplets.",
+          "search_queries": [
+            "solar panel humidity heat",
+            "weatherproof solar panel",
+            "solar durability test"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "solar panel weather",
+            "extreme solar conditions"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "धूप और नमी में भी असरदार"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "modern solar panels sunlight",
+      "alternate_search_queries": [
+        "solar panel close up",
+        "shiny solar modules"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में विज्ञान की दुनिया से एक बड़ी खबर सामने आई है। शोधकर्ताओं ने पेरोस्काइट सोलर सेल के निर्माण में एक अनोखी तकनीक विकसित की है।",
+      "article_screenshot_collage": "https://www.science.org/doi/10.1126/science.aei7982",
+      "shots": [
+        {
+          "shot_id": "s2_shot1",
+          "script_text": "हाल ही में विज्ञान की दुनिया से एक बड़ी खबर सामने आई है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "A dynamic science news broadcast style background with glowing research data lines.",
+          "search_queries": [
+            "science news background",
+            "scientific research lab",
+            "breaking science news"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "technology news background",
+            "laboratory science"
+          ],
+          "motion": "Fast push in",
+          "overlay_text": "विज्ञान जगत की बड़ी खबर"
+        },
+        {
+          "shot_id": "s2_shot2",
+          "script_text": "शोधकर्ताओं ने पेरोस्काइट सोलर सेल के निर्माण में एक अनोखी तकनीक विकसित की है।",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Researchers in a cleanroom lab inspecting perovskite solar cell layers.",
+          "search_queries": [
+            "perovskite solar cell lab",
+            "scientists manufacturing solar",
+            "cleanroom photovoltaic research"
+          ],
+          "preferred_sources": [
+            "Science journal",
+            "Nature research"
+          ],
+          "fallback_queries": [
+            "laboratory solar research",
+            "thin film solar cell"
+          ],
+          "motion": "Smooth pan left",
+          "overlay_text": "पेरोस्काइट सोलर सेल तकनीक"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "science news background",
+      "alternate_search_queries": [
+        "scientific research lab",
+        "breaking science news"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इस तकनीक के जरिए सोलर सेल बनाने वाले खास अणुओं को एक निश्चित विद्युत क्षेत्र में व्यवस्थित किया जाता है। जब इन अणुओं पर निर्माण के दौरान बिजली का हल्का सा प्रभाव डाला जाता है, तो उनकी परतें बहुत ही सघन और एकसमान रूप से फैल जाती हैं।",
+      "article_screenshot_collage": "https://www.science.org/doi/10.1126/science.aei7982",
+      "shots": [
+        {
+          "shot_id": "s3_shot1",
+          "script_text": "इस तकनीक के जरिए सोलर सेल बनाने वाले खास अणुओं को एक निश्चित विद्युत क्षेत्र में व्यवस्थित किया जाता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "3D animation of self-assembled molecules aligning neatly under an electric field.",
+          "search_queries": [
+            "electric field molecular alignment",
+            "self assembled molecules animation",
+            "perovskite molecular structure"
+          ],
+          "preferred_sources": [
+            "Science journal",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "molecular animation physics",
+            "electric field lines"
+          ],
+          "motion": "Rotating 3D camera",
+          "overlay_text": "विद्युत क्षेत्र द्वारा अणुओं का विन्यास"
+        },
+        {
+          "shot_id": "s3_shot2",
+          "script_text": "जब इन अणुओं पर निर्माण के दौरान बिजली का हल्का सा प्रभाव डाला जाता है, तो उनकी परतें बहुत ही सघन और एकसमान रूप से फैल जाती हैं।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Microscopic view of blade coating process forming a uniform dense molecular layer.",
+          "search_queries": [
+            "blade coating perovskite layer",
+            "uniform surface coverage science",
+            "dense molecular packing"
+          ],
+          "preferred_sources": [
+            "Science journal",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "thin film coating process",
+            "microscopic layer formation"
+          ],
+          "motion": "Macro zoom forward",
+          "overlay_text": "सघन और एकसमान परत"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "electric field molecular alignment",
+      "alternate_search_queries": [
+        "self assembled molecules animation",
+        "perovskite molecular structure"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इस प्रक्रिया से सोलर सेल के भीतर ऊर्जा के नुकसान की गुंजाइश बहुत कम हो जाती है।",
+      "article_screenshot_collage": "https://www.science.org/doi/10.1126/science.aei7982",
+      "shots": [
+        {
+          "shot_id": "s4_shot1",
+          "script_text": "इस प्रक्रिया से सोलर सेल के भीतर ऊर्जा के नुकसान की गुंजाइश",
+          "duration_seconds": 2.5,
+          "asset_type": "video",
+          "visual_description": "Graphic visualization showing reduction of energy loss paths in solar cells.",
+          "search_queries": [
+            "solar cell energy loss reduction",
+            "photovoltaic efficiency graphic",
+            "electron transport solar cell"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "energy efficiency animation",
+            "solar power flow"
+          ],
+          "motion": "Slide left",
+          "overlay_text": "ऊर्जा का नुकसान कम"
+        },
+        {
+          "shot_id": "s4_shot2",
+          "script_text": "बहुत कम हो जाती है।",
+          "duration_seconds": 2.0,
+          "asset_type": "image",
+          "visual_description": "Bright glowing solar efficiency metric chart going upwards.",
+          "search_queries": [
+            "high efficiency solar chart",
+            "power conversion efficiency graph",
+            "solar technology metrics"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "efficiency growth graph",
+            "solar performance stats"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "बेहतर कार्यक्षमता"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "solar cell energy loss reduction",
+      "alternate_search_queries": [
+        "photovoltaic efficiency graphic",
+        "electron transport solar cell"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "परीक्षणों में यह पाया गया है कि इस तरह तैयार किए गए पेरोस्काइट मॉड्यूल ने अस्सी डिग्री सेल्सियस तापमान और पचास प्रतिशत नमी वाले कठिन माहौल में भी दो हजार तीन सौ घंटे काम करने के बाद अपनी शुरुआती क्षमता का तिरानवे प्रतिशत से ज्यादा हिस्सा सुरक्षित रखा।",
+      "article_screenshot_collage": "https://www.science.org/doi/10.1126/science.aei7982",
+      "shots": [
+        {
+          "shot_id": "s5_shot1",
+          "script_text": "परीक्षणों में यह पाया गया है कि इस तरह तैयार किए गए पेरोस्काइट मॉड्यूल ने अस्सी डिग्री सेल्सियस तापमान और पचास प्रतिशत नमी वाले कठिन माहौल में",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Advanced climate chamber testing solar panels under high temperature and humidity.",
+          "search_queries": [
+            "solar panel climate chamber test",
+            "temperature humidity stress test",
+            "photovoltaic durability testing"
+          ],
+          "preferred_sources": [
+            "Science journal",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "environmental testing lab",
+            "solar stress test"
+          ],
+          "motion": "Pan down",
+          "overlay_text": "कठिन माहौल में परीक्षण"
+        },
+        {
+          "shot_id": "s5_shot2",
+          "script_text": "भी दो हजार तीन सौ घंटे काम करने के बाद अपनी शुरुआती क्षमता का तिरानवे प्रतिशत से ज्यादा हिस्सा सुरक्षित रखा।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Infographic displaying 93.7 percent efficiency retention after 2300 hours test.",
+          "search_queries": [
+            "solar module efficiency retention",
+            "93 percent efficiency solar test",
+            "durability metric graph"
+          ],
+          "preferred_sources": [
+            "Science journal",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "performance retention chart",
+            "solar durability results"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "93.7% क्षमता सुरक्षित"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "solar panel climate chamber test",
+      "alternate_search_queries": [
+        "temperature humidity stress test",
+        "photovoltaic durability testing"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "यह खोज इस बात का पुख्ता प्रमाण देती है कि भविष्य के सोलर पैनल न केवल अधिक बिजली पैदा करेंगे, बल्कि उनका जीवनकाल भी बहुत लंबा होगा।",
+      "article_screenshot_collage": "https://www.science.org/doi/10.1126/science.aei7982",
+      "shots": [
+        {
+          "shot_id": "s6_shot1",
+          "script_text": "यह खोज इस बात का पुख्ता प्रमाण देती है कि भविष्य के सोलर पैनल न केवल अधिक बिजली पैदा करेंगे,",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Wide aerial shot of a massive modern solar farm generating clean electricity.",
+          "search_queries": [
+            "large solar farm aerial view",
+            "utility scale photovoltaic plant",
+            "clean energy power station"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "solar park aerial",
+            "renewable energy field"
+          ],
+          "motion": "Aerial flyover forward",
+          "overlay_text": "भविष्य के सोलर पैनल"
+        },
+        {
+          "shot_id": "s6_shot2",
+          "script_text": "बल्कि उनका जीवनकाल भी बहुत लंबा होगा।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Futuristic conceptual image of long-lasting solar panels integrated into smart architecture.",
+          "search_queries": [
+            "long lasting solar panels future",
+            "sustainable solar architecture",
+            "durable renewable energy"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "futuristic solar energy",
+            "green tech city"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "लंबा जीवनकाल"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "large solar farm aerial view",
+      "alternate_search_queries": [
+        "utility scale photovoltaic plant",
+        "clean energy power station"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "वैज्ञानिक इस बात पर काम कर रहे हैं कि कैसे इस तकनीक को बड़े पैमाने पर लागू किया जाए ताकि आम लोगों तक सस्ती और टिकाऊ सौर ऊर्जा पहुंच सके।",
+      "article_screenshot_collage": "https://www.science.org/doi/10.1126/science.aei7982",
+      "shots": [
+        {
+          "shot_id": "s7_shot1",
+          "script_text": "वैज्ञानिक इस बात पर काम कर रहे हैं कि कैसे इस तकनीक को बड़े पैमाने पर लागू किया जाए",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Industrial manufacturing line producing commercial perovskite solar panels at scale.",
+          "search_queries": [
+            "solar panel manufacturing factory",
+            "industrial solar production line",
+            "large scale solar manufacturing"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "solar factory automation",
+            "industrial tech production"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "बड़े पैमाने पर उत्पादन"
+        },
+        {
+          "shot_id": "s7_shot2",
+          "script_text": "ताकि आम लोगों तक सस्ती और टिकाऊ सौर ऊर्जा पहुंच सके।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Residential rooftop solar panels powering a modern sustainable home.",
+          "search_queries": [
+            "residential rooftop solar panels",
+            "affordable solar energy home",
+            "sustainable green home"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "house solar power",
+            "clean energy for homes"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "सस्ती और टिकाऊ सौर ऊर्जा"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "solar panel manufacturing factory",
+      "alternate_search_queries": [
+        "industrial solar production line",
+        "large scale solar manufacturing"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "सौर ऊर्जा के क्षेत्र में यह कदम आने वाले दिनों में ऊर्जा संकट से निपटने में बहुत मददगार साबित हो सकता है।",
+      "article_screenshot_collage": "https://www.science.org/doi/10.1126/science.aei7982",
+      "shots": [
+        {
+          "shot_id": "s8_shot1",
+          "script_text": "सौर ऊर्जा के क्षेत्र में यह कदम आने वाले दिनों में ऊर्जा संकट से निपटने में",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Cinematic view of sun setting behind a vast field of operational solar arrays.",
+          "search_queries": [
+            "solar energy sunset grid",
+            "renewable energy future horizon",
+            "solar farm sunset"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "sunset solar power",
+            "green energy landscape"
+          ],
+          "motion": "Slow tilt up",
+          "overlay_text": "ऊर्जा संकट का समाधान"
+        },
+        {
+          "shot_id": "s8_shot2",
+          "script_text": "बहुत मददगार साबित हो सकता है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Glowing clean energy ecosystem graphic signifying sustainable global power.",
+          "search_queries": [
+            "sustainable global energy future",
+            "clean power transition graphic",
+            "renewable energy network"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "green earth energy",
+            "eco friendly power technology"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "भविष्य की ऊर्जा क्रांति"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "solar energy sunset grid",
+      "alternate_search_queries": [
+        "renewable energy future horizon",
+        "solar farm sunset"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "solar panel humidity heat",
+    "high efficiency solar chart",
+    "solar module efficiency retention",
+    "long lasting solar panels future",
+    "residential rooftop solar panels",
+    "sustainable global energy future"
+  ],
+  "video_search_queries": [
+    "modern solar panels sunlight",
+    "science news background",
+    "perovskite solar cell lab",
+    "electric field molecular alignment",
+    "blade coating perovskite layer",
+    "solar cell energy loss reduction",
+    "solar panel climate chamber test",
+    "large solar farm aerial view",
+    "solar panel manufacturing factory",
+    "solar energy sunset grid"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
