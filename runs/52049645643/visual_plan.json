@@ -1,0 +1,263 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि मानव प्रेरित स्टेम कोशिकाओं में किसी जटिल जीन को बिना डीएनए में जोड़े हफ्तों तक सक्रिय रखा जा सकता है?",
+      "article_screenshot_collage": "https://www.cell.com/cms/10.1016/j.crmeth.2026.101602/asset/12061f0e-3c22-4809-be0b-b552601712a2/main.assets/gr1.jpg",
+      "shots": [
+        {
+          "shot_id": "s1_sh1",
+          "script_text": "क्या आपको पता है कि मानव प्रेरित स्टेम कोशिकाओं में किसी जटिल जीन को बिना डीएनए में जोड़े हफ्तों तक सक्रिय रखा जा सकता है?",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Microscopic view of human induced pluripotent stem cells (hiPSCs) glowing with fluorescent markers under lab conditions.",
+          "search_queries": [
+            "hiPSCs stem cell microscopy",
+            "stem cells fluorescent glowing",
+            "human induced pluripotent stem cells"
+          ],
+          "preferred_sources": [
+            "https://www.cell.com/cell-reports-methods/pdf/S2667-2375(26)00303-6.pdf"
+          ],
+          "fallback_queries": [
+            "stem cell culture lab",
+            "fluorescent hiPSCs microscopy"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "स्टेम कोशिकाओं में नया चमत्कार!"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "hiPSCs stem cell microscopy",
+      "alternate_search_queries": [
+        "stem cells fluorescent glowing",
+        "human induced pluripotent stem cells"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में सेल रिपोर्ट्स मेथड्स में प्रकाशित एक नए शोध में वैज्ञानिकों ने इस बात का खुलासा किया है। शोधकर्ताओं ने पाया कि एक खास तरह का स्व-वर्धन करने वाला आरएनए अणु, जिसे सेल्फ एम्पलीफायिंग आरएनए कहा जाता है, कोशिकाओं के भीतर बहुत तेजी से और लंबे समय तक प्रोटीन बना सकता है।",
+      "article_screenshot_collage": "https://www.cell.com/cms/10.1016/j.crmeth.2026.101602/asset/12061f0e-3c22-4809-be0b-b552601712a2/main.assets/gr1.jpg",
+      "shots": [
+        {
+          "shot_id": "s2_sh1",
+          "script_text": "हाल ही में सेल रिपोर्ट्स मेथड्स में प्रकाशित एक नए शोध में वैज्ञानिकों ने इस बात का खुलासा किया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Scientific journal paper title page and graphical abstract of Cell Reports Methods showing RNA research.",
+          "search_queries": [
+            "Cell Reports Methods journal",
+            "scientific research paper graphic",
+            "biotechnology paper abstract"
+          ],
+          "preferred_sources": [
+            "https://www.cell.com/cell-reports-methods/pdf/S2667-2375(26)00303-6.pdf"
+          ],
+          "fallback_queries": [
+            "cell biology research paper",
+            "scientific study publication"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "सेल रिपोर्ट्स मेथड्स में प्रकाशित"
+        },
+        {
+          "shot_id": "s2_sh2",
+          "script_text": "शोधकर्ताओं ने पाया कि एक खास तरह का स्व-वर्धन करने वाला आरएनए अणु, जिसे सेल्फ एम्पलीफायिंग आरएनए कहा जाता है, कोशिकाओं के भीतर बहुत तेजी से और लंबे समय तक प्रोटीन बना सकता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "3D molecular illustration of self-amplifying RNA molecule replicating inside a cellular environment.",
+          "search_queries": [
+            "self amplifying RNA molecule",
+            "saRNA molecular structure",
+            "RNA replication biology"
+          ],
+          "preferred_sources": [
+            "https://www.cell.com/cell-reports-methods/pdf/S2667-2375(26)00303-6.pdf"
+          ],
+          "fallback_queries": [
+            "mRNA molecular graphic",
+            "RNA translation mechanism"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "सेल्फ एम्पलीफायिंग आरएनए (saRNA)"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Cell Reports Methods journal",
+      "alternate_search_queries": [
+        "scientific research paper graphic",
+        "biotechnology paper abstract"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "पारंपरिक तरीकों में बाहरी जीन को जीनोम के भीतर जोड़ना पड़ता था, जिससे कई तरह की तकनीकी और सुरक्षा संबंधी परेशानियां आती थीं। लेकिन इस नई तकनीक में ऐसा कोई जोखिम नहीं होता है क्योंकि यह आरएनए जीनोम में स्थायी रूप से एकीकृत हुए बिना अपना काम करता है।",
+      "article_screenshot_collage": "https://www.cell.com/cms/10.1016/j.crmeth.2026.101602/asset/12061f0e-3c22-4809-be0b-b552601712a2/main.assets/gr1.jpg",
+      "shots": [
+        {
+          "shot_id": "s3_sh1",
+          "script_text": "पारंपरिक तरीकों में बाहरी जीन को जीनोम के भीतर जोड़ना पड़ता था, जिससे कई तरह की तकनीकी और सुरक्षा संबंधी परेशानियां आती थीं।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Diagram illustrating traditional genomic integration with warning signs indicating safety risks.",
+          "search_queries": [
+            "genomic integration risk diagram",
+            "traditional gene therapy vector",
+            "DNA integration cellular risk"
+          ],
+          "preferred_sources": [
+            "https://www.cell.com/cell-reports-methods/pdf/S2667-2375(26)00303-6.pdf"
+          ],
+          "fallback_queries": [
+            "gene editing risks graphic",
+            "DNA modification diagram"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "पारंपरिक तरीकों के जोखिम"
+        },
+        {
+          "shot_id": "s3_sh2",
+          "script_text": "लेकिन इस नई तकनीक में ऐसा कोई जोखिम नहीं होता है क्योंकि यह आरएनए जीनोम में स्थायी रूप से एकीकृत हुए बिना अपना काम करता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Clean cellular diagram showing integration-free RNA functioning safely in the cytoplasm without altering host DNA.",
+          "search_queries": [
+            "integration free RNA delivery",
+            "cytoplasmic RNA expression",
+            "safe RNA transfection method"
+          ],
+          "preferred_sources": [
+            "https://www.cell.com/cell-reports-methods/pdf/S2667-2375(26)00303-6.pdf"
+          ],
+          "fallback_queries": [
+            "non integrating RNA mechanism",
+            "cellular RNA safety"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "बिना जीनोम बदले सुरक्षित तकनीक"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "genomic integration risk diagram",
+      "alternate_search_queries": [
+        "traditional gene therapy vector",
+        "DNA integration cellular risk"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "वैज्ञानिकों ने जब इस आरएनए के जरिए स्टेम कोशिकाओं में न्यूरॉन बनाने वाले ट्रांसक्रिप्शन कारकों को पहुंचाया, तो कोशिकाओं ने बहुत मजबूत तरीके से न्यूरॉन जैसी संरचना में बदलना शुरू कर दिया।",
+      "article_screenshot_collage": "https://www.cell.com/cms/10.1016/j.crmeth.2026.101602/asset/12061f0e-3c22-4809-be0b-b552601712a2/main.assets/gr1.jpg",
+      "shots": [
+        {
+          "shot_id": "s4_sh1",
+          "script_text": "वैज्ञानिकों ने जब इस आरएनए के जरिए स्टेम कोशिकाओं में न्यूरॉन बनाने वाले ट्रांसक्रिप्शन कारकों को पहुंचाया, तो कोशिकाओं ने बहुत मजबूत तरीके से न्यूरॉन जैसी संरचना में बदलना शुरू कर दिया।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "Microscope image showing stem cells differentiating into neurons with branching axons and dendrites.",
+          "search_queries": [
+            "neuron differentiation microscopy",
+            "stem cells turning into neurons",
+            "neuronal outgrowth lab image"
+          ],
+          "preferred_sources": [
+            "https://www.cell.com/cell-reports-methods/pdf/S2667-2375(26)00303-6.pdf"
+          ],
+          "fallback_queries": [
+            "neural progenitor cells microscope",
+            "neuron culture fluorescence"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "स्टेम कोशिकाओं से बने न्यूरॉन्स"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "neuron differentiation microscopy",
+      "alternate_search_queries": [
+        "stem cells turning into neurons",
+        "neuronal outgrowth lab image"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इसके अलावा, इस आरएनए आधारित तकनीक का उपयोग दिल के थ्री डी ऊतकों में कैल्शियम सेंसर के रूप में भी सफलतापूर्वक किया गया है, जिससे कोशिकाओं की अंदरूनी हलचल पर लंबे समय तक नजर रखी जा सकती है।",
+      "article_screenshot_collage": "https://www.cell.com/cms/10.1016/j.crmeth.2026.101602/asset/12061f0e-3c22-4809-be0b-b552601712a2/main.assets/gr1.jpg",
+      "shots": [
+        {
+          "shot_id": "s5_sh1",
+          "script_text": "इसके अलावा, इस आरएनए आधारित तकनीक का उपयोग दिल के थ्री डी ऊतकों में कैल्शियम सेंसर के रूप में भी सफलतापूर्वक किया गया है, जिससे कोशिकाओं की अंदरूनी हलचल पर लंबे समय तक नजर रखी जा सकती है।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "3D cardiac spheroid tissue showing fluorescent calcium signaling activity under microscope observation.",
+          "search_queries": [
+            "3D cardiac spheroids calcium imaging",
+            "heart tissue organoid microscopy",
+            "cardiac tissue calcium sensor"
+          ],
+          "preferred_sources": [
+            "https://www.cell.com/cell-reports-methods/pdf/S2667-2375(26)00303-6.pdf"
+          ],
+          "fallback_queries": [
+            "cardiac organoid fluorescence",
+            "heart cell calcium transient"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "थ्री डी हृदय ऊतक और कैल्शियम सेंसर"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "3D cardiac spheroids calcium imaging",
+      "alternate_search_queries": [
+        "heart tissue organoid microscopy",
+        "cardiac tissue calcium sensor"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "यह तकनीक भविष्य में स्टेम सेल चिकित्सा और रीजेनेरेटिव मेडिसिन के क्षेत्र में एक बेहद शक्तिशाली और सुरक्षित माध्यम बन सकती है, जिससे बिना किसी हानिकारक बदलाव के कोशिकाओं को उनकी इच्छा के अनुसार ढालना संभव हो सकेगा।",
+      "article_screenshot_collage": "https://www.cell.com/cms/10.1016/j.crmeth.2026.101602/asset/12061f0e-3c22-4809-be0b-b552601712a2/main.assets/gr1.jpg",
+      "shots": [
+        {
+          "shot_id": "s6_sh1",
+          "script_text": "यह तकनीक भविष्य में स्टेम सेल चिकित्सा और रीजेनेरेटिव मेडिसिन के क्षेत्र में एक बेहद शक्तिशाली और सुरक्षित माध्यम बन सकती है, जिससे बिना किसी हानिकारक बदलाव के कोशिकाओं को उनकी इच्छा के अनुसार ढालना संभव हो सकेगा।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "Futuristic regenerative medicine laboratory concept showing scientists observing healthy cell growth and cellular programming.",
+          "search_queries": [
+            "regenerative medicine future lab",
+            "stem cell therapy medical research",
+            "advanced cellular programming"
+          ],
+          "preferred_sources": [
+            "https://www.cell.com/cell-reports-methods/pdf/S2667-2375(26)00303-6.pdf"
+          ],
+          "fallback_queries": [
+            "future biotechnology lab science",
+            "medical cell therapy research"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "रीजेनेरेटिव मेडिसिन का भविष्य"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "regenerative medicine future lab",
+      "alternate_search_queries": [
+        "stem cell therapy medical research",
+        "advanced cellular programming"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "hiPSCs stem cell microscopy",
+    "Cell Reports Methods journal",
+    "self amplifying RNA molecule",
+    "genomic integration risk diagram",
+    "integration free RNA delivery",
+    "neuron differentiation microscopy",
+    "3D cardiac spheroids calcium imaging",
+    "regenerative medicine future lab"
+  ],
+  "video_search_queries": [],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
