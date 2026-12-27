@@ -1,0 +1,324 @@
+{
+  "title": "जंगली मवेशियों की आंतों में सूक्ष्मजीवों का अनोखा बदलाव",
+  "topic": "agriculture_food",
+  "aspect_ratio": "9:16",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि मवेशियों की आंतों में रहने वाले सूक्ष्मजीव उनके खानपान के अनुसार खुद को कैसे ढाल लेते हैं? हाल ही में नेचर कम्युनिकेशंस पत्रिका में प्रकाशित एक नए शोध में वैज्ञानिकों ने इस बात का खुलासा किया है।",
+      "article_screenshot_collage": {
+        "article_title": "Rewilded cattle adapt to a browser-grazer lifestyle through microbiome plasticity",
+        "journal_name": "Nature Communications",
+        "publication_date": "22 December 2026",
+        "url": "https://www.nature.com/articles/s41467-026-81255-4"
+      },
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "क्या आप जानते हैं कि मवेशियों की आंतों में रहने वाले सूक्ष्मजीव उनके खानपान के अनुसार खुद को कैसे ढाल लेते हैं?",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Medium shot of a cow grazing in a field, transitioning into a 3D graphic zoom showing microscopic gut bacteria inside the cow digestive system.",
+          "search_queries": [
+            "cattle grazing green pasture field",
+            "microscopic gut bacteria animation abstract",
+            "rumen microbiome microbes 3d motion"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "cow eating grass slow motion",
+            "bacteria moving under microscope video"
+          ],
+          "motion": "Slow push-in zoom towards cow abdomen, transitioning to animated micro-organism particle overlay",
+          "overlay_text": "मवेशी और आंतों के सूक्ष्मजीव"
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "हाल ही में नेचर कम्युनिकेशंस पत्रिका में प्रकाशित एक नए शोध में वैज्ञानिकों ने इस बात का खुलासा किया है।",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "illustrative": false,
+          "visual_description": "Clean camera pan over the research paper header from Nature Communications journal showing the title on rewilded cattle microbiome plasticity.",
+          "search_queries": [
+            "Nature Communications research paper page",
+            "scientific journal report open access page",
+            "rewilded cattle microbiome study abstract"
+          ],
+          "preferred_sources": [
+            "Nature Communications website screenshot",
+            "PubMed"
+          ],
+          "fallback_queries": [
+            "science journal publication document macro",
+            "academic research paper text layout"
+          ],
+          "motion": "Smooth upward tilt across the digital paper title and author list",
+          "overlay_text": "Nature Communications में नया अध्ययन"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "cattle grazing green pasture field",
+      "alternate_search_queries": [
+        "microscopic gut bacteria animation abstract",
+        "rumen microbiome microbes 3d motion"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "शोधकर्ताओं ने पाया है कि जब औद्योगिक रूप से पाले गए मवेशियों को फिर से खुले जंगल या प्राकृतिक वातावरण में छोड़ा जाता है तो उनकी आंतों का माइक्रोबायोम यानी सूक्ष्मजीव तंत्र तेजी से बदल जाता है। यह बदलाव मवेशियों को अलग तरह का चारा खाने और पचाने में मदद करता है।",
+      "article_screenshot_collage": {
+        "article_title": "Rewilded cattle adapt to a browser-grazer lifestyle through microbiome plasticity",
+        "journal_name": "Nature Communications",
+        "publication_date": "22 December 2026",
+        "url": "https://www.nature.com/articles/s41467-026-81255-4"
+      },
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "शोधकर्ताओं ने पाया है कि जब औद्योगिक रूप से पाले गए मवेशियों को फिर से खुले जंगल या प्राकृतिक वातावरण में छोड़ा जाता है तो उनकी आंतों का माइक्रोबायोम यानी सूक्ष्मजीव तंत्र तेजी से बदल जाता है।",
+          "duration_seconds": 6.0,
+          "asset_type": "video",
+          "illustrative": false,
+          "visual_description": "Split visual contrast showing cows in an intensive feedlot transitioning to free-ranging rewilded cattle roaming wild natural pastures.",
+          "search_queries": [
+            "rewilded cattle grazing wild forest",
+            "industrial feedlot cows eating grain",
+            "cattle roaming free range wilderness"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Coverr",
+            "Storyblocks"
+          ],
+          "fallback_queries": [
+            "cows walking outdoors meadow pasture",
+            "livestock wild habitat environment"
+          ],
+          "motion": "Wipe transition from left to right showing transition from captive farm to wild habitat",
+          "overlay_text": "औद्योगिक फार्म ➔ प्राकृतिक जंगल"
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "यह बदलाव मवेशियों को अलग तरह का चारा खाने और पचाने में मदद करता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Close-up of a cow chewing leaves and twigs from wild shrubs, with graphical digestion icons appearing nearby.",
+          "search_queries": [
+            "cow eating tree leaves shrub browser",
+            "cattle chewing wild vegetation foliage",
+            "animal feeding wild shrubs foliage"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "cow eating leaves macro view",
+            "cattle grazing foliage forest"
+          ],
+          "motion": "Static macro tracking shot focusing on cow mouth and leaf digestion",
+          "overlay_text": "नया आहार पचाने में सक्षम"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "rewilded cattle grazing wild forest",
+      "alternate_search_queries": [
+        "industrial feedlot cows eating grain",
+        "cattle roaming free range wilderness"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "वैज्ञानिक इसे माइक्रोबियल प्लास्टिसिटी कहते हैं। इसका मतलब यह है कि मवेशी अपनी जीवनशैली बदलने के साथ-साथ अपने भीतर मौजूद बैक्टीरिया और अन्य सूक्ष्म जीवों की संरचना को भी बदल लेते हैं।",
+      "article_screenshot_collage": {
+        "article_title": "Rewilded cattle adapt to a browser-grazer lifestyle through microbiome plasticity",
+        "journal_name": "Nature Communications",
+        "publication_date": "22 December 2026",
+        "url": "https://www.nature.com/articles/s41467-026-81255-4"
+      },
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "वैज्ञानिक इसे माइक्रोबियल प्लास्टिसिटी कहते हैं।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "illustrative": true,
+          "visual_description": "Conceptual medical illustration of bacteria shifting composition and adapting inside a biological ecosystem.",
+          "search_queries": [
+            "microbial plasticity concept vector illustration",
+            "gut microbiome diversity shifting diagram",
+            "bacterial adaptation micro biological view"
+          ],
+          "preferred_sources": [
+            "Freepik",
+            "Getty Images",
+            "BioRender"
+          ],
+          "fallback_queries": [
+            "gut bacteria ecosystem science render",
+            "microbiome changing composition graphic"
+          ],
+          "motion": "Subtle slow pan with glowing highlight on text tag",
+          "overlay_text": "माइक्रोबियल प्लास्टिसिटी (Microbiome Plasticity)"
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "इसका मतलब यह है कि मवेशी अपनी जीवनशैली बदलने के साथ-साथ अपने भीतर मौजूद बैक्टीरिया और अन्य सूक्ष्म जीवों की संरचना को भी बदल लेते हैं।",
+          "duration_seconds": 5.5,
+          "asset_type": "video",
+          "illustrative": false,
+          "visual_description": "Wide shot of a herd of healthy rewilded cattle walking through high brush in a nature reserve under bright sunlight.",
+          "search_queries": [
+            "herd of wild cattle walking nature reserve",
+            "rewilded cows walking through brush land",
+            "bovine herd grazing wild pasture sunlight"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "cows walking field outdoors video",
+            "wild bovine herd environment landscape"
+          ],
+          "motion": "Slow tracking pan following the herd moving across frame",
+          "overlay_text": "जीवनशैली के साथ बदलता बैक्टीरिया तंत्र"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "microbial plasticity concept vector illustration",
+      "alternate_search_queries": [
+        "gut microbiome diversity shifting diagram",
+        "bacterial adaptation micro biological view"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इस खोज से पशुओं की आंतों के स्वास्थ्य को बेहतर बनाने और उनकी पुरानी प्राकृतिक स्थिति को वापस लाने की दिशा में नई उम्मीदें जगी हैं। इस शोध के अनुसार यह प्राकृतिक अनुकूलन पशुओं की सहनशक्ति को बढ़ाने और उनके स्वास्थ्य को बेहतर रखने में सहायक साबित हो सकता है।",
+      "article_screenshot_collage": {
+        "article_title": "Rewilded cattle adapt to a browser-grazer lifestyle through microbiome plasticity",
+        "journal_name": "Nature Communications",
+        "publication_date": "22 December 2026",
+        "url": "https://www.nature.com/articles/s41467-026-81255-4"
+      },
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "इस खोज से पशुओं की आंतों के स्वास्थ्य को बेहतर बनाने और उनकी पुरानी प्राकृतिक स्थिति को वापस लाने की दिशा में नई उम्मीदें जगी हैं।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "illustrative": false,
+          "visual_description": "Veterinary scientist taking samples and examining livestock health on a modern eco-farm.",
+          "search_queries": [
+            "veterinarian examining cattle health farm",
+            "animal scientist inspecting cow health meadow",
+            "livestock health research field study"
+          ],
+          "preferred_sources": [
+            "Envato Elements",
+            "Storyblocks",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "vet working with cow on farm",
+            "agricultural science livestock research"
+          ],
+          "motion": "Slow tilt down from scientist face to clipboard/cow",
+          "overlay_text": "बेहतर आंत स्वास्थ्य और प्राकृतिक संतुलन"
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "इस शोध के अनुसार यह प्राकृतिक अनुकूलन पशुओं की सहनशक्ति को बढ़ाने और उनके स्वास्थ्य को बेहतर रखने में सहायक साबित हो सकता है।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "illustrative": false,
+          "visual_description": "Low-angle heroic shot of a strong, robust cow standing resiliently in a lush open grassy ecosystem.",
+          "search_queries": [
+            "healthy robust cow standing tall pasture",
+            "cattle resilience natural adaptation field",
+            "strong bovine herd green mountain meadow"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "cow standing field beautiful landscape",
+            "healthy cattle outdoor farm sunset"
+          ],
+          "motion": "Low angle slight pedestal up camera movement",
+          "overlay_text": "पशुओं की सहनशक्ति में वृद्धि"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "veterinarian examining cattle health farm",
+      "alternate_search_queries": [
+        "animal scientist inspecting cow health meadow",
+        "livestock health research field study"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "आने वाले समय में इस अध्ययन से पशु पालन और उनके खानपान से जुड़ी नीतियों में भी महत्वपूर्ण बदलाव देखने को मिल सकते हैं।",
+      "article_screenshot_collage": {
+        "article_title": "Rewilded cattle adapt to a browser-grazer lifestyle through microbiome plasticity",
+        "journal_name": "Nature Communications",
+        "publication_date": "22 December 2026",
+        "url": "https://www.nature.com/articles/s41467-026-81255-4"
+      },
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "आने वाले समय में इस अध्ययन से पशु पालन और उनके खानपान से जुड़ी नीतियों में भी महत्वपूर्ण बदलाव देखने को मिल सकते हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "illustrative": true,
+          "visual_description": "Scenic aerial drone shot of modern sustainable cattle ranching integrated with natural forests and rotational grazing land.",
+          "search_queries": [
+            "sustainable livestock farming aerial footage",
+            "rotational grazing cattle farm landscape",
+            "modern eco friendly agricultural farm aerial"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock",
+            "DJI Footage"
+          ],
+          "fallback_queries": [
+            "green agricultural farm land drone view",
+            "cattle ranch aerial landscape"
+          ],
+          "motion": "Smooth backward aerial flyover ascending slowly",
+          "overlay_text": "पशुपालन नीतियों में नया सवेरा"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "sustainable livestock farming aerial footage",
+      "alternate_search_queries": [
+        "rotational grazing cattle farm landscape",
+        "modern eco friendly agricultural farm aerial"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "Nature Communications research paper page",
+    "microbial plasticity concept vector illustration"
+  ],
+  "video_search_queries": [
+    "cattle grazing green pasture field",
+    "rewilded cattle grazing wild forest",
+    "cow eating tree leaves shrub browser",
+    "herd of wild cattle walking nature reserve",
+    "veterinarian examining cattle health farm",
+    "healthy robust cow standing tall pasture",
+    "sustainable livestock farming aerial footage"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash"
+}
