@@ -1,0 +1,274 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि हमारे शरीर की रक्षा करने वाली रोग प्रतिरोधक प्रणाली कुछ खास एंटीबॉडीज का निर्माण कैसे करती है? सेल रिपोर्ट्स पत्रिका में छपे एक नए अध्ययन से यह बात सामने आई है कि वैज्ञानिक ने एंटरोवायरस डी अड़सठ नामक खतरनाक वायरस के खिलाफ शक्तिशाली मानवरूप एंटीबॉडी की पहचान कर ली है।",
+      "article_screenshot_collage": "https://www.cell.com/cms/10.1016/j.celrep.2026.01542-1/asset/images/large/gr1.jpg",
+      "shots": [
+        {
+          "shot_id": "s1_shot1",
+          "script_text": "क्या आप जानते हैं कि हमारे शरीर की रक्षा करने वाली रोग प्रतिरोधक प्रणाली कुछ खास एंटीबॉडीज का निर्माण कैसे करती है?",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "3D animation of human immune system cells and antibodies defending against a pathogen.",
+          "search_queries": [
+            "human immune system animation",
+            "antibodies fighting virus 3d",
+            "immune defense mechanism video"
+          ],
+          "preferred_sources": [
+            "Cell Reports",
+            "YouTube Scientific animations"
+          ],
+          "fallback_queries": [
+            "immune system medical video",
+            "antibodies defense animation"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "शरीर की रक्षा प्रणाली"
+        },
+        {
+          "shot_id": "s1_shot2",
+          "script_text": "सेल रिपोर्ट्स पत्रिका में छपे एक नए अध्ययन से यह बात सामने आई है कि वैज्ञानिक ने एंटरोवायरस डी अड़सठ नामक खतरनाक वायरस के खिलाफ शक्तिशाली मानवरूप एंटीबॉडी की पहचान कर ली है।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "Scientific journal page screenshot highlighting the Cell Reports study title on Enterovirus D68 antibodies.",
+          "search_queries": [
+            "Cell Reports journal article",
+            "Enterovirus D68 antibody study",
+            "scientific paper screenshot"
+          ],
+          "preferred_sources": [
+            "Cell Reports website"
+          ],
+          "fallback_queries": [
+            "medical research publication",
+            "scientific study screenshot"
+          ],
+          "motion": "Pan down",
+          "overlay_text": "Cell Reports अध्ययन"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "human immune system animation",
+      "alternate_search_queries": [
+        "antibodies fighting virus 3d",
+        "immune defense mechanism video"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "यह वायरस श्वसन तंत्र से जुड़ी गंभीर बीमारियों का कारण बनता है। शोधकर्ताओं ने पाया कि अलग-अलग इंसानों में इस वायरस के एक विशेष हिस्से को बेअसर करने के लिए एक जैसी सुरक्षात्मक एंटीबॉडीज विकसित होती हैं। इसे वैज्ञानिक भाषा में अभिसारी विकास कहा जाता है।",
+      "article_screenshot_collage": "https://www.cell.com/cms/10.1016/j.celrep.2026.01542-1/asset/images/large/gr2.jpg",
+      "shots": [
+        {
+          "shot_id": "s2_shot1",
+          "script_text": "यह वायरस श्वसन तंत्र से जुड़ी गंभीर बीमारियों का कारण बनता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Medical 3D visualization showing respiratory tract infection and virus impact.",
+          "search_queries": [
+            "respiratory virus infection animation",
+            "human respiratory system 3d",
+            "virus attacking lungs video"
+          ],
+          "preferred_sources": [
+            "Medical animation databases"
+          ],
+          "fallback_queries": [
+            "lungs virus infection",
+            "respiratory illness graphic"
+          ],
+          "motion": "Slow zoom",
+          "overlay_text": "श्वसन तंत्र पर असर"
+        },
+        {
+          "shot_id": "s2_shot2",
+          "script_text": "शोधकर्ताओं ने पाया कि अलग-अलग इंसानों में इस वायरस के एक विशेष हिस्से को बेअसर करने के लिए एक जैसी सुरक्षात्मक एंटीबॉडीज विकसित होती हैं। इसे वैज्ञानिक भाषा में अभिसारी विकास कहा जाता है।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "Diagram illustrating convergent evolution of neutralizing antibodies against viral epitopes.",
+          "search_queries": [
+            "convergent evolution antibodies diagram",
+            "neutralizing antibodies epitope structure",
+            "viral neutralization mechanism graphic"
+          ],
+          "preferred_sources": [
+            "Cell Reports figures"
+          ],
+          "fallback_queries": [
+            "antibody evolution scientific illustration",
+            "protein structure virus interaction"
+          ],
+          "motion": "Fade in",
+          "overlay_text": "अभिसारी विकास (Convergent Evolution)"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "respiratory virus infection animation",
+      "alternate_search_queries": [
+        "human respiratory system 3d",
+        "virus attacking lungs video"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "अध्ययन के अनुसार यह विशेष एंटीबॉडी वायरस के बाहरी आवरण पर मौजूद एक खास संरचना से जुड़कर उसे कोशिकाओं में घुसने से रोकती है। प्रयोगशाला परीक्षणों में इन एंटीबॉडीज ने वायरस के संक्रमण के खिलाफ मजबूत सुरक्षा प्रदान की है।",
+      "article_screenshot_collage": "https://www.cell.com/cms/10.1016/j.celrep.2026.01542-1/asset/images/large/gr3.jpg",
+      "shots": [
+        {
+          "shot_id": "s3_shot1",
+          "script_text": "अध्ययन के अनुसार यह विशेष एंटीबॉडी वायरस के बाहरी आवरण पर मौजूद एक खास संरचना से जुड़कर उसे कोशिकाओं में घुसने से रोकती है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Molecular animation showing antibodies binding to a virus surface and blocking cell entry.",
+          "search_queries": [
+            "antibodies blocking virus entry animation",
+            "molecular binding mechanism 3d",
+            "viral surface epitope binding video"
+          ],
+          "preferred_sources": [
+            "Scientific animations"
+          ],
+          "fallback_queries": [
+            "virus cell entry blocking",
+            "antibody mechanism graphic"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "कोशिकाओं में प्रवेश रोकना"
+        },
+        {
+          "shot_id": "s3_shot2",
+          "script_text": "प्रयोगशाला परीक्षणों में इन एंटीबॉडीज ने वायरस के संक्रमण के खिलाफ मजबूत सुरक्षा प्रदान की है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Laboratory setting with researchers analyzing neutralization assay results on monitors.",
+          "search_queries": [
+            "virology laboratory assay test",
+            "medical lab research scientist",
+            "neutralization assay scientific image"
+          ],
+          "preferred_sources": [
+            "Science stock libraries"
+          ],
+          "fallback_queries": [
+            "laboratory virus testing",
+            "scientist analyzing data lab"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "प्रयोगशाला परीक्षण"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "antibodies blocking virus entry animation",
+      "alternate_search_queries": [
+        "molecular binding mechanism 3d",
+        "viral surface epitope binding video"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "हालांकि यह शोध अभी शुरुआती प्रयोगशाला चरणों में है और इसके आधार पर इंसानों के लिए सटीक दवा या टीका विकसित करने में अभी कुछ और समय लग सकता है। फिर भी यह खोज भविष्य में इस वायरस से होने वाले संक्रमण के इलाज की दिशा में एक बहुत महत्वपूर्ण कदम साबित हो सकती है।",
+      "article_screenshot_collage": "https://www.cell.com/cms/10.1016/j.celrep.2026.01542-1/asset/images/large/gr4.jpg",
+      "shots": [
+        {
+          "shot_id": "s4_shot1",
+          "script_text": "हालांकि यह शोध अभी शुरुआती प्रयोगशाला चरणों में है और इसके आधार पर इंसानों के लिए सटीक दवा या टीका विकसित करने में अभी कुछ और समय लग सकता है।",
+          "duration_seconds": 6.0,
+          "asset_type": "video",
+          "visual_description": "Microscopic view of cellular research representing early-stage vaccine and drug development.",
+          "search_queries": [
+            "early stage vaccine development lab",
+            "medical research microscope shot",
+            "drug discovery laboratory video"
+          ],
+          "preferred_sources": [
+            "Research laboratory footage"
+          ],
+          "fallback_queries": [
+            "medical research process",
+            "scientific lab workflow"
+          ],
+          "motion": "Slow pan",
+          "overlay_text": "शुरुआती चरण और शोध"
+        },
+        {
+          "shot_id": "s4_shot2",
+          "script_text": "फिर भी यह खोज भविष्य में इस वायरस से होने वाले संक्रमण के इलाज की दिशा में एक बहुत महत्वपूर्ण कदम साबित हो सकती है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Futuristic medical treatment concept art showing molecular defense and healing.",
+          "search_queries": [
+            "future medical treatment concept",
+            "advanced antiviral therapy graphic",
+            "medical breakthrough science image"
+          ],
+          "preferred_sources": [
+            "Science concept libraries"
+          ],
+          "fallback_queries": [
+            "future healthcare discovery",
+            "medical innovation concept"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "भविष्य के इलाज की उम्मीद"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "early stage vaccine development lab",
+      "alternate_search_queries": [
+        "medical research microscope shot",
+        "drug discovery laboratory video"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "विज्ञान की ऐसी ही ताज़ा और रोचक खबरों के लिए हमारे साथ जुड़े रहें।",
+      "article_screenshot_collage": "https://www.cell.com/cell-reports/fulltext/S2211-1247(26)01542-1?rss=yes",
+      "shots": [
+        {
+          "shot_id": "s5_shot1",
+          "script_text": "विज्ञान की ऐसी ही ताज़ा और रोचक खबरों के लिए हमारे साथ जुड़े रहें।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Dynamic science news outro animation with vibrant branding and social media follow prompt.",
+          "search_queries": [
+            "science news social media outro",
+            "subscribe channel animation video",
+            "science channel call to action"
+          ],
+          "preferred_sources": [
+            "Creator motion graphics"
+          ],
+          "fallback_queries": [
+            "outro animation social media",
+            "science updates channel graphic"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "जुड़े रहें - विज्ञान खबरें"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "science news social media outro",
+      "alternate_search_queries": [
+        "subscribe channel animation video",
+        "science channel call to action"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "Cell Reports journal article",
+    "convergent evolution antibodies diagram",
+    "virology laboratory assay test",
+    "future medical treatment concept"
+  ],
+  "video_search_queries": [
+    "human immune system animation",
+    "respiratory virus infection animation",
+    "antibodies blocking virus entry animation",
+    "early stage vaccine development lab",
+    "science news social media outro"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
