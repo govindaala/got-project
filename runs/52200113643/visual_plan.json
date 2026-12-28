@@ -1,0 +1,541 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि मध्य प्लीस्टोसीन काल के खुले आसमान के नीचे सुरक्षित मिले स्तनधारी जीवों के अवशेषों से वैज्ञानिकों ने प्राचीन डीएनए के कौन से नए राज़ बाहर निकाले हैं?",
+      "article_screenshot_collage": "https://pubmed.ncbi.nlm.nih.gov/43227934/",
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "क्या आप जानते हैं कि मध्य प्लीस्टोसीन काल के खुले आसमान के नीचे सुरक्षित मिले स्तनधारी जीवों के अवशेषों",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Cinematic slow-motion shot of an open-air archaeological excavation site in Europe, revealing ancient soil layers and fossilized mammalian bones.",
+          "search_queries": [
+            "open air archaeological excavation site",
+            "pleistocene fossil excavation site",
+            "ancient mammalian bone digging"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "archaeological dig site",
+            "pleistocene fossils"
+          ],
+          "motion": "Slow zoom in on the excavation trench",
+          "overlay_text": "लाखों साल पुराने जीवों का डीएनए"
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "से वैज्ञानिकों ने प्राचीन डीएनए के कौन से नए राज़ बाहर निकाले हैं?",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Close-up of a scientist in a modern paleogenomics laboratory examining a glowing DNA double helix digital visualization over an ancient skull fragment.",
+          "search_queries": [
+            "ancient dna laboratory analysis",
+            "paleogenomics lab researcher",
+            "dna double helix glowing graphic"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Adobe Stock"
+          ],
+          "fallback_queries": [
+            "science lab dna analysis",
+            "ancient genome research"
+          ],
+          "motion": "Subtle panning across the laboratory equipment",
+          "overlay_text": "प्राचीन डीएनए के नए राज़"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "open air archaeological excavation site",
+      "alternate_search_queries": [
+        "pleistocene fossil excavation site",
+        "ancient mammalian bone digging"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में हुए एक वैज्ञानिक अध्ययन में यह बात सामने आई है कि शोधकर्ताओं ने शोनिंगन के पुरातात्विक स्थल से मिले घोड़ों के साथ-साथ सीधे दांत वाले हाथी शोनिंगन एलिफेंट, औरॉक्स, लाल हिरण और रो हिरण के अवशेषों से माइटोकॉन्ड्रियल डीएनए जीनोम सफलतापूर्वक हासिल किए हैं।",
+      "article_screenshot_collage": "https://pubmed.ncbi.nlm.nih.gov/43227934/",
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "हाल ही में हुए एक वैज्ञानिक अध्ययन में यह बात सामने आई है कि शोधकर्ताओं ने शोनिंगन के पुरातात्विक स्थल से मिले घोड़ों",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "3D illustrative concept art of prehistoric horses and straight-tusked elephants roaming the landscape of Schöningen during the Middle Pleistocene.",
+          "search_queries": [
+            "prehistoric horses pleistocene landscape",
+            "schoningen paleolake animal illustration"
+          ],
+          "preferred_sources": [
+            "Science Source",
+            "Alamy"
+          ],
+          "fallback_queries": [
+            "ice age animals habitat",
+            "pleistocene fauna art"
+          ],
+          "motion": "Pan left to right across the prehistoric scene",
+          "overlay_text": "शोनिंगन पुरातात्विक स्थल"
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "के साथ-साथ सीधे दांत वाले हाथी शोनिंगन एलिफेंट, औरॉक्स, लाल हिरण और रो हिरण के अवशेषों से",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Detailed scientific illustration showing straight-tusked elephants, aurochs, and deer species coexisting in Pleistocene Europe.",
+          "search_queries": [
+            "straight tusked elephant illustration",
+            "aurochs and deer pleistocene",
+            "pleistocene european mammals"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "extinct elephant species",
+            "ancient deer and aurochs"
+          ],
+          "motion": "Zoom in on the straight-tusked elephant",
+          "overlay_text": "हाथी, औरॉक्स और हिरण"
+        },
+        {
+          "shot_id": "shot_2_3",
+          "script_text": "माइटोकॉन्ड्रियल डीएनए जीनोम सफलतापूर्वक हासिल किए हैं।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Macro scientific animation of mitochondrial DNA sequencing strands glowing with bright genetic markers.",
+          "search_queries": [
+            "mitochondrial dna sequencing animation",
+            "genome sequencing glowing strands"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "dna strand animation",
+            "genetic sequencing visual"
+          ],
+          "motion": "Fast forward zoom through DNA sequence",
+          "overlay_text": "माइटोकॉन्ड्रियल डीएनए जीनोम"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "prehistoric horses pleistocene landscape",
+      "alternate_search_queries": [
+        "schoningen paleolake animal illustration"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इस खोज से पहले खुले आसमान के नीचे के प्राचीन स्थलों पर इतनी पुरानी आनुवंशिक सामग्री सुरक्षित मिलना बेहद चुनौतीपूर्ण माना जाता था।",
+      "article_screenshot_collage": "https://pubmed.ncbi.nlm.nih.gov/43227934/",
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "इस खोज से पहले खुले आसमान के नीचे के प्राचीन स्थलों पर",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Drone shot flying over an open-air archaeological dig showing exposed earth strata under open sky weather conditions.",
+          "search_queries": [
+            "open air archaeological site drone",
+            "archaeology excavation field top view"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "open site excavation",
+            "paleoarchaeology field"
+          ],
+          "motion": "Slow forward aerial drift",
+          "overlay_text": "खुले आसमान के नीचे स्थल"
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "इतनी पुरानी आनुवंशिक सामग्री सुरक्षित मिलना बेहद चुनौतीपूर्ण माना जाता था।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Close-up of highly degraded, fragile fossilized bone fragment resting on dark soil, highlighting preservation challenges.",
+          "search_queries": [
+            "degraded fossil bone close up",
+            "fragile ancient bone specimen"
+          ],
+          "preferred_sources": [
+            "Science Photo Library",
+            "Alamy"
+          ],
+          "fallback_queries": [
+            "fossil bone texture",
+            "archaeological bone fragment"
+          ],
+          "motion": "Slight push in on bone cracks",
+          "overlay_text": "सुरक्षित मिलना चुनौतीपूर्ण"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "open air archaeological site drone",
+      "alternate_search_queries": [
+        "archaeology excavation field top view"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "वैज्ञानिकों ने बेहद सड़े-गले और प्राचीन डीएनए के लिए अनुकूलित विशेष तकनीकों और पेट्रस बोन सैम्पलिंग का उपयोग करके इस असंभव से दिखने वाले काम को मुमकिन बनाया है।",
+      "article_screenshot_collage": "https://pubmed.ncbi.nlm.nih.gov/43227934/",
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "वैज्ञानिकों ने बेहद सड़े-गले और प्राचीन डीएनए के लिए अनुकूलित विशेष तकनीकों",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Scientist in cleanroom suit operating a high-precision micro-CT scanner in an ancient DNA extraction laboratory.",
+          "search_queries": [
+            "micro ct scanner laboratory science",
+            "ancient dna cleanroom extraction workflow"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "lab equipment ct scan",
+            "genetic laboratory research"
+          ],
+          "motion": "Panning shot across laboratory machinery",
+          "overlay_text": "विशेष तकनीकें और उपकरण"
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "और पेट्रस बोन सैम्पलिंग का उपयोग करके इस असंभव से दिखने वाले काम को मुमकिन बनाया है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Detailed anatomical diagram and specimen view of a mammalian petrous bone used for high-yield ancient DNA recovery.",
+          "search_queries": [
+            "petrous bone sample laboratory",
+            "ancient bone sampling anatomy"
+          ],
+          "preferred_sources": [
+            "Science Photo Library",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "skull bone lab analysis",
+            "petrous bone sample"
+          ],
+          "motion": "Subtle zoom on the petrous bone region",
+          "overlay_text": "पेट्रस बोन सैम्पलिंग"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "micro ct scanner laboratory science",
+      "alternate_search_queries": [
+        "ancient dna cleanroom extraction workflow"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इस अध्ययन में परमाणु डीएनए का उपयोग इन जीवों की टैक्सोनॉमिक पहचान पक्की करने और उनका आनुवंशिक लिंग तय करने के लिए किया गया।",
+      "article_screenshot_collage": "https://pubmed.ncbi.nlm.nih.gov/43227934/",
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "इस अध्ययन में परमाणु डीएनए का उपयोग इन जीवों की टैक्सोनॉमिक पहचान पक्की करने",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Animation of nuclear DNA sequencing data mapping out taxonomic classification trees on a digital laboratory screen.",
+          "search_queries": [
+            "nuclear dna taxonomic classification animation",
+            "genomic data phylogenetic tree display"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Adobe Stock"
+          ],
+          "fallback_queries": [
+            "dna taxonomy chart",
+            "genetic classification graphic"
+          ],
+          "motion": "Smooth camera pan across genetic tree branches",
+          "overlay_text": "टैक्सोनॉमिक पहचान"
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "और उनका आनुवंशिक लिंग तय करने के लिए किया गया।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Computer screen graphic showing chromosome analysis graphs used for genetic sex determination in paleogenomics.",
+          "search_queries": [
+            "genetic sex determination chromosomes graph",
+            "ancient dna chromosome analysis"
+          ],
+          "preferred_sources": [
+            "Science Photo Library",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "chromosome graph lab",
+            "dna sex chromosomes"
+          ],
+          "motion": "Quick zoom into chromosome peaks",
+          "overlay_text": "आनुवंशिक लिंग निर्धारण"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "nuclear dna taxonomic classification animation",
+      "alternate_search_queries": [
+        "genomic data phylogenetic tree display"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "इसके साथ ही माइटोकॉन्ड्रियल डीएनए की फाइलोजेनी से यह पता चला कि इन सभी प्रजातियों में बेहद भिन्न मातृ वंश रेखाएं मौजूद थीं।",
+      "article_screenshot_collage": "https://pubmed.ncbi.nlm.nih.gov/43227934/",
+      "shots": [
+        {
+          "shot_id": "shot_6_1",
+          "script_text": "इसके साथ ही माइटोकॉन्ड्रियल डीएनए की फाइलोजेनी से यह पता चला",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Complex phylogenetic tree network glowing against a dark digital background, illustrating evolutionary maternal lineages.",
+          "search_queries": [
+            "phylogenetic tree evolutionary network animation",
+            "mitochondrial dna phylogeny graph"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "evolution tree animation",
+            "phylogeny diagram graphic"
+          ],
+          "motion": "Rotating 3D phylogenetic graph",
+          "overlay_text": "माइटोकॉन्ड्रियल फाइलोजेनी"
+        },
+        {
+          "shot_id": "shot_6_2",
+          "script_text": "कि इन सभी प्रजातियों में बेहद भिन्न मातृ वंश रेखाएं मौजूद थीं।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Infographic showing diverse maternal lineage branches diverging across various Pleistocene mammalian species.",
+          "search_queries": [
+            "maternal lineages divergence infographic",
+            "mitochondrial DNA maternal lineages chart"
+          ],
+          "preferred_sources": [
+            "Science Source",
+            "Adobe Stock"
+          ],
+          "fallback_queries": [
+            "genetic lineage chart",
+            "maternal ancestry tree"
+          ],
+          "motion": "Slow zoom on divergent lineage nodes",
+          "overlay_text": "भिन्न मातृ वंश रेखाएं"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "phylogenetic tree evolutionary network animation",
+      "alternate_search_queries": [
+        "mitochondrial dna phylogeny graph"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "इस शोध का सबसे महत्वपूर्ण हिस्सा यह है कि शोनिंगन का सीधा दांत वाला हाथी लेट प्लीस्टोसीन काल के न्यूमार्क नॉर्ड माइटोकॉन्ड्रियल जीनोम के बेसल हिस्से में आता है।",
+      "article_screenshot_collage": "https://pubmed.ncbi.nlm.nih.gov/43227934/",
+      "shots": [
+        {
+          "shot_id": "shot_7_1",
+          "script_text": "इस शोध का सबसे महत्वपूर्ण हिस्सा यह है कि शोनिंगन का सीधा दांत वाला हाथी",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Scientific reconstruction graphic highlighting the straight-tusked elephant of Schöningen in comparison to later Pleistocene specimens.",
+          "search_queries": [
+            "straight tusked elephant scientific reconstruction",
+            "schoningen elephant paleolithic art"
+          ],
+          "preferred_sources": [
+            "Alamy",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "ancient elephant illustration",
+            "pleistocene elephant reconstruction"
+          ],
+          "motion": "Subtle camera pan across elephant illustration",
+          "overlay_text": "सीधा दांत वाला हाथी"
+        },
+        {
+          "shot_id": "shot_7_2",
+          "script_text": "लेट प्लीस्टोसीन काल के न्यूमार्क नॉर्ड माइटोकॉन्ड्रियल जीनोम के बेसल हिस्से में आता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Digital genomic mapping visualization connecting Middle Pleistocene Schöningen samples to Late Pleistocene Neumark-Nord mitogenomes.",
+          "search_queries": [
+            "neumark nord mitochondrial genome alignment",
+            "pleistocene mitogenome phylogenetic placement"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "genome alignment animation",
+            "mitogenome phylogeny visualization"
+          ],
+          "motion": "Forward zoom into the basal node of the genomic tree",
+          "overlay_text": "न्यूमार्क नॉर्ड बेसल जीनोम"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "straight tusked elephant scientific reconstruction",
+      "alternate_search_queries": [
+        "schoningen elephant paleolithic art"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "इससे यह वैज्ञानिक रूप से स्पष्ट होता है कि यह विशेष क्लेड मध्य प्लीस्टोसीन काल तक यूरोप में पूरी तरह से मौजूद था।",
+      "article_screenshot_collage": "https://pubmed.ncbi.nlm.nih.gov/43227934/",
+      "shots": [
+        {
+          "shot_id": "shot_8_1",
+          "script_text": "इससे यह वैज्ञानिक रूप से स्पष्ट होता है कि यह विशेष क्लेड",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Scientific clades diagram highlighting genetic clusters of Middle Pleistocene mammal populations in Europe.",
+          "search_queries": [
+            "genetic clades evolutionary tree diagram",
+            "mammalian mitochondrial clade analysis"
+          ],
+          "preferred_sources": [
+            "Science Photo Library",
+            "Adobe Stock"
+          ],
+          "fallback_queries": [
+            "clade phylogenetic chart",
+            "evolutionary biology diagram"
+          ],
+          "motion": "Smooth zoom into the specific clade cluster",
+          "overlay_text": "विशेष क्लेड विश्लेषण"
+        },
+        {
+          "shot_id": "shot_8_2",
+          "script_text": "मध्य प्लीस्टोसीन काल तक यूरोप में पूरी तरह से मौजूद था।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Animated paleogeographic map of Europe showing the spread and presence of Pleistocene mammal lineages during the Middle Pleistocene era.",
+          "search_queries": [
+            "pleistocene europe paleogeographic map animation",
+            "middle pleistocene mammal distribution map"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "europe ice age map animation",
+            "paleolithic migration map"
+          ],
+          "motion": "Slow zoom onto Central Europe region on map",
+          "overlay_text": "यूरोप में प्राचीन उपस्थिति"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "genetic clades evolutionary tree diagram",
+      "alternate_search_queries": [
+        "mammalian mitochondrial clade analysis"
+      ]
+    },
+    {
+      "scene_no": 9,
+      "narration_excerpt": "यह खोज प्राचीन डीएनए अनुसंधान और मध्यकालीन जीव इतिहास को समझने की दिशा में एक बेहद अहम कदम है।",
+      "article_screenshot_collage": "https://pubmed.ncbi.nlm.nih.gov/43227934/",
+      "shots": [
+        {
+          "shot_id": "shot_9_1",
+          "script_text": "यह खोज प्राचीन डीएनए अनुसंधान और मध्यकालीन जीव इतिहास को समझने की दिशा में",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Inspiring laboratory shot of scientists collaborating around a digital screen reviewing high-impact paleogenomic discoveries.",
+          "search_queries": [
+            "scientists collaborating in modern genetics lab",
+            "paleogenomics research team success"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "science research team working",
+            "biotechnology lab meeting"
+          ],
+          "motion": "Slow orbiting camera movement around researchers",
+          "overlay_text": "प्राचीन डीएनए अनुसंधान"
+        },
+        {
+          "shot_id": "shot_9_2",
+          "script_text": "एक बेहद अहम कदम है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Futuristic graphic overlay of glowing DNA strands intersecting with ancient fossil outlines against a dark scientific backdrop.",
+          "search_queries": [
+            "ancient dna breakthrough conceptual graphic",
+            "paleogenomics future discovery visual"
+          ],
+          "preferred_sources": [
+            "Adobe Stock",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "dna helix conceptual background",
+            "science breakthrough graphic"
+          ],
+          "motion": "Cinematic pull back and fade out",
+          "overlay_text": "एक बेहद अहम कदम"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "scientists collaborating in modern genetics lab",
+      "alternate_search_queries": [
+        "paleogenomics research team success"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "ancient dna laboratory analysis",
+    "prehistoric horses pleistocene landscape",
+    "straight tusked elephant illustration",
+    "degraded fossil bone close up",
+    "petrous bone sample laboratory",
+    "genetic sex determination chromosomes graph",
+    "maternal lineages divergence infographic",
+    "straight tusked elephant scientific reconstruction",
+    "genetic clades evolutionary tree diagram",
+    "ancient dna breakthrough conceptual graphic"
+  ],
+  "video_search_queries": [
+    "open air archaeological excavation site",
+    "mitochondrial dna sequencing animation",
+    "open air archaeological site drone",
+    "micro ct scanner laboratory science",
+    "nuclear dna taxonomic classification animation",
+    "phylogenetic tree evolutionary network animation",
+    "neumark nord mitochondrial genome alignment",
+    "pleistocene europe paleogeographic map animation",
+    "scientists collaborating in modern genetics lab"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
