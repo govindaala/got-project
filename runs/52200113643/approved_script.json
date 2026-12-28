@@ -1,0 +1,45 @@
+{
+  "topic": "Middle Pleistocene Schöningen mammalian mitochondrial DNA genomes",
+  "title": "लाखों साल पुराने जीवों के डीएनए का नया राज",
+  "narration": "क्या आप जानते हैं कि मध्य प्लीस्टोसीन काल के खुले आसमान के नीचे सुरक्षित मिले स्तनधारी जीवों के अवशेषों से वैज्ञानिकों ने प्राचीन डीएनए के कौन से नए राज़ बाहर निकाले हैं? हाल ही में हुए एक वैज्ञानिक अध्ययन में यह बात सामने आई है कि शोधकर्ताओं ने शोनिंगन के पुरातात्विक स्थल से मिले घोड़ों के साथ-साथ सीधे दांत वाले हाथी शोनिंगन एलिफेंट, औरॉक्स, लाल हिरण और रो हिरण के अवशेषों से माइटोकॉन्ड्रियल डीएनए जीनोम सफलतापूर्वक हासिल किए हैं। इस खोज से पहले खुले आसमान के नीचे के प्राचीन स्थलों पर इतनी पुरानी आनुवंशिक सामग्री सुरक्षित मिलना बेहद चुनौतीपूर्ण माना जाता था। वैज्ञानिकों ने बेहद सड़े-गले और प्राचीन डीएनए के लिए अनुकूलित विशेष तकनीकों और पेट्रस बोन सैम्पलिंग का उपयोग करके इस असंभव से दिखने वाले काम को मुमकिन बनाया है। इस अध्ययन में परमाणु डीएनए का उपयोग इन जीवों की टैक्सोनॉमिक पहचान पक्की करने और उनका आनुवंशिक लिंग तय करने के लिए किया गया। इसके साथ ही माइटोकॉन्ड्रियल डीएनए की फाइलोजेनी से यह पता चला कि इन सभी प्रजातियों में बेहद भिन्न मातृ वंश रेखाएं मौजूद थीं। इस शोध का सबसे महत्वपूर्ण हिस्सा यह है कि शोनिंगन का सीधा दांत वाला हाथी लेट प्लीस्टोसीन काल के न्यूमार्क नॉर्ड माइटोकॉन्ड्रियल जीनोम के बेसल हिस्से में आता है। इससे यह वैज्ञानिक रूप से स्पष्ट होता है कि यह विशेष क्लेड मध्य प्लीस्टोसीन काल तक यूरोप में पूरी तरह से मौजूद था। यह खोज प्राचीन डीएनए अनुसंधान और मध्यकालीन जीव इतिहास को समझने की दिशा में एक बेहद अहम कदम है।",
+  "caption": "प्राचीन डीएनए अनुसंधान में बड़ी सफलता: मध्य प्लीस्टोसीन काल के शोनिंगन स्तनधारियों के माइटोकॉन्ड्रियल डीएनए ने खोले इतिहास के नए राज़। जानिए कैसे आधुनिक तकनीकों ने विलुप्त जीवों की आनुवंशिक कड़ियों को जोड़ा है। आपकी इस खोज पर क्या राय है? हमें कमेंट में बताएं।",
+  "hashtags": [
+    "#परचनडएनए",
+    "#ancientdna",
+    "#जववजञन",
+    "#biology",
+    "#वजञन",
+    "#science"
+  ],
+  "seo_keywords": [
+    "ancient dna",
+    "paleogenomics",
+    "mitochondrial dna",
+    "middle pleistocene",
+    "schöningen",
+    "mammalian genomes",
+    "प्राचीन डीएनए",
+    "जीनोम शोध"
+  ],
+  "source_notes": [
+    "Study on Deeply divergent mammalian mitogenomes from Middle Pleistocene Schöningen published in Current Biology, PMID 43227934."
+  ],
+  "source_urls": [
+    "https://pubmed.ncbi.nlm.nih.gov/43227934/"
+  ],
+  "visual_search_queries": [],
+  "science_branch_id": "interdisciplinary_emerging",
+  "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+  "science_subbranch": "प्राचीन डीएनए अनुसंधान",
+  "model_used": "gemini-3.5-flash-lite",
+  "narration_word_count": 249,
+  "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "verdict": "The script is factual, accurate, and completely supported by the supplied research regarding the Middle Pleistocene Schöningen paleogenomic study.",
+    "model_used": "gemini-3.5-flash-lite"
+  },
+  "topic_history_recorded": true
+}
