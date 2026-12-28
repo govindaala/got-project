@@ -1,0 +1,79 @@
+{
+  "result": {
+    "visual_style": "clean 3D educational infographic style, matte surfaces, restrained scientific palette, isometric diagrams, soft even lighting, vertical 9:16 framing, no text or overlays",
+    "continuity_guide": "Maintain consistent visual identity with matte chemical apparatus, clean blue and amber color grading, crisp 3D rendering, and uniform vertical 9:16 aspect ratio across all shots.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "S01_SH01",
+        "image_prompt": "Vertical 9:16 composition depicting a dual-chamber scientific split frame against a clean laboratory backdrop. The left section displays a matte grey tray filled with sorted colorful waste polyolefin plastic fragments under soft, even overhead lighting. The right section shows a clear glass laboratory beaker containing dark viscous crude oil residue transitioning into a bright amber liquid fuel. The camera maintains a stable medium shot with a slow, smooth push-in movement toward the center divider. The palette consists of restrained blues, matte greys, and warm amber tones, rendered in a clean 3D illustrative style without any text or symbols."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "S01_SH02",
+        "image_prompt": "Vertical 9:16 composition showing a modern chemical synthesis laboratory workstation viewed from a straight-on eye-level medium angle. A matte steel workbench holds clean glassware and modular reactor components, illuminated by diffuse, even overhead strip lighting. In the midground, a researcher wearing white safety gear observes a digital display screen. The background features neat rows of shelving with chemical containers under a restrained, neutral color palette with matte surfaces. The camera executes a gentle, slow pan to the right, presenting a clean 3D educational scene completely free of letters, numbers, or labels."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "S02_SH01",
+        "image_prompt": "Vertical 9:16 extreme close-up macro view of shredded waste polyolefin plastic raw materials neatly sorted inside a matte white laboratory sorting tray. The foreground features thin translucent LDPE film shreds, rigid HDPE bottle fragments, and clear PP container flakes under bright, even macro ring lighting. The background shows a shallow depth of field fading into a neutral grey surface. The color palette is clean and restrained with natural plastic hues. The camera performs a slow, continuous macro slide across the textured polymer pieces, maintaining a sharp focus and crisp 3D illustrative detail without any text."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "S02_SH02",
+        "image_prompt": "Vertical 9:16 top-down high-angle shot capturing a thick, dark viscous petroleum atmospheric residue heavy oil being poured from a matte glass container into a stainless steel chemical blending vessel containing multicolored plastic waste fragments. The foreground and midground focus on the viscous heavy oil cascading smoothly onto the polymer pieces under even, shadowless laboratory lighting. The background consists of a clean matte laboratory workbench. The color palette uses deep browns, dark greys, and muted plastic colors. The camera executes a slow-motion downward tracking movement, maintaining a clear 3D illustrative perspective without any text or icons."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "S03_SH01",
+        "image_prompt": "Vertical 9:16 microscopic close-up view of nickel-molybdenum catalyst extrudate pellets used for hydrocracking. The foreground displays porous cylindrical metal-oxide pellets with detailed surface micro-textures under even, diffuse scientific illumination. The midground and background reveal intricate internal pore structures and active catalytic sites in a clean 3D rendering style. The palette utilizes metallic greys, soft blues, and matte charcoal tones. The camera executes a slow, steady zoom-in toward the central pore channel, maintaining absolute clarity and strict adherence to the vertical 9:16 framing without any text, labels, or watermarks."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "S03_SH02",
+        "image_prompt": "Vertical 9:16 medium shot of a high-pressure autoclave hydrocracking reactor chamber positioned upright in a modern laboratory setting. The foreground shows the robust steel reactor body with smooth matte metallic finishes, illuminated by even ambient studio lights. The midground features clean piping connections and a simple digital status display panel showing thermal and pressure parameters. The background is a minimalist, out-of-focus laboratory wall with a restrained grey and blue palette. The camera executes a smooth vertical tilt down from the upper gauge area to the glowing lower heating jacket, maintaining vertical 9:16 framing without text."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "S04_SH01",
+        "image_prompt": "Vertical 9:16 isometric 3D molecular animation shot displaying a long polymer carbon chain interacting with a NiMo catalyst active site surface. The foreground features a structured array of catalytic metal atoms rendered in matte spheres, while the midground shows a long carbon backbone bending and cleaving under chemical stress. The background is a clean, uniform neutral gradient with soft, even illumination. The color palette is strictly restrained to muted blues, greys, and carbon blacks. The camera tracks smoothly alongside the moving molecular fragments, providing a clear educational visualization without any text or symbols."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "S04_SH02",
+        "image_prompt": "Vertical 9:16 close-up 3D molecular animation showing hydrogen atoms bonding with hydrocarbon radicals to form short-chain liquid fuel molecules. The foreground and midground feature spherical atomic representations of hydrogen and carbon combining into stable, compact structures under clean, even educational lighting. The background is a solid matte grey surface with a shallow depth of field. The palette consists of distinct, restrained atomic colors with matte finishes. The camera performs a smooth, continuous 360-degree rotation around the newly formed liquid fuel molecule, maintaining a strict vertical 9:16 framing without any text or labels."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "S05_SH01",
+        "image_prompt": "Vertical 9:16 clean isometric educational infographic shot depicting conversion rate metrics for plastic feedstocks. The foreground and midground feature three distinct matte 3D vertical pillars representing LDPE, HDPE, and PP, each rising uniformly to full height under even, soft studio lighting against a neutral grey background. The color palette utilizes matte blues, teals, and soft greys. The camera performs a slow upward tracking movement along the pillars, emphasizing complete volumetric fill in a polished 3D educational style without any numbers, text, percentage symbols, or UI elements."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "S05_SH02",
+        "image_prompt": "Vertical 9:16 3D animated molecular reaction mechanism illustrating carbenium ion intermediates reacting with complex heavy oil asphaltene molecules. The foreground and midground display intricate organic ring structures and charged intermediate species interacting and splitting apart under clean, shadowless educational lighting against a neutral matte background. The color palette uses restrained amber, grey, and blue tones with matte surfaces. The camera executes a slow zoom-out to capture the synergistic molecular breakdown comprehensively, maintaining vertical 9:16 framing without any text or overlays."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "S06_SH01",
+        "image_prompt": "Vertical 9:16 medium shot of a graduated laboratory glass flask being filled with a clear, distilled amber liquid fuel. The foreground and midground highlight the rising liquid level inside the precise volumetric glassware, illuminated by even, soft laboratory lighting. The background is a clean, minimalist workstation with matte surfaces and a restrained blue-grey palette. The camera executes a slow vertical tilt up, tracking the rising liquid meniscus precisely, rendered in a crisp 3D educational style without any numbers, text, or watermarks."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "S06_SH02",
+        "image_prompt": "Vertical 9:16 close-up educational comparison shot focusing on the bottom of a chemical beaker resting on a matte laboratory surface. The foreground displays a tiny layer of solid residue coke accounting for a minimal fraction, contrasted with the vast volume of clear liquid above, lit by clean, even overhead illumination. The background is a neutral grey wall with a restrained color palette of dark charcoals and amber highlights. The camera performs a slow, subtle push-in toward the solid residue deposit, maintaining a clean 3D illustrative perspective without any text, labels, or icons."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "S07_SH01",
+        "image_prompt": "Vertical 9:16 wide aerial cinematic shot of a modern chemical oil refinery facility integrated with circular economy conceptual pathways. The foreground and midground display clean industrial distillation towers, piping networks, and storage tanks under soft, even overcast daylight. The background features rolling green hills under a calm, neutral sky with a restrained industrial color palette of matte silvers, greys, and muted blues. The camera executes a slow, steady rising drone push-forward movement, capturing the large-scale facility in a clean 3D illustrative style without any text, logos, or UI elements."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "S07_SH02",
+        "image_prompt": "Vertical 9:16 medium tracking shot of a commercial vehicle refueling at a clean, modern energy station. The foreground shows the matte fuel dispenser unit and sleek vehicle body lines under even, diffuse architectural lighting. The midground features clean structural pillars and smooth pavement surfaces. The background presents a minimalist urban green energy landscape with a restrained palette of matte whites, greys, and soft greens. The camera performs a slow, smooth tracking movement ending on a centralized composition, rendered in clean 3D illustrative style without any text, signs, or watermarks."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
