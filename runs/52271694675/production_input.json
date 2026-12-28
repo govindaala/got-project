@@ -1,0 +1,1353 @@
+{
+  "script": {
+    "topic": "प्लास्टिक कचरे और भारी तेल का हाइड्रोक्रैकिंग अपसाइक्लिंग",
+    "title": "प्लास्टिक कचरे और भारी तेल से बनेगा स्वच्छ तरल ईंधन: नई खोज",
+    "narration": "क्या आपको पता है कि प्लास्टिक कचरे और कच्चे तेल के भारी अवशेषों को मिलाकर उच्च गुणवत्ता वाला तरल ईंधन बनाया जा सकता है? हाल ही में हुए एक वैज्ञानिक शोध में रसायन शास्त्रियों ने बेकार फेंके गए प्लास्टिक और भारी तेल के सह-हाइड्रोक्रैकिंग की एक अनोखी प्रक्रिया विकसित की है। इस अध्ययन में वैज्ञानिकों ने कम और उच्च घनत्व वाले पॉलीथीन तथा पॉलीप्रोपाइलीन जैसे प्लास्टिक कचरे को वायुमंडलीय अवशेष यानी भारी तेल के साथ मिलाया। इस मिश्रण को उत्प्रेरक यानी निकल-मॉलिब्डेनम के ऊपर चार सौ चालीस डिग्री सेल्सियस तापमान और चार मेगापास्कल हाइड्रोजन दबाव पर गर्म किया गया। इस प्रक्रिया में निकल-मॉलिब्डेनम उत्प्रेरक ने प्लास्टिक के अणुओं को पूरी तरह से तोड़ा और हाइड्रोजन जोड़कर उन्हें सरल तरल यौगिकों में बदल दिया। शोध के परिणामों से पता चला कि प्लास्टिक कचरे की रूपांतरण दर शत-प्रतिशत रही। इसके साथ ही प्लास्टिक से बने अस्थाई कार्बोकेशन मध्यवर्ती अणुओं ने भारी तेल के जटिल बड़े अणुओं को तोड़ने में मदद की। इससे कुल उत्पाद में तरल ईंधन की मात्रा पचहत्तर दशमलव एक प्रतिशत तक पहुँच गई, जबकि ठोस कचरा घटकर केवल तीन प्रतिशत रह गया। यह तकनीक न केवल प्लास्टिक प्रदूषण की गंभीर समस्या से निपटने का एक प्रभावी मार्ग प्रस्तुत करती है, बल्कि रिफाइनरी के भारी अवशेषों को उपयोगी ईंधन में बदलकर ऊर्जा सुरक्षा में भी योगदान दे सकती है। वैज्ञानिकों का मानना है कि यह नया तरीका औद्योगिक स्तर पर रिसाइकलिंग प्रक्रिया को अधिक टिकाऊ और आर्थिक रूप से व्यावहारिक बना सकता है।",
+    "caption": "प्लास्टिक कचरे और रिफाइनरी के भारी तेल से तरल ईंधन बनाने की नई हाइड्रोक्रैकिंग तकनीक विकसित की गई है! इस वैज्ञानिक खोज से पचहत्तर प्रतिशत से अधिक तरल उत्पाद हासिल हुआ है। क्या आपको लगता है कि यह तकनीक प्लास्टिक प्रदूषण की समस्या को हमेशा के लिए खत्म कर सकती है? अपनी राय कमेंट में साझा करें।",
+    "hashtags": [
+      "#पलसटककचर",
+      "#ईधनतकनक",
+      "#रसयनवजञन",
+      "#परयवरणवजञन",
+      "#सइसनयज",
+      "#WasteToEnergy",
+      "#PlasticRecycling"
+    ],
+    "seo_keywords": [
+      "प्लास्टिक कचरा रिसाइकलिंग",
+      "हाइड्रोक्रैकिंग तकनीक",
+      "तरल ईंधन उत्पादन",
+      "रसायन अभियांत्रिकी",
+      "पर्यावरण तकनीक",
+      "प्लास्टिक प्रदूषण समाधान"
+    ],
+    "source_notes": "यह शोध ChemSusChem पत्रिका में प्रकाशित हुआ है, जिसमें NiMo/Al2O3 उत्प्रेरक की उपस्थिति में प्लास्टिक कचरे (LDPE, HDPE, PP) और वायुमंडलीय अवशेष (AR) के सह-हाइड्रोक्रैकिंग से 75.1% तरल ईंधन उत्पाद और 100% प्लास्टिक रूपांतरण प्राप्त किया गया।",
+    "source_urls": [
+      "https://doi.org/10.1002/cssc.71314"
+    ],
+    "visual_search_queries": [],
+    "science_branch_id": "engineering_technology",
+    "science_branch": "अभियांत्रिकी एवं प्रौद्योगिकी",
+    "science_subbranch": "रासायनिक अभियांत्रिकी",
+    "model_used": "gemini-3.5-flash",
+    "narration_word_count": 243,
+    "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "verdict": "The script, title, and caption are factually consistent with the provided research paper, accurately representing the cohydrocracking process of polyolefin waste and atmospheric residue, catalyst details, and experimental yields without overstating uncertainty.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_recorded": true,
+    "visual_plan": {
+      "title": "प्लास्टिक कचरे और भारी तेल से बनेगा स्वच्छ तरल ईंधन: नई खोज",
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "क्या आपको पता है कि प्लास्टिक कचरे और कच्चे तेल के भारी अवशेषों को मिलाकर उच्च गुणवत्ता वाला तरल ईंधन बनाया जा सकता है? हाल ही में हुए एक वैज्ञानिक शोध में रसायन शास्त्रियों ने बेकार फेंके गए प्लास्टिक और भारी तेल के सह-हाइड्रोक्रैकिंग की एक अनोखी प्रक्रिया विकसित की है।",
+          "article_screenshot_collage": {
+            "header_title": "Synergistic Hydrocracking of Waste Polyolefins and Atmospheric Residue Over NiMo/Al2O3 Catalysts",
+            "journal_name": "ChemSusChem",
+            "doi": "https://doi.org/10.1002/cssc.71314",
+            "highlighted_text": "Cohydrocracking of waste plastics and atmospheric residue offers an attractive pathway for upcycling polyolefin waste."
+          },
+          "shots": [
+            {
+              "shot_id": "S01_SH01",
+              "script_text": "क्या आपको पता है कि प्लास्टिक कचरे और कच्चे तेल के भारी अवशेषों को मिलाकर उच्च गुणवत्ता वाला तरल ईंधन बनाया जा सकता है?",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "Split screen cinematic shot: Left side shows discarded plastic waste piles, right side shows dark heavy crude oil residue transforming into bright clear liquid fuel in a glass beaker.",
+              "search_queries": [
+                "plastic waste pile closeup video",
+                "heavy crude oil residue laboratory",
+                "clean liquid fuel glass beaker"
+              ],
+              "preferred_sources": [
+                "Pexels",
+                "Shutterstock",
+                "Envato"
+              ],
+              "fallback_queries": [
+                "plastic recycling waste stock footage",
+                "petroleum refinery crude oil sample"
+              ],
+              "motion": "slow push-in zoom with glowing energy transfer transition across split screen",
+              "overlay_text": "Plastic Waste + Heavy Crude Oil = Clean Fuel",
+              "illustrative": true,
+              "image_prompt": "Vertical 9:16 composition depicting a dual-chamber scientific split frame against a clean laboratory backdrop. The left section displays a matte grey tray filled with sorted colorful waste polyolefin plastic fragments under soft, even overhead lighting. The right section shows a clear glass laboratory beaker containing dark viscous crude oil residue transitioning into a bright amber liquid fuel. The camera maintains a stable medium shot with a slow, smooth push-in movement toward the center divider. The palette consists of restrained blues, matte greys, and warm amber tones, rendered in a clean 3D illustrative style without any text or symbols. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "S01_SH02",
+              "script_text": "हाल ही में हुए एक वैज्ञानिक शोध में रसायन शास्त्रियों ने बेकार फेंके गए प्लास्टिक और भारी तेल के सह-हाइड्रोक्रैकिंग की एक अनोखी प्रक्रिया विकसित की है।",
+              "duration_seconds": 7.0,
+              "asset_type": "image",
+              "visual_description": "Scientific journal ChemSusChem article header overlay with chemists working inside a modern chemical synthesis laboratory.",
+              "search_queries": [
+                "chemistry lab research scientists",
+                "chemical engineering laboratory experiment",
+                "journal article research abstract slide"
+              ],
+              "preferred_sources": [
+                "Unsplash",
+                "Getty Images"
+              ],
+              "fallback_queries": [
+                "scientists working with reactor lab",
+                "chemistry research lab glass beaker"
+              ],
+              "motion": "gentle pan right with graphic text reveal",
+              "overlay_text": "Co-Hydrocracking Upcycling Discovery",
+              "illustrative": false,
+              "image_prompt": "Vertical 9:16 composition showing a modern chemical synthesis laboratory workstation viewed from a straight-on eye-level medium angle. A matte steel workbench holds clean glassware and modular reactor components, illuminated by diffuse, even overhead strip lighting. In the midground, a researcher wearing white safety gear observes a digital display screen. The background features neat rows of shelving with chemical containers under a restrained, neutral color palette with matte surfaces. The camera executes a gentle, slow pan to the right, presenting a clean 3D educational scene completely free of letters, numbers, or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "plastic waste pile closeup video",
+          "alternate_search_queries": [
+            "heavy crude oil residue laboratory",
+            "clean liquid fuel glass beaker"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "इस अध्ययन में वैज्ञानिकों ने कम और उच्च घनत्व वाले पॉलीथीन तथा पॉलीप्रोपाइलीन जैसे प्लास्टिक कचरे को वायुमंडलीय अवशेष यानी भारी तेल के साथ मिलाया।",
+          "article_screenshot_collage": {
+            "header_title": "Synergistic Hydrocracking of Waste Polyolefins and Atmospheric Residue Over NiMo/Al2O3 Catalysts",
+            "journal_name": "ChemSusChem",
+            "doi": "https://doi.org/10.1002/cssc.71314",
+            "highlighted_text": "polyolefin waste, including low and high-density polyethylene (LDPE, HDPE) and polypropylene (PP), with AR"
+          },
+          "shots": [
+            {
+              "shot_id": "S02_SH01",
+              "script_text": "इस अध्ययन में वैज्ञानिकों ने कम और उच्च घनत्व वाले पॉलीथीन तथा पॉलीप्रोपाइलीन जैसे प्लास्टिक कचरे को",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Macro shot of shredded plastic raw materials: LDPE thin films, HDPE bottle fragments, and PP containers sorted in scientific trays.",
+              "search_queries": [
+                "shredded plastic pellets LDPE HDPE PP",
+                "sorted plastic waste raw material lab",
+                "recycling plastic granules macro shot"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pexels"
+              ],
+              "fallback_queries": [
+                "plastic polymer flakes close up",
+                "recycling plastic polymers macro"
+              ],
+              "motion": "extreme close-up macro slide",
+              "overlay_text": "Waste Polyolefins: LDPE, HDPE, PP",
+              "illustrative": false,
+              "image_prompt": "Vertical 9:16 extreme close-up macro view of shredded waste polyolefin plastic raw materials neatly sorted inside a matte white laboratory sorting tray. The foreground features thin translucent LDPE film shreds, rigid HDPE bottle fragments, and clear PP container flakes under bright, even macro ring lighting. The background shows a shallow depth of field fading into a neutral grey surface. The color palette is clean and restrained with natural plastic hues. The camera performs a slow, continuous macro slide across the textured polymer pieces, maintaining a sharp focus and crisp 3D illustrative detail without any text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "S02_SH02",
+              "script_text": "वायुमंडलीय अवशेष यानी भारी तेल के साथ मिलाया।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Thick viscous dark petroleum atmospheric residue (AR) heavy oil poured and mixed into a chemical blending vessel containing plastic fragments.",
+              "search_queries": [
+                "viscous heavy oil pouring laboratory",
+                "petroleum atmospheric residue mixing",
+                "heavy oil sludge laboratory vessel"
+              ],
+              "preferred_sources": [
+                "Adobe Stock",
+                "Envato Elements"
+              ],
+              "fallback_queries": [
+                "thick black oil pouring close up",
+                "refinery heavy residue oil"
+              ],
+              "motion": "top-down slow motion pour",
+              "overlay_text": "Atmospheric Residue (Heavy Oil)",
+              "illustrative": false,
+              "image_prompt": "Vertical 9:16 top-down high-angle shot capturing a thick, dark viscous petroleum atmospheric residue heavy oil being poured from a matte glass container into a stainless steel chemical blending vessel containing multicolored plastic waste fragments. The foreground and midground focus on the viscous heavy oil cascading smoothly onto the polymer pieces under even, shadowless laboratory lighting. The background consists of a clean matte laboratory workbench. The color palette uses deep browns, dark greys, and muted plastic colors. The camera executes a slow-motion downward tracking movement, maintaining a clear 3D illustrative perspective without any text or icons. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "shredded plastic pellets LDPE HDPE PP",
+          "alternate_search_queries": [
+            "sorted plastic waste raw material lab",
+            "recycling plastic granules macro shot"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "इस मिश्रण को उत्प्रेरक यानी निकल-मॉलिब्डेनम के ऊपर चार सौ चालीस डिग्री सेल्सियस तापमान और चार मेगापास्कल हाइड्रोजन दबाव पर गर्म किया गया।",
+          "article_screenshot_collage": {
+            "header_title": "Synergistic Hydrocracking of Waste Polyolefins and Atmospheric Residue Over NiMo/Al2O3 Catalysts",
+            "journal_name": "ChemSusChem",
+            "doi": "https://doi.org/10.1002/cssc.71314",
+            "highlighted_text": "over a sulfided NiMo/Al2O3 catalyst ... (440 °C, and 4 MPa H2)"
+          },
+          "shots": [
+            {
+              "shot_id": "S03_SH01",
+              "script_text": "इस मिश्रण को उत्प्रेरक यानी निकल-मॉलिब्डेनम के ऊपर",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Microscopic view of NiMo/Al2O3 catalyst extrudate pellets used for hydrocracking in chemical catalysis.",
+              "search_queries": [
+                "catalyst pellets chemical reactor",
+                "nickel molybdenum catalyst surface macro",
+                "industrial hydrocracking catalyst pellets"
+              ],
+              "preferred_sources": [
+                "Science Photo Library",
+                "Getty Images"
+              ],
+              "fallback_queries": [
+                "porous catalyst pellets close up",
+                "chemical catalyst grains"
+              ],
+              "motion": "slow zoom in to pore structure",
+              "overlay_text": "NiMo/Al2O3 Catalyst",
+              "illustrative": true,
+              "image_prompt": "Vertical 9:16 microscopic close-up view of nickel-molybdenum catalyst extrudate pellets used for hydrocracking. The foreground displays porous cylindrical metal-oxide pellets with detailed surface micro-textures under even, diffuse scientific illumination. The midground and background reveal intricate internal pore structures and active catalytic sites in a clean 3D rendering style. The palette utilizes metallic greys, soft blues, and matte charcoal tones. The camera executes a slow, steady zoom-in toward the central pore channel, maintaining absolute clarity and strict adherence to the vertical 9:16 framing without any text, labels, or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "S03_SH02",
+              "script_text": "चार सौ चालीस डिग्री सेल्सियस तापमान और चार मेगापास्कल हाइड्रोजन दबाव पर गर्म किया गया।",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "High-pressure autoclave hydrocracking reactor chamber with digital temperature gauge rising to 440°C and pressure readout showing 4 MPa H2.",
+              "search_queries": [
+                "high pressure chemical reactor lab",
+                "autoclave high temperature display",
+                "hydrocracking reactor pressure vessel"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pexels"
+              ],
+              "fallback_queries": [
+                "laboratory heating reactor chamber",
+                "industrial pressure gauge glowing heat"
+              ],
+              "motion": "tilt down from digital display gauge to glowing hot reactor body",
+              "overlay_text": "440 °C | 4 MPa H2 Pressure",
+              "illustrative": true,
+              "image_prompt": "Vertical 9:16 medium shot of a high-pressure autoclave hydrocracking reactor chamber positioned upright in a modern laboratory setting. The foreground shows the robust steel reactor body with smooth matte metallic finishes, illuminated by even ambient studio lights. The midground features clean piping connections and a simple digital status display panel showing thermal and pressure parameters. The background is a minimalist, out-of-focus laboratory wall with a restrained grey and blue palette. The camera executes a smooth vertical tilt down from the upper gauge area to the glowing lower heating jacket, maintaining vertical 9:16 framing without text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "catalyst pellets chemical reactor",
+          "alternate_search_queries": [
+            "nickel molybdenum catalyst surface macro",
+            "industrial hydrocracking catalyst pellets"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "इस प्रक्रिया में निकल-मॉलिब्डेनम उत्प्रेरक ने प्लास्टिक के अणुओं को पूरी तरह से तोड़ा और हाइड्रोजन जोड़कर उन्हें सरल तरल यौगिकों में बदल दिया।",
+          "article_screenshot_collage": {
+            "header_title": "Synergistic Hydrocracking of Waste Polyolefins and Atmospheric Residue Over NiMo/Al2O3 Catalysts",
+            "journal_name": "ChemSusChem",
+            "doi": "https://doi.org/10.1002/cssc.71314",
+            "highlighted_text": "dual hydrogenation and cracking functions of NiMo/Al2O3"
+          },
+          "shots": [
+            {
+              "shot_id": "S04_SH01",
+              "script_text": "इस प्रक्रिया में निकल-मॉलिब्डेनम उत्प्रेरक ने प्लास्टिक के अणुओं को पूरी तरह से तोड़ा",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "3D molecular animation showing long polymer carbon chain being cleaved at the surface of NiMo catalyst active site.",
+              "search_queries": [
+                "3D molecular polymer chain breaking animation",
+                "hydrocracking chemical reaction molecular 3D",
+                "polymer bond cleavage catalyst animation"
+              ],
+              "preferred_sources": [
+                "Motion Array",
+                "Shutterstock 3D"
+              ],
+              "fallback_queries": [
+                "molecule breaking apart animation",
+                "chemical bond cleavage 3D model"
+              ],
+              "motion": "camera tracks moving carbon atom fragments",
+              "overlay_text": "Catalytic Polymer Cracking",
+              "illustrative": true,
+              "image_prompt": "Vertical 9:16 isometric 3D molecular animation shot displaying a long polymer carbon chain interacting with a NiMo catalyst active site surface. The foreground features a structured array of catalytic metal atoms rendered in matte spheres, while the midground shows a long carbon backbone bending and cleaving under chemical stress. The background is a clean, uniform neutral gradient with soft, even illumination. The color palette is strictly restrained to muted blues, greys, and carbon blacks. The camera tracks smoothly alongside the moving molecular fragments, providing a clear educational visualization without any text or symbols. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "S04_SH02",
+              "script_text": "और हाइड्रोजन जोड़कर उन्हें सरल तरल यौगिकों में बदल दिया।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "3D animation showing hydrogen atoms bonding with hydrocarbon radicals to form short-chain liquid fuel molecules.",
+              "search_queries": [
+                "hydrogenation process molecular animation",
+                "hydrocarbon liquid molecule synthesis 3d",
+                "chemical reaction hydrogen bonding animation"
+              ],
+              "preferred_sources": [
+                "Envato",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "molecule hydrogen bonding animation",
+                "liquid hydrocarbon molecular structure"
+              ],
+              "motion": "smooth rotation around formed liquid fuel molecule",
+              "overlay_text": "Hydrogenation -> Liquid Fuel",
+              "illustrative": true,
+              "image_prompt": "Vertical 9:16 close-up 3D molecular animation showing hydrogen atoms bonding with hydrocarbon radicals to form short-chain liquid fuel molecules. The foreground and midground feature spherical atomic representations of hydrogen and carbon combining into stable, compact structures under clean, even educational lighting. The background is a solid matte grey surface with a shallow depth of field. The palette consists of distinct, restrained atomic colors with matte finishes. The camera performs a smooth, continuous 360-degree rotation around the newly formed liquid fuel molecule, maintaining a strict vertical 9:16 framing without any text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "3D molecular polymer chain breaking animation",
+          "alternate_search_queries": [
+            "hydrocracking chemical reaction molecular 3D",
+            "polymer bond cleavage catalyst animation"
+          ]
+        },
+        {
+          "scene_no": 5,
+          "narration_excerpt": "शोध के परिणामों से पता चला कि प्लास्टिक कचरे की रूपांतरण दर शत-प्रतिशत रही। इसके साथ ही प्लास्टिक से बने अस्थाई कार्बोकेशन मध्यवर्ती अणुओं ने भारी तेल के जटिल बड़े अणुओं को तोड़ने में मदद की।",
+          "article_screenshot_collage": {
+            "header_title": "Synergistic Hydrocracking of Waste Polyolefins and Atmospheric Residue Over NiMo/Al2O3 Catalysts",
+            "journal_name": "ChemSusChem",
+            "doi": "https://doi.org/10.1002/cssc.71314",
+            "highlighted_text": "LDPE, HDPE, and PP achieving complete conversion ... Polyolefin-derived carbenium-ion fragments participated in coupling with heavy-oil molecules"
+          },
+          "shots": [
+            {
+              "shot_id": "S05_SH01",
+              "script_text": "शोध के परिणामों से पता चला कि प्लास्टिक कचरे की रूपांतरण दर शत-प्रतिशत रही।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Graphic infographic chart showing 100% complete conversion rate for LDPE, HDPE, and PP plastic feedstocks.",
+              "search_queries": [
+                "100 percent conversion rate infographic science",
+                "complete plastic conversion graph result",
+                "scientific experimental results bar chart"
+              ],
+              "preferred_sources": [
+                "Getty Images",
+                "Canva Pro"
+              ],
+              "fallback_queries": [
+                "100 percentage metric infographic",
+                "chemistry results chart slide"
+              ],
+              "motion": "counting counter animation 0% to 100%",
+              "overlay_text": "Plastic Waste Conversion: 100%",
+              "illustrative": true,
+              "image_prompt": "Vertical 9:16 clean isometric educational infographic shot depicting conversion rate metrics for plastic feedstocks. The foreground and midground feature three distinct matte 3D vertical pillars representing LDPE, HDPE, and PP, each rising uniformly to full height under even, soft studio lighting against a neutral grey background. The color palette utilizes matte blues, teals, and soft greys. The camera performs a slow upward tracking movement along the pillars, emphasizing complete volumetric fill in a polished 3D educational style without any numbers, text, percentage symbols, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "S05_SH02",
+              "script_text": "इसके साथ ही प्लास्टिक से बने अस्थाई कार्बोकेशन मध्यवर्ती अणुओं ने भारी तेल के जटिल बड़े अणुओं को तोड़ने में मदद की।",
+              "duration_seconds": 7.0,
+              "asset_type": "image",
+              "visual_description": "Animated reaction mechanism showing carbenium ion intermediates reacting with complex heavy oil asphaltene molecules to split them apart.",
+              "search_queries": [
+                "carbenium ion reaction mechanism animation",
+                "heavy oil molecule cleavage animation",
+                "synergistic chemical hydrocracking reaction"
+              ],
+              "preferred_sources": [
+                "Science Photo Library",
+                "Motion Array"
+              ],
+              "fallback_queries": [
+                "chemical synergy animation molecules",
+                "heavy crude oil molecular breakdown"
+              ],
+              "motion": "slow zoom out emphasizing synergistic molecular breakdown",
+              "overlay_text": "Carbenium Ion Intermediates -> Synergistic Cracking",
+              "illustrative": true,
+              "image_prompt": "Vertical 9:16 3D animated molecular reaction mechanism illustrating carbenium ion intermediates reacting with complex heavy oil asphaltene molecules. The foreground and midground display intricate organic ring structures and charged intermediate species interacting and splitting apart under clean, shadowless educational lighting against a neutral matte background. The color palette uses restrained amber, grey, and blue tones with matte surfaces. The camera executes a slow zoom-out to capture the synergistic molecular breakdown comprehensively, maintaining vertical 9:16 framing without any text or overlays. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "100 percent conversion rate infographic science",
+          "alternate_search_queries": [
+            "complete plastic conversion graph result",
+            "scientific experimental results bar chart"
+          ]
+        },
+        {
+          "scene_no": 6,
+          "narration_excerpt": "इससे कुल उत्पाद में तरल ईंधन की मात्रा पचहत्तर दशमलव एक प्रतिशत तक पहुँच गई, जबकि ठोस कचरा घटकर केवल तीन प्रतिशत रह गया।",
+          "article_screenshot_collage": {
+            "header_title": "Synergistic Hydrocracking of Waste Polyolefins and Atmospheric Residue Over NiMo/Al2O3 Catalysts",
+            "journal_name": "ChemSusChem",
+            "doi": "https://doi.org/10.1002/cssc.71314",
+            "highlighted_text": "liquid product yield reached 75.1%, with the lowest solid product yield of 3%"
+          },
+          "shots": [
+            {
+              "shot_id": "S06_SH01",
+              "script_text": "इससे कुल उत्पाद में तरल ईंधन की मात्रा पचहत्तर दशमलव एक प्रतिशत तक पहुँच गई,",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Graduated laboratory flask quickly filling up with clear distilled amber liquid fuel, highlighted with bright glowing metric text.",
+              "search_queries": [
+                "distillation flask filling clean liquid fuel",
+                "amber liquid biofuel yield laboratory",
+                "distillation reaction liquid drop collector"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pexels"
+              ],
+              "fallback_queries": [
+                "clean liquid fuel pouring lab glass",
+                "distillate liquid beaker filling"
+              ],
+              "motion": "tilt up following rising liquid level",
+              "overlay_text": "Liquid Fuel Yield: 75.1%",
+              "illustrative": false,
+              "image_prompt": "Vertical 9:16 medium shot of a graduated laboratory glass flask being filled with a clear, distilled amber liquid fuel. The foreground and midground highlight the rising liquid level inside the precise volumetric glassware, illuminated by even, soft laboratory lighting. The background is a clean, minimalist workstation with matte surfaces and a restrained blue-grey palette. The camera executes a slow vertical tilt up, tracking the rising liquid meniscus precisely, rendered in a crisp 3D educational style without any numbers, text, or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "S06_SH02",
+              "script_text": "जबकि ठोस कचरा घटकर केवल तीन प्रतिशत रह गया।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Comparison graphic showing minimal solid residue (coke/solid waste) remaining at the bottom of beaker (3%) versus high liquid fuel output.",
+              "search_queries": [
+                "minimal solid residue in beaker laboratory",
+                "solid waste 3 percent metric graphic",
+                "chemical residue waste analysis beaker"
+              ],
+              "preferred_sources": [
+                "Adobe Stock",
+                "Getty Images"
+              ],
+              "fallback_queries": [
+                "beaker bottom small residue solid",
+                "3 percentage waste icon infographic"
+              ],
+              "motion": "fade in highlight circle around tiny solid residue",
+              "overlay_text": "Solid Waste: Only 3%",
+              "illustrative": true,
+              "image_prompt": "Vertical 9:16 close-up educational comparison shot focusing on the bottom of a chemical beaker resting on a matte laboratory surface. The foreground displays a tiny layer of solid residue coke accounting for a minimal fraction, contrasted with the vast volume of clear liquid above, lit by clean, even overhead illumination. The background is a neutral grey wall with a restrained color palette of dark charcoals and amber highlights. The camera performs a slow, subtle push-in toward the solid residue deposit, maintaining a clean 3D illustrative perspective without any text, labels, or icons. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "distillation flask filling clean liquid fuel",
+          "alternate_search_queries": [
+            "amber liquid biofuel yield laboratory",
+            "distillation reaction liquid drop collector"
+          ]
+        },
+        {
+          "scene_no": 7,
+          "narration_excerpt": "यह तकनीक न केवल प्लास्टिक प्रदूषण की गंभीर समस्या से निपटने का एक प्रभावी मार्ग प्रस्तुत करती है, बल्कि रिफाइनरी के भारी अवशेषों को उपयोगी ईंधन में बदलकर ऊर्जा सुरक्षा में भी योगदान दे सकती है। वैज्ञानिकों का मानना है कि यह नया तरीका औद्योगिक स्तर पर रिसाइकलिंग प्रक्रिया को अधिक टिकाऊ और आर्थिक रूप से व्यावहारिक बना सकता है।",
+          "article_screenshot_collage": {
+            "header_title": "Synergistic Hydrocracking of Waste Polyolefins and Atmospheric Residue Over NiMo/Al2O3 Catalysts",
+            "journal_name": "ChemSusChem",
+            "doi": "https://doi.org/10.1002/cssc.71314",
+            "highlighted_text": "offers an attractive pathway for upcycling polyolefin waste."
+          },
+          "shots": [
+            {
+              "shot_id": "S07_SH01",
+              "script_text": "यह तकनीक न केवल प्लास्टिक प्रदूषण की गंभीर समस्या से निपटने का एक प्रभावी मार्ग प्रस्तुत करती है, बल्कि रिफाइनरी के भारी अवशेषों को उपयोगी ईंधन में बदलकर ऊर्जा सुरक्षा में भी योगदान दे सकती है।",
+              "duration_seconds": 9.0,
+              "asset_type": "image",
+              "visual_description": "Wide aerial cinematic shot of modern oil refinery combined with green circular economy overlay icons showing plastic bottles turning into transport energy.",
+              "search_queries": [
+                "modern oil refinery sunset aerial view",
+                "green refinery circular economy concept",
+                "sustainable fuel production plant aerial"
+              ],
+              "preferred_sources": [
+                "Pexels",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "petrochemical refinery drone video",
+                "circular economy energy transition plant"
+              ],
+              "motion": "slow rising drone push-forward",
+              "overlay_text": "Waste Upcycling & Energy Security",
+              "illustrative": false,
+              "image_prompt": "Vertical 9:16 wide aerial educational shot of a modern chemical oil refinery facility integrated with circular economy conceptual pathways. The foreground and midground display clean industrial distillation towers, piping networks, and storage tanks under soft, even overcast daylight. The background features rolling green hills under a calm, neutral sky with a restrained industrial color palette of matte silvers, greys, and muted blues. The camera executes a slow, steady rising drone push-forward movement, capturing the large-scale facility in a clean 3D illustrative style without any text, logos, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "S07_SH02",
+              "script_text": "वैज्ञानिकों का मानना है कि यह नया तरीका औद्योगिक स्तर पर रिसाइकलिंग प्रक्रिया को अधिक टिकाऊ और आर्थिक रूप से व्यावहारिक बना सकता है।",
+              "duration_seconds": 8.0,
+              "asset_type": "image",
+              "visual_description": "Commercial vehicle refueling at a futuristic clean energy station while a green recycle infinity loop animation glows on screen.",
+              "search_queries": [
+                "car refueling liquid fuel station",
+                "industrial plastic recycling facility interior",
+                "sustainable industrial chemical plant"
+              ],
+              "preferred_sources": [
+                "Envato",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "refueling clean fuel vehicle",
+                "industrial recycling factory modern"
+              ],
+              "motion": "slow tracking shot ending on glowing green circular arrows",
+              "overlay_text": "Sustainable & Economical Industrial Recycling",
+              "illustrative": false,
+              "image_prompt": "Vertical 9:16 medium tracking shot of a commercial vehicle refueling at a clean, modern energy station. The foreground shows the matte fuel dispenser unit and sleek vehicle body lines under even, diffuse architectural lighting. The midground features clean structural pillars and smooth pavement surfaces. The background presents a minimalist urban green energy landscape with a restrained palette of matte whites, greys, and soft greens. The camera performs a slow, smooth tracking movement ending on a centralized composition, rendered in clean 3D illustrative style without any text, signs, or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "modern oil refinery sunset aerial view",
+          "alternate_search_queries": [
+            "green refinery circular economy concept",
+            "sustainable fuel production plant aerial"
+          ]
+        }
+      ],
+      "image_search_queries": [
+        "chemistry lab research scientists",
+        "catalyst pellets chemical reactor",
+        "100 percent conversion rate infographic science",
+        "minimal solid residue in beaker laboratory"
+      ],
+      "video_search_queries": [
+        "plastic waste pile closeup video",
+        "shredded plastic pellets LDPE HDPE PP",
+        "viscous heavy oil pouring laboratory",
+        "high pressure chemical reactor lab",
+        "3D molecular polymer chain breaking animation",
+        "hydrogenation process molecular animation",
+        "carbenium ion reaction mechanism animation",
+        "distillation flask filling clean liquid fuel",
+        "modern oil refinery sunset aerial view",
+        "car refueling liquid fuel station"
+      ],
+      "fallback_search_queries": [],
+      "model_used": "gemini-3.5-flash",
+      "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Maintain consistent visual identity with matte chemical apparatus, clean blue and amber color grading, crisp 3D rendering, and uniform vertical 9:16 aspect ratio across all shots.",
+      "prompt_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "Conductive–deformable Ti3CNTx MXene/liquid-metal hybrid substrate for highly reversible zinc anodes | Applied Physics Letters | AIP Publishing",
+        "url": "https://pubs.aip.org/aip/apl/article-abstract/129/26/263902/3411166/Conductive-deformable-Ti3CNTx-MXene-liquid-metal?redirectedFrom=fulltext",
+        "published_date": "2026-12-28T00:00:00.000Z",
+        "text": "Conductive–deformable Ti3CNTx MXene/liquid-metal hybrid substrate for highly reversible zinc anodes | Applied Physics Letters | AIP Publishing\n\n Research Article| December 28 2026 \n\n# Conductive–deformable Ti<sub>3</sub>CNT<sub>x</sub> MXene/liquid-metal hybrid substrate for highly reversible zinc anodes Available to Purchase \n\nShenmiao Liu; \n\nGuangxi Key Laboratory of Electrochemical Energy Materials, Center on Nanoenergy Research, School of Physics Science and Technology, Guangxi University\n\n, Nanning 530004, \n\nYutong Sun\n\n 0009-0006-3485-9202 \n\n (Data curation, Investigation, Methodology, Writing – original draft) \n\nGuangxi Key Laboratory of Electrochemical Energy Materials, Center on Nanoenergy Research, School of Physics Science and Technology, Guangxi University\n\nGe Gao; \n\nGuangxi Key Laboratory of Electrochemical Energy Materials, Center on Nanoenergy Research, School of Physics Science and Technology, Guangxi University\n\n, Nanning 530004, \n\nYubing Li Corresponding Author \n\n 0009-0001-2185-6954 \n\n Yubing Li <sup>b)</sup> (Resources, Writing – original draft) \n\nGuangxi Key Laboratory of Electrochemical Energy Materials, Center on Nanoenergy Research, School of Physics Science and Technology, Guangxi University\n\n, Nanning 530004, \n\nChina\n\nb) Authors to whom correspondence should be addressed: yubingli054@163.com (mailto:yubingli054@163.com); 19502998852@163.com (mailto:19502998852@163.com); and skxu@gxu.edu.cn (mailto:skxu@gxu.edu.cn)\n\nHaifu Huang\n\n 0000-0002-9588-1968 \n\nPeng Wang Corresponding Author ; \n\nb) Authors to whom correspondence should be addressed: yubingli0"
+      },
+      {
+        "title": "Dynamic Janus Network Stabilizes Electrode/Electrolyte Interfaces for Highly Durable Aqueous Zinc-Ion Batteries | Journal of the American Chemical Society | ACS Publications",
+        "url": "https://pubs.acs.org/jacsat/article/doi/10.1021/jacs.6c24694/5498084/Dynamic-Janus-Network-Stabilizes-Electrode",
+        "published_date": "2026-12-22T00:00:00.000Z",
+        "text": "Dynamic Janus Network Stabilizes Electrode/Electrolyte Interfaces for Highly Durable Aqueous Zinc-Ion Batteries | Journal of the American Chemical Society | ACS Publications\n\n Article| December 22, 2026 \n\n# Dynamic Janus Network Stabilizes Electrode/Electrolyte Interfaces for Highly Durable Aqueous Zinc-Ion Batteries \n\nZimin Yang; \n\n Zimin Yang \n\nFujian Institute of Research on the Structure of Matter, Chinese Academy of Sciences\n\n, Fuzhou, Fujian 350002, \n\nFujian College\n\nUniversity of Chinese Academy of Sciences\n\n, Fuzhou 350002, \n\nUniversity of Chinese Academy of Sciences\n\n, Beijing 100049, \n\nSiting Deng; \n\nJianwei Li; \n\nKey Laboratory of Comprehensive and Highly Efficient Utilization of Salt Lake Resources, Qinghai Province Key Laboratory of Resources and Chemistry of Salt Lakes\n\nQinghai Institute of Salt Lakes, Chinese Academy of Sciences\n\n, Xining, Qinghai 810008, \n\nZhufeng Hou; \n\n, Fuzhou, Fujian 350002, \n\nYilun Sun; \n\nHan Xiao; \n\nChunsen Li; \n\nHaobo Dong; \n\n, Panyu District, Guangzhou 511442, \n\nPengyang Hu; \n\nHuanxin Li; \n\nGuanjie He; \n\nZhengxiao Guo; \n\nGuoliang Chai*\n\n* Email: g.chai@fjirsm.ac.cn.\n\n * Email: g.chai@fjirsm.ac.cn. \n\nCOI Statement: The authors declare no competing financial interest.\n\n Publisher: American Chemical Society \n\n Received: November 23, 2026 Revision Received: December 05, 2026 Accepted: December 14, 2026 Published Online: December 22, 2026 \n\n© 2026 The Authors. Published by American Chemical Society This publication is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License.\n\nJournal American Che"
+      },
+      {
+        "title": "Synergistic Hydrocracking of Waste Polyolefins and Atmospheric Residue Over NiMo/Al 2 O 3 Catalysts",
+        "url": "https://doi.org/10.1002/cssc.71314",
+        "published_date": "2026-12-28T00:00:00.000Z",
+        "text": "# Synergistic Hydrocracking of Waste Polyolefins and Atmospheric Residue Over NiMo/Al 2 O 3 Catalysts\n\nChemSusChem. Published: 2026-12-28. 0 citations.\n\n## Identifiers\n\n- DOI: https://doi.org/10.1002/cssc.71314\n- PMID: 43181453\n\n## Abstract\n\nCohydrocracking of waste plastics and atmospheric residue (AR) offers an attractive pathway for upcycling polyolefin waste. Herein, the synergistic hydrocracking of polyolefin waste, including low and high-density polyethylene (LDPE, HDPE) and polypropylene (PP), with AR was systematically investigated over a sulfided NiMo/Al2O3 catalyst. The polyolefin feedstocks exhibited high conversion, with LDPE, HDPE, and PP achieving complete conversion during cohydrocracking with AR, owing to the dual hydrogenation and cracking functions of NiMo/Al2O3. Polyolefin-derived reactive intermediates further promoted the conversion of AR macromolecules, accompanied by increased hydrogen consumption. Furthermore, the molecular-level synergistic hydrocracking pathway was elucidated based on a combined analysis of the saturate, aromatic, resin, and C7-asphaltene (SARA) fractions of the cohydrocracking products. Polyolefin-derived carbenium-ion fragments, particularly those generated from PP, participated in coupling with heavy-oil molecules, promoting alkyl side-chain cleavage and increasing the branching degree of the resulting products. Under optimized conditions within the investigated ranges (40 wt% plastics with an LDPE:HDPE:PP mass ratio of 1:2:1, 440 °C, and 4 MPa H2), the liquid product yield reached 75.1%, with the lowest solid product yield of 3"
+      },
+      {
+        "title": "Supramolecular Anion Recognition Coupled With Solvation Topology Enables Self‐Healing Sulfide‐Based Solid‐State Lithium Metal Batteries",
+        "url": "https://doi.org/10.1002/anie.6833307",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "# Supramolecular Anion Recognition Coupled With Solvation Topology Enables Self‐Healing Sulfide‐Based Solid‐State Lithium Metal Batteries\n\nAngewandte Chemie International Edition. Published: 2026-12-23. 0 citations.\n\n## Identifiers\n\n- DOI: https://doi.org/10.1002/anie.6833307\n- PMID: 43234752\n\n## Abstract\n\nThe interfacial instability of sulfide-based solid-state lithium metal batteries arises from the coupled challenges. Here we propose a supramolecular anion recognition and solvation topology coupling strategy to construct a hierarchical ternary composite electrolyte composed of a rigid Li6PS5Cl framework, a flexible calix@PANI supramolecular anion sieve, and a TTE/DME localized high-concentration electrolyte. The calix@PANI fills the LPSC voids and acts as a supramolecular anion sieve. It selectively recognizes DFOB- and TFSI- through its cavity, ultimately forming a transport bridge that is highly selective for Li+. As a weakly coordinating diluent, TTE weakens the solvation coordination of DME toward Li+, driving the reconstruction from solvent-separated ion pairs to anion-dominated ionic aggregates. The enriched DFOB- generates boron-centered active species at the interface, triggering in situ free radical polymerization and constructing a boron-rich cross-linked network. This interphase, synergizing with the dynamic coordination of the flexible supramolecular bridge, imparts self-healing capability to the system. The resulting electrolyte achieves an ionic conductivity of 1.009 × 10-3 S cm-1. Symmetric cells cycle stably for over 14 000 h, and full cells retain 94.4% "
+      },
+      {
+        "title": "Potential-Responsive Electric Double Layers through Coupled Ion Transport and Interfacial Organization in Lithium–Metal Batteries",
+        "url": "https://doi.org/10.1021/jacs.6c17573",
+        "published_date": "2026-12-22T00:00:00.000Z",
+        "text": "# Potential-Responsive Electric Double Layers through Coupled Ion Transport and Interfacial Organization in Lithium–Metal Batteries\n\nJournal of the American Chemical Society. Published: 2026-12-22. 0 citations.\n\n## Identifiers\n\n- DOI: https://doi.org/10.1021/jacs.6c17573\n- PMID: 43226004\n\n## Abstract\n\nThe pursuit of high-energy-density batteries requires coupling lithium metal with high-voltage positive electrodes, yet their strongly reducing and oxidizing interfaces impose conflicting requirements on electrolyte chemistry. In conventional carbonate electrolytes, passive ion redistribution during electrode polarization can leave the electric double layer (EDL) dominated by solvent and progressively depleted of interphase-forming anions, thereby favoring unstable solvent-derived interphases. Here, we use the multivalent Lewis-acidic In3+ as a multiscale EDL regulator to convert this passive response into a potential-responsive, multiscale anionic interfacial reconstruction. Preferential interfacial accumulation of the multiscale EDL regulator promotes functional-anion organization within the compact region, whereas In3+-induced partial ring-opening polymerization of propylene carbonate restricts long-range free-anion migration while preserving Li+-coupled transport through the diffuse region. The coordinated regulation of compact-region adsorption and diffuse-region transport establishes an EDL that reversibly reconstructs with electrode polarization while sustaining anionic availability near the reaction interface. The resulting EDL chemistry forms an inorganic-rich solid-e"
+      },
+      {
+        "title": "Engineering Reaction-Derived Cathode Interphases for Thermally Resilient Sodium–Sulfur Batteries",
+        "url": "https://doi.org/10.1021/jacs.6c17796",
+        "published_date": "2026-12-22T00:00:00.000Z",
+        "text": "# Engineering Reaction-Derived Cathode Interphases for Thermally Resilient Sodium–Sulfur Batteries\n\nJournal of the American Chemical Society. Published: 2026-12-22. 0 citations.\n\n## Identifiers\n\n- DOI: https://doi.org/10.1021/jacs.6c17796\n- PMID: 43224870\n\n## Abstract\n\nThe cathode-electrolyte interphase (CEI) is critical for reducing parasitic side reactions in advanced battery systems. However, constructing a robust CEI under elevated thermal stress remains a formidable challenge. This is particularly acute in sodium-sulfur batteries due to severe temperature-accelerated polysulfide dissolution. Here, we harness the inherent reactivity of polysulfides with electrophilic electrolyte molecules to generate in situ a thermally stable CEI. We reveal that the molecular structure of these additives dictates both the reaction kinetics and pathways, which in turn govern the structural and thermal stability of the resulting interphase. Through a kinetically slower, but multipathway, reaction incorporating both nucleophilic ring-opening and radical-driven double-bond polymerization, our engineered electrolyte generates a thin and organic-dominated CEI layer. This polymeric network provides exceptional spatial confinement of polysulfides without sacrificing facile Na+ transport kinetics. As a result, the reaction-driven interphase surpasses traditional inorganic-rich passivation, enabling highly reversible, long-term cycling at temperatures up to 60 °C and effectively mitigating self-discharge during extensive calendar aging at 45 °C. Integrating machine-learning-guided molecular desi"
+      },
+      {
+        "title": "New Imaging Technique Reveals What Happens When Materials Capture CO2",
+        "url": "https://scitechdaily.com/new-imaging-technique-reveals-what-happens-when-materials-capture-co2/",
+        "published_date": "2026-12-27T17:26:22.000Z",
+        "text": "New Imaging Technique Reveals What Happens When Materials Capture CO2\n\n# New Imaging Technique Reveals What Happens When Materials Capture CO2\n\nBy Dalian Institute of Chemical Physics, Chinese Academy Sciences December 27, 2026 1 Comment 4 Mins Read\n\nIllustration of a three-dimensional electron diffraction (3D ED) technique that reveals how zeolites undergo atomic-scale structural changes during carbon dioxide adsorption. Credit: DICP\n\nScientists have developed a powerful new technique that reveals how porous materials change at the atomic level as they absorb gases.\n\nTwo porous materials can absorb carbon dioxide in nearly identical ways while undergoing dramatically different changes at the atomic level. Some maintain their original structure, while others deform or even repair partially broken frameworks as gas molecules enter their pores. These differences have largely remained hidden from conventional experimental techniques.\n\nResearchers have now developed a method that exposes these microscopic changes using three-dimensional electron diffraction (3D ED). The approach allows scientists to determine where gas molecules accumulate, how ions move within crystalline materials, and how their internal structures respond to changes in gas pressure.\n\nThe study, published in Science, was led by Associate Professor Nana Yan and Professors Peng Guo and Zhongmin Liu of the Dalian Institute of Chemical Physics (DICP) of the Chinese Academy of Sciences (CAS).\n\n#### Looking Beyond Conventional Gas Adsorption Measurements\n\nZeolites are crystalline materials containing microscopic po"
+      }
+    ],
+    "excluded_recent_topics": [
+      "सुपरकंडक्टर ने तोड़ा तापमान का रिकॉर्ड | physics | https://www.nature.com/articles/s41586-026-11437-z | https://www.nature.com/articles/d41586-026-04102-y",
+      "बन्नू क्षुद्रग्रह के नमूनों में मिले जीवन के शुरुआती संकेत | asteroid bennu polyphosphates | https://www.nature.com/articles/s41550-026-03037-8 | https://www.nature.com/articles/s41586-026-11329-2",
+      "पृथ्वी जैसे रहने योग्य ग्रह की खोज | space-science | https://www.nature.com/articles/s41586-026-11395-6",
+      "कोशिकाओं की छिपी दुनिया का नक्शा बनाने वाला नया कृत्रिम बुद्धिमत्ता मॉडल | biology | https://www.nature.com/articles/d41586-026-04042-7",
+      "पानी के जमने के तापमान पर अतिचालकता | materials-science | https://www.nature.com/articles/s41586-026-11438-y | https://www.nature.com/articles/d41586-026-04102-y | https://www.nature.com/articles/d41586-026-03861-y",
+      "एआई आधारित नया मॉडल कोशिकाओं के भीतर छिपे रासायनिक संकेत करेगा मैप | artificial-intelligence | https://www.nature.com/articles/d41586-026-04042-7",
+      "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | tuberculosis-antibiotic-discovery | https://www.nature.com/news",
+      "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | seawater-electrolysis-hydrogen | https://www.nature.com/articles/s41467-026-80731-1",
+      "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | जैविक पेसमेकर और हृदय रोग उपचार | https://www.nature.com/articles/s41467-026-79370-3",
+      "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | मानव इतिहास में हाथी के शिकार और कटाई के सबसे पुराने साक्ष्य | https://www.nature.com/articles/s41586-026-11386-7",
+      "समुद्र के भीतर कंक्रीट छापने की नई तकनीक | underwater 3d concrete printing | https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/",
+      "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | क्वांटम ऊष्मागतिकी और चक्रीय क्वांटम इंजन | https://www.science.org/doi/10.1126/sciadv.aef9880",
+      "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | रीढ़ की हड्डी की चोट में सेल्यूलर रीप्रोग्रामिंग और न्यूरॉन पुनर्जनन | https://www.nature.com/articles/s41467-026-80038-1",
+      "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | क्वांटम सेंसिंग एमआरआई द्वारा अल्जाइमर मरीजों में न्यूरॉन फायरिंग की पहचान | https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/",
+      "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | मैक्रोस्कोपिक यांत्रिक दोलक में क्वांटम स्क्वीजिंग | https://www.nature.com/articles/s41567-026-03537-4",
+      "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | पेट स्कैन तकनीक द्वारा मानव शरीर में जॉम्बी कोशिकाओं की पहली बार पहचान | https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग से हॉर्मेसिस प्रभाव की खोज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना मस्तिष्क वाले जेनोबॉट्स में याददाश्त और व्यवहारिक बदलाव की खोज | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से कीटों के दिमाग पर असर और जैविक कीट नियंत्रण | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों का सीधा स्थानांतरण और स्टारशिप ट्रांसपोसॉन की खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | 3D बायोलॉजिकल न्यूरल सर्किट और जैविक कंप्यूटिंग | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणितीय ट्रैवलिंग सेल्सपर्सन समस्या को स्लाइम मोल्ड द्वारा हल करने की खोज | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और सामाजिक तनाव का शारीरिक स्वास्थ्य पर प्रभाव | https://www.nature.com/articles/s44271-026-00592-8",
+      "एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला | एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला | https://www.nature.com/articles/s41563-026-02819-9 | https://physics.cornell.edu/news/chemical-clue-leads-custom-ai-model-new-family-superconductors",
+      "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | https://www.nature.com/news",
+      "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | https://www.nature.com/articles/s41467-026-80731-1",
+      "एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता | एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता | https://arxiv.org/abs/2612.24987",
+      "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | https://www.nature.com/articles/s41467-026-79370-3",
+      "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | https://www.nature.com/articles/s41586-026-11386-7",
+      "स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क | स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क | https://link.springer.com/article/10.1007/s42835-026-03023-0",
+      "समुद्र के भीतर कंक्रीट छापने की नई तकनीक | समुद्र के भीतर कंक्रीट छापने की नई तकनीक | https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/",
+      "गेहूं प्रजनन में नई वैज्ञानिक सफलता | गेहूं प्रजनन में नई वैज्ञानिक सफलता | https://www.nature.com/articles/s41477-026-02477-4",
+      "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | https://www.science.org/doi/10.1126/sciadv.aef9880",
+      "नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल | नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल | https://www.nature.com/articles/s41586-026-11358-x",
+      "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | https://www.nature.com/articles/s41467-026-80038-1",
+      "पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट | पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट | https://www.nature.com/articles/s44172-026-00832-z",
+      "इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव | इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव | https://www.nature.com/articles/s41567-026-03508-9",
+      "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/",
+      "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | https://www.nature.com/articles/s41567-026-03537-4",
+      "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | https://www.science.org/doi/full/10.1126/sciadv.adw1292",
+      "अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | https://pmc.ncbi.nlm.nih.gov/articles/PMC13450700/",
+      "शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | https://pmc.ncbi.nlm.nih.gov/articles/PMC13850554/",
+      "खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | https://www.nature.com/articles/s41467-026-80236-x",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | https://www.nature.com/articles/s44271-026-00592-8",
+      "तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | https://www.science.org/doi/10.1126/science.aeg9760 | https://www.nature.com/articles/d41586-026-03983-3",
+      "अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | https://www.nature.com/articles/s41467-026-80657-8",
+      "जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | https://www.nature.com/articles/s41522-026-01194-2",
+      "धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | https://pure.kaist.ac.kr/en/publications/photoelectrocatalytic-plastic-upcycling-for-biocatalytic-cosub2su/",
+      "सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | https://www.nature.com/articles/s41467-026-79967-8",
+      "कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | https://www.nature.com/articles/s41928-026-01755-5",
+      "बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | https://pubmed.ncbi.nlm.nih.gov/43197851/",
+      "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | https://www.nature.com/articles/s41563-026-02805-1",
+      "मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | https://www.pnas.org/doi/full/10.1073/pnas.2610278123",
+      "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | https://www.nature.com/articles/s41467-026-81180-6",
+      "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | https://www.nature.com/articles/s41598-026-80608-9",
+      "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg",
+      "तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | https://www.nature.com/articles/s41550-026-03022-1",
+      "समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | https://www.nature.com/articles/s41467-026-79807-9",
+      "बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | https://www.nature.com/articles/s43588-026-01089-4",
+      "बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/",
+      "मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos",
+      "क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/",
+      "पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | https://www.nature.com/articles/s41467-026-80461-4",
+      "इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | https://www.nature.com/articles/s43588-026-01111-9",
+      "एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | https://www.nature.com/articles/s41592-026-03388-0",
+      "सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | https://www.nature.com/articles/s41467-026-81238-5",
+      "क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | https://pmc.ncbi.nlm.nih.gov/articles/PMC13875322/",
+      "प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | https://www.science.org/doi/10.1126/sciadv.aej6537",
+      "मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/",
+      "पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | https://www.pnas.org/doi/10.1073/pnas.2623677123",
+      "डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | https://www.nature.com/articles/s41467-026-79645-9",
+      "अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | https://www.nature.com/articles/s41467-026-81273-2",
+      "भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | https://www.nature.com/articles/s41591-026-04764-1",
+      "भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | https://www.nature.com/articles/s42003-026-11522-z",
+      "यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | https://www.nature.com/articles/s41538-026-01283-8",
+      "कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | https://sheffield.ac.uk/news/endangered-birds-thrive-nature-boosts-decades-long-new-zealand-reforestation-project",
+      "मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | https://www.science.org/doi/10.1126/sciadv.aef9614",
+      "समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient",
+      "घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | https://www.nature.com/articles/s41467-026-79627-x",
+      "क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज | क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज | https://www.nature.com/articles/s41550-026-03020-3",
+      "चक्रवात के समय लोग कैसे लेते हैं फैसले | चक्रवात के समय लोग कैसे लेते हैं फैसले | https://www.nature.com/articles/s43247-026-04288-z",
+      "टाइटन के वायुमंडल में बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया की नई खोज | टाइटन के वायुमंडल में बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया की नई खोज | https://www.science.org/doi/full/10.1126/sciadv.aec6421",
+      "दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग | दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग | https://www.nature.com/articles/s41593-026-02521-8",
+      "बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण | बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण | https://arxiv.org/abs/2612.34333",
+      "पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम | पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम | https://www.nature.com/articles/s41598-026-84643-4",
+      "नई जगहों पर कैसे काम करता है हमारा दिमाग, वैज्ञानिकों ने खोजा न्यूरॉन्स का राज | नई जगहों पर कैसे काम करता है हमारा दिमाग, वैज्ञानिकों ने खोजा न्यूरॉन्स का राज | https://www.nature.com/articles/s41467-026-81288-9",
+      "जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव | जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव | https://www.nature.com/articles/s41558-026-02824-5",
+      "क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ? | क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ? | https://www.nature.com/articles/s42256-026-01360-3",
+      "टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु | टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु | https://pmc.ncbi.nlm.nih.gov/articles/PMC13885342/",
+      "याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक | याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक | https://www.nature.com/articles/s41538-026-01315-3",
+      "राजनीतिक झुकाव कैसे बदलता है जानकारी खोजने का तरीका | राजनीतिक झुकाव कैसे बदलता है जानकारी खोजने का तरीका | https://www.nature.com/articles/s44271-026-00589-3",
+      "तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज | तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज | https://arxiv.org/abs/2612.00026",
+      "गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज | गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज | https://www.nature.com/articles/s41467-026-80393-z",
+      "प्लैज्मा ऊर्जा को सुरक्षित रखने के लिए एंटीना में फराडे शील्ड का नया डिजाइन | प्लैज्मा ऊर्जा को सुरक्षित रखने के लिए एंटीना में फराडे शील्ड का नया डिजाइन | https://arxiv.org/abs/2612.39209v1",
+      "मस्तिष्क की चोट के बाद नींद और जागने की दक्षता का नया राज | मस्तिष्क की चोट के बाद नींद और जागने की दक्षता का नया राज | https://www.nature.com/articles/s41598-026-85567-9",
+      "अंतरिक्ष की माइक्रोग्रेविटी में कैसे बदल जाती हैं मानव स्टेम कोशिकाएं | अंतरिक्ष की माइक्रोग्रेविटी में कैसे बदल जाती हैं मानव स्टेम कोशिकाएं | https://www.nature.com/articles/s42003-026-11429-9",
+      "इंसानी दिमाग की तरह खुद सोचने वाली नई एआई चिप | इंसानी दिमाग की तरह खुद सोचने वाली नई एआई चिप | https://pubmed.ncbi.nlm.nih.gov/43234963/ | https://www.dongascience.com/en/news/81564",
+      "बछड़ों में डायरिया की भविष्यवाणी: आंतों के डेटा और एआई का कमाल | बछड़ों में डायरिया की भविष्यवाणी: आंतों के डेटा और एआई का कमाल | https://www.nature.com/articles/s44433-026-00023-8",
+      "फंगस मिटाने वाले एम्फिडिनोल अणुओं का नया जैविक रहस्य | फंगस मिटाने वाले एम्फिडिनोल अणुओं का नया जैविक रहस्य | https://www.nature.com/articles/s41538-026-01284-7",
+      "मिट्टी के भीतर कैसे टिकता है कार्बन, वैज्ञानिकों ने खोजा नया राज | मिट्टी के भीतर कैसे टिकता है कार्बन, वैज्ञानिकों ने खोजा नया राज | https://www.nature.com/articles/s43247-026-04310-4",
+      "नैनो कणों में ट्यूरिंग पैटर्न से बढ़ी बिजली की चालकता | नैनो कणों में ट्यूरिंग पैटर्न से बढ़ी बिजली की चालकता | https://pubmed.ncbi.nlm.nih.gov/43234831/",
+      "शहरों की हवा में छिपा पानी का अनोखा आइसोटोपिक राज | शहरों की हवा में छिपा पानी का अनोखा आइसोटोपिक राज | https://www.nature.com/articles/s41467-026-81229-6",
+      "मल्टी-एजेंट एआई से बनी वर्चुअल कोशिका, बदलेगी जीवविज्ञान की समझ | मल्टी-एजेंट एआई से बनी वर्चुअल कोशिका, बदलेगी जीवविज्ञान की समझ | https://www.nature.com/articles/s43588-026-01102-w",
+      "सोडियम बैटरी की छिपी संरचना का राज आया सामने | सोडियम बैटरी की छिपी संरचना का राज आया सामने | https://www.nature.com/articles/s41467-026-81323-9",
+      "फॉरेंसिक जांच में ट्रेस डीएनए और गतिविधि स्तर का नया ढांचा | फॉरेंसिक जांच में ट्रेस डीएनए और गतिविधि स्तर का नया ढांचा | https://www.mdpi.com/1422-0067/27/24/11616",
+      "जीन थेरेपी पर नियंत्रण: मानव कोशिकाओं से बनी नई मौखिक तकनीक | जीन थेरेपी पर नियंत्रण: मानव कोशिकाओं से बनी नई मौखिक तकनीक | https://pubmed.ncbi.nlm.nih.gov/43233283/",
+      "पेरोस्काइट सोलर सेल की दक्षता और टिकाऊपन बढ़ाने का नया तरीका | पेरोस्काइट सोलर सेल की दक्षता और टिकाऊपन बढ़ाने का नया तरीका | https://www.science.org/doi/10.1126/science.aei7982",
+      "सेल्फ एम्पलीफायिंग आरएनए से स्टेम कोशिकाओं का नया और टिकाऊ प्रोग्रामिंग | सेल्फ एम्पलीफायिंग आरएनए से स्टेम कोशिकाओं का नया और टिकाऊ प्रोग्रामिंग | https://www.cell.com/cell-reports-methods/pdf/S2667-2375(26)00303-6.pdf",
+      "मिलकर शिकार करने पर क्यों बराबर बंटता है खाना, वैज्ञानिकों ने सुलझाया राज | मिलकर शिकार करने पर क्यों बराबर बंटता है खाना, वैज्ञानिकों ने सुलझाया राज | https://www.pnas.org/doi/full/10.1073/pnas.2609984123",
+      "जंगली मवेशियों की आंतों में सूक्ष्मजीवों का अनोखा बदलाव | जंगली मवेशियों की आंतों में सूक्ष्मजीवों का अनोखा बदलाव | https://www.nature.com/articles/s41467-026-81255-4",
+      "क्या भूकंप के झटके समुद्र की गहराई में गर्म पानी के स्रोतों को बढ़ा देते हैं? | क्या भूकंप के झटके समुद्र की गहराई में गर्म पानी के स्रोतों को बढ़ा देते हैं? | https://www.nature.com/articles/s43247-026-04295-0",
+      "क्या वीडियो गेम खेलने से इंसानों में आपसी सहयोग और टीम भावना बढ़ती है? | क्या वीडियो गेम खेलने से इंसानों में आपसी सहयोग और टीम भावना बढ़ती है? | https://www.nature.com/articles/s41598-026-84630-9",
+      "लाखों साल पुराने जीवों के डीएनए का नया राज | लाखों साल पुराने जीवों के डीएनए का नया राज | https://pubmed.ncbi.nlm.nih.gov/43227934/",
+      "चावल में फंगस के रास्ते विटामिन ए बढ़ाने की नई तकनीक | चावल में फंगस के रास्ते विटामिन ए बढ़ाने की नई तकनीक | https://www.pnas.org/doi/10.1073/pnas.2628426123",
+      "वैज्ञानिकों ने खोजा विशाल मेगा अर्थ ग्रह और उसकी अजीब कक्षा का राज | वैज्ञानिकों ने खोजा विशाल मेगा अर्थ ग्रह और उसकी अजीब कक्षा का राज | https://iopscience.iop.org/article/10.3847/1538-3881/aec6a3",
+      "वैज्ञानिकों ने खोजी खतरनाक वायरस को रोकने वाली खास एंटीबॉडी | वैज्ञानिकों ने खोजी खतरनाक वायरस को रोकने वाली खास एंटीबॉडी | https://www.cell.com/cell-reports/fulltext/S2211-1247(26)01542-1?rss=yes"
+    ],
+    "selected_branch": {
+      "science_branch_id": "engineering_technology",
+      "science_branch": "अभियांत्रिकी एवं प्रौद्योगिकी",
+      "science_subbranch_group": "engineering",
+      "science_subbranch": "रासायनिक अभियांत्रिकी"
+    },
+    "model_review": {
+      "supported_findings": [
+        "Cohydrocracking of polyolefin waste (LDPE, HDPE, and PP) with atmospheric residue (AR) over a sulfided NiMo/Al2O3 catalyst was systematically investigated (https://doi.org/10.1002/cssc.71314, published 2026-12-28).",
+        "Polyolefin feedstocks achieved complete conversion during cohydrocracking with AR using the dual hydrogenation and cracking functions of NiMo/Al2O3 (https://doi.org/10.1002/cssc.71314, published 2026-12-28).",
+        "Under optimized conditions (40 wt% plastics with an LDPE:HDPE:PP mass ratio of 1:2:1, 440 °C, and 4 MPa H2), the liquid product yield reached 75.1%, with the lowest solid product yield of 3% (https://doi.org/10.1002/cssc.71314, published 2026-12-28)."
+      ],
+      "uncertain_or_unverified": [
+        "Detailed molecular-level synergistic hydrocracking pathways and specific carbenium-ion coupling mechanisms require independent replication beyond the initial abstract claims (https://doi.org/10.1002/cssc.71314)."
+      ],
+      "source_quality_notes": [
+        "The source is a peer-reviewed research article published in ChemSusChem (DOI: https://doi.org/10.1002/cssc.71314) on 2026-12-28.",
+        "The record indicates zero citations so far, reflecting its recent publication date."
+      ],
+      "contradictions": [],
+      "safe_topic_angle": "Reviewing the synergistic hydrocracking of waste polyolefins and atmospheric residue over NiMo/Al2O3 catalysts based strictly on the published ChemSusChem study.",
+      "model_used": "gemini-3.5-flash-lite"
+    }
+  },
+  "visual_plan": {
+    "title": "प्लास्टिक कचरे और भारी तेल से बनेगा स्वच्छ तरल ईंधन: नई खोज",
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "क्या आपको पता है कि प्लास्टिक कचरे और कच्चे तेल के भारी अवशेषों को मिलाकर उच्च गुणवत्ता वाला तरल ईंधन बनाया जा सकता है? हाल ही में हुए एक वैज्ञानिक शोध में रसायन शास्त्रियों ने बेकार फेंके गए प्लास्टिक और भारी तेल के सह-हाइड्रोक्रैकिंग की एक अनोखी प्रक्रिया विकसित की है।",
+        "article_screenshot_collage": {
+          "header_title": "Synergistic Hydrocracking of Waste Polyolefins and Atmospheric Residue Over NiMo/Al2O3 Catalysts",
+          "journal_name": "ChemSusChem",
+          "doi": "https://doi.org/10.1002/cssc.71314",
+          "highlighted_text": "Cohydrocracking of waste plastics and atmospheric residue offers an attractive pathway for upcycling polyolefin waste."
+        },
+        "shots": [
+          {
+            "shot_id": "S01_SH01",
+            "script_text": "क्या आपको पता है कि प्लास्टिक कचरे और कच्चे तेल के भारी अवशेषों को मिलाकर उच्च गुणवत्ता वाला तरल ईंधन बनाया जा सकता है?",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "Split screen cinematic shot: Left side shows discarded plastic waste piles, right side shows dark heavy crude oil residue transforming into bright clear liquid fuel in a glass beaker.",
+            "search_queries": [
+              "plastic waste pile closeup video",
+              "heavy crude oil residue laboratory",
+              "clean liquid fuel glass beaker"
+            ],
+            "preferred_sources": [
+              "Pexels",
+              "Shutterstock",
+              "Envato"
+            ],
+            "fallback_queries": [
+              "plastic recycling waste stock footage",
+              "petroleum refinery crude oil sample"
+            ],
+            "motion": "slow push-in zoom with glowing energy transfer transition across split screen",
+            "overlay_text": "Plastic Waste + Heavy Crude Oil = Clean Fuel",
+            "illustrative": true,
+            "image_prompt": "Vertical 9:16 composition depicting a dual-chamber scientific split frame against a clean laboratory backdrop. The left section displays a matte grey tray filled with sorted colorful waste polyolefin plastic fragments under soft, even overhead lighting. The right section shows a clear glass laboratory beaker containing dark viscous crude oil residue transitioning into a bright amber liquid fuel. The camera maintains a stable medium shot with a slow, smooth push-in movement toward the center divider. The palette consists of restrained blues, matte greys, and warm amber tones, rendered in a clean 3D illustrative style without any text or symbols. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "S01_SH02",
+            "script_text": "हाल ही में हुए एक वैज्ञानिक शोध में रसायन शास्त्रियों ने बेकार फेंके गए प्लास्टिक और भारी तेल के सह-हाइड्रोक्रैकिंग की एक अनोखी प्रक्रिया विकसित की है।",
+            "duration_seconds": 7.0,
+            "asset_type": "image",
+            "visual_description": "Scientific journal ChemSusChem article header overlay with chemists working inside a modern chemical synthesis laboratory.",
+            "search_queries": [
+              "chemistry lab research scientists",
+              "chemical engineering laboratory experiment",
+              "journal article research abstract slide"
+            ],
+            "preferred_sources": [
+              "Unsplash",
+              "Getty Images"
+            ],
+            "fallback_queries": [
+              "scientists working with reactor lab",
+              "chemistry research lab glass beaker"
+            ],
+            "motion": "gentle pan right with graphic text reveal",
+            "overlay_text": "Co-Hydrocracking Upcycling Discovery",
+            "illustrative": false,
+            "image_prompt": "Vertical 9:16 composition showing a modern chemical synthesis laboratory workstation viewed from a straight-on eye-level medium angle. A matte steel workbench holds clean glassware and modular reactor components, illuminated by diffuse, even overhead strip lighting. In the midground, a researcher wearing white safety gear observes a digital display screen. The background features neat rows of shelving with chemical containers under a restrained, neutral color palette with matte surfaces. The camera executes a gentle, slow pan to the right, presenting a clean 3D educational scene completely free of letters, numbers, or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "plastic waste pile closeup video",
+        "alternate_search_queries": [
+          "heavy crude oil residue laboratory",
+          "clean liquid fuel glass beaker"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "इस अध्ययन में वैज्ञानिकों ने कम और उच्च घनत्व वाले पॉलीथीन तथा पॉलीप्रोपाइलीन जैसे प्लास्टिक कचरे को वायुमंडलीय अवशेष यानी भारी तेल के साथ मिलाया।",
+        "article_screenshot_collage": {
+          "header_title": "Synergistic Hydrocracking of Waste Polyolefins and Atmospheric Residue Over NiMo/Al2O3 Catalysts",
+          "journal_name": "ChemSusChem",
+          "doi": "https://doi.org/10.1002/cssc.71314",
+          "highlighted_text": "polyolefin waste, including low and high-density polyethylene (LDPE, HDPE) and polypropylene (PP), with AR"
+        },
+        "shots": [
+          {
+            "shot_id": "S02_SH01",
+            "script_text": "इस अध्ययन में वैज्ञानिकों ने कम और उच्च घनत्व वाले पॉलीथीन तथा पॉलीप्रोपाइलीन जैसे प्लास्टिक कचरे को",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Macro shot of shredded plastic raw materials: LDPE thin films, HDPE bottle fragments, and PP containers sorted in scientific trays.",
+            "search_queries": [
+              "shredded plastic pellets LDPE HDPE PP",
+              "sorted plastic waste raw material lab",
+              "recycling plastic granules macro shot"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pexels"
+            ],
+            "fallback_queries": [
+              "plastic polymer flakes close up",
+              "recycling plastic polymers macro"
+            ],
+            "motion": "extreme close-up macro slide",
+            "overlay_text": "Waste Polyolefins: LDPE, HDPE, PP",
+            "illustrative": false,
+            "image_prompt": "Vertical 9:16 extreme close-up macro view of shredded waste polyolefin plastic raw materials neatly sorted inside a matte white laboratory sorting tray. The foreground features thin translucent LDPE film shreds, rigid HDPE bottle fragments, and clear PP container flakes under bright, even macro ring lighting. The background shows a shallow depth of field fading into a neutral grey surface. The color palette is clean and restrained with natural plastic hues. The camera performs a slow, continuous macro slide across the textured polymer pieces, maintaining a sharp focus and crisp 3D illustrative detail without any text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "S02_SH02",
+            "script_text": "वायुमंडलीय अवशेष यानी भारी तेल के साथ मिलाया।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Thick viscous dark petroleum atmospheric residue (AR) heavy oil poured and mixed into a chemical blending vessel containing plastic fragments.",
+            "search_queries": [
+              "viscous heavy oil pouring laboratory",
+              "petroleum atmospheric residue mixing",
+              "heavy oil sludge laboratory vessel"
+            ],
+            "preferred_sources": [
+              "Adobe Stock",
+              "Envato Elements"
+            ],
+            "fallback_queries": [
+              "thick black oil pouring close up",
+              "refinery heavy residue oil"
+            ],
+            "motion": "top-down slow motion pour",
+            "overlay_text": "Atmospheric Residue (Heavy Oil)",
+            "illustrative": false,
+            "image_prompt": "Vertical 9:16 top-down high-angle shot capturing a thick, dark viscous petroleum atmospheric residue heavy oil being poured from a matte glass container into a stainless steel chemical blending vessel containing multicolored plastic waste fragments. The foreground and midground focus on the viscous heavy oil cascading smoothly onto the polymer pieces under even, shadowless laboratory lighting. The background consists of a clean matte laboratory workbench. The color palette uses deep browns, dark greys, and muted plastic colors. The camera executes a slow-motion downward tracking movement, maintaining a clear 3D illustrative perspective without any text or icons. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "shredded plastic pellets LDPE HDPE PP",
+        "alternate_search_queries": [
+          "sorted plastic waste raw material lab",
+          "recycling plastic granules macro shot"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "इस मिश्रण को उत्प्रेरक यानी निकल-मॉलिब्डेनम के ऊपर चार सौ चालीस डिग्री सेल्सियस तापमान और चार मेगापास्कल हाइड्रोजन दबाव पर गर्म किया गया।",
+        "article_screenshot_collage": {
+          "header_title": "Synergistic Hydrocracking of Waste Polyolefins and Atmospheric Residue Over NiMo/Al2O3 Catalysts",
+          "journal_name": "ChemSusChem",
+          "doi": "https://doi.org/10.1002/cssc.71314",
+          "highlighted_text": "over a sulfided NiMo/Al2O3 catalyst ... (440 °C, and 4 MPa H2)"
+        },
+        "shots": [
+          {
+            "shot_id": "S03_SH01",
+            "script_text": "इस मिश्रण को उत्प्रेरक यानी निकल-मॉलिब्डेनम के ऊपर",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Microscopic view of NiMo/Al2O3 catalyst extrudate pellets used for hydrocracking in chemical catalysis.",
+            "search_queries": [
+              "catalyst pellets chemical reactor",
+              "nickel molybdenum catalyst surface macro",
+              "industrial hydrocracking catalyst pellets"
+            ],
+            "preferred_sources": [
+              "Science Photo Library",
+              "Getty Images"
+            ],
+            "fallback_queries": [
+              "porous catalyst pellets close up",
+              "chemical catalyst grains"
+            ],
+            "motion": "slow zoom in to pore structure",
+            "overlay_text": "NiMo/Al2O3 Catalyst",
+            "illustrative": true,
+            "image_prompt": "Vertical 9:16 microscopic close-up view of nickel-molybdenum catalyst extrudate pellets used for hydrocracking. The foreground displays porous cylindrical metal-oxide pellets with detailed surface micro-textures under even, diffuse scientific illumination. The midground and background reveal intricate internal pore structures and active catalytic sites in a clean 3D rendering style. The palette utilizes metallic greys, soft blues, and matte charcoal tones. The camera executes a slow, steady zoom-in toward the central pore channel, maintaining absolute clarity and strict adherence to the vertical 9:16 framing without any text, labels, or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "S03_SH02",
+            "script_text": "चार सौ चालीस डिग्री सेल्सियस तापमान और चार मेगापास्कल हाइड्रोजन दबाव पर गर्म किया गया।",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "High-pressure autoclave hydrocracking reactor chamber with digital temperature gauge rising to 440°C and pressure readout showing 4 MPa H2.",
+            "search_queries": [
+              "high pressure chemical reactor lab",
+              "autoclave high temperature display",
+              "hydrocracking reactor pressure vessel"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pexels"
+            ],
+            "fallback_queries": [
+              "laboratory heating reactor chamber",
+              "industrial pressure gauge glowing heat"
+            ],
+            "motion": "tilt down from digital display gauge to glowing hot reactor body",
+            "overlay_text": "440 °C | 4 MPa H2 Pressure",
+            "illustrative": true,
+            "image_prompt": "Vertical 9:16 medium shot of a high-pressure autoclave hydrocracking reactor chamber positioned upright in a modern laboratory setting. The foreground shows the robust steel reactor body with smooth matte metallic finishes, illuminated by even ambient studio lights. The midground features clean piping connections and a simple digital status display panel showing thermal and pressure parameters. The background is a minimalist, out-of-focus laboratory wall with a restrained grey and blue palette. The camera executes a smooth vertical tilt down from the upper gauge area to the glowing lower heating jacket, maintaining vertical 9:16 framing without text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "catalyst pellets chemical reactor",
+        "alternate_search_queries": [
+          "nickel molybdenum catalyst surface macro",
+          "industrial hydrocracking catalyst pellets"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "इस प्रक्रिया में निकल-मॉलिब्डेनम उत्प्रेरक ने प्लास्टिक के अणुओं को पूरी तरह से तोड़ा और हाइड्रोजन जोड़कर उन्हें सरल तरल यौगिकों में बदल दिया।",
+        "article_screenshot_collage": {
+          "header_title": "Synergistic Hydrocracking of Waste Polyolefins and Atmospheric Residue Over NiMo/Al2O3 Catalysts",
+          "journal_name": "ChemSusChem",
+          "doi": "https://doi.org/10.1002/cssc.71314",
+          "highlighted_text": "dual hydrogenation and cracking functions of NiMo/Al2O3"
+        },
+        "shots": [
+          {
+            "shot_id": "S04_SH01",
+            "script_text": "इस प्रक्रिया में निकल-मॉलिब्डेनम उत्प्रेरक ने प्लास्टिक के अणुओं को पूरी तरह से तोड़ा",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "3D molecular animation showing long polymer carbon chain being cleaved at the surface of NiMo catalyst active site.",
+            "search_queries": [
+              "3D molecular polymer chain breaking animation",
+              "hydrocracking chemical reaction molecular 3D",
+              "polymer bond cleavage catalyst animation"
+            ],
+            "preferred_sources": [
+              "Motion Array",
+              "Shutterstock 3D"
+            ],
+            "fallback_queries": [
+              "molecule breaking apart animation",
+              "chemical bond cleavage 3D model"
+            ],
+            "motion": "camera tracks moving carbon atom fragments",
+            "overlay_text": "Catalytic Polymer Cracking",
+            "illustrative": true,
+            "image_prompt": "Vertical 9:16 isometric 3D molecular animation shot displaying a long polymer carbon chain interacting with a NiMo catalyst active site surface. The foreground features a structured array of catalytic metal atoms rendered in matte spheres, while the midground shows a long carbon backbone bending and cleaving under chemical stress. The background is a clean, uniform neutral gradient with soft, even illumination. The color palette is strictly restrained to muted blues, greys, and carbon blacks. The camera tracks smoothly alongside the moving molecular fragments, providing a clear educational visualization without any text or symbols. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "S04_SH02",
+            "script_text": "और हाइड्रोजन जोड़कर उन्हें सरल तरल यौगिकों में बदल दिया।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "3D animation showing hydrogen atoms bonding with hydrocarbon radicals to form short-chain liquid fuel molecules.",
+            "search_queries": [
+              "hydrogenation process molecular animation",
+              "hydrocarbon liquid molecule synthesis 3d",
+              "chemical reaction hydrogen bonding animation"
+            ],
+            "preferred_sources": [
+              "Envato",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "molecule hydrogen bonding animation",
+              "liquid hydrocarbon molecular structure"
+            ],
+            "motion": "smooth rotation around formed liquid fuel molecule",
+            "overlay_text": "Hydrogenation -> Liquid Fuel",
+            "illustrative": true,
+            "image_prompt": "Vertical 9:16 close-up 3D molecular animation showing hydrogen atoms bonding with hydrocarbon radicals to form short-chain liquid fuel molecules. The foreground and midground feature spherical atomic representations of hydrogen and carbon combining into stable, compact structures under clean, even educational lighting. The background is a solid matte grey surface with a shallow depth of field. The palette consists of distinct, restrained atomic colors with matte finishes. The camera performs a smooth, continuous 360-degree rotation around the newly formed liquid fuel molecule, maintaining a strict vertical 9:16 framing without any text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "3D molecular polymer chain breaking animation",
+        "alternate_search_queries": [
+          "hydrocracking chemical reaction molecular 3D",
+          "polymer bond cleavage catalyst animation"
+        ]
+      },
+      {
+        "scene_no": 5,
+        "narration_excerpt": "शोध के परिणामों से पता चला कि प्लास्टिक कचरे की रूपांतरण दर शत-प्रतिशत रही। इसके साथ ही प्लास्टिक से बने अस्थाई कार्बोकेशन मध्यवर्ती अणुओं ने भारी तेल के जटिल बड़े अणुओं को तोड़ने में मदद की।",
+        "article_screenshot_collage": {
+          "header_title": "Synergistic Hydrocracking of Waste Polyolefins and Atmospheric Residue Over NiMo/Al2O3 Catalysts",
+          "journal_name": "ChemSusChem",
+          "doi": "https://doi.org/10.1002/cssc.71314",
+          "highlighted_text": "LDPE, HDPE, and PP achieving complete conversion ... Polyolefin-derived carbenium-ion fragments participated in coupling with heavy-oil molecules"
+        },
+        "shots": [
+          {
+            "shot_id": "S05_SH01",
+            "script_text": "शोध के परिणामों से पता चला कि प्लास्टिक कचरे की रूपांतरण दर शत-प्रतिशत रही।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Graphic infographic chart showing 100% complete conversion rate for LDPE, HDPE, and PP plastic feedstocks.",
+            "search_queries": [
+              "100 percent conversion rate infographic science",
+              "complete plastic conversion graph result",
+              "scientific experimental results bar chart"
+            ],
+            "preferred_sources": [
+              "Getty Images",
+              "Canva Pro"
+            ],
+            "fallback_queries": [
+              "100 percentage metric infographic",
+              "chemistry results chart slide"
+            ],
+            "motion": "counting counter animation 0% to 100%",
+            "overlay_text": "Plastic Waste Conversion: 100%",
+            "illustrative": true,
+            "image_prompt": "Vertical 9:16 clean isometric educational infographic shot depicting conversion rate metrics for plastic feedstocks. The foreground and midground feature three distinct matte 3D vertical pillars representing LDPE, HDPE, and PP, each rising uniformly to full height under even, soft studio lighting against a neutral grey background. The color palette utilizes matte blues, teals, and soft greys. The camera performs a slow upward tracking movement along the pillars, emphasizing complete volumetric fill in a polished 3D educational style without any numbers, text, percentage symbols, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "S05_SH02",
+            "script_text": "इसके साथ ही प्लास्टिक से बने अस्थाई कार्बोकेशन मध्यवर्ती अणुओं ने भारी तेल के जटिल बड़े अणुओं को तोड़ने में मदद की।",
+            "duration_seconds": 7.0,
+            "asset_type": "image",
+            "visual_description": "Animated reaction mechanism showing carbenium ion intermediates reacting with complex heavy oil asphaltene molecules to split them apart.",
+            "search_queries": [
+              "carbenium ion reaction mechanism animation",
+              "heavy oil molecule cleavage animation",
+              "synergistic chemical hydrocracking reaction"
+            ],
+            "preferred_sources": [
+              "Science Photo Library",
+              "Motion Array"
+            ],
+            "fallback_queries": [
+              "chemical synergy animation molecules",
+              "heavy crude oil molecular breakdown"
+            ],
+            "motion": "slow zoom out emphasizing synergistic molecular breakdown",
+            "overlay_text": "Carbenium Ion Intermediates -> Synergistic Cracking",
+            "illustrative": true,
+            "image_prompt": "Vertical 9:16 3D animated molecular reaction mechanism illustrating carbenium ion intermediates reacting with complex heavy oil asphaltene molecules. The foreground and midground display intricate organic ring structures and charged intermediate species interacting and splitting apart under clean, shadowless educational lighting against a neutral matte background. The color palette uses restrained amber, grey, and blue tones with matte surfaces. The camera executes a slow zoom-out to capture the synergistic molecular breakdown comprehensively, maintaining vertical 9:16 framing without any text or overlays. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "100 percent conversion rate infographic science",
+        "alternate_search_queries": [
+          "complete plastic conversion graph result",
+          "scientific experimental results bar chart"
+        ]
+      },
+      {
+        "scene_no": 6,
+        "narration_excerpt": "इससे कुल उत्पाद में तरल ईंधन की मात्रा पचहत्तर दशमलव एक प्रतिशत तक पहुँच गई, जबकि ठोस कचरा घटकर केवल तीन प्रतिशत रह गया।",
+        "article_screenshot_collage": {
+          "header_title": "Synergistic Hydrocracking of Waste Polyolefins and Atmospheric Residue Over NiMo/Al2O3 Catalysts",
+          "journal_name": "ChemSusChem",
+          "doi": "https://doi.org/10.1002/cssc.71314",
+          "highlighted_text": "liquid product yield reached 75.1%, with the lowest solid product yield of 3%"
+        },
+        "shots": [
+          {
+            "shot_id": "S06_SH01",
+            "script_text": "इससे कुल उत्पाद में तरल ईंधन की मात्रा पचहत्तर दशमलव एक प्रतिशत तक पहुँच गई,",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Graduated laboratory flask quickly filling up with clear distilled amber liquid fuel, highlighted with bright glowing metric text.",
+            "search_queries": [
+              "distillation flask filling clean liquid fuel",
+              "amber liquid biofuel yield laboratory",
+              "distillation reaction liquid drop collector"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pexels"
+            ],
+            "fallback_queries": [
+              "clean liquid fuel pouring lab glass",
+              "distillate liquid beaker filling"
+            ],
+            "motion": "tilt up following rising liquid level",
+            "overlay_text": "Liquid Fuel Yield: 75.1%",
+            "illustrative": false,
+            "image_prompt": "Vertical 9:16 medium shot of a graduated laboratory glass flask being filled with a clear, distilled amber liquid fuel. The foreground and midground highlight the rising liquid level inside the precise volumetric glassware, illuminated by even, soft laboratory lighting. The background is a clean, minimalist workstation with matte surfaces and a restrained blue-grey palette. The camera executes a slow vertical tilt up, tracking the rising liquid meniscus precisely, rendered in a crisp 3D educational style without any numbers, text, or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "S06_SH02",
+            "script_text": "जबकि ठोस कचरा घटकर केवल तीन प्रतिशत रह गया।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Comparison graphic showing minimal solid residue (coke/solid waste) remaining at the bottom of beaker (3%) versus high liquid fuel output.",
+            "search_queries": [
+              "minimal solid residue in beaker laboratory",
+              "solid waste 3 percent metric graphic",
+              "chemical residue waste analysis beaker"
+            ],
+            "preferred_sources": [
+              "Adobe Stock",
+              "Getty Images"
+            ],
+            "fallback_queries": [
+              "beaker bottom small residue solid",
+              "3 percentage waste icon infographic"
+            ],
+            "motion": "fade in highlight circle around tiny solid residue",
+            "overlay_text": "Solid Waste: Only 3%",
+            "illustrative": true,
+            "image_prompt": "Vertical 9:16 close-up educational comparison shot focusing on the bottom of a chemical beaker resting on a matte laboratory surface. The foreground displays a tiny layer of solid residue coke accounting for a minimal fraction, contrasted with the vast volume of clear liquid above, lit by clean, even overhead illumination. The background is a neutral grey wall with a restrained color palette of dark charcoals and amber highlights. The camera performs a slow, subtle push-in toward the solid residue deposit, maintaining a clean 3D illustrative perspective without any text, labels, or icons. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "distillation flask filling clean liquid fuel",
+        "alternate_search_queries": [
+          "amber liquid biofuel yield laboratory",
+          "distillation reaction liquid drop collector"
+        ]
+      },
+      {
+        "scene_no": 7,
+        "narration_excerpt": "यह तकनीक न केवल प्लास्टिक प्रदूषण की गंभीर समस्या से निपटने का एक प्रभावी मार्ग प्रस्तुत करती है, बल्कि रिफाइनरी के भारी अवशेषों को उपयोगी ईंधन में बदलकर ऊर्जा सुरक्षा में भी योगदान दे सकती है। वैज्ञानिकों का मानना है कि यह नया तरीका औद्योगिक स्तर पर रिसाइकलिंग प्रक्रिया को अधिक टिकाऊ और आर्थिक रूप से व्यावहारिक बना सकता है।",
+        "article_screenshot_collage": {
+          "header_title": "Synergistic Hydrocracking of Waste Polyolefins and Atmospheric Residue Over NiMo/Al2O3 Catalysts",
+          "journal_name": "ChemSusChem",
+          "doi": "https://doi.org/10.1002/cssc.71314",
+          "highlighted_text": "offers an attractive pathway for upcycling polyolefin waste."
+        },
+        "shots": [
+          {
+            "shot_id": "S07_SH01",
+            "script_text": "यह तकनीक न केवल प्लास्टिक प्रदूषण की गंभीर समस्या से निपटने का एक प्रभावी मार्ग प्रस्तुत करती है, बल्कि रिफाइनरी के भारी अवशेषों को उपयोगी ईंधन में बदलकर ऊर्जा सुरक्षा में भी योगदान दे सकती है।",
+            "duration_seconds": 9.0,
+            "asset_type": "image",
+            "visual_description": "Wide aerial cinematic shot of modern oil refinery combined with green circular economy overlay icons showing plastic bottles turning into transport energy.",
+            "search_queries": [
+              "modern oil refinery sunset aerial view",
+              "green refinery circular economy concept",
+              "sustainable fuel production plant aerial"
+            ],
+            "preferred_sources": [
+              "Pexels",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "petrochemical refinery drone video",
+              "circular economy energy transition plant"
+            ],
+            "motion": "slow rising drone push-forward",
+            "overlay_text": "Waste Upcycling & Energy Security",
+            "illustrative": false,
+            "image_prompt": "Vertical 9:16 wide aerial educational shot of a modern chemical oil refinery facility integrated with circular economy conceptual pathways. The foreground and midground display clean industrial distillation towers, piping networks, and storage tanks under soft, even overcast daylight. The background features rolling green hills under a calm, neutral sky with a restrained industrial color palette of matte silvers, greys, and muted blues. The camera executes a slow, steady rising drone push-forward movement, capturing the large-scale facility in a clean 3D illustrative style without any text, logos, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "S07_SH02",
+            "script_text": "वैज्ञानिकों का मानना है कि यह नया तरीका औद्योगिक स्तर पर रिसाइकलिंग प्रक्रिया को अधिक टिकाऊ और आर्थिक रूप से व्यावहारिक बना सकता है।",
+            "duration_seconds": 8.0,
+            "asset_type": "image",
+            "visual_description": "Commercial vehicle refueling at a futuristic clean energy station while a green recycle infinity loop animation glows on screen.",
+            "search_queries": [
+              "car refueling liquid fuel station",
+              "industrial plastic recycling facility interior",
+              "sustainable industrial chemical plant"
+            ],
+            "preferred_sources": [
+              "Envato",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "refueling clean fuel vehicle",
+              "industrial recycling factory modern"
+            ],
+            "motion": "slow tracking shot ending on glowing green circular arrows",
+            "overlay_text": "Sustainable & Economical Industrial Recycling",
+            "illustrative": false,
+            "image_prompt": "Vertical 9:16 medium tracking shot of a commercial vehicle refueling at a clean, modern energy station. The foreground shows the matte fuel dispenser unit and sleek vehicle body lines under even, diffuse architectural lighting. The midground features clean structural pillars and smooth pavement surfaces. The background presents a minimalist urban green energy landscape with a restrained palette of matte whites, greys, and soft greens. The camera performs a slow, smooth tracking movement ending on a centralized composition, rendered in clean 3D illustrative style without any text, signs, or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "modern oil refinery sunset aerial view",
+        "alternate_search_queries": [
+          "green refinery circular economy concept",
+          "sustainable fuel production plant aerial"
+        ]
+      }
+    ],
+    "image_search_queries": [
+      "chemistry lab research scientists",
+      "catalyst pellets chemical reactor",
+      "100 percent conversion rate infographic science",
+      "minimal solid residue in beaker laboratory"
+    ],
+    "video_search_queries": [
+      "plastic waste pile closeup video",
+      "shredded plastic pellets LDPE HDPE PP",
+      "viscous heavy oil pouring laboratory",
+      "high pressure chemical reactor lab",
+      "3D molecular polymer chain breaking animation",
+      "hydrogenation process molecular animation",
+      "carbenium ion reaction mechanism animation",
+      "distillation flask filling clean liquid fuel",
+      "modern oil refinery sunset aerial view",
+      "car refueling liquid fuel station"
+    ],
+    "fallback_search_queries": [],
+    "model_used": "gemini-3.5-flash",
+    "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Maintain consistent visual identity with matte chemical apparatus, clean blue and amber color grading, crisp 3D rendering, and uniform vertical 9:16 aspect ratio across all shots.",
+    "prompt_model": "gemini-3.5-flash-lite"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "S01_SH01",
+      "image_prompt": "Vertical 9:16 composition depicting a dual-chamber scientific split frame against a clean laboratory backdrop. The left section displays a matte grey tray filled with sorted colorful waste polyolefin plastic fragments under soft, even overhead lighting. The right section shows a clear glass laboratory beaker containing dark viscous crude oil residue transitioning into a bright amber liquid fuel. The camera maintains a stable medium shot with a slow, smooth push-in movement toward the center divider. The palette consists of restrained blues, matte greys, and warm amber tones, rendered in a clean 3D illustrative style without any text or symbols. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "क्या आपको पता है कि प्लास्टिक कचरे और कच्चे तेल के भारी अवशेषों को मिलाकर उच्च गुणवत्ता वाला तरल ईंधन बनाया जा सकता है?",
+      "visual_description": "Split screen cinematic shot: Left side shows discarded plastic waste piles, right side shows dark heavy crude oil residue transforming into bright clear liquid fuel in a glass beaker.",
+      "duration_seconds": 6.0,
+      "motion": "slow push-in zoom with glowing energy transfer transition across split screen"
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "S01_SH02",
+      "image_prompt": "Vertical 9:16 composition showing a modern chemical synthesis laboratory workstation viewed from a straight-on eye-level medium angle. A matte steel workbench holds clean glassware and modular reactor components, illuminated by diffuse, even overhead strip lighting. In the midground, a researcher wearing white safety gear observes a digital display screen. The background features neat rows of shelving with chemical containers under a restrained, neutral color palette with matte surfaces. The camera executes a gentle, slow pan to the right, presenting a clean 3D educational scene completely free of letters, numbers, or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हाल ही में हुए एक वैज्ञानिक शोध में रसायन शास्त्रियों ने बेकार फेंके गए प्लास्टिक और भारी तेल के सह-हाइड्रोक्रैकिंग की एक अनोखी प्रक्रिया विकसित की है।",
+      "visual_description": "Scientific journal ChemSusChem article header overlay with chemists working inside a modern chemical synthesis laboratory.",
+      "duration_seconds": 7.0,
+      "motion": "gentle pan right with graphic text reveal"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "S02_SH01",
+      "image_prompt": "Vertical 9:16 extreme close-up macro view of shredded waste polyolefin plastic raw materials neatly sorted inside a matte white laboratory sorting tray. The foreground features thin translucent LDPE film shreds, rigid HDPE bottle fragments, and clear PP container flakes under bright, even macro ring lighting. The background shows a shallow depth of field fading into a neutral grey surface. The color palette is clean and restrained with natural plastic hues. The camera performs a slow, continuous macro slide across the textured polymer pieces, maintaining a sharp focus and crisp 3D illustrative detail without any text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस अध्ययन में वैज्ञानिकों ने कम और उच्च घनत्व वाले पॉलीथीन तथा पॉलीप्रोपाइलीन जैसे प्लास्टिक कचरे को",
+      "visual_description": "Macro shot of shredded plastic raw materials: LDPE thin films, HDPE bottle fragments, and PP containers sorted in scientific trays.",
+      "duration_seconds": 5.0,
+      "motion": "extreme close-up macro slide"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "S02_SH02",
+      "image_prompt": "Vertical 9:16 top-down high-angle shot capturing a thick, dark viscous petroleum atmospheric residue heavy oil being poured from a matte glass container into a stainless steel chemical blending vessel containing multicolored plastic waste fragments. The foreground and midground focus on the viscous heavy oil cascading smoothly onto the polymer pieces under even, shadowless laboratory lighting. The background consists of a clean matte laboratory workbench. The color palette uses deep browns, dark greys, and muted plastic colors. The camera executes a slow-motion downward tracking movement, maintaining a clear 3D illustrative perspective without any text or icons. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वायुमंडलीय अवशेष यानी भारी तेल के साथ मिलाया।",
+      "visual_description": "Thick viscous dark petroleum atmospheric residue (AR) heavy oil poured and mixed into a chemical blending vessel containing plastic fragments.",
+      "duration_seconds": 5.0,
+      "motion": "top-down slow motion pour"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "S03_SH01",
+      "image_prompt": "Vertical 9:16 microscopic close-up view of nickel-molybdenum catalyst extrudate pellets used for hydrocracking. The foreground displays porous cylindrical metal-oxide pellets with detailed surface micro-textures under even, diffuse scientific illumination. The midground and background reveal intricate internal pore structures and active catalytic sites in a clean 3D rendering style. The palette utilizes metallic greys, soft blues, and matte charcoal tones. The camera executes a slow, steady zoom-in toward the central pore channel, maintaining absolute clarity and strict adherence to the vertical 9:16 framing without any text, labels, or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस मिश्रण को उत्प्रेरक यानी निकल-मॉलिब्डेनम के ऊपर",
+      "visual_description": "Microscopic view of NiMo/Al2O3 catalyst extrudate pellets used for hydrocracking in chemical catalysis.",
+      "duration_seconds": 4.0,
+      "motion": "slow zoom in to pore structure"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "S03_SH02",
+      "image_prompt": "Vertical 9:16 medium shot of a high-pressure autoclave hydrocracking reactor chamber positioned upright in a modern laboratory setting. The foreground shows the robust steel reactor body with smooth matte metallic finishes, illuminated by even ambient studio lights. The midground features clean piping connections and a simple digital status display panel showing thermal and pressure parameters. The background is a minimalist, out-of-focus laboratory wall with a restrained grey and blue palette. The camera executes a smooth vertical tilt down from the upper gauge area to the glowing lower heating jacket, maintaining vertical 9:16 framing without text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "चार सौ चालीस डिग्री सेल्सियस तापमान और चार मेगापास्कल हाइड्रोजन दबाव पर गर्म किया गया।",
+      "visual_description": "High-pressure autoclave hydrocracking reactor chamber with digital temperature gauge rising to 440°C and pressure readout showing 4 MPa H2.",
+      "duration_seconds": 6.0,
+      "motion": "tilt down from digital display gauge to glowing hot reactor body"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "S04_SH01",
+      "image_prompt": "Vertical 9:16 isometric 3D molecular animation shot displaying a long polymer carbon chain interacting with a NiMo catalyst active site surface. The foreground features a structured array of catalytic metal atoms rendered in matte spheres, while the midground shows a long carbon backbone bending and cleaving under chemical stress. The background is a clean, uniform neutral gradient with soft, even illumination. The color palette is strictly restrained to muted blues, greys, and carbon blacks. The camera tracks smoothly alongside the moving molecular fragments, providing a clear educational visualization without any text or symbols. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस प्रक्रिया में निकल-मॉलिब्डेनम उत्प्रेरक ने प्लास्टिक के अणुओं को पूरी तरह से तोड़ा",
+      "visual_description": "3D molecular animation showing long polymer carbon chain being cleaved at the surface of NiMo catalyst active site.",
+      "duration_seconds": 5.0,
+      "motion": "camera tracks moving carbon atom fragments"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "S04_SH02",
+      "image_prompt": "Vertical 9:16 close-up 3D molecular animation showing hydrogen atoms bonding with hydrocarbon radicals to form short-chain liquid fuel molecules. The foreground and midground feature spherical atomic representations of hydrogen and carbon combining into stable, compact structures under clean, even educational lighting. The background is a solid matte grey surface with a shallow depth of field. The palette consists of distinct, restrained atomic colors with matte finishes. The camera performs a smooth, continuous 360-degree rotation around the newly formed liquid fuel molecule, maintaining a strict vertical 9:16 framing without any text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "और हाइड्रोजन जोड़कर उन्हें सरल तरल यौगिकों में बदल दिया।",
+      "visual_description": "3D animation showing hydrogen atoms bonding with hydrocarbon radicals to form short-chain liquid fuel molecules.",
+      "duration_seconds": 5.0,
+      "motion": "smooth rotation around formed liquid fuel molecule"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "S05_SH01",
+      "image_prompt": "Vertical 9:16 clean isometric educational infographic shot depicting conversion rate metrics for plastic feedstocks. The foreground and midground feature three distinct matte 3D vertical pillars representing LDPE, HDPE, and PP, each rising uniformly to full height under even, soft studio lighting against a neutral grey background. The color palette utilizes matte blues, teals, and soft greys. The camera performs a slow upward tracking movement along the pillars, emphasizing complete volumetric fill in a polished 3D educational style without any numbers, text, percentage symbols, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "शोध के परिणामों से पता चला कि प्लास्टिक कचरे की रूपांतरण दर शत-प्रतिशत रही।",
+      "visual_description": "Graphic infographic chart showing 100% complete conversion rate for LDPE, HDPE, and PP plastic feedstocks.",
+      "duration_seconds": 5.0,
+      "motion": "counting counter animation 0% to 100%"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "S05_SH02",
+      "image_prompt": "Vertical 9:16 3D animated molecular reaction mechanism illustrating carbenium ion intermediates reacting with complex heavy oil asphaltene molecules. The foreground and midground display intricate organic ring structures and charged intermediate species interacting and splitting apart under clean, shadowless educational lighting against a neutral matte background. The color palette uses restrained amber, grey, and blue tones with matte surfaces. The camera executes a slow zoom-out to capture the synergistic molecular breakdown comprehensively, maintaining vertical 9:16 framing without any text or overlays. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इसके साथ ही प्लास्टिक से बने अस्थाई कार्बोकेशन मध्यवर्ती अणुओं ने भारी तेल के जटिल बड़े अणुओं को तोड़ने में मदद की।",
+      "visual_description": "Animated reaction mechanism showing carbenium ion intermediates reacting with complex heavy oil asphaltene molecules to split them apart.",
+      "duration_seconds": 7.0,
+      "motion": "slow zoom out emphasizing synergistic molecular breakdown"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "S06_SH01",
+      "image_prompt": "Vertical 9:16 medium shot of a graduated laboratory glass flask being filled with a clear, distilled amber liquid fuel. The foreground and midground highlight the rising liquid level inside the precise volumetric glassware, illuminated by even, soft laboratory lighting. The background is a clean, minimalist workstation with matte surfaces and a restrained blue-grey palette. The camera executes a slow vertical tilt up, tracking the rising liquid meniscus precisely, rendered in a crisp 3D educational style without any numbers, text, or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इससे कुल उत्पाद में तरल ईंधन की मात्रा पचहत्तर दशमलव एक प्रतिशत तक पहुँच गई,",
+      "visual_description": "Graduated laboratory flask quickly filling up with clear distilled amber liquid fuel, highlighted with bright glowing metric text.",
+      "duration_seconds": 5.0,
+      "motion": "tilt up following rising liquid level"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "S06_SH02",
+      "image_prompt": "Vertical 9:16 close-up educational comparison shot focusing on the bottom of a chemical beaker resting on a matte laboratory surface. The foreground displays a tiny layer of solid residue coke accounting for a minimal fraction, contrasted with the vast volume of clear liquid above, lit by clean, even overhead illumination. The background is a neutral grey wall with a restrained color palette of dark charcoals and amber highlights. The camera performs a slow, subtle push-in toward the solid residue deposit, maintaining a clean 3D illustrative perspective without any text, labels, or icons. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "जबकि ठोस कचरा घटकर केवल तीन प्रतिशत रह गया।",
+      "visual_description": "Comparison graphic showing minimal solid residue (coke/solid waste) remaining at the bottom of beaker (3%) versus high liquid fuel output.",
+      "duration_seconds": 4.0,
+      "motion": "fade in highlight circle around tiny solid residue"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "S07_SH01",
+      "image_prompt": "Vertical 9:16 wide aerial educational shot of a modern chemical oil refinery facility integrated with circular economy conceptual pathways. The foreground and midground display clean industrial distillation towers, piping networks, and storage tanks under soft, even overcast daylight. The background features rolling green hills under a calm, neutral sky with a restrained industrial color palette of matte silvers, greys, and muted blues. The camera executes a slow, steady rising drone push-forward movement, capturing the large-scale facility in a clean 3D illustrative style without any text, logos, or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "यह तकनीक न केवल प्लास्टिक प्रदूषण की गंभीर समस्या से निपटने का एक प्रभावी मार्ग प्रस्तुत करती है, बल्कि रिफाइनरी के भारी अवशेषों को उपयोगी ईंधन में बदलकर ऊर्जा सुरक्षा में भी योगदान दे सकती है।",
+      "visual_description": "Wide aerial cinematic shot of modern oil refinery combined with green circular economy overlay icons showing plastic bottles turning into transport energy.",
+      "duration_seconds": 9.0,
+      "motion": "slow rising drone push-forward"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "S07_SH02",
+      "image_prompt": "Vertical 9:16 medium tracking shot of a commercial vehicle refueling at a clean, modern energy station. The foreground shows the matte fuel dispenser unit and sleek vehicle body lines under even, diffuse architectural lighting. The midground features clean structural pillars and smooth pavement surfaces. The background presents a minimalist urban green energy landscape with a restrained palette of matte whites, greys, and soft greens. The camera performs a slow, smooth tracking movement ending on a centralized composition, rendered in clean 3D illustrative style without any text, signs, or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वैज्ञानिकों का मानना है कि यह नया तरीका औद्योगिक स्तर पर रिसाइकलिंग प्रक्रिया को अधिक टिकाऊ और आर्थिक रूप से व्यावहारिक बना सकता है।",
+      "visual_description": "Commercial vehicle refueling at a futuristic clean energy station while a green recycle infinity loop animation glows on screen.",
+      "duration_seconds": 8.0,
+      "motion": "slow tracking shot ending on glowing green circular arrows"
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}
