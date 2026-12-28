@@ -1,0 +1,474 @@
+{
+  "title": "प्लास्टिक कचरे और भारी तेल से बनेगा स्वच्छ तरल ईंधन: नई खोज",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि प्लास्टिक कचरे और कच्चे तेल के भारी अवशेषों को मिलाकर उच्च गुणवत्ता वाला तरल ईंधन बनाया जा सकता है? हाल ही में हुए एक वैज्ञानिक शोध में रसायन शास्त्रियों ने बेकार फेंके गए प्लास्टिक और भारी तेल के सह-हाइड्रोक्रैकिंग की एक अनोखी प्रक्रिया विकसित की है।",
+      "article_screenshot_collage": {
+        "header_title": "Synergistic Hydrocracking of Waste Polyolefins and Atmospheric Residue Over NiMo/Al2O3 Catalysts",
+        "journal_name": "ChemSusChem",
+        "doi": "https://doi.org/10.1002/cssc.71314",
+        "highlighted_text": "Cohydrocracking of waste plastics and atmospheric residue offers an attractive pathway for upcycling polyolefin waste."
+      },
+      "shots": [
+        {
+          "shot_id": "S01_SH01",
+          "script_text": "क्या आपको पता है कि प्लास्टिक कचरे और कच्चे तेल के भारी अवशेषों को मिलाकर उच्च गुणवत्ता वाला तरल ईंधन बनाया जा सकता है?",
+          "duration_seconds": 6.0,
+          "asset_type": "video",
+          "visual_description": "Split screen cinematic shot: Left side shows discarded plastic waste piles, right side shows dark heavy crude oil residue transforming into bright clear liquid fuel in a glass beaker.",
+          "search_queries": [
+            "plastic waste pile closeup video",
+            "heavy crude oil residue laboratory",
+            "clean liquid fuel glass beaker"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock",
+            "Envato"
+          ],
+          "fallback_queries": [
+            "plastic recycling waste stock footage",
+            "petroleum refinery crude oil sample"
+          ],
+          "motion": "slow push-in zoom with glowing energy transfer transition across split screen",
+          "overlay_text": "Plastic Waste + Heavy Crude Oil = Clean Fuel",
+          "illustrative": true
+        },
+        {
+          "shot_id": "S01_SH02",
+          "script_text": "हाल ही में हुए एक वैज्ञानिक शोध में रसायन शास्त्रियों ने बेकार फेंके गए प्लास्टिक और भारी तेल के सह-हाइड्रोक्रैकिंग की एक अनोखी प्रक्रिया विकसित की है।",
+          "duration_seconds": 7.0,
+          "asset_type": "image",
+          "visual_description": "Scientific journal ChemSusChem article header overlay with chemists working inside a modern chemical synthesis laboratory.",
+          "search_queries": [
+            "chemistry lab research scientists",
+            "chemical engineering laboratory experiment",
+            "journal article research abstract slide"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "scientists working with reactor lab",
+            "chemistry research lab glass beaker"
+          ],
+          "motion": "gentle pan right with graphic text reveal",
+          "overlay_text": "Co-Hydrocracking Upcycling Discovery",
+          "illustrative": false
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "plastic waste pile closeup video",
+      "alternate_search_queries": [
+        "heavy crude oil residue laboratory",
+        "clean liquid fuel glass beaker"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "इस अध्ययन में वैज्ञानिकों ने कम और उच्च घनत्व वाले पॉलीथीन तथा पॉलीप्रोपाइलीन जैसे प्लास्टिक कचरे को वायुमंडलीय अवशेष यानी भारी तेल के साथ मिलाया।",
+      "article_screenshot_collage": {
+        "header_title": "Synergistic Hydrocracking of Waste Polyolefins and Atmospheric Residue Over NiMo/Al2O3 Catalysts",
+        "journal_name": "ChemSusChem",
+        "doi": "https://doi.org/10.1002/cssc.71314",
+        "highlighted_text": "polyolefin waste, including low and high-density polyethylene (LDPE, HDPE) and polypropylene (PP), with AR"
+      },
+      "shots": [
+        {
+          "shot_id": "S02_SH01",
+          "script_text": "इस अध्ययन में वैज्ञानिकों ने कम और उच्च घनत्व वाले पॉलीथीन तथा पॉलीप्रोपाइलीन जैसे प्लास्टिक कचरे को",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Macro shot of shredded plastic raw materials: LDPE thin films, HDPE bottle fragments, and PP containers sorted in scientific trays.",
+          "search_queries": [
+            "shredded plastic pellets LDPE HDPE PP",
+            "sorted plastic waste raw material lab",
+            "recycling plastic granules macro shot"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "plastic polymer flakes close up",
+            "recycling plastic polymers macro"
+          ],
+          "motion": "extreme close-up macro slide",
+          "overlay_text": "Waste Polyolefins: LDPE, HDPE, PP",
+          "illustrative": false
+        },
+        {
+          "shot_id": "S02_SH02",
+          "script_text": "वायुमंडलीय अवशेष यानी भारी तेल के साथ मिलाया।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Thick viscous dark petroleum atmospheric residue (AR) heavy oil poured and mixed into a chemical blending vessel containing plastic fragments.",
+          "search_queries": [
+            "viscous heavy oil pouring laboratory",
+            "petroleum atmospheric residue mixing",
+            "heavy oil sludge laboratory vessel"
+          ],
+          "preferred_sources": [
+            "Adobe Stock",
+            "Envato Elements"
+          ],
+          "fallback_queries": [
+            "thick black oil pouring close up",
+            "refinery heavy residue oil"
+          ],
+          "motion": "top-down slow motion pour",
+          "overlay_text": "Atmospheric Residue (Heavy Oil)",
+          "illustrative": false
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "shredded plastic pellets LDPE HDPE PP",
+      "alternate_search_queries": [
+        "sorted plastic waste raw material lab",
+        "recycling plastic granules macro shot"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इस मिश्रण को उत्प्रेरक यानी निकल-मॉलिब्डेनम के ऊपर चार सौ चालीस डिग्री सेल्सियस तापमान और चार मेगापास्कल हाइड्रोजन दबाव पर गर्म किया गया।",
+      "article_screenshot_collage": {
+        "header_title": "Synergistic Hydrocracking of Waste Polyolefins and Atmospheric Residue Over NiMo/Al2O3 Catalysts",
+        "journal_name": "ChemSusChem",
+        "doi": "https://doi.org/10.1002/cssc.71314",
+        "highlighted_text": "over a sulfided NiMo/Al2O3 catalyst ... (440 °C, and 4 MPa H2)"
+      },
+      "shots": [
+        {
+          "shot_id": "S03_SH01",
+          "script_text": "इस मिश्रण को उत्प्रेरक यानी निकल-मॉलिब्डेनम के ऊपर",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Microscopic view of NiMo/Al2O3 catalyst extrudate pellets used for hydrocracking in chemical catalysis.",
+          "search_queries": [
+            "catalyst pellets chemical reactor",
+            "nickel molybdenum catalyst surface macro",
+            "industrial hydrocracking catalyst pellets"
+          ],
+          "preferred_sources": [
+            "Science Photo Library",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "porous catalyst pellets close up",
+            "chemical catalyst grains"
+          ],
+          "motion": "slow zoom in to pore structure",
+          "overlay_text": "NiMo/Al2O3 Catalyst",
+          "illustrative": true
+        },
+        {
+          "shot_id": "S03_SH02",
+          "script_text": "चार सौ चालीस डिग्री सेल्सियस तापमान और चार मेगापास्कल हाइड्रोजन दबाव पर गर्म किया गया।",
+          "duration_seconds": 6.0,
+          "asset_type": "video",
+          "visual_description": "High-pressure autoclave hydrocracking reactor chamber with digital temperature gauge rising to 440°C and pressure readout showing 4 MPa H2.",
+          "search_queries": [
+            "high pressure chemical reactor lab",
+            "autoclave high temperature display",
+            "hydrocracking reactor pressure vessel"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "laboratory heating reactor chamber",
+            "industrial pressure gauge glowing heat"
+          ],
+          "motion": "tilt down from digital display gauge to glowing hot reactor body",
+          "overlay_text": "440 °C | 4 MPa H2 Pressure",
+          "illustrative": true
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "catalyst pellets chemical reactor",
+      "alternate_search_queries": [
+        "nickel molybdenum catalyst surface macro",
+        "industrial hydrocracking catalyst pellets"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इस प्रक्रिया में निकल-मॉलिब्डेनम उत्प्रेरक ने प्लास्टिक के अणुओं को पूरी तरह से तोड़ा और हाइड्रोजन जोड़कर उन्हें सरल तरल यौगिकों में बदल दिया।",
+      "article_screenshot_collage": {
+        "header_title": "Synergistic Hydrocracking of Waste Polyolefins and Atmospheric Residue Over NiMo/Al2O3 Catalysts",
+        "journal_name": "ChemSusChem",
+        "doi": "https://doi.org/10.1002/cssc.71314",
+        "highlighted_text": "dual hydrogenation and cracking functions of NiMo/Al2O3"
+      },
+      "shots": [
+        {
+          "shot_id": "S04_SH01",
+          "script_text": "इस प्रक्रिया में निकल-मॉलिब्डेनम उत्प्रेरक ने प्लास्टिक के अणुओं को पूरी तरह से तोड़ा",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "3D molecular animation showing long polymer carbon chain being cleaved at the surface of NiMo catalyst active site.",
+          "search_queries": [
+            "3D molecular polymer chain breaking animation",
+            "hydrocracking chemical reaction molecular 3D",
+            "polymer bond cleavage catalyst animation"
+          ],
+          "preferred_sources": [
+            "Motion Array",
+            "Shutterstock 3D"
+          ],
+          "fallback_queries": [
+            "molecule breaking apart animation",
+            "chemical bond cleavage 3D model"
+          ],
+          "motion": "camera tracks moving carbon atom fragments",
+          "overlay_text": "Catalytic Polymer Cracking",
+          "illustrative": true
+        },
+        {
+          "shot_id": "S04_SH02",
+          "script_text": "और हाइड्रोजन जोड़कर उन्हें सरल तरल यौगिकों में बदल दिया।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "3D animation showing hydrogen atoms bonding with hydrocarbon radicals to form short-chain liquid fuel molecules.",
+          "search_queries": [
+            "hydrogenation process molecular animation",
+            "hydrocarbon liquid molecule synthesis 3d",
+            "chemical reaction hydrogen bonding animation"
+          ],
+          "preferred_sources": [
+            "Envato",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "molecule hydrogen bonding animation",
+            "liquid hydrocarbon molecular structure"
+          ],
+          "motion": "smooth rotation around formed liquid fuel molecule",
+          "overlay_text": "Hydrogenation -> Liquid Fuel",
+          "illustrative": true
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "3D molecular polymer chain breaking animation",
+      "alternate_search_queries": [
+        "hydrocracking chemical reaction molecular 3D",
+        "polymer bond cleavage catalyst animation"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "शोध के परिणामों से पता चला कि प्लास्टिक कचरे की रूपांतरण दर शत-प्रतिशत रही। इसके साथ ही प्लास्टिक से बने अस्थाई कार्बोकेशन मध्यवर्ती अणुओं ने भारी तेल के जटिल बड़े अणुओं को तोड़ने में मदद की।",
+      "article_screenshot_collage": {
+        "header_title": "Synergistic Hydrocracking of Waste Polyolefins and Atmospheric Residue Over NiMo/Al2O3 Catalysts",
+        "journal_name": "ChemSusChem",
+        "doi": "https://doi.org/10.1002/cssc.71314",
+        "highlighted_text": "LDPE, HDPE, and PP achieving complete conversion ... Polyolefin-derived carbenium-ion fragments participated in coupling with heavy-oil molecules"
+      },
+      "shots": [
+        {
+          "shot_id": "S05_SH01",
+          "script_text": "शोध के परिणामों से पता चला कि प्लास्टिक कचरे की रूपांतरण दर शत-प्रतिशत रही।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Graphic infographic chart showing 100% complete conversion rate for LDPE, HDPE, and PP plastic feedstocks.",
+          "search_queries": [
+            "100 percent conversion rate infographic science",
+            "complete plastic conversion graph result",
+            "scientific experimental results bar chart"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Canva Pro"
+          ],
+          "fallback_queries": [
+            "100 percentage metric infographic",
+            "chemistry results chart slide"
+          ],
+          "motion": "counting counter animation 0% to 100%",
+          "overlay_text": "Plastic Waste Conversion: 100%",
+          "illustrative": true
+        },
+        {
+          "shot_id": "S05_SH02",
+          "script_text": "इसके साथ ही प्लास्टिक से बने अस्थाई कार्बोकेशन मध्यवर्ती अणुओं ने भारी तेल के जटिल बड़े अणुओं को तोड़ने में मदद की।",
+          "duration_seconds": 7.0,
+          "asset_type": "video",
+          "visual_description": "Animated reaction mechanism showing carbenium ion intermediates reacting with complex heavy oil asphaltene molecules to split them apart.",
+          "search_queries": [
+            "carbenium ion reaction mechanism animation",
+            "heavy oil molecule cleavage animation",
+            "synergistic chemical hydrocracking reaction"
+          ],
+          "preferred_sources": [
+            "Science Photo Library",
+            "Motion Array"
+          ],
+          "fallback_queries": [
+            "chemical synergy animation molecules",
+            "heavy crude oil molecular breakdown"
+          ],
+          "motion": "slow zoom out emphasizing synergistic molecular breakdown",
+          "overlay_text": "Carbenium Ion Intermediates -> Synergistic Cracking",
+          "illustrative": true
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "100 percent conversion rate infographic science",
+      "alternate_search_queries": [
+        "complete plastic conversion graph result",
+        "scientific experimental results bar chart"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "इससे कुल उत्पाद में तरल ईंधन की मात्रा पचहत्तर दशमलव एक प्रतिशत तक पहुँच गई, जबकि ठोस कचरा घटकर केवल तीन प्रतिशत रह गया।",
+      "article_screenshot_collage": {
+        "header_title": "Synergistic Hydrocracking of Waste Polyolefins and Atmospheric Residue Over NiMo/Al2O3 Catalysts",
+        "journal_name": "ChemSusChem",
+        "doi": "https://doi.org/10.1002/cssc.71314",
+        "highlighted_text": "liquid product yield reached 75.1%, with the lowest solid product yield of 3%"
+      },
+      "shots": [
+        {
+          "shot_id": "S06_SH01",
+          "script_text": "इससे कुल उत्पाद में तरल ईंधन की मात्रा पचहत्तर दशमलव एक प्रतिशत तक पहुँच गई,",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Graduated laboratory flask quickly filling up with clear distilled amber liquid fuel, highlighted with bright glowing metric text.",
+          "search_queries": [
+            "distillation flask filling clean liquid fuel",
+            "amber liquid biofuel yield laboratory",
+            "distillation reaction liquid drop collector"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "clean liquid fuel pouring lab glass",
+            "distillate liquid beaker filling"
+          ],
+          "motion": "tilt up following rising liquid level",
+          "overlay_text": "Liquid Fuel Yield: 75.1%",
+          "illustrative": false
+        },
+        {
+          "shot_id": "S06_SH02",
+          "script_text": "जबकि ठोस कचरा घटकर केवल तीन प्रतिशत रह गया।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Comparison graphic showing minimal solid residue (coke/solid waste) remaining at the bottom of beaker (3%) versus high liquid fuel output.",
+          "search_queries": [
+            "minimal solid residue in beaker laboratory",
+            "solid waste 3 percent metric graphic",
+            "chemical residue waste analysis beaker"
+          ],
+          "preferred_sources": [
+            "Adobe Stock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "beaker bottom small residue solid",
+            "3 percentage waste icon infographic"
+          ],
+          "motion": "fade in highlight circle around tiny solid residue",
+          "overlay_text": "Solid Waste: Only 3%",
+          "illustrative": true
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "distillation flask filling clean liquid fuel",
+      "alternate_search_queries": [
+        "amber liquid biofuel yield laboratory",
+        "distillation reaction liquid drop collector"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "यह तकनीक न केवल प्लास्टिक प्रदूषण की गंभीर समस्या से निपटने का एक प्रभावी मार्ग प्रस्तुत करती है, बल्कि रिफाइनरी के भारी अवशेषों को उपयोगी ईंधन में बदलकर ऊर्जा सुरक्षा में भी योगदान दे सकती है। वैज्ञानिकों का मानना है कि यह नया तरीका औद्योगिक स्तर पर रिसाइकलिंग प्रक्रिया को अधिक टिकाऊ और आर्थिक रूप से व्यावहारिक बना सकता है।",
+      "article_screenshot_collage": {
+        "header_title": "Synergistic Hydrocracking of Waste Polyolefins and Atmospheric Residue Over NiMo/Al2O3 Catalysts",
+        "journal_name": "ChemSusChem",
+        "doi": "https://doi.org/10.1002/cssc.71314",
+        "highlighted_text": "offers an attractive pathway for upcycling polyolefin waste."
+      },
+      "shots": [
+        {
+          "shot_id": "S07_SH01",
+          "script_text": "यह तकनीक न केवल प्लास्टिक प्रदूषण की गंभीर समस्या से निपटने का एक प्रभावी मार्ग प्रस्तुत करती है, बल्कि रिफाइनरी के भारी अवशेषों को उपयोगी ईंधन में बदलकर ऊर्जा सुरक्षा में भी योगदान दे सकती है।",
+          "duration_seconds": 9.0,
+          "asset_type": "video",
+          "visual_description": "Wide aerial cinematic shot of modern oil refinery combined with green circular economy overlay icons showing plastic bottles turning into transport energy.",
+          "search_queries": [
+            "modern oil refinery sunset aerial view",
+            "green refinery circular economy concept",
+            "sustainable fuel production plant aerial"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "petrochemical refinery drone video",
+            "circular economy energy transition plant"
+          ],
+          "motion": "slow rising drone push-forward",
+          "overlay_text": "Waste Upcycling & Energy Security",
+          "illustrative": false
+        },
+        {
+          "shot_id": "S07_SH02",
+          "script_text": "वैज्ञानिकों का मानना है कि यह नया तरीका औद्योगिक स्तर पर रिसाइकलिंग प्रक्रिया को अधिक टिकाऊ और आर्थिक रूप से व्यावहारिक बना सकता है।",
+          "duration_seconds": 8.0,
+          "asset_type": "video",
+          "visual_description": "Commercial vehicle refueling at a futuristic clean energy station while a green recycle infinity loop animation glows on screen.",
+          "search_queries": [
+            "car refueling liquid fuel station",
+            "industrial plastic recycling facility interior",
+            "sustainable industrial chemical plant"
+          ],
+          "preferred_sources": [
+            "Envato",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "refueling clean fuel vehicle",
+            "industrial recycling factory modern"
+          ],
+          "motion": "slow tracking shot ending on glowing green circular arrows",
+          "overlay_text": "Sustainable & Economical Industrial Recycling",
+          "illustrative": false
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "modern oil refinery sunset aerial view",
+      "alternate_search_queries": [
+        "green refinery circular economy concept",
+        "sustainable fuel production plant aerial"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "chemistry lab research scientists",
+    "catalyst pellets chemical reactor",
+    "100 percent conversion rate infographic science",
+    "minimal solid residue in beaker laboratory"
+  ],
+  "video_search_queries": [
+    "plastic waste pile closeup video",
+    "shredded plastic pellets LDPE HDPE PP",
+    "viscous heavy oil pouring laboratory",
+    "high pressure chemical reactor lab",
+    "3D molecular polymer chain breaking animation",
+    "hydrogenation process molecular animation",
+    "carbenium ion reaction mechanism animation",
+    "distillation flask filling clean liquid fuel",
+    "modern oil refinery sunset aerial view",
+    "car refueling liquid fuel station"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash"
+}
