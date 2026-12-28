@@ -1,0 +1,54 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage.",
+    "continuity_guide": "Maintain a consistent color palette consisting of deep navy blue, sterile medical white, soft teal, and restrained coral accents across all shots. Ensure scientific subjects maintain identical proportions, matte textures, and clear spatial separation from the clean neutral background.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot1",
+        "image_prompt": "A close-up 3D illustrative vertical 9:16 scene showing human immune system cells in the foreground interacting dynamically with microscopic spherical pathogens in the midground, set against a clean deep navy blue background with soft volumetric lighting. The foreground features detailed matte-finish cellular membranes with glowing receptor sites, while the midground displays floating antibody structures actively engaging the invading pathogens. The composition uses a low-angle vertical viewpoint emphasizing the scale and active defensive movement of the immune cells. Lighting is even and explanatory, casting soft shadows to establish clear depth. The surface textures are entirely matte with no glossy reflections, film grain, or lens flare, completely free of any text, letters, or numbers."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_shot2",
+        "image_prompt": "An isometric educational diagram in a vertical 9:16 aspect ratio displaying a scientific journal page layout rendered in clean 3D matte surfaces against a sterile light gray background. The foreground highlights a prominent article title block with abstract graphical representations of molecular structures in the midground, while the background consists of structured minimalist grid lines representing academic research data. The camera viewpoint is a top-down isometric angle looking down at a slight tilt. Lighting is flat, even, and diffuse, eliminating dramatic shadows or rim lighting. The entire composition utilizes a restrained color palette of slate gray, soft teal, and white, with zero text, letters, numbers, or watermarks present anywhere in the frame."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot1",
+        "image_prompt": "A 3D cutaway cross-section in a vertical 9:16 framing showing the human respiratory tract, specifically focusing on the bronchial airways and lung tissue. The foreground reveals a cleanly sliced biological airway wall with detailed cellular lining rendered in matte pink and teal tones. In the midground, numerous small enterovirus particles are visible adhering to the epithelial tissue surface, illustrating infection impact. The background is a clean, solid, dark blue gradient. The camera is positioned at a straight-on macro viewpoint looking directly into the bronchial passage. Lighting is even and shadowless to clearly emphasize the anatomical structures, featuring strictly matte finishes, zero text, and no cinematic effects."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_shot2",
+        "image_prompt": "An isometric educational diagram in vertical 9:16 format illustrating the concept of convergent evolution through two distinct biological pathways merging into a single protective antibody structure. The foreground displays two separate viral epitope models on either side, while the midground shows parallel evolutionary arrows converging on a central, highly detailed neutralizing antibody molecule. The background is a clean solid off-white plane. The camera angle is a precise 45-degree isometric projection. Lighting is completely even and diffuse, using a restrained palette of teal, coral, and dark gray. All surfaces are matte with no glossy highlights, and there is an absolute absence of any text, labels, or numbers."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot1",
+        "image_prompt": "A close molecular animation view in a vertical 9:16 frame showing a Y-shaped human antibody binding precisely to the quaternary surface epitope of an enterovirus D68 particle. The foreground features the detailed atomic-style antibody tips interlocking with the viral capsid proteins in the midground, effectively blocking entry pores. The background is a minimalist dark navy void with subtle depth cueing. The camera viewpoint is a close macro angle focused squarely on the binding interface. Lighting is even and shadowless, highlighting matte molecular surfaces rendered in soft blue and white tones without any lens flare, film grain, or text elements."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_shot2",
+        "image_prompt": "A grounded real-world 3D illustrative scene depicting a modern biomedical laboratory setting in vertical 9:16 aspect ratio. The foreground shows a sleek, matte white laboratory workbench with clean glassware and pipettes, while the midground features a scientist in a clean-cut white lab coat observing neutralization assay results on a large ergonomic computer monitor displaying abstract molecular charts. The background is a softly blurred, brightly lit sterile laboratory interior with cool teal tones. The camera angle is a medium eye-level shot. Lighting is bright, even, and diffuse with no dramatic shadows. All surfaces have a clean matte finish with zero text, logos, or UI overlays."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot1",
+        "image_prompt": "A microscopic view of cellular research rendered as a clean 3D illustrative scene in vertical 9:16 framing, representing early-stage vaccine development. The foreground displays a single human host cell membrane undergoing controlled interaction with engineered synthetic nanoparticles in the midground. The background consists of a uniform deep blue fluid suspension with faint blurred cellular structures. The camera maintains a slow macro pan viewpoint tracking across the cellular surface. Lighting is soft, even, and ambient, casting gentle diffuse shadows. The color palette is restrained to soft purples, teals, and matte whites, with absolutely no text, numbers, or watermarks."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_shot2",
+        "image_prompt": "A futuristic medical treatment concept art rendered in clean 3D graphics with vertical 9:16 composition, showing molecular defense and cellular healing processes. The foreground features glowing therapeutic nanoparticles repairing a damaged cellular matrix in the midground, while the background exhibits a clean, structured network of biological pathways fading into a dark blue gradient. The camera viewpoint is a dynamic push-in macro shot centered on the healing junction. Lighting is bright, even, and explanatory, utilizing a matte color palette of soft teal, bright white, and slate blue. The entire image contains zero text, captions, or icons."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_shot1",
+        "image_prompt": "A dynamic science news outro animation rendered in a clean 3D illustrative style with vertical 9:16 framing. The foreground features a minimalist abstract globe constructed from intersecting geometric nodes and connection lines in matte white and teal. The midground shows subtle pulsing data streams converging toward the center of the frame. The background is a clean, solid deep navy blue plane with soft radial gradient lighting. The camera viewpoint is a direct frontal zoom-in shot. Lighting is even, clean, and shadowless, utilizing matte material surfaces throughout. The image is completely free of any text, logos, brand names, or watermarks."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
