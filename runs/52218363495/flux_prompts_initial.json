@@ -1,0 +1,89 @@
+{
+  "result": {
+    "visual_style": "clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare.",
+    "continuity_guide": "Consistent vertical 9:16 framing with a restrained color palette dominated by soft white, matte gray, natural golden yellow, and muted sage green. Maintain uniform lighting with even, soft environmental illumination, clear subject separation, and physically plausible 3D depth across all educational diagrams, cellular models, and real-world illustrative scenes.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_1",
+        "image_prompt": "A macro 3D educational view of golden rice grains glowing gently under soft, even laboratory lighting, highlighting enhanced nutritional content on their matte surfaces. The vertical 9:16 frame centers the golden grains in the midground against a clean, neutral, out-of-focus background. The composition features a single tight cluster of grains interacting with subtle ambient light, emphasizing their natural texture and biofortified appearance without any text or watermark."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_2",
+        "image_prompt": "A clean 3D educational infographic scene showing a minimalist abstract representation of a scientific research paper layout on a matte gray surface, with soft, even overhead lighting illuminating the publication structure. The vertical 9:16 composition places the clean title banner in the upper midground, surrounded by simple geometric blocks representing text and figures. The scene uses a restrained palette of whites and grays, completely devoid of legible letters, words, numbers, or UI elements."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_1",
+        "image_prompt": "A grounded 3D illustrative scene depicting traditional white polished rice grains being held gently in open, cupped hands, representing global staple food consumption. The vertical 9:16 framing focuses on the hands in the midground against a soft, blurred, neutral background. The lighting is bright, even, and natural, highlighting the matte texture and pale color of the grains with clear depth, absolute absence of text, and a restrained color palette."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_2",
+        "image_prompt": "A grounded 3D illustrative scene showing healthy green rice plants growing in an experimental agricultural greenhouse facility under bright, even daylight. The vertical 9:16 composition frames the lush green stalks and young panicles in the foreground and midground against a clean, softly lit glasshouse structure in the background. The surfaces have a realistic matte finish, and the entire shot maintains a natural color palette with zero text, labels, or graphical overlays."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_1",
+        "image_prompt": "An isometric 3D educational diagram of a plant cell plastid structure, showing the old pathway localization within the internal chloroplast membrane. The vertical 9:16 frame positions the detailed organelle cutaway in the center foreground against a clean, solid, light-gray background. Even, shadowless studio lighting illuminates the matte surfaces of the internal thylakoid stacks, ensuring clear structural depth and educational clarity without any labels, letters, or numbers."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_2",
+        "image_prompt": "A clean 3D educational infographic representing nutrient degradation and limited digestive absorption over time through abstract molecular models breaking down. The vertical 9:16 composition places a central cluster of fading organic molecules in the midground against a minimalist matte background. Even, diffused lighting illuminates the scene, which uses a restrained color palette of muted orange and gray to convey structural decay without any text, arrows, or UI elements."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_1",
+        "image_prompt": "A grounded 3D illustrative scene of a laboratory researcher working with a precision microscope and clean pipettes in a bright, modern plant biotech laboratory. The vertical 9:16 frame centers the scientist's hands and equipment in the midground, with matte metallic and glass surfaces catching even, soft overhead illumination. The background is clean and softly blurred, maintaining a restrained color palette and complete absence of text, labels, or watermarks."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_2",
+        "image_prompt": "An isometric 3D educational cell diagram illustrating the metabolic pathway shift from the plastid to the cytosol in rice endosperm. The vertical 9:16 composition highlights the clear fluid compartment of the cytosol surrounding the central organelle against a solid light background. Even, diffused lighting illuminates the matte surfaces of the cellular structures, clearly showing the spatial relocation without any text, labels, numbers, or UI overlays."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_3",
+        "image_prompt": "A microscopic 3D view of fungal hyphae and biochemical structures representing the fungal inspiration for the new metabolic pathway. The vertical 9:16 frame centers the intricate branching filaments in the midground against a clean, neutral background. Soft, even lighting accentuates the matte organic surfaces and cellular septa, providing clear depth and realistic scale without any text, labels, or extraneous decorative elements."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_1",
+        "image_prompt": "A clean 3D educational bar graph chart showing increased carotenoid accumulation in engineered rice against control samples. The vertical 9:16 composition displays minimalist matte-textured columns rising upward in the midground against a solid, neutral light-gray background. Even studio lighting casts soft shadows, creating clear depth and an easily understandable trend visualization without any numbers, axis labels, text, or UI borders."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_2",
+        "image_prompt": "A macro 3D illustrative shot of golden yellow rice grains staying vibrant, intact, and stable inside transparent storage containers over time. The vertical 9:16 frame focuses on the densely packed golden grains in the midground against a clean, softly illuminated laboratory background. The lighting is even and natural, emphasizing the rich color and matte texture of the biofortified grains without any text, labels, or watermarks."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_1",
+        "image_prompt": "An isometric 3D educational infographic showing simulated in vitro digestive bioaccessibility and nutrient absorption improvement during digestion. The vertical 9:16 composition features clean molecular icons passing through a stylized intestinal barrier channel in the midground against a neutral matte background. Even, diffused lighting highlights the smooth surfaces and clear pathway interaction without any text, numbers, or interface elements."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_1",
+        "image_prompt": "A clean 3D educational split-screen diagram comparing old storage limitations inside plastids versus the new subcellular compartment strategy in plant cells. The vertical 9:16 frame divides the view evenly to show two distinct cellular cross-sections in the midground against a solid light background. Even lighting and matte surfaces emphasize the structural differences clearly, completely free of any text, labels, or dividing frame lines."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_2",
+        "image_prompt": "A minimalist 3D educational graphic illustrating a breakthrough past old biochemical bottlenecks in crop enhancement through a stylized molecular barrier opening up. The vertical 9:16 composition centers the shifting geometric pathway components in the midground against a clean, neutral background. Soft, even lighting and a restrained palette of muted greens and grays provide a clear conceptual representation without any text or UI elements."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_1",
+        "image_prompt": "A grounded 3D illustrative wide shot of healthy green rice paddies under bright, even sunlight, symbolizing global food security and sustainable agriculture. The vertical 9:16 composition captures the verdant terraced fields stretching into the soft-focus background, viewed from an elevated vantage point. Natural, diffused lighting illuminates the matte crop surfaces with realistic depth, completely free of any text, logos, or watermarks."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_2",
+        "image_prompt": "A grounded 3D illustrative shot of a ceramic bowl filled with cooked, nutrient-rich golden rice served as a healthy meal representation. The vertical 9:16 framing centers the steaming bowl in the midground against a clean, neutral wooden tabletop background. Soft, even natural light highlights the individual cooked grains and rich golden color, maintaining a realistic texture and a restrained color palette without any text or UI."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
