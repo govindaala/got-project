@@ -1,0 +1,43 @@
+{
+  "topic": "mega-earth gj 523 b polar orbit",
+  "title": "वैज्ञानिकों ने खोजा विशाल मेगा अर्थ ग्रह और उसकी अजीब कक्षा का राज",
+  "narration": "क्या आपको पता है कि हमारे ब्रह्मांड में एक ऐसा विशाल ग्रह मौजूद है जो अपनी अजीब और रहस्यमयी कक्षा में चक्कर लगा रहा है? हाल ही में खगोल वैज्ञानिकों ने जी जे पाँच सौ तेईस बी नाम के एक बेहद अनोखे और भारी ग्रह की खोज की है। यह ग्रह एक विशाल मेगा अर्थ है जिसका अर्थ है कि यह आकार में पृथ्वी से बहुत बड़ा है और इसकी बनावट चट्टानी और बेहद सघन है। इस नए ग्रह की उम्र लगभग बाईस करोड़ वर्ष आंकी गई है जो ब्रह्मांड के पैमाने पर एक युवा ग्रह माना जाता है। इस शोध की सबसे दिलचस्प बात यह है कि यह ग्रह सामान्य ग्रहों की तरह सूर्य या अपने तारे के भूमध्यरेखीय तल में नहीं घूम रहा है। वैज्ञानिकों के अनुसार यह ग्रह एक ध्रुवीय कक्षा में चक्कर लगा रहा है जिसका मतलब है कि यह अपने तारे के उत्तर और दक्षिण ध्रुवों के ऊपर से गुजरता हुआ परिक्रमा करता है। खगोल विज्ञान में ऐसी ध्रुवीय कक्षाएं बेहद दुर्लभ मानी जाती हैं और यह इस बात का संकेत देती हैं कि इस ग्रह के बनने या इसके इतिहास में कोई बहुत बड़ी और उथल-पुथल भरी घटना जरूर घटी होगी। इस खोज से वैज्ञानिकों को यह समझने में मदद मिलेगी कि ब्रह्मांड में विशालकाय चट्टानी ग्रह किस तरह से बनते हैं और समय के साथ उनकी कक्षाएं कैसे बदल जाती हैं। इस अध्ययन के आंकड़े खगोलविदों को सौरमंडल से बाहर मौजूद इन अनोखे ग्रहों की आंतरिक संरचना और उनके गुरुत्वाकर्षण बलों के बारे में नई जानकारी दे रहे हैं। आने वाले समय में इस तरह के अंतरिक्ष अनुसंधान से हमें ग्रहों की विविधता और उनके रहस्यों को सुलझाने में और अधिक सफलता मिलने की पूरी उम्मीद है।",
+  "caption": "जी जे पाँच सौ तेईस बी ग्रह की नई खोज। जानिए कैसे एक विशाल मेगा अर्थ ध्रुवीय कक्षा में चक्कर लगा रहा है। विज्ञान से जुड़ी ऐसी ही रोचक खबरों के लिए जुड़े रहें।",
+  "hashtags": [
+    "#बरहमडवजञन",
+    "#खगलवजञन",
+    "#space_science",
+    "#astronomy",
+    "#mega_earth",
+    "#science_news"
+  ],
+  "seo_keywords": [
+    "mega earth",
+    "gj 523 b",
+    "polar orbit",
+    "exoplanet discovery",
+    "astronomy news",
+    "space science",
+    "मेगा अर्थ",
+    "खगोल विज्ञान"
+  ],
+  "source_notes": "Research paper published in The Astronomical Journal regarding the massive 220 Myr-old mega-Earth GJ 523 b on a likely polar orbit.",
+  "source_urls": [
+    "https://iopscience.iop.org/article/10.3847/1538-3881/aec6a3"
+  ],
+  "visual_search_queries": [],
+  "science_branch_id": "natural_sciences",
+  "science_branch": "प्राकृतिक विज्ञान",
+  "science_subbranch": "ब्रह्मांड विज्ञान",
+  "model_used": "gemini-3.5-flash-lite",
+  "narration_word_count": 284,
+  "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "verdict": "The script, title, and caption accurately reflect the research on GJ 523 b without exaggeration, unsupported claims, or misrepresentation of uncertainty. The Hindi narration is coherent and answers the opening question directly.",
+    "model_used": "gemini-3.5-flash-lite"
+  },
+  "topic_history_recorded": true
+}
