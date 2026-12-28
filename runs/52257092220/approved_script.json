@@ -1,0 +1,45 @@
+{
+  "topic": "एंटरोवायरस डी अड़सठ के खिलाफ नई मानवरूप एंटीबॉडी की खोज",
+  "title": "वैज्ञानिकों ने खोजी खतरनाक वायरस को रोकने वाली खास एंटीबॉडी",
+  "narration": "क्या आप जानते हैं कि हमारे शरीर की रक्षा करने वाली रोग प्रतिरोधक प्रणाली कुछ खास एंटीबॉडीज का निर्माण कैसे करती है? सेल रिपोर्ट्स पत्रिका में छपे एक नए अध्ययन से यह बात सामने आई है कि वैज्ञानिक ने एंटरोवायरस डी अड़सठ नामक खतरनाक वायरस के खिलाफ शक्तिशाली मानवरूप एंटीबॉडी की पहचान कर ली है। यह वायरस श्वसन तंत्र से जुड़ी गंभीर बीमारियों का कारण बनता है। शोधकर्ताओं ने पाया कि अलग-अलग इंसानों में इस वायरस के एक विशेष हिस्से को बेअसर करने के लिए एक जैसी सुरक्षात्मक एंटीबॉडीज विकसित होती हैं। इसे वैज्ञानिक भाषा में अभिसारी विकास कहा जाता है। अध्ययन के अनुसार यह विशेष एंटीबॉडी वायरस के बाहरी आवरण पर मौजूद एक खास संरचना से जुड़कर उसे कोशिकाओं में घुसने से रोकती है। प्रयोगशाला परीक्षणों में इन एंटीबॉडीज ने वायरस के संक्रमण के खिलाफ मजबूत सुरक्षा प्रदान की है। हालांकि यह शोध अभी शुरुआती प्रयोगशाला चरणों में है और इसके आधार पर इंसानों के लिए सटीक दवा या टीका विकसित करने में अभी कुछ और समय लग सकता है। फिर भी यह खोज भविष्य में इस वायरस से होने वाले संक्रमण के इलाज की दिशा में एक बहुत महत्वपूर्ण कदम साबित हो सकती है। विज्ञान की ऐसी ही ताज़ा और रोचक खबरों के लिए हमारे साथ जुड़े रहें।",
+  "caption": "एंटरोवायरस डी अड़सठ के खिलाफ नई एंटीबॉडी की खोज से भविष्य के संक्रमण रोकने की उम्मीद जगी है। क्या आपके मन में इस वैज्ञानिक शोध को लेकर कोई सवाल है? हमें कमेंट में बताएं।",
+  "hashtags": [
+    "#सवसथय",
+    "#वजञन",
+    "#वयरलसकरमण",
+    "#एटबड",
+    "#जवण",
+    "#MedicalResearch",
+    "#ScienceNews"
+  ],
+  "seo_keywords": [
+    "Enterovirus D68",
+    "neutralizing antibodies",
+    "Cell Reports study",
+    "viral infection defense",
+    "convergent evolution",
+    "health science news",
+    "medical discovery"
+  ],
+  "source_notes": [
+    "Study published in Cell Reports detailing convergent evolution of potently neutralizing and protective human antibodies to a quaternary epitope on enterovirus D68."
+  ],
+  "source_urls": [
+    "https://www.cell.com/cell-reports/fulltext/S2211-1247(26)01542-1?rss=yes"
+  ],
+  "visual_search_queries": [],
+  "science_branch_id": "health_life_sciences",
+  "science_branch": "स्वास्थ्य एवं जीवन विज्ञान",
+  "science_subbranch": "सार्वजनिक स्वास्थ्य",
+  "model_used": "gemini-3.5-flash-lite",
+  "narration_word_count": 210,
+  "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+  "final_qa": {
+    "approved": true,
+    "issues": [],
+    "unsupported_claims": [],
+    "verdict": "The script is fully supported by the provided Exa research and research review, accurately represents the study on enterovirus D68 and neutralizing antibodies published in Cell Reports, appropriately frames the uncertainty without exaggeration, answers the opening question coherently, and maintains a clear, understandable Hindi narration.",
+    "model_used": "gemini-3.5-flash-lite"
+  },
+  "topic_history_recorded": true
+}
