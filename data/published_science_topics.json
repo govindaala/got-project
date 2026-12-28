@@ -1493,6 +1493,19 @@
         "https://pubmed.ncbi.nlm.nih.gov/43227934/"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "चावल में फंगस के रास्ते विटामिन ए बढ़ाने की नई तकनीक",
+      "topic_category": "बायोफोर्टिफाइड चावल में फंगस के रास्ते विटामिन ए बढ़ाने की नई तकनीक",
+      "science_branch_id": "agriculture_food",
+      "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+      "science_subbranch": "खाद्य विज्ञान",
+      "title": "चावल में फंगस के रास्ते विटामिन ए बढ़ाने की नई तकनीक",
+      "selected_at": "2026-12-28T03:39:22.737836+00:00",
+      "source_urls": [
+        "https://www.pnas.org/doi/10.1073/pnas.2628426123"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
