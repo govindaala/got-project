@@ -1,0 +1,1389 @@
+{
+  "script": {
+    "topic": "बायोफोर्टिफाइड चावल में फंगस के रास्ते विटामिन ए बढ़ाने की नई तकनीक",
+    "title": "चावल में फंगस के रास्ते विटामिन ए बढ़ाने की नई तकनीक",
+    "narration": "क्या आप जानते हैं कि वैज्ञानिकों ने चावल के भीतर विटामिन ए को लंबे समय तक सुरक्षित रखने का एक बिल्कुल नया और अनूठा तरीका खोज निकाला है? इस सवाल का जवाब हाल ही में किए गए एक दिलचस्प वैज्ञानिक शोध में मिला है। चावल हमारी दुनिया का एक मुख्य आहार है लेकिन इसके सफेद दानों में विटामिन ए और जरूरी पोषक तत्वों की मात्रा काफी सीमित होती है। लंबे समय से वैज्ञानिक इस समस्या को हल करने के लिए बायोफोर्टिफाइड फसलों पर काम कर रहे हैं। पहले के वैज्ञानिक प्रयासों में विटामिन ए बनाने वाले तत्वों को पौधों की कोशिकाओं के भीतर प्लास्टिड नामक हिस्से में रखा जाता था। लेकिन इस पुरानी तकनीक के साथ एक बड़ी तकनीकी दिक्कत यह थी कि कटाई के बाद ये पोषक तत्व बहुत जल्दी नष्ट हो जाते थे और पाचन के दौरान शरीर में पूरी तरह घुल भी नहीं पाते थे। अब शोधकर्ताओं ने इस समस्या का एक असरदार समाधान ढूंढ लिया है। वैज्ञानिकों ने चावल के एंडोस्पर्म में विटामिन ए के निर्माण के रास्ते को प्लास्टिड से हटाकर कोशिका के मुख्य तरल हिस्से यानी साइटोसॉल में स्थानांतरित कर दिया है। इस अनोखे बदलाव के पीछे फंगस यानी कवक की जैव रासायनिक प्रक्रिया से प्रेरणा ली गई है। शोध के नतीजे बताते हैं कि कोशिका के भीतर इस नई जगह पर विटामिन ए बनाने से चावल के दानों में इन पोषक तत्वों का संचय तो बढ़ता ही है साथ ही कटाई के बाद इनकी स्थिरता भी कई गुना मजबूत हो जाती है। इसके अलावा पकाने और खाने के बाद पाचन प्रक्रिया के दौरान शरीर द्वारा इन पोषक तत्वों को आसानी से अवशोषित करने की क्षमता में भी उल्लेखनीय सुधार देखा गया है। वैज्ञानिकों का मानना है कि फसलों के भीतर पोषक तत्वों के भंडारण की इस आंतरिक जगह को बदलकर पोषण से जुड़ी उन पुरानी सीमाओं को आसानी से पार किया जा सकता है जिन्हें केवल पोषक तत्वों की मात्रा बढ़ाकर हल नहीं किया जा सकता था। यह महत्वपूर्ण खोज आने वाले समय में कुपोषण के खिलाफ चल रही वैश्विक जंग में कृषि विज्ञान के लिए एक बहुत बड़ा मील का पत्थर साबित हो सकती है जिससे आम लोगों को ज्यादा पौष्टिक और टिकाऊ आहार मिल सकेगा।",
+    "caption": "बायोफोर्टिफाइड चावल में विटामिन ए की स्थिरता और पोषण क्षमता बढ़ाने की नई वैज्ञानिक खोज। जानिए कैसे चावल के भीतर पोषण को लंबे समय तक सुरक्षित रखा जा सकता है। #Biofortification #CropScience #FoodScience #VitaminA #Agriculture #ScienceNews #फूडसाइंस #कृषि",
+    "hashtags": [
+      "#Biofortification",
+      "#CropScience",
+      "#FoodScience",
+      "#VitaminA",
+      "#Agriculture",
+      "#ScienceNews",
+      "#फडसइस",
+      "#कष"
+    ],
+    "seo_keywords": [
+      "provitamin A rice",
+      "biofortification",
+      "cytosol carotenoid pathway",
+      "rice endosperm",
+      "nutritional stability",
+      "digestive bioaccessibility",
+      "agricultural biotechnology",
+      "food science"
+    ],
+    "source_notes": "A cytosolic fungal carotenoid pathway enables stable and bioaccessible provitamin A rice | PNAS, published December 23, 2026.",
+    "source_urls": [
+      "https://www.pnas.org/doi/10.1073/pnas.2628426123"
+    ],
+    "visual_search_queries": [],
+    "science_branch_id": "agriculture_food",
+    "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+    "science_subbranch": "खाद्य विज्ञान",
+    "model_used": "gemini-3.5-flash-lite",
+    "narration_word_count": 364,
+    "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "verdict": "The script accurately reflects the peer-reviewed research on relocating provitamin A carotenoid biosynthesis to the cytosol in rice endosperm, maintaining factual accuracy without exaggeration.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_recorded": true,
+    "visual_plan": {
+      "topic": "बायोफोर्टिफाइड चावल में फंगस के रास्ते विटामिन ए बढ़ाने की नई तकनीक",
+      "title": "चावल में फंगस के रास्ते विटामिन ए बढ़ाने की नई तकनीक",
+      "caption": "बायोफोर्टिफाइड चावल में विटामिन ए की स्थिरता और पोषण क्षमता बढ़ाने की नई वैज्ञानिक खोज। जानिए कैसे चावल के भीतर पोषण को लंबे समय तक सुरक्षित रखा जा सकता है। #Biofortification #CropScience #FoodScience #VitaminA #Agriculture #ScienceNews #फूडसाइंस #कृषि",
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "क्या आप जानते हैं कि वैज्ञानिकों ने चावल के भीतर विटामिन ए को लंबे समय तक सुरक्षित रखने का एक बिल्कुल नया और अनूठा तरीका खोज निकाला है? इस सवाल का जवाब हाल ही में किए गए एक दिलचस्प वैज्ञानिक शोध में मिला है।",
+          "article_screenshot_collage": "https://www.pnas.org/doi/10.1073/pnas.2628426123",
+          "shots": [
+            {
+              "shot_id": "s1_1",
+              "script_text": "क्या आप जानते हैं कि वैज्ञानिकों ने चावल के भीतर विटामिन ए को लंबे समय तक सुरक्षित रखने का एक बिल्कुल नया और अनूठा तरीका खोज निकाला है?",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Microscopic view of golden rice grains glowing gently under laboratory lighting, highlighting enhanced nutritional content.",
+              "search_queries": [
+                "golden rice grains micro view",
+                "biofortified rice laboratory close up",
+                "vitamin a rice research visuals"
+              ],
+              "preferred_sources": [
+                "PNAS",
+                "Science Journals"
+              ],
+              "fallback_queries": [
+                "rice grain science animation",
+                "biofortification crop research video"
+              ],
+              "motion": "Zoom in on rice grains",
+              "overlay_text": "चावल में नया विटामिन ए शोध!",
+              "image_prompt": "A macro 3D educational view of golden rice grains glowing gently under soft, even laboratory lighting, highlighting enhanced nutritional content on their matte surfaces. The vertical 9:16 frame centers the golden grains in the midground against a clean, neutral, out-of-focus background. The composition features a single tight cluster of grains interacting with subtle ambient light, emphasizing their natural texture and biofortified appearance without any text or watermark. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s1_2",
+              "script_text": "इस सवाल का जवाब हाल ही में किए गए एक दिलचस्प वैज्ञानिक शोध में मिला है।",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Research paper title banner from PNAS showing 'A cytosolic fungal carotenoid pathway enables stable and bioaccessible provitamin A rice'.",
+              "search_queries": [
+                "PNAS research paper banner rice",
+                "scientific study publication graphic",
+                "cytosol carotenoid pathway study"
+              ],
+              "preferred_sources": [
+                "PNAS Official"
+              ],
+              "fallback_queries": [
+                "scientific research document graphic",
+                "biotechnology paper screenshot"
+              ],
+              "motion": "Pan down across research title",
+              "overlay_text": "दिसंबर 2026 की वैज्ञानिक खोज",
+              "image_prompt": "A clean 3D educational infographic scene showing a minimalist abstract representation of a scientific research paper layout on a matte gray surface, with soft, even overhead lighting illuminating the publication structure. The vertical 9:16 composition places the clean title banner in the upper midground, surrounded by simple geometric blocks representing text and figures. The scene uses a restrained palette of whites and grays, completely devoid of legible letters, words, numbers, or UI elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "golden rice grains micro view",
+          "alternate_search_queries": [
+            "biofortified rice laboratory close up",
+            "vitamin a rice research visuals"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "चावल हमारी दुनिया का एक मुख्य आहार है लेकिन इसके सफेद दानों में विटामिन ए और जरूरी पोषक तत्वों की मात्रा काफी सीमित होती है। लंबे समय से वैज्ञानिक इस समस्या को हल करने के लिए बायोफोर्टिफाइड फसलों पर काम कर रहे हैं।",
+          "article_screenshot_collage": "https://www.pnas.org/doi/10.1073/pnas.2628426123",
+          "shots": [
+            {
+              "shot_id": "s2_1",
+              "script_text": "चावल हमारी दुनिया का एक मुख्य आहार है लेकिन इसके सफेद दानों में विटामिन ए और जरूरी पोषक तत्वों की मात्रा काफी सीमित होती है।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Traditional white polished rice grains being held in open hands, representing global staple food consumption.",
+              "search_queries": [
+                "white rice grain handful macro",
+                "global staple food rice grains",
+                "raw white rice texture video"
+              ],
+              "preferred_sources": [
+                "Agricultural Image Database"
+              ],
+              "fallback_queries": [
+                "rice crop harvest video",
+                "grains of rice close up"
+              ],
+              "motion": "Slow motion fall of rice grains",
+              "overlay_text": "मुख्य आहार: सफेद चावल",
+              "image_prompt": "A grounded 3D illustrative scene depicting traditional white polished rice grains being held gently in open, cupped hands, representing global staple food consumption. The vertical 9:16 framing focuses on the hands in the midground against a soft, blurred, neutral background. The lighting is bright, even, and natural, highlighting the matte texture and pale color of the grains with clear depth, absolute absence of text, and a restrained color palette. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s2_2",
+              "script_text": "लंबे समय से वैज्ञानिक इस समस्या को हल करने के लिए बायोफोर्टिफाइड फसलों पर काम कर रहे हैं।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Green rice plants growing in an experimental agricultural greenhouse or biotech facility.",
+              "search_queries": [
+                "biofortified crops greenhouse research",
+                "agricultural biotechnology facility",
+                "rice breeding field experiment"
+              ],
+              "preferred_sources": [
+                "Crop Science Research"
+              ],
+              "fallback_queries": [
+                "greenhouse agriculture plants",
+                "plant biotechnology lab"
+              ],
+              "motion": "Gentle zoom out",
+              "overlay_text": "बायोफोर्टिफाइड फसलों पर काम",
+              "image_prompt": "A grounded 3D illustrative scene showing healthy green rice plants growing in an experimental agricultural greenhouse facility under bright, even daylight. The vertical 9:16 composition frames the lush green stalks and young panicles in the foreground and midground against a clean, softly lit glasshouse structure in the background. The surfaces have a realistic matte finish, and the entire shot maintains a natural color palette with zero text, labels, or graphical overlays. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "white rice grain handful macro",
+          "alternate_search_queries": [
+            "global staple food rice grains",
+            "raw white rice texture video"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "पहले के वैज्ञानिक प्रयासों में विटामिन ए बनाने वाले तत्वों को पौधों की कोशिकाओं के भीतर प्लास्टिड नामक हिस्से में रखा जाता था। लेकिन इस पुरानी तकनीक के साथ एक बड़ी तकनीकी दिक्कत यह थी कि कटाई के बाद ये पोषक तत्व बहुत जल्दी नष्ट हो जाते थे और पाचन के दौरान शरीर में पूरी तरह घुल भी नहीं पाते थे।",
+          "article_screenshot_collage": "https://www.pnas.org/doi/10.1073/pnas.2628426123",
+          "shots": [
+            {
+              "shot_id": "s3_1",
+              "script_text": "पहले के वैज्ञानिक प्रयासों में विटामिन ए बनाने वाले तत्वों को पौधों की कोशिकाओं के भीतर प्लास्टिड नामक हिस्से में रखा जाता था।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Illustrative 3D animation of plant cell plastid structure showing old pathway localization (illustrative=true).",
+              "search_queries": [
+                "plant cell plastid animation 3d",
+                "chloroplast cellular structure graphic",
+                "subcellular plant organelle model"
+              ],
+              "preferred_sources": [
+                "Cell Biology Graphics"
+              ],
+              "fallback_queries": [
+                "plant cell structure diagram",
+                "cellular biology animation"
+              ],
+              "motion": "Rotate around cell plastid model",
+              "overlay_text": "पुराना तरीका: प्लास्टिड स्टोरेज",
+              "image_prompt": "An isometric 3D educational diagram of a plant cell plastid structure, showing the old pathway localization within the internal chloroplast membrane. The vertical 9:16 frame positions the detailed organelle cutaway in the center foreground against a clean, solid, light-gray background. Even, shadowless studio lighting illuminates the matte surfaces of the internal thylakoid stacks, ensuring clear structural depth and educational clarity without any labels, letters, or numbers. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s3_2",
+              "script_text": "लेकिन इस पुरानी तकनीक के साथ एक बड़ी तकनीकी दिक्कत यह थी कि कटाई के बाद ये पोषक तत्व बहुत जल्दी नष्ट हो जाते थे और पाचन के दौरान शरीर में पूरी तरह घुल भी नहीं पाते थे।",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "Abstract graphic representation showing nutrient degradation and limited digestive absorption over time.",
+              "search_queries": [
+                "nutrient degradation postharvest graphic",
+                "digestive bioaccessibility chart",
+                "carotenoid stability diagram"
+              ],
+              "preferred_sources": [
+                "PNAS Article Figures"
+              ],
+              "fallback_queries": [
+                "food nutrient loss graph",
+                "digestion absorption flowchart"
+              ],
+              "motion": "Subtle fade transition with downward trend line",
+              "overlay_text": "नष्ट होने की तकनीकी समस्या",
+              "image_prompt": "A clean 3D educational infographic representing nutrient degradation and limited digestive absorption over time through abstract molecular models breaking down. The vertical 9:16 composition places a central cluster of fading organic molecules in the midground against a minimalist matte background. Even, diffused lighting illuminates the scene, which uses a restrained color palette of muted orange and gray to convey structural decay without any text, arrows, or UI elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "plant cell plastid animation 3d",
+          "alternate_search_queries": [
+            "chloroplast cellular structure graphic",
+            "subcellular plant organelle model"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "अब शोधकर्ताओं ने इस समस्या का एक असरदार समाधान ढूंढ लिया है। वैज्ञानिकों ने चावल के एंडोस्पर्म में विटामिन ए के निर्माण के रास्ते को प्लास्टिड से हटाकर कोशिका के मुख्य तरल हिस्से यानी साइटोसॉल में स्थानांतरित कर दिया है। इस अनोखे बदलाव के पीछे फंगस यानी कवक की जैव रासायनिक प्रक्रिया से प्रेरणा ली गई है।",
+          "article_screenshot_collage": "https://www.pnas.org/doi/10.1073/pnas.2628426123",
+          "shots": [
+            {
+              "shot_id": "s4_1",
+              "script_text": "अब शोधकर्ताओं ने इस समस्या का एक असरदार समाधान ढूंढ लिया है।",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Laboratory scientist working with microscope and pipettes in a bright plant biotech lab.",
+              "search_queries": [
+                "biotech laboratory scientist working",
+                "plant researcher microscope lab",
+                "agricultural science laboratory"
+              ],
+              "preferred_sources": [
+                "Research Lab Archives"
+              ],
+              "fallback_queries": [
+                "scientist looking through microscope",
+                "biotechnology research video"
+              ],
+              "motion": "Pan across lab equipment",
+              "overlay_text": "नया असरदार समाधान",
+              "image_prompt": "A grounded 3D illustrative scene of a laboratory researcher working with a precision microscope and clean pipettes in a bright, modern plant biotech laboratory. The vertical 9:16 frame centers the scientist's hands and equipment in the midground, with matte metallic and glass surfaces catching even, soft overhead illumination. The background is clean and softly blurred, maintaining a restrained color palette and complete absence of text, labels, or watermarks. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s4_2",
+              "script_text": "वैज्ञानिकों ने चावल के एंडोस्पर्म में विटामिन ए के निर्माण के रास्ते को प्लास्टिड से हटाकर कोशिका के मुख्य तरल हिस्से यानी साइटोसॉल में स्थानांतरित कर दिया है।",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "Cellular diagram illustrating metabolic pathway shift from plastid to cytosol in rice endosperm (illustrative=true).",
+              "search_queries": [
+                "cytosol carotenoid pathway rice endosperm",
+                "subcellular relocation biosynthesis diagram",
+                "rice endosperm cell compartment model"
+              ],
+              "preferred_sources": [
+                "PNAS Open Access Figures"
+              ],
+              "fallback_queries": [
+                "cellular pathway shift graphic",
+                "cytosol vs plastid illustration"
+              ],
+              "motion": "Highlight cytosol compartment",
+              "overlay_text": "साइटोसॉल में बदलाव",
+              "image_prompt": "An isometric 3D educational cell diagram illustrating the metabolic pathway shift from the plastid to the cytosol in rice endosperm. The vertical 9:16 composition highlights the clear fluid compartment of the cytosol surrounding the central organelle against a solid light background. Even, diffused lighting illuminates the matte surfaces of the cellular structures, clearly showing the spatial relocation without any text, labels, numbers, or UI overlays. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s4_3",
+              "script_text": "इस अनोखे बदलाव के पीछे फंगस यानी कवक की जैव रासायनिक प्रक्रिया से प्रेरणा ली गई है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Microscopic view of fungal hyphae or biochemical structure representing fungal inspiration for the pathway.",
+              "search_queries": [
+                "fungal carotenoid pathway biochemical",
+                "fungus cell structure microscopic",
+                "biochemical metabolic pathway fungi"
+              ],
+              "preferred_sources": [
+                "Mycology Database"
+              ],
+              "fallback_queries": [
+                "fungal hyphae microscope image",
+                "biochemical reaction graphic"
+              ],
+              "motion": "Slow zoom on fungal structure",
+              "overlay_text": "फंगस जैव रासायनिक प्रेरणा",
+              "image_prompt": "A microscopic 3D view of fungal hyphae and biochemical structures representing the fungal inspiration for the new metabolic pathway. The vertical 9:16 frame centers the intricate branching filaments in the midground against a clean, neutral background. Soft, even lighting accentuates the matte organic surfaces and cellular septa, providing clear depth and realistic scale without any text, labels, or extraneous decorative elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "biotech laboratory scientist working",
+          "alternate_search_queries": [
+            "plant researcher microscope lab",
+            "agricultural science laboratory"
+          ]
+        },
+        {
+          "scene_no": 5,
+          "narration_excerpt": "शोध के नतीजे बताते हैं कि कोशिका के भीतर इस नई जगह पर विटामिन ए बनाने से चावल के दानों में इन पोषक तत्वों का संचय तो बढ़ता ही है साथ ही कटाई के बाद इनकी स्थिरता भी कई गुना मजबूत हो जाती है।",
+          "article_screenshot_collage": "https://www.pnas.org/doi/10.1073/pnas.2628426123",
+          "shots": [
+            {
+              "shot_id": "s5_1",
+              "script_text": "शोध के नतीजे बताते हैं कि कोशिका के भीतर इस नई जगह पर विटामिन ए बनाने से चावल के दानों में इन पोषक तत्वों का संचय तो बढ़ता ही है",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Bar graph or data chart from PNAS study showing increased carotenoid accumulation in engineered rice.",
+              "search_queries": [
+                "carotenoid accumulation graph pnas",
+                "rice nutrient concentration chart",
+                "biofortification accumulation data plot"
+              ],
+              "preferred_sources": [
+                "PNAS Study Data"
+              ],
+              "fallback_queries": [
+                "scientific bar graph statistics",
+                "research results data chart"
+              ],
+              "motion": "Animate growth of graph bars upwards",
+              "overlay_text": "पोषक तत्वों का संचय बढ़ा",
+              "image_prompt": "A clean 3D educational bar graph chart showing increased carotenoid accumulation in engineered rice against control samples. The vertical 9:16 composition displays minimalist matte-textured columns rising upward in the midground against a solid, neutral light-gray background. Even studio lighting casts soft shadows, creating clear depth and an easily understandable trend visualization without any numbers, axis labels, text, or UI borders. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s5_2",
+              "script_text": "साथ ही कटाई के बाद इनकी स्थिरता भी कई गुना मजबूत हो जाती है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Close up of golden yellow rice grains staying vibrant and stable in storage containers over time.",
+              "search_queries": [
+                "stable harvested grains storage",
+                "golden rice postharvest retention",
+                "nutritional stability grains video"
+              ],
+              "preferred_sources": [
+                "Agricultural Stock Footage"
+              ],
+              "fallback_queries": [
+                "stored rice grain quality",
+                "crop storage video"
+              ],
+              "motion": "Slow panning shot of golden grains",
+              "overlay_text": "कटाई के बाद अधिक स्थिरता",
+              "image_prompt": "A macro 3D illustrative shot of golden yellow rice grains staying vibrant, intact, and stable inside transparent storage containers over time. The vertical 9:16 frame focuses on the densely packed golden grains in the midground against a clean, softly illuminated laboratory background. The lighting is even and natural, emphasizing the rich color and matte texture of the biofortified grains without any text, labels, or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "carotenoid accumulation graph pnas",
+          "alternate_search_queries": [
+            "rice nutrient concentration chart",
+            "biofortification accumulation data plot"
+          ]
+        },
+        {
+          "scene_no": 6,
+          "narration_excerpt": "इसके अलावा पकाने और खाने के बाद पाचन प्रक्रिया के दौरान शरीर द्वारा इन पोषक तत्वों को आसानी से अवशोषित करने की क्षमता में भी उल्लेखनीय सुधार देखा गया है।",
+          "article_screenshot_collage": "https://www.pnas.org/doi/10.1073/pnas.2628426123",
+          "shots": [
+            {
+              "shot_id": "s6_1",
+              "script_text": "इसके अलावा पकाने और खाने के बाद पाचन प्रक्रिया के दौरान शरीर द्वारा इन पोषक तत्वों को आसानी से अवशोषित करने की क्षमता में भी उल्लेखनीय सुधार देखा गया है।",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "Infographic showing in vitro digestive bioaccessibility and nutrient absorption improvement during digestion (illustrative=true).",
+              "search_queries": [
+                "in vitro digestive bioaccessibility chart",
+                "nutrient absorption digestion infographic",
+                "bioavailable provitamin a rice digestion"
+              ],
+              "preferred_sources": [
+                "PNAS Article Figures"
+              ],
+              "fallback_queries": [
+                "digestion absorption medical graphic",
+                "nutritional bioaccessibility diagram"
+              ],
+              "motion": "Smooth zoom into absorption icon",
+              "overlay_text": "बेहतर पाचन अवशोषण क्षमता",
+              "image_prompt": "An isometric 3D educational infographic showing simulated in vitro digestive bioaccessibility and nutrient absorption improvement during digestion. The vertical 9:16 composition features clean molecular icons passing through a stylized intestinal barrier channel in the midground against a neutral matte background. Even, diffused lighting highlights the smooth surfaces and clear pathway interaction without any text, numbers, or interface elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "in vitro digestive bioaccessibility chart",
+          "alternate_search_queries": [
+            "nutrient absorption digestion infographic",
+            "bioavailable provitamin a rice digestion"
+          ]
+        },
+        {
+          "scene_no": 7,
+          "narration_excerpt": "वैज्ञानिकों का मानना है कि फसलों के भीतर पोषक तत्वों के भंडारण की इस आंतरिक जगह को बदलकर पोषण से जुड़ी उन पुरानी सीमाओं को आसानी से पार किया जा सकता है जिन्हें केवल पोषक तत्वों की मात्रा बढ़ाकर हल नहीं किया जा सकता था।",
+          "article_screenshot_collage": "https://www.pnas.org/doi/10.1073/pnas.2628426123",
+          "shots": [
+            {
+              "shot_id": "s7_1",
+              "script_text": "वैज्ञानिकों का मानना है कि फसलों के भीतर पोषक तत्वों के भंडारण की इस आंतरिक जगह को बदलकर पोषण से जुड़ी उन पुरानी सीमाओं को आसानी से पार किया जा सकता है",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "Split screen comparing old storage limitation vs new subcellular compartment strategy in plant cells.",
+              "search_queries": [
+                "plant subcellular storage comparison graphic",
+                "crop biofortification strategy animation",
+                "metabolic engineering compartment shift"
+              ],
+              "preferred_sources": [
+                "Agricultural Biotechnology"
+              ],
+              "fallback_queries": [
+                "science comparison animation",
+                "cell storage mechanism video"
+              ],
+              "motion": "Split screen sliding transition",
+              "overlay_text": "भंडारण की आंतरिक जगह बदली",
+              "image_prompt": "A clean 3D educational split-screen diagram comparing old storage limitations inside plastids versus the new subcellular compartment strategy in plant cells. The vertical 9:16 frame divides the view evenly to show two distinct cellular cross-sections in the midground against a solid light background. Even lighting and matte surfaces emphasize the structural differences clearly, completely free of any text, labels, or dividing frame lines. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s7_2",
+              "script_text": "जिन्हें केवल पोषक तत्वों की मात्रा बढ़ाकर हल नहीं किया जा सकता था।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Conceptual graphic showing breakthrough past old biochemical bottlenecks in crop enhancement.",
+              "search_queries": [
+                "crop biofortification bottleneck breakthrough",
+                "metabolic flux nutrient limit chart",
+                "agricultural science innovation graphic"
+              ],
+              "preferred_sources": [
+                "PNAS Research Highlights"
+              ],
+              "fallback_queries": [
+                "scientific breakthrough diagram",
+                "biotech innovation concept"
+              ],
+              "motion": "Zoom in on innovation highlight",
+              "overlay_text": "पुरानी सीमाओं से पार",
+              "image_prompt": "A minimalist 3D educational graphic illustrating a breakthrough past old biochemical bottlenecks in crop enhancement through a stylized molecular barrier opening up. The vertical 9:16 composition centers the shifting geometric pathway components in the midground against a clean, neutral background. Soft, even lighting and a restrained palette of muted greens and grays provide a clear conceptual representation without any text or UI elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "plant subcellular storage comparison graphic",
+          "alternate_search_queries": [
+            "crop biofortification strategy animation",
+            "metabolic engineering compartment shift"
+          ]
+        },
+        {
+          "scene_no": 8,
+          "narration_excerpt": "यह महत्वपूर्ण खोज आने वाले समय में कुपोषण के खिलाफ चल रही वैश्विक जंग में कृषि विज्ञान के लिए एक बहुत बड़ा मील का पत्थर साबित हो सकती है जिससे आम लोगों को ज्यादा पौष्टिक और टिकाऊ आहार मिल सकेगा।",
+          "article_screenshot_collage": "https://www.pnas.org/doi/10.1073/pnas.2628426123",
+          "shots": [
+            {
+              "shot_id": "s8_1",
+              "script_text": "यह महत्वपूर्ण खोज आने वाले समय में कुपोषण के खिलाफ चल रही वैश्विक जंग में कृषि विज्ञान के लिए एक बहुत बड़ा मील का पत्थर साबित हो सकती है",
+              "duration_seconds": 6.0,
+              "asset_type": "image",
+              "visual_description": "Wide shot of healthy green rice paddies under bright sunlight symbolizing global food security and sustainable agriculture.",
+              "search_queries": [
+                "rice paddy field sunlight wide shot",
+                "global food security agriculture video",
+                "sustainable crop farming landscape"
+              ],
+              "preferred_sources": [
+                "FAO Stock",
+                "Agricultural Video Library"
+              ],
+              "fallback_queries": [
+                "rice farm field sunny day",
+                "agriculture harvest landscape video"
+              ],
+              "motion": "Drone flyover above rice fields",
+              "overlay_text": "कुपोषण के खिलाफ वैश्विक जंग",
+              "image_prompt": "A grounded 3D illustrative wide shot of healthy green rice paddies under bright, even sunlight, symbolizing global food security and sustainable agriculture. The vertical 9:16 composition captures the verdant terraced fields stretching into the soft-focus background, viewed from an elevated vantage point. Natural, diffused lighting illuminates the matte crop surfaces with realistic depth, completely free of any text, logos, or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "s8_2",
+              "script_text": "जिससे आम लोगों को ज्यादा पौष्टिक और टिकाऊ आहार मिल सकेगा।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Bowl of cooked nutrient-rich golden rice served as a healthy meal representation.",
+              "search_queries": [
+                "cooked golden rice bowl meal",
+                "nutritious rice dish food photo",
+                "biofortified rice table serving"
+              ],
+              "preferred_sources": [
+                "Food Science Imagery"
+              ],
+              "fallback_queries": [
+                "cooked white and yellow rice",
+                "healthy meal rice bowl"
+              ],
+              "motion": "Slow push in on rice bowl",
+              "overlay_text": "पौष्टिक और टिकाऊ आहार",
+              "image_prompt": "A grounded 3D illustrative shot of a ceramic bowl filled with cooked, nutrient-rich golden rice served as a healthy meal representation. The vertical 9:16 framing centers the steaming bowl in the midground against a clean, neutral wooden tabletop background. Soft, even natural light highlights the individual cooked grains and rich golden color, maintaining a realistic texture and a restrained color palette without any text or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "rice paddy field sunlight wide shot",
+          "alternate_search_queries": [
+            "global food security agriculture video",
+            "sustainable crop farming landscape"
+          ]
+        }
+      ],
+      "image_search_queries": [
+        "PNAS research paper banner rice",
+        "biofortified crops greenhouse research",
+        "nutrient degradation postharvest graphic",
+        "cytosol carotenoid pathway rice endosperm",
+        "fungal carotenoid pathway biochemical",
+        "carotenoid accumulation graph pnas",
+        "in vitro digestive bioaccessibility chart",
+        "crop biofortification bottleneck breakthrough",
+        "cooked golden rice bowl meal"
+      ],
+      "video_search_queries": [
+        "golden rice grains micro view",
+        "white rice grain handful macro",
+        "plant cell plastid animation 3d",
+        "biotech laboratory scientist working",
+        "stable harvested grains storage",
+        "plant subcellular storage comparison graphic",
+        "rice paddy field sunlight wide shot"
+      ],
+      "fallback_search_queries": [],
+      "model_used": "gemini-3.5-flash-lite",
+      "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Consistent vertical 9:16 framing with a restrained color palette dominated by soft white, matte gray, natural golden yellow, and muted sage green. Maintain uniform lighting with even, soft environmental illumination, clear subject separation, and physically plausible 3D depth across all educational diagrams, cellular models, and real-world illustrative scenes.",
+      "prompt_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "A cytosolic fungal carotenoid pathway enables stable and bioaccessible provitamin A rice | PNAS",
+        "url": "https://www.pnas.org/doi/10.1073/pnas.2628426123",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "A cytosolic fungal carotenoid pathway enables stable and bioaccessible provitamin A rice | PNAS\n\n# A cytosolic fungal carotenoid pathway enables stable and bioaccessible provitamin A rice\n\nHongyan Chen https://orcid.org/0000-0001-6019-7587, Wenqing Sun, Shuo Chen, +7 , Yu Yang, Aparna Balakrishna https://orcid.org/0000-0003-3404-9710, Hao Chen, Junli Ye https://orcid.org/0000-0002-2976-7585, Lijun Chai, Xiuxin Deng https://orcid.org/0000-0003-4490-4514, Salim Al-Babili https://orcid.org/0000-0003-4823-2882 salim.babili@kaust.edu.sa, and Xiongjie Zheng https://orcid.org/0000-0001-5852-4315 zhengxiongjie@mail.hzau.edu.cn -7 Authors Info & Affiliations\n\nEdited by Dean DellaPenna, Michigan State University, East Lansing, MI; received August 11, 2026; accepted November 23, 2026\n\nDecember 23, 2026 123 (52) e2628426123 https://doi.org/10.1073/pnas.2628426123\n\n## Significance\n\nBiofortification has largely focused on increasing nutrient content, yet nutritional value also depends on stability after harvest and accessibility during digestion. We show that relocating provitamin A carotenoid biosynthesis from plastids to the cytosol of rice endosperm increases carotenoid accumulation while markedly improving postharvest retention and in vitro digestive bioaccessibility. These findings show that changing the subcellular location of biosynthesis and storage can improve properties that are not readily addressed by increasing biosynthetic flux alone, extending the scope of crop biofortification beyond metabolite accumulation.\n\n## Abstract\n\nThe limited stability of provitamin A carotenoids "
+      },
+      {
+        "title": "Nutritional intervention with a structurally defined mannose-rich Cordyceps militaris polysaccharide promotes intestinal health through gut microbiota remodeling and IL-33/ST2 signaling | npj Science of Food",
+        "url": "https://www.nature.com/articles/s41538-026-01371-9",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Nutritional intervention with a structurally defined mannose-rich Cordyceps militaris polysaccharide promotes intestinal health through gut microbiota remodeling and IL-33/ST2 signaling | npj Science of Food\n\n- Article\n- Open access\n- Published: 23 December 2026\n\n# Nutritional intervention with a structurally defined mannose-rich Cordyceps militaris polysaccharide promotes intestinal health through gut microbiota remodeling and IL-33/ST2 signaling\n\n- Jiahua Peng<sup>1, 2</sup><sup> na1</sup>, \n- Zijie Chen<sup>1, 2</sup><sup> na1</sup>, \n- Hidayat Ullah<sup>1, 2</sup><sup> na1</sup>, \n- Daqiang Luo<sup>1, 2</sup>, \n- Jiaqi Zhang<sup>1, 2</sup>, \n- Ruxing Han<sup>1, 2</sup>, \n- Zilin Wei<sup>1, 2</sup>, \n- Yang Liu<sup>1, 2</sup>, \n- Atiguli Abulimiti<sup>1, 2</sup>, \n- Yanfeng Xie<sup>1, 2, 3</sup>, \n- Yuting Duan<sup>4</sup>, \n- Lin Yu<sup>4</sup>, \n- Yongdui Ruan<sup>1, 2, 3, 5</sup>, \n- Hui Shi<sup>1, 2, 5</sup> & \n- …\n- Xianjing Hu<sup>1, 2, 3, 5</sup>\n\n npj Science of Food (2026) Cite this article \n\n## Abstract\n\nUlcerative colitis (UC) involves intestinal inflammation, barrier disruption, and gut microbiota dysbiosis. This study investigated the protective effects of Cordyceps militaris polysaccharides using complementary mouse and zebrafish models. A crude alkali-extracted polysaccharide (CMLB) was evaluated in dextran sulfate sodium (DSS)-induced colitis in mice. CMLB ameliorated body-weight loss, disease activity, colon shortening, and intestinal injury, while reducing inflammatory cytokines and NLRP3 and restoring Mucin 2 expression. These effects were accompanied "
+      },
+      {
+        "title": "Molecular architecture and activation mechanism of the Vpb4Ea1 insecticidal protein from Bacillus thuringiensis | Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-81372-0",
+        "published_date": "2026-12-22T00:00:00.000Z",
+        "text": "Molecular architecture and activation mechanism of the Vpb4Ea1 insecticidal protein from Bacillus thuringiensis | Nature Communications\n\n- Article\n- Open access\n- Published: 22 December 2026\n\n# Molecular architecture and activation mechanism of the Vpb4Ea1 insecticidal protein from Bacillus thuringiensis\n\n- Ting Zhao<sup>1</sup><sup> na1</sup>, \n- Ying Zhang<sup>2</sup><sup> na1</sup>, \n- Zheng Liu ORCID: orcid.org/0000-0002-6842-6273<sup>1, 3</sup>, \n- Liru Chen<sup>1, 3</sup>, \n- Jie Zhang ORCID: orcid.org/0000-0001-9524-4670<sup>2</sup>, \n- Lili Geng<sup>2</sup> & \n- …\n- Peng Chen ORCID: orcid.org/0000-0002-6356-7683<sup>1, 3</sup>\n\n## Abstract\n\nMonolepta hieroglyphica, a major agricultural pest in East and Southeast Asia, has become increasingly damaging with the adoption of transgenic maize, yet effective insecticidal genes against it remain limited. Here we identify Vpb4Ea1, an insecticidal protein specifically toxic against both larvae and adults of M. hieroglyphica. The protein is readily digestible in simulated human gastrointestinal fluids and shows no predicted allergenic epitopes. We resolve the pore-forming structure of Vpb4Ea1 as a heptamer to 2.77 Å by cryo-EM. Upon activation, residues N301-N372 of the D2 domain transition from a loop in the monomer into two antiparallel β-strands in the heptamer. Structure-guided mutagenesis of Ala447 at the pore constriction site demonstrates that tuning pore physicochemical properties markedly modulates insecticidal activity. These findings provide a structural framework for engineering Vpb4-like proteins and inform pest "
+      },
+      {
+        "title": "Fermented edible herbal matrices: a class of high-quality synergistic synbiotic foods underpinning gut and systemic metabolic health | Food & Function | The Royal Society of Chemistry",
+        "url": "https://pubs.rsc.org/fo/article-abstract/doi/10.1039/d6fo04899d/1395451/Fermented-edible-herbal-matrices-a-class-of-high",
+        "published_date": "2026-12-22T00:00:00.000Z",
+        "text": "Fermented edible herbal matrices: a class of high-quality synergistic synbiotic foods underpinning gut and systemic metabolic health | Food & Function | The Royal Society of Chemistry\n\n Review Article| 22 December 2026 Newly published \n\n# Fermented edible herbal matrices: a class of high-quality synergistic synbiotic foods underpinning gut and systemic metabolic health Available to Purchase \n\nQinghua Xu; \n\nHeilongjiang Academy of Chinese Medicine Science\n\nInstitute of Chinese Materia Medica\n\n, Harbin, 150036, \n\nJinhai Huo\n\n 0000-0002-9714-4312 \n\nChenxi Zhang; \n\nMengxue Li; \n\nChunjie Ding; \n\nSihan Wei; \n\nWenxue Fan; \n\nKun Dong Corresponding Author \n\n 0009-0004-6829-8998 \n\nCorrespondence Email: ddruihan@163.com; zyyjy@163.com.\n\nWeiming Wang Corresponding Author \n\nCorrespondence Email: ddruihan@163.com; zyyjy@163.com.\n\n Correspondence Email: ddruihan@163.com; zyyjy@163.com. \n\n Publisher: The Royal Society of Chemistry \n\n Received: 24 September 2026 Accepted: 01 December 2026 First published: 22 December 2026 \n\nFunding\n\nFunding Group: \n\n- Award Group: \n\n- Funder(s): \n\n Natural Science Foundation of Heilongjiang Province\n- Award Id(s): \n\nZL2024H015\n\n© 2027 The Author(s). Published by the Royal Society of Chemistry\n\nFood Funct. (2026) \n\nReceived: 24 September 2026\n\nAccepted: 01 December 2026\n\nFirst published: 22 December 2026\n\nSynbiotic foods are one of the fastest-growing segments of the global functional food market, driven by growing recognition of the gut microbiota as a central regulator of gut and systemic metabolic health. The International Scientific Association for Probi"
+      },
+      {
+        "title": "Use of Cactus Pear Mucilage Combined with Different Particle Sizes for Corn Grain Rehydration: Effects on Silage Quality",
+        "url": "https://www.mdpi.com/2311-5637/13/1/10",
+        "published_date": "2026-12-25T00:00:00.000Z",
+        "text": "Use of Cactus Pear Mucilage Combined with Different Particle Sizes for Corn Grain Rehydration: Effects on Silage Quality\n* Article\n25 December 2026\n21 Pages\n# Use of Cactus Pear Mucilage Combined with Different Particle Sizes for Corn Grain Rehydration: Effects on Silage Quality\nLuan Felipe Reis Camboim 1,\\*,\nShirlenne Ferreira Freitas Ribeiro 2,\nAlexandre Fernandes Perazzo 3,\nLuiz Felipe Ferraretto 4,\nMarcos Lenyn Rodrigues dos Santos 5,\nClara Beatriz Marques da Silva Xavier 1,\nMaysa Callado Moura 1,\nAngelina Milka Veras da Costa 5,\nFrancinaldo Nunes Pessoa, Filho 5 …\nRicardo Loiola Edvan 1,\\*\nAll Authors\n1\nPostgraduate Program in Animal Science and Animal Health, Federal University of Campina Grande, Patos 58708-110, Paraíba, Brazil\n2\nDepartment of Animal Science, Federal Institute of Maranhão, Grajaú 65500-000, Maranhão, Brazil\n3\nDepartment of Agronomy, Federal University of Piauí, Teresina 64049-550, Piauí, Brazil\n4\nDepartment of Animal and Dairy Sciences, University of Wisconsin, Madison, WI 53706, USA\nFermentation **2027**, *13*(1), 10; https://doi.org/10.3390/fermentation0004748151\n(registering DOI)\nThis article belongs to the Special Issue Advances in Silage Production and Animal Nutrition\nAcademic Editor\nSiran Wang\nSiran Wang\nPublication History\n* Received: 19 November 2026\n* First Decision: 3 December 2026\n* Accepted: 22 December 2026\n* Published: 25 December 2026\n## Abstract\nParticle size and rehydrating agents can influence fermentation, digestibility, and preservation of rehydrated corn grain silage. This study aimed to evaluate their effects on fermentation qu"
+      },
+      {
+        "title": "Effects of protein level and Aspergillus niger inoculation on ensiled cassava pulp–Indigofera zollingerianamixtures: nutritional quality and rumen fermentation | Scientific Reports",
+        "url": "https://www.nature.com/articles/s41598-026-85253-w",
+        "published_date": "2026-12-22T00:00:00.000Z",
+        "text": "Effects of protein level and Aspergillus niger inoculation on ensiled cassava pulp–Indigofera zollingerianamixtures: nutritional quality and rumen fermentation | Scientific Reports\n\n- Article\n- Open access\n- Published: 22 December 2026\n\n# Effects of protein level and Aspergillus niger inoculation on ensiled cassava pulp– Indigofera zollingeriana mixtures: nutritional quality and rumen fermentation\n\n- Rahmat Hidayat<sup>1</sup>, \n- Rizki Palupi<sup>2</sup>, \n- Slamet Widodo<sup>3</sup>, \n- Muhammad Badar<sup>1</sup>, \n- Ahmad Naufal Jauhari<sup>1</sup>, \n- Hanafi Abdillah<sup>1</sup>, \n- Anggriawan Nadhilah Tetra Pratama<sup>2</sup>, \n- Muhammad Hafiz Rasyendria Nurman<sup>1</sup>, \n- Naufal Al Fauz Herdiana Putra Pratama<sup>1</sup>, \n- Naufal Syarif Afif<sup>1</sup>, \n- Meira Annisa Andriani<sup>1</sup>, \n- Zely Pungki Darmawan<sup>1</sup>, \n- Vincent Niderkorn<sup>4</sup>, \n- Yulianri Rizki Yanza<sup>1</sup> & \n- …\n- Agung Irawan ORCID: orcid.org/0000-0003-1179-0469<sup>5</sup>\n\n## Abstract\n\nCassava pulp is an energy-rich agro-industrial by-product with low crude protein (CP) content, whereas Indigofera zollingeriana leaves provide a locally available protein source. This study evaluated the effects of CP levels and Aspergillus niger inoculum doses on silage quality and in vitro rumen fermentation of cassava pulp– Indigofera mixtures. A 3 × 4 randomized factorial design comprised CP levels of 11%, 14%, and 17%, which were formulated using different ratios of cassava pulp– Indigofera mixtures (first factor), and A. niger inoculum doses of 0%, 0.5%, 1.0%, and 1.5% (second f"
+      },
+      {
+        "title": "Enhanced Extraction Yield and Functional Properties of Rapeseed Protein via Bacillus subtilis Fermentation: A Fermentation-Assisted Extraction Strategy",
+        "url": "https://www.mdpi.com/2304-8158/16/1/8",
+        "published_date": "2026-12-22T00:00:00.000Z",
+        "text": "Enhanced Extraction Yield and Functional Properties of Rapeseed Protein via Bacillus subtilis Fermentation: A Fermentation-Assisted Extraction Strategy\n\n22 December 2026\n\n21 Pages\n\n# Enhanced Extraction Yield and Functional Properties of Rapeseed Protein via Bacillus subtilis Fermentation: A Fermentation-Assisted Extraction Strategy\n\nYing Nie<sup> 1</sup>, Zikun Fu<sup> 2</sup>, Zhou Chen<sup> 3</sup>, Liling Wang<sup> 4</sup>, Weisang Lin<sup> 1</sup>, Yongping Huang<sup> 1,\\*</sup> and Xing Fu<sup> 2,\\*</sup>\n\n<sup>1</sup>\n\nSchool of Life Sciences and Food Engineering, Hanshan Normal University, Chaozhou 521041, China\n\n<sup>2</sup>\n\nNational Research and Development Centre for Egg Processing, College of Food Science and Technology, Huazhong Agricultural University, Wuhan 430070, China\n\n<sup>3</sup>\n\nSchool of Food and Health, Beijing Technology and Business University, Beijing 100048, China\n\n<sup>4</sup>\n\nProduction & Construction Group Key Laboratory of Special Agricultural Products Further Processing in Southern Xinjiang, College of Life Science, Tarim University, Alar 843300, China\n\nAcademic Editors\n\nGuanghua Zhao\n\nGuanghua Zhao\n\nLaurent Bazinet\n\nLaurent Bazinet\n\nPublication History\n\n- Received: 14 November 2026\n- First Decision: 30 November 2026\n- Accepted: 19 December 2026\n- Published: 22 December 2026\n\nArticle Figures (12)\n\n These concepts have been generated using an AI system. \n\n## Abstract\n\nRapeseed protein possesses excellent nutritional properties but suffers from low extraction yield and limited functionality, restricting its application in plant-based foods. "
+      },
+      {
+        "title": "Ultrasonic-Prepared Whey Protein Isolate–Curcumin Pickering Emulsions: Effects of Oil Phase Ratio on Interfacial Structure and Rheological Properties for Inhibition of Food Lipid Oxidation",
+        "url": "https://www.mdpi.com/2304-8158/16/1/14",
+        "published_date": "2026-12-23T00:00:00.000Z",
+        "text": "Ultrasonic-Prepared Whey Protein Isolate–Curcumin Pickering Emulsions: Effects of Oil Phase Ratio on Interfacial Structure and Rheological Properties for Inhibition of Food Lipid Oxidation\n\n23 December 2026\n\n16 Pages\n\n# Ultrasonic-Prepared Whey Protein Isolate–Curcumin Pickering Emulsions: Effects of Oil Phase Ratio on Interfacial Structure and Rheological Properties for Inhibition of Food Lipid Oxidation\n\nShuai Meng<sup> 1,†</sup>, Nan Li<sup> 1,†</sup>, Tongxin Wang<sup> 1</sup>, Dinara Tlevlessova<sup> 2</sup>, Xinxin Zhao<sup> 3</sup> and Xinyan Peng<sup> 1,\\*</sup>\n\n<sup>1</sup>\n\nCollege of Life Science, Yantai University, Yantai 264005, China\n\n<sup>2</sup>\n\nDepartment of Food Technology, Almaty Technological University, Almaty 050012, Kazakhstan\n\n<sup>3</sup>\n\nCollege of Food Science and Engineering, Yangzhou University, Yangzhou 225127, China\n\nAuthor to whom correspondence should be addressed.\n\nThis article belongs to the Special Issue Quality Changes and Improvement Technologies of Animal-Derived Foods During Storage and Processing—2nd Edition\n\nAcademic Editor\n\nJB José M. Benito\n\nJosé M. Benito\n\nPublication History\n\n- Received: 24 November 2026\n- First Decision: 7 December 2026\n- Accepted: 21 December 2026\n- Published: 23 December 2026\n\nArticle Figures (7)\n\n These concepts have been generated using an AI system. \n\n## Abstract\n\nWhey protein isolate (WPI)-stabilized Pickering emulsions offer potential for protecting food lipids against oxidation, although the influence of oil phase ratio on their interfacial and functional properties remains unclear. Whey protein isol"
+      },
+      {
+        "title": "Metagenomics of microbial and viral dynamics during Lactiplantibacillus plantarum-assisted alfalfa ensiling.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43228221/",
+        "published_date": "2026-12-22T00:00:00.000Z",
+        "text": "# Metagenomics of microbial and viral dynamics during Lactiplantibacillus plantarum-assisted alfalfa ensiling.\n\nPMID 43228221. Bioresource technology, 468:136534. Published 2026-12-22.\n\n## Details\n\n- Journal: Bioresource technology\n- Publication Date: 2026-12-22\n- PMID: 43228221 (https://pubmed.ncbi.nlm.nih.gov/43228221/)\n- DOI: https://doi.org/10.1016/j.biortech.2026.136534\n- Status: Publisher\n- Publication types: Journal Article\n\n## Authors\n\nXinbao Li, Tao Shao, Ju Zhao, Guanghui Xu, Shaobo Hua, Zhihao Dong\n\n## Abstract\n\nAlthough viruses are well known as important components of microbial communities, they remain poorly characterized during ensiling. Here, we used metagenomics to compare bacterial and viral community dynamics between natural alfalfa fermentation (AF) and Lactiplantibacillus plantarum inoculated fermentation (Lp). Metagenomic analysis recovered 55 non-redundant MAGs dominated by Lactobacillales, and identified 2,659 non-redundant vOTUs. L. plantarum improved fermentation quality by increasing lactic acid accumulation, reducing pH and ammonia nitrogen content, and establishing a Lactiplantibacillus dominated bacterial community. Mantel tests and regression analyses indicated that changes in viral community composition, predicted lifestyles, VHRs, and candidate AMG profiles were associated with bacterial succession and fermentation chemistry. Compared with AF, L. plantarum decreased viral diversity, increased predicted temperate phage abundance and temperate to virulent abundance ratio (TVR). Random forest permutation importance identified pH and lactic acid"
+      },
+      {
+        "title": "Dietary Milk Thistle (Silybum marianum) Seed Powder Alleviates Aflatoxin B1-Induced Impairment of Muscle Histology and Lipid Composition in Hybrid Grouper (Epinephelus fuscoguttatus ♀ × Epinephelus lanceolatus ♂)",
+        "url": "https://www.mdpi.com/2076-2615/17/1/57",
+        "published_date": "2026-12-25T00:00:00.000Z",
+        "text": "Dietary Milk Thistle (Silybum marianum) Seed Powder Alleviates Aflatoxin B1-Induced Impairment of Muscle Histology and Lipid Composition in Hybrid Grouper (Epinephelus fuscoguttatus ♀ × Epinephelus lanceolatus ♂)\n\n25 December 2026\n\n23 Pages\n\n# Dietary Milk Thistle (Silybum marianum) Seed Powder Alleviates Aflatoxin B1-Induced Impairment of Muscle Histology and Lipid Composition in Hybrid Grouper (Epinephelus fuscoguttatus ♀ × Epinephelus lanceolatus ♂)\n\nHao Liu<sup> 1,2</sup>, Zihao Chen<sup> 2</sup>, Wenshan Cai<sup> 1,3</sup>, Luxi He<sup> 2</sup>, Hengyang Song<sup> 1,3</sup>, Guoyong Huang<sup> 1,3</sup> and Xiaohui Dong<sup> 1,3,\\*</sup>\n\n<sup>1</sup>\n\nLaboratory of Aquatic Animal Nutrition and Feed, College of Fisheries, Guangdong Ocean University, Zhanjiang 524088, China\n\n<sup>2</sup>\n\nHainan Institute of Marine Economic Development and Resources Conservation, Haikou 570100, China\n\n<sup>3</sup>\n\nGuangdong Engineering Technology Research Center of Aquatic Animals Precision Nutrition and High Efficiency Feed, Zhanjian 524088, China\n\nAuthor to whom correspondence should be addressed.\n\nAnimals 2027, 17(1), 57; https://doi.org/10.3390/ani0004730431\n\nThis article belongs to the Special Issue Advances in Aquaculture Nutrition for Sustainable Health Management—2nd Edition\n\nAcademic Editors\n\nCunxin Sun\n\nXiaochuan Zheng\n\nXiaochuan Zheng\n\nPublication History\n\n- Received: 12 November 2026\n- First Decision: 30 November 2026\n- Accepted: 22 December 2026\n- Published: 25 December 2026\n\nArticle Figures (4)\n\nArticle Figures (4)\n\nSupplementary Material\n\nZIP-Document (ZIP, 89 KB) \n\n The"
+      }
+    ],
+    "excluded_recent_topics": [
+      "सुपरकंडक्टर ने तोड़ा तापमान का रिकॉर्ड | physics | https://www.nature.com/articles/s41586-026-11437-z | https://www.nature.com/articles/d41586-026-04102-y",
+      "बन्नू क्षुद्रग्रह के नमूनों में मिले जीवन के शुरुआती संकेत | asteroid bennu polyphosphates | https://www.nature.com/articles/s41550-026-03037-8 | https://www.nature.com/articles/s41586-026-11329-2",
+      "पृथ्वी जैसे रहने योग्य ग्रह की खोज | space-science | https://www.nature.com/articles/s41586-026-11395-6",
+      "कोशिकाओं की छिपी दुनिया का नक्शा बनाने वाला नया कृत्रिम बुद्धिमत्ता मॉडल | biology | https://www.nature.com/articles/d41586-026-04042-7",
+      "पानी के जमने के तापमान पर अतिचालकता | materials-science | https://www.nature.com/articles/s41586-026-11438-y | https://www.nature.com/articles/d41586-026-04102-y | https://www.nature.com/articles/d41586-026-03861-y",
+      "एआई आधारित नया मॉडल कोशिकाओं के भीतर छिपे रासायनिक संकेत करेगा मैप | artificial-intelligence | https://www.nature.com/articles/d41586-026-04042-7",
+      "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | tuberculosis-antibiotic-discovery | https://www.nature.com/news",
+      "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | seawater-electrolysis-hydrogen | https://www.nature.com/articles/s41467-026-80731-1",
+      "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | जैविक पेसमेकर और हृदय रोग उपचार | https://www.nature.com/articles/s41467-026-79370-3",
+      "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | मानव इतिहास में हाथी के शिकार और कटाई के सबसे पुराने साक्ष्य | https://www.nature.com/articles/s41586-026-11386-7",
+      "समुद्र के भीतर कंक्रीट छापने की नई तकनीक | underwater 3d concrete printing | https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/",
+      "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | क्वांटम ऊष्मागतिकी और चक्रीय क्वांटम इंजन | https://www.science.org/doi/10.1126/sciadv.aef9880",
+      "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | रीढ़ की हड्डी की चोट में सेल्यूलर रीप्रोग्रामिंग और न्यूरॉन पुनर्जनन | https://www.nature.com/articles/s41467-026-80038-1",
+      "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | क्वांटम सेंसिंग एमआरआई द्वारा अल्जाइमर मरीजों में न्यूरॉन फायरिंग की पहचान | https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/",
+      "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | मैक्रोस्कोपिक यांत्रिक दोलक में क्वांटम स्क्वीजिंग | https://www.nature.com/articles/s41567-026-03537-4",
+      "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | पेट स्कैन तकनीक द्वारा मानव शरीर में जॉम्बी कोशिकाओं की पहली बार पहचान | https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग से हॉर्मेसिस प्रभाव की खोज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना मस्तिष्क वाले जेनोबॉट्स में याददाश्त और व्यवहारिक बदलाव की खोज | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से कीटों के दिमाग पर असर और जैविक कीट नियंत्रण | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों का सीधा स्थानांतरण और स्टारशिप ट्रांसपोसॉन की खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | 3D बायोलॉजिकल न्यूरल सर्किट और जैविक कंप्यूटिंग | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणितीय ट्रैवलिंग सेल्सपर्सन समस्या को स्लाइम मोल्ड द्वारा हल करने की खोज | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और सामाजिक तनाव का शारीरिक स्वास्थ्य पर प्रभाव | https://www.nature.com/articles/s44271-026-00592-8",
+      "एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला | एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला | https://www.nature.com/articles/s41563-026-02819-9 | https://physics.cornell.edu/news/chemical-clue-leads-custom-ai-model-new-family-superconductors",
+      "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | https://www.nature.com/news",
+      "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | https://www.nature.com/articles/s41467-026-80731-1",
+      "एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता | एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता | https://arxiv.org/abs/2612.24987",
+      "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | https://www.nature.com/articles/s41467-026-79370-3",
+      "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | https://www.nature.com/articles/s41586-026-11386-7",
+      "स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क | स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क | https://link.springer.com/article/10.1007/s42835-026-03023-0",
+      "समुद्र के भीतर कंक्रीट छापने की नई तकनीक | समुद्र के भीतर कंक्रीट छापने की नई तकनीक | https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/",
+      "गेहूं प्रजनन में नई वैज्ञानिक सफलता | गेहूं प्रजनन में नई वैज्ञानिक सफलता | https://www.nature.com/articles/s41477-026-02477-4",
+      "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | https://www.science.org/doi/10.1126/sciadv.aef9880",
+      "नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल | नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल | https://www.nature.com/articles/s41586-026-11358-x",
+      "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | https://www.nature.com/articles/s41467-026-80038-1",
+      "पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट | पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट | https://www.nature.com/articles/s44172-026-00832-z",
+      "इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव | इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव | https://www.nature.com/articles/s41567-026-03508-9",
+      "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/",
+      "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | https://www.nature.com/articles/s41567-026-03537-4",
+      "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | https://www.science.org/doi/full/10.1126/sciadv.adw1292",
+      "अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | https://pmc.ncbi.nlm.nih.gov/articles/PMC13450700/",
+      "शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | https://pmc.ncbi.nlm.nih.gov/articles/PMC13850554/",
+      "खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | https://www.nature.com/articles/s41467-026-80236-x",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | https://www.nature.com/articles/s44271-026-00592-8",
+      "तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | https://www.science.org/doi/10.1126/science.aeg9760 | https://www.nature.com/articles/d41586-026-03983-3",
+      "अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | https://www.nature.com/articles/s41467-026-80657-8",
+      "जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | https://www.nature.com/articles/s41522-026-01194-2",
+      "धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | https://pure.kaist.ac.kr/en/publications/photoelectrocatalytic-plastic-upcycling-for-biocatalytic-cosub2su/",
+      "सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | https://www.nature.com/articles/s41467-026-79967-8",
+      "कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | https://www.nature.com/articles/s41928-026-01755-5",
+      "बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | https://pubmed.ncbi.nlm.nih.gov/43197851/",
+      "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | https://www.nature.com/articles/s41563-026-02805-1",
+      "मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | https://www.pnas.org/doi/full/10.1073/pnas.2610278123",
+      "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | https://www.nature.com/articles/s41467-026-81180-6",
+      "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | https://www.nature.com/articles/s41598-026-80608-9",
+      "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg",
+      "तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | https://www.nature.com/articles/s41550-026-03022-1",
+      "समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | https://www.nature.com/articles/s41467-026-79807-9",
+      "बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | https://www.nature.com/articles/s43588-026-01089-4",
+      "बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/",
+      "मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos",
+      "क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/",
+      "पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | https://www.nature.com/articles/s41467-026-80461-4",
+      "इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | https://www.nature.com/articles/s43588-026-01111-9",
+      "एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | https://www.nature.com/articles/s41592-026-03388-0",
+      "सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | https://www.nature.com/articles/s41467-026-81238-5",
+      "क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | https://pmc.ncbi.nlm.nih.gov/articles/PMC13875322/",
+      "प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | https://www.science.org/doi/10.1126/sciadv.aej6537",
+      "मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/",
+      "पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | https://www.pnas.org/doi/10.1073/pnas.2623677123",
+      "डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | https://www.nature.com/articles/s41467-026-79645-9",
+      "अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | https://www.nature.com/articles/s41467-026-81273-2",
+      "भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | https://www.nature.com/articles/s41591-026-04764-1",
+      "भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | https://www.nature.com/articles/s42003-026-11522-z",
+      "यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | https://www.nature.com/articles/s41538-026-01283-8",
+      "कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | https://sheffield.ac.uk/news/endangered-birds-thrive-nature-boosts-decades-long-new-zealand-reforestation-project",
+      "मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | https://www.science.org/doi/10.1126/sciadv.aef9614",
+      "समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient",
+      "घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | https://www.nature.com/articles/s41467-026-79627-x",
+      "क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज | क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज | https://www.nature.com/articles/s41550-026-03020-3",
+      "चक्रवात के समय लोग कैसे लेते हैं फैसले | चक्रवात के समय लोग कैसे लेते हैं फैसले | https://www.nature.com/articles/s43247-026-04288-z",
+      "टाइटन के वायुमंडल में बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया की नई खोज | टाइटन के वायुमंडल में बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया की नई खोज | https://www.science.org/doi/full/10.1126/sciadv.aec6421",
+      "दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग | दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग | https://www.nature.com/articles/s41593-026-02521-8",
+      "बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण | बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण | https://arxiv.org/abs/2612.34333",
+      "पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम | पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम | https://www.nature.com/articles/s41598-026-84643-4",
+      "नई जगहों पर कैसे काम करता है हमारा दिमाग, वैज्ञानिकों ने खोजा न्यूरॉन्स का राज | नई जगहों पर कैसे काम करता है हमारा दिमाग, वैज्ञानिकों ने खोजा न्यूरॉन्स का राज | https://www.nature.com/articles/s41467-026-81288-9",
+      "जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव | जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव | https://www.nature.com/articles/s41558-026-02824-5",
+      "क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ? | क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ? | https://www.nature.com/articles/s42256-026-01360-3",
+      "टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु | टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु | https://pmc.ncbi.nlm.nih.gov/articles/PMC13885342/",
+      "याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक | याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक | https://www.nature.com/articles/s41538-026-01315-3",
+      "राजनीतिक झुकाव कैसे बदलता है जानकारी खोजने का तरीका | राजनीतिक झुकाव कैसे बदलता है जानकारी खोजने का तरीका | https://www.nature.com/articles/s44271-026-00589-3",
+      "तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज | तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज | https://arxiv.org/abs/2612.00026",
+      "गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज | गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज | https://www.nature.com/articles/s41467-026-80393-z",
+      "प्लैज्मा ऊर्जा को सुरक्षित रखने के लिए एंटीना में फराडे शील्ड का नया डिजाइन | प्लैज्मा ऊर्जा को सुरक्षित रखने के लिए एंटीना में फराडे शील्ड का नया डिजाइन | https://arxiv.org/abs/2612.39209v1",
+      "मस्तिष्क की चोट के बाद नींद और जागने की दक्षता का नया राज | मस्तिष्क की चोट के बाद नींद और जागने की दक्षता का नया राज | https://www.nature.com/articles/s41598-026-85567-9",
+      "अंतरिक्ष की माइक्रोग्रेविटी में कैसे बदल जाती हैं मानव स्टेम कोशिकाएं | अंतरिक्ष की माइक्रोग्रेविटी में कैसे बदल जाती हैं मानव स्टेम कोशिकाएं | https://www.nature.com/articles/s42003-026-11429-9",
+      "इंसानी दिमाग की तरह खुद सोचने वाली नई एआई चिप | इंसानी दिमाग की तरह खुद सोचने वाली नई एआई चिप | https://pubmed.ncbi.nlm.nih.gov/43234963/ | https://www.dongascience.com/en/news/81564",
+      "बछड़ों में डायरिया की भविष्यवाणी: आंतों के डेटा और एआई का कमाल | बछड़ों में डायरिया की भविष्यवाणी: आंतों के डेटा और एआई का कमाल | https://www.nature.com/articles/s44433-026-00023-8",
+      "फंगस मिटाने वाले एम्फिडिनोल अणुओं का नया जैविक रहस्य | फंगस मिटाने वाले एम्फिडिनोल अणुओं का नया जैविक रहस्य | https://www.nature.com/articles/s41538-026-01284-7",
+      "मिट्टी के भीतर कैसे टिकता है कार्बन, वैज्ञानिकों ने खोजा नया राज | मिट्टी के भीतर कैसे टिकता है कार्बन, वैज्ञानिकों ने खोजा नया राज | https://www.nature.com/articles/s43247-026-04310-4",
+      "नैनो कणों में ट्यूरिंग पैटर्न से बढ़ी बिजली की चालकता | नैनो कणों में ट्यूरिंग पैटर्न से बढ़ी बिजली की चालकता | https://pubmed.ncbi.nlm.nih.gov/43234831/",
+      "शहरों की हवा में छिपा पानी का अनोखा आइसोटोपिक राज | शहरों की हवा में छिपा पानी का अनोखा आइसोटोपिक राज | https://www.nature.com/articles/s41467-026-81229-6",
+      "मल्टी-एजेंट एआई से बनी वर्चुअल कोशिका, बदलेगी जीवविज्ञान की समझ | मल्टी-एजेंट एआई से बनी वर्चुअल कोशिका, बदलेगी जीवविज्ञान की समझ | https://www.nature.com/articles/s43588-026-01102-w",
+      "सोडियम बैटरी की छिपी संरचना का राज आया सामने | सोडियम बैटरी की छिपी संरचना का राज आया सामने | https://www.nature.com/articles/s41467-026-81323-9",
+      "फॉरेंसिक जांच में ट्रेस डीएनए और गतिविधि स्तर का नया ढांचा | फॉरेंसिक जांच में ट्रेस डीएनए और गतिविधि स्तर का नया ढांचा | https://www.mdpi.com/1422-0067/27/24/11616",
+      "जीन थेरेपी पर नियंत्रण: मानव कोशिकाओं से बनी नई मौखिक तकनीक | जीन थेरेपी पर नियंत्रण: मानव कोशिकाओं से बनी नई मौखिक तकनीक | https://pubmed.ncbi.nlm.nih.gov/43233283/",
+      "पेरोस्काइट सोलर सेल की दक्षता और टिकाऊपन बढ़ाने का नया तरीका | पेरोस्काइट सोलर सेल की दक्षता और टिकाऊपन बढ़ाने का नया तरीका | https://www.science.org/doi/10.1126/science.aei7982",
+      "सेल्फ एम्पलीफायिंग आरएनए से स्टेम कोशिकाओं का नया और टिकाऊ प्रोग्रामिंग | सेल्फ एम्पलीफायिंग आरएनए से स्टेम कोशिकाओं का नया और टिकाऊ प्रोग्रामिंग | https://www.cell.com/cell-reports-methods/pdf/S2667-2375(26)00303-6.pdf",
+      "मिलकर शिकार करने पर क्यों बराबर बंटता है खाना, वैज्ञानिकों ने सुलझाया राज | मिलकर शिकार करने पर क्यों बराबर बंटता है खाना, वैज्ञानिकों ने सुलझाया राज | https://www.pnas.org/doi/full/10.1073/pnas.2609984123",
+      "जंगली मवेशियों की आंतों में सूक्ष्मजीवों का अनोखा बदलाव | जंगली मवेशियों की आंतों में सूक्ष्मजीवों का अनोखा बदलाव | https://www.nature.com/articles/s41467-026-81255-4",
+      "क्या भूकंप के झटके समुद्र की गहराई में गर्म पानी के स्रोतों को बढ़ा देते हैं? | क्या भूकंप के झटके समुद्र की गहराई में गर्म पानी के स्रोतों को बढ़ा देते हैं? | https://www.nature.com/articles/s43247-026-04295-0",
+      "क्या वीडियो गेम खेलने से इंसानों में आपसी सहयोग और टीम भावना बढ़ती है? | क्या वीडियो गेम खेलने से इंसानों में आपसी सहयोग और टीम भावना बढ़ती है? | https://www.nature.com/articles/s41598-026-84630-9",
+      "लाखों साल पुराने जीवों के डीएनए का नया राज | लाखों साल पुराने जीवों के डीएनए का नया राज | https://pubmed.ncbi.nlm.nih.gov/43227934/"
+    ],
+    "selected_branch": {
+      "science_branch_id": "agriculture_food",
+      "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+      "science_subbranch_group": "food",
+      "science_subbranch": "खाद्य विज्ञान"
+    },
+    "model_review": {
+      "supported_findings": [
+        "Relocating provitamin A carotenoid biosynthesis from plastids to the cytosol of rice endosperm increases carotenoid accumulation while improving postharvest retention and in vitro digestive bioaccessibility (PNAS, https://www.pnas.org/doi/10.1073/pnas.2628426123, 2026-12-23).",
+        "Crude alkali-extracted Cordyceps militaris polysaccharide (CMLB) ameliorated body-weight loss, disease activity, colon shortening, and intestinal injury while reducing inflammatory cytokines and NLRP3 in DSS-induced colitis models (npj Science of Food, https://www.nature.com/articles/s41538-026-01371-9, 2026-12-23).",
+        "The Vpb4Ea1 insecticidal protein from Bacillus thuringiensis is specifically toxic against both larvae and adults of Monolepta hieroglyphica, is readily digestible in simulated human gastrointestinal fluids, and has a pore-forming structure resolved as a heptamer to 2.77 Å (Nature Communications, https://www.nature.com/articles/s41467-026-81372-0, 2026-12-22).",
+        "Lactiplantibacillus plantarum inoculation during alfalfa ensiling improved fermentation quality by increasing lactic acid accumulation, reducing pH and ammonia nitrogen, and decreasing viral diversity relative to natural fermentation (Bioresource technology, https://pubmed.ncbi.nlm.nih.gov/43228221/, 2026-12-22)."
+      ],
+      "uncertain_or_unverified": [
+        "The broader commercial or long-term clinical applicability of Cordyceps militaris polysaccharides in human ulcerative colitis patients requires verification beyond mouse and zebrafish models.",
+        "The broader ecological and off-target safety impacts of Vpb4Ea1 protein on non-target beneficial organisms outside of Monolepta hieroglyphica need further validation."
+      ],
+      "source_quality_notes": [
+        "All cited papers are peer-reviewed publications from reputable open-access or subscription journals (e.g., PNAS, npj Science of Food, Nature Communications, Bioresource Technology) with clear publication dates in December 2026.",
+        "Abstracts provide specific methodological details (such as cryo-EM resolution values and experimental model types), but full-text access is limited to the supplied excerpt text."
+      ],
+      "contradictions": [],
+      "safe_topic_angle": "Recent peer-reviewed advancements in agricultural biotechnology and food science focus on enhancing crop nutritional stability, characterizing insecticidal proteins for pest management, and optimizing microbial fermentation for functional foods and silage quality.",
+      "model_used": "gemini-3.5-flash-lite"
+    }
+  },
+  "visual_plan": {
+    "topic": "बायोफोर्टिफाइड चावल में फंगस के रास्ते विटामिन ए बढ़ाने की नई तकनीक",
+    "title": "चावल में फंगस के रास्ते विटामिन ए बढ़ाने की नई तकनीक",
+    "caption": "बायोफोर्टिफाइड चावल में विटामिन ए की स्थिरता और पोषण क्षमता बढ़ाने की नई वैज्ञानिक खोज। जानिए कैसे चावल के भीतर पोषण को लंबे समय तक सुरक्षित रखा जा सकता है। #Biofortification #CropScience #FoodScience #VitaminA #Agriculture #ScienceNews #फूडसाइंस #कृषि",
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "क्या आप जानते हैं कि वैज्ञानिकों ने चावल के भीतर विटामिन ए को लंबे समय तक सुरक्षित रखने का एक बिल्कुल नया और अनूठा तरीका खोज निकाला है? इस सवाल का जवाब हाल ही में किए गए एक दिलचस्प वैज्ञानिक शोध में मिला है।",
+        "article_screenshot_collage": "https://www.pnas.org/doi/10.1073/pnas.2628426123",
+        "shots": [
+          {
+            "shot_id": "s1_1",
+            "script_text": "क्या आप जानते हैं कि वैज्ञानिकों ने चावल के भीतर विटामिन ए को लंबे समय तक सुरक्षित रखने का एक बिल्कुल नया और अनूठा तरीका खोज निकाला है?",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Microscopic view of golden rice grains glowing gently under laboratory lighting, highlighting enhanced nutritional content.",
+            "search_queries": [
+              "golden rice grains micro view",
+              "biofortified rice laboratory close up",
+              "vitamin a rice research visuals"
+            ],
+            "preferred_sources": [
+              "PNAS",
+              "Science Journals"
+            ],
+            "fallback_queries": [
+              "rice grain science animation",
+              "biofortification crop research video"
+            ],
+            "motion": "Zoom in on rice grains",
+            "overlay_text": "चावल में नया विटामिन ए शोध!",
+            "image_prompt": "A macro 3D educational view of golden rice grains glowing gently under soft, even laboratory lighting, highlighting enhanced nutritional content on their matte surfaces. The vertical 9:16 frame centers the golden grains in the midground against a clean, neutral, out-of-focus background. The composition features a single tight cluster of grains interacting with subtle ambient light, emphasizing their natural texture and biofortified appearance without any text or watermark. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s1_2",
+            "script_text": "इस सवाल का जवाब हाल ही में किए गए एक दिलचस्प वैज्ञानिक शोध में मिला है।",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Research paper title banner from PNAS showing 'A cytosolic fungal carotenoid pathway enables stable and bioaccessible provitamin A rice'.",
+            "search_queries": [
+              "PNAS research paper banner rice",
+              "scientific study publication graphic",
+              "cytosol carotenoid pathway study"
+            ],
+            "preferred_sources": [
+              "PNAS Official"
+            ],
+            "fallback_queries": [
+              "scientific research document graphic",
+              "biotechnology paper screenshot"
+            ],
+            "motion": "Pan down across research title",
+            "overlay_text": "दिसंबर 2026 की वैज्ञानिक खोज",
+            "image_prompt": "A clean 3D educational infographic scene showing a minimalist abstract representation of a scientific research paper layout on a matte gray surface, with soft, even overhead lighting illuminating the publication structure. The vertical 9:16 composition places the clean title banner in the upper midground, surrounded by simple geometric blocks representing text and figures. The scene uses a restrained palette of whites and grays, completely devoid of legible letters, words, numbers, or UI elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "golden rice grains micro view",
+        "alternate_search_queries": [
+          "biofortified rice laboratory close up",
+          "vitamin a rice research visuals"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "चावल हमारी दुनिया का एक मुख्य आहार है लेकिन इसके सफेद दानों में विटामिन ए और जरूरी पोषक तत्वों की मात्रा काफी सीमित होती है। लंबे समय से वैज्ञानिक इस समस्या को हल करने के लिए बायोफोर्टिफाइड फसलों पर काम कर रहे हैं।",
+        "article_screenshot_collage": "https://www.pnas.org/doi/10.1073/pnas.2628426123",
+        "shots": [
+          {
+            "shot_id": "s2_1",
+            "script_text": "चावल हमारी दुनिया का एक मुख्य आहार है लेकिन इसके सफेद दानों में विटामिन ए और जरूरी पोषक तत्वों की मात्रा काफी सीमित होती है।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Traditional white polished rice grains being held in open hands, representing global staple food consumption.",
+            "search_queries": [
+              "white rice grain handful macro",
+              "global staple food rice grains",
+              "raw white rice texture video"
+            ],
+            "preferred_sources": [
+              "Agricultural Image Database"
+            ],
+            "fallback_queries": [
+              "rice crop harvest video",
+              "grains of rice close up"
+            ],
+            "motion": "Slow motion fall of rice grains",
+            "overlay_text": "मुख्य आहार: सफेद चावल",
+            "image_prompt": "A grounded 3D illustrative scene depicting traditional white polished rice grains being held gently in open, cupped hands, representing global staple food consumption. The vertical 9:16 framing focuses on the hands in the midground against a soft, blurred, neutral background. The lighting is bright, even, and natural, highlighting the matte texture and pale color of the grains with clear depth, absolute absence of text, and a restrained color palette. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s2_2",
+            "script_text": "लंबे समय से वैज्ञानिक इस समस्या को हल करने के लिए बायोफोर्टिफाइड फसलों पर काम कर रहे हैं।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Green rice plants growing in an experimental agricultural greenhouse or biotech facility.",
+            "search_queries": [
+              "biofortified crops greenhouse research",
+              "agricultural biotechnology facility",
+              "rice breeding field experiment"
+            ],
+            "preferred_sources": [
+              "Crop Science Research"
+            ],
+            "fallback_queries": [
+              "greenhouse agriculture plants",
+              "plant biotechnology lab"
+            ],
+            "motion": "Gentle zoom out",
+            "overlay_text": "बायोफोर्टिफाइड फसलों पर काम",
+            "image_prompt": "A grounded 3D illustrative scene showing healthy green rice plants growing in an experimental agricultural greenhouse facility under bright, even daylight. The vertical 9:16 composition frames the lush green stalks and young panicles in the foreground and midground against a clean, softly lit glasshouse structure in the background. The surfaces have a realistic matte finish, and the entire shot maintains a natural color palette with zero text, labels, or graphical overlays. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "white rice grain handful macro",
+        "alternate_search_queries": [
+          "global staple food rice grains",
+          "raw white rice texture video"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "पहले के वैज्ञानिक प्रयासों में विटामिन ए बनाने वाले तत्वों को पौधों की कोशिकाओं के भीतर प्लास्टिड नामक हिस्से में रखा जाता था। लेकिन इस पुरानी तकनीक के साथ एक बड़ी तकनीकी दिक्कत यह थी कि कटाई के बाद ये पोषक तत्व बहुत जल्दी नष्ट हो जाते थे और पाचन के दौरान शरीर में पूरी तरह घुल भी नहीं पाते थे।",
+        "article_screenshot_collage": "https://www.pnas.org/doi/10.1073/pnas.2628426123",
+        "shots": [
+          {
+            "shot_id": "s3_1",
+            "script_text": "पहले के वैज्ञानिक प्रयासों में विटामिन ए बनाने वाले तत्वों को पौधों की कोशिकाओं के भीतर प्लास्टिड नामक हिस्से में रखा जाता था।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Illustrative 3D animation of plant cell plastid structure showing old pathway localization (illustrative=true).",
+            "search_queries": [
+              "plant cell plastid animation 3d",
+              "chloroplast cellular structure graphic",
+              "subcellular plant organelle model"
+            ],
+            "preferred_sources": [
+              "Cell Biology Graphics"
+            ],
+            "fallback_queries": [
+              "plant cell structure diagram",
+              "cellular biology animation"
+            ],
+            "motion": "Rotate around cell plastid model",
+            "overlay_text": "पुराना तरीका: प्लास्टिड स्टोरेज",
+            "image_prompt": "An isometric 3D educational diagram of a plant cell plastid structure, showing the old pathway localization within the internal chloroplast membrane. The vertical 9:16 frame positions the detailed organelle cutaway in the center foreground against a clean, solid, light-gray background. Even, shadowless studio lighting illuminates the matte surfaces of the internal thylakoid stacks, ensuring clear structural depth and educational clarity without any labels, letters, or numbers. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s3_2",
+            "script_text": "लेकिन इस पुरानी तकनीक के साथ एक बड़ी तकनीकी दिक्कत यह थी कि कटाई के बाद ये पोषक तत्व बहुत जल्दी नष्ट हो जाते थे और पाचन के दौरान शरीर में पूरी तरह घुल भी नहीं पाते थे।",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "Abstract graphic representation showing nutrient degradation and limited digestive absorption over time.",
+            "search_queries": [
+              "nutrient degradation postharvest graphic",
+              "digestive bioaccessibility chart",
+              "carotenoid stability diagram"
+            ],
+            "preferred_sources": [
+              "PNAS Article Figures"
+            ],
+            "fallback_queries": [
+              "food nutrient loss graph",
+              "digestion absorption flowchart"
+            ],
+            "motion": "Subtle fade transition with downward trend line",
+            "overlay_text": "नष्ट होने की तकनीकी समस्या",
+            "image_prompt": "A clean 3D educational infographic representing nutrient degradation and limited digestive absorption over time through abstract molecular models breaking down. The vertical 9:16 composition places a central cluster of fading organic molecules in the midground against a minimalist matte background. Even, diffused lighting illuminates the scene, which uses a restrained color palette of muted orange and gray to convey structural decay without any text, arrows, or UI elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "plant cell plastid animation 3d",
+        "alternate_search_queries": [
+          "chloroplast cellular structure graphic",
+          "subcellular plant organelle model"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "अब शोधकर्ताओं ने इस समस्या का एक असरदार समाधान ढूंढ लिया है। वैज्ञानिकों ने चावल के एंडोस्पर्म में विटामिन ए के निर्माण के रास्ते को प्लास्टिड से हटाकर कोशिका के मुख्य तरल हिस्से यानी साइटोसॉल में स्थानांतरित कर दिया है। इस अनोखे बदलाव के पीछे फंगस यानी कवक की जैव रासायनिक प्रक्रिया से प्रेरणा ली गई है।",
+        "article_screenshot_collage": "https://www.pnas.org/doi/10.1073/pnas.2628426123",
+        "shots": [
+          {
+            "shot_id": "s4_1",
+            "script_text": "अब शोधकर्ताओं ने इस समस्या का एक असरदार समाधान ढूंढ लिया है।",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Laboratory scientist working with microscope and pipettes in a bright plant biotech lab.",
+            "search_queries": [
+              "biotech laboratory scientist working",
+              "plant researcher microscope lab",
+              "agricultural science laboratory"
+            ],
+            "preferred_sources": [
+              "Research Lab Archives"
+            ],
+            "fallback_queries": [
+              "scientist looking through microscope",
+              "biotechnology research video"
+            ],
+            "motion": "Pan across lab equipment",
+            "overlay_text": "नया असरदार समाधान",
+            "image_prompt": "A grounded 3D illustrative scene of a laboratory researcher working with a precision microscope and clean pipettes in a bright, modern plant biotech laboratory. The vertical 9:16 frame centers the scientist's hands and equipment in the midground, with matte metallic and glass surfaces catching even, soft overhead illumination. The background is clean and softly blurred, maintaining a restrained color palette and complete absence of text, labels, or watermarks. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s4_2",
+            "script_text": "वैज्ञानिकों ने चावल के एंडोस्पर्म में विटामिन ए के निर्माण के रास्ते को प्लास्टिड से हटाकर कोशिका के मुख्य तरल हिस्से यानी साइटोसॉल में स्थानांतरित कर दिया है।",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "Cellular diagram illustrating metabolic pathway shift from plastid to cytosol in rice endosperm (illustrative=true).",
+            "search_queries": [
+              "cytosol carotenoid pathway rice endosperm",
+              "subcellular relocation biosynthesis diagram",
+              "rice endosperm cell compartment model"
+            ],
+            "preferred_sources": [
+              "PNAS Open Access Figures"
+            ],
+            "fallback_queries": [
+              "cellular pathway shift graphic",
+              "cytosol vs plastid illustration"
+            ],
+            "motion": "Highlight cytosol compartment",
+            "overlay_text": "साइटोसॉल में बदलाव",
+            "image_prompt": "An isometric 3D educational cell diagram illustrating the metabolic pathway shift from the plastid to the cytosol in rice endosperm. The vertical 9:16 composition highlights the clear fluid compartment of the cytosol surrounding the central organelle against a solid light background. Even, diffused lighting illuminates the matte surfaces of the cellular structures, clearly showing the spatial relocation without any text, labels, numbers, or UI overlays. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s4_3",
+            "script_text": "इस अनोखे बदलाव के पीछे फंगस यानी कवक की जैव रासायनिक प्रक्रिया से प्रेरणा ली गई है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Microscopic view of fungal hyphae or biochemical structure representing fungal inspiration for the pathway.",
+            "search_queries": [
+              "fungal carotenoid pathway biochemical",
+              "fungus cell structure microscopic",
+              "biochemical metabolic pathway fungi"
+            ],
+            "preferred_sources": [
+              "Mycology Database"
+            ],
+            "fallback_queries": [
+              "fungal hyphae microscope image",
+              "biochemical reaction graphic"
+            ],
+            "motion": "Slow zoom on fungal structure",
+            "overlay_text": "फंगस जैव रासायनिक प्रेरणा",
+            "image_prompt": "A microscopic 3D view of fungal hyphae and biochemical structures representing the fungal inspiration for the new metabolic pathway. The vertical 9:16 frame centers the intricate branching filaments in the midground against a clean, neutral background. Soft, even lighting accentuates the matte organic surfaces and cellular septa, providing clear depth and realistic scale without any text, labels, or extraneous decorative elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "biotech laboratory scientist working",
+        "alternate_search_queries": [
+          "plant researcher microscope lab",
+          "agricultural science laboratory"
+        ]
+      },
+      {
+        "scene_no": 5,
+        "narration_excerpt": "शोध के नतीजे बताते हैं कि कोशिका के भीतर इस नई जगह पर विटामिन ए बनाने से चावल के दानों में इन पोषक तत्वों का संचय तो बढ़ता ही है साथ ही कटाई के बाद इनकी स्थिरता भी कई गुना मजबूत हो जाती है।",
+        "article_screenshot_collage": "https://www.pnas.org/doi/10.1073/pnas.2628426123",
+        "shots": [
+          {
+            "shot_id": "s5_1",
+            "script_text": "शोध के नतीजे बताते हैं कि कोशिका के भीतर इस नई जगह पर विटामिन ए बनाने से चावल के दानों में इन पोषक तत्वों का संचय तो बढ़ता ही है",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Bar graph or data chart from PNAS study showing increased carotenoid accumulation in engineered rice.",
+            "search_queries": [
+              "carotenoid accumulation graph pnas",
+              "rice nutrient concentration chart",
+              "biofortification accumulation data plot"
+            ],
+            "preferred_sources": [
+              "PNAS Study Data"
+            ],
+            "fallback_queries": [
+              "scientific bar graph statistics",
+              "research results data chart"
+            ],
+            "motion": "Animate growth of graph bars upwards",
+            "overlay_text": "पोषक तत्वों का संचय बढ़ा",
+            "image_prompt": "A clean 3D educational bar graph chart showing increased carotenoid accumulation in engineered rice against control samples. The vertical 9:16 composition displays minimalist matte-textured columns rising upward in the midground against a solid, neutral light-gray background. Even studio lighting casts soft shadows, creating clear depth and an easily understandable trend visualization without any numbers, axis labels, text, or UI borders. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s5_2",
+            "script_text": "साथ ही कटाई के बाद इनकी स्थिरता भी कई गुना मजबूत हो जाती है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Close up of golden yellow rice grains staying vibrant and stable in storage containers over time.",
+            "search_queries": [
+              "stable harvested grains storage",
+              "golden rice postharvest retention",
+              "nutritional stability grains video"
+            ],
+            "preferred_sources": [
+              "Agricultural Stock Footage"
+            ],
+            "fallback_queries": [
+              "stored rice grain quality",
+              "crop storage video"
+            ],
+            "motion": "Slow panning shot of golden grains",
+            "overlay_text": "कटाई के बाद अधिक स्थिरता",
+            "image_prompt": "A macro 3D illustrative shot of golden yellow rice grains staying vibrant, intact, and stable inside transparent storage containers over time. The vertical 9:16 frame focuses on the densely packed golden grains in the midground against a clean, softly illuminated laboratory background. The lighting is even and natural, emphasizing the rich color and matte texture of the biofortified grains without any text, labels, or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "carotenoid accumulation graph pnas",
+        "alternate_search_queries": [
+          "rice nutrient concentration chart",
+          "biofortification accumulation data plot"
+        ]
+      },
+      {
+        "scene_no": 6,
+        "narration_excerpt": "इसके अलावा पकाने और खाने के बाद पाचन प्रक्रिया के दौरान शरीर द्वारा इन पोषक तत्वों को आसानी से अवशोषित करने की क्षमता में भी उल्लेखनीय सुधार देखा गया है।",
+        "article_screenshot_collage": "https://www.pnas.org/doi/10.1073/pnas.2628426123",
+        "shots": [
+          {
+            "shot_id": "s6_1",
+            "script_text": "इसके अलावा पकाने और खाने के बाद पाचन प्रक्रिया के दौरान शरीर द्वारा इन पोषक तत्वों को आसानी से अवशोषित करने की क्षमता में भी उल्लेखनीय सुधार देखा गया है।",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "Infographic showing in vitro digestive bioaccessibility and nutrient absorption improvement during digestion (illustrative=true).",
+            "search_queries": [
+              "in vitro digestive bioaccessibility chart",
+              "nutrient absorption digestion infographic",
+              "bioavailable provitamin a rice digestion"
+            ],
+            "preferred_sources": [
+              "PNAS Article Figures"
+            ],
+            "fallback_queries": [
+              "digestion absorption medical graphic",
+              "nutritional bioaccessibility diagram"
+            ],
+            "motion": "Smooth zoom into absorption icon",
+            "overlay_text": "बेहतर पाचन अवशोषण क्षमता",
+            "image_prompt": "An isometric 3D educational infographic showing simulated in vitro digestive bioaccessibility and nutrient absorption improvement during digestion. The vertical 9:16 composition features clean molecular icons passing through a stylized intestinal barrier channel in the midground against a neutral matte background. Even, diffused lighting highlights the smooth surfaces and clear pathway interaction without any text, numbers, or interface elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "in vitro digestive bioaccessibility chart",
+        "alternate_search_queries": [
+          "nutrient absorption digestion infographic",
+          "bioavailable provitamin a rice digestion"
+        ]
+      },
+      {
+        "scene_no": 7,
+        "narration_excerpt": "वैज्ञानिकों का मानना है कि फसलों के भीतर पोषक तत्वों के भंडारण की इस आंतरिक जगह को बदलकर पोषण से जुड़ी उन पुरानी सीमाओं को आसानी से पार किया जा सकता है जिन्हें केवल पोषक तत्वों की मात्रा बढ़ाकर हल नहीं किया जा सकता था।",
+        "article_screenshot_collage": "https://www.pnas.org/doi/10.1073/pnas.2628426123",
+        "shots": [
+          {
+            "shot_id": "s7_1",
+            "script_text": "वैज्ञानिकों का मानना है कि फसलों के भीतर पोषक तत्वों के भंडारण की इस आंतरिक जगह को बदलकर पोषण से जुड़ी उन पुरानी सीमाओं को आसानी से पार किया जा सकता है",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "Split screen comparing old storage limitation vs new subcellular compartment strategy in plant cells.",
+            "search_queries": [
+              "plant subcellular storage comparison graphic",
+              "crop biofortification strategy animation",
+              "metabolic engineering compartment shift"
+            ],
+            "preferred_sources": [
+              "Agricultural Biotechnology"
+            ],
+            "fallback_queries": [
+              "science comparison animation",
+              "cell storage mechanism video"
+            ],
+            "motion": "Split screen sliding transition",
+            "overlay_text": "भंडारण की आंतरिक जगह बदली",
+            "image_prompt": "A clean 3D educational split-screen diagram comparing old storage limitations inside plastids versus the new subcellular compartment strategy in plant cells. The vertical 9:16 frame divides the view evenly to show two distinct cellular cross-sections in the midground against a solid light background. Even lighting and matte surfaces emphasize the structural differences clearly, completely free of any text, labels, or dividing frame lines. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s7_2",
+            "script_text": "जिन्हें केवल पोषक तत्वों की मात्रा बढ़ाकर हल नहीं किया जा सकता था।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Conceptual graphic showing breakthrough past old biochemical bottlenecks in crop enhancement.",
+            "search_queries": [
+              "crop biofortification bottleneck breakthrough",
+              "metabolic flux nutrient limit chart",
+              "agricultural science innovation graphic"
+            ],
+            "preferred_sources": [
+              "PNAS Research Highlights"
+            ],
+            "fallback_queries": [
+              "scientific breakthrough diagram",
+              "biotech innovation concept"
+            ],
+            "motion": "Zoom in on innovation highlight",
+            "overlay_text": "पुरानी सीमाओं से पार",
+            "image_prompt": "A minimalist 3D educational graphic illustrating a breakthrough past old biochemical bottlenecks in crop enhancement through a stylized molecular barrier opening up. The vertical 9:16 composition centers the shifting geometric pathway components in the midground against a clean, neutral background. Soft, even lighting and a restrained palette of muted greens and grays provide a clear conceptual representation without any text or UI elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "plant subcellular storage comparison graphic",
+        "alternate_search_queries": [
+          "crop biofortification strategy animation",
+          "metabolic engineering compartment shift"
+        ]
+      },
+      {
+        "scene_no": 8,
+        "narration_excerpt": "यह महत्वपूर्ण खोज आने वाले समय में कुपोषण के खिलाफ चल रही वैश्विक जंग में कृषि विज्ञान के लिए एक बहुत बड़ा मील का पत्थर साबित हो सकती है जिससे आम लोगों को ज्यादा पौष्टिक और टिकाऊ आहार मिल सकेगा।",
+        "article_screenshot_collage": "https://www.pnas.org/doi/10.1073/pnas.2628426123",
+        "shots": [
+          {
+            "shot_id": "s8_1",
+            "script_text": "यह महत्वपूर्ण खोज आने वाले समय में कुपोषण के खिलाफ चल रही वैश्विक जंग में कृषि विज्ञान के लिए एक बहुत बड़ा मील का पत्थर साबित हो सकती है",
+            "duration_seconds": 6.0,
+            "asset_type": "image",
+            "visual_description": "Wide shot of healthy green rice paddies under bright sunlight symbolizing global food security and sustainable agriculture.",
+            "search_queries": [
+              "rice paddy field sunlight wide shot",
+              "global food security agriculture video",
+              "sustainable crop farming landscape"
+            ],
+            "preferred_sources": [
+              "FAO Stock",
+              "Agricultural Video Library"
+            ],
+            "fallback_queries": [
+              "rice farm field sunny day",
+              "agriculture harvest landscape video"
+            ],
+            "motion": "Drone flyover above rice fields",
+            "overlay_text": "कुपोषण के खिलाफ वैश्विक जंग",
+            "image_prompt": "A grounded 3D illustrative wide shot of healthy green rice paddies under bright, even sunlight, symbolizing global food security and sustainable agriculture. The vertical 9:16 composition captures the verdant terraced fields stretching into the soft-focus background, viewed from an elevated vantage point. Natural, diffused lighting illuminates the matte crop surfaces with realistic depth, completely free of any text, logos, or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "s8_2",
+            "script_text": "जिससे आम लोगों को ज्यादा पौष्टिक और टिकाऊ आहार मिल सकेगा।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Bowl of cooked nutrient-rich golden rice served as a healthy meal representation.",
+            "search_queries": [
+              "cooked golden rice bowl meal",
+              "nutritious rice dish food photo",
+              "biofortified rice table serving"
+            ],
+            "preferred_sources": [
+              "Food Science Imagery"
+            ],
+            "fallback_queries": [
+              "cooked white and yellow rice",
+              "healthy meal rice bowl"
+            ],
+            "motion": "Slow push in on rice bowl",
+            "overlay_text": "पौष्टिक और टिकाऊ आहार",
+            "image_prompt": "A grounded 3D illustrative shot of a ceramic bowl filled with cooked, nutrient-rich golden rice served as a healthy meal representation. The vertical 9:16 framing centers the steaming bowl in the midground against a clean, neutral wooden tabletop background. Soft, even natural light highlights the individual cooked grains and rich golden color, maintaining a realistic texture and a restrained color palette without any text or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "rice paddy field sunlight wide shot",
+        "alternate_search_queries": [
+          "global food security agriculture video",
+          "sustainable crop farming landscape"
+        ]
+      }
+    ],
+    "image_search_queries": [
+      "PNAS research paper banner rice",
+      "biofortified crops greenhouse research",
+      "nutrient degradation postharvest graphic",
+      "cytosol carotenoid pathway rice endosperm",
+      "fungal carotenoid pathway biochemical",
+      "carotenoid accumulation graph pnas",
+      "in vitro digestive bioaccessibility chart",
+      "crop biofortification bottleneck breakthrough",
+      "cooked golden rice bowl meal"
+    ],
+    "video_search_queries": [
+      "golden rice grains micro view",
+      "white rice grain handful macro",
+      "plant cell plastid animation 3d",
+      "biotech laboratory scientist working",
+      "stable harvested grains storage",
+      "plant subcellular storage comparison graphic",
+      "rice paddy field sunlight wide shot"
+    ],
+    "fallback_search_queries": [],
+    "model_used": "gemini-3.5-flash-lite",
+    "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Consistent vertical 9:16 framing with a restrained color palette dominated by soft white, matte gray, natural golden yellow, and muted sage green. Maintain uniform lighting with even, soft environmental illumination, clear subject separation, and physically plausible 3D depth across all educational diagrams, cellular models, and real-world illustrative scenes.",
+    "prompt_model": "gemini-3.5-flash-lite"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "s1_1",
+      "image_prompt": "A macro 3D educational view of golden rice grains glowing gently under soft, even laboratory lighting, highlighting enhanced nutritional content on their matte surfaces. The vertical 9:16 frame centers the golden grains in the midground against a clean, neutral, out-of-focus background. The composition features a single tight cluster of grains interacting with subtle ambient light, emphasizing their natural texture and biofortified appearance without any text or watermark. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "क्या आप जानते हैं कि वैज्ञानिकों ने चावल के भीतर विटामिन ए को लंबे समय तक सुरक्षित रखने का एक बिल्कुल नया और अनूठा तरीका खोज निकाला है?",
+      "visual_description": "Microscopic view of golden rice grains glowing gently under laboratory lighting, highlighting enhanced nutritional content.",
+      "duration_seconds": 4.0,
+      "motion": "Zoom in on rice grains"
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "s1_2",
+      "image_prompt": "A clean 3D educational infographic scene showing a minimalist abstract representation of a scientific research paper layout on a matte gray surface, with soft, even overhead lighting illuminating the publication structure. The vertical 9:16 composition places the clean title banner in the upper midground, surrounded by simple geometric blocks representing text and figures. The scene uses a restrained palette of whites and grays, completely devoid of legible letters, words, numbers, or UI elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस सवाल का जवाब हाल ही में किए गए एक दिलचस्प वैज्ञानिक शोध में मिला है।",
+      "visual_description": "Research paper title banner from PNAS showing 'A cytosolic fungal carotenoid pathway enables stable and bioaccessible provitamin A rice'.",
+      "duration_seconds": 3.0,
+      "motion": "Pan down across research title"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_1",
+      "image_prompt": "A grounded 3D illustrative scene depicting traditional white polished rice grains being held gently in open, cupped hands, representing global staple food consumption. The vertical 9:16 framing focuses on the hands in the midground against a soft, blurred, neutral background. The lighting is bright, even, and natural, highlighting the matte texture and pale color of the grains with clear depth, absolute absence of text, and a restrained color palette. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "चावल हमारी दुनिया का एक मुख्य आहार है लेकिन इसके सफेद दानों में विटामिन ए और जरूरी पोषक तत्वों की मात्रा काफी सीमित होती है।",
+      "visual_description": "Traditional white polished rice grains being held in open hands, representing global staple food consumption.",
+      "duration_seconds": 5.0,
+      "motion": "Slow motion fall of rice grains"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "s2_2",
+      "image_prompt": "A grounded 3D illustrative scene showing healthy green rice plants growing in an experimental agricultural greenhouse facility under bright, even daylight. The vertical 9:16 composition frames the lush green stalks and young panicles in the foreground and midground against a clean, softly lit glasshouse structure in the background. The surfaces have a realistic matte finish, and the entire shot maintains a natural color palette with zero text, labels, or graphical overlays. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "लंबे समय से वैज्ञानिक इस समस्या को हल करने के लिए बायोफोर्टिफाइड फसलों पर काम कर रहे हैं।",
+      "visual_description": "Green rice plants growing in an experimental agricultural greenhouse or biotech facility.",
+      "duration_seconds": 4.0,
+      "motion": "Gentle zoom out"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_1",
+      "image_prompt": "An isometric 3D educational diagram of a plant cell plastid structure, showing the old pathway localization within the internal chloroplast membrane. The vertical 9:16 frame positions the detailed organelle cutaway in the center foreground against a clean, solid, light-gray background. Even, shadowless studio lighting illuminates the matte surfaces of the internal thylakoid stacks, ensuring clear structural depth and educational clarity without any labels, letters, or numbers. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "पहले के वैज्ञानिक प्रयासों में विटामिन ए बनाने वाले तत्वों को पौधों की कोशिकाओं के भीतर प्लास्टिड नामक हिस्से में रखा जाता था।",
+      "visual_description": "Illustrative 3D animation of plant cell plastid structure showing old pathway localization (illustrative=true).",
+      "duration_seconds": 5.0,
+      "motion": "Rotate around cell plastid model"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "s3_2",
+      "image_prompt": "A clean 3D educational infographic representing nutrient degradation and limited digestive absorption over time through abstract molecular models breaking down. The vertical 9:16 composition places a central cluster of fading organic molecules in the midground against a minimalist matte background. Even, diffused lighting illuminates the scene, which uses a restrained color palette of muted orange and gray to convey structural decay without any text, arrows, or UI elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "लेकिन इस पुरानी तकनीक के साथ एक बड़ी तकनीकी दिक्कत यह थी कि कटाई के बाद ये पोषक तत्व बहुत जल्दी नष्ट हो जाते थे और पाचन के दौरान शरीर में पूरी तरह घुल भी नहीं पाते थे।",
+      "visual_description": "Abstract graphic representation showing nutrient degradation and limited digestive absorption over time.",
+      "duration_seconds": 6.0,
+      "motion": "Subtle fade transition with downward trend line"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_1",
+      "image_prompt": "A grounded 3D illustrative scene of a laboratory researcher working with a precision microscope and clean pipettes in a bright, modern plant biotech laboratory. The vertical 9:16 frame centers the scientist's hands and equipment in the midground, with matte metallic and glass surfaces catching even, soft overhead illumination. The background is clean and softly blurred, maintaining a restrained color palette and complete absence of text, labels, or watermarks. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "अब शोधकर्ताओं ने इस समस्या का एक असरदार समाधान ढूंढ लिया है।",
+      "visual_description": "Laboratory scientist working with microscope and pipettes in a bright plant biotech lab.",
+      "duration_seconds": 3.0,
+      "motion": "Pan across lab equipment"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_2",
+      "image_prompt": "An isometric 3D educational cell diagram illustrating the metabolic pathway shift from the plastid to the cytosol in rice endosperm. The vertical 9:16 composition highlights the clear fluid compartment of the cytosol surrounding the central organelle against a solid light background. Even, diffused lighting illuminates the matte surfaces of the cellular structures, clearly showing the spatial relocation without any text, labels, numbers, or UI overlays. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वैज्ञानिकों ने चावल के एंडोस्पर्म में विटामिन ए के निर्माण के रास्ते को प्लास्टिड से हटाकर कोशिका के मुख्य तरल हिस्से यानी साइटोसॉल में स्थानांतरित कर दिया है।",
+      "visual_description": "Cellular diagram illustrating metabolic pathway shift from plastid to cytosol in rice endosperm (illustrative=true).",
+      "duration_seconds": 6.0,
+      "motion": "Highlight cytosol compartment"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "s4_3",
+      "image_prompt": "A microscopic 3D view of fungal hyphae and biochemical structures representing the fungal inspiration for the new metabolic pathway. The vertical 9:16 frame centers the intricate branching filaments in the midground against a clean, neutral background. Soft, even lighting accentuates the matte organic surfaces and cellular septa, providing clear depth and realistic scale without any text, labels, or extraneous decorative elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस अनोखे बदलाव के पीछे फंगस यानी कवक की जैव रासायनिक प्रक्रिया से प्रेरणा ली गई है।",
+      "visual_description": "Microscopic view of fungal hyphae or biochemical structure representing fungal inspiration for the pathway.",
+      "duration_seconds": 4.0,
+      "motion": "Slow zoom on fungal structure"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_1",
+      "image_prompt": "A clean 3D educational bar graph chart showing increased carotenoid accumulation in engineered rice against control samples. The vertical 9:16 composition displays minimalist matte-textured columns rising upward in the midground against a solid, neutral light-gray background. Even studio lighting casts soft shadows, creating clear depth and an easily understandable trend visualization without any numbers, axis labels, text, or UI borders. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "शोध के नतीजे बताते हैं कि कोशिका के भीतर इस नई जगह पर विटामिन ए बनाने से चावल के दानों में इन पोषक तत्वों का संचय तो बढ़ता ही है",
+      "visual_description": "Bar graph or data chart from PNAS study showing increased carotenoid accumulation in engineered rice.",
+      "duration_seconds": 5.0,
+      "motion": "Animate growth of graph bars upwards"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "s5_2",
+      "image_prompt": "A macro 3D illustrative shot of golden yellow rice grains staying vibrant, intact, and stable inside transparent storage containers over time. The vertical 9:16 frame focuses on the densely packed golden grains in the midground against a clean, softly illuminated laboratory background. The lighting is even and natural, emphasizing the rich color and matte texture of the biofortified grains without any text, labels, or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "साथ ही कटाई के बाद इनकी स्थिरता भी कई गुना मजबूत हो जाती है।",
+      "visual_description": "Close up of golden yellow rice grains staying vibrant and stable in storage containers over time.",
+      "duration_seconds": 4.0,
+      "motion": "Slow panning shot of golden grains"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "s6_1",
+      "image_prompt": "An isometric 3D educational infographic showing simulated in vitro digestive bioaccessibility and nutrient absorption improvement during digestion. The vertical 9:16 composition features clean molecular icons passing through a stylized intestinal barrier channel in the midground against a neutral matte background. Even, diffused lighting highlights the smooth surfaces and clear pathway interaction without any text, numbers, or interface elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इसके अलावा पकाने और खाने के बाद पाचन प्रक्रिया के दौरान शरीर द्वारा इन पोषक तत्वों को आसानी से अवशोषित करने की क्षमता में भी उल्लेखनीय सुधार देखा गया है।",
+      "visual_description": "Infographic showing in vitro digestive bioaccessibility and nutrient absorption improvement during digestion (illustrative=true).",
+      "duration_seconds": 6.0,
+      "motion": "Smooth zoom into absorption icon"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "s7_1",
+      "image_prompt": "A clean 3D educational split-screen diagram comparing old storage limitations inside plastids versus the new subcellular compartment strategy in plant cells. The vertical 9:16 frame divides the view evenly to show two distinct cellular cross-sections in the midground against a solid light background. Even lighting and matte surfaces emphasize the structural differences clearly, completely free of any text, labels, or dividing frame lines. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वैज्ञानिकों का मानना है कि फसलों के भीतर पोषक तत्वों के भंडारण की इस आंतरिक जगह को बदलकर पोषण से जुड़ी उन पुरानी सीमाओं को आसानी से पार किया जा सकता है",
+      "visual_description": "Split screen comparing old storage limitation vs new subcellular compartment strategy in plant cells.",
+      "duration_seconds": 6.0,
+      "motion": "Split screen sliding transition"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "s7_2",
+      "image_prompt": "A minimalist 3D educational graphic illustrating a breakthrough past old biochemical bottlenecks in crop enhancement through a stylized molecular barrier opening up. The vertical 9:16 composition centers the shifting geometric pathway components in the midground against a clean, neutral background. Soft, even lighting and a restrained palette of muted greens and grays provide a clear conceptual representation without any text or UI elements. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "जिन्हें केवल पोषक तत्वों की मात्रा बढ़ाकर हल नहीं किया जा सकता था।",
+      "visual_description": "Conceptual graphic showing breakthrough past old biochemical bottlenecks in crop enhancement.",
+      "duration_seconds": 4.0,
+      "motion": "Zoom in on innovation highlight"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "s8_1",
+      "image_prompt": "A grounded 3D illustrative wide shot of healthy green rice paddies under bright, even sunlight, symbolizing global food security and sustainable agriculture. The vertical 9:16 composition captures the verdant terraced fields stretching into the soft-focus background, viewed from an elevated vantage point. Natural, diffused lighting illuminates the matte crop surfaces with realistic depth, completely free of any text, logos, or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "यह महत्वपूर्ण खोज आने वाले समय में कुपोषण के खिलाफ चल रही वैश्विक जंग में कृषि विज्ञान के लिए एक बहुत बड़ा मील का पत्थर साबित हो सकती है",
+      "visual_description": "Wide shot of healthy green rice paddies under bright sunlight symbolizing global food security and sustainable agriculture.",
+      "duration_seconds": 6.0,
+      "motion": "Drone flyover above rice fields"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "s8_2",
+      "image_prompt": "A grounded 3D illustrative shot of a ceramic bowl filled with cooked, nutrient-rich golden rice served as a healthy meal representation. The vertical 9:16 framing centers the steaming bowl in the midground against a clean, neutral wooden tabletop background. Soft, even natural light highlights the individual cooked grains and rich golden color, maintaining a realistic texture and a restrained color palette without any text or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "जिससे आम लोगों को ज्यादा पौष्टिक और टिकाऊ आहार मिल सकेगा।",
+      "visual_description": "Bowl of cooked nutrient-rich golden rice served as a healthy meal representation.",
+      "duration_seconds": 5.0,
+      "motion": "Slow push in on rice bowl"
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}
