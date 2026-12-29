@@ -1558,6 +1558,19 @@
         "https://www.mdpi.com/2076-2615/17/1/34"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "डेयरी फार्मों के पानी और चारे में छिपे सूक्ष्मजीवों का नया सच",
+      "topic_category": "dairy-farm-microbial-sources",
+      "science_branch_id": "agriculture_food",
+      "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+      "science_subbranch": "पशु पोषण",
+      "title": "डेयरी फार्मों के पानी और चारे में छिपे सूक्ष्मजीवों का नया सच",
+      "selected_at": "2026-12-29T01:26:06.565632+00:00",
+      "source_urls": [
+        "https://www.cambridge.org/core/journals/journal-of-dairy-research/article/feed-and-drinking-water-as-interconnected-microbial-sources-in-dairy-farms-diversity-pathogen-overlap-and-management-drivers/64524CB78D4E2FC9B4A8A68F1672946D"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
