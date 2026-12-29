@@ -1,0 +1,602 @@
+{
+  "topic": "dairy-farm-microbial-sources",
+  "title": "डेयरी फार्मों के पानी और चारे में छिपे सूक्ष्मजीवों का नया सच",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि डेयरी फार्मों में गायों को दिया जाने वाला चारा और पीने का पानी उनके भीतर पहुंचने वाले सूक्ष्मजीवों का सबसे बड़ा स्रोत होता?",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1570042225831-d98fa7577f1e",
+        "https://images.unsplash.com/photo-1541832676-9b763b0239ab"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "क्या आपको पता है कि डेयरी फार्मों में गायों को दिया जाने वाला चारा",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Close-up cinematic shot of fresh green cattle feed being distributed inside a modern dairy farm.",
+          "search_queries": [
+            "dairy farm cattle feed close up",
+            "green fodder for dairy cows"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "feeding cows in farm",
+            "agriculture cattle feed"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "चारे और पानी का सच"
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "और पीने का पानी उनके भीतर पहुंचने वाले सूक्ष्मजीवों का सबसे बड़ा स्रोत होता?",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Cows drinking clean water from an automatic trough in a dairy shed, side angle camera movement.",
+          "search_queries": [
+            "cows drinking water dairy farm",
+            "livestock drinking water trough"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "farm animals drinking water",
+            "dairy farm water supply"
+          ],
+          "motion": "Pan right to left",
+          "overlay_text": "सूक्ष्मजीवों का स्रोत"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "dairy farm cattle feed close up",
+      "alternate_search_queries": [
+        "green fodder for dairy cows"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में पुर्तगाल के सीबिओ और यूनिवर्सिटी ऑफ पोर्टो के शोधकर्ताओं ने डेयरी फार्मों के भीतर चारे और पीने के पानी के बीच सूक्ष्मजीवों के आपसी संबंधों का बारीकी से अध्ययन किया है।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1523240795612-9a054b0db644",
+        "https://images.unsplash.com/photo-1532094349884-543bc11b234d"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "हाल ही में पुर्तगाल के सीबिओ और यूनिवर्सिटी ऑफ पोर्टो के शोधकर्ताओं ने",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "A modern university research laboratory with scientists examining samples under microscopes.",
+          "search_queries": [
+            "university research laboratory scientists",
+            "microbiology lab research team"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "science laboratory researchers",
+            "biology lab analysis"
+          ],
+          "motion": "Subtle push in",
+          "overlay_text": "पुर्तगाल शोध अध्ययन"
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "डेयरी फार्मों के भीतर चारे और पीने के पानी के बीच सूक्ष्मजीवों के आपसी संबंधों का बारीकी से अध्ययन किया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Scientific graphic overlay showing microscopic bacteria networks connected between feed and water droplets.",
+          "search_queries": [
+            "microbial network scientific illustration",
+            "bacteria interaction diagram"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Freepik"
+          ],
+          "fallback_queries": [
+            "microbiology science graphic",
+            "microscopic cells network"
+          ],
+          "motion": "Parallax pan",
+          "overlay_text": "आपसी संबंधों का अध्ययन"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "university research laboratory scientists",
+      "alternate_search_queries": [
+        "microbiology lab research team"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इस शोध में सामने आया है कि फार्म के प्रबंधन के तरीके इन दोनों स्रोतों में रहने वाले बैक्टीरिया और अन्य सूक्ष्मजीवों की विविधता को सीधे तौर पर प्रभावित करते हैं।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1500595046743-cd271d694d30",
+        "https://images.unsplash.com/photo-1516467508483-a7212febe31a"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "इस शोध में सामने आया है कि फार्म के प्रबंधन के तरीके",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "A dairy farm manager inspecting feed storage silos and management systems on a modern farm.",
+          "search_queries": [
+            "dairy farm management silos",
+            "agricultural farm manager inspection"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "farm management agriculture",
+            "modern dairy facility"
+          ],
+          "motion": "Tracking shot forward",
+          "overlay_text": "प्रबंधन के तरीके"
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "इन दोनों स्रोतों में रहने वाले बैक्टीरिया और अन्य सूक्ष्मजीवों की विविधता को सीधे तौर पर प्रभावित करते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Detailed microscopic view of diverse bacterial strains multiplying in a nutrient-rich environment.",
+          "search_queries": [
+            "diverse bacterial strains microscopy",
+            "microbial diversity lab sample"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "bacteria microscopic view",
+            "microorganism diversity science"
+          ],
+          "motion": "Dynamic zoom",
+          "overlay_text": "सूक्ष्मजीवों की विविधता"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "dairy farm management silos",
+      "alternate_search_queries": [
+        "agricultural farm manager inspection"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "वैज्ञानिकों ने पाया कि चारे और पानी के माइक्रोबियल नेटवर्क आपस में गहराई से जुड़े होते हैं और इनमें कई तरह के पैथोजन यानी बीमारी फैलाने वाले सूक्ष्मजीव एक-दूसरे से ओवरलैप करते हैं।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1579154204601-01588f351e67",
+        "https://images.unsplash.com/photo-1584036561566-baf8f5f1b144"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "वैज्ञानिकों ने पाया कि चारे और पानी के माइक्रोबियल नेटवर्क आपस में गहराई से जुड़े होते हैं",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Abstract 3D network nodes connecting feed and water vectors in a glowing scientific interface.",
+          "search_queries": [
+            "microbial network connection graphic",
+            "biological network nodes scientific"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Freepik"
+          ],
+          "fallback_queries": [
+            "network science graphic",
+            "interconnected biological systems"
+          ],
+          "motion": "Rotating 3D pan",
+          "overlay_text": "आपस में जुड़े नेटवर्क"
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "और इनमें कई तरह के पैथोजन यानी बीमारी फैलाने वाले सूक्ष्मजीव एक-दूसरे से ओवरलैप करते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Microscopic rendering of pathogen bacteria overlapping in a fluid sample under laboratory light.",
+          "search_queries": [
+            "pathogen bacteria overlap microscopy",
+            "disease causing microbes scientific view"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "pathogens in water and feed",
+            "harmful bacteria microscopy"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "पैथोजन ओवरलैप"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "microbial network connection graphic",
+      "alternate_search_queries": [
+        "biological network nodes scientific"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इसका मतलब यह है कि यदि फार्म में चारे की गुणवत्ता या पानी की शुद्धता का सही से प्रबंधन न किया जाए, तो पशुओं के स्वास्थ्य पर इसका सीधा असर पड़ सकता है।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1592417817098-8f3d692ad4b5",
+        "https://images.unsplash.com/photo-1545671913-b89ac1b4ac10"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "इसका मतलब यह है कि यदि फार्म में चारे की गुणवत्ता या पानी की शुद्धता का सही से प्रबंधन न किया जाए,",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A veterinarian or farm worker checking water purity and feed quality with a testing kit in a barn.",
+          "search_queries": [
+            "water purity test farm feed",
+            "veterinarian checking livestock feed"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "farm water quality check",
+            "dairy feed testing"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "गुणवत्ता और शुद्धता"
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "तो पशुओं के स्वास्थ्य पर इसका सीधा असर पड़ सकता है।",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Healthy dairy cows resting inside a clean, well-managed modern enclosure, medium wide shot.",
+          "search_queries": [
+            "healthy dairy cows in modern barn",
+            "dairy cattle welfare livestock"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "cows resting in dairy farm",
+            "livestock health management"
+          ],
+          "motion": "Slow pull back",
+          "overlay_text": "पशु स्वास्थ्य पर असर"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "water purity test farm feed",
+      "alternate_search_queries": [
+        "veterinarian checking livestock feed"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "हालांकि यह शोध अभी शुरुआती दौर की परिकल्पनाओं और सैद्धांतिक नमूनों पर आधारित है, लेकिन यह पशु पालन विज्ञान को एक नई दिशा देता है।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40",
+        "https://images.unsplash.com/photo-1507679799987-c73779587ccf"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_6_1",
+          "script_text": "हालांकि यह शोध अभी शुरुआती दौर की परिकल्पनाओं और सैद्धांतिक नमूनों पर आधारित है,",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Scientific data charts and theoretical biological models displayed on a computer screen in a lab.",
+          "search_queries": [
+            "scientific data charts computer screen",
+            "theoretical biological model research"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "research data analysis screen",
+            "science theoretical models"
+          ],
+          "motion": "Subtle zoom",
+          "overlay_text": "सैद्धांतिक नमूने"
+        },
+        {
+          "shot_id": "shot_6_2",
+          "script_text": "लेकिन यह पशु पालन विज्ञान को एक नई दिशा देता है।",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Modern automated dairy farm facility with advanced monitoring systems, bright daylight illumination.",
+          "search_queries": [
+            "modern automated dairy farm technology",
+            "smart livestock farming facility"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "advanced dairy farming",
+            "agriculture technology smart farm"
+          ],
+          "motion": "Panning forward",
+          "overlay_text": "पशु पालन विज्ञान"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "scientific data charts computer screen",
+      "alternate_search_queries": [
+        "theoretical biological model research"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "शोधकर्ताओं का मानना है कि इस खोज से भविष्य में डेयरी फार्मों के भीतर स्वच्छता और पोषण के मानकों को बेहतर बनाने में मदद मिलेगी।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158",
+        "https://images.unsplash.com/photo-1581092335397-9583fe92d232"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_7_1",
+          "script_text": "शोधकर्ताओं का मानना है कि इस खोज से भविष्य में डेयरी फार्मों के भीतर",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Researchers discussing analytical data sheets and farming protocols in a bright office.",
+          "search_queries": [
+            "scientists discussing research data",
+            "researchers meeting in laboratory"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "research team discussion",
+            "scientists analyzing results"
+          ],
+          "motion": "Slow pan left",
+          "overlay_text": "भविष्य की स्वच्छता"
+        },
+        {
+          "shot_id": "shot_7_2",
+          "script_text": "स्वच्छता और पोषण के मानकों को बेहतर बनाने में मदद मिलेगी।",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "High-tech sanitization and feeding process in a modern dairy milking parlor.",
+          "search_queries": [
+            "dairy farm sanitation milking parlor",
+            "modern dairy parlor hygiene"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "dairy farm hygiene equipment",
+            "automated milking parlor"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "पोषण और स्वच्छता मानक"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "scientists discussing research data",
+      "alternate_search_queries": [
+        "researchers meeting in laboratory"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "चारे और पानी की प्रणालियों को अलग-अलग देखने के बजाय उन्हें एक संयुक्त स्रोत के रूप में समझना होगा।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1516253593875-bd7ba052fbc5",
+        "https://images.unsplash.com/photo-1530595467537-0b5996c41f2d"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_8_1",
+          "script_text": "चारे और पानी की प्रणालियों को अलग-अलग देखने के बजाय",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Split-screen graphic concept comparing feed storage and water tanks in a dairy farm layout.",
+          "search_queries": [
+            "feed and water system dairy infographic",
+            "farm supply analysis graphic"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Freepik"
+          ],
+          "fallback_queries": [
+            "dairy farm infrastructure diagram",
+            "agricultural feed water system"
+          ],
+          "motion": "Static split-screen zoom",
+          "overlay_text": "संयुक्त स्रोत प्रणाली"
+        },
+        {
+          "shot_id": "shot_8_2",
+          "script_text": "उन्हें एक संयुक्त स्रोत के रूप में समझना होगा।",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Overhead drone shot of an integrated dairy farm showcasing barns, silos, and water storage tanks.",
+          "search_queries": [
+            "aerial drone view dairy farm silos",
+            "integrated dairy farm overhead"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "dairy farm aerial shot",
+            "agricultural facility drone"
+          ],
+          "motion": "Smooth forward flyover",
+          "overlay_text": "समेकित दृष्टिकोण"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "feed and water system dairy infographic",
+      "alternate_search_queries": [
+        "farm supply analysis graphic"
+      ]
+    },
+    {
+      "scene_no": 9,
+      "narration_excerpt": "इससे न केवल पशुओं में फैलने वाली संक्रामक बीमारियों को रोकने में आसानी होगी, बल्कि दूध उत्पादन की गुणवत्ता भी सुरक्षित रहेगी।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1550989460-0adf9ea622e2",
+        "https://images.unsplash.com/photo-1527153857715-3908f2ae5e61"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_9_1",
+          "script_text": "इससे न केवल पशुओं में फैलने वाली संक्रामक बीमारियों को रोकने में आसानी होगी,",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Veterinarian examining healthy dairy cattle in a secure, hygienic barn environment.",
+          "search_queries": [
+            "veterinarian examining dairy cow barn",
+            "livestock disease prevention check"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "veterinary care dairy farm",
+            "cow health checkup"
+          ],
+          "motion": "Pan right to left",
+          "overlay_text": "संक्रामक बीमारियों से बचाव"
+        },
+        {
+          "shot_id": "shot_9_2",
+          "script_text": "बल्कि दूध उत्पादन की गुणवत्ता भी सुरक्षित रहेगी।",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Automated milk collection bottles filling up in a pristine, hygienic processing dairy plant.",
+          "search_queries": [
+            "milk processing plant quality control",
+            "fresh milk production line dairy"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "dairy milk production bottling",
+            "milk quality factory"
+          ],
+          "motion": "Macro zoom in",
+          "overlay_text": "सुरक्षित दूध गुणवत्ता"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "veterinarian examining dairy cow barn",
+      "alternate_search_queries": [
+        "livestock disease prevention check"
+      ]
+    },
+    {
+      "scene_no": 10,
+      "narration_excerpt": "यह वैज्ञानिक अध्ययन हमें यह सिखाता है कि खेती और पशुपालन के क्षेत्र में जरा सी सावधानी बड़े बदलाव ला सकती है।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1500937386664-56d1dfef3854",
+        "https://images.unsplash.com/photo-1499529112087-3cb3b73cec95"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_10_1",
+          "script_text": "यह वैज्ञानिक अध्ययन हमें यह सिखाता है कि खेती और पशुपालन के क्षेत्र में",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Wide picturesque shot of a sustainable green dairy farm at sunrise with cows grazing.",
+          "search_queries": [
+            "sustainable dairy farm sunrise wide",
+            "green pasture dairy cattle morning"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "dairy farm landscape sunrise",
+            "agriculture livestock pasture"
+          ],
+          "motion": "Slow pan across landscape",
+          "overlay_text": "वैज्ञानिक अध्ययन की सीख"
+        },
+        {
+          "shot_id": "shot_10_2",
+          "script_text": "जरा सी सावधानी बड़े बदलाव ला सकती है।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Close-up of a farmer gently interacting with a dairy cow, conveying care and precision in management.",
+          "search_queries": [
+            "farmer caring for dairy cow close up",
+            "agriculture precision livestock farming"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "farmer with cow love",
+            "dairy farm care moment"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "बड़े बदलाव और सावधानी"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "sustainable dairy farm sunrise wide",
+      "alternate_search_queries": [
+        "green pasture dairy cattle morning"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "university research laboratory scientists",
+    "microbial network scientific illustration",
+    "diverse bacterial strains microscopy",
+    "microbial network connection graphic",
+    "pathogen bacteria overlap microscopy",
+    "scientific data charts computer screen",
+    "scientists discussing research data",
+    "feed and water system dairy infographic",
+    "farmer caring for dairy cow close up"
+  ],
+  "video_search_queries": [
+    "dairy farm cattle feed close up",
+    "cows drinking water dairy farm",
+    "dairy farm management silos",
+    "water purity test farm feed",
+    "healthy dairy cows in modern barn",
+    "modern automated dairy farm technology",
+    "dairy farm sanitation milking parlor",
+    "aerial drone view dairy farm silos",
+    "veterinarian examining dairy cow barn",
+    "milk processing plant quality control",
+    "sustainable dairy farm sunrise wide"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
