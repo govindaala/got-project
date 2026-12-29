@@ -1,0 +1,109 @@
+{
+  "result": {
+    "visual_style": "clean 3D educational infographic style, matte surfaces, clean backgrounds, diagrams for systems, cutaway cross-sections for hidden structures, clear 3D illustrative scenes otherwise, vertical 9:16 framing, even explanatory lighting",
+    "continuity_guide": "Consistent color palette featuring natural greens, earthy browns, stainless steel metallics, and laboratory blues; maintaining a clean, modern, scientific aesthetic across all shots.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "Vertical 9:16 macro shot focusing on fresh green cattle feed being distributed inside a brightly lit modern dairy farm. In the foreground, textured green forage sits neatly in a metallic trough. In the midground, automated feeding systems are visible under clean even lighting. In the background, a sanitized dairy shed features matte stainless steel surfaces and a restrained, natural color palette. The composition is focused entirely on the physical action of feed distribution without any text, labels, watermarks, or overlays."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "Vertical 9:16 medium side-angle shot showing healthy dairy cows drinking clean water from an automatic stainless steel trough inside a modern dairy shed. In the foreground, crystal-clear water ripples gently inside the trough. In the midground, a dairy cow stands in a clean, matte-surface enclosure. In the background, polished concrete walls and ventilation systems complete the agricultural setting under soft, even educational lighting. The entire frame maintains a vertical 9:16 aspect ratio with no text, letters, numbers, or logos."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "Vertical 9:16 medium shot inside a modern university research laboratory in Portugal, featuring scientists examining biological samples under advanced compound microscopes. In the foreground, a polished wooden laboratory workbench holds glassware and sample slides. In the midground, researchers in white coats analyze biological data. In the background, clean white shelving and analytical equipment are illuminated by flat, even overhead lighting. The color palette is restrained with matte laboratory surfaces, and the frame is strictly vertical 9:16 with zero text or UI."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "Vertical 9:16 3D isometric educational diagram illustrating microscopic bacteria networks connected between feed particles and water droplets. In the foreground, stylized water droplets connect via glowing paths to feed structures. In the midground, geometric microbial nodes show interlinked biological relationships. In the background, a clean matte white plane provides stark contrast under neutral even lighting. The entire visualization uses restrained colors and a vertical 9:16 composition without any text, labels, or watermarks."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "Vertical 9:16 tracking shot forward in a modern dairy farm where a farm manager inspects feed storage silos and management infrastructure. In the foreground, clean concrete pathways lead toward large matte-finish metal silos. In the midground, automated feeding mechanisms are clearly visible. In the background, structured farm buildings stand under bright, even daytime illumination. The color palette is earthy and metallic, maintaining a professional agricultural aesthetic with zero text, numbers, or overlays."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "Vertical 9:16 detailed microscopic view of diverse bacterial strains multiplying in a nutrient-rich biological environment. In the foreground, intricate spherical and rod-shaped microbial cells interact dynamically. In the midground, fluid nutrient pathways connect various bacterial clusters. In the background, a soft, out-of-focus cellular matrix under even laboratory lighting gives depth. The color palette relies on muted blues and greens with matte textures, and the vertical 9:16 frame contains absolutely no text or icons."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "Vertical 9:16 3D rotating network diagram showing feed and water vectors linked within an abstract scientific interface. In the foreground, interconnected nodes represent feed and water microbial sources. In the midground, geometric pathways demonstrate complex biological associations. In the background, a clean, dark matte surface absorbs excess light, creating a focused scientific display. The lighting is even and flat, and the vertical 9:16 composition is completely free of any text, labels, or watermarks."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "Vertical 9:16 close-up microscopic rendering of pathogen bacteria overlapping inside a fluid sample under clean laboratory illumination. In the foreground, distinct bacterial pathogens cluster near intersecting fluid currents. In the midground, translucent biological membranes show microscopic interaction points. In the background, a smooth, matte fluid matrix provides subtle depth of field. The color palette is restrained and scientific, framed strictly in vertical 9:16 with no letters, numbers, or graphics."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "Vertical 9:16 medium shot of a veterinarian or farm worker checking water purity and feed quality with a testing kit inside a clean barn. In the foreground, a stainless steel testing apparatus rests on a sanitized wooden surface. In the midground, the worker inspects a sample vial under natural daylight. In the background, orderly barn architecture and feed bunks feature matte surfaces and even lighting. The vertical 9:16 framing contains no text, UI, or watermarks."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "Vertical 9:16 medium wide shot of healthy dairy cows resting peacefully inside a clean, well-managed modern enclosure. In the foreground, fresh straw bedding is neatly arranged on the concrete floor. In the midground, several healthy cows rest in a calm, spacious barn stall. In the background, modern ventilation units and matte metal railings are bathed in soft, natural daylight. The composition is strictly vertical 9:16, featuring zero text, labels, or overlays."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "Vertical 9:16 close-up shot of scientific data charts and theoretical biological models displayed on a matte computer monitor inside a research facility. In the foreground, a clean desk holds a keyboard and analytical notes. In the midground, biological graphs and structural schematics glow softly on the screen. In the background, a blurred laboratory interior provides neutral context under even indoor lighting. The vertical 9:16 framing contains no readable text, numbers, or watermarks."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_2",
+        "image_prompt": "Vertical 9:16 forward panning shot of a modern automated dairy farm facility equipped with advanced monitoring systems. In the foreground, clean automatic gates and feeding lanes lead the viewer's eye inward. In the midground, robotic milking and monitoring units stand on polished concrete floors. In the background, bright daylight streams through high windows, illuminating matte metallic surfaces. The entire vertical 9:16 shot is completely free of text, logos, or UI elements."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_1",
+        "image_prompt": "Vertical 9:16 medium shot of researchers discussing analytical data sheets and farming protocols in a bright, modern office. In the foreground, clean wooden tables hold professional documents and digital tablets. In the midground, two researchers converse with engaged expressions. In the background, minimalist office shelving and large windows let in soft, even daylight. The color palette is restrained and natural, framed in vertical 9:16 with zero text or watermarks."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "shot_7_2",
+        "image_prompt": "Vertical 9:16 slow zoom shot of a high-tech sanitization and feeding process inside a modern dairy milking parlor. In the foreground, gleaming stainless steel milking apparatuses stand ready on hygienic floors. In the midground, automated cleaning nozzles sanitize the parlor equipment. In the background, pristine white and metallic walls reflect even, shadowless illumination. The vertical 9:16 composition contains no text, labels, or graphical overlays."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_8_1",
+        "image_prompt": "Vertical 9:16 3D educational diagram concept comparing feed storage silos and water tanks in a dairy farm layout. In the foreground, a cutaway schematic highlights a feed storage bin. In the midground, a parallel water storage tank connects via clear analytical vector lines. In the background, a clean matte white plane provides high contrast under even lighting. The diagram uses a restrained, professional color palette and vertical 9:16 framing without any text, letters, or numbers."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "shot_8_2",
+        "image_prompt": "Vertical 9:16 overhead drone shot showcasing an integrated modern dairy farm layout with barns, feed silos, and water storage tanks. In the foreground, neatly organized storage silos cast soft shadows on clean concrete. In the midground, connected dairy barns and water reservoirs form a unified agricultural complex. In the background, rolling green pastures stretch under bright daylight. The vertical 9:16 composition is entirely free of text, borders, or watermarks."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "shot_9_1",
+        "image_prompt": "Vertical 9:16 medium shot of a veterinarian examining healthy dairy cattle in a secure, hygienic barn environment. In the foreground, a veterinarian in clean protective wear gently checks a cow's vital signs. In the midground, the dairy cow stands calmly in a well-ventilated enclosure. In the background, matte-finish steel gates and clean concrete flooring are illuminated by soft, even daylight. The vertical 9:16 frame contains no text, UI, or logos."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "shot_9_2",
+        "image_prompt": "Vertical 9:16 macro zoom-in shot of automated milk collection bottles filling up in a pristine, hygienic processing dairy plant. In the foreground, crystal-clear glass collection bottles receive pure milk through sanitary tubing. In the midground, polished stainless steel machinery operates with precision. In the background, sterile processing equipment gleams under bright, even laboratory-style lighting. The vertical 9:16 composition contains zero text, numbers, or watermarks."
+      },
+      {
+        "scene_no": 10,
+        "shot_id": "shot_10_1",
+        "image_prompt": "Vertical 9:16 wide picturesque shot of a sustainable green dairy farm at sunrise with cows grazing peacefully. In the foreground, lush green pastures glisten with morning dew. In the midground, dairy cows graze near modern, eco-friendly farm structures. In the background, rolling green hills rise gently under soft, even morning light. The color palette is natural and earthy with matte vegetative textures, framed in vertical 9:16 without any text or overlays."
+      },
+      {
+        "scene_no": 10,
+        "shot_id": "shot_10_2",
+        "image_prompt": "Vertical 9:16 close-up shot of a farmer gently interacting with a dairy cow, conveying care and precision in farm management. In the foreground, the farmer's hand rests gently on the cow's head, emphasizing tactile connection and animal welfare. In the midground, the calm expression of the dairy cow fills the frame. In the background, a clean, sunlit barn interior features soft, natural illumination and matte wooden surfaces. The vertical 9:16 composition contains absolute zero text, watermarks, or UI."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
