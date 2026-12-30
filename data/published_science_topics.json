@@ -1584,6 +1584,19 @@
         "https://www.science.org/doi/10.1126/science.aef4193"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "स्ट्रॉन्शियम ऑप्टिकल क्यूबिट में उच्च वफादारी वाले एकल-क्यूबिट गेट की खोज",
+      "topic_category": "क्वांटम भौतिकी",
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch": "क्वांटम भौतिकी",
+      "title": "स्ट्रॉन्शियम ऑप्टिकल क्यूबिट में उच्च वफादारी वाले एकल-क्यूबिट गेट की खोज",
+      "selected_at": "2026-12-30T07:40:30.848414+00:00",
+      "source_urls": [
+        "https://arxiv.org/abs/2612.46369"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
