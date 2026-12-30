@@ -1,0 +1,59 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare.",
+    "continuity_guide": "Maintain consistent cool blue and gold thematic color coding across all shots representing atomic states and laser control. Ensure strontium atoms and optical setups share a unified scientific scale and matte aesthetic. Keep camera movements smooth and deliberate to match educational pacing.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "S1_1",
+        "image_prompt": "Vertical 9:16 shot inside a modern quantum optics research laboratory showcasing golden cryostat wiring and precision laser optics equipment under glowing blue ambient light. The foreground features matte metallic cabling leading to a central vacuum chamber, midground displays aligned optical mirrors on an optical bench table, and the background shows a softly blurred cleanroom wall. Simple even explanatory lighting illuminates the metallic surfaces with restrained color palettes. Exact visible subject includes intricate coiled gold wires and optical mounts."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "S1_2",
+        "image_prompt": "Vertical 9:16 macro view of a high-precision laser focal lens pointing directly into a transparent vacuum glass cell designed for trapping atomic particles. Foreground shows the polished glass edge of the optical lens, midground highlights a concentrated beam of light focusing at a single microscopic point inside the cell, and background reveals a dark matte laboratory enclosure. Simple even lighting casts minimal shadows, maintaining matte surfaces and a restrained blue and silver palette throughout the vertical frame."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "S2_1",
+        "image_prompt": "Vertical 9:16 isometric educational diagram of an optical lattice light grid trapping floating glowing Strontium atoms suspended securely within focused laser tweezers. Foreground features intersecting golden laser beams forming a geometric matrix, midground displays tiny luminous spherical atoms positioned neatly at intersection nodes, and background is a clean solid dark matte surface. Lighting is uniform and explanatory with matte materials and a restrained palette of gold, blue, and charcoal."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "S2_2",
+        "image_prompt": "Vertical 9:16 microscopic educational view showing a high-magnification fluorescence display screen rendering over one hundred individual bright glowing neutral atoms aligned perfectly in a clean two-dimensional matrix. Foreground contains the sharp focal plane of glowing atomic points, midground presents the organized grid structure, and background consists of a dark matte scientific interface grid without any text or labels. Even illumination highlights each atom clearly against a uniform dark matte background."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "S3_1",
+        "image_prompt": "Vertical 9:16 educational conceptual 3D diagram comparing radiofrequency wave control on superconducting chips with ultra-fast optical laser beam pulsing an atomic energy state. Foreground shows a wavy blue radiofrequency sine wave transitioning into a sharp straight laser ray, midground displays a stylized atomic state model, and background is a clean matte dark grey panel. Lighting is even and educational, utilizing matte surfaces and a restrained color palette of blue and amber."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "S3_2",
+        "image_prompt": "Vertical 9:16 grounded 3D illustrative scene depicting a physicist adjusting precision laser mirrors and beamsplitters on a massive optical bench table inside a cleanroom laboratory. Foreground features an adjustable mirror mount reflecting a thin red laser beam, midground shows the researcher's hands making fine calibrations, and background displays organized optical hardware racks under even diffused overhead lighting. Palette is restrained with matte metallic surfaces and clean compositional geometry."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "S4_1",
+        "image_prompt": "Vertical 9:16 isometric educational graph showing experimental quantum fidelity data points fitting precisely onto a smooth theoretical curve line. Foreground features plotted scatter points aligning with a glowing blue curve, midground shows the coordinate grid axes without any numbers or letters, and background is a solid matte dark blue plane. Lighting is flat and explanatory, emphasizing clean matte lines, precise geometric shapes, and a restrained color palette."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "S4_2",
+        "image_prompt": "Vertical 9:16 futuristic conceptual 3D rendering of a scalable fault-tolerant quantum processor node coupled with precision atomic clock structures. Foreground features an intricate gold-plated quantum processor chip layout, midground displays interconnecting optical waveguides and atomic reference units, and background reveals a dark matte structured enclosure. Lighting is even and technical, utilizing matte metallic finishes and a restrained palette of gold and cool blue."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "S5_1",
+        "image_prompt": "Vertical 9:16 clean graphic rendering displaying a research pre-print document layout page structure with abstract sections and structured paragraph blocks. Foreground features horizontal placeholder lines representing text blocks without legible characters, midground shows document margin alignments, and background is a uniform matte off-white paper texture. Lighting is bright, even, and shadowless, maintaining a restrained monochrome and muted blue palette suited for an educational preview."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "S5_2",
+        "image_prompt": "Vertical 9:16 wide shot showing vibrant blue and green laser beams glowing across an entire state-of-the-art quantum physics optical table setup. Foreground displays the edge of a heavy stainless steel optical breadboard, midground features complex arrays of lenses, mirrors, and prisms guiding parallel light rays, and background shows clean laboratory walls under soft ambient illumination. Lighting is even and explanatory, utilizing matte metallic surfaces and a restrained scientific color palette."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
