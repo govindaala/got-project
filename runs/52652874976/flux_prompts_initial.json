@@ -1,0 +1,99 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare.",
+    "continuity_guide": "Maintain a consistent visual language featuring matte surfaces, restrained color palettes of slate gray, soft teal, and muted white, with clear 3D isometric and cutaway perspectives for biological and material structures, framed strictly in vertical 9:16.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_1",
+        "image_prompt": "A modern biotech laboratory showing scientists working on advanced computer terminals displaying interactive 3D protein models. Vertical 9:16 framing with a medium shot and eye-level camera viewpoint. The foreground features a clean laboratory workbench, the midground displays researchers and glowing screen graphics, and the background consists of soft-focus modular laboratory shelving. Simple even explanatory lighting illuminates the scene uniformly. Matte surfaces and a restrained color palette of slate gray and muted teal are used throughout without any text or labels."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_2",
+        "image_prompt": "An illustrative 3D graphic showing de novo designed protein structures interacting precisely with metal oxide particles. Vertical 9:16 framing with a close-up shot and centered camera viewpoint. The foreground features intricate amino acid chains, the midground shows metal oxide crystal formations, and the background is a clean neutral solid plane. Simple even explanatory lighting provides clear visibility of molecular interactions. Matte surfaces and a restrained color palette of soft teal and slate gray define the scene without any text or numbers."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_1",
+        "image_prompt": "University campus building exterior architectural facade representing academic scientific research facilities. Vertical 9:16 framing with a wide shot and low-angle camera viewpoint. The foreground features a paved walkway, the midground displays modern glass and brick architecture, and the background shows a clear pale sky. Simple even daylight provides balanced illumination across all structures. Matte architectural surfaces and a restrained palette of muted gray and warm brick tones are utilized without any text or watermarks."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_2",
+        "image_prompt": "Close-up animation of engineered protein surface interfaces guiding the crystal nucleation of metal oxides. Vertical 9:16 framing with a macro shot and direct overhead camera viewpoint. The foreground highlights folded peptide backbones, the midground shows growing mineral lattice grids, and the background remains a neutral matte plane. Simple even explanatory lighting highlights structural contours. Matte surfaces and a restrained color palette of soft blue and gray tones are applied without any labels or UI."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_1",
+        "image_prompt": "Natural mineral formations and biomineralization samples neatly arranged inside a laboratory specimen tray. Vertical 9:16 framing with a medium close-up shot and high-angle camera viewpoint. The foreground shows textured mineral crystals, the midground displays the matte tray compartments, and the background is a clean laboratory bench surface. Simple even overhead lighting illuminates the specimen textures uniformly. Matte surfaces and an earth-toned restrained palette maintain scientific clarity without any text or borders."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_2",
+        "image_prompt": "Futuristic hybrid materials and synthetic nanostructures displayed under clean laboratory lighting. Vertical 9:16 framing with a close-up shot and centered camera viewpoint. The foreground features interconnected nanoscale lattices, the midground shows structured hybrid polymers, and the background is a neutral matte backdrop. Simple even explanatory lighting ensures clarity on all geometric facets. Matte surfaces and a restrained color palette of slate gray and pale teal are used without any text or icons."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_1",
+        "image_prompt": "Microscopic view of hematite crystal structures growing directly under engineered protein templates. Vertical 9:16 framing with a macro shot and direct perspective camera viewpoint. The foreground shows branching crystal needles, the midground reveals supporting protein scaffolds, and the background consists of a uniform matte field. Simple even explanatory lighting illuminates the crystalline facets clearly. Matte surfaces and a restrained palette of muted red and gray tones are applied without any labels or numbers."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_2",
+        "image_prompt": "Comparison animation shifting from a magnetite formation pathway to an engineered hematite pathway. Vertical 9:16 framing with a split composition and eye-level camera viewpoint. The foreground shows transitioning molecular geometry, the midground displays comparative crystal lattices, and the background is a clean neutral matte plane. Simple even explanatory lighting ensures equal visibility across both pathways. Matte surfaces and a restrained color palette of slate gray and soft red maintain visual balance without any text."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_1",
+        "image_prompt": "Zinc oxide nucleation sites illustrated clearly on an engineered protein scaffold blueprint graphic. Vertical 9:16 framing with an isometric diagrammatic shot and angled camera viewpoint. The foreground highlights targeted binding pockets, the midground shows the overarching protein backbone, and the background is a solid clean plane. Simple even explanatory lighting provides high contrast without harsh shadows. Matte surfaces and a restrained color palette of muted blue and gray are used without any text or legends."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_2",
+        "image_prompt": "Comparative educational illustration showing inactive control peptides versus active de novo proteins driving mineralization. Vertical 9:16 framing with a side-by-side comparative shot and eye-level camera viewpoint. The foreground presents static control chains, the midground shows active mineral deposition, and the background is a neutral matte backdrop. Simple even explanatory lighting illuminates both experimental conditions equally. Matte surfaces and a restrained color palette of slate and teal define the scene without any text."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_1",
+        "image_prompt": "Cryo-electron microscopy style educational micrograph showing engineered hollow protein nanocages. Vertical 9:16 framing with a close-up shot and centered camera viewpoint. The foreground features spherical protein cages, the midground shows internal cavity structures, and the background is a uniform matte field. Simple even explanatory lighting provides clear structural outlines. Matte surfaces and a restrained monochromatic gray palette are utilized without any text, labels, or scales."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_2",
+        "image_prompt": "Detailed 3D atomic density visualization inside a protein cavity showing growing mineral atoms. Vertical 9:16 framing with a cutaway macro shot and internal camera viewpoint. The foreground displays cavity interior walls, the midground reveals densely packed mineral atoms, and the background consists of adjacent protein structural elements. Simple even explanatory lighting illuminates the internal space evenly. Matte surfaces and a restrained color palette of soft teal and gray are used without any text."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_1",
+        "image_prompt": "Electrostatic field lines and molecular interaction diagram displayed on a computer screen graphic. Vertical 9:16 framing with a medium shot and eye-level camera viewpoint. The foreground shows monitor frame edges, the midground displays vector field lines around protein molecules, and the background is a dark matte studio setting. Simple even explanatory lighting illuminates the screen graphic clearly. Matte surfaces and a restrained color palette of blue and gray are applied without any text or UI elements."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_2",
+        "image_prompt": "Animation depicting water molecules and metal ions ordering systematically around protein amino acid chains. Vertical 9:16 framing with a close-up shot and dynamic centered camera viewpoint. The foreground shows organized solvent spheres, the midground displays the central peptide backbone, and the background remains a neutral matte space. Simple even explanatory lighting highlights individual molecular spheres. Matte surfaces and a restrained color palette of soft blue and gray tones define the animation without any text."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_1",
+        "image_prompt": "Futuristic cleanroom manufacturing facility producing next-generation programmable smart nanomaterials. Vertical 9:16 framing with a wide shot and low-angle camera viewpoint. The foreground shows automated assembly equipment, the midground displays precision synthesis reactors, and the background features modular cleanroom walls. Simple even overhead lighting illuminates the entire facility uniformly. Matte surfaces and a restrained color palette of white and muted teal are used without any text or logos."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s8_2",
+        "image_prompt": "Interactive touchscreen interface showing customizable material parameters and 3D molecular structures. Vertical 9:16 framing with a medium shot and straight-on camera viewpoint. The foreground features a sleek glass display surface, the midground shows rotatable material lattices, and the background is a softly lit laboratory interior. Simple even screen lighting provides clear visibility of all structural diagrams. Matte surfaces and a restrained palette of slate gray and soft blue are applied without any text or buttons."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "s9_1",
+        "image_prompt": "Conceptual graphic blending DNA double helix strands with metallic crystalline lattice grids. Vertical 9:16 framing with a close-up shot and centered camera viewpoint. The foreground highlights twisting genetic strands, the midground merges into structured metallic grids, and the background is a clean neutral matte plane. Simple even explanatory lighting illuminates both biological and inorganic elements equally. Matte surfaces and a restrained palette of slate gray and muted teal maintain scientific focus without any text."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "s9_2",
+        "image_prompt": "Montage of glowing high-tech molecular structures set against a futuristic educational backdrop. Vertical 9:16 framing with a wide shot and eye-level camera viewpoint. The foreground features complex protein complexes, the midground shows interconnected inorganic networks, and the background consists of a uniform matte gradient. Simple even explanatory lighting provides balanced illumination across all structures. Matte surfaces and a restrained color palette of soft teal and slate gray complete the scene without any text or watermarks."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
