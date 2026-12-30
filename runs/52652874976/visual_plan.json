@@ -1,0 +1,522 @@
+{
+  "topic": "सिंथेटिक बायोलॉजी",
+  "title": "वैज्ञानिकों ने प्रोटीन से बनाई धातु और ऑक्साइड की नई संरचनाएँ",
+  "storyboard_metadata": {
+    "aspect_ratio": "9:16",
+    "total_duration_seconds": 65,
+    "target_platform": "Reels / Shorts"
+  },
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि वैज्ञानिक अब प्रयोगशाला में ऐसे नए प्रोटीन डिजाइन कर रहे हैं जो धातुओं और खनिजों के विकास को पूरी तरह नियंत्रित कर सकते?",
+      "article_screenshot_collage": [
+        "https://www.science.org/doi/10.1126/science.aef4193"
+      ],
+      "shots": [
+        {
+          "shot_id": "s1_1",
+          "script_text": "क्या आप जानते हैं कि वैज्ञानिक अब प्रयोगशाला में",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "A modern biotech laboratory with scientists working on advanced computers displaying 3D protein models.",
+          "search_queries": [
+            "modern biotech laboratory science",
+            "scientists working on protein models"
+          ],
+          "preferred_sources": [
+            "Science Magazine",
+            "University of Washington Lab"
+          ],
+          "fallback_queries": [
+            "molecular biology lab animation",
+            "laboratory research video"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "लैब में नया चमत्कार"
+        },
+        {
+          "shot_id": "s1_2",
+          "script_text": "ऐसे नए प्रोटीन डिजाइन कर रहे हैं जो धातुओं और खनिजों के विकास को पूरी तरह नियंत्रित कर सकते?",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "An illustrative 3D graphic showing de novo designed protein structures interacting with metal oxide particles.",
+          "search_queries": [
+            "de novo designed protein structure",
+            "protein metal interaction graphic"
+          ],
+          "preferred_sources": [
+            "Science Journal Figures"
+          ],
+          "fallback_queries": [
+            "protein structure 3d render",
+            "synthetic biology molecular graphic"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "प्रोटीन से धातु नियंत्रण"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "modern biotech laboratory science",
+      "alternate_search_queries": [
+        "scientists working on protein models"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में वाशिंगटन विश्वविद्यालय के शोधकर्ताओं ने एक अनूठी डिजाइन और स्क्रीनिंग तकनीक विकसित की है। इस विधि से ऐसे विशेष प्रोटीन इंटरफेस यानी सतहों की पहचान की गई है जो धातु ऑक्साइड के निर्माण का मार्गदर्शन करती हैं।",
+      "article_screenshot_collage": [
+        "https://www.science.org/doi/10.1126/science.aef4193"
+      ],
+      "shots": [
+        {
+          "shot_id": "s2_1",
+          "script_text": "हाल ही में वाशिंगटन विश्वविद्यालय के शोधकर्ताओं ने एक अनूठी डिजाइन और स्क्रीनिंग तकनीक विकसित की है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "University of Washington campus building exterior shot representing academic research.",
+          "search_queries": [
+            "University of Washington campus",
+            "research institute exterior"
+          ],
+          "preferred_sources": [
+            "University of Washington Media"
+          ],
+          "fallback_queries": [
+            "science research university building",
+            "modern university campus view"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "वाशिंगटन विश्वविद्यालय"
+        },
+        {
+          "shot_id": "s2_2",
+          "script_text": "इस विधि से ऐसे विशेष प्रोटीन इंटरफेस यानी सतहों की पहचान की गई है जो धातु ऑक्साइड के निर्माण का मार्गदर्शन करती हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Close-up animation of protein surface interfaces guiding crystal nucleation of metal oxides.",
+          "search_queries": [
+            "protein surface crystal nucleation",
+            "metal oxide formation animation"
+          ],
+          "preferred_sources": [
+            "Science Journal Supplementary Video"
+          ],
+          "fallback_queries": [
+            "molecular crystal growth simulation",
+            "protein interface animation"
+          ],
+          "motion": "Smooth pan",
+          "overlay_text": "विशेष प्रोटीन इंटरफेस"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "University of Washington campus",
+      "alternate_search_queries": [
+        "research institute exterior"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "प्राकृतिक जैविक प्रणालियों में आम तौर पर कुछ खास खनिज ही मिलते हैं लेकिन इस तकनीक से उन तकनीकी रूप से उपयोगी सामग्रियों का निर्माण भी संभव हो गया है जो प्रकृति में सीधे नहीं पाई जाती हैं।",
+      "article_screenshot_collage": [
+        "https://www.science.org/doi/10.1126/science.aef4193"
+      ],
+      "shots": [
+        {
+          "shot_id": "s3_1",
+          "script_text": "प्राकृतिक जैविक प्रणालियों में आम तौर पर कुछ खास खनिज ही मिलते हैं",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Natural mineral formations and biomineralization samples in a specimen tray.",
+          "search_queries": [
+            "natural mineral specimens",
+            "biomineralization samples"
+          ],
+          "preferred_sources": [
+            "Geology and Biology Archives"
+          ],
+          "fallback_queries": [
+            "natural crystals minerals",
+            "biological minerals closeup"
+          ],
+          "motion": "Static zoom",
+          "overlay_text": "प्राकृतिक खनिज"
+        },
+        {
+          "shot_id": "s3_2",
+          "script_text": "लेकिन इस तकनीक से उन तकनीकी रूप से उपयोगी सामग्रियों का निर्माण भी संभव हो गया है जो प्रकृति में सीधे नहीं पाई जाती हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Futuristic hybrid materials and synthetic nanostructures glowing under laboratory light.",
+          "search_queries": [
+            "advanced hybrid nanomaterials",
+            "synthetic material synthesis lab"
+          ],
+          "preferred_sources": [
+            "Advanced Materials Lab"
+          ],
+          "fallback_queries": [
+            "synthetic nanomaterials video",
+            "futuristic material science"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "अद्भुत हाइब्रिड सामग्री"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "natural mineral specimens",
+      "alternate_search_queries": [
+        "biomineralization samples"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "शोध के दौरान वैज्ञानिकों ने दो ऐसी प्रोटीन सतहों की पहचान की जो हेमेटाइट खनिज के विकास को बढ़ावा देती हैं। सामान्य परिस्थितियों में इन स्थितियों में आमतौर पर मैग्नेटाइट बनता है लेकिन नई प्रोटीन बनावट ने इसे बदल दिया।",
+      "article_screenshot_collage": [
+        "https://www.science.org/doi/10.1126/science.aef4193"
+      ],
+      "shots": [
+        {
+          "shot_id": "s4_1",
+          "script_text": "शोध के दौरान वैज्ञानिकों ने दो ऐसी प्रोटीन सतहों की पहचान की जो हेमेटाइट खनिज के विकास को बढ़ावा देती हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Microscopic view of hematite crystal structures growing under engineered protein templates.",
+          "search_queries": [
+            "hematite crystal growth microscope",
+            "protein templated hematite"
+          ],
+          "preferred_sources": [
+            "Science Magazine Figures"
+          ],
+          "fallback_queries": [
+            "iron oxide crystal structure",
+            "hematite mineral texture"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "हेमेटाइट खनिज विकास"
+        },
+        {
+          "shot_id": "s4_2",
+          "script_text": "सामान्य परिस्थितियों में इन स्थितियों में आमतौर पर मैग्नेटाइट बनता है लेकिन नई प्रोटीन बनावट ने इसे बदल दिया।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Comparison animation shifting from magnetite formation pathway to engineered hematite pathway.",
+          "search_queries": [
+            "magnetite vs hematite crystal formation",
+            "mineral phase transformation animation"
+          ],
+          "preferred_sources": [
+            "Science Journal Supplementary"
+          ],
+          "fallback_queries": [
+            "mineral crystal transition video",
+            "chemical phase change simulation"
+          ],
+          "motion": "Fast zoom",
+          "overlay_text": "मैग्नेटाइट से हेमेटाइट"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "hematite crystal growth microscope",
+      "alternate_search_queries": [
+        "protein templated hematite"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इसके अलावा शोधकर्ताओं ने तीन ऐसी अन्य सतहों को भी खोज, जो जिंक ऑक्साइड के न्यूक्लिएशन में मदद करती हैं। पारंपरिक पेप्टाइड और नियंत्रण प्रोटीन ऐसी परिस्थितियों में पूरी तरह अप्रभावी साबित होते हैं जहाँ ये नए डिजाइन किए गए प्रोटीन प्रभावी रूप से काम करते हैं।",
+      "article_screenshot_collage": [
+        "https://www.science.org/doi/10.1126/science.aef4193"
+      ],
+      "shots": [
+        {
+          "shot_id": "s5_1",
+          "script_text": "इसके अलावा शोधकर्ताओं ने तीन ऐसी अन्य सतहों को भी खोज, जो जिंक ऑक्साइड के न्यूक्लिएशन में मदद करती हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Zinc oxide nucleation sites illustrated on a engineered protein scaffold blueprint.",
+          "search_queries": [
+            "zinc oxide nucleation protein scaffold",
+            "zno crystal growth template"
+          ],
+          "preferred_sources": [
+            "Science Journal Figures"
+          ],
+          "fallback_queries": [
+            "zinc oxide nanostructure render",
+            "protein scaffolding graphic"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "जिंक ऑक्साइड न्यूक्लिएशन"
+        },
+        {
+          "shot_id": "s5_2",
+          "script_text": "पारंपरिक पेप्टाइड और नियंत्रण प्रोटीन ऐसी परिस्थितियों में पूरी तरह अप्रभावी साबित होते हैं जहाँ ये नए डिजाइन किए गए प्रोटीन प्रभावी रूप से काम करते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Comparative split-screen showing inactive control peptides versus active de novo proteins driving mineralization.",
+          "search_queries": [
+            "active vs inactive protein binding comparison",
+            "peptide performance lab test animation"
+          ],
+          "preferred_sources": [
+            "Science Journal Supplementary"
+          ],
+          "fallback_queries": [
+            "protein efficacy comparison video",
+            "biochemical assay animation"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "नए डिजाइन किए गए प्रोटीन"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "zinc oxide nucleation protein scaffold",
+      "alternate_search_queries": [
+        "zno crystal growth template"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "क्रायोइलेक्ट्रॉन माइक्रोस्कोपी विश्लेषण से यह भी पता चला कि एक डिजाइन किए गए नैनोकैज के अंदरूनी हिस्सों में जिंक ऑक्साइड के न्यूक्लिएशन इंटरफेस मौजूद थे। इन आंतरिक गुहाओं के ठीक बगल में बढ़ती हुई जिंक ऑक्साइड जैसी परमाणु घनत्व साफ दिखाई दी।",
+      "article_screenshot_collage": [
+        "https://www.science.org/doi/10.1126/science.aef4193"
+      ],
+      "shots": [
+        {
+          "shot_id": "s6_1",
+          "script_text": "क्रायोइलेक्ट्रॉन माइक्रोस्कोपी विश्लेषण से यह भी पता चला कि एक डिजाइन किए गए नैनोकैज के अंदरूनी हिस्सों में जिंक ऑक्साइड के न्यूक्लिएशन इंटरफेस मौजूद थे।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Cryo-electron microscopy (Cryo-EM) micrograph showing engineered protein nanocages.",
+          "search_queries": [
+            "cryo-em protein nanocage micrograph",
+            "electron microscopy protein structure"
+          ],
+          "preferred_sources": [
+            "Science Magazine Cryo-EM Data"
+          ],
+          "fallback_queries": [
+            "cryo electron microscopy image",
+            "protein nanocage 3d view"
+          ],
+          "motion": "Slow pan",
+          "overlay_text": "क्रायो-ईएम विश्लेषण"
+        },
+        {
+          "shot_id": "s6_2",
+          "script_text": "इन आंतरिक गुहाओं के ठीक बगल में बढ़ती हुई जिंक ऑक्साइड जैसी परमाणु घनत्व साफ दिखाई दी।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Detailed 3D atomic density visualization inside a protein cavity showing growing mineral atoms.",
+          "search_queries": [
+            "atomic density protein cavity animation",
+            "nanocage interior mineral growth"
+          ],
+          "preferred_sources": [
+            "Science Journal Supplementary Video"
+          ],
+          "fallback_queries": [
+            "atomic level crystallization video",
+            "protein cavity molecular render"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "परमाणु घनत्व स्पष्ट"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "cryo-em protein nanocage micrograph",
+      "alternate_search_queries": [
+        "electron microscopy protein structure"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "वैज्ञानिकों की परिकल्पना यह है कि ये डिजाइन किए गए प्रोटीन केवल इलेक्ट्रोस्टैटिक्स यानी स्थिर वैद्युत बल से परे अन्य तरीकों से खनिजों का निर्माण करते हैं। संभवतः ये प्रोटीन आयनों और पानी के अणुओं को एक निश्चित क्रम में व्यवस्थित करके खनिजकरण को दिशा देते हैं।",
+      "article_screenshot_collage": [
+        "https://www.science.org/doi/10.1126/science.aef4193"
+      ],
+      "shots": [
+        {
+          "shot_id": "s7_1",
+          "script_text": "वैज्ञानिकों की परिकल्पना यह है कि ये डिजाइन किए गए प्रोटीन केवल इलेक्ट्रोस्टैटिक्स यानी स्थिर वैद्युत बल से परे अन्य तरीकों से खनिजों का निर्माण करते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Electrostatic field lines and molecular interaction diagram on a computer screen.",
+          "search_queries": [
+            "protein electrostatic interaction diagram",
+            "molecular force field visualization"
+          ],
+          "preferred_sources": [
+            "Bioinformatics Research Portal"
+          ],
+          "fallback_queries": [
+            "electrostatic charges molecular model",
+            "protein binding forces graphic"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "स्थिर वैद्युत बल से परे"
+        },
+        {
+          "shot_id": "s7_2",
+          "script_text": "संभवतः ये प्रोटीन आयनों और पानी के अणुओं को एक निश्चित क्रम में व्यवस्थित करके खनिजकरण को दिशा देते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Animation depicting water molecules and metal ions ordering systematically around protein amino acid chains.",
+          "search_queries": [
+            "water molecules and ions ordering animation",
+            "protein guided mineralization simulation"
+          ],
+          "preferred_sources": [
+            "Science Journal Supplementary"
+          ],
+          "fallback_queries": [
+            "ion ordering molecular dynamics",
+            "solvent molecule arrangement animation"
+          ],
+          "motion": "Smooth zoom",
+          "overlay_text": "आयन और पानी का क्रम"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "protein electrostatic interaction diagram",
+      "alternate_search_queries": [
+        "molecular force field visualization"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "इस महत्वपूर्ण सफलता से भविष्य में ऐसे हाइब्रिड सामग्रियां तैयार की जा सकेंगी जिनकी संरचना और कार्यक्षमता को वैज्ञानिक अपनी जरूरत के अनुसार पूरी तरह ट्यून कर सकेंगे।",
+      "article_screenshot_collage": [
+        "https://www.science.org/doi/10.1126/science.aef4193"
+      ],
+      "shots": [
+        {
+          "shot_id": "s8_1",
+          "script_text": "इस महत्वपूर्ण सफलता से भविष्य में ऐसे हाइब्रिड सामग्रियां तैयार की जा सकेंगी",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Futuristic manufacturing facility producing next-generation programmable smart nanomaterials.",
+          "search_queries": [
+            "future hybrid material manufacturing",
+            "smart nanomaterial production lab"
+          ],
+          "preferred_sources": [
+            "Advanced Technology Showcase"
+          ],
+          "fallback_queries": [
+            "future material engineering video",
+            "advanced nanotechnology lab"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "भविष्य की हाइब्रिड सामग्रियां"
+        },
+        {
+          "shot_id": "s8_2",
+          "script_text": "जिनकी संरचना और कार्यक्षमता को वैज्ञानिक अपनी जरूरत के अनुसार पूरी तरह ट्यून कर सकेंगे।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Interactive touchscreen interface showing customizable material parameters and structures.",
+          "search_queries": [
+            "customizable material science interface",
+            "programmable matter dashboard"
+          ],
+          "preferred_sources": [
+            "Materials Science UI"
+          ],
+          "fallback_queries": [
+            "scientific control panel graphic",
+            "material tuning software interface"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "मनचाही संरचना और ट्यूनिंग"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "future hybrid material manufacturing",
+      "alternate_search_queries": [
+        "smart nanomaterial production lab"
+      ]
+    },
+    {
+      "scene_no": 9,
+      "narration_excerpt": "यह तकनीक सामग्री विज्ञान और जीवविज्ञान के मेल से भविष्य के तकनीकी विकास में एक नया मील का पत्थर साबित हो सकती है।",
+      "article_screenshot_collage": [
+        "https://www.science.org/doi/10.1126/science.aef4193"
+      ],
+      "shots": [
+        {
+          "shot_id": "s9_1",
+          "script_text": "यह तकनीक सामग्री विज्ञान और जीवविज्ञान के मेल से",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A conceptual graphic blending DNA strands with metallic crystalline lattice grids.",
+          "search_queries": [
+            "materials science and biology convergence",
+            "dna and crystal lattice graphic"
+          ],
+          "preferred_sources": [
+            "Synthetic Biology Visuals"
+          ],
+          "fallback_queries": [
+            "biotechnology and physics concept art",
+            "molecular biology intersection graphic"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "विज्ञान का अनूठा मेल"
+        },
+        {
+          "shot_id": "s9_2",
+          "script_text": "भविष्य के तकनीकी विकास में एक नया मील का पत्थर साबित हो सकती है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Cinematic montage of glowing high-tech molecular structures against a futuristic backdrop with science branding.",
+          "search_queries": [
+            "futuristic science milestone animation",
+            "advanced synthetic biology cinematic"
+          ],
+          "preferred_sources": [
+            "Science Reel Production"
+          ],
+          "fallback_queries": [
+            "futuristic technology background video",
+            "science breakthrough animation"
+          ],
+          "motion": "Fast zoom out",
+          "overlay_text": "एक नया मील का पत्थर"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "materials science and biology convergence",
+      "alternate_search_queries": [
+        "dna and crystal lattice graphic"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "de novo designed protein structure",
+    "University of Washington campus",
+    "natural mineral specimens",
+    "hematite crystal growth microscope",
+    "zinc oxide nucleation protein scaffold",
+    "cryo-em protein nanocage micrograph",
+    "protein electrostatic interaction diagram",
+    "customizable material science interface",
+    "materials science and biology convergence"
+  ],
+  "video_search_queries": [
+    "modern biotech laboratory science",
+    "protein surface crystal nucleation",
+    "advanced hybrid nanomaterials",
+    "magnetite vs hematite crystal formation",
+    "active vs inactive protein binding comparison",
+    "atomic density protein cavity animation",
+    "water molecules and ions ordering animation",
+    "future hybrid material manufacturing",
+    "futuristic science milestone animation"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
