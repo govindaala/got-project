@@ -1,0 +1,1562 @@
+{
+  "script": {
+    "topic": "forest-elephants-carbon-storage",
+    "title": "जंगलों में हाथियों के होने से कैसे बढ़ता है कार्बन का भंडार",
+    "narration": "क्या आपको पता है कि अफ्रीकी जंगलों में घूमने वाले विशाल हाथी हवा में मौजूद कार्बन को सोखकर धरती की सेहत सुधारने में बहुत बड़ा योगदान देते हैं? हाल ही में हुए एक वैज्ञानिक शोध में अंतरिक्ष से मिलने वाली लेजर डेटा यानी लाइट डिटेक्शन एंड रेंजिंग तकनीक और पारिस्थितिक मॉडलिंग का उपयोग करके यह चौंकाने वाला खुलासा किया गया है। शोध के अनुसार जिन जंगलों में हाथियों की आबादी अधिक होती है वे उन जंगलों की तुलना में काफी ज्यादा ऊपर जमीन पर यानी एबवग्राउंड कार्बन का भंडारण करते हैं जहाँ हाथी विलुप्त हो चुके हैं। इसके पीछे मुख्य वजह यह है कि हाथी अपने खानपान और बीजों के बिखराव के जरिए लंबे और घने पेड़ों के विकास को बढ़ावा देते हैं। वे चुनिंदा पौधे और पत्तियां खाते हैं जिससे जंगल की संरचना सदियों से ऐसी ढलती है कि वहां मजबूत और कार्बन रोकने वाले पेड़ ज्यादा टिक पाते हैं। हालांकि यह एक स्थापित पारिस्थितिक सिद्धांत है कि बड़े जानवर जंगल के प्राकृतिक संतुलन को बनाए रखते हैं लेकिन इस नए शोध से यह बात पुख्ता हो जाती है कि हाथियों की मौजूदगी पर्यावरण संतुलन के लिए कितनी जरूरी है। अगर जंगलों से हाथियों की संख्या लगातार कम होती गई तो इससे कार्बन सोखने की प्राकृतिक क्षमता पर बुरा असर पड़ सकता है। वैज्ञानिकों का मानना है कि जलवायु परिवर्तन से निपटने के लिए वन्यजीवों का संरक्षण भी उतना ही महत्वपूर्ण है जितना कि अन्य उपाय। इस तरह प्रकृति का यह विशाल जीव हमारे पर्यावरण को बचाने में एक अदृश्य रक्षक की तरह काम कर रहा है।",
+    "caption": "क्या हाथियों के होने से जंगलों में बढ़ता है कार्बन का भंडार? जानिए क्या कहता है नया विज्ञान शोध। वन संरक्षण और जलवायु संतुलन पर अपनी राय हमारे साथ साझा करें।",
+    "hashtags": [
+      "#ForestElephants",
+      "#CarbonStorage",
+      "#ClimateChange",
+      "#WildlifeConservation",
+      "#EarthScience",
+      "#ScienceNews"
+    ],
+    "seo_keywords": [
+      "forest elephants carbon storage",
+      "अफ्रीकी हाथी और जलवायु",
+      "जंगल और कार्बन चक्र",
+      "environmental science news",
+      "lidar forest research"
+    ],
+    "source_notes": "The research is based on a landscape-scale lidar study published in PNAS regarding African forest elephants and their impact on aboveground carbon storage in the Afrotropics.",
+    "source_urls": [
+      "https://www.pnas.org/doi/10.1073/pnas.2625344123"
+    ],
+    "visual_search_queries": [],
+    "science_branch_id": "interdisciplinary_emerging",
+    "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+    "science_subbranch": "जलवायु इंजीनियरिंग",
+    "model_used": "gemini-3.5-flash-lite",
+    "narration_word_count": 258,
+    "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "verdict": "The script is factually accurate, completely supported by the provided Exa research and research review, free of exaggeration, and well-written in coherent Hindi.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_recorded": true,
+    "visual_plan": {
+      "topic": "forest-elephants-carbon-storage",
+      "title": "जंगलों में हाथियों के होने से कैसे बढ़ता है कार्बन का भंडार",
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "क्या आपको पता है कि अफ्रीकी जंगलों में घूमने वाले विशाल हाथी हवा में मौजूद कार्बन को सोखकर धरती की सेहत सुधारने में बहुत बड़ा योगदान देते हैं?",
+          "article_screenshot_collage": [
+            "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46"
+          ],
+          "shots": [
+            {
+              "shot_id": "1",
+              "script_text": "क्या आपको पता है कि अफ्रीकी जंगलों में घूमने वाले विशाल हाथी",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "A majestic African forest elephant walking through a dense, green tropical rainforest canopy.",
+              "search_queries": [
+                "african forest elephant jungle",
+                "elephant walking rainforest",
+                "wild elephant tropical forest"
+              ],
+              "preferred_sources": [
+                "Pexels",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "elephant in dense jungle",
+                "wildlife forest footage"
+              ],
+              "motion": "Slow zoom in",
+              "overlay_text": "जंगलों के रक्षक हाथी",
+              "image_prompt": "An isometric 3D educational illustration depicting a massive African forest elephant walking slowly through a dense, vibrant tropical rainforest canopy, viewed from a straight-on vertical 9:16 angle. The foreground features detailed leafy undergrowth, the midground shows the majestic elephant with textured grey skin stepping over roots, and the background contains towering emerald green tree trunks. The lighting is soft and even daylight filtering through the canopy, casting subtle ambient occlusion shadows. The scene uses matte surfaces and a restrained, natural green and brown palette with no text or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "2",
+              "script_text": "हवा में मौजूद कार्बन को सोखकर धरती की सेहत सुधारने में बहुत बड़ा योगदान देते हैं?",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Sunlight filtering through massive green rainforest trees, representing carbon absorption and healthy earth.",
+              "search_queries": [
+                "sunlight through rainforest canopy",
+                "carbon absorbing green forest",
+                "healthy tropical tree canopy"
+              ],
+              "preferred_sources": [
+                "Unsplash",
+                "Pixabay"
+              ],
+              "fallback_queries": [
+                "forest sunlight beams",
+                "nature carbon cycle"
+              ],
+              "motion": "Pan upward",
+              "overlay_text": "धरती की सेहत और कार्बन",
+              "image_prompt": "A 3D educational diagram showing golden shafts of sunlight filtering down through massive green rainforest trees into the soil layers, illustrating carbon absorption and earth health. The camera angle is a vertical 9:16 low-angle shot looking upward through the dense foliage. The foreground displays translucent glowing carbon particle streams descending toward tree crowns, the midground features thick woody trunks, and the background fades into a soft atmospheric haze. The lighting is even, diffuse, and luminous, utilizing matte surface textures and a restrained palette of deep greens and warm ambers with no text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "african forest elephant jungle",
+          "alternate_search_queries": [
+            "elephant walking rainforest",
+            "wild elephant tropical forest"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "हाल ही में हुए एक वैज्ञानिक शोध में अंतरिक्ष से मिलने वाली लेजर डेटा यानी लाइट डिटेक्शन एंड रेंजिंग तकनीक और पारिस्थितिक मॉडलिंग का उपयोग करके यह चौंकाने वाला खुलासा किया गया है।",
+          "article_screenshot_collage": [
+            "https://images.unsplash.com/photo-1451187580459-43490279c0fa"
+          ],
+          "shots": [
+            {
+              "shot_id": "1",
+              "script_text": "हाल ही में हुए एक वैज्ञानिक शोध में अंतरिक्ष से मिलने वाली लेजर डेटा",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Animation of satellite scanning earth with laser beams (Lidar technology illustration, illustrative=true).",
+              "search_queries": [
+                "satellite lidar laser earth",
+                "space laser scanning forest",
+                "satellite technology animation"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Pond5"
+              ],
+              "fallback_queries": [
+                "satellite data scan",
+                "space earth laser"
+              ],
+              "motion": "Dynamic camera rotation",
+              "overlay_text": "अंतरिक्ष से लेजर डेटा (Lidar)",
+              "image_prompt": "An isometric educational diagram showing an orbiting satellite scanning a 3D digital model of a tropical rainforest with precise green laser beams, illustrating Lidar technology. The camera angle is a vertical 9:16 overhead perspective angled downward. The foreground features a minimalist technological grid plane, the midground displays fine laser lines intersecting with a detailed 3D canopy model, and the background is a clean solid dark slate blue. The lighting is even and flat with a technical studio glow, utilizing matte surfaces and a restrained blue, green, and white palette with no text or icons. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "2",
+              "script_text": "यानी लाइट डिटेक्शन एंड रेंजिंग तकनीक और पारिस्थितिक मॉडलिंग का उपयोग करके यह चौंकाने वाला खुलासा किया गया है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Scientific ecological modeling graphs and digital 3D forest mapping software interface on computer screen.",
+              "search_queries": [
+                "ecological modeling software screen",
+                "3D forest lidar mapping",
+                "scientific research data graph"
+              ],
+              "preferred_sources": [
+                "Unsplash",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "computer data analysis",
+                "scientific data visualization"
+              ],
+              "motion": "Subtle zoom",
+              "overlay_text": "पारिस्थितिक मॉडलिंग",
+              "image_prompt": "An isometric 3D educational diagram of scientific ecological modeling graphs and digital forest mapping software interfaces rendered as clean physical blocks on a clean desk. The camera angle is a vertical 9:16 medium shot looking straight at the models. The foreground features simplified analytical bar models, the midground shows a detailed topographic 3D forest terrain block, and the background is a neutral solid light gray. The lighting is even, shadowless studio illumination, employing matte surfaces and a restrained palette of cool grays, teals, and soft greens with no text, numbers, or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "satellite lidar laser earth",
+          "alternate_search_queries": [
+            "space laser scanning forest",
+            "satellite technology animation"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "शोध के अनुसार जिन जंगलों में हाथियों की आबादी अधिक होती है वे उन जंगलों की तुलना में काफी ज्यादा ऊपर जमीन पर यानी एबवग्राउंड कार्बन का भंडारण करते हैं जहाँ हाथी विलुप्त हो चुके हैं।",
+          "article_screenshot_collage": [
+            "https://www.pnas.org/doi/10.1073/pnas.2625344123"
+          ],
+          "shots": [
+            {
+              "shot_id": "1",
+              "script_text": "शोध के अनुसार जिन जंगलों में हाथियों की आबादी अधिक होती है",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Lush, dense tropical forest with healthy elephant herd roaming freely.",
+              "search_queries": [
+                "forest elephant population herd",
+                "dense tropical jungle wildlife",
+                "wild elephants in trees"
+              ],
+              "preferred_sources": [
+                "Unsplash",
+                "Pexels"
+              ],
+              "fallback_queries": [
+                "elephants in nature",
+                "wild forest herd"
+              ],
+              "motion": "Slow pan right",
+              "overlay_text": "अधिक हाथी, घना जंगल",
+              "image_prompt": "A grounded 3D illustrative scene depicting a lush, dense tropical rainforest ecosystem featuring a healthy herd of African forest elephants roaming freely among thick vegetation. The camera angle is a vertical 9:16 wide eye-level shot. The foreground has wide fern leaves, the midground highlights multiple elephants of varying sizes interacting calmly, and the background consists of a dense wall of tall jungle trees. The lighting is bright, even, overcast daylight, featuring matte surfaces and a restrained organic palette of deep forest greens and earthen browns with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "2",
+              "script_text": "वे उन जंगलों की तुलना में काफी ज्यादा ऊपर जमीन पर यानी एबवग्राउंड कार्बन का भंडारण करते हैं जहाँ हाथी विलुप्त हो चुके हैं।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Comparison graphic or split view showing thick carbon storage trees versus a degraded forest area (illustrative=true).",
+              "search_queries": [
+                "aboveground carbon storage forest",
+                "degraded forest vs dense forest",
+                "carbon storage tree comparison"
+              ],
+              "preferred_sources": [
+                "Shutterstock",
+                "Getty Images"
+              ],
+              "fallback_queries": [
+                "forest carbon comparison",
+                "tree carbon stock"
+              ],
+              "motion": "Ken Burns effect",
+              "overlay_text": "एबवग्राउंड कार्बन भंडारण",
+              "image_prompt": "An isometric educational comparison diagram split vertically into two distinct sections, contrasting a thick carbon-storage forest versus a degraded forest area lacking large fauna. The camera angle is a vertical 9:16 full-bleed view. The left side foreground and midground display ultra-dense, tall towering trees with voluminous canopies, while the right side shows sparse, thin, stunted vegetation. The lighting is even and balanced across both halves, using matte surfaces and a restrained contrasting palette of rich green versus muted ochre with no text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "forest elephant population herd",
+          "alternate_search_queries": [
+            "dense tropical jungle wildlife",
+            "wild elephants in trees"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "इसके पीछे मुख्य वजह यह है कि हाथी अपने खानपान और बीजों के बिखराव के जरिए लंबे और घने पेड़ों के विकास को बढ़ावा देते हैं।",
+          "article_screenshot_collage": [
+            "https://www.pnas.org/doi/10.1073/pnas.2625344123"
+          ],
+          "shots": [
+            {
+              "shot_id": "1",
+              "script_text": "इसके पीछे मुख्य वजह यह है कि हाथी अपने खानपान",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Close-up of a forest elephant feeding on branches and leaves in the wild.",
+              "search_queries": [
+                "elephant eating tree branches",
+                "forest elephant feeding behavior",
+                "wild elephant eating leaves"
+              ],
+              "preferred_sources": [
+                "Pexels",
+                "YouTube"
+              ],
+              "fallback_queries": [
+                "elephant eating plant",
+                "wildlife feeding action"
+              ],
+              "motion": "Zoom in",
+              "overlay_text": "खानपान और बीज प्रसार",
+              "image_prompt": "A close-up 3D illustrative scene of a single African forest elephant feeding on woody branches and green leaves in its natural habitat. The camera angle is a vertical 9:16 macro-focused medium shot. The foreground shows textured elephant trunk gripping detailed green foliage, the midground focuses on the elephant's eye and head profile, and the background is softly blurred tropical brush. The lighting is even, soft directional sunlight from the side, utilizing matte surfaces and a restrained natural earth-tone palette with no text or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "2",
+              "script_text": "और बीजों के बिखराव के जरिए लंबे और घने पेड़ों के विकास को बढ़ावा देते हैं।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Tall, towering ancient trees stretching up towards the bright sky in a pristine rainforest.",
+              "search_queries": [
+                "tall ancient rainforest trees",
+                "dense towering jungle trees",
+                "mature forest tree growth"
+              ],
+              "preferred_sources": [
+                "Unsplash",
+                "Pixabay"
+              ],
+              "fallback_queries": [
+                "giant trees forest",
+                "tall green trees"
+              ],
+              "motion": "Tilt up",
+              "overlay_text": "घने पेड़ों का विकास",
+              "image_prompt": "A grounded 3D illustrative scene showing tall, towering ancient trees stretching straight up toward a bright sky in a pristine rainforest. The camera angle is a vertical 9:16 extreme low angle tilting vertically upward. The foreground features massive textured tree buttress roots, the midground captures long vertical trunk columns rising upward, and the background shows the dense interlaced canopy against a soft pale sky. The lighting is even, ambient vertical daylight, employing matte surfaces and a restrained palette of woody browns and lush greens with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "elephant eating tree branches",
+          "alternate_search_queries": [
+            "forest elephant feeding behavior",
+            "wild elephant eating leaves"
+          ]
+        },
+        {
+          "scene_no": 5,
+          "narration_excerpt": "वे चुनिंदा पौधे और पत्तियां खाते हैं जिससे जंगल की संरचना सदियों से ऐसी ढलती है कि वहां मजबूत और कार्बन रोकने वाले पेड़ ज्यादा टिक पाते हैं।",
+          "article_screenshot_collage": [
+            "https://www.pnas.org/doi/10.1073/pnas.2625344123"
+          ],
+          "shots": [
+            {
+              "shot_id": "1",
+              "script_text": "वे चुनिंदा पौधे और पत्तियां खाते हैं जिससे जंगल की संरचना",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Detailed shot of wild tropical forest undergrowth and selective browsing plants.",
+              "search_queries": [
+                "tropical forest undergrowth plants",
+                "wild jungle foliage leaves",
+                "forest plant ecosystem"
+              ],
+              "preferred_sources": [
+                "Unsplash",
+                "Pexels"
+              ],
+              "fallback_queries": [
+                "green forest understory",
+                "tropical plant leaves"
+              ],
+              "motion": "Slow pan left",
+              "overlay_text": "चुनिंदा पौधे और पत्तियां",
+              "image_prompt": "A detailed 3D educational illustrative shot of wild tropical forest undergrowth featuring selective browsing plants and fallen twigs on the ground. The camera angle is a vertical 9:16 low angle close-up moving slowly forward. The foreground shows detailed broad-leafed plants and rich soil texture, the midground presents young saplings and woody stems, and the background fades into a dark green shaded jungle interior. The lighting is even, soft, diffused ground-level illumination, utilizing matte surfaces and a restrained palette of deep greens and dark browns with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "2",
+              "script_text": "सदियों से ऐसी ढलती है कि वहां मजबूत और कार्बन रोकने वाले पेड़ ज्यादा टिक पाते हैं।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Strong, thick tree trunks deeply rooted in rich rainforest soil, absorbing carbon effectively.",
+              "search_queries": [
+                "strong thick tree trunks forest",
+                "carbon sequestering trees",
+                "robust jungle tree roots"
+              ],
+              "preferred_sources": [
+                "Unsplash",
+                "Pixabay"
+              ],
+              "fallback_queries": [
+                "strong tree trunk nature",
+                "massive tree forest"
+              ],
+              "motion": "Slow zoom out",
+              "overlay_text": "मजबूत और कार्बन रोकने वाले पेड़",
+              "image_prompt": "A 3D educational cutaway cross-section showing strong, thick tree trunks deeply rooted in rich, multi-layered rainforest soil, absorbing carbon effectively. The camera angle is a vertical 9:16 split view showing aboveground trunks and underground root systems simultaneously. The foreground displays soil strata and root networks, the midground features massive woody tree bases, and the background is a clean neutral backdrop. The lighting is even and explanatory with soft studio contrast, utilizing matte surfaces and a restrained palette of earthy browns and natural greens with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "tropical forest undergrowth plants",
+          "alternate_search_queries": [
+            "wild jungle foliage leaves",
+            "forest plant ecosystem"
+          ]
+        },
+        {
+          "scene_no": 6,
+          "narration_excerpt": "हालांकि यह एक स्थापित पारिस्थितिक सिद्धांत है कि बड़े जानवर जंगल के प्राकृतिक संतुलन को बनाए रखते हैं लेकिन इस नए शोध से यह बात पुख्ता हो जाती है कि हाथियों की मौजूदगी पर्यावरण संतुलन के लिए कितनी जरूरी है।",
+          "article_screenshot_collage": [
+            "https://www.pnas.org/doi/10.1073/pnas.2625344123"
+          ],
+          "shots": [
+            {
+              "shot_id": "1",
+              "script_text": "हालांकि यह एक स्थापित पारिस्थितिक सिद्धांत है कि बड़े जानवर जंगल के प्राकृतिक संतुलन को बनाए रखते हैं",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "A large forest elephant resting peacefully amidst lush green tropical ecosystem.",
+              "search_queries": [
+                "large animal ecosystem balance",
+                "forest elephant natural habitat",
+                "wildlife ecological balance"
+              ],
+              "preferred_sources": [
+                "Pexels",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "elephant in wild nature",
+                "wildlife ecosystem footage"
+              ],
+              "motion": "Subtle zoom in",
+              "overlay_text": "पारिस्थितिक संतुलन",
+              "image_prompt": "A grounded 3D illustrative scene of a single large forest elephant resting peacefully amidst a lush green tropical ecosystem. The camera angle is a vertical 9:16 medium-wide stable shot. The foreground features soft green moss and tropical ferns, the midground shows the large adult elephant resting in a calm posture, and the background consists of tranquil rainforest greenery. The lighting is even, gentle ambient sunlight filtering through high branches, using matte surfaces and a restrained peaceful natural palette with no text or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "2",
+              "script_text": "लेकिन इस नए शोध से यह बात पुख्ता हो जाती है कि हाथियों की मौजूदगी पर्यावरण संतुलन के लिए कितनी जरूरी है।",
+              "duration_seconds": 5.0,
+              "asset_type": "image",
+              "visual_description": "Scientific research document excerpt highlighting elephant presence and environmental importance (illustrative=true).",
+              "search_queries": [
+                "scientific research document paper",
+                "pnas scientific journal page",
+                "ecological research study report"
+              ],
+              "preferred_sources": [
+                "Unsplash",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "scientific study report",
+                "research paper document"
+              ],
+              "motion": "Pan down",
+              "overlay_text": "पर्यावरण संतुलन के लिए जरूरी",
+              "image_prompt": "An isometric 3D educational infographic graphic featuring a stylized environmental research document symbol with subtle ecological balance indicator nodes, highlighting elephant presence. The camera angle is a vertical 9:16 centered top-down isometric view. The foreground features minimal data platform bases, the midground presents clean geometric paper and ecological emblem shapes, and the background is a solid muted slate gray. The lighting is flat and even without harsh shadows, utilizing matte surfaces and a restrained professional palette of greens and grays with no text or letters. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "large animal ecosystem balance",
+          "alternate_search_queries": [
+            "forest elephant natural habitat",
+            "wildlife ecological balance"
+          ]
+        },
+        {
+          "scene_no": 7,
+          "narration_excerpt": "अगर जंगलों से हाथियों की संख्या लगातार कम होती गई तो इससे कार्बन सोखने की प्राकृतिक क्षमता पर बुरा असर पड़ सकता है।",
+          "article_screenshot_collage": [
+            "https://www.pnas.org/doi/10.1073/pnas.2625344123"
+          ],
+          "shots": [
+            {
+              "shot_id": "1",
+              "script_text": "अगर जंगलों से हाथियों की संख्या लगातार कम होती गई",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "An elephant walking away into a misty, distant rainforest horizon.",
+              "search_queries": [
+                "elephant walking away misty forest",
+                "wildlife decline concept video",
+                "elephant disappearing into mist"
+              ],
+              "preferred_sources": [
+                "Pexels",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "elephant in mist forest",
+                "wildlife fading away"
+              ],
+              "motion": "Slow zoom out",
+              "overlay_text": "हाथियों की घटती संख्या",
+              "image_prompt": "A grounded 3D illustrative scene depicting a solitary elephant walking away into a misty, distant rainforest horizon. The camera angle is a vertical 9:16 wide perspective shot. The foreground shows sparse forest floor vegetation, the midground features the small receding silhouette of the elephant moving down a path, and the background fades into a soft pale atmospheric fog and distant tree lines. The lighting is even, overcast, and muted, using matte surfaces and a restrained desaturated green and gray palette with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "2",
+              "script_text": "तो इससे कार्बन सोखने की प्राकृतिक क्षमता पर बुरा असर पड़ सकता है.",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Deforested or vulnerable forest area showing environmental climate degradation (illustrative=true).",
+              "search_queries": [
+                "degraded forest climate impact",
+                "carbon storage loss concept",
+                "vulnerable forest ecosystem"
+              ],
+              "preferred_sources": [
+                "Unsplash",
+                "Pixabay"
+              ],
+              "fallback_queries": [
+                "damaged forest environment",
+                "climate change impact nature"
+              ],
+              "motion": "Pan right",
+              "overlay_text": "कम होती कार्बन सोखने की क्षमता",
+              "image_prompt": "An isometric 3D educational diagram illustrating a vulnerable, thinning forest area experiencing environmental climate degradation and reduced canopy cover. The camera angle is a vertical 9:16 high-angle overview. The foreground shows dry, sparse soil patches and withered vegetation, the midground displays scattered thin trees with reduced foliage, and the background is a solid neutral muted backdrop. The lighting is flat, even, and diffuse, utilizing matte surfaces and a restrained palette of muted browns, dull greens, and grays with no text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "elephant walking away misty forest",
+          "alternate_search_queries": [
+            "wildlife decline concept video",
+            "elephant disappearing into mist"
+          ]
+        },
+        {
+          "scene_no": 8,
+          "narration_excerpt": "वैज्ञानिकों का मानना है कि जलवायु परिवर्तन से निपटने के लिए वन्यजीवों का संरक्षण भी उतना ही महत्वपूर्ण है जितना कि अन्य उपाय।",
+          "article_screenshot_collage": [
+            "https://www.pnas.org/doi/10.1073/pnas.2625344123"
+          ],
+          "shots": [
+            {
+              "shot_id": "1",
+              "script_text": "वैज्ञानिकों का मानना है कि जलवायु परिवर्तन से निपटने के लिए",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Scientists working in forest research or reviewing ecological climate data outdoors.",
+              "search_queries": [
+                "scientists working in rainforest",
+                "ecology researchers outdoor study",
+                "climate scientists field work"
+              ],
+              "preferred_sources": [
+                "Unsplash",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "researchers in jungle",
+                "scientists outdoors"
+              ],
+              "motion": "Subtle pan left",
+              "overlay_text": "जलवायु परिवर्तन से मुकाबला",
+              "image_prompt": "A grounded 3D illustrative scene showing stylized environmental scientists working outdoors in a lush forest research setting, reviewing ecological climate data models on a matte tablet. The camera angle is a vertical 9:16 medium eye-level shot. The foreground features clean minimalist field equipment and large leaves, the midground shows two simplified researcher figures in neutral field gear, and the background is a dense green jungle wall. The lighting is even, natural daylight, employing matte surfaces and a restrained professional palette with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "2",
+              "script_text": "वन्यजीवों का संरक्षण भी उतना ही महत्वपूर्ण है जितना कि अन्य उपाय।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "A close-up shot of a healthy forest elephant looking directly towards the camera in peaceful surroundings.",
+              "search_queries": [
+                "wildlife conservation elephant close up",
+                "protected wild elephant portrait",
+                "forest elephant looking at camera"
+              ],
+              "preferred_sources": [
+                "Pexels",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "elephant close up portrait",
+                "wildlife protection animal"
+              ],
+              "motion": "Zoom in",
+              "overlay_text": "वन्यजीव संरक्षण",
+              "image_prompt": "A close-up 3D illustrative shot of a healthy forest elephant looking directly forward with calm, intelligent features in a peaceful jungle clearing. The camera angle is a vertical 9:16 tight medium portrait shot. The foreground highlights the textured skin of the elephant's head and ears, the midground frames its gentle eyes, and the background consists of out-of-focus soft green foliage. The lighting is even, soft front-facing ambient illumination, utilizing matte surfaces and a restrained natural color palette with no text or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "scientists working in rainforest",
+          "alternate_search_queries": [
+            "ecology researchers outdoor study",
+            "climate scientists field work"
+          ]
+        },
+        {
+          "scene_no": 9,
+          "narration_excerpt": "इस तरह प्रकृति का यह विशाल जीव हमारे पर्यावरण को बचाने में एक अदृश्य रक्षक की तरह काम कर रहा है।",
+          "article_screenshot_collage": [
+            "https://www.pnas.org/doi/10.1073/pnas.2625344123"
+          ],
+          "shots": [
+            {
+              "shot_id": "1",
+              "script_text": "इस तरह प्रकृति का यह विशाल जीव हमारे पर्यावरण को बचाने में",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "An imposing forest elephant moving gracefully through tall sunlit trees in the wild.",
+              "search_queries": [
+                "majestic forest elephant sunbeams",
+                "giant wildlife in sunny jungle",
+                "forest elephant majestic movement"
+              ],
+              "preferred_sources": [
+                "Pexels",
+                "Shutterstock"
+              ],
+              "fallback_queries": [
+                "majestic elephant sun forest",
+                "wild elephant sun rays"
+              ],
+              "motion": "Slow pan right",
+              "overlay_text": "प्रकृति का विशाल जीव",
+              "image_prompt": "A grounded 3D illustrative scene of an imposing forest elephant moving gracefully through tall, sunlit ancient trees in the wild. The camera angle is a vertical 9:16 dynamic tracking shot. The foreground displays passing leafy fronds, the midground features the powerful walking elephant captured mid-stride, and the background shows vertical pillars of tall tree trunks. The lighting is even and golden with a soft volumetric glow, utilizing matte surfaces and a restrained palette of deep greens and warm ochres with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "2",
+              "script_text": "एक अदृश्य रक्षक की तरह काम कर रहा है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Cinematic wide shot of a dense green tropical jungle glowing under soft, beautiful twilight sun rays.",
+              "search_queries": [
+                "cinematic green jungle sun rays",
+                "magical rainforest twilight view",
+                "beautiful nature guardian forest"
+              ],
+              "preferred_sources": [
+                "Unsplash",
+                "Pixabay"
+              ],
+              "fallback_queries": [
+                "magical forest lighting",
+                "sunlit green canopy"
+              ],
+              "motion": "Zoom out slowly",
+              "overlay_text": "अदृश्य रक्षक",
+              "image_prompt": "A wide 3D illustrative scene of a dense green tropical jungle glowing under soft, beautiful twilight sun rays, symbolizing a protected natural sanctuary. The camera angle is a vertical 9:16 wide establishing shot looking up slightly. The foreground features rich tangled undergrowth, the midground shows layered rolling canopies of massive trees, and the background transitions into a soft glowing twilight sky. The lighting is even, diffuse, and peaceful, employing matte surfaces and a restrained twilight palette of deep teal, violet, and warm gold with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "majestic forest elephant sunbeams",
+          "alternate_search_queries": [
+            "giant wildlife in sunny jungle",
+            "forest elephant majestic movement"
+          ]
+        }
+      ],
+      "image_search_queries": [
+        "sunlight through rainforest canopy",
+        "ecological modeling software screen",
+        "forest elephant population herd",
+        "aboveground carbon storage forest",
+        "tall ancient rainforest trees",
+        "tropical forest undergrowth plants",
+        "strong thick tree trunks forest",
+        "scientific research document paper",
+        "degraded forest climate impact",
+        "scientists working in rainforest",
+        "cinematic green jungle sun rays"
+      ],
+      "video_search_queries": [
+        "african forest elephant jungle",
+        "satellite lidar laser earth",
+        "elephant eating tree branches",
+        "large animal ecosystem balance",
+        "elephant walking away misty forest",
+        "wildlife conservation elephant close up",
+        "majestic forest elephant sunbeams"
+      ],
+      "fallback_search_queries": [],
+      "model_used": "gemini-3.5-flash-lite",
+      "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Maintain a consistent 3D educational illustration style across all shots, featuring matte pastel-toned surfaces, neutral studio or natural lighting, clear depth-of-field separation, and a professional scientific documentary aesthetic tailored for vertical 9:16 framing.",
+      "prompt_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "Landscape-scale lidar reveals forest elephants increase aboveground carbon in Afrotropics | PNAS",
+        "url": "https://www.pnas.org/doi/10.1073/pnas.2625344123",
+        "published_date": "2026-12-28T00:00:00.000Z",
+        "text": "Landscape-scale lidar reveals forest elephants increase aboveground carbon in Afrotropics | PNAS\n\n# Landscape-scale lidar reveals forest elephants increase aboveground carbon in Afrotropics\n\nJenna M. Keany https://orcid.org/0000-0002-6105-194X jenna.keany@nau.edu, Patrick Burns https://orcid.org/0000-0001-7971-4177, Andrew J. Abraham https://orcid.org/0000-0001-8625-8851, +3 , Scott Goetz https://orcid.org/0000-0002-6326-4308, Patrick Jantz, Fabio Berzaghi https://orcid.org/0000-0002-9139-8274, and Christopher E. Doughty https://orcid.org/0000-0003-3985-7960 -3 Authors Info & Affiliations\n\nEdited by Matheus Henrique Nunes, University of Maryland, College Park, MD; received July 15, 2026; accepted November 21, 2026 by Editorial Board Member Karen C. Seto\n\nDecember 28, 2026 124 (2) e2625344123 https://doi.org/10.1073/pnas.2625344123\n\n## Significance\n\nAfrican forest elephants are a separate species from the African savanna elephants, with widely different diets, social dynamics, and conservation challenges. Forest elephants are recognized for their ecological importance, but their role in regulating carbon storage has been difficult to quantify. By combining spaceborne lidar observations with ecological modeling, we show that forests containing high elephant populations store substantially more aboveground carbon than forests where elephants have been lost. Elephants promote the growth and persistence of tall, carbon-dense trees through seed dispersal and selective browsing, shaping forest structure over centuries. The decline of forest elephants can reduce the carbon storage "
+      },
+      {
+        "title": "Particle size sets carbon penetration depth in the subantarctic ocean | PNAS",
+        "url": "https://www.pnas.org/doi/full/10.1073/pnas.2608458124",
+        "published_date": "2026-12-29T00:00:00.000Z",
+        "text": "Particle size sets carbon penetration depth in the subantarctic ocean | PNAS\n\n# Particle size sets carbon penetration depth in the subantarctic ocean\n\nLéo Lacour https://orcid.org/0000-0003-1792-5969 leo.lacour@imev-mer.fr, Nathan Briggs https://orcid.org/0000-0003-1549-1386, Louis Petiteau, +11 , Matthieu Bressac https://orcid.org/0000-0003-3075-3137, Lionel Guidi https://orcid.org/0000-0002-6669-5744, Bieito Fernández-Castro, Andrew F. Thompson https://orcid.org/0000-0003-0322-4811, Lilian A. Dove https://orcid.org/0000-0001-8346-0034, Marc Picheral, Camille Catalano https://orcid.org/0000-0002-1447-2004, Catherine Schmechtig https://orcid.org/0000-0002-1230-164X, Edouard Leymarie https://orcid.org/0000-0001-9705-407X, Antoine Poteau https://orcid.org/0000-0002-0519-5180, Hervé Claustre https://orcid.org/0000-0001-6243-0258, and Philip W. Boyd https://orcid.org/0000-0001-7850-1911 -11 Authors Info & Affiliations\n\nEdited by Scott C. Doney, University of Virginia, Charlottesville, VA; received March 10, 2026; accepted November 9, 2026\n\nDecember 29, 2026 124 (1) e2608458124 https://doi.org/10.1073/pnas.2608458124\n\n## Significance\n\nThe oceans’ biological pump exports around 10 Gt of carbon (C) out of the surface ocean annually. Most methods are unable to track the fate of this C deeper than 500 m. Yet, it is at these greater depths where ~80% of the C is sequestered out of contact with the atmosphere for climatically-relevant timescales (>100 y). Here, we provide a window into particle penetration dynamics in this deeper stratum using a profiling robotic float with an imaging"
+      },
+      {
+        "title": "[2612.48496v1] An AI Emulator of State-of-the-Art Climate Models with Increased Agilities",
+        "url": "https://arxiv.org/abs/2612.48496v1",
+        "published_date": "2026-12-30T00:00:00.000Z",
+        "text": "[2612.48496v1] An AI Emulator of State-of-the-Art Climate Models with Increased Agilities\n\n [Submitted on 30 Dec 2026]\n\n# Title: An AI Emulator of State-of-the-Art Climate Models with Increased Agilities\n\nAuthors: Kai Man, Shilong Piao, Baoxiang Pan, Wenju Cai, Graham Simpkins, Yoo-Geun Ham, Niklas Boers, Xiaodong Zeng, Guangliang Liu, Bo Lu, Ziniu Xiao, Tengjiao Wang, Jian Lu, Yujie Miao, Wenwen Yang, Yurong Hou, Anyi Liu, Wenzhu Wang, Yonghao Wang, Menghan Li, Duan Zhang, Weihan Ma, Weiqi Wang, Yijie Jin, Xichen Li\n\n> Abstract: Climate projections from Earth system models remain computationally expensive, limiting exploration of emission scenarios and mechanistic understanding. Here we develop an AI-based climate emulator that replicates core capabilities of Coupled Model Intercomparison Project 6 (CMIP6) models through a predict-constrain framework. A supervised predictor advances the coupled climate state forward in time, while a diffusion-based constrainer trained on climatological priors refines outputs toward climatically coherent configurations conditioned on greenhouse gas forcings and the formulation of each CMIP6 model. Trained on 10 CMIP6 models, the emulator maintains stable multi-century integrations, reproduces model-specific climatologies and inter-model structural differences, and exhibits reasonable climate sensitivity. It projects twenty-first-century changes across multiple emission scenarios, capturing spatial patterns of warming, precipitation redistribution, sea ice loss, and large-scale circulation changes. At dramatically reduced computational cost,"
+      },
+      {
+        "title": "Study Finds Stronger Compensatory Thermal Adaptation in Microbial Growth Than in Respiration in Forest Soils----Chinese Academy of Sciences",
+        "url": "https://english.cas.cn/newsroom/research-news/202612/t20261231_1254911.shtml",
+        "published_date": "2026-12-31T00:00:00.000Z",
+        "text": "Study Finds Stronger Compensatory Thermal Adaptation in Microbial Growth Than in Respiration in Forest Soils----Chinese Academy of Sciences\n\nStudy Finds Stronger Compensatory Thermal Adaptation in Microbial Growth Than in Respiration in Forest Soils\n\n Editor: ZHANG Nannan | Dec 31, 2026 \n\nForest soil microorganisms show stronger compensatory thermal adaptation in growth than in respiration, according to a new study by researchers from the Institute of Applied Ecology (IAE) of the Chinese Academy of Sciences (CAS). The findings reveal that microbial growth and respiration respond differently to temperature, potentially affecting how soil microorganisms regulate carbon storage and release under warming conditions.\n\nThe study was published in Communications Earth & Environment.\n\nForest soils are major reservoirs of terrestrial carbon, and microorganisms play a central role in determining how soil organic carbon is retained, transformed and released into the atmosphere. As temperatures rise, changes in microbial activity can affect the balance between soil carbon storage and carbon dioxide emissions.\n\nMicrobial respiration releases carbon dioxide as microorganisms break down organic matter to obtain energy. In contrast, microbial growth represents the incorporation of carbon into new microbial biomass. Therefore, carbon use efficiency (CUE), which represents the proportion of carbon taken up by microorganisms that is allocated to growth rather than respiration, is an important factor in soil carbon dynamics. Previous studies have documented compensatory thermal adaptation in mi"
+      }
+    ],
+    "excluded_recent_topics": [
+      "सुपरकंडक्टर ने तोड़ा तापमान का रिकॉर्ड | physics | https://www.nature.com/articles/s41586-026-11437-z | https://www.nature.com/articles/d41586-026-04102-y",
+      "बन्नू क्षुद्रग्रह के नमूनों में मिले जीवन के शुरुआती संकेत | asteroid bennu polyphosphates | https://www.nature.com/articles/s41550-026-03037-8 | https://www.nature.com/articles/s41586-026-11329-2",
+      "पृथ्वी जैसे रहने योग्य ग्रह की खोज | space-science | https://www.nature.com/articles/s41586-026-11395-6",
+      "कोशिकाओं की छिपी दुनिया का नक्शा बनाने वाला नया कृत्रिम बुद्धिमत्ता मॉडल | biology | https://www.nature.com/articles/d41586-026-04042-7",
+      "पानी के जमने के तापमान पर अतिचालकता | materials-science | https://www.nature.com/articles/s41586-026-11438-y | https://www.nature.com/articles/d41586-026-04102-y | https://www.nature.com/articles/d41586-026-03861-y",
+      "एआई आधारित नया मॉडल कोशिकाओं के भीतर छिपे रासायनिक संकेत करेगा मैप | artificial-intelligence | https://www.nature.com/articles/d41586-026-04042-7",
+      "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | tuberculosis-antibiotic-discovery | https://www.nature.com/news",
+      "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | seawater-electrolysis-hydrogen | https://www.nature.com/articles/s41467-026-80731-1",
+      "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | जैविक पेसमेकर और हृदय रोग उपचार | https://www.nature.com/articles/s41467-026-79370-3",
+      "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | मानव इतिहास में हाथी के शिकार और कटाई के सबसे पुराने साक्ष्य | https://www.nature.com/articles/s41586-026-11386-7",
+      "समुद्र के भीतर कंक्रीट छापने की नई तकनीक | underwater 3d concrete printing | https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/",
+      "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | क्वांटम ऊष्मागतिकी और चक्रीय क्वांटम इंजन | https://www.science.org/doi/10.1126/sciadv.aef9880",
+      "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | रीढ़ की हड्डी की चोट में सेल्यूलर रीप्रोग्रामिंग और न्यूरॉन पुनर्जनन | https://www.nature.com/articles/s41467-026-80038-1",
+      "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | क्वांटम सेंसिंग एमआरआई द्वारा अल्जाइमर मरीजों में न्यूरॉन फायरिंग की पहचान | https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/",
+      "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | मैक्रोस्कोपिक यांत्रिक दोलक में क्वांटम स्क्वीजिंग | https://www.nature.com/articles/s41567-026-03537-4",
+      "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | पेट स्कैन तकनीक द्वारा मानव शरीर में जॉम्बी कोशिकाओं की पहली बार पहचान | https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग से हॉर्मेसिस प्रभाव की खोज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना मस्तिष्क वाले जेनोबॉट्स में याददाश्त और व्यवहारिक बदलाव की खोज | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से कीटों के दिमाग पर असर और जैविक कीट नियंत्रण | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों का सीधा स्थानांतरण और स्टारशिप ट्रांसपोसॉन की खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | 3D बायोलॉजिकल न्यूरल सर्किट और जैविक कंप्यूटिंग | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणितीय ट्रैवलिंग सेल्सपर्सन समस्या को स्लाइम मोल्ड द्वारा हल करने की खोज | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और सामाजिक तनाव का शारीरिक स्वास्थ्य पर प्रभाव | https://www.nature.com/articles/s44271-026-00592-8",
+      "एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला | एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला | https://www.nature.com/articles/s41563-026-02819-9 | https://physics.cornell.edu/news/chemical-clue-leads-custom-ai-model-new-family-superconductors",
+      "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | https://www.nature.com/news",
+      "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | https://www.nature.com/articles/s41467-026-80731-1",
+      "एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता | एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता | https://arxiv.org/abs/2612.24987",
+      "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | https://www.nature.com/articles/s41467-026-79370-3",
+      "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | https://www.nature.com/articles/s41586-026-11386-7",
+      "स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क | स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क | https://link.springer.com/article/10.1007/s42835-026-03023-0",
+      "समुद्र के भीतर कंक्रीट छापने की नई तकनीक | समुद्र के भीतर कंक्रीट छापने की नई तकनीक | https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/",
+      "गेहूं प्रजनन में नई वैज्ञानिक सफलता | गेहूं प्रजनन में नई वैज्ञानिक सफलता | https://www.nature.com/articles/s41477-026-02477-4",
+      "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | https://www.science.org/doi/10.1126/sciadv.aef9880",
+      "नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल | नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल | https://www.nature.com/articles/s41586-026-11358-x",
+      "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | https://www.nature.com/articles/s41467-026-80038-1",
+      "पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट | पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट | https://www.nature.com/articles/s44172-026-00832-z",
+      "इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव | इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव | https://www.nature.com/articles/s41567-026-03508-9",
+      "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/",
+      "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | https://www.nature.com/articles/s41567-026-03537-4",
+      "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | https://www.science.org/doi/full/10.1126/sciadv.adw1292",
+      "अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | https://pmc.ncbi.nlm.nih.gov/articles/PMC13450700/",
+      "शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | https://pmc.ncbi.nlm.nih.gov/articles/PMC13850554/",
+      "खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | https://www.nature.com/articles/s41467-026-80236-x",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | https://www.nature.com/articles/s44271-026-00592-8",
+      "तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | https://www.science.org/doi/10.1126/science.aeg9760 | https://www.nature.com/articles/d41586-026-03983-3",
+      "अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | https://www.nature.com/articles/s41467-026-80657-8",
+      "जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | https://www.nature.com/articles/s41522-026-01194-2",
+      "धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | https://pure.kaist.ac.kr/en/publications/photoelectrocatalytic-plastic-upcycling-for-biocatalytic-cosub2su/",
+      "सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | https://www.nature.com/articles/s41467-026-79967-8",
+      "कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | https://www.nature.com/articles/s41928-026-01755-5",
+      "बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | https://pubmed.ncbi.nlm.nih.gov/43197851/",
+      "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | https://www.nature.com/articles/s41563-026-02805-1",
+      "मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | https://www.pnas.org/doi/full/10.1073/pnas.2610278123",
+      "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | https://www.nature.com/articles/s41467-026-81180-6",
+      "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | https://www.nature.com/articles/s41598-026-80608-9",
+      "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg",
+      "तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | https://www.nature.com/articles/s41550-026-03022-1",
+      "समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | https://www.nature.com/articles/s41467-026-79807-9",
+      "बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | https://www.nature.com/articles/s43588-026-01089-4",
+      "बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/",
+      "मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos",
+      "क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/",
+      "पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | https://www.nature.com/articles/s41467-026-80461-4",
+      "इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | https://www.nature.com/articles/s43588-026-01111-9",
+      "एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | https://www.nature.com/articles/s41592-026-03388-0",
+      "सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | https://www.nature.com/articles/s41467-026-81238-5",
+      "क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | https://pmc.ncbi.nlm.nih.gov/articles/PMC13875322/",
+      "प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | https://www.science.org/doi/10.1126/sciadv.aej6537",
+      "मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/",
+      "पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | https://www.pnas.org/doi/10.1073/pnas.2623677123",
+      "डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | https://www.nature.com/articles/s41467-026-79645-9",
+      "अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | https://www.nature.com/articles/s41467-026-81273-2",
+      "भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | https://www.nature.com/articles/s41591-026-04764-1",
+      "भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | https://www.nature.com/articles/s42003-026-11522-z",
+      "यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | https://www.nature.com/articles/s41538-026-01283-8",
+      "कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | https://sheffield.ac.uk/news/endangered-birds-thrive-nature-boosts-decades-long-new-zealand-reforestation-project",
+      "मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | https://www.science.org/doi/10.1126/sciadv.aef9614",
+      "समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient",
+      "घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | https://www.nature.com/articles/s41467-026-79627-x",
+      "क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज | क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज | https://www.nature.com/articles/s41550-026-03020-3",
+      "चक्रवात के समय लोग कैसे लेते हैं फैसले | चक्रवात के समय लोग कैसे लेते हैं फैसले | https://www.nature.com/articles/s43247-026-04288-z",
+      "टाइटन के वायुमंडल में बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया की नई खोज | टाइटन के वायुमंडल में बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया की नई खोज | https://www.science.org/doi/full/10.1126/sciadv.aec6421",
+      "दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग | दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग | https://www.nature.com/articles/s41593-026-02521-8",
+      "बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण | बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण | https://arxiv.org/abs/2612.34333",
+      "पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम | पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम | https://www.nature.com/articles/s41598-026-84643-4",
+      "नई जगहों पर कैसे काम करता है हमारा दिमाग, वैज्ञानिकों ने खोजा न्यूरॉन्स का राज | नई जगहों पर कैसे काम करता है हमारा दिमाग, वैज्ञानिकों ने खोजा न्यूरॉन्स का राज | https://www.nature.com/articles/s41467-026-81288-9",
+      "जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव | जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव | https://www.nature.com/articles/s41558-026-02824-5",
+      "क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ? | क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ? | https://www.nature.com/articles/s42256-026-01360-3",
+      "टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु | टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु | https://pmc.ncbi.nlm.nih.gov/articles/PMC13885342/",
+      "याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक | याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक | https://www.nature.com/articles/s41538-026-01315-3",
+      "राजनीतिक झुकाव कैसे बदलता है जानकारी खोजने का तरीका | राजनीतिक झुकाव कैसे बदलता है जानकारी खोजने का तरीका | https://www.nature.com/articles/s44271-026-00589-3",
+      "तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज | तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज | https://arxiv.org/abs/2612.00026",
+      "गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज | गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज | https://www.nature.com/articles/s41467-026-80393-z",
+      "प्लैज्मा ऊर्जा को सुरक्षित रखने के लिए एंटीना में फराडे शील्ड का नया डिजाइन | प्लैज्मा ऊर्जा को सुरक्षित रखने के लिए एंटीना में फराडे शील्ड का नया डिजाइन | https://arxiv.org/abs/2612.39209v1",
+      "मस्तिष्क की चोट के बाद नींद और जागने की दक्षता का नया राज | मस्तिष्क की चोट के बाद नींद और जागने की दक्षता का नया राज | https://www.nature.com/articles/s41598-026-85567-9",
+      "अंतरिक्ष की माइक्रोग्रेविटी में कैसे बदल जाती हैं मानव स्टेम कोशिकाएं | अंतरिक्ष की माइक्रोग्रेविटी में कैसे बदल जाती हैं मानव स्टेम कोशिकाएं | https://www.nature.com/articles/s42003-026-11429-9",
+      "इंसानी दिमाग की तरह खुद सोचने वाली नई एआई चिप | इंसानी दिमाग की तरह खुद सोचने वाली नई एआई चिप | https://pubmed.ncbi.nlm.nih.gov/43234963/ | https://www.dongascience.com/en/news/81564",
+      "बछड़ों में डायरिया की भविष्यवाणी: आंतों के डेटा और एआई का कमाल | बछड़ों में डायरिया की भविष्यवाणी: आंतों के डेटा और एआई का कमाल | https://www.nature.com/articles/s44433-026-00023-8",
+      "फंगस मिटाने वाले एम्फिडिनोल अणुओं का नया जैविक रहस्य | फंगस मिटाने वाले एम्फिडिनोल अणुओं का नया जैविक रहस्य | https://www.nature.com/articles/s41538-026-01284-7",
+      "मिट्टी के भीतर कैसे टिकता है कार्बन, वैज्ञानिकों ने खोजा नया राज | मिट्टी के भीतर कैसे टिकता है कार्बन, वैज्ञानिकों ने खोजा नया राज | https://www.nature.com/articles/s43247-026-04310-4",
+      "नैनो कणों में ट्यूरिंग पैटर्न से बढ़ी बिजली की चालकता | नैनो कणों में ट्यूरिंग पैटर्न से बढ़ी बिजली की चालकता | https://pubmed.ncbi.nlm.nih.gov/43234831/",
+      "शहरों की हवा में छिपा पानी का अनोखा आइसोटोपिक राज | शहरों की हवा में छिपा पानी का अनोखा आइसोटोपिक राज | https://www.nature.com/articles/s41467-026-81229-6",
+      "मल्टी-एजेंट एआई से बनी वर्चुअल कोशिका, बदलेगी जीवविज्ञान की समझ | मल्टी-एजेंट एआई से बनी वर्चुअल कोशिका, बदलेगी जीवविज्ञान की समझ | https://www.nature.com/articles/s43588-026-01102-w",
+      "सोडियम बैटरी की छिपी संरचना का राज आया सामने | सोडियम बैटरी की छिपी संरचना का राज आया सामने | https://www.nature.com/articles/s41467-026-81323-9",
+      "फॉरेंसिक जांच में ट्रेस डीएनए और गतिविधि स्तर का नया ढांचा | फॉरेंसिक जांच में ट्रेस डीएनए और गतिविधि स्तर का नया ढांचा | https://www.mdpi.com/1422-0067/27/24/11616",
+      "जीन थेरेपी पर नियंत्रण: मानव कोशिकाओं से बनी नई मौखिक तकनीक | जीन थेरेपी पर नियंत्रण: मानव कोशिकाओं से बनी नई मौखिक तकनीक | https://pubmed.ncbi.nlm.nih.gov/43233283/",
+      "पेरोस्काइट सोलर सेल की दक्षता और टिकाऊपन बढ़ाने का नया तरीका | पेरोस्काइट सोलर सेल की दक्षता और टिकाऊपन बढ़ाने का नया तरीका | https://www.science.org/doi/10.1126/science.aei7982",
+      "सेल्फ एम्पलीफायिंग आरएनए से स्टेम कोशिकाओं का नया और टिकाऊ प्रोग्रामिंग | सेल्फ एम्पलीफायिंग आरएनए से स्टेम कोशिकाओं का नया और टिकाऊ प्रोग्रामिंग | https://www.cell.com/cell-reports-methods/pdf/S2667-2375(26)00303-6.pdf",
+      "मिलकर शिकार करने पर क्यों बराबर बंटता है खाना, वैज्ञानिकों ने सुलझाया राज | मिलकर शिकार करने पर क्यों बराबर बंटता है खाना, वैज्ञानिकों ने सुलझाया राज | https://www.pnas.org/doi/full/10.1073/pnas.2609984123",
+      "जंगली मवेशियों की आंतों में सूक्ष्मजीवों का अनोखा बदलाव | जंगली मवेशियों की आंतों में सूक्ष्मजीवों का अनोखा बदलाव | https://www.nature.com/articles/s41467-026-81255-4",
+      "क्या भूकंप के झटके समुद्र की गहराई में गर्म पानी के स्रोतों को बढ़ा देते हैं? | क्या भूकंप के झटके समुद्र की गहराई में गर्म पानी के स्रोतों को बढ़ा देते हैं? | https://www.nature.com/articles/s43247-026-04295-0",
+      "क्या वीडियो गेम खेलने से इंसानों में आपसी सहयोग और टीम भावना बढ़ती है? | क्या वीडियो गेम खेलने से इंसानों में आपसी सहयोग और टीम भावना बढ़ती है? | https://www.nature.com/articles/s41598-026-84630-9",
+      "लाखों साल पुराने जीवों के डीएनए का नया राज | लाखों साल पुराने जीवों के डीएनए का नया राज | https://pubmed.ncbi.nlm.nih.gov/43227934/",
+      "चावल में फंगस के रास्ते विटामिन ए बढ़ाने की नई तकनीक | चावल में फंगस के रास्ते विटामिन ए बढ़ाने की नई तकनीक | https://www.pnas.org/doi/10.1073/pnas.2628426123",
+      "वैज्ञानिकों ने खोजा विशाल मेगा अर्थ ग्रह और उसकी अजीब कक्षा का राज | वैज्ञानिकों ने खोजा विशाल मेगा अर्थ ग्रह और उसकी अजीब कक्षा का राज | https://iopscience.iop.org/article/10.3847/1538-3881/aec6a3",
+      "वैज्ञानिकों ने खोजी खतरनाक वायरस को रोकने वाली खास एंटीबॉडी | वैज्ञानिकों ने खोजी खतरनाक वायरस को रोकने वाली खास एंटीबॉडी | https://www.cell.com/cell-reports/fulltext/S2211-1247(26)01542-1?rss=yes",
+      "प्लास्टिक कचरे और भारी तेल से बनेगा स्वच्छ तरल ईंधन: नई खोज | प्लास्टिक कचरे और भारी तेल से बनेगा स्वच्छ तरल ईंधन: नई खोज | https://doi.org/10.1002/cssc.71314",
+      "ट्रेडमिल पर कुत्तों के चलने के तरीके का नया वैज्ञानिक अध्ययन | ट्रेडमिल पर कुत्तों के चलने के तरीके का नया वैज्ञानिक अध्ययन | https://www.mdpi.com/2076-2615/17/1/34",
+      "डेयरी फार्मों के पानी और चारे में छिपे सूक्ष्मजीवों का नया सच | डेयरी फार्मों के पानी और चारे में छिपे सूक्ष्मजीवों का नया सच | https://www.cambridge.org/core/journals/journal-of-dairy-research/article/feed-and-drinking-water-as-interconnected-microbial-sources-in-dairy-farms-diversity-pathogen-overlap-and-management-drivers/64524CB78D4E2FC9B4A8A68F1672946D",
+      "वैज्ञानिकों ने प्रोटीन से बनाई धातु और ऑक्साइड की नई संरचनाएँ | वैज्ञानिकों ने प्रोटीन से बनाई धातु और ऑक्साइड की नई संरचनाएँ | https://www.science.org/doi/10.1126/science.aef4193",
+      "स्ट्रॉन्शियम ऑप्टिकल क्यूबिट में उच्च वफादारी वाले एकल-क्यूबिट गेट की खोज | स्ट्रॉन्शियम ऑप्टिकल क्यूबिट में उच्च वफादारी वाले एकल-क्यूबिट गेट की खोज | https://arxiv.org/abs/2612.46369",
+      "ड्युअल एक्टिव ब्रिज कन्वर्टर्स में करंट स्ट्रेस और डीसी बायस नियंत्रण | ड्युअल एक्टिव ब्रिज कन्वर्टर्स में करंट स्ट्रेस और डीसी बायस नियंत्रण | https://www.mdpi.com/1996-1073/20/1/120",
+      "बैक्टीरिया के मेल से चावल में बढ़ी जिंक और प्रोटीन की मात्रा | बैक्टीरिया के मेल से चावल में बढ़ी जिंक और प्रोटीन की मात्रा | https://pubmed.ncbi.nlm.nih.gov/43250133/",
+      "क्वांटम सेंसर की सटीकता बचाने का नया गणितीय नियम | क्वांटम सेंसर की सटीकता बचाने का नया गणितीय नियम | https://arxiv.org/html/2612.48553",
+      "आंतों के सूक्ष्मजीव कैसे बढ़ाते हैं मलेरिया से लड़ने की ताकत | आंतों के सूक्ष्मजीव कैसे बढ़ाते हैं मलेरिया से लड़ने की ताकत | https://pubmed.ncbi.nlm.nih.gov/43257711/ | https://www.cell.com/cell-reports/fulltext/S2211-1247(26)01603-7"
+    ],
+    "selected_branch": {
+      "science_branch_id": "interdisciplinary_emerging",
+      "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+      "science_subbranch_group": "planetary_frontiers",
+      "science_subbranch": "जलवायु इंजीनियरिंग"
+    },
+    "model_review": {
+      "supported_findings": [
+        "Forests containing high elephant populations store substantially more aboveground carbon than forests where elephants have been lost, as shown by combining spaceborne lidar observations with ecological modeling (Landscape-scale lidar reveals forest elephants increase aboveground carbon in Afrotropics, https://www.pnas.org/doi/10.1073/pnas.2625344123, 2026-12-28).",
+        "Particle size sets carbon penetration depth in the subantarctic ocean, providing a window into particle penetration dynamics in the deeper stratum (>500 m) using a profiling robotic float with an imaging system (Particle size sets carbon penetration depth in the subantarctic ocean, https://www.pnas.org/doi/full/10.1073/pnas.2608458124, 2026-12-29).",
+        "An AI-based climate emulator replicates core capabilities of Coupled Model Intercomparison Project 6 (CMIP6) models through a predict-constrain framework, maintaining stable multi-century integrations and projecting twenty-first-century changes across multiple emission scenarios (An AI Emulator of State-of-the-Art Climate Models with Increased Agilities, https://arxiv.org/abs/2612.48496v1, 2026-12-30).",
+        "Forest soil microorganisms show stronger compensatory thermal adaptation in growth than in respiration, which can affect how soil microorganisms regulate carbon storage and release under warming conditions (Study Finds Stronger Compensatory Thermal Adaptation in Microbial Growth Than in Respiration in Forest Soils----Chinese Academy of Sciences, https://english.cas.cn/newsroom/research-news/202612/t20261231_1254911.shtml, 2026-12-31)."
+      ],
+      "uncertain_or_unverified": [
+        "Exact quantitative global estimates of carbon loss resulting specifically from the decline of forest elephants remain to be fully resolved beyond the indicated regional Afrotropics significance text.",
+        "Long-term stability and regional error bounds of the AI emulator across unobserved extreme climate tipping points require additional operational verification beyond the described CMIP6-trained multi-century integrations."
+      ],
+      "source_quality_notes": [
+        "The supplied sources consist of reputable peer-reviewed academic outlets and institutional research announcements (PNAS, arXiv, Communications Earth & Environment via Chinese Academy of Sciences).",
+        "Publication dates are tightly clustered around late December 2026, representing very recent literature updates in climate and ecological research."
+      ],
+      "contradictions": [],
+      "safe_topic_angle": "Recent advancements in ecological, oceanic, and AI-driven methodologies for evaluating and modeling carbon cycling and climate dynamics.",
+      "model_used": "gemini-3.5-flash-lite"
+    }
+  },
+  "visual_plan": {
+    "topic": "forest-elephants-carbon-storage",
+    "title": "जंगलों में हाथियों के होने से कैसे बढ़ता है कार्बन का भंडार",
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "क्या आपको पता है कि अफ्रीकी जंगलों में घूमने वाले विशाल हाथी हवा में मौजूद कार्बन को सोखकर धरती की सेहत सुधारने में बहुत बड़ा योगदान देते हैं?",
+        "article_screenshot_collage": [
+          "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46"
+        ],
+        "shots": [
+          {
+            "shot_id": "1",
+            "script_text": "क्या आपको पता है कि अफ्रीकी जंगलों में घूमने वाले विशाल हाथी",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "A majestic African forest elephant walking through a dense, green tropical rainforest canopy.",
+            "search_queries": [
+              "african forest elephant jungle",
+              "elephant walking rainforest",
+              "wild elephant tropical forest"
+            ],
+            "preferred_sources": [
+              "Pexels",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "elephant in dense jungle",
+              "wildlife forest footage"
+            ],
+            "motion": "Slow zoom in",
+            "overlay_text": "जंगलों के रक्षक हाथी",
+            "image_prompt": "An isometric 3D educational illustration depicting a massive African forest elephant walking slowly through a dense, vibrant tropical rainforest canopy, viewed from a straight-on vertical 9:16 angle. The foreground features detailed leafy undergrowth, the midground shows the majestic elephant with textured grey skin stepping over roots, and the background contains towering emerald green tree trunks. The lighting is soft and even daylight filtering through the canopy, casting subtle ambient occlusion shadows. The scene uses matte surfaces and a restrained, natural green and brown palette with no text or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "2",
+            "script_text": "हवा में मौजूद कार्बन को सोखकर धरती की सेहत सुधारने में बहुत बड़ा योगदान देते हैं?",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Sunlight filtering through massive green rainforest trees, representing carbon absorption and healthy earth.",
+            "search_queries": [
+              "sunlight through rainforest canopy",
+              "carbon absorbing green forest",
+              "healthy tropical tree canopy"
+            ],
+            "preferred_sources": [
+              "Unsplash",
+              "Pixabay"
+            ],
+            "fallback_queries": [
+              "forest sunlight beams",
+              "nature carbon cycle"
+            ],
+            "motion": "Pan upward",
+            "overlay_text": "धरती की सेहत और कार्बन",
+            "image_prompt": "A 3D educational diagram showing golden shafts of sunlight filtering down through massive green rainforest trees into the soil layers, illustrating carbon absorption and earth health. The camera angle is a vertical 9:16 low-angle shot looking upward through the dense foliage. The foreground displays translucent glowing carbon particle streams descending toward tree crowns, the midground features thick woody trunks, and the background fades into a soft atmospheric haze. The lighting is even, diffuse, and luminous, utilizing matte surface textures and a restrained palette of deep greens and warm ambers with no text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "african forest elephant jungle",
+        "alternate_search_queries": [
+          "elephant walking rainforest",
+          "wild elephant tropical forest"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "हाल ही में हुए एक वैज्ञानिक शोध में अंतरिक्ष से मिलने वाली लेजर डेटा यानी लाइट डिटेक्शन एंड रेंजिंग तकनीक और पारिस्थितिक मॉडलिंग का उपयोग करके यह चौंकाने वाला खुलासा किया गया है।",
+        "article_screenshot_collage": [
+          "https://images.unsplash.com/photo-1451187580459-43490279c0fa"
+        ],
+        "shots": [
+          {
+            "shot_id": "1",
+            "script_text": "हाल ही में हुए एक वैज्ञानिक शोध में अंतरिक्ष से मिलने वाली लेजर डेटा",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Animation of satellite scanning earth with laser beams (Lidar technology illustration, illustrative=true).",
+            "search_queries": [
+              "satellite lidar laser earth",
+              "space laser scanning forest",
+              "satellite technology animation"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Pond5"
+            ],
+            "fallback_queries": [
+              "satellite data scan",
+              "space earth laser"
+            ],
+            "motion": "Dynamic camera rotation",
+            "overlay_text": "अंतरिक्ष से लेजर डेटा (Lidar)",
+            "image_prompt": "An isometric educational diagram showing an orbiting satellite scanning a 3D digital model of a tropical rainforest with precise green laser beams, illustrating Lidar technology. The camera angle is a vertical 9:16 overhead perspective angled downward. The foreground features a minimalist technological grid plane, the midground displays fine laser lines intersecting with a detailed 3D canopy model, and the background is a clean solid dark slate blue. The lighting is even and flat with a technical studio glow, utilizing matte surfaces and a restrained blue, green, and white palette with no text or icons. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "2",
+            "script_text": "यानी लाइट डिटेक्शन एंड रेंजिंग तकनीक और पारिस्थितिक मॉडलिंग का उपयोग करके यह चौंकाने वाला खुलासा किया गया है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Scientific ecological modeling graphs and digital 3D forest mapping software interface on computer screen.",
+            "search_queries": [
+              "ecological modeling software screen",
+              "3D forest lidar mapping",
+              "scientific research data graph"
+            ],
+            "preferred_sources": [
+              "Unsplash",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "computer data analysis",
+              "scientific data visualization"
+            ],
+            "motion": "Subtle zoom",
+            "overlay_text": "पारिस्थितिक मॉडलिंग",
+            "image_prompt": "An isometric 3D educational diagram of scientific ecological modeling graphs and digital forest mapping software interfaces rendered as clean physical blocks on a clean desk. The camera angle is a vertical 9:16 medium shot looking straight at the models. The foreground features simplified analytical bar models, the midground shows a detailed topographic 3D forest terrain block, and the background is a neutral solid light gray. The lighting is even, shadowless studio illumination, employing matte surfaces and a restrained palette of cool grays, teals, and soft greens with no text, numbers, or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "satellite lidar laser earth",
+        "alternate_search_queries": [
+          "space laser scanning forest",
+          "satellite technology animation"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "शोध के अनुसार जिन जंगलों में हाथियों की आबादी अधिक होती है वे उन जंगलों की तुलना में काफी ज्यादा ऊपर जमीन पर यानी एबवग्राउंड कार्बन का भंडारण करते हैं जहाँ हाथी विलुप्त हो चुके हैं।",
+        "article_screenshot_collage": [
+          "https://www.pnas.org/doi/10.1073/pnas.2625344123"
+        ],
+        "shots": [
+          {
+            "shot_id": "1",
+            "script_text": "शोध के अनुसार जिन जंगलों में हाथियों की आबादी अधिक होती है",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Lush, dense tropical forest with healthy elephant herd roaming freely.",
+            "search_queries": [
+              "forest elephant population herd",
+              "dense tropical jungle wildlife",
+              "wild elephants in trees"
+            ],
+            "preferred_sources": [
+              "Unsplash",
+              "Pexels"
+            ],
+            "fallback_queries": [
+              "elephants in nature",
+              "wild forest herd"
+            ],
+            "motion": "Slow pan right",
+            "overlay_text": "अधिक हाथी, घना जंगल",
+            "image_prompt": "A grounded 3D illustrative scene depicting a lush, dense tropical rainforest ecosystem featuring a healthy herd of African forest elephants roaming freely among thick vegetation. The camera angle is a vertical 9:16 wide eye-level shot. The foreground has wide fern leaves, the midground highlights multiple elephants of varying sizes interacting calmly, and the background consists of a dense wall of tall jungle trees. The lighting is bright, even, overcast daylight, featuring matte surfaces and a restrained organic palette of deep forest greens and earthen browns with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "2",
+            "script_text": "वे उन जंगलों की तुलना में काफी ज्यादा ऊपर जमीन पर यानी एबवग्राउंड कार्बन का भंडारण करते हैं जहाँ हाथी विलुप्त हो चुके हैं।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Comparison graphic or split view showing thick carbon storage trees versus a degraded forest area (illustrative=true).",
+            "search_queries": [
+              "aboveground carbon storage forest",
+              "degraded forest vs dense forest",
+              "carbon storage tree comparison"
+            ],
+            "preferred_sources": [
+              "Shutterstock",
+              "Getty Images"
+            ],
+            "fallback_queries": [
+              "forest carbon comparison",
+              "tree carbon stock"
+            ],
+            "motion": "Ken Burns effect",
+            "overlay_text": "एबवग्राउंड कार्बन भंडारण",
+            "image_prompt": "An isometric educational comparison diagram split vertically into two distinct sections, contrasting a thick carbon-storage forest versus a degraded forest area lacking large fauna. The camera angle is a vertical 9:16 full-bleed view. The left side foreground and midground display ultra-dense, tall towering trees with voluminous canopies, while the right side shows sparse, thin, stunted vegetation. The lighting is even and balanced across both halves, using matte surfaces and a restrained contrasting palette of rich green versus muted ochre with no text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "forest elephant population herd",
+        "alternate_search_queries": [
+          "dense tropical jungle wildlife",
+          "wild elephants in trees"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "इसके पीछे मुख्य वजह यह है कि हाथी अपने खानपान और बीजों के बिखराव के जरिए लंबे और घने पेड़ों के विकास को बढ़ावा देते हैं।",
+        "article_screenshot_collage": [
+          "https://www.pnas.org/doi/10.1073/pnas.2625344123"
+        ],
+        "shots": [
+          {
+            "shot_id": "1",
+            "script_text": "इसके पीछे मुख्य वजह यह है कि हाथी अपने खानपान",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Close-up of a forest elephant feeding on branches and leaves in the wild.",
+            "search_queries": [
+              "elephant eating tree branches",
+              "forest elephant feeding behavior",
+              "wild elephant eating leaves"
+            ],
+            "preferred_sources": [
+              "Pexels",
+              "YouTube"
+            ],
+            "fallback_queries": [
+              "elephant eating plant",
+              "wildlife feeding action"
+            ],
+            "motion": "Zoom in",
+            "overlay_text": "खानपान और बीज प्रसार",
+            "image_prompt": "A close-up 3D illustrative scene of a single African forest elephant feeding on woody branches and green leaves in its natural habitat. The camera angle is a vertical 9:16 macro-focused medium shot. The foreground shows textured elephant trunk gripping detailed green foliage, the midground focuses on the elephant's eye and head profile, and the background is softly blurred tropical brush. The lighting is even, soft directional sunlight from the side, utilizing matte surfaces and a restrained natural earth-tone palette with no text or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "2",
+            "script_text": "और बीजों के बिखराव के जरिए लंबे और घने पेड़ों के विकास को बढ़ावा देते हैं।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Tall, towering ancient trees stretching up towards the bright sky in a pristine rainforest.",
+            "search_queries": [
+              "tall ancient rainforest trees",
+              "dense towering jungle trees",
+              "mature forest tree growth"
+            ],
+            "preferred_sources": [
+              "Unsplash",
+              "Pixabay"
+            ],
+            "fallback_queries": [
+              "giant trees forest",
+              "tall green trees"
+            ],
+            "motion": "Tilt up",
+            "overlay_text": "घने पेड़ों का विकास",
+            "image_prompt": "A grounded 3D illustrative scene showing tall, towering ancient trees stretching straight up toward a bright sky in a pristine rainforest. The camera angle is a vertical 9:16 extreme low angle tilting vertically upward. The foreground features massive textured tree buttress roots, the midground captures long vertical trunk columns rising upward, and the background shows the dense interlaced canopy against a soft pale sky. The lighting is even, ambient vertical daylight, employing matte surfaces and a restrained palette of woody browns and lush greens with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "elephant eating tree branches",
+        "alternate_search_queries": [
+          "forest elephant feeding behavior",
+          "wild elephant eating leaves"
+        ]
+      },
+      {
+        "scene_no": 5,
+        "narration_excerpt": "वे चुनिंदा पौधे और पत्तियां खाते हैं जिससे जंगल की संरचना सदियों से ऐसी ढलती है कि वहां मजबूत और कार्बन रोकने वाले पेड़ ज्यादा टिक पाते हैं।",
+        "article_screenshot_collage": [
+          "https://www.pnas.org/doi/10.1073/pnas.2625344123"
+        ],
+        "shots": [
+          {
+            "shot_id": "1",
+            "script_text": "वे चुनिंदा पौधे और पत्तियां खाते हैं जिससे जंगल की संरचना",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Detailed shot of wild tropical forest undergrowth and selective browsing plants.",
+            "search_queries": [
+              "tropical forest undergrowth plants",
+              "wild jungle foliage leaves",
+              "forest plant ecosystem"
+            ],
+            "preferred_sources": [
+              "Unsplash",
+              "Pexels"
+            ],
+            "fallback_queries": [
+              "green forest understory",
+              "tropical plant leaves"
+            ],
+            "motion": "Slow pan left",
+            "overlay_text": "चुनिंदा पौधे और पत्तियां",
+            "image_prompt": "A detailed 3D educational illustrative shot of wild tropical forest undergrowth featuring selective browsing plants and fallen twigs on the ground. The camera angle is a vertical 9:16 low angle close-up moving slowly forward. The foreground shows detailed broad-leafed plants and rich soil texture, the midground presents young saplings and woody stems, and the background fades into a dark green shaded jungle interior. The lighting is even, soft, diffused ground-level illumination, utilizing matte surfaces and a restrained palette of deep greens and dark browns with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "2",
+            "script_text": "सदियों से ऐसी ढलती है कि वहां मजबूत और कार्बन रोकने वाले पेड़ ज्यादा टिक पाते हैं।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Strong, thick tree trunks deeply rooted in rich rainforest soil, absorbing carbon effectively.",
+            "search_queries": [
+              "strong thick tree trunks forest",
+              "carbon sequestering trees",
+              "robust jungle tree roots"
+            ],
+            "preferred_sources": [
+              "Unsplash",
+              "Pixabay"
+            ],
+            "fallback_queries": [
+              "strong tree trunk nature",
+              "massive tree forest"
+            ],
+            "motion": "Slow zoom out",
+            "overlay_text": "मजबूत और कार्बन रोकने वाले पेड़",
+            "image_prompt": "A 3D educational cutaway cross-section showing strong, thick tree trunks deeply rooted in rich, multi-layered rainforest soil, absorbing carbon effectively. The camera angle is a vertical 9:16 split view showing aboveground trunks and underground root systems simultaneously. The foreground displays soil strata and root networks, the midground features massive woody tree bases, and the background is a clean neutral backdrop. The lighting is even and explanatory with soft studio contrast, utilizing matte surfaces and a restrained palette of earthy browns and natural greens with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "tropical forest undergrowth plants",
+        "alternate_search_queries": [
+          "wild jungle foliage leaves",
+          "forest plant ecosystem"
+        ]
+      },
+      {
+        "scene_no": 6,
+        "narration_excerpt": "हालांकि यह एक स्थापित पारिस्थितिक सिद्धांत है कि बड़े जानवर जंगल के प्राकृतिक संतुलन को बनाए रखते हैं लेकिन इस नए शोध से यह बात पुख्ता हो जाती है कि हाथियों की मौजूदगी पर्यावरण संतुलन के लिए कितनी जरूरी है।",
+        "article_screenshot_collage": [
+          "https://www.pnas.org/doi/10.1073/pnas.2625344123"
+        ],
+        "shots": [
+          {
+            "shot_id": "1",
+            "script_text": "हालांकि यह एक स्थापित पारिस्थितिक सिद्धांत है कि बड़े जानवर जंगल के प्राकृतिक संतुलन को बनाए रखते हैं",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "A large forest elephant resting peacefully amidst lush green tropical ecosystem.",
+            "search_queries": [
+              "large animal ecosystem balance",
+              "forest elephant natural habitat",
+              "wildlife ecological balance"
+            ],
+            "preferred_sources": [
+              "Pexels",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "elephant in wild nature",
+              "wildlife ecosystem footage"
+            ],
+            "motion": "Subtle zoom in",
+            "overlay_text": "पारिस्थितिक संतुलन",
+            "image_prompt": "A grounded 3D illustrative scene of a single large forest elephant resting peacefully amidst a lush green tropical ecosystem. The camera angle is a vertical 9:16 medium-wide stable shot. The foreground features soft green moss and tropical ferns, the midground shows the large adult elephant resting in a calm posture, and the background consists of tranquil rainforest greenery. The lighting is even, gentle ambient sunlight filtering through high branches, using matte surfaces and a restrained peaceful natural palette with no text or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "2",
+            "script_text": "लेकिन इस नए शोध से यह बात पुख्ता हो जाती है कि हाथियों की मौजूदगी पर्यावरण संतुलन के लिए कितनी जरूरी है।",
+            "duration_seconds": 5.0,
+            "asset_type": "image",
+            "visual_description": "Scientific research document excerpt highlighting elephant presence and environmental importance (illustrative=true).",
+            "search_queries": [
+              "scientific research document paper",
+              "pnas scientific journal page",
+              "ecological research study report"
+            ],
+            "preferred_sources": [
+              "Unsplash",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "scientific study report",
+              "research paper document"
+            ],
+            "motion": "Pan down",
+            "overlay_text": "पर्यावरण संतुलन के लिए जरूरी",
+            "image_prompt": "An isometric 3D educational infographic graphic featuring a stylized environmental research document symbol with subtle ecological balance indicator nodes, highlighting elephant presence. The camera angle is a vertical 9:16 centered top-down isometric view. The foreground features minimal data platform bases, the midground presents clean geometric paper and ecological emblem shapes, and the background is a solid muted slate gray. The lighting is flat and even without harsh shadows, utilizing matte surfaces and a restrained professional palette of greens and grays with no text or letters. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "large animal ecosystem balance",
+        "alternate_search_queries": [
+          "forest elephant natural habitat",
+          "wildlife ecological balance"
+        ]
+      },
+      {
+        "scene_no": 7,
+        "narration_excerpt": "अगर जंगलों से हाथियों की संख्या लगातार कम होती गई तो इससे कार्बन सोखने की प्राकृतिक क्षमता पर बुरा असर पड़ सकता है।",
+        "article_screenshot_collage": [
+          "https://www.pnas.org/doi/10.1073/pnas.2625344123"
+        ],
+        "shots": [
+          {
+            "shot_id": "1",
+            "script_text": "अगर जंगलों से हाथियों की संख्या लगातार कम होती गई",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "An elephant walking away into a misty, distant rainforest horizon.",
+            "search_queries": [
+              "elephant walking away misty forest",
+              "wildlife decline concept video",
+              "elephant disappearing into mist"
+            ],
+            "preferred_sources": [
+              "Pexels",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "elephant in mist forest",
+              "wildlife fading away"
+            ],
+            "motion": "Slow zoom out",
+            "overlay_text": "हाथियों की घटती संख्या",
+            "image_prompt": "A grounded 3D illustrative scene depicting a solitary elephant walking away into a misty, distant rainforest horizon. The camera angle is a vertical 9:16 wide perspective shot. The foreground shows sparse forest floor vegetation, the midground features the small receding silhouette of the elephant moving down a path, and the background fades into a soft pale atmospheric fog and distant tree lines. The lighting is even, overcast, and muted, using matte surfaces and a restrained desaturated green and gray palette with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "2",
+            "script_text": "तो इससे कार्बन सोखने की प्राकृतिक क्षमता पर बुरा असर पड़ सकता है.",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Deforested or vulnerable forest area showing environmental climate degradation (illustrative=true).",
+            "search_queries": [
+              "degraded forest climate impact",
+              "carbon storage loss concept",
+              "vulnerable forest ecosystem"
+            ],
+            "preferred_sources": [
+              "Unsplash",
+              "Pixabay"
+            ],
+            "fallback_queries": [
+              "damaged forest environment",
+              "climate change impact nature"
+            ],
+            "motion": "Pan right",
+            "overlay_text": "कम होती कार्बन सोखने की क्षमता",
+            "image_prompt": "An isometric 3D educational diagram illustrating a vulnerable, thinning forest area experiencing environmental climate degradation and reduced canopy cover. The camera angle is a vertical 9:16 high-angle overview. The foreground shows dry, sparse soil patches and withered vegetation, the midground displays scattered thin trees with reduced foliage, and the background is a solid neutral muted backdrop. The lighting is flat, even, and diffuse, utilizing matte surfaces and a restrained palette of muted browns, dull greens, and grays with no text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "elephant walking away misty forest",
+        "alternate_search_queries": [
+          "wildlife decline concept video",
+          "elephant disappearing into mist"
+        ]
+      },
+      {
+        "scene_no": 8,
+        "narration_excerpt": "वैज्ञानिकों का मानना है कि जलवायु परिवर्तन से निपटने के लिए वन्यजीवों का संरक्षण भी उतना ही महत्वपूर्ण है जितना कि अन्य उपाय।",
+        "article_screenshot_collage": [
+          "https://www.pnas.org/doi/10.1073/pnas.2625344123"
+        ],
+        "shots": [
+          {
+            "shot_id": "1",
+            "script_text": "वैज्ञानिकों का मानना है कि जलवायु परिवर्तन से निपटने के लिए",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Scientists working in forest research or reviewing ecological climate data outdoors.",
+            "search_queries": [
+              "scientists working in rainforest",
+              "ecology researchers outdoor study",
+              "climate scientists field work"
+            ],
+            "preferred_sources": [
+              "Unsplash",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "researchers in jungle",
+              "scientists outdoors"
+            ],
+            "motion": "Subtle pan left",
+            "overlay_text": "जलवायु परिवर्तन से मुकाबला",
+            "image_prompt": "A grounded 3D illustrative scene showing stylized environmental scientists working outdoors in a lush forest research setting, reviewing ecological climate data models on a matte tablet. The camera angle is a vertical 9:16 medium eye-level shot. The foreground features clean minimalist field equipment and large leaves, the midground shows two simplified researcher figures in neutral field gear, and the background is a dense green jungle wall. The lighting is even, natural daylight, employing matte surfaces and a restrained professional palette with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "2",
+            "script_text": "वन्यजीवों का संरक्षण भी उतना ही महत्वपूर्ण है जितना कि अन्य उपाय।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "A close-up shot of a healthy forest elephant looking directly towards the camera in peaceful surroundings.",
+            "search_queries": [
+              "wildlife conservation elephant close up",
+              "protected wild elephant portrait",
+              "forest elephant looking at camera"
+            ],
+            "preferred_sources": [
+              "Pexels",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "elephant close up portrait",
+              "wildlife protection animal"
+            ],
+            "motion": "Zoom in",
+            "overlay_text": "वन्यजीव संरक्षण",
+            "image_prompt": "A close-up 3D illustrative shot of a healthy forest elephant looking directly forward with calm, intelligent features in a peaceful jungle clearing. The camera angle is a vertical 9:16 tight medium portrait shot. The foreground highlights the textured skin of the elephant's head and ears, the midground frames its gentle eyes, and the background consists of out-of-focus soft green foliage. The lighting is even, soft front-facing ambient illumination, utilizing matte surfaces and a restrained natural color palette with no text or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "scientists working in rainforest",
+        "alternate_search_queries": [
+          "ecology researchers outdoor study",
+          "climate scientists field work"
+        ]
+      },
+      {
+        "scene_no": 9,
+        "narration_excerpt": "इस तरह प्रकृति का यह विशाल जीव हमारे पर्यावरण को बचाने में एक अदृश्य रक्षक की तरह काम कर रहा है।",
+        "article_screenshot_collage": [
+          "https://www.pnas.org/doi/10.1073/pnas.2625344123"
+        ],
+        "shots": [
+          {
+            "shot_id": "1",
+            "script_text": "इस तरह प्रकृति का यह विशाल जीव हमारे पर्यावरण को बचाने में",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "An imposing forest elephant moving gracefully through tall sunlit trees in the wild.",
+            "search_queries": [
+              "majestic forest elephant sunbeams",
+              "giant wildlife in sunny jungle",
+              "forest elephant majestic movement"
+            ],
+            "preferred_sources": [
+              "Pexels",
+              "Shutterstock"
+            ],
+            "fallback_queries": [
+              "majestic elephant sun forest",
+              "wild elephant sun rays"
+            ],
+            "motion": "Slow pan right",
+            "overlay_text": "प्रकृति का विशाल जीव",
+            "image_prompt": "A grounded 3D illustrative scene of an imposing forest elephant moving gracefully through tall, sunlit ancient trees in the wild. The camera angle is a vertical 9:16 dynamic tracking shot. The foreground displays passing leafy fronds, the midground features the powerful walking elephant captured mid-stride, and the background shows vertical pillars of tall tree trunks. The lighting is even and golden with a soft volumetric glow, utilizing matte surfaces and a restrained palette of deep greens and warm ochres with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "2",
+            "script_text": "एक अदृश्य रक्षक की तरह काम कर रहा है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Cinematic wide shot of a dense green tropical jungle glowing under soft, beautiful twilight sun rays.",
+            "search_queries": [
+              "cinematic green jungle sun rays",
+              "magical rainforest twilight view",
+              "beautiful nature guardian forest"
+            ],
+            "preferred_sources": [
+              "Unsplash",
+              "Pixabay"
+            ],
+            "fallback_queries": [
+              "magical forest lighting",
+              "sunlit green canopy"
+            ],
+            "motion": "Zoom out slowly",
+            "overlay_text": "अदृश्य रक्षक",
+            "image_prompt": "A wide 3D illustrative scene of a dense green tropical jungle glowing under soft, beautiful twilight sun rays, symbolizing a protected natural sanctuary. The camera angle is a vertical 9:16 wide establishing shot looking up slightly. The foreground features rich tangled undergrowth, the midground shows layered rolling canopies of massive trees, and the background transitions into a soft glowing twilight sky. The lighting is even, diffuse, and peaceful, employing matte surfaces and a restrained twilight palette of deep teal, violet, and warm gold with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "majestic forest elephant sunbeams",
+        "alternate_search_queries": [
+          "giant wildlife in sunny jungle",
+          "forest elephant majestic movement"
+        ]
+      }
+    ],
+    "image_search_queries": [
+      "sunlight through rainforest canopy",
+      "ecological modeling software screen",
+      "forest elephant population herd",
+      "aboveground carbon storage forest",
+      "tall ancient rainforest trees",
+      "tropical forest undergrowth plants",
+      "strong thick tree trunks forest",
+      "scientific research document paper",
+      "degraded forest climate impact",
+      "scientists working in rainforest",
+      "cinematic green jungle sun rays"
+    ],
+    "video_search_queries": [
+      "african forest elephant jungle",
+      "satellite lidar laser earth",
+      "elephant eating tree branches",
+      "large animal ecosystem balance",
+      "elephant walking away misty forest",
+      "wildlife conservation elephant close up",
+      "majestic forest elephant sunbeams"
+    ],
+    "fallback_search_queries": [],
+    "model_used": "gemini-3.5-flash-lite",
+    "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Maintain a consistent 3D educational illustration style across all shots, featuring matte pastel-toned surfaces, neutral studio or natural lighting, clear depth-of-field separation, and a professional scientific documentary aesthetic tailored for vertical 9:16 framing.",
+    "prompt_model": "gemini-3.5-flash-lite"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "1",
+      "image_prompt": "An isometric 3D educational illustration depicting a massive African forest elephant walking slowly through a dense, vibrant tropical rainforest canopy, viewed from a straight-on vertical 9:16 angle. The foreground features detailed leafy undergrowth, the midground shows the majestic elephant with textured grey skin stepping over roots, and the background contains towering emerald green tree trunks. The lighting is soft and even daylight filtering through the canopy, casting subtle ambient occlusion shadows. The scene uses matte surfaces and a restrained, natural green and brown palette with no text or UI elements. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "क्या आपको पता है कि अफ्रीकी जंगलों में घूमने वाले विशाल हाथी",
+      "visual_description": "A majestic African forest elephant walking through a dense, green tropical rainforest canopy.",
+      "duration_seconds": 4.0,
+      "motion": "Slow zoom in"
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "2",
+      "image_prompt": "A 3D educational diagram showing golden shafts of sunlight filtering down through massive green rainforest trees into the soil layers, illustrating carbon absorption and earth health. The camera angle is a vertical 9:16 low-angle shot looking upward through the dense foliage. The foreground displays translucent glowing carbon particle streams descending toward tree crowns, the midground features thick woody trunks, and the background fades into a soft atmospheric haze. The lighting is even, diffuse, and luminous, utilizing matte surface textures and a restrained palette of deep greens and warm ambers with no text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हवा में मौजूद कार्बन को सोखकर धरती की सेहत सुधारने में बहुत बड़ा योगदान देते हैं?",
+      "visual_description": "Sunlight filtering through massive green rainforest trees, representing carbon absorption and healthy earth.",
+      "duration_seconds": 4.0,
+      "motion": "Pan upward"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "1",
+      "image_prompt": "An isometric educational diagram showing an orbiting satellite scanning a 3D digital model of a tropical rainforest with precise green laser beams, illustrating Lidar technology. The camera angle is a vertical 9:16 overhead perspective angled downward. The foreground features a minimalist technological grid plane, the midground displays fine laser lines intersecting with a detailed 3D canopy model, and the background is a clean solid dark slate blue. The lighting is even and flat with a technical studio glow, utilizing matte surfaces and a restrained blue, green, and white palette with no text or icons. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हाल ही में हुए एक वैज्ञानिक शोध में अंतरिक्ष से मिलने वाली लेजर डेटा",
+      "visual_description": "Animation of satellite scanning earth with laser beams (Lidar technology illustration, illustrative=true).",
+      "duration_seconds": 4.0,
+      "motion": "Dynamic camera rotation"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "2",
+      "image_prompt": "An isometric 3D educational diagram of scientific ecological modeling graphs and digital forest mapping software interfaces rendered as clean physical blocks on a clean desk. The camera angle is a vertical 9:16 medium shot looking straight at the models. The foreground features simplified analytical bar models, the midground shows a detailed topographic 3D forest terrain block, and the background is a neutral solid light gray. The lighting is even, shadowless studio illumination, employing matte surfaces and a restrained palette of cool grays, teals, and soft greens with no text, numbers, or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "यानी लाइट डिटेक्शन एंड रेंजिंग तकनीक और पारिस्थितिक मॉडलिंग का उपयोग करके यह चौंकाने वाला खुलासा किया गया है।",
+      "visual_description": "Scientific ecological modeling graphs and digital 3D forest mapping software interface on computer screen.",
+      "duration_seconds": 4.0,
+      "motion": "Subtle zoom"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "1",
+      "image_prompt": "A grounded 3D illustrative scene depicting a lush, dense tropical rainforest ecosystem featuring a healthy herd of African forest elephants roaming freely among thick vegetation. The camera angle is a vertical 9:16 wide eye-level shot. The foreground has wide fern leaves, the midground highlights multiple elephants of varying sizes interacting calmly, and the background consists of a dense wall of tall jungle trees. The lighting is bright, even, overcast daylight, featuring matte surfaces and a restrained organic palette of deep forest greens and earthen browns with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "शोध के अनुसार जिन जंगलों में हाथियों की आबादी अधिक होती है",
+      "visual_description": "Lush, dense tropical forest with healthy elephant herd roaming freely.",
+      "duration_seconds": 4.0,
+      "motion": "Slow pan right"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "2",
+      "image_prompt": "An isometric educational comparison diagram split vertically into two distinct sections, contrasting a thick carbon-storage forest versus a degraded forest area lacking large fauna. The camera angle is a vertical 9:16 full-bleed view. The left side foreground and midground display ultra-dense, tall towering trees with voluminous canopies, while the right side shows sparse, thin, stunted vegetation. The lighting is even and balanced across both halves, using matte surfaces and a restrained contrasting palette of rich green versus muted ochre with no text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वे उन जंगलों की तुलना में काफी ज्यादा ऊपर जमीन पर यानी एबवग्राउंड कार्बन का भंडारण करते हैं जहाँ हाथी विलुप्त हो चुके हैं।",
+      "visual_description": "Comparison graphic or split view showing thick carbon storage trees versus a degraded forest area (illustrative=true).",
+      "duration_seconds": 5.0,
+      "motion": "Ken Burns effect"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "1",
+      "image_prompt": "A close-up 3D illustrative scene of a single African forest elephant feeding on woody branches and green leaves in its natural habitat. The camera angle is a vertical 9:16 macro-focused medium shot. The foreground shows textured elephant trunk gripping detailed green foliage, the midground focuses on the elephant's eye and head profile, and the background is softly blurred tropical brush. The lighting is even, soft directional sunlight from the side, utilizing matte surfaces and a restrained natural earth-tone palette with no text or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इसके पीछे मुख्य वजह यह है कि हाथी अपने खानपान",
+      "visual_description": "Close-up of a forest elephant feeding on branches and leaves in the wild.",
+      "duration_seconds": 4.0,
+      "motion": "Zoom in"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "2",
+      "image_prompt": "A grounded 3D illustrative scene showing tall, towering ancient trees stretching straight up toward a bright sky in a pristine rainforest. The camera angle is a vertical 9:16 extreme low angle tilting vertically upward. The foreground features massive textured tree buttress roots, the midground captures long vertical trunk columns rising upward, and the background shows the dense interlaced canopy against a soft pale sky. The lighting is even, ambient vertical daylight, employing matte surfaces and a restrained palette of woody browns and lush greens with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "और बीजों के बिखराव के जरिए लंबे और घने पेड़ों के विकास को बढ़ावा देते हैं।",
+      "visual_description": "Tall, towering ancient trees stretching up towards the bright sky in a pristine rainforest.",
+      "duration_seconds": 4.0,
+      "motion": "Tilt up"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "1",
+      "image_prompt": "A detailed 3D educational illustrative shot of wild tropical forest undergrowth featuring selective browsing plants and fallen twigs on the ground. The camera angle is a vertical 9:16 low angle close-up moving slowly forward. The foreground shows detailed broad-leafed plants and rich soil texture, the midground presents young saplings and woody stems, and the background fades into a dark green shaded jungle interior. The lighting is even, soft, diffused ground-level illumination, utilizing matte surfaces and a restrained palette of deep greens and dark browns with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वे चुनिंदा पौधे और पत्तियां खाते हैं जिससे जंगल की संरचना",
+      "visual_description": "Detailed shot of wild tropical forest undergrowth and selective browsing plants.",
+      "duration_seconds": 4.0,
+      "motion": "Slow pan left"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "2",
+      "image_prompt": "A 3D educational cutaway cross-section showing strong, thick tree trunks deeply rooted in rich, multi-layered rainforest soil, absorbing carbon effectively. The camera angle is a vertical 9:16 split view showing aboveground trunks and underground root systems simultaneously. The foreground displays soil strata and root networks, the midground features massive woody tree bases, and the background is a clean neutral backdrop. The lighting is even and explanatory with soft studio contrast, utilizing matte surfaces and a restrained palette of earthy browns and natural greens with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "सदियों से ऐसी ढलती है कि वहां मजबूत और कार्बन रोकने वाले पेड़ ज्यादा टिक पाते हैं।",
+      "visual_description": "Strong, thick tree trunks deeply rooted in rich rainforest soil, absorbing carbon effectively.",
+      "duration_seconds": 5.0,
+      "motion": "Slow zoom out"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "1",
+      "image_prompt": "A grounded 3D illustrative scene of a single large forest elephant resting peacefully amidst a lush green tropical ecosystem. The camera angle is a vertical 9:16 medium-wide stable shot. The foreground features soft green moss and tropical ferns, the midground shows the large adult elephant resting in a calm posture, and the background consists of tranquil rainforest greenery. The lighting is even, gentle ambient sunlight filtering through high branches, using matte surfaces and a restrained peaceful natural palette with no text or UI. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हालांकि यह एक स्थापित पारिस्थितिक सिद्धांत है कि बड़े जानवर जंगल के प्राकृतिक संतुलन को बनाए रखते हैं",
+      "visual_description": "A large forest elephant resting peacefully amidst lush green tropical ecosystem.",
+      "duration_seconds": 5.0,
+      "motion": "Subtle zoom in"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "2",
+      "image_prompt": "An isometric 3D educational infographic graphic featuring a stylized environmental research document symbol with subtle ecological balance indicator nodes, highlighting elephant presence. The camera angle is a vertical 9:16 centered top-down isometric view. The foreground features minimal data platform bases, the midground presents clean geometric paper and ecological emblem shapes, and the background is a solid muted slate gray. The lighting is flat and even without harsh shadows, utilizing matte surfaces and a restrained professional palette of greens and grays with no text or letters. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "लेकिन इस नए शोध से यह बात पुख्ता हो जाती है कि हाथियों की मौजूदगी पर्यावरण संतुलन के लिए कितनी जरूरी है।",
+      "visual_description": "Scientific research document excerpt highlighting elephant presence and environmental importance (illustrative=true).",
+      "duration_seconds": 5.0,
+      "motion": "Pan down"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "1",
+      "image_prompt": "A grounded 3D illustrative scene depicting a solitary elephant walking away into a misty, distant rainforest horizon. The camera angle is a vertical 9:16 wide perspective shot. The foreground shows sparse forest floor vegetation, the midground features the small receding silhouette of the elephant moving down a path, and the background fades into a soft pale atmospheric fog and distant tree lines. The lighting is even, overcast, and muted, using matte surfaces and a restrained desaturated green and gray palette with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "अगर जंगलों से हाथियों की संख्या लगातार कम होती गई",
+      "visual_description": "An elephant walking away into a misty, distant rainforest horizon.",
+      "duration_seconds": 4.0,
+      "motion": "Slow zoom out"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "2",
+      "image_prompt": "An isometric 3D educational diagram illustrating a vulnerable, thinning forest area experiencing environmental climate degradation and reduced canopy cover. The camera angle is a vertical 9:16 high-angle overview. The foreground shows dry, sparse soil patches and withered vegetation, the midground displays scattered thin trees with reduced foliage, and the background is a solid neutral muted backdrop. The lighting is flat, even, and diffuse, utilizing matte surfaces and a restrained palette of muted browns, dull greens, and grays with no text or labels. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "तो इससे कार्बन सोखने की प्राकृतिक क्षमता पर बुरा असर पड़ सकता है.",
+      "visual_description": "Deforested or vulnerable forest area showing environmental climate degradation (illustrative=true).",
+      "duration_seconds": 4.0,
+      "motion": "Pan right"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "1",
+      "image_prompt": "A grounded 3D illustrative scene showing stylized environmental scientists working outdoors in a lush forest research setting, reviewing ecological climate data models on a matte tablet. The camera angle is a vertical 9:16 medium eye-level shot. The foreground features clean minimalist field equipment and large leaves, the midground shows two simplified researcher figures in neutral field gear, and the background is a dense green jungle wall. The lighting is even, natural daylight, employing matte surfaces and a restrained professional palette with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वैज्ञानिकों का मानना है कि जलवायु परिवर्तन से निपटने के लिए",
+      "visual_description": "Scientists working in forest research or reviewing ecological climate data outdoors.",
+      "duration_seconds": 4.0,
+      "motion": "Subtle pan left"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "2",
+      "image_prompt": "A close-up 3D illustrative shot of a healthy forest elephant looking directly forward with calm, intelligent features in a peaceful jungle clearing. The camera angle is a vertical 9:16 tight medium portrait shot. The foreground highlights the textured skin of the elephant's head and ears, the midground frames its gentle eyes, and the background consists of out-of-focus soft green foliage. The lighting is even, soft front-facing ambient illumination, utilizing matte surfaces and a restrained natural color palette with no text or watermarks. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वन्यजीवों का संरक्षण भी उतना ही महत्वपूर्ण है जितना कि अन्य उपाय।",
+      "visual_description": "A close-up shot of a healthy forest elephant looking directly towards the camera in peaceful surroundings.",
+      "duration_seconds": 4.0,
+      "motion": "Zoom in"
+    },
+    {
+      "scene_no": 9,
+      "shot_id": "1",
+      "image_prompt": "A grounded 3D illustrative scene of an imposing forest elephant moving gracefully through tall, sunlit ancient trees in the wild. The camera angle is a vertical 9:16 dynamic tracking shot. The foreground displays passing leafy fronds, the midground features the powerful walking elephant captured mid-stride, and the background shows vertical pillars of tall tree trunks. The lighting is even and golden with a soft volumetric glow, utilizing matte surfaces and a restrained palette of deep greens and warm ochres with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस तरह प्रकृति का यह विशाल जीव हमारे पर्यावरण को बचाने में",
+      "visual_description": "An imposing forest elephant moving gracefully through tall sunlit trees in the wild.",
+      "duration_seconds": 4.0,
+      "motion": "Slow pan right"
+    },
+    {
+      "scene_no": 9,
+      "shot_id": "2",
+      "image_prompt": "A wide 3D illustrative scene of a dense green tropical jungle glowing under soft, beautiful twilight sun rays, symbolizing a protected natural sanctuary. The camera angle is a vertical 9:16 wide establishing shot looking up slightly. The foreground features rich tangled undergrowth, the midground shows layered rolling canopies of massive trees, and the background transitions into a soft glowing twilight sky. The lighting is even, diffuse, and peaceful, employing matte surfaces and a restrained twilight palette of deep teal, violet, and warm gold with no text. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "एक अदृश्य रक्षक की तरह काम कर रहा है।",
+      "visual_description": "Cinematic wide shot of a dense green tropical jungle glowing under soft, beautiful twilight sun rays.",
+      "duration_seconds": 4.0,
+      "motion": "Zoom out slowly"
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}
