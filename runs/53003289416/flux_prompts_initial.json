@@ -1,0 +1,99 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare.",
+    "continuity_guide": "Maintain a consistent 3D educational illustration style across all shots, featuring matte pastel-toned surfaces, neutral studio or natural lighting, clear depth-of-field separation, and a professional scientific documentary aesthetic tailored for vertical 9:16 framing.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "1",
+        "image_prompt": "An isometric 3D educational illustration depicting a massive African forest elephant walking slowly through a dense, vibrant tropical rainforest canopy, viewed from a straight-on vertical 9:16 angle. The foreground features detailed leafy undergrowth, the midground shows the majestic elephant with textured grey skin stepping over roots, and the background contains towering emerald green tree trunks. The lighting is soft and even daylight filtering through the canopy, casting subtle ambient occlusion shadows. The scene uses matte surfaces and a restrained, natural green and brown palette with no text or UI elements."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "2",
+        "image_prompt": "A 3D educational diagram showing golden shafts of sunlight filtering down through massive green rainforest trees into the soil layers, illustrating carbon absorption and earth health. The camera angle is a vertical 9:16 low-angle shot looking upward through the dense foliage. The foreground displays translucent glowing carbon particle streams descending toward tree crowns, the midground features thick woody trunks, and the background fades into a soft atmospheric haze. The lighting is even, diffuse, and luminous, utilizing matte surface textures and a restrained palette of deep greens and warm ambers with no text or labels."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "1",
+        "image_prompt": "An isometric educational diagram showing an orbiting satellite scanning a 3D digital model of a tropical rainforest with precise green laser beams, illustrating Lidar technology. The camera angle is a vertical 9:16 overhead perspective angled downward. The foreground features a minimalist technological grid plane, the midground displays fine laser lines intersecting with a detailed 3D canopy model, and the background is a clean solid dark slate blue. The lighting is even and flat with a technical studio glow, utilizing matte surfaces and a restrained blue, green, and white palette with no text or icons."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "2",
+        "image_prompt": "An isometric 3D educational diagram of scientific ecological modeling graphs and digital forest mapping software interfaces rendered as clean physical blocks on a clean desk. The camera angle is a vertical 9:16 medium shot looking straight at the models. The foreground features simplified analytical bar models, the midground shows a detailed topographic 3D forest terrain block, and the background is a neutral solid light gray. The lighting is even, shadowless studio illumination, employing matte surfaces and a restrained palette of cool grays, teals, and soft greens with no text, numbers, or UI."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "1",
+        "image_prompt": "A grounded 3D illustrative scene depicting a lush, dense tropical rainforest ecosystem featuring a healthy herd of African forest elephants roaming freely among thick vegetation. The camera angle is a vertical 9:16 wide eye-level shot. The foreground has wide fern leaves, the midground highlights multiple elephants of varying sizes interacting calmly, and the background consists of a dense wall of tall jungle trees. The lighting is bright, even, overcast daylight, featuring matte surfaces and a restrained organic palette of deep forest greens and earthen browns with no text."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "2",
+        "image_prompt": "An isometric educational comparison diagram split vertically into two distinct sections, contrasting a thick carbon-storage forest versus a degraded forest area lacking large fauna. The camera angle is a vertical 9:16 full-bleed view. The left side foreground and midground display ultra-dense, tall towering trees with voluminous canopies, while the right side shows sparse, thin, stunted vegetation. The lighting is even and balanced across both halves, using matte surfaces and a restrained contrasting palette of rich green versus muted ochre with no text or labels."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "1",
+        "image_prompt": "A close-up 3D illustrative scene of a single African forest elephant feeding on woody branches and green leaves in its natural habitat. The camera angle is a vertical 9:16 macro-focused medium shot. The foreground shows textured elephant trunk gripping detailed green foliage, the midground focuses on the elephant's eye and head profile, and the background is softly blurred tropical brush. The lighting is even, soft directional sunlight from the side, utilizing matte surfaces and a restrained natural earth-tone palette with no text or watermarks."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "2",
+        "image_prompt": "A grounded 3D illustrative scene showing tall, towering ancient trees stretching straight up toward a bright sky in a pristine rainforest. The camera angle is a vertical 9:16 extreme low angle tilting vertically upward. The foreground features massive textured tree buttress roots, the midground captures long vertical trunk columns rising upward, and the background shows the dense interlaced canopy against a soft pale sky. The lighting is even, ambient vertical daylight, employing matte surfaces and a restrained palette of woody browns and lush greens with no text."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "1",
+        "image_prompt": "A detailed 3D educational illustrative shot of wild tropical forest undergrowth featuring selective browsing plants and fallen twigs on the ground. The camera angle is a vertical 9:16 low angle close-up moving slowly forward. The foreground shows detailed broad-leafed plants and rich soil texture, the midground presents young saplings and woody stems, and the background fades into a dark green shaded jungle interior. The lighting is even, soft, diffused ground-level illumination, utilizing matte surfaces and a restrained palette of deep greens and dark browns with no text."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "2",
+        "image_prompt": "A 3D educational cutaway cross-section showing strong, thick tree trunks deeply rooted in rich, multi-layered rainforest soil, absorbing carbon effectively. The camera angle is a vertical 9:16 split view showing aboveground trunks and underground root systems simultaneously. The foreground displays soil strata and root networks, the midground features massive woody tree bases, and the background is a clean neutral backdrop. The lighting is even and explanatory with soft studio contrast, utilizing matte surfaces and a restrained palette of earthy browns and natural greens with no text."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "1",
+        "image_prompt": "A grounded 3D illustrative scene of a single large forest elephant resting peacefully amidst a lush green tropical ecosystem. The camera angle is a vertical 9:16 medium-wide stable shot. The foreground features soft green moss and tropical ferns, the midground shows the large adult elephant resting in a calm posture, and the background consists of tranquil rainforest greenery. The lighting is even, gentle ambient sunlight filtering through high branches, using matte surfaces and a restrained peaceful natural palette with no text or UI."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "2",
+        "image_prompt": "An isometric 3D educational infographic graphic featuring a stylized environmental research document symbol with subtle ecological balance indicator nodes, highlighting elephant presence. The camera angle is a vertical 9:16 centered top-down isometric view. The foreground features minimal data platform bases, the midground presents clean geometric paper and ecological emblem shapes, and the background is a solid muted slate gray. The lighting is flat and even without harsh shadows, utilizing matte surfaces and a restrained professional palette of greens and grays with no text or letters."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "1",
+        "image_prompt": "A grounded 3D illustrative scene depicting a solitary elephant walking away into a misty, distant rainforest horizon. The camera angle is a vertical 9:16 wide perspective shot. The foreground shows sparse forest floor vegetation, the midground features the small receding silhouette of the elephant moving down a path, and the background fades into a soft pale atmospheric fog and distant tree lines. The lighting is even, overcast, and muted, using matte surfaces and a restrained desaturated green and gray palette with no text."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "2",
+        "image_prompt": "An isometric 3D educational diagram illustrating a vulnerable, thinning forest area experiencing environmental climate degradation and reduced canopy cover. The camera angle is a vertical 9:16 high-angle overview. The foreground shows dry, sparse soil patches and withered vegetation, the midground displays scattered thin trees with reduced foliage, and the background is a solid neutral muted backdrop. The lighting is flat, even, and diffuse, utilizing matte surfaces and a restrained palette of muted browns, dull greens, and grays with no text or labels."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "1",
+        "image_prompt": "A grounded 3D illustrative scene showing stylized environmental scientists working outdoors in a lush forest research setting, reviewing ecological climate data models on a matte tablet. The camera angle is a vertical 9:16 medium eye-level shot. The foreground features clean minimalist field equipment and large leaves, the midground shows two simplified researcher figures in neutral field gear, and the background is a dense green jungle wall. The lighting is even, natural daylight, employing matte surfaces and a restrained professional palette with no text."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "2",
+        "image_prompt": "A close-up 3D illustrative shot of a healthy forest elephant looking directly forward with calm, intelligent features in a peaceful jungle clearing. The camera angle is a vertical 9:16 tight medium portrait shot. The foreground highlights the textured skin of the elephant's head and ears, the midground frames its gentle eyes, and the background consists of out-of-focus soft green foliage. The lighting is even, soft front-facing ambient illumination, utilizing matte surfaces and a restrained natural color palette with no text or watermarks."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "1",
+        "image_prompt": "A grounded 3D illustrative scene of an imposing forest elephant moving gracefully through tall, sunlit ancient trees in the wild. The camera angle is a vertical 9:16 dynamic tracking shot. The foreground displays passing leafy fronds, the midground features the powerful walking elephant captured mid-stride, and the background shows vertical pillars of tall tree trunks. The lighting is even and golden with a soft volumetric glow, utilizing matte surfaces and a restrained palette of deep greens and warm ochres with no text."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "2",
+        "image_prompt": "A wide 3D illustrative scene of a dense green tropical jungle glowing under soft, beautiful twilight sun rays, symbolizing a protected natural sanctuary. The camera angle is a vertical 9:16 wide establishing shot looking up slightly. The foreground features rich tangled undergrowth, the midground shows layered rolling canopies of massive trees, and the background transitions into a soft glowing twilight sky. The lighting is even, diffuse, and peaceful, employing matte surfaces and a restrained twilight palette of deep teal, violet, and warm gold with no text."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
