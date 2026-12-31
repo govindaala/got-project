@@ -1,0 +1,306 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि क्वांटम सेंसिंग सरणियों में शोर और कंपन से सेंसर की सटीकता कैसे बचाई जा सकती है? हाल ही में किए गए एक ताज़ा सैद्धांतिक शोध में वैज्ञानिकों ने इस समस्या का एक अनूठा समाधान खोज निकाला है।",
+      "shots": [
+        {
+          "shot_id": "1_1",
+          "script_text": "क्या आपको पता है कि क्वांटम सेंसिंग सरणियों में शोर और कंपन से सेंसर की सटीकता कैसे बचाई जा सकती है?",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A close-up conceptual 3D render of a quantum sensor array glowing with subtle pulses, surrounded by chaotic ambient noise waves.",
+          "search_queries": [
+            "quantum sensor array",
+            "quantum technology lab",
+            "sensor noise reduction"
+          ],
+          "preferred_sources": [
+            "arXiv",
+            "APS"
+          ],
+          "fallback_queries": [
+            "quantum physics graphics",
+            "technology laboratory"
+          ],
+          "motion": "Zoom in slowly",
+          "overlay_text": "क्वांटम सेंसर की सटीकता"
+        },
+        {
+          "shot_id": "1_2",
+          "script_text": "हाल ही में किए गए एक ताज़ा सैद्धांतिक शोध में वैज्ञानिकों ने इस समस्या का एक अनूठा समाधान खोज निकाला है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "An illustrative theoretical physics equations board showing quantum Fisher information and coupling formulas.",
+          "search_queries": [
+            "theoretical physics equations",
+            "quantum research formula",
+            "scientific paper data"
+          ],
+          "preferred_sources": [
+            "arXiv"
+          ],
+          "fallback_queries": [
+            "physics blackboard",
+            "mathematical formulas"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "नया सैद्धांतिक शोध"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://arxiv.org/html/2612.48553"
+      ],
+      "asset_type": "image",
+      "search_query": "quantum sensor array",
+      "alternate_search_queries": [
+        "quantum technology lab",
+        "sensor noise reduction"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "जब कई सारे क्वांटम सेंसरों को एक साथ जोड़कर सरणी बनाई जाती है तो वे बेहद सूक्ष्म संकेतों को पकड़ सकते हैं। लेकिन समस्या यह होती है कि बाहरी शोर इस पूरी व्यवस्था के फायदों को नष्ट कर सकता है।",
+      "shots": [
+        {
+          "shot_id": "2_1",
+          "script_text": "जब कई सारे क्वांटम सेंसरों को एक साथ जोड़कर सरणी बनाई जाती है तो वे बेहद सूक्ष्म संकेतों को पकड़ सकते हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "A structured grid of connected superconducting qubits and quantum nodes glowing blue.",
+          "search_queries": [
+            "superconducting qubit grid",
+            "quantum processor chip",
+            "sensor array network"
+          ],
+          "preferred_sources": [
+            "arXiv"
+          ],
+          "fallback_queries": [
+            "quantum chip",
+            "microprocessor grid"
+          ],
+          "motion": "Dynamic push in",
+          "overlay_text": "क्वांटम सेंसर सरणी"
+        },
+        {
+          "shot_id": "2_2",
+          "script_text": "लेकिन समस्या यह होती है कि बाहरी शोर इस पूरी व्यवस्था के फायदों को नष्ट कर सकता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Red thermal noise waves disrupting a neat green grid of quantum sensors.",
+          "search_queries": [
+            "thermal noise disruption",
+            "quantum interference noise",
+            "signal degradation physics"
+          ],
+          "preferred_sources": [
+            "arXiv"
+          ],
+          "fallback_queries": [
+            "signal noise static",
+            "wave interference"
+          ],
+          "motion": "Shake effect slightly",
+          "overlay_text": "बाहरी शोर और बाधा"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://arxiv.org/html/2612.48553"
+      ],
+      "asset_type": "image",
+      "search_query": "superconducting qubit grid",
+      "alternate_search_queries": [
+        "quantum processor chip",
+        "sensor array network"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "शोधकर्ताओं ने यह दर्शाया है कि यह सुरक्षा पूरी तरह से सेंसरों के आंतरिक राज्यों और उनके युग्मन बलों पर निर्भर करती है। यदि सिग्नन और शोर विभिन्न तरंग दैर्ध्य के साथ भिन्न होते हैं तो सेंसरों की सुसंगत व्यवस्था उनके लिए एक मजबूत ढाल बन सकती है।",
+      "shots": [
+        {
+          "shot_id": "3_1",
+          "script_text": "शोधकर्ताओं ने यह दर्शाया है कि यह सुरक्षा पूरी तरह से सेंसरों के आंतरिक राज्यों और उनके युग्मन बलों पर निर्भर करती है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Diagram showing internal quantum states and coupling strengths between adjacent nodes.",
+          "search_queries": [
+            "quantum state coupling",
+            "coupling strength physics",
+            "quantum array model"
+          ],
+          "preferred_sources": [
+            "arXiv"
+          ],
+          "fallback_queries": [
+            "quantum interaction diagram",
+            "physics network"
+          ],
+          "motion": "Smooth zoom",
+          "overlay_text": "आंतरिक राज्य और युग्मन बल"
+        },
+        {
+          "shot_id": "3_2",
+          "script_text": "यदि सिग्नन और शोर विभिन्न तरंग दैर्ध्य के साथ भिन्न होते हैं तो सेंसरों की सुसंगत व्यवस्था उनके लिए एक मजबूत ढाल बन सकती है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Harmonic wave patterns forming a protective shield barrier around a central quantum array.",
+          "search_queries": [
+            "wavelength wave interference",
+            "coherent quantum array",
+            "protective shield wave physics"
+          ],
+          "preferred_sources": [
+            "arXiv"
+          ],
+          "fallback_queries": [
+            "wave dynamics",
+            "physics shield"
+          ],
+          "motion": "Rotate slowly",
+          "overlay_text": "सुसंगत व्यवस्था और ढाल"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://arxiv.org/html/2612.48553"
+      ],
+      "asset_type": "image",
+      "search_query": "quantum state coupling",
+      "alternate_search_queries": [
+        "coupling strength physics",
+        "quantum array model"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "उदाहरण के लिए यदि कोई संकेत पांच सेंसरों के बाद खुद को दोहराता है और शोर में यह तरंग गायब है तो सेंसरों के बीच की दूरियां विशेष अनुपातों में होनी चाहिए। शोध के अनुसार यदि सेंसरों के बीच की दूरी सुनहरे अनुपात यानी गोल्डन रेश्यो पर आधारित तीन अलग-अलग ताकतों से जुड़ी हो तो वे शोर का सफलतापूर्वक सामना कर सकते हैं।",
+      "shots": [
+        {
+          "shot_id": "4_1",
+          "script_text": "उदाहरण के लिए यदि कोई संकेत पांच सेंसरों के बाद खुद को दोहराता है और शोर में यह तरंग गायब है तो सेंसरों के बीच की दूरियां विशेष अनुपातों में होनी चाहिए।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "A mathematical series showing periodic intervals across five sensor nodes with repeating signal markers.",
+          "search_queries": [
+            "periodic signal repetition",
+            "sensor spacing ratio",
+            "golden ratio physics"
+          ],
+          "preferred_sources": [
+            "arXiv"
+          ],
+          "fallback_queries": [
+            "math sequence ratio",
+            "geometric spacing"
+          ],
+          "motion": "Pan left to right",
+          "overlay_text": "विशेष अनुपात और दूरियां"
+        },
+        {
+          "shot_id": "4_2",
+          "script_text": "शोध के अनुसार यदि सेंसरों के बीच की दूरी सुनहरे अनुपात यानी गोल्डन रेश्यो पर आधारित तीन अलग-अलग ताकतों से जुड़ी हो तो वे शोर का सफलतापूर्वक सामना कर सकते हैं।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "Geometric visualization of the golden ratio applied to interacting quantum coupling strengths.",
+          "search_queries": [
+            "golden ratio geometry",
+            "fibonacci golden spiral physics",
+            "quantum coupling ratios"
+          ],
+          "preferred_sources": [
+            "arXiv"
+          ],
+          "fallback_queries": [
+            "golden ratio pattern",
+            "mathematical spiral"
+          ],
+          "motion": "Zoom in on golden ratio center",
+          "overlay_text": "गोल्डन रेश्यो आधारित सुरक्षा"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://arxiv.org/html/2612.48553"
+      ],
+      "asset_type": "image",
+      "search_query": "periodic signal repetition",
+      "alternate_search_queries": [
+        "sensor spacing ratio",
+        "golden ratio physics"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इसके लिए माप के दौरान किसी भी जटिल नियंत्रण की आवश्यकता नहीं होती है क्योंकि सेंसरों के अपने आंतरिक युग्मन बल ही उन्हें इस सुरक्षा प्रदान करते हैं। यह परिकल्पना क्वांटम सेंसरों के डिजाइन में एक नया और क्रांतिकारी दृष्टिकोण पेश करती है जिससे भविष्य की तकनीकों में माप की सटीकता को और अधिक प्रभावी ढंग से सुरक्षित किया जा सकेगा।",
+      "shots": [
+        {
+          "shot_id": "5_1",
+          "script_text": "इसके लिए माप के दौरान किसी भी जटिल नियंत्रण की आवश्यकता नहीं होती है क्योंकि सेंसरों के अपने आंतरिक युग्मन बल ही उन्हें इस सुरक्षा प्रदान करते हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Autonomous quantum sensor array operating smoothly without external control wires or complex feedback loops.",
+          "search_queries": [
+            "autonomous quantum sensor",
+            "passive quantum sensing",
+            "internal coupling mechanism"
+          ],
+          "preferred_sources": [
+            "arXiv"
+          ],
+          "fallback_queries": [
+            "quantum device passive",
+            "automatic sensor control"
+          ],
+          "motion": "Smooth pan right",
+          "overlay_text": "आंतरिक युग्मन बल"
+        },
+        {
+          "shot_id": "5_2",
+          "script_text": "यह परिकल्पना क्वांटम सेंसरों के डिजाइन में एक नया और क्रांतिकारी दृष्टिकोण पेश करती है जिससे भविष्य की तकनीकों में माप की सटीकता को और अधिक प्रभावी ढंग से सुरक्षित किया जा सकेगा।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Futuristic high-precision quantum technology lab concept with glowing measurement scales and stable output graphs.",
+          "search_queries": [
+            "future quantum technology design",
+            "high precision measurement lab",
+            "quantum sensing evolution"
+          ],
+          "preferred_sources": [
+            "arXiv",
+            "APS"
+          ],
+          "fallback_queries": [
+            "advanced quantum lab",
+            "tech future graphics"
+          ],
+          "motion": "Slow pull back",
+          "overlay_text": "क्रांतिकारी दृष्टिकोण"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://arxiv.org/html/2612.48553"
+      ],
+      "asset_type": "image",
+      "search_query": "autonomous quantum sensor",
+      "alternate_search_queries": [
+        "passive quantum sensing",
+        "internal coupling mechanism"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "quantum sensor array",
+    "theoretical physics equations",
+    "superconducting qubit grid",
+    "thermal noise disruption",
+    "quantum state coupling",
+    "wavelength wave interference",
+    "periodic signal repetition",
+    "golden ratio geometry",
+    "autonomous quantum sensor",
+    "future quantum technology design"
+  ],
+  "video_search_queries": [],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
