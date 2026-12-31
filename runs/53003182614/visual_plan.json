@@ -1,0 +1,401 @@
+{
+  "topic": "gut-microbiota-malaria-immunity",
+  "title": "आंतों के सूक्ष्मजीव कैसे बढ़ाते हैं मलेरिया से लड़ने की ताकत",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि हमारे पेट के भीतर रहने वाले सूक्ष्मजीव हमारे शरीर की रोग प्रतिरोधक क्षमता को मलेरिया जैसी गंभीर बीमारी से लड़ने के लिए तैयार कर सकते हैं?",
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "क्या आपको पता है कि हमारे पेट के भीतर रहने वाले सूक्ष्मजीव",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Close-up cinematic shot of human abdomen silhouette with glowing microscopic microorganisms moving inside the gut.",
+          "search_queries": [
+            "gut microbiota animation video",
+            "microbiome inside human stomach",
+            "intestinal flora microscopic view"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "gut bacteria graphic",
+            "stomach microbiome animation"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "पेट के भीतर सूक्ष्मजीव"
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "हमारे शरीर की रोग प्रतिरोधक क्षमता को मलेरिया जैसी गंभीर बीमारी से लड़ने के लिए तैयार कर सकते हैं?",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Dynamic 3D rendering of white blood cells defending against malaria parasites in the bloodstream.",
+          "search_queries": [
+            "immune system fighting malaria animation",
+            "white blood cells vs malaria parasite",
+            "cellular immunity microscopic render"
+          ],
+          "preferred_sources": [
+            "Envato Elements",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "immune defense animation",
+            "malaria parasite blood cells"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "मलेरिया से मुकाबला"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://www.cell.com/cms/10.1016/j.celrep.2026.118524/asset/images/large/gr1.jpg"
+      ],
+      "asset_type": "video",
+      "search_query": "gut microbiota animation video",
+      "alternate_search_queries": [
+        "microbiome inside human stomach",
+        "intestinal flora microscopic view"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में सेल रिपोर्ट्स पत्रिका में प्रकाशित एक नए शोध से यह दिलचस्प बात सामने आई है। वैज्ञानिकों ने पाया है कि पेट में मौजूद सूक्ष्मजीवों का खास संतुलन शरीर की पूरी प्रणाली की रोग प्रतिरोधक क्षमता को बहुत गहराई से प्रभावित करता है.",
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "हाल ही में सेल रिपोर्ट्स पत्रिका में प्रकाशित एक नए शोध से यह दिलचस्प बात सामने आई है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A scientific journal publication page layout from Cell Reports highlighting microbiological research.",
+          "search_queries": [
+            "Cell Reports scientific journal mockup",
+            "medical research publication paper",
+            "scientific study article screenshot"
+          ],
+          "preferred_sources": [
+            "PubMed",
+            "Cell Press"
+          ],
+          "fallback_queries": [
+            "scientific paper journal",
+            "medical study report"
+          ],
+          "motion": "Static zoom",
+          "overlay_text": "Cell Reports शोध"
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "वैज्ञानिकों ने पाया है कि पेट में मौजूद सूक्ष्मजीवों का खास संतुलन शरीर की पूरी प्रणाली की रोग प्रतिरोधक क्षमता को बहुत गहराई से प्रभावित करता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Microscopic visualization showing balanced gut bacterial colonies communicating with human immune system pathways.",
+          "search_queries": [
+            "gut microbiome systemic immunity",
+            "microbial balance human health",
+            "intestinal bacteria network animation"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Envato Elements"
+          ],
+          "fallback_queries": [
+            "microbiome immunity link",
+            "gut flora network"
+          ],
+          "motion": "Smooth pan left",
+          "overlay_text": "रोग प्रतिरोधक संतुलन"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://pubmed.ncbi.nlm.nih.gov/43257711/"
+      ],
+      "asset_type": "image",
+      "search_query": "Cell Reports scientific journal mockup",
+      "alternate_search_queries": [
+        "medical research publication paper",
+        "scientific study article screenshot"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "इस अध्ययन के अनुसार जब चूहों के शरीर में सूक्ष्मजीवों के एक खास समूह को बसाया गया तो उन्होंने मलेरिया फैलाने वाले परजीवी के संक्रमण के खिलाफ बेहद मजबूत सुरक्षा विकसित कर ली। पारंपरिक रूप से रहने वाले जीवों की तुलना में इन खास सूक्ष्मजीवों वाले जीवों ने परजीवी के संक्रमण से बेहतर तरीके से मुकाबला किया और उनके खून में परजीवी की मात्रा काफी कम पाई गई।",
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "इस अध्ययन के अनुसार जब चूहों के शरीर में सूक्ष्मजीवों के एक खास समूह को बसाया गया",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Laboratory research environment showing gnotobiotic murine model study setup for microbiome analysis.",
+          "search_queries": [
+            "laboratory mice biomedical research",
+            "gnotobiotic mouse experiment lab",
+            "scientific lab research footage"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "lab research science",
+            "animal study laboratory"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "प्रयोगशाला अध्ययन"
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "तो उन्होंने मलेरिया फैलाने वाले परजीवी के संक्रमण के खिलाफ बेहद मजबूत सुरक्षा विकसित कर ली।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "3D medical animation showing decreased malaria parasites in blood vessels due to enhanced immunity.",
+          "search_queries": [
+            "malaria parasite clearance animation",
+            "parasite reduction in blood vessels",
+            "immunological defense against parasite"
+          ],
+          "preferred_sources": [
+            "Envato Elements",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "parasite clearance blood",
+            "malaria infection defense"
+          ],
+          "motion": "Pan up",
+          "overlay_text": "मजबूत सुरक्षा प्रणाली"
+        },
+        {
+          "shot_id": "shot_3_3",
+          "script_text": "पारंपरिक रूप से रहने वाले जीवों की तुलना में इन खास सूक्ष्मजीवों वाले जीवों ने परजीवी के संक्रमण से बेहतर तरीके से मुकाबला किया और उनके खून में परजीवी की मात्रा काफी कम पाई गई।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Comparative scientific graph chart showing lower parasitemia levels in specialized microbiome subjects.",
+          "search_queries": [
+            "scientific chart parasitemia reduction",
+            "immunology research bar graph",
+            "microbiome protection data plot"
+          ],
+          "preferred_sources": [
+            "Cell Reports",
+            "PubMed"
+          ],
+          "fallback_queries": [
+            "medical research graph",
+            "science data chart"
+          ],
+          "motion": "Dynamic zoom",
+          "overlay_text": "परजीवी की मात्रा में कमी"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://www.cell.com/cms/10.1016/j.celrep.2026.118524/asset/images/large/gr2.jpg"
+      ],
+      "asset_type": "video",
+      "search_query": "laboratory mice biomedical research",
+      "alternate_search_queries": [
+        "gnotobiotic mouse experiment lab",
+        "scientific lab research footage"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "वैज्ञानिकों का मानना है कि यह सुरक्षा प्रणाली शरीर की कोशिकाओं को सक्रिय करने और खास तरह की एंटीबॉडी बनाने की प्रक्रिया को तेज कर देती है।",
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "वैज्ञानिकों का मानना है कि यह सुरक्षा प्रणाली शरीर की कोशिकाओं को सक्रिय करने",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Close-up animation of immune cells activating and proliferating inside human lymphatic tissue.",
+          "search_queries": [
+            "immune cell activation animation",
+            "white blood cell proliferation",
+            "lymphocyte activation microscopic"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Envato Elements"
+          ],
+          "fallback_queries": [
+            "cellular activation animation",
+            "immune response cells"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "कोशिकाओं की सक्रियता"
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "और खास तरह की एंटीबॉडी बनाने की प्रक्रिया को तेज कर देती है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "3D rendering of Y-shaped antibody proteins binding to pathogen surfaces in the human body.",
+          "search_queries": [
+            "antibody production Y shaped proteins",
+            "humoral immunity antibody binding",
+            "immune response antibody animation"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "antibodies fighting infection",
+            "immune system antibodies"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "एंटीबॉडी निर्माण"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://www.cell.com/cms/10.1016/j.celrep.2026.118524/asset/images/large/gr3.jpg"
+      ],
+      "asset_type": "video",
+      "search_query": "immune cell activation animation",
+      "alternate_search_queries": [
+        "white blood cell proliferation",
+        "lymphocyte activation microscopic"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "हालांकि यह शोध अभी शुरुआती चरणों में है और प्रयोगशाला के नियंत्रित माहौल में किया गया है इसलिए इसे इंसानों पर पूरी तरह लागू करने से पहले अभी और अधिक अध्ययन की आवश्यकता है।",
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "हालांकि यह शोध अभी शुरुआती चरणों में है और प्रयोगशाला के नियंत्रित माहौल में किया गया है",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Modern laboratory setting with scientists examining test tubes and research data under bright lights.",
+          "search_queries": [
+            "medical research laboratory scientists working",
+            "laboratory experiment scientist microscope",
+            "preclinical research lab setting"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "scientific laboratory research",
+            "medical lab scientists"
+          ],
+          "motion": "Slow zoom",
+          "overlay_text": "शुरुआती शोध चरण"
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "इसलिए इसे इंसानों पर पूरी तरह लागू करने से पहले अभी और अधिक अध्ययन की आवश्यकता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Cinematic shot of a clinical research consultation room symbolizing future medical trials.",
+          "search_queries": [
+            "clinical trial research consultation medical",
+            "doctor reviewing clinical data",
+            "medical science future study"
+          ],
+          "preferred_sources": [
+            "Envato Elements",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "clinical research medical",
+            "doctor science consultation"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "मानव परीक्षण बाकी"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://pubmed.ncbi.nlm.nih.gov/43257711/"
+      ],
+      "asset_type": "image",
+      "search_query": "medical research laboratory scientists working",
+      "alternate_search_queries": [
+        "laboratory experiment scientist microscope",
+        "preclinical research lab setting"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "फिर भी यह खोज भविष्य में संक्रामक रोगों से निपटने के लिए नई और प्राकृतिक रणनीतियां विकसित करने की दिशा में एक महत्वपूर्ण कदम साबित हो सकती है जिससे चिकित्सा विज्ञान को एक नई उम्मीद मिली है।",
+      "shots": [
+        {
+          "shot_id": "shot_6_1",
+          "script_text": "फिर भी यह खोज भविष्य में संक्रामक रोगों से निपटने के लिए नई और प्राकृतिक रणनीतियां विकसित करने की दिशा में एक महत्वपूर्ण कदम साबित हो सकती है",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Futuristic glowing holographic medical interface displaying disease prevention strategies and microbiome data.",
+          "search_queries": [
+            "futuristic medical technology holographic UI",
+            "healthcare innovation data visualization",
+            "medical science future interface"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "medical tech interface",
+            "healthcare futuristic UI"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "प्राकृतिक रणनीतियाँ"
+        },
+        {
+          "shot_id": "shot_6_2",
+          "script_text": "जिससे चिकित्सा विज्ञान को एक नई उम्मीद मिली है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Inspiring shot of medical researchers smiling and looking forward in a modern laboratory facility.",
+          "search_queries": [
+            "scientists celebrating successful medical breakthrough",
+            "medical researchers optimistic laboratory",
+            "science breakthrough success team"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Envato Elements"
+          ],
+          "fallback_queries": [
+            "medical breakthrough success",
+            "science research hope"
+          ],
+          "motion": "Slow pan right",
+          "overlay_text": "चिकित्सा विज्ञान की नई उम्मीद"
+        }
+      ],
+      "article_screenshot_collage": [
+        "https://www.cell.com/cms/10.1016/j.celrep.2026.118524/asset/images/large/gr4.jpg"
+      ],
+      "asset_type": "video",
+      "search_query": "futuristic medical technology holographic UI",
+      "alternate_search_queries": [
+        "healthcare innovation data visualization",
+        "medical science future interface"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "Cell Reports scientific journal mockup",
+    "scientific chart parasitemia reduction",
+    "medical research laboratory scientists working"
+  ],
+  "video_search_queries": [
+    "gut microbiota animation video",
+    "immune system fighting malaria animation",
+    "gut microbiome systemic immunity",
+    "laboratory mice biomedical research",
+    "malaria parasite clearance animation",
+    "immune cell activation animation",
+    "antibody production Y shaped proteins",
+    "clinical trial research consultation medical",
+    "futuristic medical technology holographic UI",
+    "scientists celebrating successful medical breakthrough"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
