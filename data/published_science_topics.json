@@ -1610,6 +1610,19 @@
         "https://www.mdpi.com/1996-1073/20/1/120"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "बैक्टीरिया के मेल से चावल में बढ़ी जिंक और प्रोटीन की मात्रा",
+      "topic_category": "जिंक और अमीनो एसिड से भरपूर चावल उगाने की नई बैक्टीरिया तकनीक",
+      "science_branch_id": "agriculture_food",
+      "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+      "science_subbranch": "पोषण एवं आहार विज्ञान",
+      "title": "बैक्टीरिया के मेल से चावल में बढ़ी जिंक और प्रोटीन की मात्रा",
+      "selected_at": "2026-12-31T02:57:11.561232+00:00",
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/43250133/"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
