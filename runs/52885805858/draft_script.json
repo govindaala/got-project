@@ -1,0 +1,36 @@
+{
+  "topic": "Dual-active-bridge converters DC bias and current stress control",
+  "title": "ड्युअल एक्टिव ब्रिज कन्वर्टर्स में करंट स्ट्रेस और डीसी बायस नियंत्रण",
+  "narration": "क्या आप जानते हैं कि आधुनिक बिजली प्रणालियों में उपयोग होने वाले ड्युअल एक्टिव ब्रिज कन्वर्टर्स के सामने सबसे बड़ी तकनीकी चुनौती क्या है? क्या आपको पता है कि जब ये कन्वर्टर्स अलग-अलग वोल्टेज गेन की स्थितियों में काम करते हैं, तो इनमें अत्यधिक करंट स्ट्रेस यानी धारा का भारी दबाव पैदा हो जाता है? हाल ही में आए वैज्ञानिक शोध के अनुसार, पैरामीटर में अंतर और लोड स्विचिंग की अचानक घटनाओं के कारण इन उपकरणों के इंडक्टरों के भीतर एक अवांछित डीसी बायस भी उत्पन्न हो जाता है। बिजली रूपांतरण प्रणालियों में यह समस्या लंबे समय से इंजीनियरों और शोधकर्ताओं के लिए एक गंभीर बाधा बनी हुई थी। इस समस्या से निपटने के लिए वैज्ञानिकों ने एक समन्वित इष्टतम नियंत्रण रणनीति विकसित की है। यह नई तकनीक विशेष रूप से डीसी बायस को दबाने और करंट स्ट्रेस को कम करने के लिए डिज़ाइन की गई है। जब पावर इलेक्ट्रॉनिक्स उपकरण बिना किसी बाधा के सुरक्षित और सुचारू रूप से काम करते हैं, तो हमारी बिजली प्रणालियों की दक्षता और स्थिरता में अपने आप बड़ा सुधार होता है। भविष्य में इस तरह की उन्नत नियंत्रण रणनीतियाँ ऊर्जा प्रबंधन और औद्योगिक बिजली आपूर्ति प्रणालियों को और अधिक विश्वसनीय बनाने में बेहद मददगार साबित होंगी। वैज्ञानिक लगातार इन जटिल प्रणालियों को बेहतर बनाने के नए रास्ते तलाश रहे हैं ताकि ऊर्जा की बर्बादी को पूरी तरह रोका जा सके।",
+  "caption": "ड्युअल एक्टिव ब्रिज कन्वर्टर्स में करंट स्ट्रेस और डीसी बायस को नियंत्रित करने की नई रणनीति। जानिए कैसे यह तकनीक बिजली प्रणालियों की दक्षता बढ़ाएगी। आपकी इस बारे में क्या राय है?",
+  "hashtags": [
+    "#PowerElectronics",
+    "#ElectricalEngineering",
+    "#ScienceNews",
+    "#EnergyTechnology",
+    "#वदयतअभयतरक",
+    "#वजञनसमचर",
+    "#टकनयज"
+  ],
+  "seo_keywords": [
+    "Dual-active-bridge converters",
+    "DC bias suppression",
+    "current stress minimization",
+    "power electronics control",
+    "electrical engineering research",
+    "ड्युअल एक्टिव ब्रिज कन्वर्टर्स",
+    "डीसी बायस नियंत्रण",
+    "करंट स्ट्रेस"
+  ],
+  "source_notes": "Research paper published on MDPI regarding a coordinated optimal control strategy for DC bias suppression and current stress minimization for DAB converters.",
+  "source_urls": [
+    "https://www.mdpi.com/1996-1073/20/1/120"
+  ],
+  "visual_search_queries": [],
+  "science_branch_id": "engineering_technology",
+  "science_branch": "अभियांत्रिकी एवं प्रौद्योगिकी",
+  "science_subbranch": "विद्युत अभियांत्रिकी",
+  "model_used": "gemini-3.5-flash-lite",
+  "narration_word_count": 227,
+  "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words"
+}
