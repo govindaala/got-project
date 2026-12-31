@@ -1,0 +1,74 @@
+{
+  "result": {
+    "visual_style": "clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare.",
+    "continuity_guide": "Consistent medical 3D animation style featuring a restrained palette of deep slate, sterile white, muted teal, and soft coral accents. Matte surfaces with even, diffuse educational studio lighting across all shots. The main subject must always be rendered clearly in vertical 9:16 framing without clutter.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A close-up 3D cutaway cross-section of a human abdominal wall revealing stylized intestinal loops in soft matte teal against a clean neutral background. Inside the intestinal lumen, tiny glowing microbial communities of diverse beneficial bacteria are visible in soft coral and white tones. Shot size is a vertical 9:16 macro view. The composition features the central gut tube occupying the foreground and midground, illuminated by even diffuse overhead lighting with zero lens flare or text overlays."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "An isometric educational 3D diagram of a blood vessel cross-section showing spherical white blood cells actively defending against elongated malaria parasites in a stylized circulatory path. The setting is a clean scientific environment with a restrained color palette of matte blue, white, and soft red. The vertical 9:16 composition places the interacting cells centrally in the midground. Even diffuse studio lighting illuminates the scene with matte surfaces and no text or labels anywhere."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "An educational 3D illustrative scene of an open scientific journal layout rendered with matte paper surfaces and abstract graphical research data bars in muted teal and slate gray. The shot is framed vertically in 9:16 from a top-down viewpoint. The foreground features clean geometric page folds, while the midground displays stylized microbiological graphs. Lighting is completely flat and even, maintaining a restrained color palette without any legible text or letters."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A detailed 3D cutaway cross-section showing the complex biological pathways connecting balanced gut bacterial colonies to human immune system structures. The setting is a clean educational diagram with matte surfaces in slate, white, and soft orange. The vertical 9:16 composition centers on the interactive signals flowing between microorganisms and immune cells in the midground. Lighting is even and explanatory, avoiding any dramatic shadows or text labels."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "An isometric 3D educational laboratory setup showing a gnotobiotic murine model study environment for microbiome analysis. The setting features clean laboratory equipment with matte surfaces rendered in muted gray, white, and soft teal. The vertical 9:16 composition places the containment enclosure prominently in the foreground and midground. Lighting is clean, even, and shadowless, with no text, numbers, or watermarks present in the frame."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "A 3D medical animation cross-section of blood vessels depicting significantly decreased malaria parasites due to enhanced immune protection. The setting is a stylized physiological pathway with matte surfaces in soft coral and neutral gray. The vertical 9:16 composition places the active defense mechanism in the exact center. Lighting is even and diffuse, highlighting the cellular interaction without any cinematic lens flare or typography."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_3",
+        "image_prompt": "An isometric educational infographic chart comparing parasitemia levels between different subject groups using clean 3D bar representations in muted teal and coral. The setting is a minimal scientific space with a matte neutral background. The vertical 9:16 composition centers the comparative data visualization in the midground. Lighting is completely flat and even, ensuring clear visibility with zero text, numbers, or axis labels."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "A close-up 3D cutaway animation of immune cells activating and proliferating inside human lymphatic tissue networks. The setting is a stylized biological matrix rendered with matte surfaces in muted blue and soft white. The vertical 9:16 composition places the multiplying cells centrally in the foreground. Lighting is even and educational, highlighting cellular division clearly without any distracting background clutter or text elements."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "A precise 3D rendering of Y-shaped antibody proteins specifically binding to pathogen surfaces in a simulated human biological fluid. The setting is a clean microscopic environment with matte surfaces in slate gray and soft orange highlights. The vertical 9:16 composition centers the binding event in the midground. Lighting is diffuse and shadowless, ensuring clarity without any letters, symbols, or watermarks."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "A grounded 3D illustrative scene of a modern research laboratory featuring clean experimental apparatus, glassware, and analytical workstations. The setting uses a restrained palette of matte white, steel gray, and soft teal. The vertical 9:16 composition places the laboratory workbench in the midground with clear depth. Lighting is even, bright, and clinical, strictly avoiding any cinematic effects, film grain, or visible text."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "A conceptual 3D illustrative scene of a clinical research consultation space symbolizing future medical translation and trials. The setting features minimalist medical furniture with matte surfaces in muted blue and neutral gray. The vertical 9:16 composition places an abstract consultation desk in the midground. Lighting is even and soft, maintaining an educational aesthetic without any photorealistic elements or text overlays."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "An isometric educational diagram displaying futuristic conceptual disease prevention strategies and microbiome data flows through abstract geometric nodes. The setting is a clean digital workspace with a matte neutral background in slate and soft teal. The vertical 9:16 composition centers the data network structure. Lighting is flat, even, and explanatory, containing absolutely no text, numbers, or UI elements."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_2",
+        "image_prompt": "An inspiring 3D illustrative scene of medical researchers in a modern laboratory facility working together in a calm, collaborative environment. The setting features matte surfaces in neutral tones with soft teal and white accents. The vertical 9:16 composition places the figures centrally in the midground. Lighting is bright, even, and diffuse, creating a clean educational mood without any cinematic filters or text."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
