@@ -1623,6 +1623,19 @@
         "https://pubmed.ncbi.nlm.nih.gov/43250133/"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "क्वांटम सेंसर की सटीकता बचाने का नया गणितीय नियम",
+      "topic_category": "क्वांटम सेंसर की सरणी में अंकगणितीय सुरक्षा की नई खोज",
+      "science_branch_id": "formal_sciences",
+      "science_branch": "औपचारिक विज्ञान",
+      "science_subbranch": "जटिलता विज्ञान",
+      "title": "क्वांटम सेंसर की सटीकता बचाने का नया गणितीय नियम",
+      "selected_at": "2026-12-31T08:21:09.347638+00:00",
+      "source_urls": [
+        "https://arxiv.org/html/2612.48553"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
