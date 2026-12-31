@@ -1,0 +1,523 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि आधुनिक बिजली प्रणालियों में उपयोग होने वाले ड्युअल एक्टिव ब्रिज कन्वर्टर्स के सामने सबसे बड़ी तकनीकी चुनौती क्या है?",
+      "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+      "shots": [
+        {
+          "shot_id": "1_1",
+          "script_text": "क्या आप जानते हैं कि आधुनिक बिजली प्रणालियों में उपयोग होने वाले",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Close-up shot of an advanced power electronics laboratory setup showing blinking indicator lights and digital power conversion panels.",
+          "search_queries": [
+            "modern power systems lab",
+            "electrical power electronics",
+            "power converter hardware"
+          ],
+          "preferred_sources": [
+            "https://www.mdpi.com/1996-1073/20/1/120"
+          ],
+          "fallback_queries": [
+            "power electronics lab",
+            "electrical engineering equipment"
+          ],
+          "motion": "slow zoom in",
+          "overlay_text": "आधुनिक बिजली प्रणालियाँ"
+        },
+        {
+          "shot_id": "1_2",
+          "script_text": "ड्युअल एक्टिव ब्रिज कन्वर्टर्स के सामने सबसे बड़ी तकनीकी चुनौती क्या है?",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Schematic diagram of a dual-active-bridge converter circuit highlighting transformers and switches.",
+          "search_queries": [
+            "dual active bridge converter",
+            "DAB converter circuit diagram",
+            "power electronics schematic"
+          ],
+          "preferred_sources": [
+            "https://www.mdpi.com/1996-1073/20/1/120"
+          ],
+          "fallback_queries": [
+            "circuit schematic converter",
+            "power converter diagram"
+          ],
+          "motion": "pan left to right",
+          "overlay_text": "ड्युअल एक्टिव ब्रिज कन्वर्टर्स"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "modern power systems lab",
+      "alternate_search_queries": [
+        "electrical power electronics",
+        "power converter hardware"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "क्या आपको पता है कि जब ये कन्वर्टर्स अलग-अलग वोल्टेज गेन की स्थितियों में काम करते हैं, तो इनमें अत्यधिक करंट स्ट्रेस यानी धारा का भारी दबाव पैदा हो जाता है?",
+      "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+      "shots": [
+        {
+          "shot_id": "2_1",
+          "script_text": "क्या आपको पता है कि जब ये कन्वर्टर्स अलग-अलग वोल्टेज गेन की स्थितियों में काम करते हैं,",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "An oscilloscope screen displaying fluctuating electrical waveforms and voltage gain variations.",
+          "search_queries": [
+            "oscilloscope voltage waveforms",
+            "electrical signal analysis",
+            "voltage gain testing"
+          ],
+          "preferred_sources": [
+            "https://www.mdpi.com/1996-1073/20/1/120"
+          ],
+          "fallback_queries": [
+            "oscilloscope display",
+            "electrical wave graph"
+          ],
+          "motion": "static with dynamic waveform animation",
+          "overlay_text": "वोल्टेज गेन की स्थिति"
+        },
+        {
+          "shot_id": "2_2",
+          "script_text": "तो इनमें अत्यधिक करंट स्ट्रेस यानी धारा का भारी दबाव पैदा हो जाता है?",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Infrared thermal imaging of a power circuit board showing overheating points due to high current stress.",
+          "search_queries": [
+            "thermal imaging circuit board",
+            "current stress overheating",
+            "power electronics heat map"
+          ],
+          "preferred_sources": [
+            "https://www.mdpi.com/1996-1073/20/1/120"
+          ],
+          "fallback_queries": [
+            "thermal camera circuit",
+            "electronic heat stress"
+          ],
+          "motion": "zoom out",
+          "overlay_text": "अत्यधिक करंट स्ट्रेस"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "oscilloscope voltage waveforms",
+      "alternate_search_queries": [
+        "electrical signal analysis",
+        "voltage gain testing"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "हाल ही में आए वैज्ञानिक शोध के अनुसार, पैरामीटर में अंतर और लोड स्विचिंग की अचानक घटनाओं के कारण इन उपकरणों के इंडक्टरों के भीतर एक अवांछित डीसी बायस भी उत्पन्न हो जाता है।",
+      "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+      "shots": [
+        {
+          "shot_id": "3_1",
+          "script_text": "हाल ही में आए वैज्ञानिक शोध के अनुसार, पैरामीटर में अंतर और लोड स्विचिंग की अचानक घटनाओं के कारण",
+          "duration_seconds": 4.5,
+          "asset_type": "image",
+          "visual_description": "Macro shot of copper inductors and magnetic cores mounted on an industrial power circuit board.",
+          "search_queries": [
+            "inductor magnetic core",
+            "power circuit inductors",
+            "electrical components hardware"
+          ],
+          "preferred_sources": [
+            "https://www.mdpi.com/1996-1073/20/1/120"
+          ],
+          "fallback_queries": [
+            "inductor coil board",
+            "electronic components"
+          ],
+          "motion": "panning shot",
+          "overlay_text": "लोड स्विचिंग और इंडक्टर"
+        },
+        {
+          "shot_id": "3_2",
+          "script_text": "इन उपकरणों के इंडक्टरों के भीतर एक अवांछित डीसी बायस भी उत्पन्न हो जाता है।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Graph showing DC bias current offset inside inductive components during transient load shifts.",
+          "search_queries": [
+            "DC bias current graph",
+            "inductor DC bias plot",
+            "power converter transient analysis"
+          ],
+          "preferred_sources": [
+            "https://www.mdpi.com/1996-1073/20/1/120"
+          ],
+          "fallback_queries": [
+            "current offset graph",
+            "transient response plot"
+          ],
+          "motion": "fade in",
+          "overlay_text": "अवांछित डीसी बायस"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "inductor magnetic core",
+      "alternate_search_queries": [
+        "power circuit inductors",
+        "electrical components hardware"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "बिजली रूपांतरण प्रणालियों में यह समस्या लंबे समय से इंजीनियरों और शोधकर्ताओं के लिए एक गंभीर बाधा बनी हुई थी।",
+      "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+      "shots": [
+        {
+          "shot_id": "4_1",
+          "script_text": "बिजली रूपांतरण प्रणालियों में यह समस्या लंबे समय से",
+          "duration_seconds": 3.5,
+          "asset_type": "video",
+          "visual_description": "Engineers working on electrical power conversion schematics and reviewing research data on monitors.",
+          "search_queries": [
+            "electrical engineers working",
+            "power systems research team",
+            "engineers analyzing data"
+          ],
+          "preferred_sources": [
+            "https://www.mdpi.com/1996-1073/20/1/120"
+          ],
+          "fallback_queries": [
+            "engineering team office",
+            "researchers working"
+          ],
+          "motion": "slight pan",
+          "overlay_text": "बिजली रूपांतरण प्रणालियाँ"
+        },
+        {
+          "shot_id": "4_2",
+          "script_text": "इंजीनियरों और शोधकर्ताओं के लिए एक गंभीर बाधा बनी हुई थी।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Close-up of complex mathematical equations and circuit simulation software interface on a computer screen.",
+          "search_queries": [
+            "circuit simulation software",
+            "power electronics equations",
+            "engineering research data"
+          ],
+          "preferred_sources": [
+            "https://www.mdpi.com/1996-1073/20/1/120"
+          ],
+          "fallback_queries": [
+            "simulation software screen",
+            "engineering math equations"
+          ],
+          "motion": "zoom in",
+          "overlay_text": "इंजीनियरिंग की चुनौती"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "electrical engineers working",
+      "alternate_search_queries": [
+        "power systems research team",
+        "engineers analyzing data"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इस समस्या से निपटने के लिए वैज्ञानिकों ने एक समन्वित इष्टतम नियंत्रण रणनीति विकसित की है।",
+      "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+      "shots": [
+        {
+          "shot_id": "5_1",
+          "script_text": "इस समस्या से निपटने के लिए वैज्ञानिकों ने",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Researchers collaborating in a high-tech laboratory environment around a converter testing bench.",
+          "search_queries": [
+            "scientists in lab",
+            "research laboratory team",
+            "advanced technology lab"
+          ],
+          "preferred_sources": [
+            "https://www.mdpi.com/1996-1073/20/1/120"
+          ],
+          "fallback_queries": [
+            "lab research team",
+            "technology researchers"
+          ],
+          "motion": "slow push in",
+          "overlay_text": "वैज्ञानिकों का नया शोध"
+        },
+        {
+          "shot_id": "5_2",
+          "script_text": "एक समन्वित इष्टतम नियंत्रण रणनीति विकसित की है।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Control system block diagram showing optimized feedback loops for power converters.",
+          "search_queries": [
+            "optimal control strategy",
+            "control system block diagram",
+            "power converter feedback"
+          ],
+          "preferred_sources": [
+            "https://www.mdpi.com/1996-1073/20/1/120"
+          ],
+          "fallback_queries": [
+            "control loop diagram",
+            "system architecture graphic"
+          ],
+          "motion": "pan right",
+          "overlay_text": "इष्टतम नियंत्रण रणनीति"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "scientists in lab",
+      "alternate_search_queries": [
+        "research laboratory team",
+        "advanced technology lab"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "यह नई तकनीक विशेष रूप से डीसी बायस को दबाने और करंट स्ट्रेस को कम करने के लिए डिज़ाइन की गई है।",
+      "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+      "shots": [
+        {
+          "shot_id": "6_1",
+          "script_text": "यह नई तकनीक विशेष रूप से डीसी बायस को दबाने",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Comparative waveform chart illustrating suppression of DC bias using the new control strategy.",
+          "search_queries": [
+            "DC bias suppression waveform",
+            "converter control waveform",
+            "signal suppression graph"
+          ],
+          "preferred_sources": [
+            "https://www.mdpi.com/1996-1073/20/1/120"
+          ],
+          "fallback_queries": [
+            "waveform comparison chart",
+            "signal analysis graph"
+          ],
+          "motion": "zoom in",
+          "overlay_text": "डीसी बायस दमन"
+        },
+        {
+          "shot_id": "6_2",
+          "script_text": "और करंट स्ट्रेस को कम करने के लिए डिज़ाइन की गई है।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Optimized circuit efficiency graph displaying minimized current peaks and stable performance.",
+          "search_queries": [
+            "current stress minimization",
+            "minimized current peaks",
+            "power efficiency plot"
+          ],
+          "preferred_sources": [
+            "https://www.mdpi.com/1996-1073/20/1/120"
+          ],
+          "fallback_queries": [
+            "efficiency curve graph",
+            "peak current reduction"
+          ],
+          "motion": "pan left",
+          "overlay_text": "करंट स्ट्रेस नियंत्रण"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "DC bias suppression waveform",
+      "alternate_search_queries": [
+        "converter control waveform",
+        "signal suppression graph"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "जब पावर इलेक्ट्रॉनिक्स उपकरण बिना किसी बाधा के सुरक्षित और सुचारू रूप से काम करते हैं, तो हमारी बिजली प्रणालियों की दक्षता और स्थिरता में अपने आप बड़ा सुधार होता है।",
+      "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+      "shots": [
+        {
+          "shot_id": "7_1",
+          "script_text": "जब पावर इलेक्ट्रॉनिक्स उपकरण बिना किसी बाधा के सुरक्षित और सुचारू रूप से काम करते हैं,",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Modern automated power control room with glowing monitor displays showing stable grid operations.",
+          "search_queries": [
+            "power control room",
+            "electrical grid monitoring",
+            "stable power system"
+          ],
+          "preferred_sources": [
+            "https://www.mdpi.com/1996-1073/20/1/120"
+          ],
+          "fallback_queries": [
+            "control center monitors",
+            "grid operation room"
+          ],
+          "motion": "smooth tracking shot",
+          "overlay_text": "सुचारू और सुरक्षित संचालन"
+        },
+        {
+          "shot_id": "7_2",
+          "script_text": "तो हमारी बिजली प्रणालियों की दक्षता और स्थिरता में अपने आप बड़ा सुधार होता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "High voltage electrical substation operating efficiently under clear skies.",
+          "search_queries": [
+            "electrical substation efficiency",
+            "high voltage power grid",
+            "power transmission station"
+          ],
+          "preferred_sources": [
+            "https://www.mdpi.com/1996-1073/20/1/120"
+          ],
+          "fallback_queries": [
+            "electrical substation outdoor",
+            "power grid infrastructure"
+          ],
+          "motion": "drone style aerial pan",
+          "overlay_text": "दक्षता और स्थिरता में सुधार"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "power control room",
+      "alternate_search_queries": [
+        "electrical grid monitoring",
+        "stable power system"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "भविष्य में इस तरह की उन्नत नियंत्रण रणनीतियाँ ऊर्जा प्रबंधन और औद्योगिक बिजली आपूर्ति प्रणालियों को और अधिक विश्वसनीय बनाने में बेहद मददगार साबित होंगी।",
+      "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+      "shots": [
+        {
+          "shot_id": "8_1",
+          "script_text": "भविष्य में इस तरह की उन्नत नियंत्रण रणनीतियाँ ऊर्जा प्रबंधन",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Futuristic smart grid energy management dashboard with digital network connections.",
+          "search_queries": [
+            "smart grid energy management",
+            "future energy systems",
+            "digital power network"
+          ],
+          "preferred_sources": [
+            "https://www.mdpi.com/1996-1073/20/1/120"
+          ],
+          "fallback_queries": [
+            "energy management dashboard",
+            "smart grid technology"
+          ],
+          "motion": "slow zoom in",
+          "overlay_text": "उन्नत ऊर्जा प्रबंधन"
+        },
+        {
+          "shot_id": "8_2",
+          "script_text": "और औद्योगिक बिजली आपूर्ति प्रणालियों को और अधिक विश्वसनीय बनाने में बेहद मददगार साबित होंगी।",
+          "duration_seconds": 4.5,
+          "asset_type": "video",
+          "visual_description": "Industrial manufacturing facility powered by advanced automated electrical distribution units.",
+          "search_queries": [
+            "industrial power supply",
+            "factory electrical distribution",
+            "reliable power systems"
+          ],
+          "preferred_sources": [
+            "https://www.mdpi.com/1996-1073/20/1/120"
+          ],
+          "fallback_queries": [
+            "industrial electrical panel",
+            "factory power unit"
+          ],
+          "motion": "pan across facility",
+          "overlay_text": "विश्वसनीय बिजली आपूर्ति"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "smart grid energy management",
+      "alternate_search_queries": [
+        "future energy systems",
+        "digital power network"
+      ]
+    },
+    {
+      "scene_no": 9,
+      "narration_excerpt": "वैज्ञानिक लगातार इन जटिल प्रणालियों को बेहतर बनाने के नए रास्ते तलाश रहे हैं ताकि ऊर्जा की बर्बादी को पूरी तरह रोका जा सके।",
+      "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+      "shots": [
+        {
+          "shot_id": "9_1",
+          "script_text": "वैज्ञानिक लगातार इन जटिल प्रणालियों को बेहतर बनाने के नए रास्ते तलाश रहे हैं",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Research scientists discussing complex electrical circuit layouts and testing new control algorithms.",
+          "search_queries": [
+            "researchers analyzing circuitry",
+            "scientists discussing hardware",
+            "engineering innovation lab"
+          ],
+          "preferred_sources": [
+            "https://www.mdpi.com/1996-1073/20/1/120"
+          ],
+          "fallback_queries": [
+            "scientists meeting lab",
+            "engineering discussion"
+          ],
+          "motion": "slow push in",
+          "overlay_text": "निए वैज्ञानिक अनुसंधान"
+        },
+        {
+          "shot_id": "9_2",
+          "script_text": "ताकि ऊर्जा की बर्बादी को पूरी तरह रोका जा सके।",
+          "duration_seconds": 3.5,
+          "asset_type": "image",
+          "visual_description": "Green energy conservation conceptual visual showing clean power flow and zero waste transmission.",
+          "search_queries": [
+            "energy conservation concept",
+            "zero waste power flow",
+            "sustainable electrical engineering"
+          ],
+          "preferred_sources": [
+            "https://www.mdpi.com/1996-1073/20/1/120"
+          ],
+          "fallback_queries": [
+            "clean energy power flow",
+            "sustainable power concept"
+          ],
+          "motion": "fade out",
+          "overlay_text": "ऊर्जा की बर्बादी रोकें"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "researchers analyzing circuitry",
+      "alternate_search_queries": [
+        "scientists discussing hardware",
+        "engineering innovation lab"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "dual active bridge converter",
+    "thermal imaging circuit board",
+    "inductor magnetic core",
+    "DC bias current graph",
+    "circuit simulation software",
+    "optimal control strategy",
+    "DC bias suppression waveform",
+    "current stress minimization",
+    "electrical substation efficiency",
+    "smart grid energy management",
+    "energy conservation concept"
+  ],
+  "video_search_queries": [
+    "modern power systems lab",
+    "oscilloscope voltage waveforms",
+    "electrical engineers working",
+    "scientists in lab",
+    "power control room",
+    "industrial power supply",
+    "researchers analyzing circuitry"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
