@@ -1,0 +1,1482 @@
+{
+  "script": {
+    "topic": "Dual-active-bridge converters DC bias and current stress control",
+    "title": "ड्युअल एक्टिव ब्रिज कन्वर्टर्स में करंट स्ट्रेस और डीसी बायस नियंत्रण",
+    "narration": "क्या आप जानते हैं कि आधुनिक बिजली प्रणालियों में उपयोग होने वाले ड्युअल एक्टिव ब्रिज कन्वर्टर्स के सामने सबसे बड़ी तकनीकी चुनौती क्या है? क्या आपको पता है कि जब ये कन्वर्टर्स अलग-अलग वोल्टेज गेन की स्थितियों में काम करते हैं, तो इनमें अत्यधिक करंट स्ट्रेस यानी धारा का भारी दबाव पैदा हो जाता है? हाल ही में आए वैज्ञानिक शोध के अनुसार, पैरामीटर में अंतर और लोड स्विचिंग की अचानक घटनाओं के कारण इन उपकरणों के इंडक्टरों के भीतर एक अवांछित डीसी बायस भी उत्पन्न हो जाता है। बिजली रूपांतरण प्रणालियों में यह समस्या लंबे समय से इंजीनियरों और शोधकर्ताओं के लिए एक गंभीर बाधा बनी हुई थी। इस समस्या से निपटने के लिए वैज्ञानिकों ने एक समन्वित इष्टतम नियंत्रण रणनीति विकसित की है। यह नई तकनीक विशेष रूप से डीसी बायस को दबाने और करंट स्ट्रेस को कम करने के लिए डिज़ाइन की गई है। जब पावर इलेक्ट्रॉनिक्स उपकरण बिना किसी बाधा के सुरक्षित और सुचारू रूप से काम करते हैं, तो हमारी बिजली प्रणालियों की दक्षता और स्थिरता में अपने आप बड़ा सुधार होता है। भविष्य में इस तरह की उन्नत नियंत्रण रणनीतियाँ ऊर्जा प्रबंधन और औद्योगिक बिजली आपूर्ति प्रणालियों को और अधिक विश्वसनीय बनाने में बेहद मददगार साबित होंगी। वैज्ञानिक लगातार इन जटिल प्रणालियों को बेहतर बनाने के नए रास्ते तलाश रहे हैं ताकि ऊर्जा की बर्बादी को पूरी तरह रोका जा सके।",
+    "caption": "ड्युअल एक्टिव ब्रिज कन्वर्टर्स में करंट स्ट्रेस और डीसी बायस को नियंत्रित करने की नई रणनीति। जानिए कैसे यह तकनीक बिजली प्रणालियों की दक्षता बढ़ाएगी। आपकी इस बारे में क्या राय है?",
+    "hashtags": [
+      "#PowerElectronics",
+      "#ElectricalEngineering",
+      "#ScienceNews",
+      "#EnergyTechnology",
+      "#वदयतअभयतरक",
+      "#वजञनसमचर",
+      "#टकनयज"
+    ],
+    "seo_keywords": [
+      "Dual-active-bridge converters",
+      "DC bias suppression",
+      "current stress minimization",
+      "power electronics control",
+      "electrical engineering research",
+      "ड्युअल एक्टिव ब्रिज कन्वर्टर्स",
+      "डीसी बायस नियंत्रण",
+      "करंट स्ट्रेस"
+    ],
+    "source_notes": "Research paper published on MDPI regarding a coordinated optimal control strategy for DC bias suppression and current stress minimization for DAB converters.",
+    "source_urls": [
+      "https://www.mdpi.com/1996-1073/20/1/120"
+    ],
+    "visual_search_queries": [],
+    "science_branch_id": "engineering_technology",
+    "science_branch": "अभियांत्रिकी एवं प्रौद्योगिकी",
+    "science_subbranch": "विद्युत अभियांत्रिकी",
+    "model_used": "gemini-3.5-flash-lite",
+    "narration_word_count": 227,
+    "tts_style": "Hindi conversational for Chatterbox; no fixed sentence word-count; natural sentence length; clear Devanagari pronunciation; natural pauses and punctuation; numbers written as words",
+    "final_qa": {
+      "approved": true,
+      "issues": [],
+      "unsupported_claims": [],
+      "verdict": "The script strictly adheres to the provided research regarding dual-active-bridge converters, current stress under off-nominal voltage conditions, and DC bias induction from parameter mismatches and load switching. All factual claims are supported by the research text and review, the tone is appropriate, and the opening questions are addressed accurately.",
+      "model_used": "gemini-3.5-flash-lite"
+    },
+    "topic_history_recorded": true,
+    "visual_plan": {
+      "scenes": [
+        {
+          "scene_no": 1,
+          "narration_excerpt": "क्या आप जानते हैं कि आधुनिक बिजली प्रणालियों में उपयोग होने वाले ड्युअल एक्टिव ब्रिज कन्वर्टर्स के सामने सबसे बड़ी तकनीकी चुनौती क्या है?",
+          "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+          "shots": [
+            {
+              "shot_id": "1_1",
+              "script_text": "क्या आप जानते हैं कि आधुनिक बिजली प्रणालियों में उपयोग होने वाले",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Close-up shot of an advanced power electronics laboratory setup showing blinking indicator lights and digital power conversion panels.",
+              "search_queries": [
+                "modern power systems lab",
+                "electrical power electronics",
+                "power converter hardware"
+              ],
+              "preferred_sources": [
+                "https://www.mdpi.com/1996-1073/20/1/120"
+              ],
+              "fallback_queries": [
+                "power electronics lab",
+                "electrical engineering equipment"
+              ],
+              "motion": "slow zoom in",
+              "overlay_text": "आधुनिक बिजली प्रणालियाँ",
+              "image_prompt": "A close-up vertical 9:16 shot of an advanced power electronics laboratory workbench featuring a dual-active-bridge converter circuit board with active indicator LEDs, solid copper tracks, and precision power switching modules under even studio lighting against a clean neutral gray background, presented in a clean matte 3D illustrative style. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "1_2",
+              "script_text": "ड्युअल एक्टिव ब्रिज कन्वर्टर्स के सामने सबसे बड़ी तकनीकी चुनौती क्या है?",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Schematic diagram of a dual-active-bridge converter circuit highlighting transformers and switches.",
+              "search_queries": [
+                "dual active bridge converter",
+                "DAB converter circuit diagram",
+                "power electronics schematic"
+              ],
+              "preferred_sources": [
+                "https://www.mdpi.com/1996-1073/20/1/120"
+              ],
+              "fallback_queries": [
+                "circuit schematic converter",
+                "power converter diagram"
+              ],
+              "motion": "pan left to right",
+              "overlay_text": "ड्युअल एक्टिव ब्रिज कन्वर्टर्स",
+              "image_prompt": "An isometric educational diagram in a vertical 9:16 framing depicting a dual-active-bridge converter circuit topology, clearly highlighting high-frequency transformers, full-bridge switching elements, and interconnected power pathways rendered in solid matte cyan and gray tones against a minimal background with even diffuse lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "modern power systems lab",
+          "alternate_search_queries": [
+            "electrical power electronics",
+            "power converter hardware"
+          ]
+        },
+        {
+          "scene_no": 2,
+          "narration_excerpt": "क्या आपको पता है कि जब ये कन्वर्टर्स अलग-अलग वोल्टेज गेन की स्थितियों में काम करते हैं, तो इनमें अत्यधिक करंट स्ट्रेस यानी धारा का भारी दबाव पैदा हो जाता है?",
+          "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+          "shots": [
+            {
+              "shot_id": "2_1",
+              "script_text": "क्या आपको पता है कि जब ये कन्वर्टर्स अलग-अलग वोल्टेज गेन की स्थितियों में काम करते हैं,",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "An oscilloscope screen displaying fluctuating electrical waveforms and voltage gain variations.",
+              "search_queries": [
+                "oscilloscope voltage waveforms",
+                "electrical signal analysis",
+                "voltage gain testing"
+              ],
+              "preferred_sources": [
+                "https://www.mdpi.com/1996-1073/20/1/120"
+              ],
+              "fallback_queries": [
+                "oscilloscope display",
+                "electrical wave graph"
+              ],
+              "motion": "static with dynamic waveform animation",
+              "overlay_text": "वोल्टेज गेन की स्थिति",
+              "image_prompt": "A vertical 9:16 close-up educational graphic showing a digital oscilloscope display screen rendering fluctuating electrical waveforms and voltage gain variations, featuring clean vector-style lines in blue and gray against a flat matte dark background with even ambient illumination. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "2_2",
+              "script_text": "तो इनमें अत्यधिक करंट स्ट्रेस यानी धारा का भारी दबाव पैदा हो जाता है?",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Infrared thermal imaging of a power circuit board showing overheating points due to high current stress.",
+              "search_queries": [
+                "thermal imaging circuit board",
+                "current stress overheating",
+                "power electronics heat map"
+              ],
+              "preferred_sources": [
+                "https://www.mdpi.com/1996-1073/20/1/120"
+              ],
+              "fallback_queries": [
+                "thermal camera circuit",
+                "electronic heat stress"
+              ],
+              "motion": "zoom out",
+              "overlay_text": "अत्यधिक करंट स्ट्रेस",
+              "image_prompt": "An infrared thermal imaging style 3D illustration in vertical 9:16 framing showing a power electronic circuit board with concentrated overheating hotspots and high current stress zones rendered in contrasting thermal gradient colors over matte gray surfaces under even studio lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "oscilloscope voltage waveforms",
+          "alternate_search_queries": [
+            "electrical signal analysis",
+            "voltage gain testing"
+          ]
+        },
+        {
+          "scene_no": 3,
+          "narration_excerpt": "हाल ही में आए वैज्ञानिक शोध के अनुसार, पैरामीटर में अंतर और लोड स्विचिंग की अचानक घटनाओं के कारण इन उपकरणों के इंडक्टरों के भीतर एक अवांछित डीसी बायस भी उत्पन्न हो जाता है।",
+          "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+          "shots": [
+            {
+              "shot_id": "3_1",
+              "script_text": "हाल ही में आए वैज्ञानिक शोध के अनुसार, पैरामीटर में अंतर और लोड स्विचिंग की अचानक घटनाओं के कारण",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Macro shot of copper inductors and magnetic cores mounted on an industrial power circuit board.",
+              "search_queries": [
+                "inductor magnetic core",
+                "power circuit inductors",
+                "electrical components hardware"
+              ],
+              "preferred_sources": [
+                "https://www.mdpi.com/1996-1073/20/1/120"
+              ],
+              "fallback_queries": [
+                "inductor coil board",
+                "electronic components"
+              ],
+              "motion": "panning shot",
+              "overlay_text": "लोड स्विचिंग और इंडक्टर",
+              "image_prompt": "A macro shot in vertical 9:16 framing of industrial power circuit components, focusing on wound copper inductors and laminated magnetic cores mounted on an advanced converter board with clean matte surfaces and even diffuse overhead lighting against a simple neutral background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "3_2",
+              "script_text": "इन उपकरणों के इंडक्टरों के भीतर एक अवांछित डीसी बायस भी उत्पन्न हो जाता है।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Graph showing DC bias current offset inside inductive components during transient load shifts.",
+              "search_queries": [
+                "DC bias current graph",
+                "inductor DC bias plot",
+                "power converter transient analysis"
+              ],
+              "preferred_sources": [
+                "https://www.mdpi.com/1996-1073/20/1/120"
+              ],
+              "fallback_queries": [
+                "current offset graph",
+                "transient response plot"
+              ],
+              "motion": "fade in",
+              "overlay_text": "अवांछित डीसी बायस",
+              "image_prompt": "A vertical 9:16 isometric educational diagram illustrating the generation of an unwanted DC bias current offset inside inductive components during transient load shifts, rendered with clean matte geometric shapes and clear vector-like flow lines under even diffuse lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "inductor magnetic core",
+          "alternate_search_queries": [
+            "power circuit inductors",
+            "electrical components hardware"
+          ]
+        },
+        {
+          "scene_no": 4,
+          "narration_excerpt": "बिजली रूपांतरण प्रणालियों में यह समस्या लंबे समय से इंजीनियरों और शोधकर्ताओं के लिए एक गंभीर बाधा बनी हुई थी।",
+          "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+          "shots": [
+            {
+              "shot_id": "4_1",
+              "script_text": "बिजली रूपांतरण प्रणालियों में यह समस्या लंबे समय से",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Engineers working on electrical power conversion schematics and reviewing research data on monitors.",
+              "search_queries": [
+                "electrical engineers working",
+                "power systems research team",
+                "engineers analyzing data"
+              ],
+              "preferred_sources": [
+                "https://www.mdpi.com/1996-1073/20/1/120"
+              ],
+              "fallback_queries": [
+                "engineering team office",
+                "researchers working"
+              ],
+              "motion": "slight pan",
+              "overlay_text": "बिजली रूपांतरण प्रणालियाँ",
+              "image_prompt": "A vertical 9:16 grounded 3D illustrative scene showing electrical engineers collaborating in a modern research laboratory, reviewing complex power conversion schematics and research data on large computer monitors under clean, even, shadowless studio lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "4_2",
+              "script_text": "इंजीनियरों और शोधकर्ताओं के लिए एक गंभीर बाधा बनी हुई थी।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Close-up of complex mathematical equations and circuit simulation software interface on a computer screen.",
+              "search_queries": [
+                "circuit simulation software",
+                "power electronics equations",
+                "engineering research data"
+              ],
+              "preferred_sources": [
+                "https://www.mdpi.com/1996-1073/20/1/120"
+              ],
+              "fallback_queries": [
+                "simulation software screen",
+                "engineering math equations"
+              ],
+              "motion": "zoom in",
+              "overlay_text": "इंजीनियरिंग की चुनौती",
+              "image_prompt": "A close-up vertical 9:16 view of a computer monitor displaying complex mathematical equations and circuit simulation software interfaces, rendered with clean matte vector graphics and a restrained blue-gray color palette under even screen illumination. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "electrical engineers working",
+          "alternate_search_queries": [
+            "power systems research team",
+            "engineers analyzing data"
+          ]
+        },
+        {
+          "scene_no": 5,
+          "narration_excerpt": "इस समस्या से निपटने के लिए वैज्ञानिकों ने एक समन्वित इष्टतम नियंत्रण रणनीति विकसित की है।",
+          "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+          "shots": [
+            {
+              "shot_id": "5_1",
+              "script_text": "इस समस्या से निपटने के लिए वैज्ञानिकों ने",
+              "duration_seconds": 3.0,
+              "asset_type": "image",
+              "visual_description": "Researchers collaborating in a high-tech laboratory environment around a converter testing bench.",
+              "search_queries": [
+                "scientists in lab",
+                "research laboratory team",
+                "advanced technology lab"
+              ],
+              "preferred_sources": [
+                "https://www.mdpi.com/1996-1073/20/1/120"
+              ],
+              "fallback_queries": [
+                "lab research team",
+                "technology researchers"
+              ],
+              "motion": "slow push in",
+              "overlay_text": "वैज्ञानिकों का नया शोध",
+              "image_prompt": "A vertical 9:16 3D illustrative scene depicting research scientists working together in a high-tech laboratory environment around a converter testing bench with modular electronic equipment, rendered in a clean matte style with even diffuse lighting against a neutral background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "5_2",
+              "script_text": "एक समन्वित इष्टतम नियंत्रण रणनीति विकसित की है।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Control system block diagram showing optimized feedback loops for power converters.",
+              "search_queries": [
+                "optimal control strategy",
+                "control system block diagram",
+                "power converter feedback"
+              ],
+              "preferred_sources": [
+                "https://www.mdpi.com/1996-1073/20/1/120"
+              ],
+              "fallback_queries": [
+                "control loop diagram",
+                "system architecture graphic"
+              ],
+              "motion": "pan right",
+              "overlay_text": "इष्टतम नियंत्रण रणनीति",
+              "image_prompt": "An isometric educational system diagram in vertical 9:16 framing displaying optimized feedback control loops and signal pathways for power converters, using clean matte geometric blocks and connecting lines with uniform diffuse lighting against a minimalist background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "scientists in lab",
+          "alternate_search_queries": [
+            "research laboratory team",
+            "advanced technology lab"
+          ]
+        },
+        {
+          "scene_no": 6,
+          "narration_excerpt": "यह नई तकनीक विशेष रूप से डीसी बायस को दबाने और करंट स्ट्रेस को कम करने के लिए डिज़ाइन की गई है।",
+          "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+          "shots": [
+            {
+              "shot_id": "6_1",
+              "script_text": "यह नई तकनीक विशेष रूप से डीसी बायस को दबाने",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Comparative waveform chart illustrating suppression of DC bias using the new control strategy.",
+              "search_queries": [
+                "DC bias suppression waveform",
+                "converter control waveform",
+                "signal suppression graph"
+              ],
+              "preferred_sources": [
+                "https://www.mdpi.com/1996-1073/20/1/120"
+              ],
+              "fallback_queries": [
+                "waveform comparison chart",
+                "signal analysis graph"
+              ],
+              "motion": "zoom in",
+              "overlay_text": "डीसी बायस दमन",
+              "image_prompt": "A vertical 9:16 comparative waveform chart illustration demonstrating the suppression of DC bias using an optimized control strategy, featuring clean matte graphical curves and clear comparative traces under even studio illumination against a neutral background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "6_2",
+              "script_text": "और करंट स्ट्रेस को कम करने के लिए डिज़ाइन की गई है।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Optimized circuit efficiency graph displaying minimized current peaks and stable performance.",
+              "search_queries": [
+                "current stress minimization",
+                "minimized current peaks",
+                "power efficiency plot"
+              ],
+              "preferred_sources": [
+                "https://www.mdpi.com/1996-1073/20/1/120"
+              ],
+              "fallback_queries": [
+                "efficiency curve graph",
+                "peak current reduction"
+              ],
+              "motion": "pan left",
+              "overlay_text": "करंट स्ट्रेस नियंत्रण",
+              "image_prompt": "A vertical 9:16 circuit efficiency graph displaying minimized current peaks and stable operating performance through clean matte vector trend lines rendered in a restrained blue and gray palette under even diffuse educational lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "DC bias suppression waveform",
+          "alternate_search_queries": [
+            "converter control waveform",
+            "signal suppression graph"
+          ]
+        },
+        {
+          "scene_no": 7,
+          "narration_excerpt": "जब पावर इलेक्ट्रॉनिक्स उपकरण बिना किसी बाधा के सुरक्षित और सुचारू रूप से काम करते हैं, तो हमारी बिजली प्रणालियों की दक्षता और स्थिरता में अपने आप बड़ा सुधार होता है।",
+          "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+          "shots": [
+            {
+              "shot_id": "7_1",
+              "script_text": "जब पावर इलेक्ट्रॉनिक्स उपकरण बिना किसी बाधा के सुरक्षित और सुचारू रूप से काम करते हैं,",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Modern automated power control room with glowing monitor displays showing stable grid operations.",
+              "search_queries": [
+                "power control room",
+                "electrical grid monitoring",
+                "stable power system"
+              ],
+              "preferred_sources": [
+                "https://www.mdpi.com/1996-1073/20/1/120"
+              ],
+              "fallback_queries": [
+                "control center monitors",
+                "grid operation room"
+              ],
+              "motion": "smooth tracking shot",
+              "overlay_text": "सुचारू और सुरक्षित संचालन",
+              "image_prompt": "A vertical 9:16 modern automated power control room interior showing clean console desks and wall-mounted digital displays indicating stable electrical grid operations, rendered in a matte 3D illustrative style with even, bright interior lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "7_2",
+              "script_text": "तो हमारी बिजली प्रणालियों की दक्षता और स्थिरता में अपने आप बड़ा सुधार होता है।",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "High voltage electrical substation operating efficiently under clear skies.",
+              "search_queries": [
+                "electrical substation efficiency",
+                "high voltage power grid",
+                "power transmission station"
+              ],
+              "preferred_sources": [
+                "https://www.mdpi.com/1996-1073/20/1/120"
+              ],
+              "fallback_queries": [
+                "electrical substation outdoor",
+                "power grid infrastructure"
+              ],
+              "motion": "drone style aerial pan",
+              "overlay_text": "दक्षता और स्थिरता में सुधार",
+              "image_prompt": "A vertical 9:16 aerial drone-style 3D illustrative view of an industrial high-voltage electrical substation operating efficiently under clear skies, featuring clean matte metal structures and power transformers under even daylight illumination. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "power control room",
+          "alternate_search_queries": [
+            "electrical grid monitoring",
+            "stable power system"
+          ]
+        },
+        {
+          "scene_no": 8,
+          "narration_excerpt": "भविष्य में इस तरह की उन्नत नियंत्रण रणनीतियाँ ऊर्जा प्रबंधन और औद्योगिक बिजली आपूर्ति प्रणालियों को और अधिक विश्वसनीय बनाने में बेहद मददगार साबित होंगी।",
+          "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+          "shots": [
+            {
+              "shot_id": "8_1",
+              "script_text": "भविष्य में इस तरह की उन्नत नियंत्रण रणनीतियाँ ऊर्जा प्रबंधन",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Futuristic smart grid energy management dashboard with digital network connections.",
+              "search_queries": [
+                "smart grid energy management",
+                "future energy systems",
+                "digital power network"
+              ],
+              "preferred_sources": [
+                "https://www.mdpi.com/1996-1073/20/1/120"
+              ],
+              "fallback_queries": [
+                "energy management dashboard",
+                "smart grid technology"
+              ],
+              "motion": "slow zoom in",
+              "overlay_text": "उन्नत ऊर्जा प्रबंधन",
+              "image_prompt": "A vertical 9:16 futuristic smart grid energy management dashboard graphic showing interconnected digital network nodes and power flow pathways, rendered in a clean matte style with restrained cyan and gray tones under even diffuse lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "8_2",
+              "script_text": "और औद्योगिक बिजली आपूर्ति प्रणालियों को और अधिक विश्वसनीय बनाने में बेहद मददगार साबित होंगी।",
+              "duration_seconds": 4.5,
+              "asset_type": "image",
+              "visual_description": "Industrial manufacturing facility powered by advanced automated electrical distribution units.",
+              "search_queries": [
+                "industrial power supply",
+                "factory electrical distribution",
+                "reliable power systems"
+              ],
+              "preferred_sources": [
+                "https://www.mdpi.com/1996-1073/20/1/120"
+              ],
+              "fallback_queries": [
+                "industrial electrical panel",
+                "factory power unit"
+              ],
+              "motion": "pan across facility",
+              "overlay_text": "विश्वसनीय बिजली आपूर्ति",
+              "image_prompt": "A vertical 9:16 3D illustrative scene of an advanced industrial manufacturing facility powered by automated electrical distribution units, featuring clean matte architectural and mechanical surfaces under even, bright studio lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "image",
+          "search_query": "smart grid energy management",
+          "alternate_search_queries": [
+            "future energy systems",
+            "digital power network"
+          ]
+        },
+        {
+          "scene_no": 9,
+          "narration_excerpt": "वैज्ञानिक लगातार इन जटिल प्रणालियों को बेहतर बनाने के नए रास्ते तलाश रहे हैं ताकि ऊर्जा की बर्बादी को पूरी तरह रोका जा सके।",
+          "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+          "shots": [
+            {
+              "shot_id": "9_1",
+              "script_text": "वैज्ञानिक लगातार इन जटिल प्रणालियों को बेहतर बनाने के नए रास्ते तलाश रहे हैं",
+              "duration_seconds": 4.0,
+              "asset_type": "image",
+              "visual_description": "Research scientists discussing complex electrical circuit layouts and testing new control algorithms.",
+              "search_queries": [
+                "researchers analyzing circuitry",
+                "scientists discussing hardware",
+                "engineering innovation lab"
+              ],
+              "preferred_sources": [
+                "https://www.mdpi.com/1996-1073/20/1/120"
+              ],
+              "fallback_queries": [
+                "scientists meeting lab",
+                "engineering discussion"
+              ],
+              "motion": "slow push in",
+              "overlay_text": "निए वैज्ञानिक अनुसंधान",
+              "image_prompt": "A vertical 9:16 grounded 3D illustrative scene showing research scientists discussing complex electrical circuit layouts and testing new control algorithms at a clean workbench, rendered with matte surfaces and even diffuse lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            },
+            {
+              "shot_id": "9_2",
+              "script_text": "ताकि ऊर्जा की बर्बादी को पूरी तरह रोका जा सके।",
+              "duration_seconds": 3.5,
+              "asset_type": "image",
+              "visual_description": "Green energy conservation conceptual visual showing clean power flow and zero waste transmission.",
+              "search_queries": [
+                "energy conservation concept",
+                "zero waste power flow",
+                "sustainable electrical engineering"
+              ],
+              "preferred_sources": [
+                "https://www.mdpi.com/1996-1073/20/1/120"
+              ],
+              "fallback_queries": [
+                "clean energy power flow",
+                "sustainable power concept"
+              ],
+              "motion": "fade out",
+              "overlay_text": "ऊर्जा की बर्बादी रोकें",
+              "image_prompt": "A vertical 9:16 green energy conservation conceptual visual showing clean, unobstructed power flow lines and zero-waste transmission through a streamlined network model rendered in clean matte surfaces under even diffuse illumination. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+            }
+          ],
+          "asset_type": "video",
+          "search_query": "researchers analyzing circuitry",
+          "alternate_search_queries": [
+            "scientists discussing hardware",
+            "engineering innovation lab"
+          ]
+        }
+      ],
+      "image_search_queries": [
+        "dual active bridge converter",
+        "thermal imaging circuit board",
+        "inductor magnetic core",
+        "DC bias current graph",
+        "circuit simulation software",
+        "optimal control strategy",
+        "DC bias suppression waveform",
+        "current stress minimization",
+        "electrical substation efficiency",
+        "smart grid energy management",
+        "energy conservation concept"
+      ],
+      "video_search_queries": [
+        "modern power systems lab",
+        "oscilloscope voltage waveforms",
+        "electrical engineers working",
+        "scientists in lab",
+        "power control room",
+        "industrial power supply",
+        "researchers analyzing circuitry"
+      ],
+      "fallback_search_queries": [],
+      "model_used": "gemini-3.5-flash-lite",
+      "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+      "continuity_guide": "Maintain a consistent cyan and slate-gray color palette across all technical diagrams, power electronic components, and laboratory settings, ensuring uniform 9:16 vertical composition, clean matte textures, and evenly distributed diffuse educational studio lighting without harsh shadows.",
+      "prompt_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "research": {
+    "results": [
+      {
+        "title": "A Coordinated Optimal Control Strategy for DC Bias Suppression and Current Stress Minimization for DAB Converters",
+        "url": "https://www.mdpi.com/1996-1073/20/1/120",
+        "published_date": "2026-12-27T00:00:00.000Z",
+        "text": "A Coordinated Optimal Control Strategy for DC Bias Suppression and Current Stress Minimization for DAB Converters\n\n27 December 2026\n\n21 Pages\n\n# A Coordinated Optimal Control Strategy for DC Bias Suppression and Current Stress Minimization for DAB Converters\n\nShanglong Li<sup> 1,2</sup>, \n\nChengjie Deng<sup> 1</sup>, \n\nFangming Deng<sup> 1</sup>, \n\nYisheng Yuan<sup> 1</sup>, \n\nBaoquan Wei<sup> 1,3,\\*</sup>, \n\nGuilin Wu<sup> 4</sup>, \n\nJianjun Ye<sup> 5</sup>, \n\nBo Gao<sup> 1</sup>, \n\nZhichao Cai<sup> 1</sup> … \n\nWenhua Hu<sup> 1</sup>\n\nAll Authors\n\n<sup>1</sup>\n\nSchool of Electrical and Automation Engineering, East China Jiaotong University, Nanchang 330013, China\n\n<sup>2</sup>\n\nPostdoctoral Research Station of Control Science and Engineering, East China Jiaotong University, Nanchang 330013, China\n\n<sup>3</sup>\n\nState Key Laboratory of Safety and Resilience of Civil Engineering in Mountain Area, Nanchang 330013, China\n\n<sup>4</sup>\n\nJiangxi Mingzheng Power Transformation Equipment Co., Ltd., Fuzhou 344200, China\n\nEnergies 2027, 20(1), 120; https://doi.org/10.3390/en0004743653\n\nAcademic Editor\n\nQingsong Wang\n\nQingsong Wang\n\nPublication History\n\n- Received: 18 November 2026\n- First Decision: 8 December 2026\n- Accepted: 24 December 2026\n- Published: 27 December 2026\n\nArticle Figures (12)\n\n These concepts have been generated using an AI system. \n\n## Abstract\n\nDual-active-bridge (DAB) converters suffer from excessive current stress when operating under off-nominal voltage-gain conditions. Moreover, parameter mismatches and load-switching transients induce a DC bias in the induct"
+      },
+      {
+        "title": "4-Fluorobenzenesulfonamide Regulates Buried Interface Crystallization for Efficient and Stable Inverted Perovskite Solar Cells",
+        "url": "https://www.mdpi.com/2079-4991/17/1/29",
+        "published_date": "2026-12-26T00:00:00.000Z",
+        "text": "4-Fluorobenzenesulfonamide Regulates Buried Interface Crystallization for Efficient and Stable Inverted Perovskite Solar Cells\n\n26 December 2026\n\n14 Pages\n\n# 4-Fluorobenzenesulfonamide Regulates Buried Interface Crystallization for Efficient and Stable Inverted Perovskite Solar Cells\n\nYonghong Li<sup> 1,\\*,†</sup>, Xiao He<sup> 2,†</sup>, Jiapeng Xue<sup> 2</sup>, Waqar Ahmad<sup> 3,\\*</sup> and Zhichun Yang<sup> 2,\\*</sup>\n\n<sup>1</sup>\n\nDepartment of Physics and Electronic Engineering, Yuncheng University, Yuncheng 044000, China\n\n<sup>2</sup>\n\nState Key Laboratory of Quantum Optics Technologies and Devices, Institute of Laser Spectroscopy, Collaborative Innovation Center of Extreme Optics, Shanxi University, Taiyuan 030006, China\n\n<sup>3</sup>\n\nDepartment of Physics, Qilu Institute of Technology, Jinan 250200, China\n\nAuthors to whom correspondence should be addressed.\n\nNanomaterials 2027, 17(1), 29; https://doi.org/10.3390/nano0004748944\n\nAcademic Editor\n\nHenrich Frielinghaus\n\nHenrich Frielinghaus\n\nPublication History\n\n- Received: 20 November 2026\n- First Decision: 30 November 2026\n- Accepted: 23 December 2026\n- Published: 26 December 2026\n\nArticle Figures (5)\n\nArticle Figures (5)\n\nSupplementary Material\n\nZIP-Document (ZIP, 3584 KB) \n\n These concepts have been generated using an AI system. \n\n## Abstract\n\nBuried interfacial defects remain a major obstacle to further improving both the efficiency and stability of inverted perovskite solar cells (PSCs), especially in self-assembled monolayer (SAM)-based architectures where the bottom contact of perovskites plays a critical r"
+      },
+      {
+        "title": "Unexpected Long-Range Electronic Transport Through Saturated Polyionomer Multilayers.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43254817/",
+        "published_date": "2026-12-29T00:00:00.000Z",
+        "text": "# Unexpected Long-Range Electronic Transport Through Saturated Polyionomer Multilayers.\n\nPMID 43254817. Advanced materials (Deerfield Beach, Fla.). Published 2026-12-29.\n\n## Details\n\n- Journal: Advanced materials (Deerfield Beach, Fla.)\n- Publication Date: 2026-12-29\n- PMID: 43254817 (https://pubmed.ncbi.nlm.nih.gov/43254817/)\n- DOI: https://doi.org/10.1002/adma.76291\n- Status: Publisher\n- Publication types: Journal Article\n\n## Authors\n\nSudipta Bera, Ayelet Vilan, Sourav Das, Tatyana Bendikov, Madhusudan Maity, David Ehre, Mordechai Sheves, David Cahen\n\n## Abstract\n\nWe report substantial long-range electronic transport in vacuum through saturated, nonconjugated polyionomer (PI) multilayer films, over distances approaching 90 nm, far beyond conventional molecular tunneling length scales. Layer-by-layer assembled films of poly(acrylic acid) and poly(allylamine hydrochloride) exhibit weak effective thickness attenuation (β ∼0.45 nm- 1) and weak or negligible thermal activation between 80-300 K, despite appreciable contributions from electrode-polymer interfacial resistance. No evidence for ionic conduction is found from complementary impedance spectroscopy and time-dependent current measurements under the vacuum conditions used. Furthermore, ultraviolet photoelectron spectroscopy (UPS) and Kelvin probe (KP) measurements indicate efficient charge replenishment and dissipation even in PI films over 100 nm thick. Comparisons with protein-based junctions show conductance across thicker PI junctions to be comparable to or greater than that of bacteriorhodopsin junctions; nonionic P"
+      },
+      {
+        "title": "A pulse of light reverses electron spin alignment without relying on a magnetic field",
+        "url": "https://phys.org/news/2026-12-pulse-reverses-electron-alignment-magnetic.html",
+        "published_date": "2026-12-29T16:00:10.000Z",
+        "text": "A pulse of light reverses electron spin alignment without relying on a magnetic field\n\n December 29, 2026 \n\n# A pulse of light reverses electron spin alignment without relying on a magnetic field\n\n by Karoline Stürmer, University of Regensburg \n\n edited by Sadie Harley, reviewed by Andrew Zinin \n\n This article has been reviewed according to Science X's editorial process and policies. Editors have highlighted the following attributes while ensuring the content's credibility: \n\n Artist's impression of a lightwave-induced spin-polarized current. No AI was used. Credit: Brad Baxley (parttowhole.com) \n\nA research team at the University of Regensburg has discovered how light can be used to selectively turn magnetic properties on and off in a material that is otherwise nonmagnetic. The physicists led by Professor Rupert Huber succeeded in controlling the alignment of electron spins within a fraction of a trillionth of a second.\n\nTheir findings, published in the journal Nature Photonics, open up new possibilities for information processing in the future.\n\nModern electronics is approaching its speed limits, while the demand for ever-faster information processing continues to grow. Today's computers perform calculations by directing tiny electrical currents through circuits, using the electric charge of electrons to process information. But electrons have another fundamental property that could open up entirely new possibilities: spin.\n\nSpin makes electrons behave like tiny magnetic compass needles, whose orientation can be used to process digital information: Pointing in one directi"
+      }
+    ],
+    "excluded_recent_topics": [
+      "सुपरकंडक्टर ने तोड़ा तापमान का रिकॉर्ड | physics | https://www.nature.com/articles/s41586-026-11437-z | https://www.nature.com/articles/d41586-026-04102-y",
+      "बन्नू क्षुद्रग्रह के नमूनों में मिले जीवन के शुरुआती संकेत | asteroid bennu polyphosphates | https://www.nature.com/articles/s41550-026-03037-8 | https://www.nature.com/articles/s41586-026-11329-2",
+      "पृथ्वी जैसे रहने योग्य ग्रह की खोज | space-science | https://www.nature.com/articles/s41586-026-11395-6",
+      "कोशिकाओं की छिपी दुनिया का नक्शा बनाने वाला नया कृत्रिम बुद्धिमत्ता मॉडल | biology | https://www.nature.com/articles/d41586-026-04042-7",
+      "पानी के जमने के तापमान पर अतिचालकता | materials-science | https://www.nature.com/articles/s41586-026-11438-y | https://www.nature.com/articles/d41586-026-04102-y | https://www.nature.com/articles/d41586-026-03861-y",
+      "एआई आधारित नया मॉडल कोशिकाओं के भीतर छिपे रासायनिक संकेत करेगा मैप | artificial-intelligence | https://www.nature.com/articles/d41586-026-04042-7",
+      "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | tuberculosis-antibiotic-discovery | https://www.nature.com/news",
+      "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | seawater-electrolysis-hydrogen | https://www.nature.com/articles/s41467-026-80731-1",
+      "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | जैविक पेसमेकर और हृदय रोग उपचार | https://www.nature.com/articles/s41467-026-79370-3",
+      "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | मानव इतिहास में हाथी के शिकार और कटाई के सबसे पुराने साक्ष्य | https://www.nature.com/articles/s41586-026-11386-7",
+      "समुद्र के भीतर कंक्रीट छापने की नई तकनीक | underwater 3d concrete printing | https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/",
+      "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | क्वांटम ऊष्मागतिकी और चक्रीय क्वांटम इंजन | https://www.science.org/doi/10.1126/sciadv.aef9880",
+      "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | रीढ़ की हड्डी की चोट में सेल्यूलर रीप्रोग्रामिंग और न्यूरॉन पुनर्जनन | https://www.nature.com/articles/s41467-026-80038-1",
+      "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | क्वांटम सेंसिंग एमआरआई द्वारा अल्जाइमर मरीजों में न्यूरॉन फायरिंग की पहचान | https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/",
+      "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | मैक्रोस्कोपिक यांत्रिक दोलक में क्वांटम स्क्वीजिंग | https://www.nature.com/articles/s41567-026-03537-4",
+      "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | पेट स्कैन तकनीक द्वारा मानव शरीर में जॉम्बी कोशिकाओं की पहली बार पहचान | https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग से हॉर्मेसिस प्रभाव की खोज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना मस्तिष्क वाले जेनोबॉट्स में याददाश्त और व्यवहारिक बदलाव की खोज | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से कीटों के दिमाग पर असर और जैविक कीट नियंत्रण | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों का सीधा स्थानांतरण और स्टारशिप ट्रांसपोसॉन की खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | 3D बायोलॉजिकल न्यूरल सर्किट और जैविक कंप्यूटिंग | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणितीय ट्रैवलिंग सेल्सपर्सन समस्या को स्लाइम मोल्ड द्वारा हल करने की खोज | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और सामाजिक तनाव का शारीरिक स्वास्थ्य पर प्रभाव | https://www.nature.com/articles/s44271-026-00592-8",
+      "एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला | एआई मॉडल ने खोजी अतिचालक सामग्री की नई श्रंखला | https://www.nature.com/articles/s41563-026-02819-9 | https://physics.cornell.edu/news/chemical-clue-leads-custom-ai-model-new-family-superconductors",
+      "किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | किसान के खेत की मिट्टी से मिली टीबी से लड़ने वाली नई एंटीबायोटिक | https://www.nature.com/news",
+      "समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | समुद्र के पानी से सीधे हाइड्रोजन बनाने की नई तकनीक | https://www.nature.com/articles/s41467-026-80731-1",
+      "एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता | एआई मॉडल ने सुधारी अतिचालक सामग्री की सिमुलेशन सटीकता | https://arxiv.org/abs/2612.24987",
+      "बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | बिना बैटरी के धड़केगा दिल, नया जैविक पेसमेकर | https://www.nature.com/articles/s41467-026-79370-3",
+      "मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | मानव इतिहास में हाथी की कटाई के सबसे पुराने प्रमाण मिले | https://www.nature.com/articles/s41586-026-11386-7",
+      "स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क | स्मार्ट ग्रिड की बिजली स्थिरता बचाएगा ग्राफ न्यूरल नेटवर्क | https://link.springer.com/article/10.1007/s42835-026-03023-0",
+      "समुद्र के भीतर कंक्रीट छापने की नई तकनीक | समुद्र के भीतर कंक्रीट छापने की नई तकनीक | https://news.mst.edu/featured/missouri-st-led-team-advances-underwater-3d-concrete-printing/",
+      "गेहूं प्रजनन में नई वैज्ञानिक सफलता | गेहूं प्रजनन में नई वैज्ञानिक सफलता | https://www.nature.com/articles/s41477-026-02477-4",
+      "क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | क्वांटम इंजन की पहली सफल उड़ान: नैनो पैमाने पर बनी अनोखी मशीन | https://www.science.org/doi/10.1126/sciadv.aef9880",
+      "नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल | नाइट्रोजन की कमी में पौधों को जीवन देगा खास फंगस और बैक्टीरिया का मेल | https://www.nature.com/articles/s41586-026-11358-x",
+      "रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | रीढ़ की हड्डी की चोट में उम्मीद: कोशिकाओं से बने नए न्यूरॉन | https://www.nature.com/articles/s41467-026-80038-1",
+      "पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट | पवन टरबाइन के बेयरिंग की उम्र बढ़ाएगा हल्का करंट | https://www.nature.com/articles/s44172-026-00832-z",
+      "इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव | इलेक्ट्रॉन और प्रकाश कणों के बीच दिखा नया क्वांटम उलझाव | https://www.nature.com/articles/s41567-026-03508-9",
+      "क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | क्वांटम सेंसिंग एमआरआई ने अल्जाइमर मरीजों के दिमाग की हलचल पकड़ी | https://pmc.ncbi.nlm.nih.gov/articles/PMC13868366/",
+      "यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | यांत्रिक दोलक में शोर घटाकर वैज्ञानिकों ने बनाया नया रिकॉर्ड | https://www.nature.com/articles/s41567-026-03537-4",
+      "वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | वैज्ञानिकों ने पेट स्कैन से पहली बार खोजीं शरीर की जॉम्बी कोशिकाएं | https://www.science.org/content/article/pet-scans-can-detect-zombie-cells-linked-aging-and-cancer",
+      "गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | गणितीय मॉडलिंग ने खोला हॉर्मेसिस प्रभाव का राज | https://pmc.ncbi.nlm.nih.gov/articles/PMC13847673/",
+      "बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | बिना दिमाग के भी यादें रख सकते हैं सिंथेटिक जेनोबॉट्स | https://www.science.org/doi/full/10.1126/sciadv.aeh4397",
+      "पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | पौधों की गंध से सुंडी की बचाव क्षमता कमजोर, नई खोज | https://www.pnas.org/doi/full/10.1073/pnas.2615680124",
+      "फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | फफूंद में जीनों के सीधे आदान-प्रदान की अनोखी खोज | https://www.nature.com/articles/s41559-026-03253-5",
+      "जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | जीवंत न्यूरॉन्स से बना 3D बायोलॉजिकल कंप्यूटर सर्किट | https://www.science.org/doi/full/10.1126/sciadv.ael0460",
+      "गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | गणित की सबसे उलझी समस्या का हल बिना दिमाग वाले जीव ने निकाला | https://www.science.org/doi/10.1126/sciadv.aeh5542",
+      "जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | जीवित कोशिका में पहुंचा माइक्रोचिप: इलेक्ट्रॉनिक्स की नई क्रांति | https://www.science.org/doi/full/10.1126/sciadv.adw1292",
+      "अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | अग्न्याशय कैंसर रोकने के लिए नई कैंसर वैक्सीन का पहला मानव परीक्षण | https://pmc.ncbi.nlm.nih.gov/articles/PMC13450700/",
+      "शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | शहरों में पास होकर भी दूर क्यों हैं इलाके, शोध में खुलासा | https://pmc.ncbi.nlm.nih.gov/articles/PMC13850554/",
+      "खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | खेतों में फसल विविधता से पैदावार में बड़ी बढ़ोतरी: नया शोध | https://www.nature.com/articles/s41467-026-80236-x",
+      "बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | बचपन की सुरक्षा और रोज़मर्रा का तनाव: नए शोध में खुलासा | https://www.nature.com/articles/s44271-026-00592-8",
+      "तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | तोबा सुपरज्वालामुखी के नीचे मिला पिघले मैग्मा का सक्रिय भंडार | https://www.science.org/doi/10.1126/science.aeg9760 | https://www.nature.com/articles/d41586-026-03983-3",
+      "अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | अल्ट्रासाउंड तरंगों से खतरे में शांत फैसले: नया शोध | https://www.nature.com/articles/s41467-026-80657-8",
+      "जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | जिंक युक्त मक्के से बच्चों की आंतों में दिखा बड़ा बदलाव | https://www.nature.com/articles/s41522-026-01194-2",
+      "धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | धूप की मदद से प्लास्टिक और कार्बन डाइऑक्साइड से बनेगा स्वच्छ ईंधन | https://pure.kaist.ac.kr/en/publications/photoelectrocatalytic-plastic-upcycling-for-biocatalytic-cosub2su/",
+      "सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | सोशल नेटवर्क में कैसे फैलते हैं विचार, नए शोध में खुलासा | https://www.nature.com/articles/s41467-026-79967-8",
+      "कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | कठिन फैसले सुलझाने के लिए बनी नई पाँच-कोर सिलिकॉन आइसिंग मशीन | https://www.nature.com/articles/s41928-026-01755-5",
+      "बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | बिना ऑक्सीजन भी सुरक्षित रहेगा दिल: नई खोज ने खोला राज | https://pubmed.ncbi.nlm.nih.gov/43197851/",
+      "कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | कमरे के तापमान पर क्वांटम उलझाव: टू-डी सामग्री में नई खोज | https://www.nature.com/articles/s41563-026-02805-1",
+      "मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | मानव और एआई के साझा समाज में बढ़ी रचनात्मकता: नया शोध | https://www.pnas.org/doi/full/10.1073/pnas.2610278123",
+      "बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | बार-बार आने वाली समुद्री हीटवेव कैसे बदल रही हैं कोरल रीफ | https://www.nature.com/articles/s41467-026-81180-6",
+      "गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | गेहूं की खेती में पानी बचाने और पैदावार बढ़ाने की नई सिंचाई तकनीक | https://www.nature.com/articles/s41598-026-80608-9",
+      "सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | सीमित डेटा से नेटवर्क और गतिशीलता की पहचान: नया गणितीय नियम | https://journals.aps.org/prx/accepted/10.1103/lx3y-38hg",
+      "तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | तारे के जन्म से पहले बादलों में मिला जटिल कार्बनिक अणु | https://www.nature.com/articles/s41550-026-03022-1",
+      "समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | समुद्र की गहराई में जीवों की संख्या खुद बदलती है: नया शोध | https://www.nature.com/articles/s41467-026-79807-9",
+      "बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | बिना मैट्रिक्स गुणा के चलने वाले एआई मॉडल, कम होगी बिजली की खपत | https://www.nature.com/articles/s43588-026-01089-4",
+      "बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | बाघों के संरक्षण से कैसे बेहतर होती है जंगल की सेहत | https://pmc.ncbi.nlm.nih.gov/articles/PMC13826963/",
+      "मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | मानव मस्तिष्क का नया आणविक नक्शा और न्यूरल संचार का रहस्य | https://www.science.org/doi/10.1126/sciadv.aef9922",
+      "गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | गणित की दुनिया में बड़ी सफलता, अशांत डेटा में वैज्ञानिकों ने ढूंढा छिपा हुआ क्रम | https://www.caltech.edu/about/news/proving-order-exists-in-multidimensional-chaos",
+      "क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | क्या दूसरों की नकल करना हमेशा फायदेमंद होता है | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873406/",
+      "पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | पौधों की कोशिकाओं में खोजा गया नया झिल्ली रूप | https://www.nature.com/articles/s41467-026-80461-4",
+      "इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | इनाम के चक्कर में क्यों मात खा जाते हैं इंसान और एआई | https://www.nature.com/articles/s43588-026-01111-9",
+      "एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | एआई आधारित तकनीक से कोशिकाओं के भीतर की हलचल देखना संभव | https://www.nature.com/articles/s41592-026-03388-0",
+      "सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | सॉलिड-स्टेट बैटरी की नई खोज: डेंड्राइट समस्या का हुआ समाधान | https://www.nature.com/articles/s41467-026-81238-5",
+      "क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | क्या सामाजिक मस्तिष्क के नियमों को फिर से लिखना होगा? | https://pmc.ncbi.nlm.nih.gov/articles/PMC13875322/",
+      "प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | प्रकाश और परमाणुओं का नया मेल, क्वांटम तकनीक में बड़ी सफलता | https://www.science.org/doi/10.1126/sciadv.aej6537",
+      "मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | मिलकर काम करने से कैसे पकड़ा जाता है झूठा और भ्रामक सच | https://pmc.ncbi.nlm.nih.gov/articles/PMC13873938/",
+      "पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | पवन ऊर्जा पार्कों में बिजली के उतार-चढ़ाव को समझने का नया तरीका | https://www.pnas.org/doi/10.1073/pnas.2623677123",
+      "डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | डीप लर्निंग और कृत्रिम बुद्धिमत्ता में क्रिटिकल डायनेमिक्स की नई भूमिका | https://www.nature.com/articles/s41467-026-79645-9",
+      "अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | अकेलेपन का सेहत पर असर: संस्कृति कैसे बदलती है खतरे | https://www.nature.com/articles/s41467-026-81273-2",
+      "भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | भारत के स्वदेशी घूंटरू सुअर का पूरा जीनोम नक्शा तैयार | https://icar.org.in/en/icar-nrc-pig-achieves-another-genomic-milestone",
+      "डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | डेंगु नियंत्रण में बड़ी सफलता: योग्याकार्टा में वॉल्बाचिया बैक्टीरिया का असर | https://www.nature.com/articles/s41591-026-04764-1",
+      "भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | भविष्य के गर्म और अम्लीय समुद्रों में कैसे बदल जाएगी स्पंज जीवों की दुनिया | https://www.nature.com/articles/s42003-026-11522-z",
+      "यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | यीस्ट में ओमेगा तीन वसा बढ़ाने की नई तकनीक | https://www.nature.com/articles/s41538-026-01283-8",
+      "कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | कुदरत खुद पूरा करती है जंगल, संकट में फंसे पक्षियों को नई जिंदगी | https://sheffield.ac.uk/news/endangered-birds-thrive-nature-boosts-decades-long-new-zealand-reforestation-project",
+      "मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | मस्तिष्क की बनावट में छिपा है जानकारी के बहाव का रास्ता | https://www.science.org/doi/10.1126/sciadv.aef9614",
+      "समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | समुद्र की गहराई में स्पंज जीव कैसे बचाते हैं अपनी ऊर्जा | https://royalsocietypublishing.org/rspb/article/293/2085/20261650/484591/Deep-sea-sponges-respond-to-changes-in-ambient",
+      "घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | घोड़ों की बेजोड़ ऊर्जा का रहस्य: कोशिकाओं में छिपा सल्फर का कमाल | https://www.nature.com/articles/s41467-026-79627-x",
+      "क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज | क्या शुक्र ग्रह कभी रहने योग्य था? जलवायु और गति का नया राज | https://www.nature.com/articles/s41550-026-03020-3",
+      "चक्रवात के समय लोग कैसे लेते हैं फैसले | चक्रवात के समय लोग कैसे लेते हैं फैसले | https://www.nature.com/articles/s43247-026-04288-z",
+      "टाइटन के वायुमंडल में बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया की नई खोज | टाइटन के वायुमंडल में बेंजीन बर्फ की प्रकाश-रासायनिक क्रिया की नई खोज | https://www.science.org/doi/full/10.1126/sciadv.aec6421",
+      "दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग | दिमाग का अनोखा तालमेल: सेरिबेलम न्यूरॉन्स की सटीक स्पाइक टाइमिंग | https://www.nature.com/articles/s41593-026-02521-8",
+      "बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण | बटे हुए समूहों में विरोध की भावना कैसे कम करती है ध्रुवीकरण | https://arxiv.org/abs/2612.34333",
+      "पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम | पशुओं के चारे में तीन नए तत्वों के मेल से मिथेन गैस पर लगाम | https://www.nature.com/articles/s41598-026-84643-4",
+      "नई जगहों पर कैसे काम करता है हमारा दिमाग, वैज्ञानिकों ने खोजा न्यूरॉन्स का राज | नई जगहों पर कैसे काम करता है हमारा दिमाग, वैज्ञानिकों ने खोजा न्यूरॉन्स का राज | https://www.nature.com/articles/s41467-026-81288-9",
+      "जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव | जंगलों के भीतर तापमान बढ़ने की रफ्तार को एक तिहाई से ज्यादा धीमा करती है पेड़ों की छांव | https://www.nature.com/articles/s41558-026-02824-5",
+      "क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ? | क्या भौतिकी के नियम सुलझाएंगे कंप्यूटर विज्ञान की सबसे कठिन पहेलियाँ? | https://www.nature.com/articles/s42256-026-01360-3",
+      "टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु | टाइटन के बर्फीले बादलों में कैसे पनपते हैं जटिल कार्बनिक अणु | https://pmc.ncbi.nlm.nih.gov/articles/PMC13885342/",
+      "याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक | याक के दूध के कुला में वसा घटाने से कैसे बदलते हैं स्वाद और यौगिक | https://www.nature.com/articles/s41538-026-01315-3",
+      "राजनीतिक झुकाव कैसे बदलता है जानकारी खोजने का तरीका | राजनीतिक झुकाव कैसे बदलता है जानकारी खोजने का तरीका | https://www.nature.com/articles/s44271-026-00589-3",
+      "तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज | तरल और सतह के बीच सूचना का नया राज: वैज्ञानिक खोज | https://arxiv.org/abs/2612.00026",
+      "गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज | गेहूं में फंगस से लड़ने वाली कैल्सियम आधारित नई प्रणाली की खोज | https://www.nature.com/articles/s41467-026-80393-z",
+      "प्लैज्मा ऊर्जा को सुरक्षित रखने के लिए एंटीना में फराडे शील्ड का नया डिजाइन | प्लैज्मा ऊर्जा को सुरक्षित रखने के लिए एंटीना में फराडे शील्ड का नया डिजाइन | https://arxiv.org/abs/2612.39209v1",
+      "मस्तिष्क की चोट के बाद नींद और जागने की दक्षता का नया राज | मस्तिष्क की चोट के बाद नींद और जागने की दक्षता का नया राज | https://www.nature.com/articles/s41598-026-85567-9",
+      "अंतरिक्ष की माइक्रोग्रेविटी में कैसे बदल जाती हैं मानव स्टेम कोशिकाएं | अंतरिक्ष की माइक्रोग्रेविटी में कैसे बदल जाती हैं मानव स्टेम कोशिकाएं | https://www.nature.com/articles/s42003-026-11429-9",
+      "इंसानी दिमाग की तरह खुद सोचने वाली नई एआई चिप | इंसानी दिमाग की तरह खुद सोचने वाली नई एआई चिप | https://pubmed.ncbi.nlm.nih.gov/43234963/ | https://www.dongascience.com/en/news/81564",
+      "बछड़ों में डायरिया की भविष्यवाणी: आंतों के डेटा और एआई का कमाल | बछड़ों में डायरिया की भविष्यवाणी: आंतों के डेटा और एआई का कमाल | https://www.nature.com/articles/s44433-026-00023-8",
+      "फंगस मिटाने वाले एम्फिडिनोल अणुओं का नया जैविक रहस्य | फंगस मिटाने वाले एम्फिडिनोल अणुओं का नया जैविक रहस्य | https://www.nature.com/articles/s41538-026-01284-7",
+      "मिट्टी के भीतर कैसे टिकता है कार्बन, वैज्ञानिकों ने खोजा नया राज | मिट्टी के भीतर कैसे टिकता है कार्बन, वैज्ञानिकों ने खोजा नया राज | https://www.nature.com/articles/s43247-026-04310-4",
+      "नैनो कणों में ट्यूरिंग पैटर्न से बढ़ी बिजली की चालकता | नैनो कणों में ट्यूरिंग पैटर्न से बढ़ी बिजली की चालकता | https://pubmed.ncbi.nlm.nih.gov/43234831/",
+      "शहरों की हवा में छिपा पानी का अनोखा आइसोटोपिक राज | शहरों की हवा में छिपा पानी का अनोखा आइसोटोपिक राज | https://www.nature.com/articles/s41467-026-81229-6",
+      "मल्टी-एजेंट एआई से बनी वर्चुअल कोशिका, बदलेगी जीवविज्ञान की समझ | मल्टी-एजेंट एआई से बनी वर्चुअल कोशिका, बदलेगी जीवविज्ञान की समझ | https://www.nature.com/articles/s43588-026-01102-w",
+      "सोडियम बैटरी की छिपी संरचना का राज आया सामने | सोडियम बैटरी की छिपी संरचना का राज आया सामने | https://www.nature.com/articles/s41467-026-81323-9",
+      "फॉरेंसिक जांच में ट्रेस डीएनए और गतिविधि स्तर का नया ढांचा | फॉरेंसिक जांच में ट्रेस डीएनए और गतिविधि स्तर का नया ढांचा | https://www.mdpi.com/1422-0067/27/24/11616",
+      "जीन थेरेपी पर नियंत्रण: मानव कोशिकाओं से बनी नई मौखिक तकनीक | जीन थेरेपी पर नियंत्रण: मानव कोशिकाओं से बनी नई मौखिक तकनीक | https://pubmed.ncbi.nlm.nih.gov/43233283/",
+      "पेरोस्काइट सोलर सेल की दक्षता और टिकाऊपन बढ़ाने का नया तरीका | पेरोस्काइट सोलर सेल की दक्षता और टिकाऊपन बढ़ाने का नया तरीका | https://www.science.org/doi/10.1126/science.aei7982",
+      "सेल्फ एम्पलीफायिंग आरएनए से स्टेम कोशिकाओं का नया और टिकाऊ प्रोग्रामिंग | सेल्फ एम्पलीफायिंग आरएनए से स्टेम कोशिकाओं का नया और टिकाऊ प्रोग्रामिंग | https://www.cell.com/cell-reports-methods/pdf/S2667-2375(26)00303-6.pdf",
+      "मिलकर शिकार करने पर क्यों बराबर बंटता है खाना, वैज्ञानिकों ने सुलझाया राज | मिलकर शिकार करने पर क्यों बराबर बंटता है खाना, वैज्ञानिकों ने सुलझाया राज | https://www.pnas.org/doi/full/10.1073/pnas.2609984123",
+      "जंगली मवेशियों की आंतों में सूक्ष्मजीवों का अनोखा बदलाव | जंगली मवेशियों की आंतों में सूक्ष्मजीवों का अनोखा बदलाव | https://www.nature.com/articles/s41467-026-81255-4",
+      "क्या भूकंप के झटके समुद्र की गहराई में गर्म पानी के स्रोतों को बढ़ा देते हैं? | क्या भूकंप के झटके समुद्र की गहराई में गर्म पानी के स्रोतों को बढ़ा देते हैं? | https://www.nature.com/articles/s43247-026-04295-0",
+      "क्या वीडियो गेम खेलने से इंसानों में आपसी सहयोग और टीम भावना बढ़ती है? | क्या वीडियो गेम खेलने से इंसानों में आपसी सहयोग और टीम भावना बढ़ती है? | https://www.nature.com/articles/s41598-026-84630-9",
+      "लाखों साल पुराने जीवों के डीएनए का नया राज | लाखों साल पुराने जीवों के डीएनए का नया राज | https://pubmed.ncbi.nlm.nih.gov/43227934/",
+      "चावल में फंगस के रास्ते विटामिन ए बढ़ाने की नई तकनीक | चावल में फंगस के रास्ते विटामिन ए बढ़ाने की नई तकनीक | https://www.pnas.org/doi/10.1073/pnas.2628426123",
+      "वैज्ञानिकों ने खोजा विशाल मेगा अर्थ ग्रह और उसकी अजीब कक्षा का राज | वैज्ञानिकों ने खोजा विशाल मेगा अर्थ ग्रह और उसकी अजीब कक्षा का राज | https://iopscience.iop.org/article/10.3847/1538-3881/aec6a3",
+      "वैज्ञानिकों ने खोजी खतरनाक वायरस को रोकने वाली खास एंटीबॉडी | वैज्ञानिकों ने खोजी खतरनाक वायरस को रोकने वाली खास एंटीबॉडी | https://www.cell.com/cell-reports/fulltext/S2211-1247(26)01542-1?rss=yes",
+      "प्लास्टिक कचरे और भारी तेल से बनेगा स्वच्छ तरल ईंधन: नई खोज | प्लास्टिक कचरे और भारी तेल से बनेगा स्वच्छ तरल ईंधन: नई खोज | https://doi.org/10.1002/cssc.71314",
+      "ट्रेडमिल पर कुत्तों के चलने के तरीके का नया वैज्ञानिक अध्ययन | ट्रेडमिल पर कुत्तों के चलने के तरीके का नया वैज्ञानिक अध्ययन | https://www.mdpi.com/2076-2615/17/1/34",
+      "डेयरी फार्मों के पानी और चारे में छिपे सूक्ष्मजीवों का नया सच | डेयरी फार्मों के पानी और चारे में छिपे सूक्ष्मजीवों का नया सच | https://www.cambridge.org/core/journals/journal-of-dairy-research/article/feed-and-drinking-water-as-interconnected-microbial-sources-in-dairy-farms-diversity-pathogen-overlap-and-management-drivers/64524CB78D4E2FC9B4A8A68F1672946D",
+      "वैज्ञानिकों ने प्रोटीन से बनाई धातु और ऑक्साइड की नई संरचनाएँ | वैज्ञानिकों ने प्रोटीन से बनाई धातु और ऑक्साइड की नई संरचनाएँ | https://www.science.org/doi/10.1126/science.aef4193",
+      "स्ट्रॉन्शियम ऑप्टिकल क्यूबिट में उच्च वफादारी वाले एकल-क्यूबिट गेट की खोज | स्ट्रॉन्शियम ऑप्टिकल क्यूबिट में उच्च वफादारी वाले एकल-क्यूबिट गेट की खोज | https://arxiv.org/abs/2612.46369"
+    ],
+    "selected_branch": {
+      "science_branch_id": "engineering_technology",
+      "science_branch": "अभियांत्रिकी एवं प्रौद्योगिकी",
+      "science_subbranch_group": "engineering",
+      "science_subbranch": "विद्युत अभियांत्रिकी"
+    },
+    "model_review": {
+      "supported_findings": [
+        "Dual-active-bridge (DAB) converters experience excessive current stress under off-nominal voltage-gain conditions, as reported in https://www.mdpi.com/1996-1073/20/1/120 (published 2026-12-27).",
+        "Parameter mismatches and load-switching transients can induce a DC bias in the inductors of DAB converters, according to https://www.mdpi.com/1996-1073/20/1/120 (published 2026-12-27)."
+      ],
+      "uncertain_or_unverified": [
+        "Specific performance metrics, quantitative improvements, or final validation results of the coordinated optimal control strategy for DAB converters cannot be fully verified because the provided text cuts off in the abstract before detailing the proposed solution."
+      ],
+      "source_quality_notes": [
+        "The source text from MDPI (https://www.mdpi.com/1996-1073/20/1/120, published 2026-12-27) is an incomplete abstract that truncates mid-sentence (\"induct\"), limiting the depth of technical evaluation."
+      ],
+      "contradictions": [],
+      "safe_topic_angle": "Reviewing the operating challenges of dual-active-bridge converters, specifically regarding off-nominal voltage-gain current stress and DC bias induction from parameter mismatches and load transients based on the available abstract text.",
+      "model_used": "gemini-3.5-flash-lite"
+    }
+  },
+  "visual_plan": {
+    "scenes": [
+      {
+        "scene_no": 1,
+        "narration_excerpt": "क्या आप जानते हैं कि आधुनिक बिजली प्रणालियों में उपयोग होने वाले ड्युअल एक्टिव ब्रिज कन्वर्टर्स के सामने सबसे बड़ी तकनीकी चुनौती क्या है?",
+        "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+        "shots": [
+          {
+            "shot_id": "1_1",
+            "script_text": "क्या आप जानते हैं कि आधुनिक बिजली प्रणालियों में उपयोग होने वाले",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Close-up shot of an advanced power electronics laboratory setup showing blinking indicator lights and digital power conversion panels.",
+            "search_queries": [
+              "modern power systems lab",
+              "electrical power electronics",
+              "power converter hardware"
+            ],
+            "preferred_sources": [
+              "https://www.mdpi.com/1996-1073/20/1/120"
+            ],
+            "fallback_queries": [
+              "power electronics lab",
+              "electrical engineering equipment"
+            ],
+            "motion": "slow zoom in",
+            "overlay_text": "आधुनिक बिजली प्रणालियाँ",
+            "image_prompt": "A close-up vertical 9:16 shot of an advanced power electronics laboratory workbench featuring a dual-active-bridge converter circuit board with active indicator LEDs, solid copper tracks, and precision power switching modules under even studio lighting against a clean neutral gray background, presented in a clean matte 3D illustrative style. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "1_2",
+            "script_text": "ड्युअल एक्टिव ब्रिज कन्वर्टर्स के सामने सबसे बड़ी तकनीकी चुनौती क्या है?",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Schematic diagram of a dual-active-bridge converter circuit highlighting transformers and switches.",
+            "search_queries": [
+              "dual active bridge converter",
+              "DAB converter circuit diagram",
+              "power electronics schematic"
+            ],
+            "preferred_sources": [
+              "https://www.mdpi.com/1996-1073/20/1/120"
+            ],
+            "fallback_queries": [
+              "circuit schematic converter",
+              "power converter diagram"
+            ],
+            "motion": "pan left to right",
+            "overlay_text": "ड्युअल एक्टिव ब्रिज कन्वर्टर्स",
+            "image_prompt": "An isometric educational diagram in a vertical 9:16 framing depicting a dual-active-bridge converter circuit topology, clearly highlighting high-frequency transformers, full-bridge switching elements, and interconnected power pathways rendered in solid matte cyan and gray tones against a minimal background with even diffuse lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "modern power systems lab",
+        "alternate_search_queries": [
+          "electrical power electronics",
+          "power converter hardware"
+        ]
+      },
+      {
+        "scene_no": 2,
+        "narration_excerpt": "क्या आपको पता है कि जब ये कन्वर्टर्स अलग-अलग वोल्टेज गेन की स्थितियों में काम करते हैं, तो इनमें अत्यधिक करंट स्ट्रेस यानी धारा का भारी दबाव पैदा हो जाता है?",
+        "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+        "shots": [
+          {
+            "shot_id": "2_1",
+            "script_text": "क्या आपको पता है कि जब ये कन्वर्टर्स अलग-अलग वोल्टेज गेन की स्थितियों में काम करते हैं,",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "An oscilloscope screen displaying fluctuating electrical waveforms and voltage gain variations.",
+            "search_queries": [
+              "oscilloscope voltage waveforms",
+              "electrical signal analysis",
+              "voltage gain testing"
+            ],
+            "preferred_sources": [
+              "https://www.mdpi.com/1996-1073/20/1/120"
+            ],
+            "fallback_queries": [
+              "oscilloscope display",
+              "electrical wave graph"
+            ],
+            "motion": "static with dynamic waveform animation",
+            "overlay_text": "वोल्टेज गेन की स्थिति",
+            "image_prompt": "A vertical 9:16 close-up educational graphic showing a digital oscilloscope display screen rendering fluctuating electrical waveforms and voltage gain variations, featuring clean vector-style lines in blue and gray against a flat matte dark background with even ambient illumination. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "2_2",
+            "script_text": "तो इनमें अत्यधिक करंट स्ट्रेस यानी धारा का भारी दबाव पैदा हो जाता है?",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Infrared thermal imaging of a power circuit board showing overheating points due to high current stress.",
+            "search_queries": [
+              "thermal imaging circuit board",
+              "current stress overheating",
+              "power electronics heat map"
+            ],
+            "preferred_sources": [
+              "https://www.mdpi.com/1996-1073/20/1/120"
+            ],
+            "fallback_queries": [
+              "thermal camera circuit",
+              "electronic heat stress"
+            ],
+            "motion": "zoom out",
+            "overlay_text": "अत्यधिक करंट स्ट्रेस",
+            "image_prompt": "An infrared thermal imaging style 3D illustration in vertical 9:16 framing showing a power electronic circuit board with concentrated overheating hotspots and high current stress zones rendered in contrasting thermal gradient colors over matte gray surfaces under even studio lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "oscilloscope voltage waveforms",
+        "alternate_search_queries": [
+          "electrical signal analysis",
+          "voltage gain testing"
+        ]
+      },
+      {
+        "scene_no": 3,
+        "narration_excerpt": "हाल ही में आए वैज्ञानिक शोध के अनुसार, पैरामीटर में अंतर और लोड स्विचिंग की अचानक घटनाओं के कारण इन उपकरणों के इंडक्टरों के भीतर एक अवांछित डीसी बायस भी उत्पन्न हो जाता है।",
+        "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+        "shots": [
+          {
+            "shot_id": "3_1",
+            "script_text": "हाल ही में आए वैज्ञानिक शोध के अनुसार, पैरामीटर में अंतर और लोड स्विचिंग की अचानक घटनाओं के कारण",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Macro shot of copper inductors and magnetic cores mounted on an industrial power circuit board.",
+            "search_queries": [
+              "inductor magnetic core",
+              "power circuit inductors",
+              "electrical components hardware"
+            ],
+            "preferred_sources": [
+              "https://www.mdpi.com/1996-1073/20/1/120"
+            ],
+            "fallback_queries": [
+              "inductor coil board",
+              "electronic components"
+            ],
+            "motion": "panning shot",
+            "overlay_text": "लोड स्विचिंग और इंडक्टर",
+            "image_prompt": "A macro shot in vertical 9:16 framing of industrial power circuit components, focusing on wound copper inductors and laminated magnetic cores mounted on an advanced converter board with clean matte surfaces and even diffuse overhead lighting against a simple neutral background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "3_2",
+            "script_text": "इन उपकरणों के इंडक्टरों के भीतर एक अवांछित डीसी बायस भी उत्पन्न हो जाता है।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Graph showing DC bias current offset inside inductive components during transient load shifts.",
+            "search_queries": [
+              "DC bias current graph",
+              "inductor DC bias plot",
+              "power converter transient analysis"
+            ],
+            "preferred_sources": [
+              "https://www.mdpi.com/1996-1073/20/1/120"
+            ],
+            "fallback_queries": [
+              "current offset graph",
+              "transient response plot"
+            ],
+            "motion": "fade in",
+            "overlay_text": "अवांछित डीसी बायस",
+            "image_prompt": "A vertical 9:16 isometric educational diagram illustrating the generation of an unwanted DC bias current offset inside inductive components during transient load shifts, rendered with clean matte geometric shapes and clear vector-like flow lines under even diffuse lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "inductor magnetic core",
+        "alternate_search_queries": [
+          "power circuit inductors",
+          "electrical components hardware"
+        ]
+      },
+      {
+        "scene_no": 4,
+        "narration_excerpt": "बिजली रूपांतरण प्रणालियों में यह समस्या लंबे समय से इंजीनियरों और शोधकर्ताओं के लिए एक गंभीर बाधा बनी हुई थी।",
+        "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+        "shots": [
+          {
+            "shot_id": "4_1",
+            "script_text": "बिजली रूपांतरण प्रणालियों में यह समस्या लंबे समय से",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Engineers working on electrical power conversion schematics and reviewing research data on monitors.",
+            "search_queries": [
+              "electrical engineers working",
+              "power systems research team",
+              "engineers analyzing data"
+            ],
+            "preferred_sources": [
+              "https://www.mdpi.com/1996-1073/20/1/120"
+            ],
+            "fallback_queries": [
+              "engineering team office",
+              "researchers working"
+            ],
+            "motion": "slight pan",
+            "overlay_text": "बिजली रूपांतरण प्रणालियाँ",
+            "image_prompt": "A vertical 9:16 grounded 3D illustrative scene showing electrical engineers collaborating in a modern research laboratory, reviewing complex power conversion schematics and research data on large computer monitors under clean, even, shadowless studio lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "4_2",
+            "script_text": "इंजीनियरों और शोधकर्ताओं के लिए एक गंभीर बाधा बनी हुई थी।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Close-up of complex mathematical equations and circuit simulation software interface on a computer screen.",
+            "search_queries": [
+              "circuit simulation software",
+              "power electronics equations",
+              "engineering research data"
+            ],
+            "preferred_sources": [
+              "https://www.mdpi.com/1996-1073/20/1/120"
+            ],
+            "fallback_queries": [
+              "simulation software screen",
+              "engineering math equations"
+            ],
+            "motion": "zoom in",
+            "overlay_text": "इंजीनियरिंग की चुनौती",
+            "image_prompt": "A close-up vertical 9:16 view of a computer monitor displaying complex mathematical equations and circuit simulation software interfaces, rendered with clean matte vector graphics and a restrained blue-gray color palette under even screen illumination. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "electrical engineers working",
+        "alternate_search_queries": [
+          "power systems research team",
+          "engineers analyzing data"
+        ]
+      },
+      {
+        "scene_no": 5,
+        "narration_excerpt": "इस समस्या से निपटने के लिए वैज्ञानिकों ने एक समन्वित इष्टतम नियंत्रण रणनीति विकसित की है।",
+        "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+        "shots": [
+          {
+            "shot_id": "5_1",
+            "script_text": "इस समस्या से निपटने के लिए वैज्ञानिकों ने",
+            "duration_seconds": 3.0,
+            "asset_type": "image",
+            "visual_description": "Researchers collaborating in a high-tech laboratory environment around a converter testing bench.",
+            "search_queries": [
+              "scientists in lab",
+              "research laboratory team",
+              "advanced technology lab"
+            ],
+            "preferred_sources": [
+              "https://www.mdpi.com/1996-1073/20/1/120"
+            ],
+            "fallback_queries": [
+              "lab research team",
+              "technology researchers"
+            ],
+            "motion": "slow push in",
+            "overlay_text": "वैज्ञानिकों का नया शोध",
+            "image_prompt": "A vertical 9:16 3D illustrative scene depicting research scientists working together in a high-tech laboratory environment around a converter testing bench with modular electronic equipment, rendered in a clean matte style with even diffuse lighting against a neutral background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "5_2",
+            "script_text": "एक समन्वित इष्टतम नियंत्रण रणनीति विकसित की है।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Control system block diagram showing optimized feedback loops for power converters.",
+            "search_queries": [
+              "optimal control strategy",
+              "control system block diagram",
+              "power converter feedback"
+            ],
+            "preferred_sources": [
+              "https://www.mdpi.com/1996-1073/20/1/120"
+            ],
+            "fallback_queries": [
+              "control loop diagram",
+              "system architecture graphic"
+            ],
+            "motion": "pan right",
+            "overlay_text": "इष्टतम नियंत्रण रणनीति",
+            "image_prompt": "An isometric educational system diagram in vertical 9:16 framing displaying optimized feedback control loops and signal pathways for power converters, using clean matte geometric blocks and connecting lines with uniform diffuse lighting against a minimalist background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "scientists in lab",
+        "alternate_search_queries": [
+          "research laboratory team",
+          "advanced technology lab"
+        ]
+      },
+      {
+        "scene_no": 6,
+        "narration_excerpt": "यह नई तकनीक विशेष रूप से डीसी बायस को दबाने और करंट स्ट्रेस को कम करने के लिए डिज़ाइन की गई है।",
+        "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+        "shots": [
+          {
+            "shot_id": "6_1",
+            "script_text": "यह नई तकनीक विशेष रूप से डीसी बायस को दबाने",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Comparative waveform chart illustrating suppression of DC bias using the new control strategy.",
+            "search_queries": [
+              "DC bias suppression waveform",
+              "converter control waveform",
+              "signal suppression graph"
+            ],
+            "preferred_sources": [
+              "https://www.mdpi.com/1996-1073/20/1/120"
+            ],
+            "fallback_queries": [
+              "waveform comparison chart",
+              "signal analysis graph"
+            ],
+            "motion": "zoom in",
+            "overlay_text": "डीसी बायस दमन",
+            "image_prompt": "A vertical 9:16 comparative waveform chart illustration demonstrating the suppression of DC bias using an optimized control strategy, featuring clean matte graphical curves and clear comparative traces under even studio illumination against a neutral background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "6_2",
+            "script_text": "और करंट स्ट्रेस को कम करने के लिए डिज़ाइन की गई है।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Optimized circuit efficiency graph displaying minimized current peaks and stable performance.",
+            "search_queries": [
+              "current stress minimization",
+              "minimized current peaks",
+              "power efficiency plot"
+            ],
+            "preferred_sources": [
+              "https://www.mdpi.com/1996-1073/20/1/120"
+            ],
+            "fallback_queries": [
+              "efficiency curve graph",
+              "peak current reduction"
+            ],
+            "motion": "pan left",
+            "overlay_text": "करंट स्ट्रेस नियंत्रण",
+            "image_prompt": "A vertical 9:16 circuit efficiency graph displaying minimized current peaks and stable operating performance through clean matte vector trend lines rendered in a restrained blue and gray palette under even diffuse educational lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "DC bias suppression waveform",
+        "alternate_search_queries": [
+          "converter control waveform",
+          "signal suppression graph"
+        ]
+      },
+      {
+        "scene_no": 7,
+        "narration_excerpt": "जब पावर इलेक्ट्रॉनिक्स उपकरण बिना किसी बाधा के सुरक्षित और सुचारू रूप से काम करते हैं, तो हमारी बिजली प्रणालियों की दक्षता और स्थिरता में अपने आप बड़ा सुधार होता है।",
+        "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+        "shots": [
+          {
+            "shot_id": "7_1",
+            "script_text": "जब पावर इलेक्ट्रॉनिक्स उपकरण बिना किसी बाधा के सुरक्षित और सुचारू रूप से काम करते हैं,",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Modern automated power control room with glowing monitor displays showing stable grid operations.",
+            "search_queries": [
+              "power control room",
+              "electrical grid monitoring",
+              "stable power system"
+            ],
+            "preferred_sources": [
+              "https://www.mdpi.com/1996-1073/20/1/120"
+            ],
+            "fallback_queries": [
+              "control center monitors",
+              "grid operation room"
+            ],
+            "motion": "smooth tracking shot",
+            "overlay_text": "सुचारू और सुरक्षित संचालन",
+            "image_prompt": "A vertical 9:16 modern automated power control room interior showing clean console desks and wall-mounted digital displays indicating stable electrical grid operations, rendered in a matte 3D illustrative style with even, bright interior lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "7_2",
+            "script_text": "तो हमारी बिजली प्रणालियों की दक्षता और स्थिरता में अपने आप बड़ा सुधार होता है।",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "High voltage electrical substation operating efficiently under clear skies.",
+            "search_queries": [
+              "electrical substation efficiency",
+              "high voltage power grid",
+              "power transmission station"
+            ],
+            "preferred_sources": [
+              "https://www.mdpi.com/1996-1073/20/1/120"
+            ],
+            "fallback_queries": [
+              "electrical substation outdoor",
+              "power grid infrastructure"
+            ],
+            "motion": "drone style aerial pan",
+            "overlay_text": "दक्षता और स्थिरता में सुधार",
+            "image_prompt": "A vertical 9:16 aerial drone-style 3D illustrative view of an industrial high-voltage electrical substation operating efficiently under clear skies, featuring clean matte metal structures and power transformers under even daylight illumination. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "power control room",
+        "alternate_search_queries": [
+          "electrical grid monitoring",
+          "stable power system"
+        ]
+      },
+      {
+        "scene_no": 8,
+        "narration_excerpt": "भविष्य में इस तरह की उन्नत नियंत्रण रणनीतियाँ ऊर्जा प्रबंधन और औद्योगिक बिजली आपूर्ति प्रणालियों को और अधिक विश्वसनीय बनाने में बेहद मददगार साबित होंगी।",
+        "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+        "shots": [
+          {
+            "shot_id": "8_1",
+            "script_text": "भविष्य में इस तरह की उन्नत नियंत्रण रणनीतियाँ ऊर्जा प्रबंधन",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Futuristic smart grid energy management dashboard with digital network connections.",
+            "search_queries": [
+              "smart grid energy management",
+              "future energy systems",
+              "digital power network"
+            ],
+            "preferred_sources": [
+              "https://www.mdpi.com/1996-1073/20/1/120"
+            ],
+            "fallback_queries": [
+              "energy management dashboard",
+              "smart grid technology"
+            ],
+            "motion": "slow zoom in",
+            "overlay_text": "उन्नत ऊर्जा प्रबंधन",
+            "image_prompt": "A vertical 9:16 futuristic smart grid energy management dashboard graphic showing interconnected digital network nodes and power flow pathways, rendered in a clean matte style with restrained cyan and gray tones under even diffuse lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "8_2",
+            "script_text": "और औद्योगिक बिजली आपूर्ति प्रणालियों को और अधिक विश्वसनीय बनाने में बेहद मददगार साबित होंगी।",
+            "duration_seconds": 4.5,
+            "asset_type": "image",
+            "visual_description": "Industrial manufacturing facility powered by advanced automated electrical distribution units.",
+            "search_queries": [
+              "industrial power supply",
+              "factory electrical distribution",
+              "reliable power systems"
+            ],
+            "preferred_sources": [
+              "https://www.mdpi.com/1996-1073/20/1/120"
+            ],
+            "fallback_queries": [
+              "industrial electrical panel",
+              "factory power unit"
+            ],
+            "motion": "pan across facility",
+            "overlay_text": "विश्वसनीय बिजली आपूर्ति",
+            "image_prompt": "A vertical 9:16 3D illustrative scene of an advanced industrial manufacturing facility powered by automated electrical distribution units, featuring clean matte architectural and mechanical surfaces under even, bright studio lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "image",
+        "search_query": "smart grid energy management",
+        "alternate_search_queries": [
+          "future energy systems",
+          "digital power network"
+        ]
+      },
+      {
+        "scene_no": 9,
+        "narration_excerpt": "वैज्ञानिक लगातार इन जटिल प्रणालियों को बेहतर बनाने के नए रास्ते तलाश रहे हैं ताकि ऊर्जा की बर्बादी को पूरी तरह रोका जा सके।",
+        "article_screenshot_collage": "https://www.mdpi.com/1996-1073/20/1/120/article_cover",
+        "shots": [
+          {
+            "shot_id": "9_1",
+            "script_text": "वैज्ञानिक लगातार इन जटिल प्रणालियों को बेहतर बनाने के नए रास्ते तलाश रहे हैं",
+            "duration_seconds": 4.0,
+            "asset_type": "image",
+            "visual_description": "Research scientists discussing complex electrical circuit layouts and testing new control algorithms.",
+            "search_queries": [
+              "researchers analyzing circuitry",
+              "scientists discussing hardware",
+              "engineering innovation lab"
+            ],
+            "preferred_sources": [
+              "https://www.mdpi.com/1996-1073/20/1/120"
+            ],
+            "fallback_queries": [
+              "scientists meeting lab",
+              "engineering discussion"
+            ],
+            "motion": "slow push in",
+            "overlay_text": "निए वैज्ञानिक अनुसंधान",
+            "image_prompt": "A vertical 9:16 grounded 3D illustrative scene showing research scientists discussing complex electrical circuit layouts and testing new control algorithms at a clean workbench, rendered with matte surfaces and even diffuse lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          },
+          {
+            "shot_id": "9_2",
+            "script_text": "ताकि ऊर्जा की बर्बादी को पूरी तरह रोका जा सके।",
+            "duration_seconds": 3.5,
+            "asset_type": "image",
+            "visual_description": "Green energy conservation conceptual visual showing clean power flow and zero waste transmission.",
+            "search_queries": [
+              "energy conservation concept",
+              "zero waste power flow",
+              "sustainable electrical engineering"
+            ],
+            "preferred_sources": [
+              "https://www.mdpi.com/1996-1073/20/1/120"
+            ],
+            "fallback_queries": [
+              "clean energy power flow",
+              "sustainable power concept"
+            ],
+            "motion": "fade out",
+            "overlay_text": "ऊर्जा की बर्बादी रोकें",
+            "image_prompt": "A vertical 9:16 green energy conservation conceptual visual showing clean, unobstructed power flow lines and zero-waste transmission through a streamlined network model rendered in clean matte surfaces under even diffuse illumination. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering."
+          }
+        ],
+        "asset_type": "video",
+        "search_query": "researchers analyzing circuitry",
+        "alternate_search_queries": [
+          "scientists discussing hardware",
+          "engineering innovation lab"
+        ]
+      }
+    ],
+    "image_search_queries": [
+      "dual active bridge converter",
+      "thermal imaging circuit board",
+      "inductor magnetic core",
+      "DC bias current graph",
+      "circuit simulation software",
+      "optimal control strategy",
+      "DC bias suppression waveform",
+      "current stress minimization",
+      "electrical substation efficiency",
+      "smart grid energy management",
+      "energy conservation concept"
+    ],
+    "video_search_queries": [
+      "modern power systems lab",
+      "oscilloscope voltage waveforms",
+      "electrical engineers working",
+      "scientists in lab",
+      "power control room",
+      "industrial power supply",
+      "researchers analyzing circuitry"
+    ],
+    "fallback_search_queries": [],
+    "model_used": "gemini-3.5-flash-lite",
+    "visual_style": "Research-grounded 3D educational infographic and scientific explainer; matte surfaces, clean background, restrained colour-coded layers; no text in generated images",
+    "continuity_guide": "Maintain a consistent cyan and slate-gray color palette across all technical diagrams, power electronic components, and laboratory settings, ensuring uniform 9:16 vertical composition, clean matte textures, and evenly distributed diffuse educational studio lighting without harsh shadows.",
+    "prompt_model": "gemini-3.5-flash-lite"
+  },
+  "jobs": [
+    {
+      "scene_no": 1,
+      "shot_id": "1_1",
+      "image_prompt": "A close-up vertical 9:16 shot of an advanced power electronics laboratory workbench featuring a dual-active-bridge converter circuit board with active indicator LEDs, solid copper tracks, and precision power switching modules under even studio lighting against a clean neutral gray background, presented in a clean matte 3D illustrative style. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "क्या आप जानते हैं कि आधुनिक बिजली प्रणालियों में उपयोग होने वाले",
+      "visual_description": "Close-up shot of an advanced power electronics laboratory setup showing blinking indicator lights and digital power conversion panels.",
+      "duration_seconds": 3.0,
+      "motion": "slow zoom in"
+    },
+    {
+      "scene_no": 1,
+      "shot_id": "1_2",
+      "image_prompt": "An isometric educational diagram in a vertical 9:16 framing depicting a dual-active-bridge converter circuit topology, clearly highlighting high-frequency transformers, full-bridge switching elements, and interconnected power pathways rendered in solid matte cyan and gray tones against a minimal background with even diffuse lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "ड्युअल एक्टिव ब्रिज कन्वर्टर्स के सामने सबसे बड़ी तकनीकी चुनौती क्या है?",
+      "visual_description": "Schematic diagram of a dual-active-bridge converter circuit highlighting transformers and switches.",
+      "duration_seconds": 3.5,
+      "motion": "pan left to right"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "2_1",
+      "image_prompt": "A vertical 9:16 close-up educational graphic showing a digital oscilloscope display screen rendering fluctuating electrical waveforms and voltage gain variations, featuring clean vector-style lines in blue and gray against a flat matte dark background with even ambient illumination. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "क्या आपको पता है कि जब ये कन्वर्टर्स अलग-अलग वोल्टेज गेन की स्थितियों में काम करते हैं,",
+      "visual_description": "An oscilloscope screen displaying fluctuating electrical waveforms and voltage gain variations.",
+      "duration_seconds": 4.0,
+      "motion": "static with dynamic waveform animation"
+    },
+    {
+      "scene_no": 2,
+      "shot_id": "2_2",
+      "image_prompt": "An infrared thermal imaging style 3D illustration in vertical 9:16 framing showing a power electronic circuit board with concentrated overheating hotspots and high current stress zones rendered in contrasting thermal gradient colors over matte gray surfaces under even studio lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "तो इनमें अत्यधिक करंट स्ट्रेस यानी धारा का भारी दबाव पैदा हो जाता है?",
+      "visual_description": "Infrared thermal imaging of a power circuit board showing overheating points due to high current stress.",
+      "duration_seconds": 3.5,
+      "motion": "zoom out"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "3_1",
+      "image_prompt": "A macro shot in vertical 9:16 framing of industrial power circuit components, focusing on wound copper inductors and laminated magnetic cores mounted on an advanced converter board with clean matte surfaces and even diffuse overhead lighting against a simple neutral background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "हाल ही में आए वैज्ञानिक शोध के अनुसार, पैरामीटर में अंतर और लोड स्विचिंग की अचानक घटनाओं के कारण",
+      "visual_description": "Macro shot of copper inductors and magnetic cores mounted on an industrial power circuit board.",
+      "duration_seconds": 4.5,
+      "motion": "panning shot"
+    },
+    {
+      "scene_no": 3,
+      "shot_id": "3_2",
+      "image_prompt": "A vertical 9:16 isometric educational diagram illustrating the generation of an unwanted DC bias current offset inside inductive components during transient load shifts, rendered with clean matte geometric shapes and clear vector-like flow lines under even diffuse lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इन उपकरणों के इंडक्टरों के भीतर एक अवांछित डीसी बायस भी उत्पन्न हो जाता है।",
+      "visual_description": "Graph showing DC bias current offset inside inductive components during transient load shifts.",
+      "duration_seconds": 3.5,
+      "motion": "fade in"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "4_1",
+      "image_prompt": "A vertical 9:16 grounded 3D illustrative scene showing electrical engineers collaborating in a modern research laboratory, reviewing complex power conversion schematics and research data on large computer monitors under clean, even, shadowless studio lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "बिजली रूपांतरण प्रणालियों में यह समस्या लंबे समय से",
+      "visual_description": "Engineers working on electrical power conversion schematics and reviewing research data on monitors.",
+      "duration_seconds": 3.5,
+      "motion": "slight pan"
+    },
+    {
+      "scene_no": 4,
+      "shot_id": "4_2",
+      "image_prompt": "A close-up vertical 9:16 view of a computer monitor displaying complex mathematical equations and circuit simulation software interfaces, rendered with clean matte vector graphics and a restrained blue-gray color palette under even screen illumination. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इंजीनियरों और शोधकर्ताओं के लिए एक गंभीर बाधा बनी हुई थी।",
+      "visual_description": "Close-up of complex mathematical equations and circuit simulation software interface on a computer screen.",
+      "duration_seconds": 3.5,
+      "motion": "zoom in"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "5_1",
+      "image_prompt": "A vertical 9:16 3D illustrative scene depicting research scientists working together in a high-tech laboratory environment around a converter testing bench with modular electronic equipment, rendered in a clean matte style with even diffuse lighting against a neutral background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "इस समस्या से निपटने के लिए वैज्ञानिकों ने",
+      "visual_description": "Researchers collaborating in a high-tech laboratory environment around a converter testing bench.",
+      "duration_seconds": 3.0,
+      "motion": "slow push in"
+    },
+    {
+      "scene_no": 5,
+      "shot_id": "5_2",
+      "image_prompt": "An isometric educational system diagram in vertical 9:16 framing displaying optimized feedback control loops and signal pathways for power converters, using clean matte geometric blocks and connecting lines with uniform diffuse lighting against a minimalist background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "एक समन्वित इष्टतम नियंत्रण रणनीति विकसित की है।",
+      "visual_description": "Control system block diagram showing optimized feedback loops for power converters.",
+      "duration_seconds": 3.5,
+      "motion": "pan right"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "6_1",
+      "image_prompt": "A vertical 9:16 comparative waveform chart illustration demonstrating the suppression of DC bias using an optimized control strategy, featuring clean matte graphical curves and clear comparative traces under even studio illumination against a neutral background. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "यह नई तकनीक विशेष रूप से डीसी बायस को दबाने",
+      "visual_description": "Comparative waveform chart illustrating suppression of DC bias using the new control strategy.",
+      "duration_seconds": 3.5,
+      "motion": "zoom in"
+    },
+    {
+      "scene_no": 6,
+      "shot_id": "6_2",
+      "image_prompt": "A vertical 9:16 circuit efficiency graph displaying minimized current peaks and stable operating performance through clean matte vector trend lines rendered in a restrained blue and gray palette under even diffuse educational lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "और करंट स्ट्रेस को कम करने के लिए डिज़ाइन की गई है।",
+      "visual_description": "Optimized circuit efficiency graph displaying minimized current peaks and stable performance.",
+      "duration_seconds": 3.5,
+      "motion": "pan left"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "7_1",
+      "image_prompt": "A vertical 9:16 modern automated power control room interior showing clean console desks and wall-mounted digital displays indicating stable electrical grid operations, rendered in a matte 3D illustrative style with even, bright interior lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "जब पावर इलेक्ट्रॉनिक्स उपकरण बिना किसी बाधा के सुरक्षित और सुचारू रूप से काम करते हैं,",
+      "visual_description": "Modern automated power control room with glowing monitor displays showing stable grid operations.",
+      "duration_seconds": 4.0,
+      "motion": "smooth tracking shot"
+    },
+    {
+      "scene_no": 7,
+      "shot_id": "7_2",
+      "image_prompt": "A vertical 9:16 aerial drone-style 3D illustrative view of an industrial high-voltage electrical substation operating efficiently under clear skies, featuring clean matte metal structures and power transformers under even daylight illumination. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "तो हमारी बिजली प्रणालियों की दक्षता और स्थिरता में अपने आप बड़ा सुधार होता है।",
+      "visual_description": "High voltage electrical substation operating efficiently under clear skies.",
+      "duration_seconds": 4.0,
+      "motion": "drone style aerial pan"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "8_1",
+      "image_prompt": "A vertical 9:16 futuristic smart grid energy management dashboard graphic showing interconnected digital network nodes and power flow pathways, rendered in a clean matte style with restrained cyan and gray tones under even diffuse lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "भविष्य में इस तरह की उन्नत नियंत्रण रणनीतियाँ ऊर्जा प्रबंधन",
+      "visual_description": "Futuristic smart grid energy management dashboard with digital network connections.",
+      "duration_seconds": 4.0,
+      "motion": "slow zoom in"
+    },
+    {
+      "scene_no": 8,
+      "shot_id": "8_2",
+      "image_prompt": "A vertical 9:16 3D illustrative scene of an advanced industrial manufacturing facility powered by automated electrical distribution units, featuring clean matte architectural and mechanical surfaces under even, bright studio lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "और औद्योगिक बिजली आपूर्ति प्रणालियों को और अधिक विश्वसनीय बनाने में बेहद मददगार साबित होंगी।",
+      "visual_description": "Industrial manufacturing facility powered by advanced automated electrical distribution units.",
+      "duration_seconds": 4.5,
+      "motion": "pan across facility"
+    },
+    {
+      "scene_no": 9,
+      "shot_id": "9_1",
+      "image_prompt": "A vertical 9:16 grounded 3D illustrative scene showing research scientists discussing complex electrical circuit layouts and testing new control algorithms at a clean workbench, rendered with matte surfaces and even diffuse lighting. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "वैज्ञानिक लगातार इन जटिल प्रणालियों को बेहतर बनाने के नए रास्ते तलाश रहे हैं",
+      "visual_description": "Research scientists discussing complex electrical circuit layouts and testing new control algorithms.",
+      "duration_seconds": 4.0,
+      "motion": "slow push in"
+    },
+    {
+      "scene_no": 9,
+      "shot_id": "9_2",
+      "image_prompt": "A vertical 9:16 green energy conservation conceptual visual showing clean, unobstructed power flow lines and zero-waste transmission through a streamlined network model rendered in clean matte surfaces under even diffuse illumination. Camera and framing: choose the most informative close-up, medium shot, or wide view for this exact subject; use a clear three-quarter or top-down viewpoint when it explains the structure better, and keep the primary subject dominant and sharply readable. Spatial composition: keep one relevant contextual element in the foreground, the primary subject in the midground, and a simple unobtrusive environment in the background. Mandatory visual treatment: research-grounded 3D educational infographic / scientific explainer; use an isometric educational diagram for systems or processes, or a 3D cutaway cross-section for hidden structures when scientifically appropriate; otherwise use a clear 3D illustrative scene. Matte surfaces, simple colour-coded layers only when useful, clean uncluttered background, simple explanatory lighting. No cinematic or photorealistic-photo treatment, no dramatic rim light, no film grain, no lens flare. Absolutely no text, letters, numbers, labels, captions, titles, legends, logos or watermark; typography and all explanatory overlays are added only during video rendering.",
+      "script_text": "ताकि ऊर्जा की बर्बादी को पूरी तरह रोका जा सके।",
+      "visual_description": "Green energy conservation conceptual visual showing clean power flow and zero waste transmission.",
+      "duration_seconds": 3.5,
+      "motion": "fade out"
+    }
+  ],
+  "settings": {
+    "enable_chatterbox": false
+  }
+}
