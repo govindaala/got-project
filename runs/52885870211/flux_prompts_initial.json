@@ -1,0 +1,79 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric diagrams, 3D cutaway cross-sections, matte surfaces, clean backgrounds, precise technical detailing, restraint palette, vertical 9:16 full-bleed framing, zero text, zero watermarks, zero borders, zero UI.",
+    "continuity_guide": "Maintain consistent botanical proportions for rice plants, realistic laboratory glassware, matte-textured soil and root representations, cohesive soft diffuse overhead lighting, and an authoritative scientific documentary aesthetic across all shots.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_1",
+        "image_prompt": "An extreme microscopic view of soil bacteria interacting with plant roots inside a controlled laboratory environment. The foreground features detailed matte 3D rendered Bacillus and Agrobacterium microbes actively engaging with fibrous plant root surfaces. The midground shows fine root hairs absorbing moisture and minerals from organic soil particles. The background is a clean, softly blurred neutral laboratory setting. Simple even explanatory lighting illuminates the microscopic scene without harsh shadows. The palette is restrained with natural earthy browns, soft greens, and subtle cellular blues. The framing is vertical 9:16, focusing clearly on the microbial interaction."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "s1_2",
+        "image_prompt": "A wide vertical 9:16 shot of a lush green paddy field swaying gently in the wind under clear daylight. The foreground exhibits healthy young rice stalks with vibrant green leaves anchored in rich, damp soil. The midground displays neatly aligned rows of thriving paddy crops stretching outward under an open sky. The background shows distant rolling agricultural hills under soft natural sunlight. Even, shadowless daylight illuminates the entire field, highlighting the natural textures of the crop. The color palette relies on realistic agricultural greens, earthy browns, and soft sky blue. The framing is full-bleed vertical 9:16, establishing the natural setting for the narration."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_1",
+        "image_prompt": "A close isometric educational diagram illustrating scientific research on Bacillus and Agrobacterium bacterial strains. The foreground showcases a clean 3D graphic representation of two complementary bacterial cells labeled with abstract geometric markers. The midground features a stylized molecular pathway grid connecting the bacteria to agricultural outcomes. The background is a solid matte neutral gray backdrop. Even, glare-free studio lighting provides clear visibility of all structural components. The palette uses restrained professional tones including muted teal, soft gray, and pale orange. The vertical 9:16 framing centers the scientific concept clearly within the composition."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s2_2",
+        "image_prompt": "A grounded real-world 3D illustrative comparison scene contrasting dry, zinc-deficient agricultural soil with thriving green rice plants. The foreground displays cracked, nutrient-poor gray earth representing deficient soil conditions. The midground transitions smoothly into a vibrant, healthy patch of lush green rice plants growing in rich, treated soil. The background is a softly lit agricultural horizon under an overcast sky. Even, diffuse daylight illuminates the contrasting soil conditions clearly. The palette consists of dry clay browns, dull grays, and healthy crop greens. The vertical 9:16 framing emphasizes the agricultural transformation from deficiency to abundance."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_1",
+        "image_prompt": "A close 3D illustrative scene of an agronomist applying microbial inoculant to rice seedlings inside a bright greenhouse. The foreground shows gloved hands holding a precision dropper dispensing a clear liquid inoculant onto young rice roots. The midground features neatly arranged trays of healthy rice seedlings resting on sterile laboratory benches. The background reveals a modern greenhouse structure with diffused natural light filtering through glass panels. Even, soft overhead lighting highlights the precise experimental action. The palette features matte greens, clean whites, and neutral grays. The composition is structured in vertical 9:16 framing."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s3_2",
+        "image_prompt": "An isometric educational infographic showing positive growth contrast in rice crops after bacterial treatment. The foreground presents a 3D bar graph comparison rendered in clean matte surfaces against a neutral backdrop. The midground features two stylized rice plant models, one stunted and one tall and robust, illustrating growth differences. The background is a minimalist clean studio environment with a solid light gray tone. Even, shadowless studio lighting provides maximum clarity. The color palette relies on restrained greens, soft blues, and muted grays. The vertical 9:16 framing keeps the comparative data prominent and unobstructed."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_1",
+        "image_prompt": "A close macro view of healthy mature rice panicles filled with heavy grains. The foreground highlights individual golden-green rice grains packed tightly within a mature cluster, showcasing their dense physical structure. The midground shows gracefully drooping stems bending slightly under the substantial weight of the harvest. The background is a softly out-of-focus agricultural field under natural daylight. Even, diffuse lighting accentuates the matte texture of the grain husks. The palette features warm golden yellows, earthy tans, and natural greens. The vertical 9:16 framing places the heavy grain panicle securely at the focal center."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s4_2",
+        "image_prompt": "A clean 3D educational data graphic displaying nutrient concentration in rice grains. The foreground features an abstract 3D geometric ring chart representing percentage increments in zinc levels. The midground shows a stylized rice grain icon connected via subtle lines to the analytical data graphic. The background is a matte, neutral white surface with zero distracting elements. Even, even studio lighting eliminates shadows and ensures high legibility of shapes. The palette is restrained, utilizing professional slate gray, soft orange, and matte white. The vertical 9:16 framing centers the analytical graphic perfectly."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_1",
+        "image_prompt": "A scientific breakdown chart in 3D isometric style showing nitrogen and soluble protein increases in rice. The foreground features stacked horizontal matte bars representing nitrogen and protein increments. The midground includes minimal molecular icons symbolizing amino acids and proteins linked to the chart. The background is a clean, uniform neutral gray backdrop. Even, shadow-free overhead lighting ensures clear visual separation of all graphic elements. The color palette uses restrained tones of teal, charcoal gray, and muted ochre. The vertical 9:16 framing keeps the entire chart structured and fully visible."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s5_2",
+        "image_prompt": "A close-up 3D illustrative shot of laboratory biochemistry analysis equipment processing plant protein samples. The foreground shows matte-finished glass vials and automated micropipette tips holding clear biological extracts. The midground reveals a sleek, modern analytical instrument with subtle indicator lights on its casing. The background is a clean, softly lit molecular biology laboratory workbench. Even, glare-free laboratory lighting illuminates the glassware and instrumentation clearly. The palette consists of clinical whites, brushed stainless steel grays, and soft blues. The vertical 9:16 framing centers the analytical process."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_1",
+        "image_prompt": "A transcriptomic analysis heatmap and gene expression pathways diagram rendered in 3D educational style. The foreground presents a structured grid of color-coded genomic expression blocks on a matte surface. The midground shows connecting pathways indicating genetic activation networks. The background is a dark, clean neutral laboratory backdrop providing high contrast. Even, diffuse backlighting illuminates the pathway grid without glare. The palette features restrained shades of deep blue, soft purple, and muted green. The vertical 9:16 framing keeps the complex molecular pathways neatly contained within the frame."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s6_2",
+        "image_prompt": "An animated cellular mechanism 3D cutaway showing gene activation and nutrient transport in plant roots. The foreground displays a detailed cross-section of a plant cell membrane with active transport channels moving mineral ions. The midground shows DNA strands unwinding to signify gene activation in response to bacterial presence. The background is a clean, neutral interior cellular fluid representation. Even, shadowless internal lighting illuminates the cellular structures clearly. The palette relies on soft biological tones including muted rose, cellular blue, and pale yellow. The vertical 9:16 framing focuses on the active transport channels."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_1",
+        "image_prompt": "A grounded real-world 3D illustrative scene depicting researchers observing experimental rice crops in a controlled test plot. The foreground shows agronomists examining healthy plant leaves closely near a low-profile experimental plot. The midground features neat rows of monitored rice plants growing inside a modern agricultural testing facility. The background consists of diffuse natural light entering through clear greenhouse walls. Even, natural daylight illuminates the researchers and plants evenly. The palette includes natural crop greens, khaki browns, and muted clothing tones. The vertical 9:16 framing maintains focus on the observation process."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s7_2",
+        "image_prompt": "A futuristic sustainable farming concept featuring healthy crops and bright sunlight symbolizing nutrition and agriculture. The foreground displays a vibrant, dew-kissed cluster of mature rice plants under warm morning light. The midground shows an expansive, balanced agricultural landscape integrated with modern sustainable farming markers. The background is a soft, radiant golden-hour sky with gentle illumination. Even, warm diffuse lighting creates an inspiring and hopeful atmosphere. The palette features rich agronomic greens, warm amber golds, and soft sky tones. The vertical 9:16 framing captures the expansive sustainable vision."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
