@@ -1597,6 +1597,19 @@
         "https://arxiv.org/abs/2612.46369"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "ड्युअल एक्टिव ब्रिज कन्वर्टर्स में करंट स्ट्रेस और डीसी बायस नियंत्रण",
+      "topic_category": "Dual-active-bridge converters DC bias and current stress control",
+      "science_branch_id": "engineering_technology",
+      "science_branch": "अभियांत्रिकी एवं प्रौद्योगिकी",
+      "science_subbranch": "विद्युत अभियांत्रिकी",
+      "title": "ड्युअल एक्टिव ब्रिज कन्वर्टर्स में करंट स्ट्रेस और डीसी बायस नियंत्रण",
+      "selected_at": "2026-12-31T02:23:41.282887+00:00",
+      "source_urls": [
+        "https://www.mdpi.com/1996-1073/20/1/120"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
