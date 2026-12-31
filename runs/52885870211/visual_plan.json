@@ -1,0 +1,452 @@
+{
+  "topic": "जिंक और अमीनो एसिड से भरपूर चावल उगाने की नई बैक्टीरिया तकनीक",
+  "title": "बैक्टीरिया के मेल से चावल में बढ़ी जिंक और प्रोटीन की मात्रा",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि मिट्टी में रहने वाले दो खास बैक्टीरिया मिलकर चावल की फसल की पौष्टिकता को नाटकीय रूप से बढ़ा सकते हैं?",
+      "article_screenshot_collage": [
+        "https://pubmed.ncbi.nlm.nih.gov/43250133/"
+      ],
+      "shots": [
+        {
+          "shot_id": "s1_1",
+          "script_text": "क्या आप जानते हैं कि मिट्टी में रहने वाले दो खास बैक्टीरिया",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Microscopic view of soil bacteria interacting with plant roots in a laboratory environment",
+          "search_queries": [
+            "soil bacteria under microscope",
+            "rhizosphere bacteria plant roots",
+            "microbial inoculants agriculture"
+          ],
+          "preferred_sources": [
+            "PubMed Central",
+            "Nature Publishing Group"
+          ],
+          "fallback_queries": [
+            "soil microbes animation",
+            "bacteria plant interaction"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "मिट्टी के खास बैक्टीरिया"
+        },
+        {
+          "shot_id": "s1_2",
+          "script_text": "मिलकर चावल की फसल की पौष्टिकता को नाटकीय रूप से बढ़ा सकते हैं?",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Lush green paddy field swaying gently in the wind under clear daylight",
+          "search_queries": [
+            "green rice paddy field",
+            "healthy rice crop agriculture",
+            "paddy field cultivation"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "rice farming video",
+            "paddy field drone shot"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "चावल की पौष्टिकता में सुधार"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "soil bacteria under microscope",
+      "alternate_search_queries": [
+        "rhizosphere bacteria plant roots",
+        "microbial inoculants agriculture"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में हुए एक वैज्ञानिक शोध में यह खुलासा हुआ है कि बेसिलस और एग्रोबैक्टीरियम नामक दो पूरक बैक्टीरिया का एक कृत्रिम समुदाय जिंक की कमी से जूझ रहे खेतों में चावल के पौधों के लिए वरदान साबित हो सकता है।",
+      "article_screenshot_collage": [
+        "https://pubmed.ncbi.nlm.nih.gov/43250133/"
+      ],
+      "shots": [
+        {
+          "shot_id": "s2_1",
+          "script_text": "हाल ही में हुए एक वैज्ञानिक शोध में यह खुलासा हुआ है कि बेसिलस और एग्रोबैक्टीरियम नामक दो पूरक बैक्टीरिया",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Scientific research paper screenshot highlighting Bacillus and Agrobacterium findings",
+          "search_queries": [
+            "Bacillus and Agrobacterium research",
+            "synthetic bacterial community rice",
+            "Sedum alfredii rhizosphere bacteria"
+          ],
+          "preferred_sources": [
+            "PubMed PMID 43250133"
+          ],
+          "fallback_queries": [
+            "scientific paper abstract",
+            "microbiology research paper"
+          ],
+          "motion": "Static zoom",
+          "overlay_text": "बेसिलस और एग्रोबैक्टीरियम"
+        },
+        {
+          "shot_id": "s2_2",
+          "script_text": "का एक कृत्रिम समुदाय जिंक की कमी से जूझ रहे खेतों में चावल के पौधों के लिए वरदान साबित हो सकता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Dry and zinc-deficient agricultural soil compared with thriving green rice plants",
+          "search_queries": [
+            "zinc deficient soil agriculture",
+            "crop growth zinc deficiency",
+            "rice plants in field"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Science Source"
+          ],
+          "fallback_queries": [
+            "dry farm soil",
+            "crop health comparison"
+          ],
+          "motion": "Slow tilt down",
+          "overlay_text": "जिंक कमी वाले खेतों के लिए वरदान"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "Bacillus and Agrobacterium research",
+      "alternate_search_queries": [
+        "synthetic bacterial community rice",
+        "Sedum alfredii rhizosphere bacteria"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "वैज्ञानिकों ने जब इन दोनों सूक्ष्मजीवों को एक साथ चावल के पौधों में inoculated किया तो इसके चौंकाने वाले परिणाम सामने आए।",
+      "article_screenshot_collage": [
+        "https://pubmed.ncbi.nlm.nih.gov/43250133/"
+      ],
+      "shots": [
+        {
+          "shot_id": "s3_1",
+          "script_text": "वैज्ञानिकों ने जब इन दोनों सूक्ष्मजीवों को एक साथ चावल के पौधों में inoculated किया",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Agronomist or scientist applying microbial inoculant to rice seedlings in a greenhouse",
+          "search_queries": [
+            "plant inoculation greenhouse",
+            "scientist applying biofertilizer",
+            "rice seedling laboratory experiment"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Envato Elements"
+          ],
+          "fallback_queries": [
+            "lab experiment plants",
+            "greenhouse agriculture research"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "सूक्ष्मजीवों का इनोकुलेशन"
+        },
+        {
+          "shot_id": "s3_2",
+          "script_text": "तो इसके चौंकाने वाले परिणाम सामने आए।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "Infographic showing positive growth contrast in rice crops after bacterial treatment",
+          "search_queries": [
+            "crop yield results infographic",
+            "biofortification research data",
+            "rice growth statistics"
+          ],
+          "preferred_sources": [
+            "PubMed Central"
+          ],
+          "fallback_queries": [
+            "scientific chart results",
+            "agricultural data graph"
+          ],
+          "motion": "Fade in",
+          "overlay_text": "चौंकाने वाले परिणाम"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "plant inoculation greenhouse",
+      "alternate_search_queries": [
+        "scientist applying biofertilizer",
+        "rice seedling laboratory experiment"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इस अनोखे बैक्टीरिया मेल ने न केवल पौधों के समग्र विकास और हजार दाने के वजन को बेहतर बनाया बल्कि चावल के दानों में जिंक की मात्रा में उनसठ प्रतिशत की भारी बढ़ोतरी दर्ज की।",
+      "article_screenshot_collage": [
+        "https://pubmed.ncbi.nlm.nih.gov/43250133/"
+      ],
+      "shots": [
+        {
+          "shot_id": "s4_1",
+          "script_text": "इस अनोखे बैक्टीरिया मेल ने न केवल पौधों के समग्र विकास और हजार दाने के वजन को बेहतर बनाया",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Close up of healthy mature rice panicles filled with heavy grains",
+          "search_queries": [
+            "mature rice grains panicle",
+            "thousand grain weight rice",
+            "heavy rice harvest close up"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "rice harvest video",
+            "grains of rice macro"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "बेहतर विकास और दाने का वजन"
+        },
+        {
+          "shot_id": "s4_2",
+          "script_text": "बल्कि चावल के दानों में जिंक की मात्रा में उनसठ प्रतिशत की भारी बढ़ोतरी दर्ज की।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Data graphic displaying 59 percent increase in zinc concentration in rice grains",
+          "search_queries": [
+            "59 percent zinc increase chart",
+            "zinc biofortification data rice",
+            "nutritional enhancement graph"
+          ],
+          "preferred_sources": [
+            "PubMed PMID 43250133"
+          ],
+          "fallback_queries": [
+            "statistical percentage graphic",
+            "zinc nutrient chart"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "जिंक में 59% की भारी बढ़ोतरी"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "mature rice grains panicle",
+      "alternate_search_queries": [
+        "thousand grain weight rice",
+        "heavy rice harvest close up"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इसके अलावा इस जैविक प्रक्रिया से चावल के अंदर नाइट्रोजन में पच्चीस प्रतिशत घुलनशील प्रोटीन में सोलह प्रतिशत और कुल हाइड्रोलॉइज्ड अमीनो एसिड में भी सोलह प्रतिशत से अधिक की वृद्धि देखी गई।",
+      "article_screenshot_collage": [
+        "https://pubmed.ncbi.nlm.nih.gov/43250133/"
+      ],
+      "shots": [
+        {
+          "shot_id": "s5_1",
+          "script_text": "इसके अलावा इस जैविक प्रक्रिया से चावल के अंदर नाइट्रोजन में पच्चीस प्रतिशत घुलनशील प्रोटीन में सोलह प्रतिशत",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Scientific breakdown chart showing nitrogen and soluble protein increases in rice",
+          "search_queries": [
+            "protein content increase rice graph",
+            "nitrogen uptake crop research",
+            "amino acid biofortification data"
+          ],
+          "preferred_sources": [
+            "PubMed PMID 43250133"
+          ],
+          "fallback_queries": [
+            "protein nutrition chart",
+            "plant metabolism data"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "नाइट्रोजन और प्रोटीन में वृद्धि"
+        },
+        {
+          "shot_id": "s5_2",
+          "script_text": "और कुल हाइड्रोलॉइज्ड अमीनो एसिड में भी सोलह प्रतिशत से अधिक की वृद्धि देखी गई।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Laboratory biochemistry analysis equipment processing plant protein samples",
+          "search_queries": [
+            "amino acid analysis laboratory",
+            "biochemistry testing plant tissue",
+            "mass spectrometry lab rice"
+          ],
+          "preferred_sources": [
+            "Science Source",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "biotech lab analysis",
+            "scientific testing equipment"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "अमीनो एसिड में 16% से अधिक वृद्धि"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "protein content increase rice graph",
+      "alternate_search_queries": [
+        "nitrogen uptake crop research",
+        "amino acid biofortification data"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "ता ट्रांसक्रिप्टोमिक विश्लेषण से पता चला कि इन बैक्टीरिया की मौजूदगी पौधों के भीतर जिंक ट्रांसपोर्ट नाइट्रोजन के अवशोषण और अमीनो एसिड के निर्माण से जुड़े जीनों को सक्रिय कर देती है।",
+      "article_screenshot_collage": [
+        "https://pubmed.ncbi.nlm.nih.gov/43250133/"
+      ],
+      "shots": [
+        {
+          "shot_id": "s6_1",
+          "script_text": "ट्रांसक्रिप्टोमिक विश्लेषण से पता चला कि इन बैक्टीरिया की मौजूदगी पौधों के भीतर",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Transcriptomic analysis heatmap and gene expression pathways diagram",
+          "search_queries": [
+            "transcriptomic analysis plant genes",
+            "gene expression heatmap research",
+            "qRT-PCR gene activation chart"
+          ],
+          "preferred_sources": [
+            "PubMed PMID 43250133"
+          ],
+          "fallback_queries": [
+            "genetics pathway diagram",
+            "molecular biology chart"
+          ],
+          "motion": "Static zoom",
+          "overlay_text": "ट्रांसक्रिप्टोमिक विश्लेषण"
+        },
+        {
+          "shot_id": "s6_2",
+          "script_text": "जिंक ट्रांसपोर्ट नाइट्रोजन के अवशोषण और अमीनो एसिड के निर्माण से जुड़े जीनों को सक्रिय कर देती है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "Animated cellular mechanism showing gene activation and nutrient transport in plant roots",
+          "search_queries": [
+            "plant gene activation animation",
+            "nutrient transport cellular mechanism",
+            "zinc transport genes in plants"
+          ],
+          "preferred_sources": [
+            "TurboSquid",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "cell biology animation",
+            "DNA gene activation video"
+          ],
+          "motion": "Pan up",
+          "overlay_text": "पोषण और जीन सक्रियण"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "transcriptomic analysis plant genes",
+      "alternate_search_queries": [
+        "gene expression heatmap research",
+        "qRT-PCR gene activation chart"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "हालांकि यह तकनीक अभी शुरुआती प्रायोगिक चरणों में है लेकिन भविष्य में यह टिकाऊ कृषि और कुपोषण से निपटने का एक प्रभावी प्राकृतिक जरिया बन सकती है।",
+      "article_screenshot_collage": [
+        "https://pubmed.ncbi.nlm.nih.gov/43250133/"
+      ],
+      "shots": [
+        {
+          "shot_id": "s7_1",
+          "script_text": "हालांकि यह तकनीक अभी शुरुआती प्रायोगिक चरणों में है",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Researchers observing experimental rice crops in a controlled test plot",
+          "search_queries": [
+            "experimental agriculture field trial",
+            "researchers examining crops",
+            "sustainable farming research"
+          ],
+          "preferred_sources": [
+            "Getty Images",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "agronomy field research",
+            "scientists in farm field"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "प्रायोगिक चरण"
+        },
+        {
+          "shot_id": "s7_2",
+          "script_text": "लेकिन भविष्य में यह टिकाऊ कृषि और कुपोषण से निपटने का एक प्रभावी प्राकृतिक जरिया बन सकती है।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Futuristic sustainable farming concept with healthy crops and bright sunlight symbolizing nutrition",
+          "search_queries": [
+            "sustainable agriculture future vision",
+            "combating malnutrition global health",
+            "eco friendly farming technology"
+          ],
+          "preferred_sources": [
+            "Pond5",
+            "Envato Elements"
+          ],
+          "fallback_queries": [
+            "future agriculture concept",
+            "healthy food harvest"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "टिकाऊ कृषि और कुपोषण से मुक्ति"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "experimental agriculture field trial",
+      "alternate_search_queries": [
+        "researchers examining crops",
+        "sustainable farming research"
+      ]
+    }
+  ],
+  "caption": "जिंक और अमीनो एसिड से भरपूर चावल उगाने की नई बैक्टीरिया तकनीक। जानिए कैसे दो खास बैक्टीरिया के मेल से चावल की फसल में जिंक और प्रोटीन की मात्रा बढ़ाई जा सकती है। क्या आप ऐसी जैव-फोर्टिफाइड फसलों के बारे में पहले से जानते थे? अपने विचार नीचे साझा करें।",
+  "hashtags": [
+    "#कष_वजञन",
+    "#चवल_खत",
+    "#जव_फरटफकशन",
+    "#सकषमजव",
+    "#Agriculture",
+    "#CropScience",
+    "#ScienceReels"
+  ],
+  "seo_keywords": [
+    "जिंक बायोफोर्टिफिकेशन",
+    "चावल की फसल",
+    "बैक्टीरियल कम्युनिटी",
+    "फसल पोषण विज्ञान",
+    "कृषि तकनीक",
+    "अमीनो एसिड वृद्धि"
+  ],
+  "image_search_queries": [
+    "Bacillus and Agrobacterium research",
+    "crop yield results infographic",
+    "59 percent zinc increase chart",
+    "protein content increase rice graph",
+    "transcriptomic analysis plant genes"
+  ],
+  "video_search_queries": [
+    "soil bacteria under microscope",
+    "green rice paddy field",
+    "zinc deficient soil agriculture",
+    "plant inoculation greenhouse",
+    "mature rice grains panicle",
+    "amino acid analysis laboratory",
+    "plant gene activation animation",
+    "experimental agriculture field trial",
+    "sustainable agriculture future vision"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
