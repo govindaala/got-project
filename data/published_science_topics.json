@@ -1650,6 +1650,19 @@
         "https://www.cell.com/cell-reports/fulltext/S2211-1247(26)01603-7"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "जंगलों में हाथियों के होने से कैसे बढ़ता है कार्बन का भंडार",
+      "topic_category": "forest-elephants-carbon-storage",
+      "science_branch_id": "interdisciplinary_emerging",
+      "science_branch": "अंतर्विषयक एवं उभरते विज्ञान",
+      "science_subbranch": "जलवायु इंजीनियरिंग",
+      "title": "जंगलों में हाथियों के होने से कैसे बढ़ता है कार्बन का भंडार",
+      "selected_at": "2026-12-31T17:19:52.690611+00:00",
+      "source_urls": [
+        "https://www.pnas.org/doi/10.1073/pnas.2625344123"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
