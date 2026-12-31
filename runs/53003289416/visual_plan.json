@@ -1,0 +1,561 @@
+{
+  "topic": "forest-elephants-carbon-storage",
+  "title": "जंगलों में हाथियों के होने से कैसे बढ़ता है कार्बन का भंडार",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि अफ्रीकी जंगलों में घूमने वाले विशाल हाथी हवा में मौजूद कार्बन को सोखकर धरती की सेहत सुधारने में बहुत बड़ा योगदान देते हैं?",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46"
+      ],
+      "shots": [
+        {
+          "shot_id": "1",
+          "script_text": "क्या आपको पता है कि अफ्रीकी जंगलों में घूमने वाले विशाल हाथी",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A majestic African forest elephant walking through a dense, green tropical rainforest canopy.",
+          "search_queries": [
+            "african forest elephant jungle",
+            "elephant walking rainforest",
+            "wild elephant tropical forest"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "elephant in dense jungle",
+            "wildlife forest footage"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "जंगलों के रक्षक हाथी"
+        },
+        {
+          "shot_id": "2",
+          "script_text": "हवा में मौजूद कार्बन को सोखकर धरती की सेहत सुधारने में बहुत बड़ा योगदान देते हैं?",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Sunlight filtering through massive green rainforest trees, representing carbon absorption and healthy earth.",
+          "search_queries": [
+            "sunlight through rainforest canopy",
+            "carbon absorbing green forest",
+            "healthy tropical tree canopy"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pixabay"
+          ],
+          "fallback_queries": [
+            "forest sunlight beams",
+            "nature carbon cycle"
+          ],
+          "motion": "Pan upward",
+          "overlay_text": "धरती की सेहत और कार्बन"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "african forest elephant jungle",
+      "alternate_search_queries": [
+        "elephant walking rainforest",
+        "wild elephant tropical forest"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में हुए एक वैज्ञानिक शोध में अंतरिक्ष से मिलने वाली लेजर डेटा यानी लाइट डिटेक्शन एंड रेंजिंग तकनीक और पारिस्थितिक मॉडलिंग का उपयोग करके यह चौंकाने वाला खुलासा किया गया है।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1451187580459-43490279c0fa"
+      ],
+      "shots": [
+        {
+          "shot_id": "1",
+          "script_text": "हाल ही में हुए एक वैज्ञानिक शोध में अंतरिक्ष से मिलने वाली लेजर डेटा",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Animation of satellite scanning earth with laser beams (Lidar technology illustration, illustrative=true).",
+          "search_queries": [
+            "satellite lidar laser earth",
+            "space laser scanning forest",
+            "satellite technology animation"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pond5"
+          ],
+          "fallback_queries": [
+            "satellite data scan",
+            "space earth laser"
+          ],
+          "motion": "Dynamic camera rotation",
+          "overlay_text": "अंतरिक्ष से लेजर डेटा (Lidar)"
+        },
+        {
+          "shot_id": "2",
+          "script_text": "यानी लाइट डिटेक्शन एंड रेंजिंग तकनीक और पारिस्थितिक मॉडलिंग का उपयोग करके यह चौंकाने वाला खुलासा किया गया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Scientific ecological modeling graphs and digital 3D forest mapping software interface on computer screen.",
+          "search_queries": [
+            "ecological modeling software screen",
+            "3D forest lidar mapping",
+            "scientific research data graph"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "computer data analysis",
+            "scientific data visualization"
+          ],
+          "motion": "Subtle zoom",
+          "overlay_text": "पारिस्थितिक मॉडलिंग"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "satellite lidar laser earth",
+      "alternate_search_queries": [
+        "space laser scanning forest",
+        "satellite technology animation"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "शोध के अनुसार जिन जंगलों में हाथियों की आबादी अधिक होती है वे उन जंगलों की तुलना में काफी ज्यादा ऊपर जमीन पर यानी एबवग्राउंड कार्बन का भंडारण करते हैं जहाँ हाथी विलुप्त हो चुके हैं।",
+      "article_screenshot_collage": [
+        "https://www.pnas.org/doi/10.1073/pnas.2625344123"
+      ],
+      "shots": [
+        {
+          "shot_id": "1",
+          "script_text": "शोध के अनुसार जिन जंगलों में हाथियों की आबादी अधिक होती है",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Lush, dense tropical forest with healthy elephant herd roaming freely.",
+          "search_queries": [
+            "forest elephant population herd",
+            "dense tropical jungle wildlife",
+            "wild elephants in trees"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "elephants in nature",
+            "wild forest herd"
+          ],
+          "motion": "Slow pan right",
+          "overlay_text": "अधिक हाथी, घना जंगल"
+        },
+        {
+          "shot_id": "2",
+          "script_text": "वे उन जंगलों की तुलना में काफी ज्यादा ऊपर जमीन पर यानी एबवग्राउंड कार्बन का भंडारण करते हैं जहाँ हाथी विलुप्त हो चुके हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Comparison graphic or split view showing thick carbon storage trees versus a degraded forest area (illustrative=true).",
+          "search_queries": [
+            "aboveground carbon storage forest",
+            "degraded forest vs dense forest",
+            "carbon storage tree comparison"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "forest carbon comparison",
+            "tree carbon stock"
+          ],
+          "motion": "Ken Burns effect",
+          "overlay_text": "एबवग्राउंड कार्बन भंडारण"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "forest elephant population herd",
+      "alternate_search_queries": [
+        "dense tropical jungle wildlife",
+        "wild elephants in trees"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इसके पीछे मुख्य वजह यह है कि हाथी अपने खानपान और बीजों के बिखराव के जरिए लंबे और घने पेड़ों के विकास को बढ़ावा देते हैं।",
+      "article_screenshot_collage": [
+        "https://www.pnas.org/doi/10.1073/pnas.2625344123"
+      ],
+      "shots": [
+        {
+          "shot_id": "1",
+          "script_text": "इसके पीछे मुख्य वजह यह है कि हाथी अपने खानपान",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Close-up of a forest elephant feeding on branches and leaves in the wild.",
+          "search_queries": [
+            "elephant eating tree branches",
+            "forest elephant feeding behavior",
+            "wild elephant eating leaves"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "YouTube"
+          ],
+          "fallback_queries": [
+            "elephant eating plant",
+            "wildlife feeding action"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "खानपान और बीज प्रसार"
+        },
+        {
+          "shot_id": "2",
+          "script_text": "और बीजों के बिखराव के जरिए लंबे और घने पेड़ों के विकास को बढ़ावा देते हैं।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Tall, towering ancient trees stretching up towards the bright sky in a pristine rainforest.",
+          "search_queries": [
+            "tall ancient rainforest trees",
+            "dense towering jungle trees",
+            "mature forest tree growth"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pixabay"
+          ],
+          "fallback_queries": [
+            "giant trees forest",
+            "tall green trees"
+          ],
+          "motion": "Tilt up",
+          "overlay_text": "घने पेड़ों का विकास"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "elephant eating tree branches",
+      "alternate_search_queries": [
+        "forest elephant feeding behavior",
+        "wild elephant eating leaves"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "वे चुनिंदा पौधे और पत्तियां खाते हैं जिससे जंगल की संरचना सदियों से ऐसी ढलती है कि वहां मजबूत और कार्बन रोकने वाले पेड़ ज्यादा टिक पाते हैं।",
+      "article_screenshot_collage": [
+        "https://www.pnas.org/doi/10.1073/pnas.2625344123"
+      ],
+      "shots": [
+        {
+          "shot_id": "1",
+          "script_text": "वे चुनिंदा पौधे और पत्तियां खाते हैं जिससे जंगल की संरचना",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Detailed shot of wild tropical forest undergrowth and selective browsing plants.",
+          "search_queries": [
+            "tropical forest undergrowth plants",
+            "wild jungle foliage leaves",
+            "forest plant ecosystem"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "green forest understory",
+            "tropical plant leaves"
+          ],
+          "motion": "Slow pan left",
+          "overlay_text": "चुनिंदा पौधे और पत्तियां"
+        },
+        {
+          "shot_id": "2",
+          "script_text": "सदियों से ऐसी ढलती है कि वहां मजबूत और कार्बन रोकने वाले पेड़ ज्यादा टिक पाते हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Strong, thick tree trunks deeply rooted in rich rainforest soil, absorbing carbon effectively.",
+          "search_queries": [
+            "strong thick tree trunks forest",
+            "carbon sequestering trees",
+            "robust jungle tree roots"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pixabay"
+          ],
+          "fallback_queries": [
+            "strong tree trunk nature",
+            "massive tree forest"
+          ],
+          "motion": "Slow zoom out",
+          "overlay_text": "मजबूत और कार्बन रोकने वाले पेड़"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "tropical forest undergrowth plants",
+      "alternate_search_queries": [
+        "wild jungle foliage leaves",
+        "forest plant ecosystem"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "हालांकि यह एक स्थापित पारिस्थितिक सिद्धांत है कि बड़े जानवर जंगल के प्राकृतिक संतुलन को बनाए रखते हैं लेकिन इस नए शोध से यह बात पुख्ता हो जाती है कि हाथियों की मौजूदगी पर्यावरण संतुलन के लिए कितनी जरूरी है।",
+      "article_screenshot_collage": [
+        "https://www.pnas.org/doi/10.1073/pnas.2625344123"
+      ],
+      "shots": [
+        {
+          "shot_id": "1",
+          "script_text": "हालांकि यह एक स्थापित पारिस्थितिक सिद्धांत है कि बड़े जानवर जंगल के प्राकृतिक संतुलन को बनाए रखते हैं",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "A large forest elephant resting peacefully amidst lush green tropical ecosystem.",
+          "search_queries": [
+            "large animal ecosystem balance",
+            "forest elephant natural habitat",
+            "wildlife ecological balance"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "elephant in wild nature",
+            "wildlife ecosystem footage"
+          ],
+          "motion": "Subtle zoom in",
+          "overlay_text": "पारिस्थितिक संतुलन"
+        },
+        {
+          "shot_id": "2",
+          "script_text": "लेकिन इस नए शोध से यह बात पुख्ता हो जाती है कि हाथियों की मौजूदगी पर्यावरण संतुलन के लिए कितनी जरूरी है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Scientific research document excerpt highlighting elephant presence and environmental importance (illustrative=true).",
+          "search_queries": [
+            "scientific research document paper",
+            "pnas scientific journal page",
+            "ecological research study report"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "scientific study report",
+            "research paper document"
+          ],
+          "motion": "Pan down",
+          "overlay_text": "पर्यावरण संतुलन के लिए जरूरी"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "large animal ecosystem balance",
+      "alternate_search_queries": [
+        "forest elephant natural habitat",
+        "wildlife ecological balance"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "अगर जंगलों से हाथियों की संख्या लगातार कम होती गई तो इससे कार्बन सोखने की प्राकृतिक क्षमता पर बुरा असर पड़ सकता है।",
+      "article_screenshot_collage": [
+        "https://www.pnas.org/doi/10.1073/pnas.2625344123"
+      ],
+      "shots": [
+        {
+          "shot_id": "1",
+          "script_text": "अगर जंगलों से हाथियों की संख्या लगातार कम होती गई",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "An elephant walking away into a misty, distant rainforest horizon.",
+          "search_queries": [
+            "elephant walking away misty forest",
+            "wildlife decline concept video",
+            "elephant disappearing into mist"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "elephant in mist forest",
+            "wildlife fading away"
+          ],
+          "motion": "Slow zoom out",
+          "overlay_text": "हाथियों की घटती संख्या"
+        },
+        {
+          "shot_id": "2",
+          "script_text": "तो इससे कार्बन सोखने की प्राकृतिक क्षमता पर बुरा असर पड़ सकता है.",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Deforested or vulnerable forest area showing environmental climate degradation (illustrative=true).",
+          "search_queries": [
+            "degraded forest climate impact",
+            "carbon storage loss concept",
+            "vulnerable forest ecosystem"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pixabay"
+          ],
+          "fallback_queries": [
+            "damaged forest environment",
+            "climate change impact nature"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "कम होती कार्बन सोखने की क्षमता"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "elephant walking away misty forest",
+      "alternate_search_queries": [
+        "wildlife decline concept video",
+        "elephant disappearing into mist"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "वैज्ञानिकों का मानना है कि जलवायु परिवर्तन से निपटने के लिए वन्यजीवों का संरक्षण भी उतना ही महत्वपूर्ण है जितना कि अन्य उपाय।",
+      "article_screenshot_collage": [
+        "https://www.pnas.org/doi/10.1073/pnas.2625344123"
+      ],
+      "shots": [
+        {
+          "shot_id": "1",
+          "script_text": "वैज्ञानिकों का मानना है कि जलवायु परिवर्तन से निपटने के लिए",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Scientists working in forest research or reviewing ecological climate data outdoors.",
+          "search_queries": [
+            "scientists working in rainforest",
+            "ecology researchers outdoor study",
+            "climate scientists field work"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "researchers in jungle",
+            "scientists outdoors"
+          ],
+          "motion": "Subtle pan left",
+          "overlay_text": "जलवायु परिवर्तन से मुकाबला"
+        },
+        {
+          "shot_id": "2",
+          "script_text": "वन्यजीवों का संरक्षण भी उतना ही महत्वपूर्ण है जितना कि अन्य उपाय।",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A close-up shot of a healthy forest elephant looking directly towards the camera in peaceful surroundings.",
+          "search_queries": [
+            "wildlife conservation elephant close up",
+            "protected wild elephant portrait",
+            "forest elephant looking at camera"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "elephant close up portrait",
+            "wildlife protection animal"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "वन्यजीव संरक्षण"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "scientists working in rainforest",
+      "alternate_search_queries": [
+        "ecology researchers outdoor study",
+        "climate scientists field work"
+      ]
+    },
+    {
+      "scene_no": 9,
+      "narration_excerpt": "इस तरह प्रकृति का यह विशाल जीव हमारे पर्यावरण को बचाने में एक अदृश्य रक्षक की तरह काम कर रहा है।",
+      "article_screenshot_collage": [
+        "https://www.pnas.org/doi/10.1073/pnas.2625344123"
+      ],
+      "shots": [
+        {
+          "shot_id": "1",
+          "script_text": "इस तरह प्रकृति का यह विशाल जीव हमारे पर्यावरण को बचाने में",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "An imposing forest elephant moving gracefully through tall sunlit trees in the wild.",
+          "search_queries": [
+            "majestic forest elephant sunbeams",
+            "giant wildlife in sunny jungle",
+            "forest elephant majestic movement"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "majestic elephant sun forest",
+            "wild elephant sun rays"
+          ],
+          "motion": "Slow pan right",
+          "overlay_text": "प्रकृति का विशाल जीव"
+        },
+        {
+          "shot_id": "2",
+          "script_text": "एक अदृश्य रक्षक की तरह काम कर रहा है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "Cinematic wide shot of a dense green tropical jungle glowing under soft, beautiful twilight sun rays.",
+          "search_queries": [
+            "cinematic green jungle sun rays",
+            "magical rainforest twilight view",
+            "beautiful nature guardian forest"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pixabay"
+          ],
+          "fallback_queries": [
+            "magical forest lighting",
+            "sunlit green canopy"
+          ],
+          "motion": "Zoom out slowly",
+          "overlay_text": "अदृश्य रक्षक"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "majestic forest elephant sunbeams",
+      "alternate_search_queries": [
+        "giant wildlife in sunny jungle",
+        "forest elephant majestic movement"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "sunlight through rainforest canopy",
+    "ecological modeling software screen",
+    "forest elephant population herd",
+    "aboveground carbon storage forest",
+    "tall ancient rainforest trees",
+    "tropical forest undergrowth plants",
+    "strong thick tree trunks forest",
+    "scientific research document paper",
+    "degraded forest climate impact",
+    "scientists working in rainforest",
+    "cinematic green jungle sun rays"
+  ],
+  "video_search_queries": [
+    "african forest elephant jungle",
+    "satellite lidar laser earth",
+    "elephant eating tree branches",
+    "large animal ecosystem balance",
+    "elephant walking away misty forest",
+    "wildlife conservation elephant close up",
+    "majestic forest elephant sunbeams"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
