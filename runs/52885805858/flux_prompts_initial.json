@@ -1,0 +1,99 @@
+{
+  "result": {
+    "visual_style": "clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare.",
+    "continuity_guide": "Maintain a consistent cyan and slate-gray color palette across all technical diagrams, power electronic components, and laboratory settings, ensuring uniform 9:16 vertical composition, clean matte textures, and evenly distributed diffuse educational studio lighting without harsh shadows.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "1_1",
+        "image_prompt": "A close-up vertical 9:16 shot of an advanced power electronics laboratory workbench featuring a dual-active-bridge converter circuit board with active indicator LEDs, solid copper tracks, and precision power switching modules under even studio lighting against a clean neutral gray background, presented in a clean matte 3D illustrative style."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "1_2",
+        "image_prompt": "An isometric educational diagram in a vertical 9:16 framing depicting a dual-active-bridge converter circuit topology, clearly highlighting high-frequency transformers, full-bridge switching elements, and interconnected power pathways rendered in solid matte cyan and gray tones against a minimal background with even diffuse lighting."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "2_1",
+        "image_prompt": "A vertical 9:16 close-up educational graphic showing a digital oscilloscope display screen rendering fluctuating electrical waveforms and voltage gain variations, featuring clean vector-style lines in blue and gray against a flat matte dark background with even ambient illumination."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "2_2",
+        "image_prompt": "An infrared thermal imaging style 3D illustration in vertical 9:16 framing showing a power electronic circuit board with concentrated overheating hotspots and high current stress zones rendered in contrasting thermal gradient colors over matte gray surfaces under even studio lighting."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "3_1",
+        "image_prompt": "A macro shot in vertical 9:16 framing of industrial power circuit components, focusing on wound copper inductors and laminated magnetic cores mounted on an advanced converter board with clean matte surfaces and even diffuse overhead lighting against a simple neutral background."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "3_2",
+        "image_prompt": "A vertical 9:16 isometric educational diagram illustrating the generation of an unwanted DC bias current offset inside inductive components during transient load shifts, rendered with clean matte geometric shapes and clear vector-like flow lines under even diffuse lighting."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "4_1",
+        "image_prompt": "A vertical 9:16 grounded 3D illustrative scene showing electrical engineers collaborating in a modern research laboratory, reviewing complex power conversion schematics and research data on large computer monitors under clean, even, shadowless studio lighting."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "4_2",
+        "image_prompt": "A close-up vertical 9:16 view of a computer monitor displaying complex mathematical equations and circuit simulation software interfaces, rendered with clean matte vector graphics and a restrained blue-gray color palette under even screen illumination."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "5_1",
+        "image_prompt": "A vertical 9:16 3D illustrative scene depicting research scientists working together in a high-tech laboratory environment around a converter testing bench with modular electronic equipment, rendered in a clean matte style with even diffuse lighting against a neutral background."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "5_2",
+        "image_prompt": "An isometric educational system diagram in vertical 9:16 framing displaying optimized feedback control loops and signal pathways for power converters, using clean matte geometric blocks and connecting lines with uniform diffuse lighting against a minimalist background."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "6_1",
+        "image_prompt": "A vertical 9:16 comparative waveform chart illustration demonstrating the suppression of DC bias using an optimized control strategy, featuring clean matte graphical curves and clear comparative traces under even studio illumination against a neutral background."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "6_2",
+        "image_prompt": "A vertical 9:16 circuit efficiency graph displaying minimized current peaks and stable operating performance through clean matte vector trend lines rendered in a restrained blue and gray palette under even diffuse educational lighting."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "7_1",
+        "image_prompt": "A vertical 9:16 modern automated power control room interior showing clean console desks and wall-mounted digital displays indicating stable electrical grid operations, rendered in a matte 3D illustrative style with even, bright interior lighting."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "7_2",
+        "image_prompt": "A vertical 9:16 aerial drone-style 3D illustrative view of an industrial high-voltage electrical substation operating efficiently under clear skies, featuring clean matte metal structures and power transformers under even daylight illumination."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "8_1",
+        "image_prompt": "A vertical 9:16 futuristic smart grid energy management dashboard graphic showing interconnected digital network nodes and power flow pathways, rendered in a clean matte style with restrained cyan and gray tones under even diffuse lighting."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "8_2",
+        "image_prompt": "A vertical 9:16 3D illustrative scene of an advanced industrial manufacturing facility powered by automated electrical distribution units, featuring clean matte architectural and mechanical surfaces under even, bright studio lighting."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "9_1",
+        "image_prompt": "A vertical 9:16 grounded 3D illustrative scene showing research scientists discussing complex electrical circuit layouts and testing new control algorithms at a clean workbench, rendered with matte surfaces and even diffuse lighting."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "9_2",
+        "image_prompt": "A vertical 9:16 green energy conservation conceptual visual showing clean, unobstructed power flow lines and zero-waste transmission through a streamlined network model rendered in clean matte surfaces under even diffuse illumination."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
