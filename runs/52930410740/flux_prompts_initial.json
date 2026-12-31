@@ -1,0 +1,59 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage.",
+    "continuity_guide": "Maintain a consistent visual language with matte-finished surfaces, calm educational color palettes, a distinct 9:16 vertical composition, and clear depth separation across all scenes representing quantum sensor arrays and mathematical coupling networks.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "1_1",
+        "image_prompt": "A close-up vertical 9:16 isometric 3D render of an advanced quantum sensor array featuring glowing superconducting nodes linked in a clean geometric grid, surrounded by chaotic ambient thermal noise waves rendered as translucent red ripples in the background, set against a matte dark gray laboratory backdrop with soft even overhead lighting casting subtle shadows, showing the exact physical interaction between sensors and noise."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "1_2",
+        "image_prompt": "An illustrative vertical 9:16 3D educational diagram displaying theoretical physics mathematical equations and quantum Fisher information curves on a clean matte dark slate board, illuminated by soft even ambient light from above, with subtle glowing blue chalk-like vector lines representing coupling formulas in the foreground and midground against a distraction-free background."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "2_1",
+        "image_prompt": "A vertical 9:16 close-up isometric view of a structured grid composed of interconnected superconducting qubits and quantum nodes glowing with a steady blue luminescence, positioned centrally in the frame, set against a matte dark blue minimalist background with clean even studio lighting and distinct depth separation highlighting the precise microscopic links between neighboring nodes."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "2_2",
+        "image_prompt": "A vertical 9:16 3D illustrative scene showing chaotic red thermal noise wave patterns aggressively disrupting a neat, ordered green grid of quantum sensors, captured from a straight-on elevated angle with soft even environmental lighting illuminating the matte surfaces of both the sensors and the intersecting red disturbance waves."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "3_1",
+        "image_prompt": "A vertical 9:16 isometric 3D educational diagram detailing internal quantum states and variable coupling strengths between adjacent nodes in a modular sensor array, rendered with matte pastel surfaces against a clean neutral light gray background, lit evenly from above to clearly show the precise geometric connections and distances without clutter."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "3_2",
+        "image_prompt": "A vertical 9:16 3D render of harmonious wave patterns forming a thick, protective spherical shield barrier around a central glowing quantum sensor array, set against a clean matte dark background with soft balanced lighting that emphasizes the smooth matte textures of the protective barrier and the orderly inner nodes."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "4_1",
+        "image_prompt": "A vertical 9:16 isometric 3D educational infographic illustrating a mathematical series of periodic intervals across five distinct sensor nodes, with repeating signal markers glowing softly along a clean alignment axis, set against a matte charcoal background with even studio lighting and clear separation between foreground nodes and background grid lines."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "4_2",
+        "image_prompt": "A vertical 9:16 close-up 3D geometric visualization of the golden ratio applied to interacting quantum coupling strengths, featuring nested proportion arcs and interconnected nodes with matte finishes, illuminated by clean even lighting against a neutral dark backdrop, maintaining a focused and uncluttered composition."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "5_1",
+        "image_prompt": "A vertical 9:16 isometric 3D illustrative scene depicting an autonomous quantum sensor array operating smoothly without external control wires or complex feedback loops, featuring clean matte-finished nodes with internal self-protective coupling forces rendered as subtle blue energy links against a dark minimalist background with even overhead lighting."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "5_2",
+        "image_prompt": "A vertical 9:16 3D educational concept view of a futuristic high-precision quantum technology laboratory setup, featuring stable matte measurement scales and flat output graphs in the foreground, illuminated by soft balanced lighting against a clean dark slate background with no distracting elements or text."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
