@@ -1676,6 +1676,19 @@
         "https://pubmed.ncbi.nlm.nih.gov/43250778/"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "जटिल नमूनों में अणुओं की सटीक पहचान के लिए नई तकनीक",
+      "topic_category": "chemistry",
+      "science_branch_id": "natural_sciences",
+      "science_branch": "प्राकृतिक विज्ञान",
+      "science_subbranch": "भौतिक रसायन",
+      "title": "जटिल नमूनों में अणुओं की सटीक पहचान के लिए नई तकनीक",
+      "selected_at": "2027-01-01T11:28:20.126312+00:00",
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13918184/"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
