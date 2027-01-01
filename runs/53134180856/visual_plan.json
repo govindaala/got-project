@@ -1,0 +1,378 @@
+{
+  "topic": "पोषक तत्व ट्राइएसेटिन से ओवरवेट कुत्तों की आंतों में एसिटेट और ब्यूटाईरेट की बढ़ोतरी",
+  "title": "ट्राइएसेटिन से ओवरवेट कुत्तों की आंतों में फायदेमंद तत्वों की वृद्धि",
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि ओवरवेट कुत्तों की सेहत सुधारने के लिए वैज्ञानिक अब एक नए पोषक तत्व की जांच कर रहे हैं? इंसानों की तरह ही कुत्तों में भी मोटापा उनकी सेहत और जीवन की गुणवत्ता पर बुरा असर डालता है।",
+      "article_screenshot_collage": [
+        "https://www.mdpi.com/2076-2615/17/1/115/htm"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_1_1",
+          "script_text": "क्या आपको पता है कि ओवरवेट कुत्तों की सेहत सुधारने के लिए वैज्ञानिक अब एक नए पोषक तत्व की जांच कर रहे हैं?",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "An overweight dog looking thoughtfully in a modern veterinary laboratory setting with soft warm lighting.",
+          "search_queries": [
+            "overweight dog veterinary clinic",
+            "dog health laboratory study",
+            "curious dog portrait indoor"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "fat dog resting",
+            "dog nutrition research"
+          ],
+          "motion": "slow zoom in",
+          "overlay_text": "नए पोषक तत्व की तलाश"
+        },
+        {
+          "shot_id": "shot_1_2",
+          "script_text": "इंसानों की तरह ही कुत्तों में भी मोटापा उनकी सेहत और जीवन की गुणवत्ता पर बुरा असर डालता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "A close-up shot of an overweight retriever mix showing signs of lethargy, illustrating canine obesity.",
+          "search_queries": [
+            "obese dog health issues",
+            "overweight dog resting tired",
+            "dog quality of life obesity"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Getty Images"
+          ],
+          "fallback_queries": [
+            "dog health problems",
+            "heavy dog resting"
+          ],
+          "motion": "pan left to right",
+          "overlay_text": "मोटापा और कुत्तों की सेहत"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "overweight dog veterinary clinic",
+      "alternate_search_queries": [
+        "dog health laboratory study",
+        "curious dog portrait indoor"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "आंतों के बैक्टीरिया पाचन तंत्र में कई ऐसे रासायनिक यौगिक बनाते हैं जो स्वास्थ्य के लिए बहुत अच्छे माने जाते हैं। हाल ही में हुए एक वैज्ञानिक शोध में इसी बात का पता लगाया गया है।",
+      "article_screenshot_collage": [
+        "https://www.mdpi.com/2076-2615/17/1/115/htm"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_2_1",
+          "script_text": "आंतों के बैक्टीरिया पाचन तंत्र में कई ऐसे रासायनिक यौगिक बनाते हैं जो स्वास्थ्य के लिए बहुत अच्छे माने जाते हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "3D animated microscopic view of healthy gut bacteria interacting with chemical compounds inside the digestive tract.",
+          "search_queries": [
+            "gut microbiome 3d animation",
+            "intestinal bacteria microscopic view",
+            "gut health scientific graphic"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Storyblocks"
+          ],
+          "fallback_queries": [
+            "bacteria animation",
+            "gut microflora science"
+          ],
+          "motion": "dynamic zoom",
+          "overlay_text": "आंतों के बैक्टीरिया और यौगिक"
+        },
+        {
+          "shot_id": "shot_2_2",
+          "script_text": "हाल ही में हुए एक वैज्ञानिक शोध में इसी बात का पता लगाया गया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A scientific research paper document on a computer screen highlighting new findings about animal digestion.",
+          "search_queries": [
+            "scientific research paper screen",
+            "animal nutrition study document",
+            "mdpi journal article display"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "science research document",
+            "laboratory computer screen"
+          ],
+          "motion": "subtle zoom out",
+          "overlay_text": "नया वैज्ञानिक शोध"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "gut microbiome 3d animation",
+      "alternate_search_queries": [
+        "intestinal bacteria microscopic view",
+        "gut health scientific graphic"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "शोधकर्ताओं ने प्रयोगशाला में एक खास प्रयोग किया ताकि यह समझा जा सके कि क्या ट्राइएसेटिन नाम का आहार घटक कुत्तों की बड़ी आंत तक पहुँच सकता है। ट्राइएसेटिन एक ऐसा घटक है जो शरीर के भीतर जाकर एसीटेट नाम का लाभकारी यौगिक छोड़ सकता है।",
+      "article_screenshot_collage": [
+        "https://www.mdpi.com/2076-2615/17/1/115/htm"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_3_1",
+          "script_text": "शोधकर्ताओं ने प्रयोगशाला में एक खास प्रयोग किया ताकि यह समझा जा सके कि क्या ट्राइएसेटिन नाम का आहार घटक कुत्तों की बड़ी आंत तक पहुँच सकता है।",
+          "duration_seconds": 6.0,
+          "asset_type": "video",
+          "visual_description": "Scientists working in a biochemical laboratory with glassware and simulation equipment testing dietary ingredients.",
+          "search_queries": [
+            "laboratory simulation experiment",
+            "biochemist analyzing compound",
+            "scientific lab glassware research"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "lab research equipment",
+            "scientists working"
+          ],
+          "motion": "pan right",
+          "overlay_text": "प्रयोगशाला में खास प्रयोग"
+        },
+        {
+          "shot_id": "shot_3_2",
+          "script_text": "ट्राइएसेटिन एक ऐसा घटक है जो शरीर के भीतर जाकर एसीटेट नाम का लाभकारी यौगिक छोड़ सकता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Molecular structure graphic representing triacetin and acetate compounds with glowing chemical bonds.",
+          "search_queries": [
+            "triacetin molecular structure",
+            "acetate chemical bond 3d",
+            "biochemical molecule graphic"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Freepik"
+          ],
+          "fallback_queries": [
+            "chemical molecule diagram",
+            "science molecule model"
+          ],
+          "motion": "rotating 3d effect",
+          "overlay_text": "ट्राइएसेटिन और एसीटेट यौगिक"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "laboratory simulation experiment",
+      "alternate_search_queries": [
+        "biochemist analyzing compound",
+        "scientific lab glassware research"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इस प्रयोगशाला परीक्षण में आठ ओवरवेट कुत्तों के आंतरीक बैक्टीरिया का उपयोग करके पाचन की पूरी प्रक्रिया को simulated तरीके से दोहराया गया। वैज्ञानिकों ने देखा कि जब यह घटक पेट और छोटी आंत से गुजरता है तो इसका अधिकांश हिस्सा पूरी तरह सुरक्षित और अछूता रहता है। इसके कारण यह घटक आसानी से बड़ी आंत तक पहुँच जाता है।",
+      "article_screenshot_collage": [
+        "https://www.mdpi.com/2076-2615/17/1/115/htm"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_4_1",
+          "script_text": "इस प्रयोगशाला परीक्षण में आठ ओवरवेट कुत्तों के आंतरीक बैक्टीरिया का उपयोग करके पाचन की पूरी प्रक्रिया को simulated तरीके से दोहराया गया।",
+          "duration_seconds": 6.0,
+          "asset_type": "video",
+          "visual_description": "Animated digestive system simulation showing gut microbiome interaction using samples from eight overweight dogs.",
+          "search_queries": [
+            "digestive system simulation graphic",
+            "gut microbiome ex vivo model",
+            "stomach digestion animation"
+          ],
+          "preferred_sources": [
+            "Storyblocks",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "digestion process animation",
+            "gut simulation science"
+          ],
+          "motion": "zoom in",
+          "overlay_text": "पाचन प्रक्रिया का सिमुलेशन"
+        },
+        {
+          "shot_id": "shot_4_2",
+          "script_text": "वैज्ञानिकों ने देखा कि जब यह घटक पेट और छोटी आंत से गुजरता है तो इसका अधिकांश हिस्सा पूरी तरह सुरक्षित और अछूता रहता है। इसके कारण यह घटक आसानी से बड़ी आंत तक पहुँच जाता है।",
+          "duration_seconds": 6.0,
+          "asset_type": "image",
+          "visual_description": "Diagram of the canine gastrointestinal tract highlighting the stomach, small intestine, and large intestine path.",
+          "search_queries": [
+            "canine gastrointestinal tract diagram",
+            "dog digestive system anatomy",
+            "intestinal passage science graphic"
+          ],
+          "preferred_sources": [
+            "Freepik",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "dog anatomy digestion",
+            "gastrointestinal tract diagram"
+          ],
+          "motion": "pan down",
+          "overlay_text": "बड़ी आंत तक सुरक्षित सफर"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "digestive system simulation graphic",
+      "alternate_search_queries": [
+        "gut microbiome ex vivo model",
+        "stomach digestion animation"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "बड़ी आंत में पहुँचने के बाद इस तत्व ने एसीटेट और ब्यूटाईरेट जैसे फायदेमंद शॉर्ट चेन फैटी एसिड की मात्रा को स्पष्ट रूप से बढ़ा दिया। ये दोनों यौगिक आंतों की सेहत और चयापचय क्रियाओं को बेहतर बनाने में अहम भूमिका निभाते हैं।",
+      "article_screenshot_collage": [
+        "https://www.mdpi.com/2076-2615/17/1/115/htm"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_5_1",
+          "script_text": "बड़ी आंत में पहुँचने के बाद इस तत्व ने एसीटेट और ब्यूटाईरेट जैसे फायदेमंद शॉर्ट चेन फैटी एसिड की मात्रा को स्पष्ट रूप से बढ़ा दिया।",
+          "duration_seconds": 6.0,
+          "asset_type": "video",
+          "visual_description": "Animation showing short-chain fatty acids like acetate and butyrate increasing in concentration inside the colon.",
+          "search_queries": [
+            "short chain fatty acids animation",
+            "acetate and butyrate increase graphic",
+            "colon microbiome metabolism"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Storyblocks"
+          ],
+          "fallback_queries": [
+            "fatty acids graphic",
+            "colon health science"
+          ],
+          "motion": "fast zoom in",
+          "overlay_text": "एसीटेट और ब्यूटाईरेट की बढ़ोतरी"
+        },
+        {
+          "shot_id": "shot_5_2",
+          "script_text": "ये दोनों यौगिक आंतों की सेहत और चयापचय क्रियाओं को बेहतर बनाने में अहम भूमिका निभाते हैं.",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Infographic showing metabolic health benefits and improved gut barrier function in canine physiology.",
+          "search_queries": [
+            "metabolic health infographic",
+            "gut metabolism science graphic",
+            "intestinal health symbols"
+          ],
+          "preferred_sources": [
+            "Freepik",
+            "Unsplash"
+          ],
+          "fallback_queries": [
+            "health benefits diagram",
+            "metabolism science"
+          ],
+          "motion": "subtle zoom",
+          "overlay_text": "बेहतर चयापचय और आंतों की सेहत"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "short chain fatty acids animation",
+      "alternate_search_queries": [
+        "acetate and butyrate increase graphic",
+        "colon microbiome metabolism"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "हालांकि यह पूरा शोध अभी प्रयोगशाला के स्तर पर सिमुलेशन मॉडल के जरिए किया गया है। जीवित जीवों पर इसके वास्तविक प्रभाव और सुरक्षित खुराक के परिणाम अभी पूरी तरह प्रमाणित होना बाकी हैं। फिर भी यह शुरुआती अध्ययन पशु पोषण और स्वास्थ्य के क्षेत्र में एक नया रास्ता जरूर दिखाता है।",
+      "article_screenshot_collage": [
+        "https://www.mdpi.com/2076-2615/17/1/115/htm"
+      ],
+      "shots": [
+        {
+          "shot_id": "shot_6_1",
+          "script_text": "हालांकि यह पूरा शोध अभी प्रयोगशाला के स्तर पर सिमुलेशन मॉडल के जरिए किया गया है। जीवित जीवों पर इसके वास्तविक प्रभाव और सुरक्षित खुराक के परिणाम अभी पूरी तरह प्रमाणित होना बाकी हैं।",
+          "duration_seconds": 6.0,
+          "asset_type": "video",
+          "visual_description": "A scientist reviewing data charts on a digital tablet in a lab, emphasizing preliminary ex vivo research status.",
+          "search_queries": [
+            "scientist reviewing data tablet",
+            "laboratory data analysis screen",
+            "research evaluation science"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "lab data review",
+            "scientific analysis"
+          ],
+          "motion": "pan left",
+          "overlay_text": "प्रयोगशाला सिमुलेशन अध्ययन"
+        },
+        {
+          "shot_id": "shot_6_2",
+          "script_text": "फिर भी यह शुरुआती अध्ययन पशु पोषण और स्वास्थ्य के क्षेत्र में एक नया रास्ता जरूर दिखाता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "A happy, healthy dog running outdoors in a park, representing future possibilities in animal nutrition and wellness.",
+          "search_queries": [
+            "healthy dog running park",
+            "happy dog outdoor wellness",
+            "animal nutrition future research"
+          ],
+          "preferred_sources": [
+            "Unsplash",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "dog running outdoors",
+            "healthy pet lifestyle"
+          ],
+          "motion": "slow zoom out",
+          "overlay_text": "पशु पोषण में नया रास्ता"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "scientist reviewing data tablet",
+      "alternate_search_queries": [
+        "laboratory data analysis screen",
+        "research evaluation science"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "obese dog health issues",
+    "scientific research paper screen",
+    "triacetin molecular structure",
+    "canine gastrointestinal tract diagram",
+    "metabolic health infographic",
+    "healthy dog running park"
+  ],
+  "video_search_queries": [
+    "overweight dog veterinary clinic",
+    "gut microbiome 3d animation",
+    "laboratory simulation experiment",
+    "digestive system simulation graphic",
+    "short chain fatty acids animation",
+    "scientist reviewing data tablet"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
