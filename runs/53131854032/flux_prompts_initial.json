@@ -1,0 +1,99 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic style, isometric educational diagrams, 3D cutaway cross-sections, matte surfaces, clean background, diagrams for systems, cutaway cross-sections for hidden structures, and clear 3D illustrative scenes otherwise. Full-bleed vertical 9:16. Absolutely NO text of any kind: no letters, numbers, labels, captions; all Hindi typography and overlays are added only during the later video-rendering stage. titles, legends, logos, watermarks, borders or UI. No cinematic or photorealistic-photo styling, dramatic rim lighting, film grain or lens flare.",
+    "continuity_guide": "Maintain a cohesive educational 3D visual language throughout all shots. Use consistent lighting with soft, even illumination and matte textures across all surfaces. Ensure all biological entities, scientific instruments, and agricultural environments share a unified scale, restrained color palette of muted greens, earth tones, and clean laboratory whites, and a vertical 9:16 framing with the primary subject prominently centered and unobstructed.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "s1_1",
+        "image_prompt": "A close macro vertical 9:16 shot of a single worker termite on a textured wooden surface under even, diffuse laboratory microscope lighting. The physical action shows the detailed anatomical structure of the termite's midsection and digestive tract visualized through a clean 3D cutaway cross-section. The foreground features the sharp wooden grain, the midground displays the clear matte 3D rendered termite specimen, and the background is a neutral, out-of-focus scientific laboratory environment with restrained matte surfaces and a calm, desaturated color palette."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "s1_2",
+        "image_prompt": "An isometric educational vertical 9:16 diagram of a modern agricultural farm storage facility showing neatly stacked farming silage storage bags. The physical action depicts the orderly arrangement of white and green silage preservation bags resting on a clean concrete floor. The foreground shows a smooth ground surface, the midground contains the precisely aligned cylindrical silage bags, and the background presents a minimalist, matte-textured modern farm wall with even, shadowless diffuse lighting and a restrained, natural earth-tone color palette."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "s2_1",
+        "image_prompt": "A grounded real-world 3D illustrative vertical 9:16 scene of a research scientist in a modern laboratory examining biological samples. The physical action shows the scientist adjusting the focus knobs of a high-tech stereo microscope with clean, precise movements. The foreground features the polished lab workbench edge, the midground focuses on the scientist's hands and the sleek matte microscope housing, and the background displays a softly blurred, sterile laboratory interior rendered in muted blues and grays with simple, even overhead lighting."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "s2_2",
+        "image_prompt": "An animated 3D microscopic view vertical 9:16 diagram showing Lactiplantibacillus plantarum bacteria cells multiplying. The physical action depicts rod-shaped bacterial cells dividing cleanly against a neutral, softly lit background. The foreground shows a single prominent dividing cell in crisp focus, the midground features multiple replicating microbes floating in a structured fluid matrix, and the background consists of a smooth gradient matte surface with even, soft illumination and a restrained blue-and-white color palette."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "s3_1",
+        "image_prompt": "An isometric educational diagram vertical 9:16 of bacterial colonies growing rapidly inside a transparent petri dish. The physical action shows vibrant, clean microbial colonies expanding across a nutrient agar surface under steady laboratory lighting. The foreground features the clear curved rim of the glass petri dish, the midground highlights the growing textured bacterial colonies, and the background is a solid matte gray laboratory workbench with soft, even ambient illumination and a restrained, desaturated color scheme."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "s3_2",
+        "image_prompt": "A grounded real-world 3D illustrative vertical 9:16 scene of fresh green sorghum forage crops in an agricultural field. The physical action shows tall, healthy stalks swaying gently in a calm breeze under an overcast sky providing even, natural illumination. The foreground features close-up vibrant green leaves with crisp matte textures, the midground shows dense rows of sorghum plants, and the background displays a soft, out-of-focus rural horizon with a restrained natural green and brown palette."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "s4_1",
+        "image_prompt": "A grounded real-world 3D illustrative vertical 9:16 scene of an agricultural worker inspecting chopped sorghum silage feed. The physical action shows the worker's hands gently holding and examining a sample of golden-brown fermented chopped forage. The foreground features the fibrous texture of the silage feed in sharp detail, the midground shows the focused worker wearing clean protective clothing, and the background presents a tidy, matte-finished agricultural testing facility with flat, even explanatory lighting."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "s4_2",
+        "image_prompt": "An isometric educational diagram vertical 9:16 of a digital pH meter screen displaying a rapid drop in acidic level within a liquid solution. The physical action shows clean graphical indicator bars shifting downwards smoothly on a matte display panel. The foreground features the sleek edges of the scientific device, the midground highlights the clear numeric visualization area, and the background is a solid, neutral laboratory wall illuminated by even, shadowless diffuse light with a restrained blue-and-white color palette."
+      },
+      {
+        "scene_no": 9,
+        "shot_id": "s5_1",
+        "image_prompt": "An isometric educational diagram vertical 9:16 depicting microscopic pathogenic bacteria being neutralized by acid ions. The physical action shows clean, stylized ionic particles interacting with and neutralizing harmful microbial cell structures. The foreground features a large, clear pathogenic bacterium cell, the midground displays flowing acidic ions in structured trajectories, and the background consists of a neutral matte surface with even, soft illumination and a restrained, scientific color palette."
+      },
+      {
+        "scene_no": 10,
+        "shot_id": "s5_2",
+        "image_prompt": "A grounded real-world 3D illustrative vertical 9:16 scene of well-preserved fresh agricultural silage stored safely in large, neatly packed piles. The physical action shows tightly secured feed storage blocks maintaining their structure under protective covers. The foreground features the clean textured surface of the packed silage, the midground shows the large uniform storage mass, and the background presents a bright, organized agricultural storage barn with simple, even ambient lighting and a restrained earth-tone palette."
+      },
+      {
+        "scene_no": 11,
+        "shot_id": "s6_1",
+        "image_prompt": "An isometric educational diagram vertical 9:16 of a chemist analyzing chemical composition data on a laboratory digital monitor screen. The physical action shows clean, structured data curves updating smoothly across a matte display interface. The foreground features the smooth edge of a lab desk, the midground focuses on the crisp graphical data visualizations, and the background is a clean, softly lit laboratory setting with restrained gray and white surfaces and even illumination."
+      },
+      {
+        "scene_no": 12,
+        "shot_id": "s6_2",
+        "image_prompt": "An isometric educational comparison chart vertical 9:16 animation illustrating lower nitrogen levels in improved commercial inoculants. The physical action shows clean 3D bar graphs rising and falling to compare nitrogen values against standard treatments. prosthetic foreground elements include a flat matte base plane, the midground displays clearly differentiated matte-textured comparative bars, and the background is a solid neutral color field with flat, shadowless educational lighting."
+      },
+      {
+        "scene_no": 13,
+        "shot_id": "s7_1",
+        "image_prompt": "An isometric educational diagram vertical 9:16 of a DNA double helix rotating smoothly against a genomic data sequencing background. The physical action shows the precise twisting motion of base pairs rendered with clean, matte surfaces. The foreground features a prominent segment of the double helix structure, the midground shows continuous DNA strands, and the background displays subtle, abstract genomic sequencing lines with even, soft laboratory lighting and a restrained blue-and-white palette."
+      },
+      {
+        "scene_no": 14,
+        "shot_id": "s7_2",
+        "image_prompt": "An isometric educational diagram vertical 9:16 showing detailed bioinformatics gene cluster mapping on a digital lab screen. The physical action displays interconnected nodes representing lactate dehydrogenases and plantaricin clusters updating in real time. The foreground features a clean matte screen bezel, the midground highlights the structured protein cluster pathways, and the background is a neutral, softly illuminated testing room with a restrained, professional color palette."
+      },
+      {
+        "scene_no": 15,
+        "shot_id": "s8_1",
+        "image_prompt": "A grounded real-world 3D illustrative vertical 9:16 scene of an experimental agricultural glasshouse facility used for testing crops and microbes. The physical action shows controlled sunlight filtering evenly through clean glass panes onto neatly arranged plant trays. The foreground features the metallic frame of the greenhouse bench, the midground displays rows of thriving experimental crop seedlings, and the background shows a tidy, matte-finished research compound under diffuse, overcast daylight."
+      },
+      {
+        "scene_no": 16,
+        "shot_id": "s8_2",
+        "image_prompt": "A wide aerial drone shot vertical 9:16 of diverse agricultural fields spanning across varied regional landscapes. The physical action shows a smooth, steady forward flight path overlooking patchwork farmland with different crop types. The foreground features rolling green crop beds, the midground displays distinct topographical boundaries between fields, and the background presents a clear, expansive horizon under even, natural daylight with a restrained earthy color palette."
+      },
+      {
+        "scene_no": 17,
+        "shot_id": "s9_1",
+        "image_prompt": "A grounded real-world 3D illustrative vertical 9:16 scene of healthy dairy cows calmly eating high-quality forage feed in a modern farm barn. The physical action shows the cattle feeding contentedly from clean, well-maintained troughs. The foreground features the polished wooden edge of the feeding barrier, the midground shows the healthy matte-textured livestock, and the background displays an airy, well-ventilated sustainable barn structure with simple, even ambient lighting and natural tones."
+      },
+      {
+        "scene_no": 18,
+        "shot_id": "s9_2",
+        "image_prompt": "A grounded real-world 3D illustrative vertical 9:16 scene of a happy farmer inspecting livestock feed in a bright, sustainable agricultural setting. The physical action shows the farmer gently examining a handful of premium preserved forage with an expression of quiet satisfaction. The foreground features the detailed texture of the feed sample, the midground shows the professional farmer in clean attire, and the background presents an organized, sunlit agricultural workspace with even illumination and restrained matte finishes."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
