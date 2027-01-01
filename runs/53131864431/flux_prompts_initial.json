@@ -1,0 +1,89 @@
+{
+  "result": {
+    "visual_style": "clean 3D educational infographic style, matte surfaces, clean backgrounds, diagrams for systems, cutaway cross-sections for hidden structures, clear 3D illustrative scenes, vertical 9:16 full-bleed framing, even explanatory lighting, restrained natural palette, absolutely no text or typography of any kind",
+    "continuity_guide": "Maintain a consistent 3D educational art direction with matte textures, muted scientific color palettes, soft even lighting, and vertical 9:16 framing across all shots.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "1_1",
+        "image_prompt": "A close-up vertical 9:16 shot of a modern chemical laboratory workbench featuring glowing molecular structures floating above colorful liquid mixtures contained inside transparent glass beakers. The foreground displays a polished wooden table surface, the midground showcases glass beakers with glowing chemical solutions and hovering 3D molecular bonds, and the background features softly blurred laboratory shelving with scientific glassware. The lighting is clean and even, casting soft shadows. All surfaces are matte with a restrained, professional color palette of muted blues and grays."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "1_2",
+        "image_prompt": "A vertical 9:16 isometric educational diagram showing complex chemical compound peaks resolving into clear, distinct lines on a digital spectrometer screen. The foreground features a sleek computer console edge, the midground displays glowing graphical wave lines separating into sharp peaks on a matte display panel, and the background is a neutral dark gray laboratory wall. The lighting is even and flat, designed for optimal clarity. Surfaces are entirely matte, rendered in a restrained palette of teal, white, and dark gray."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "2_1",
+        "image_prompt": "A grounded real-world 3D illustrative scene of a focused scientist operating a conventional NMR spectroscopy machine inside an advanced analytical research facility, viewed from a medium shot angle. The foreground shows a clean metal control console, the midground features the large cylindrical casing of the spectroscopy instrument with the researcher standing beside it, and the background reveals a tidy, well-lit laboratory interior. The lighting is bright, even, and diffuse. Matte surfaces dominate the scene with a restrained color palette of cool grays, whites, and subtle blues."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "2_2",
+        "image_prompt": "An abstract conceptual 3D graphic showing a physical barrier wall blocking scientific data pathways, captured in a vertical 9:16 medium shot. The foreground features glowing data streams halting abruptly, the midground displays a solid matte gray obstruction wall cutting across analytical pathways, and the background consists of a subtle grid pattern representing an experimental matrix. The lighting is even and diffuse, casting minimal shadows. All elements feature clean matte finishes within a restrained color palette of slate gray, muted orange, and soft white."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "3_1",
+        "image_prompt": "An isometric educational diagram displaying multiple overlapping wave signals colliding and creating a congested, messy spectrum line, framed vertically in 9:16. The foreground presents a clean interface baseline, the midground shows multiple colorful sinusoidal waves overlapping chaotically into a thick, indistinguishable band, and the background is a minimalist dark gray grid. Even and neutral lighting illuminates the entire setup. Matte surfaces and a restrained palette of red, yellow, and blue lines over dark gray ensure clarity."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "3_2",
+        "image_prompt": "A close-up vertical 9:16 shot of a cluttered computer monitor displaying chaotic chemical spectrum lines representing spectral congestion. The foreground exhibits the edge of a sleek laboratory desk, the midground focuses on a matte computer screen filled with jagged, overlapping analytical waveforms, and the background is a softly out-of-focus dark testing room. The lighting is even and shadowless across the display surface. The scene utilizes matte materials and a restrained technical palette of dark grays, muted blues, and warning reds."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "4_1",
+        "image_prompt": "A grounded real-world 3D illustrative scene depicting heterogeneous biological samples and experimental test tubes arranged in a controlled chemistry laboratory setting, viewed from a close-up angle. The foreground holds a brushed metal test tube rack, the midground shows glass tubes filled with varied particulate suspensions, and the background displays clean laboratory cabinetry. Even overhead lighting illuminates the workspace. All surfaces are matte with a restrained natural color palette of greens, browns, and clear glass tones."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "4_2",
+        "image_prompt": "An illustrative simulation of magnetic field lines becoming distorted and uneven across a heterogeneous sample matrix, presented in a vertical 9:16 medium shot. The foreground shows a cross-section of a sample core, the midground features curved magnetic field lines warping irregularly through irregular particles, and the background is a clean analytical grid. The lighting is diffuse and even to highlight structural changes. Matte finishes are applied throughout, utilizing a restrained palette of navy blue, soft cyan, and muted yellow."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "5_1",
+        "image_prompt": "A 3D educational infographic graphic displaying a research paper structure introducing SPARKLE NMR spectroscopy breakthrough, framed in vertical 9:16. The foreground features a minimalist title banner surface, the midground displays a structured 3D flowchart mapping out spectral enhancement pathways, and the background is a clean neutral gray plane. Even explanatory lighting highlights the diagram components. Surfaces are entirely matte, rendered in a restrained professional palette of slate blue, white, and charcoal gray."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "5_2",
+        "image_prompt": "An animated molecular probe cleanly navigating through distorted magnetic fields and separating clear targeted signals, captured in a vertical 9:16 close-up shot. The foreground shows a glowing molecular structure moving forward, the midground displays chaotic field lines parting smoothly around the probe to reveal sharp signal lines, and the background is a dark matte analytical space. Even lighting ensures clear visibility of the interaction. Matte textures and a restrained palette of bright cyan, deep purple, and gray dominate."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "6_1",
+        "image_prompt": "A grounded real-world 3D illustrative scene of a chemist interacting with a software interface on a touchscreen to select specific target compounds for analysis, viewed in vertical 9:16. The foreground shows the glowing edge of a touchscreen console, the midground features the researcher's hand touching highlighted compound nodes on screen, and the background shows a dim analytical laboratory. Even screen glow and ambient room lighting illuminate the subject. Matte surfaces and a restrained color palette of cool grays and vibrant blue interface accents define the scene."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "6_2",
+        "image_prompt": "An animated spectrum showing hidden peaks emerging from beneath wide, congested spectral profiles under SPARKLE application, presented in a vertical 9:16 shot. The foreground displays baseline analytical axes, the midground reveals sharp, distinct molecular peaks rising clearly out from a broad, flat congestion curve, and the background is a minimalist dark gray display plane. Even and flat lighting ensures high clarity. Matte finishes are used across all elements with a restrained palette of neon green peaks against dark gray and muted blue backgrounds."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "7_1",
+        "image_prompt": "A 3D animated diagram of a spin-echo framework showing nuclear spins aligning and refocusing precisely, framed vertically in 9:16. The foreground displays structured coordinate axes, the midground features spherical atomic nuclei with vectors realigning in synchrony, and the background is a clean analytical gray space. Even diffuse lighting illuminates the atomic models clearly. All surfaces are matte, featuring a restrained professional palette of orange, blue, and white."
+      },
+      {
+        "scene_no": 7,
+        "shot_id": "7_2",
+        "image_prompt": "A dynamic 3D visualization of scattered magnetic vectors reorganizing neatly into coherent in-phase signals, captured in a vertical 9:16 medium shot. The foreground exhibits a disordered cloud of vector arrows, the midground shows them snapping into neat parallel alignments, and the background consists of a subtle dark grid. Even explanatory lighting illuminates the directional shift. Matte surfaces and a restrained palette of electric blue, soft gray, and white maintain scientific clarity."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "8_1",
+        "image_prompt": "A microscopic view of biological tissue samples and aquatic organisms being studied in an advanced biotechnology lab, framed in a vertical 9:16 close-up. The foreground shows cellular membrane textures, the midground displays small living aquatic organisms under observation, and the background reveals soft biological sample matrices. Even microscopic illumination lights the specimen uniformly. Matte cellular surfaces are rendered in a restrained natural palette of translucent greens, muted blues, and soft grays."
+      },
+      {
+        "scene_no": 8,
+        "shot_id": "8_2",
+        "image_prompt": "A vertical 9:16 split-screen educational diagram showing pristine high-resolution chemical spectrum graphs alongside modern laboratory equipment celebrating a successful research outcome. The foreground features a clean analytical baseline, the midground divides neatly into sharp spectrum peaks on one side and a glowing laboratory apparatus on the other, and the background is a neutral gray studio plane. Even lighting illuminates both panels clearly. Matte materials and a restrained palette of teal, white, and dark charcoal complete the scene."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
