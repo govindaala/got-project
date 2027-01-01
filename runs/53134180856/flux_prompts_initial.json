@@ -1,0 +1,69 @@
+{
+  "result": {
+    "visual_style": "Clean 3D educational infographic and isometric diagrammatic style with matte surfaces, restrained harmonious color palettes, and clear physical depth, optimized for vertical 9:16 aspect ratio.",
+    "continuity_guide": "Maintain a consistent lighting scheme with soft, even, diffuse illumination, a neutral matte grey laboratory background, and a coherent visual language featuring distinct, uncluttered scientific subjects across all shots.",
+    "prompts": [
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_1",
+        "image_prompt": "A medium vertical 9:16 shot of a realistic overweight retriever dog sitting thoughtfully inside a modern veterinary laboratory setting with soft even illumination. In the foreground, a metallic examination table holds a clean glass beaker. In the midground, the dog faces right with a calm expression. In the background, a minimalist laboratory wall features a matte grey surface with no text, letters, or numbers. The lighting is diffused and even, casting gentle shadows with a restrained, natural color palette."
+      },
+      {
+        "scene_no": 1,
+        "shot_id": "shot_1_2",
+        "image_prompt": "A close-up vertical 9:16 shot focusing on the upper body and side profile of an overweight retriever mix showing clear signs of lethargy inside a brightly lit indoor environment. In the foreground, the dog's fur texture is sharply detailed with matte tones. In the midground, the animal rests its head on a neutral padded surface. In the background, a soft-focus matte grey wall creates shallow depth of field. The lighting is flat and even with no lens flares, cinematic effects, or overlaid text."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_1",
+        "image_prompt": "An isometric 3D educational diagram in vertical 9:16 showing microscopic healthy gut bacteria interacting with chemical compound molecules inside an abstract digestive tract channel. In the foreground, glowing spherical bacteria cells rest on a matte biological membrane. In the midground, structured molecular chains connect via clean bonds. In the background, a smooth matte surface provides high contrast. The lighting is uniform and explanatory, maintaining a restrained color palette without any numbers, labels, or text."
+      },
+      {
+        "scene_no": 2,
+        "shot_id": "shot_2_2",
+        "image_prompt": "A grounded real-world 3D illustrative scene in vertical 9:16 depicting a modern computer monitor displaying a scientific research paper document on a clean wooden desk. In the foreground, a matte ceramic coffee mug sits beside the keyboard. In the midground, the display screen shows abstract analytical charts and graphs without any legible words, letters, or numbers. In the background, a softly lit laboratory room features matte walls. The lighting is even and soft, establishing a restrained color palette."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_1",
+        "image_prompt": "A grounded real-world 3D illustrative scene in vertical 9:16 showing a biochemical laboratory workbench with glassware and simulation equipment testing dietary ingredients. In the foreground, clear glass flasks filled with a pale liquid rest on a stainless steel surface. In the midground, precision scientific instruments feature clean matte plastic casings. In the background, orderly shelves display empty laboratory containers against a matte grey wall. The lighting is bright, even, and diffuse with no text or watermarks."
+      },
+      {
+        "scene_no": 3,
+        "shot_id": "shot_3_2",
+        "image_prompt": "An isometric 3D educational diagram in vertical 9:16 representing the molecular structure of triacetin and acetate compounds with clean geometric chemical bonds. In the foreground, central carbon and hydrogen atom nodes are linked by precise rods. In the midground, branching molecular structures float above a matte plane. In the background, a clean solid matte background provides strong visual separation. The lighting is even and directional, avoiding any text, symbols, or numerical labels."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_1",
+        "image_prompt": "An animated 3D digestive system simulation in vertical 9:16 showing gut microbiome interaction using sample collection vials representing eight overweight dogs. In the foreground, eight aligned matte test tubes rest in a rack. In the midground, a stylized cross-section of the digestive tract displays glowing microbial activity. In the background, a neutral matte panel maintains deep spatial separation. The lighting is even and shadowless, featuring a restrained color palette with zero text or UI elements."
+      },
+      {
+        "scene_no": 4,
+        "shot_id": "shot_4_2",
+        "image_prompt": "An isometric 3D educational diagram in vertical 9:16 of the canine gastrointestinal tract clearly highlighting the stomach, small intestine, and large intestine pathway in distinct matte colors. In the foreground, the upper stomach compartment leads into the coiled small intestine. In the midground, the path extends cleanly down to the large intestine. In the background, a clean matte backdrop keeps the focus entirely on the anatomical structure. The lighting is flat and educational, containing no labels, numbers, or text."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_1",
+        "image_prompt": "An animated 3D educational diagram in vertical 9:16 showing short-chain fatty acids like acetate and butyrate increasing in concentration inside an isolated colon cross-section. In the foreground, a detailed tubular colon segment is rendered with matte surfaces. In the midground, glowing molecular spheres representing fatty acids multiply within the lumen. In the background, a clean neutral backdrop offers high clarity. The lighting is even and explanatory, with no text, captions, or numerical indicators."
+      },
+      {
+        "scene_no": 5,
+        "shot_id": "shot_5_2",
+        "image_prompt": "An isometric 3D educational infographic in vertical 9:16 illustrating metabolic health benefits and improved gut barrier function within canine physiology. In the foreground, an organized structural layer represents cellular barrier defense. In the midground, interconnected pathway nodes depict enhanced metabolic exchange. In the background, a matte grey vertical plane supports the infographic layout. The lighting is uniform and soft, utilizing a restrained palette completely free of letters, titles, or numbers."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_1",
+        "image_prompt": "A grounded real-world 3D illustrative scene in vertical 9:16 featuring a scientist reviewing data charts on a digital tablet inside a modern laboratory. In the foreground, the matte back of the tablet faces the viewer with clean edges. In the midground, a researcher wearing a simple white lab coat stands beside a clean workbench. In the background, laboratory equipment is arranged neatly against a matte wall. The lighting is soft and even, showing a restrained palette without any text or watermarks."
+      },
+      {
+        "scene_no": 6,
+        "shot_id": "shot_6_2",
+        "image_prompt": "A grounded real-world 3D illustrative scene in vertical 9:16 showing a healthy dog running outdoors in a sunlit park environment, representing animal nutrition and wellness. In the foreground, green grass blades are rendered with matte textures. In the midground, a happy dog moves dynamically across an open lawn. In the background, distant minimalist trees stand against a pale matte sky. The lighting is bright, even, and natural, maintaining a restrained color palette with no text or UI elements."
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite"
+}
