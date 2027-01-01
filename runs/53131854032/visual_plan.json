@@ -1,0 +1,558 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आप जानते हैं कि दीमक के पेट के भीतर एक ऐसा अनोखा सूक्ष्मजीव छिपा है जो पशुओं के चारे को लंबे समय तक सुरक्षित रखने में एक क्रांतिकारी भूमिका निभा सकता?",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7"
+      ],
+      "shots": [
+        {
+          "shot_id": "s1_1",
+          "script_text": "क्या आप जानते हैं कि दीमक के पेट के भीतर एक ऐसा अनोखा सूक्ष्मजीव छिपा है",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Macro shot of a termite on wood under a laboratory microscope lighting.",
+          "search_queries": [
+            "termite close up macro",
+            "termite on wood macro",
+            "insect gut microbiology lab"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "termite macro video",
+            "microscopic insect view"
+          ],
+          "motion": "Slow zoom in",
+          "overlay_text": "दीमक के पेट का रहस्य"
+        },
+        {
+          "shot_id": "s1_2",
+          "script_text": "जो पशुओं के चारे को लंबे समय तक सुरक्षित रखने में एक क्रांतिकारी भूमिका निभा सकता?",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Farming silage storage bags stacked neatly on a modern farm.",
+          "search_queries": [
+            "animal feed silage storage",
+            "forage conservation farm",
+            "agricultural silage bales"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Envato"
+          ],
+          "fallback_queries": [
+            "farm silage storage",
+            "animal feed preservation"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "पशुओं का चारा संरक्षण"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "termite close up macro",
+      "alternate_search_queries": [
+        "termite on wood macro",
+        "insect gut microbiology lab"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "हाल ही में हुए वैज्ञानिक शोध में दीमक की आंतों से लैक्टिप्लैन्टिबैसिलस प्लांटारम नाम का खास बैक्टीरिया खोजा गया है।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69"
+      ],
+      "shots": [
+        {
+          "shot_id": "s2_1",
+          "script_text": "हाल ही में हुए वैज्ञानिक शोध में दीमक की आंतों से",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Scientist in laboratory examining biological samples under a high tech microscope.",
+          "search_queries": [
+            "scientist examining microscope lab",
+            "biology research laboratory",
+            "microbiology research scientist"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "lab research microscope",
+            "scientific study lab"
+          ],
+          "motion": "Static with subtle zoom",
+          "overlay_text": "नया वैज्ञानिक शोध"
+        },
+        {
+          "shot_id": "s2_2",
+          "script_text": "लैक्टिप्लैन्टिबैसिलस प्लांटारम नाम का खास बैक्टीरिया खोजा गया है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Animated 3D microscopic view of lactic acid bacteria cells multiplying.",
+          "search_queries": [
+            "lactic acid bacteria 3d",
+            "microscopic bacteria cells",
+            "lactiplantibacillus plantarum animation"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Freepik"
+          ],
+          "fallback_queries": [
+            "bacteria cells animation",
+            "microscopic organism animation"
+          ],
+          "motion": "Dynamic camera rotation",
+          "overlay_text": "Lactiplantibacillus plantarum"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "scientist examining microscope lab",
+      "alternate_search_queries": [
+        "biology research laboratory",
+        "microbiology research scientist"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "शोधकर्ताओं ने पाया कि यह जीवाणु तेजी से पनपने और चारे में अम्लता बढ़ाने की अद्भुत क्षमता रखता है।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1507668077129-56e32842fceb"
+      ],
+      "shots": [
+        {
+          "shot_id": "s3_1",
+          "script_text": "शोधकर्ताओं ने पाया कि यह जीवाणु तेजी से पनपने",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Bacterial colonies growing rapidly in a petri dish inside a laboratory.",
+          "search_queries": [
+            "bacteria growth petri dish",
+            "microbial culture growth",
+            "laboratory petri dish experiment"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "petri dish bacteria",
+            "lab culture growth"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "तेजी से पनपने वाला जीवाणु"
+        },
+        {
+          "shot_id": "s3_2",
+          "script_text": "और चारे में अम्लता बढ़ाने की अद्भुत क्षमता रखता है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Close up of fresh green sorghum forage crops in a field.",
+          "search_queries": [
+            "sorghum forage crop field",
+            "green sorghum farming",
+            "agriculture crop forage"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Pixabay"
+          ],
+          "fallback_queries": [
+            "sorghum crop field",
+            "agricultural forage"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "चारे में अम्लता"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "bacteria growth petri dish",
+      "alternate_search_queries": [
+        "microbial culture growth",
+        "laboratory petri dish experiment"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "जब वैज्ञानिकों ने इस बैक्टीरिया का उपयोग ज्वार के चारे यानी साइलेज पर किया तो महज तीन दिन के भीतर चारे का पीएच स्तर चार से नीचे आ गया।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1584727638096-042c45049ebe"
+      ],
+      "shots": [
+        {
+          "shot_id": "s4_1",
+          "script_text": "जब वैज्ञानिकों ने इस बैक्टीरिया का उपयोग ज्वार के चारे यानी साइलेज पर किया",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Agricultural worker testing quality of chopped sorghum silage feed.",
+          "search_queries": [
+            "testing silage quality farm",
+            "sorghum silage handling",
+            "agriculture feed analysis"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "silage feed farm",
+            "agriculture feed check"
+          ],
+          "motion": "Slow push in",
+          "overlay_text": "साइलेज पर परीक्षण"
+        },
+        {
+          "shot_id": "s4_2",
+          "script_text": "तो महज तीन दिन के भीतर चारे का पीएच स्तर चार से नीचे आ गया।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Digital pH meter screen showing rapid acidic level drop in a liquid solution.",
+          "search_queries": [
+            "digital ph meter test",
+            "ph level acidic measurement",
+            "laboratory ph testing"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Envato"
+          ],
+          "fallback_queries": [
+            "ph meter screen",
+            "acidic test results"
+          ],
+          "motion": "Static focus",
+          "overlay_text": "pH स्तर चार से कम"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "testing silage quality farm",
+      "alternate_search_queries": [
+        "sorghum silage handling",
+        "agriculture feed analysis"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "चारे में इस तरह की तेज अम्लता हानिकारक बैक्टीरिया के विकास को रोकती है और उसे खराब होने से बचाती है।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1516253593875-bd7ba052fbc5"
+      ],
+      "shots": [
+        {
+          "shot_id": "s5_1",
+          "script_text": "चारे में इस तरह की तेज अम्लता हानिकारक बैक्टीरिया",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Microscopic visualization of pathogenic bacteria being neutralized by acid ions.",
+          "search_queries": [
+            "pathogenic bacteria destruction",
+            "acid inhibiting bacteria animation",
+            "microbial defense mechanism"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "bacteria inhibition animation",
+            "microscopic pathogen block"
+          ],
+          "motion": "Fast zoom",
+          "overlay_text": "हानिकारक बैक्टीरिया रोक"
+        },
+        {
+          "shot_id": "s5_2",
+          "script_text": "के विकास को रोकती है और उसे खराब होने से बचाती है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Well preserved fresh agricultural silage stored safely in large piles.",
+          "search_queries": [
+            "preserved agricultural silage",
+            "fresh animal feed storage",
+            "quality forage heap"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Pixabay"
+          ],
+          "fallback_queries": [
+            "stored silage feed",
+            "safe forage storage"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "खराब होने से बचाव"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "pathogenic bacteria destruction",
+      "alternate_search_queries": [
+        "acid inhibiting bacteria animation",
+        "microbial defense mechanism"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "इसके अलावा इस अनोखे उपचार से चारे में अमोनिया नाइट्रोजन का स्तर भी व्यावसायिक रूप से मिलने वाले अन्य इनोक्युलेंट की तुलना में कम दर्ज किया गया।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1579154341181-3f07a75417b7"
+      ],
+      "shots": [
+        {
+          "shot_id": "s6_1",
+          "script_text": "इसके अलावा इस अनोखे उपचार से चारे में अमोनिया नाइट्रोजन",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Chemist analyzing chemical composition data on a laboratory digital monitor screen.",
+          "search_queries": [
+            "chemical composition data lab",
+            "nitrogen level analysis screen",
+            "laboratory data graphs"
+          ],
+          "preferred_sources": [
+            "Shutterstock",
+            "Pexels"
+          ],
+          "fallback_queries": [
+            "lab data analysis",
+            "scientific monitor screen"
+          ],
+          "motion": "Slow zoom",
+          "overlay_text": "अमोनिया नाइट्रोजन स्तर"
+        },
+        {
+          "shot_id": "s6_2",
+          "script_text": "का स्तर भी व्यावसायिक रूप से मिलने वाले अन्य इनोक्युलेंट की तुलना में कम दर्ज किया गया।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Comparison chart animation showing lower nitrogen levels in improved commercial inoculants.",
+          "search_queries": [
+            "scientific comparison chart animation",
+            "data analytics bar graph",
+            "research results graphic"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Envato"
+          ],
+          "fallback_queries": [
+            "comparison chart graphic",
+            "data results animation"
+          ],
+          "motion": "Static with graphic overlay",
+          "overlay_text": "बेहतर इनोक्युलेंट परिणाम"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "chemical composition data lab",
+      "alternate_search_queries": [
+        "nitrogen level analysis screen",
+        "laboratory data graphs"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "बैक्टीरिया के पूरे जीनोम के विश्लेषण से यह भी स्पष्ट हो गया कि इसमें लैक्टेट डिहाइड्रोजनस और प्लांटारिसिन क्लस्टर जैसे कई लाभकारी जीन मौजूद हैं।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1507413245164-6160d8298b31"
+      ],
+      "shots": [
+        {
+          "shot_id": "s7_1",
+          "script_text": "बैक्टीरिया के पूरे जीनोम के विश्लेषण से यह भी स्पष्ट हो गया",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "DNA double helix rotation animation with genomic data sequencing background.",
+          "search_queries": [
+            "dna sequencing genome analysis",
+            "genomic data visualization 3d",
+            "dna double helix glowing"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "dna helix animation",
+            "genome sequence background"
+          ],
+          "motion": "Rotate camera",
+          "overlay_text": "जीनोम विश्लेषण"
+        },
+        {
+          "shot_id": "s7_2",
+          "script_text": "कि इसमें लैक्टेट डिहाइड्रोजनस और प्लांटारिसिन क्लस्टर जैसे कई लाभकारी जीन मौजूद हैं।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Detailed bioinformatics gene cluster mapping on a digital lab screen.",
+          "search_queries": [
+            "bioinformatics gene mapping",
+            "gene cluster lab animation",
+            "genetic sequencing display"
+          ],
+          "preferred_sources": [
+            "Envato",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "gene cluster display",
+            "genetic mapping screen"
+          ],
+          "motion": "Slow pan",
+          "overlay_text": "लाभकारी जीन और क्लस्टर"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "dna sequencing genome analysis",
+      "alternate_search_queries": [
+        "genomic data visualization 3d",
+        "dna double helix glowing"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "हालांकि यह शोध शुरुआती और प्रायोगिक चरण में है और इसे बड़े पैमाने पर किसानों तक पहुंचाने से पहले विभिन्न भौगोलिक परिस्थितियों में परखा जाना बाकी है।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1500937386664-56d1dfef3854"
+      ],
+      "shots": [
+        {
+          "shot_id": "s8_1",
+          "script_text": "हालांकि यह शोध शुरुआती और प्रायोगिक चरण में है",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Experimental agricultural glasshouse facility for testing crops and microbes.",
+          "search_queries": [
+            "experimental agricultural greenhouse",
+            "crop research facility",
+            "agricultural test farm"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Pixabay"
+          ],
+          "fallback_queries": [
+            "greenhouse research",
+            "experimental farm"
+          ],
+          "motion": "Slow push in",
+          "overlay_text": "प्रायोगिक चरण"
+        },
+        {
+          "shot_id": "s8_2",
+          "script_text": "और इसे बड़े पैमाने पर किसानों तक पहुंचाने से पहले विभिन्न भौगोलिक परिस्थितियों में परखा जाना बाकी है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Wide aerial shot of diverse agricultural fields across different landscapes.",
+          "search_queries": [
+            "aerial agricultural landscape fields",
+            "diverse farming geography",
+            "rural farmland aerial"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "aerial farm view",
+            "agricultural landscapes"
+          ],
+          "motion": "Drone flying forward",
+          "overlay_text": "भौगोलिक परीक्षण बाकी"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "experimental agricultural greenhouse",
+      "alternate_search_queries": [
+        "crop research facility",
+        "agricultural test farm"
+      ]
+    },
+    {
+      "scene_no": 9,
+      "narration_excerpt": "फिर भी यह खोज भविष्य में पशुओं के लिए उच्च गुणवत्ता वाला और सुरक्षित चारा तैयार करने की दिशा में एक बहुत बड़ा और महत्वपूर्ण कदम साबित हो सकती है।",
+      "article_screenshot_collage": [
+        "https://images.unsplash.com/photo-1516467508483-a7212febe31a"
+      ],
+      "shots": [
+        {
+          "shot_id": "s9_1",
+          "script_text": "फिर भी यह खोज भविष्य में पशुओं के लिए उच्च गुणवत्ता वाला",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Healthy dairy cows eating high quality forage feed in a modern farm barn.",
+          "search_queries": [
+            "healthy dairy cows eating feed",
+            "cattle feeding high quality silage",
+            "modern dairy farm barn"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Pixabay"
+          ],
+          "fallback_queries": [
+            "cows eating feed barn",
+            "livestock feeding farm"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "उच्च गुणवत्ता वाला चारा"
+        },
+        {
+          "shot_id": "s9_2",
+          "script_text": "और सुरक्षित चारा तैयार करने की दिशा में एक बहुत बड़ा और महत्वपूर्ण कदम साबित हो सकती है।",
+          "duration_seconds": 3.0,
+          "asset_type": "video",
+          "visual_description": "Happy farmer inspecting livestock feed in a bright, sustainable agricultural setting.",
+          "search_queries": [
+            "farmer inspecting livestock feed",
+            "sustainable agriculture success",
+            "happy farmer modern farm"
+          ],
+          "preferred_sources": [
+            "Pexels",
+            "Shutterstock"
+          ],
+          "fallback_queries": [
+            "farmer with livestock feed",
+            "modern agriculture success"
+          ],
+          "motion": "Slow zoom out",
+          "overlay_text": "भविष्य की सुरक्षित कृषि"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "healthy dairy cows eating feed",
+      "alternate_search_queries": [
+        "cattle feeding high quality silage",
+        "modern dairy farm barn"
+      ]
+    }
+  ],
+  "image_search_queries": [],
+  "video_search_queries": [
+    "termite close up macro",
+    "animal feed silage storage",
+    "scientist examining microscope lab",
+    "lactic acid bacteria 3d",
+    "bacteria growth petri dish",
+    "sorghum forage crop field",
+    "testing silage quality farm",
+    "digital ph meter test",
+    "pathogenic bacteria destruction",
+    "preserved agricultural silage",
+    "chemical composition data lab",
+    "scientific comparison chart animation",
+    "dna sequencing genome analysis",
+    "bioinformatics gene mapping",
+    "experimental agricultural greenhouse",
+    "aerial agricultural landscape fields",
+    "healthy dairy cows eating feed",
+    "farmer inspecting livestock feed"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
