@@ -1,0 +1,482 @@
+{
+  "scenes": [
+    {
+      "scene_no": 1,
+      "narration_excerpt": "क्या आपको पता है कि वैज्ञानिकों ने रसायन विज्ञान की दुनिया में एक ऐसी शानदार तकनीक विकसित कर ली है जिससे जटिल मिश्रणों के भीतर छिपे रासायनिक यौगिकों को बहुत आसानी से और उच्च रिज़ॉल्यूशन के साथ पहचाना जा सकता है?",
+      "article_screenshot_collage": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13918184/bin/figure1.jpg"
+      ],
+      "shots": [
+        {
+          "shot_id": "1_1",
+          "script_text": "क्या आपको पता है कि वैज्ञानिकों ने रसायन विज्ञान की दुनिया में एक ऐसी शानदार तकनीक विकसित कर ली है",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "A close-up shot of a modern chemical laboratory with glowing molecular structures floating above colorful liquid mixtures in beakers.",
+          "search_queries": [
+            "chemistry laboratory research equipment",
+            "modern chemistry technology lab",
+            "molecular structure animation"
+          ],
+          "preferred_sources": [
+            "PMC13918184"
+          ],
+          "fallback_queries": [
+            "science lab beaker liquid",
+            "chemical compound research"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "रसायन विज्ञान में नई तकनीक"
+        },
+        {
+          "shot_id": "1_2",
+          "script_text": "जिससे जटिल मिश्रणों के भीतर छिपे रासायनिक यौगिकों को बहुत आसानी से और उच्च रिज़ॉल्यूशन के साथ पहचाना जा सकता है?",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "High-resolution graphical representation of complex chemical compound peaks resolving into clear, distinct lines on a digital spectrometer screen.",
+          "search_queries": [
+            "high resolution chemical analysis",
+            "spectrometer data graph screen",
+            "molecular compound detection"
+          ],
+          "preferred_sources": [
+            "PMC13918184"
+          ],
+          "fallback_queries": [
+            "chemical spectrum graph",
+            "scientific data visualization"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "उच्च रिज़ॉल्यूशन पहचान"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "chemistry laboratory research equipment",
+      "alternate_search_queries": [
+        "modern chemistry technology lab",
+        "molecular structure animation"
+      ]
+    },
+    {
+      "scene_no": 2,
+      "narration_excerpt": "आधुनिक रासायनिक विश्लेषण और आणविक संरचनाओं को समझने के लिए एनएमआर स्पेक्ट्रोस्कोपी का उपयोग बहुत लंबे समय से किया जा रहा है। लेकिन इस शक्तिशाली तकनीक के सामने एक बहुत बड़ी व्यावहारिक बाधा हमेशा से बनी रही है।",
+      "article_screenshot_collage": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13918184/bin/figure2.jpg"
+      ],
+      "shots": [
+        {
+          "shot_id": "2_1",
+          "script_text": "आधुनिक रासायनिक विश्लेषण और आणविक संरचनाओं को समझने के लिए एनएमआर स्पेक्ट्रोस्कोपी का उपयोग बहुत लंबे समय से किया जा रहा है।",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "A scientist operating a conventional NMR spectroscopy machine in an advanced analytical research facility.",
+          "search_queries": [
+            "NMR spectroscopy laboratory machine",
+            "nuclear magnetic resonance equipment",
+            "chemical analysis device"
+          ],
+          "preferred_sources": [
+            "PMC13918184"
+          ],
+          "fallback_queries": [
+            "spectroscopy lab equipment",
+            "scientific NMR machine"
+          ],
+          "motion": "Static with subtle zoom",
+          "overlay_text": "एनएमआर स्पेक्ट्रोस्कोपी"
+        },
+        {
+          "shot_id": "2_2",
+          "script_text": "लेकिन इस शक्तिशाली तकनीक के सामने एक बहुत बड़ी व्यावहारिक बाधा हमेशा से बनी रही है।",
+          "duration_seconds": 3.0,
+          "asset_type": "image",
+          "visual_description": "An abstract conceptual graphic showing a barrier or challenge wall blocking scientific data pathways.",
+          "search_queries": [
+            "scientific research challenge barrier",
+            "analytical chemistry obstacle",
+            "spectroscopy limitation concept"
+          ],
+          "preferred_sources": [
+            "PMC13918184"
+          ],
+          "fallback_queries": [
+            "lab research problem",
+            "science technical hurdle"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "व्यावहारिक बाधा"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "NMR spectroscopy laboratory machine",
+      "alternate_search_queries": [
+        "nuclear magnetic resonance equipment",
+        "chemical analysis device"
+      ]
+    },
+    {
+      "scene_no": 3,
+      "narration_excerpt": "जब वैज्ञानिक किसी बहुत जटिल नमूने की जांच करते हैं तो उसमें मौजूद अनगिनत यौगिकों के सिग्नल एक दूसरे के ऊपर ओवरलैप हो जाते हैं। इस समस्या को स्पेक्ट्रल कंजेशन कहा जाता है जिसके कारण सही और सटीक अणु को पहचानना बेहद मुश्किल हो जाता है।",
+      "article_screenshot_collage": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13918184/bin/figure3.jpg"
+      ],
+      "shots": [
+        {
+          "shot_id": "3_1",
+          "script_text": "जब वैज्ञानिक किसी बहुत जटिल नमूने की जांच करते हैं तो उसमें मौजूद अनगिनत यौगिकों के सिग्नल एक दूसरे के ऊपर ओवरलैप हो जाते हैं।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "An animated graph showing multiple overlapping wave signals colliding and creating a messy, congested spectrum line.",
+          "search_queries": [
+            "spectral congestion overlap graph",
+            "overlapping signal waves NMR",
+            "congested chemical spectrum"
+          ],
+          "preferred_sources": [
+            "PMC13918184"
+          ],
+          "fallback_queries": [
+            "wave interference graph",
+            "complex data overlap"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "ओवरलैपिंग सिग्नल"
+        },
+        {
+          "shot_id": "3_2",
+          "script_text": "इस समस्या को स्पेक्ट्रल कंजेशन कहा जाता है जिसके कारण सही और सटीक अणु को पहचानना बेहद मुश्किल हो जाता है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "A close-up view of a cluttered computer monitor displaying chaotic chemical spectrum lines labeled spectral congestion.",
+          "search_queries": [
+            "spectral congestion problem NMR",
+            "complex chemical data analysis",
+            "difficult molecular identification"
+          ],
+          "preferred_sources": [
+            "PMC13918184"
+          ],
+          "fallback_queries": [
+            "messy data graph",
+            "spectroscopy problem"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "स्पेक्ट्रल कंजेशन"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "spectral congestion overlap graph",
+      "alternate_search_queries": [
+        "overlapping signal waves NMR",
+        "congested chemical spectrum"
+      ]
+    },
+    {
+      "scene_no": 4,
+      "narration_excerpt": "इसके अलावा नमूनों की विविधता और प्रतिकूल प्रायोगिक स्थितियों के कारण चुंबकीय क्षेत्र में आने वाली असमानता भी इस तकनीक के मार्ग में एक और बड़ी रुकावट पैदा करती थी।",
+      "article_screenshot_collage": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13918184/bin/figure4.jpg"
+      ],
+      "shots": [
+        {
+          "shot_id": "4_1",
+          "script_text": "इसके अलावा नमूनों की विविधता और प्रतिकूल प्रायोगिक स्थितियों के कारण",
+          "duration_seconds": 4.0,
+          "asset_type": "video",
+          "visual_description": "Visualizing heterogeneous biological samples and experimental test tubes in a controlled chemistry laboratory setting.",
+          "search_queries": [
+            "heterogeneous sample test tubes",
+            "adverse experimental conditions lab",
+            "biological tissue sample analysis"
+          ],
+          "preferred_sources": [
+            "PMC13918184"
+          ],
+          "fallback_queries": [
+            "lab sample testing",
+            "chemical experiment setup"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "प्रतिकूल स्थितियां"
+        },
+        {
+          "shot_id": "4_2",
+          "script_text": "चुंबकीय क्षेत्र में आने वाली असमानता भी इस तकनीक के मार्ग में एक और बड़ी रुकावट पैदा करती थी।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "An illustrative simulation of magnetic field lines becoming distorted and uneven across a heterogeneous sample matrix.",
+          "search_queries": [
+            "magnetic field inhomogeneity NMR",
+            "magnetic field distortion science",
+            "uneven magnetic field lines"
+          ],
+          "preferred_sources": [
+            "PMC13918184"
+          ],
+          "fallback_queries": [
+            "magnetic field animation",
+            "physics field distortion"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "चुंबकीय असमानता"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "heterogeneous sample test tubes",
+      "alternate_search_queries": [
+        "adverse experimental conditions lab",
+        "biological tissue sample analysis"
+      ]
+    },
+    {
+      "scene_no": 5,
+      "narration_excerpt": "इन दोनों गंभीर चुनौतियों से एक साथ पार पाने के लिए शोधकर्ताओं ने अब स्पार्कले नाम की एक नई एनएमआर पद्धति की सफल खोज की है। यह नई तकनीक किसी विकृति-प्रूफ आणविक जांच की तरह काम करती है।",
+      "article_screenshot_collage": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13918184/bin/figure5.jpg"
+      ],
+      "shots": [
+        {
+          "shot_id": "5_1",
+          "script_text": "इन दोनों गंभीर चुनौतियों से एक साथ पार पाने के लिए शोधकर्ताओं ने अब स्पार्कले नाम की एक नई एनएमआर पद्धति की सफल खोज की है।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "Research paper graphic displaying the title and structure of SPARKLE NMR spectroscopy breakthrough.",
+          "search_queries": [
+            "SPARKLE NMR spectroscopy research",
+            "new NMR method publication",
+            "targeted compound detection science"
+          ],
+          "preferred_sources": [
+            "PMC13918184"
+          ],
+          "fallback_queries": [
+            "scientific breakthrough paper",
+            "chemistry research news"
+          ],
+          "motion": "Static zoom",
+          "overlay_text": "स्पार्कले तकनीक"
+        },
+        {
+          "shot_id": "5_2",
+          "script_text": "यह नई तकनीक किसी विकृति-प्रूफ आणविक जांच की तरह काम करती है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "An animated molecular probe cleanly navigating through distorted magnetic fields and separating clear targeted signals.",
+          "search_queries": [
+            "distortion proof molecular probe",
+            "targeted molecular detection animation",
+            "NMR probe simulation"
+          ],
+          "preferred_sources": [
+            "PMC13918184"
+          ],
+          "fallback_queries": [
+            "molecular sensor animation",
+            "chemistry probe graphic"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "विकृति-प्रूफ जांच"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "SPARKLE NMR spectroscopy research",
+      "alternate_search_queries": [
+        "new NMR method publication",
+        "targeted compound detection science"
+      ]
+    },
+    {
+      "scene_no": 6,
+      "narration_excerpt": "जब कोई उपयोगकर्ता अपने काम के खास यौगिकों को चुनता है, तो यह प्रणाली उन चुनिंदा यौगिकों को सीधे लक्षित करती है, भले ही उनके सिग्नल अन्य जटिल और चौड़े स्पेक्ट्रल प्रोफाइल के नीचे पूरी तरह दबे हुए क्यों न हों।",
+      "article_screenshot_collage": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13918184/bin/figure6.jpg"
+      ],
+      "shots": [
+        {
+          "shot_id": "6_1",
+          "script_text": "जब कोई उपयोगकर्ता अपने काम के खास यौगिकों को चुनता है, तो यह प्रणाली उन चुनिंदा यौगिकों को सीधे लक्षित करती है",
+          "duration_seconds": 5.0,
+          "asset_type": "video",
+          "visual_description": "A chemist interacting with a software interface to select specific target compounds for analysis.",
+          "search_queries": [
+            "chemist using analytical software",
+            "targeted compound selection screen",
+            "scientific software interface"
+          ],
+          "preferred_sources": [
+            "PMC13918184"
+          ],
+          "fallback_queries": [
+            "lab computer software",
+            "chemistry research interface"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "लक्षित यौगिक चयन"
+        },
+        {
+          "shot_id": "6_2",
+          "script_text": "भले ही उनके सिग्नल अन्य जटिल और चौड़े स्पेक्ट्रल प्रोफाइल के नीचे पूरी तरह दबे हुए क्यों न हों।",
+          "duration_seconds": 5.0,
+          "asset_type": "image",
+          "visual_description": "An animated spectrum showing hidden peaks emerging from beneath wide, congested spectral profiles under SPARKLE application.",
+          "search_queries": [
+            "hidden NMR signal extraction",
+            "targeted compound detection graph",
+            "spectral profile resolution"
+          ],
+          "preferred_sources": [
+            "PMC13918184"
+          ],
+          "fallback_queries": [
+            "signal processing animation",
+            "data peak separation"
+          ],
+          "motion": "Pan right",
+          "overlay_text": "छिपे सिग्नल की पहचान"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "chemist using analytical software",
+      "alternate_search_queries": [
+        "targeted compound selection screen",
+        "scientific software interface"
+      ]
+    },
+    {
+      "scene_no": 7,
+      "narration_excerpt": "इस अनोखी विधि में स्पिन-इको आधारित ढांचे का उपयोग किया जाता है जो प्रभावी रूप से चुंबकत्व को फिर से व्यवस्थित करने में मदद करता है।",
+      "article_screenshot_collage": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13918184/bin/figure7.jpg"
+      ],
+      "shots": [
+        {
+          "shot_id": "7_1",
+          "script_text": "इस अनोखी विधि में स्पिन-इको आधारित ढांचे का उपयोग किया जाता है",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "3D animated diagram of spin-echo framework showing nuclear spins aligning and refocusing precisely.",
+          "search_queries": [
+            "spin echo framework animation",
+            "magnetization refocusing NMR",
+            "nuclear spin physics diagram"
+          ],
+          "preferred_sources": [
+            "PMC13918184"
+          ],
+          "fallback_queries": [
+            "spin physics animation",
+            "NMR mechanism graphic"
+          ],
+          "motion": "Zoom out",
+          "overlay_text": "स्पिन-इको ढांचा"
+        },
+        {
+          "shot_id": "7_2",
+          "script_text": "जो प्रभावी रूप से चुंबकत्व को फिर से व्यवस्थित करने में मदद करता है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A dynamic visualization of scattered magnetic vectors reorganizing neatly into coherent in-phase signals.",
+          "search_queries": [
+            "magnetization refocusing process",
+            "in phase NMR signal evolution",
+            "magnetic vector reorganization"
+          ],
+          "preferred_sources": [
+            "PMC13918184"
+          ],
+          "fallback_queries": [
+            "magnetic alignment physics",
+            "signal refocusing animation"
+          ],
+          "motion": "Pan left",
+          "overlay_text": "चुंबकत्व पुनर्व्यवस्था"
+        }
+      ],
+      "asset_type": "image",
+      "search_query": "spin echo framework animation",
+      "alternate_search_queries": [
+        "magnetization refocusing NMR",
+        "nuclear spin physics diagram"
+      ]
+    },
+    {
+      "scene_no": 8,
+      "narration_excerpt": "इसके परिणाम स्वरूप जटिल जैविक ऊतकों, जलीय जीवों और सतह पर होने वाली रासायनिक प्रतिक्रिया प्रणालियों के नमूनों का विश्लेषण करना अब विज्ञान के लिए पहले से कहीं अधिक आसान और सटीक हो गया है।",
+      "article_screenshot_collage": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13918184/bin/figure8.jpg"
+      ],
+      "shots": [
+        {
+          "shot_id": "8_1",
+          "script_text": "इसके परिणाम स्वरूप जटिल जैविक ऊतकों, जलीय जीवों और सतह पर होने वाली रासायनिक प्रतिक्रिया प्रणालियों के नमूनों का विश्लेषण करना",
+          "duration_seconds": 6.0,
+          "asset_type": "video",
+          "visual_description": "Microscopic view of biological tissue samples and aquatic organisms being studied in an advanced biotechnology lab.",
+          "search_queries": [
+            "biological tissue sample analysis microscope",
+            "aquatic organism research lab",
+            "in situ electrochemical reaction system"
+          ],
+          "preferred_sources": [
+            "PMC13918184"
+          ],
+          "fallback_queries": [
+            "microscope biology sample",
+            "aquatic organism science"
+          ],
+          "motion": "Zoom in",
+          "overlay_text": "जैविक और जलीय नमूने"
+        },
+        {
+          "shot_id": "8_2",
+          "script_text": "अब विज्ञान के लिए पहले से कहीं अधिक आसान और सटीक हो गया है।",
+          "duration_seconds": 4.0,
+          "asset_type": "image",
+          "visual_description": "A split-screen showing pristine high-resolution chemical spectrum graphs alongside modern laboratory equipment celebrating a successful research outcome.",
+          "search_queries": [
+            "successful chemical analysis results",
+            "high resolution NMR spectroscopy graphs",
+            "advanced chemistry laboratory success"
+          ],
+          "preferred_sources": [
+            "PMC13918184"
+          ],
+          "fallback_queries": [
+            "science success graph",
+            "modern lab research"
+          ],
+          "motion": "Static with fade out",
+          "overlay_text": "सटीक और आसान विश्लेषण"
+        }
+      ],
+      "asset_type": "video",
+      "search_query": "biological tissue sample analysis microscope",
+      "alternate_search_queries": [
+        "aquatic organism research lab",
+        "in situ electrochemical reaction system"
+      ]
+    }
+  ],
+  "image_search_queries": [
+    "high resolution chemical analysis",
+    "scientific research challenge barrier",
+    "spectral congestion overlap graph",
+    "spectral congestion problem NMR",
+    "magnetic field inhomogeneity NMR",
+    "SPARKLE NMR spectroscopy research",
+    "distortion proof molecular probe",
+    "hidden NMR signal extraction",
+    "spin echo framework animation",
+    "magnetization refocusing process",
+    "successful chemical analysis results"
+  ],
+  "video_search_queries": [
+    "chemistry laboratory research equipment",
+    "NMR spectroscopy laboratory machine",
+    "heterogeneous sample test tubes",
+    "chemist using analytical software",
+    "biological tissue sample analysis microscope"
+  ],
+  "fallback_search_queries": [],
+  "model_used": "gemini-3.5-flash-lite"
+}
