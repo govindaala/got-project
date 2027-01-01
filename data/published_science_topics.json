@@ -1663,6 +1663,19 @@
         "https://www.pnas.org/doi/10.1073/pnas.2625344123"
       ],
       "status": "generated_not_yet_published"
+    },
+    {
+      "topic": "दीमक के पेट से मिला नया बैक्टीरिया, चारे को सड़ाने से बचाएगा",
+      "topic_category": "टर्मिट गट लैक्टिक एसिड बैक्टीरिया",
+      "science_branch_id": "agriculture_food",
+      "science_branch": "कृषि, पशु एवं खाद्य विज्ञान",
+      "science_subbranch": "खाद्य सूक्ष्मजीव विज्ञान",
+      "title": "दीमक के पेट से मिला नया बैक्टीरिया, चारे को सड़ाने से बचाएगा",
+      "selected_at": "2027-01-01T11:27:10.399059+00:00",
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/43250778/"
+      ],
+      "status": "generated_not_yet_published"
     }
   ]
 }
